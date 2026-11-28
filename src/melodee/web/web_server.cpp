@@ -155,7 +155,7 @@ bool host_allowed(const std::string& host) {
     }
     std::string name = lowered(host.substr(0, host.find(':')));
     if (name == "localhost") return true;
-    // A .local name is answered by multicast DNS on the cable (melodee.local, mpc-sample.local), never by a web
+    // A .local name is answered by multicast DNS on the cable (perfectos.local, mpc-sample.local), never by a web
     // site's own DNS.
     if (name.size() > 6 && name.compare(name.size() - 6, 6, ".local") == 0) return true;
     in_addr address;

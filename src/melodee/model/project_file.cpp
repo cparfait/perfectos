@@ -32,9 +32,9 @@ struct LegacySynth {
     unsigned params, before_pressure; // its values, and how many a file from before params_version 1 carries
 };
 constexpr LegacySynth legacy_synths[] {
-    {legacy_engine::prophet, "Melodee/Plugins/Ellic Studio - VST - Melodee Poly", "Melodee Poly", "melodee-poly", 53, 50},
-    {legacy_engine::cz, "Melodee/Plugins/Ellic Studio - VST - Melodee PD", "Melodee PD", "melodee-pd", 20, 17},
-    {legacy_engine::sid, "Melodee/Plugins/Ellic Studio - VST - Melodee Chip", "Melodee Chip", "melodee-chip", 22, 18},
+    {legacy_engine::prophet, "PerfectOS/Plugins/Ellic Studio - VST - Melodee Poly", "Melodee Poly", "melodee-poly", 53, 50},
+    {legacy_engine::cz, "PerfectOS/Plugins/Ellic Studio - VST - Melodee PD", "Melodee PD", "melodee-pd", 20, 17},
+    {legacy_engine::sid, "PerfectOS/Plugins/Ellic Studio - VST - Melodee Chip", "Melodee Chip", "melodee-chip", 22, 18},
 };
 
 // A VST2 plug-in's state as Melodee's VST2 hosts keep it (plugin/vst2_instance.cpp, vst2_bridge_instance.cpp: "MVS2",

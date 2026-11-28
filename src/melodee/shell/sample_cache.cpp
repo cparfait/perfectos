@@ -49,7 +49,7 @@ std::string SampleCache::name_of(const std::string& source, const std::string& p
     if (folder_.empty()) return {};
     struct stat st {};
     if (stat(source.c_str(), &st)) return {};
-    // Its path from the card's top (the folder's is <top>/Melodee/Cache), so two packs' C3.wav of one size and
+    // Its path from the card's top (the folder's is <top>/PerfectOS/Cache), so two packs' C3.wav of one size and
     // date stay apart, and the same card under another mount still finds it; off the card, the whole path.
     fs::path whole = fs::path(source).lexically_normal();
     fs::path where = whole.lexically_relative(fs::path(folder_).parent_path().parent_path());
