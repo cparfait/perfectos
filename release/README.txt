@@ -49,14 +49,16 @@ track 1. For every page, press SHIFT + Pad 8 (Settings) and turn K1
 (FEATURES) to Full. Hold the encoder for the Menu; its GO page (B3) has
 LEARN on pad 16, four short lessons.
 
-Projects are saved on the card in Melodee/Projects. Put samples in
-Melodee/Samples. Perfect'OS keeps everything it writes in the "Melodee"
-folder, so projects made with Melodee open as they are.
+Projects are saved on the card in PerfectOS/Projects. Put samples in
+PerfectOS/Samples. Perfect'OS keeps everything it writes in the "PerfectOS"
+folder. Coming from Melodee? Rename the card's "Melodee" folder to
+"PerfectOS" (with the MPC off, on a computer): your projects, samples and
+plug-ins are then where Perfect'OS looks for them.
 
 Plug-ins: put VST3, LV2 and CLAP plug-ins built for 64-bit ARM Linux, VST2
 plug-ins built for 64-bit or 32-bit ARM Linux, and Open MPC plug-ins, in
-the folder "Melodee/Plugins" on the card. Or, with the MPC connected to a
-computer by USB-C, open http://melodee.local (or http://192.168.155.1),
+the folder "PerfectOS/Plugins" on the card. Or, with the MPC connected to a
+computer by USB-C, open http://perfectos.local (or http://192.168.155.1),
 Device, drop the plug-in's zip on Plug-ins and press Install.
 
 
@@ -65,7 +67,7 @@ Update
 Perfect'OS releases are signed with Perfect'OS's own key: it does not take
 Melodee's updates, and Melodee does not take Perfect'OS's. To update,
 install the new version by hand, as described under Install, or send its
-zip through http://melodee.local, Update.
+zip through http://perfectos.local, Update.
 
 
 Back to the stock app
@@ -82,7 +84,7 @@ Reporting problems
 ------------------
 Say what you pressed, what you saw and the version (Settings, ABOUT,
 press B3 for the credits, or the line below). After a crash, add the
-report written to the card's "Melodee/Crashes" folder. If Perfect'OS did
+report written to the card's "PerfectOS/Crashes" folder. If Perfect'OS did
 not start at all, check that the firmware is 1.3.0.12, 1.4.0.7 or 1.4.0.8
 (with Developer Mode on) and that the autorun folder and autorun.sh sit
 at the top level of the card.

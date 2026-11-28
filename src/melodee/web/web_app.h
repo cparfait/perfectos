@@ -68,7 +68,7 @@ private:
     Reply delete_entry(const Request& request);
     Facts current();
     Server server;
-    Mdns mdns; // melodee.local
+    Mdns mdns; // perfectos.local
     std::mutex lock;
     std::condition_variable published;
     Facts facts;

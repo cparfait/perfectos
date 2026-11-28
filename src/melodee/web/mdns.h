@@ -8,21 +8,21 @@
 #include <thread>
 #include <vector>
 
-// Answers multicast DNS (RFC 6762) for one name, "melodee.local", so a
+// Answers multicast DNS (RFC 6762) for one name, "perfectos.local", so a
 // computer on the MPC's USB-C network opens the web page (web/web_app.h) at
-// http://melodee.local. A questions for that name are answered, with the
+// http://perfectos.local. A questions for that name are answered, with the
 // MPC's IPv4 address on the interface the question came in on. While File
 // sharing serves the card (base drivers/file_share.h), the SMB server is
 // offered too (DNS-SD, RFC 6763): "Melodee" of type _smb._tcp, port 445 on
-// melodee.local, which a computer's file browser lists by itself.
+// perfectos.local, which a computer's file browser lists by itself.
 // systemd-resolved keeps answering for the MPC's own name (mpc-sample.local)
 // on the same port: both sockets share it (SO_REUSEADDR), and each multicast
 // packet reaches both. It stops with Melodee, so the name goes with it.
 namespace melodee::web {
 
-constexpr const char* mdns_name = "melodee.local";
+constexpr const char* mdns_name = "perfectos.local";
 constexpr const char* mdns_smb_type = "_smb._tcp.local";
-constexpr const char* mdns_smb_name = "Melodee._smb._tcp.local";
+constexpr const char* mdns_smb_name = "PerfectOS._smb._tcp.local";
 
 class Mdns {
 public:

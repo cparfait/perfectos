@@ -1642,9 +1642,9 @@ void button_remap() {
     // by name first, then its files in the list's order), and the way up.
     {
         const std::string card = "/media/card";
-        const std::vector<std::string> paths {card + "/Melodee/Progressions/Mine 1.progression", card + "/Melodee/Progressions/jazz/ii-V-I.progression",
-                                              card + "/Melodee/Progressions/Hip Hop/Boom.progression", card + "/Melodee/Progressions/Hip Hop/Dusty/Lo.progression",
-                                              card + "/Progressions/Top.progression", card + "/Melodee/Samples/Expansions/Organs/Progressions/Gospel.progression",
+        const std::vector<std::string> paths {card + "/PerfectOS/Progressions/Mine 1.progression", card + "/PerfectOS/Progressions/jazz/ii-V-I.progression",
+                                              card + "/PerfectOS/Progressions/Hip Hop/Boom.progression", card + "/PerfectOS/Progressions/Hip Hop/Dusty/Lo.progression",
+                                              card + "/Progressions/Top.progression", card + "/PerfectOS/Samples/Expansions/Organs/Progressions/Gospel.progression",
                                               card + "/Samples/Expansions/Old/Blue.progression"};
         std::vector<std::string> places;
         for (const auto& p : paths) places.push_back(prog_place(card, p));
@@ -7953,18 +7953,18 @@ void card_plugin_paths() {
     const std::string t = top.string();
     fs::remove_all(top);
     fs::create_directories(top / "Plugins" / "Old.vst3");
-    fs::create_directories(top / "Melodee" / "Plugins" / "New.vst3");
-    CHECK(plugin_folder(t) == t + "/Melodee/Plugins" && plugin_folder("").empty());
+    fs::create_directories(top / "PerfectOS" / "Plugins" / "New.vst3");
+    CHECK(plugin_folder(t) == t + "/PerfectOS/Plugins" && plugin_folder("").empty());
     CHECK(card_plugin_path(t, "Plugins/Old.vst3") == t + "/Plugins/Old.vst3");                  // not moved yet
     CHECK(card_plugin_path(t, t + "/Plugins/Old.vst3") == t + "/Plugins/Old.vst3");
-    CHECK(card_plugin_path(t, "Plugins/New.vst3") == t + "/Melodee/Plugins/New.vst3");          // moved
-    CHECK(card_plugin_path(t, t + "/Plugins/New.vst3") == t + "/Melodee/Plugins/New.vst3");
-    CHECK(card_plugin_path(t, "Plugins/Gone.vst3") == t + "/Melodee/Plugins/Gone.vst3");        // on neither: the new place
-    CHECK(card_plugin_path(t, "Melodee/Plugins/New.vst3") == t + "/Melodee/Plugins/New.vst3");
+    CHECK(card_plugin_path(t, "Plugins/New.vst3") == t + "/PerfectOS/Plugins/New.vst3");          // moved
+    CHECK(card_plugin_path(t, t + "/Plugins/New.vst3") == t + "/PerfectOS/Plugins/New.vst3");
+    CHECK(card_plugin_path(t, "Plugins/Gone.vst3") == t + "/PerfectOS/Plugins/Gone.vst3");        // on neither: the new place
+    CHECK(card_plugin_path(t, "PerfectOS/Plugins/New.vst3") == t + "/PerfectOS/Plugins/New.vst3");
     CHECK(card_plugin_path(t, "/elsewhere/Plugins/X.vst3") == "/elsewhere/Plugins/X.vst3");
     CHECK(card_plugin_path("", "Plugins/X.vst3") == "Plugins/X.vst3");                          // no card
-    fs::create_directories(top / "Melodee" / "Plugins" / "Old.vst3");                           // both: the new one
-    CHECK(card_plugin_path(t, "Plugins/Old.vst3") == t + "/Melodee/Plugins/Old.vst3");
+    fs::create_directories(top / "PerfectOS" / "Plugins" / "Old.vst3");                           // both: the new one
+    CHECK(card_plugin_path(t, "Plugins/Old.vst3") == t + "/PerfectOS/Plugins/Old.vst3");
     fs::remove_all(top);
 }
 
@@ -7976,14 +7976,14 @@ void card_paths_moved() {
     auto mounts = fs::temp_directory_path() / ("melodee-mounts-" + std::to_string(getpid()));
     fs::remove_all(mounts);
     const std::string m = mounts.string(), top = m + "/NEW-CARD", old = m + "/3265-3932";
-    const std::string kick = "/Melodee/Samples/Kit/Kick.wav";
-    fs::create_directories(top + "/Melodee/Samples/Kit");
+    const std::string kick = "/PerfectOS/Samples/Kit/Kick.wav";
+    fs::create_directories(top + "/PerfectOS/Samples/Kit");
     CHECK(on_card_now(old + kick, top) == top + kick);
     CHECK(on_card_now(old + kick, top + "/") == top + kick);
-    CHECK(on_card_now(old + "/Melodee/../Melodee/Samples/Kit/Kick.wav", top) == top + kick);
+    CHECK(on_card_now(old + "/PerfectOS/../PerfectOS/Samples/Kit/Kick.wav", top) == top + kick);
     CHECK(on_card_now(top + kick, top) == top + kick);                                  // this card
     CHECK(on_card_now("/content/Samples/Kick.wav", top) == "/content/Samples/Kick.wav"); // the internal drive
-    CHECK(on_card_now("Melodee/Plugins/X.vst3", top) == "Melodee/Plugins/X.vst3");       // relative
+    CHECK(on_card_now("PerfectOS/Plugins/X.vst3", top) == "PerfectOS/Plugins/X.vst3");       // relative
     CHECK(on_card_now("(memory) Take 1", top) == "(memory) Take 1");
     CHECK(on_card_now(old, top) == old);                                                 // the mount itself
     CHECK(on_card_now(m + "2/x.wav", top) == m + "2/x.wav");                              // beside the mounts
@@ -7997,14 +7997,14 @@ void card_paths_moved() {
     Project project;
     std::snprintf(project.samples.edit(3).path, sizeof(SampleRef::path), "%s", (old + kick).c_str());
     std::snprintf(project.samples.edit(700).path, sizeof(SampleRef::path), "%s", (top + "/a.wav").c_str());
-    std::snprintf(project.plugins[1].path, sizeof(project.plugins[1].path), "%s", (old + "/Melodee/Plugins/Surge XT.vst3").c_str());
-    std::snprintf(project.plugins[2].path, sizeof(project.plugins[2].path), "%s", "Melodee/Plugins/Mine");
+    std::snprintf(project.plugins[1].path, sizeof(project.plugins[1].path), "%s", (old + "/PerfectOS/Plugins/Surge XT.vst3").c_str());
+    std::snprintf(project.plugins[2].path, sizeof(project.plugins[2].path), "%s", "PerfectOS/Plugins/Mine");
     CHECK(samples_on_card_now(project, top));
     CHECK(std::string(project.samples[3].path) == top + kick);
     CHECK(std::string(project.samples[700].path) == top + "/a.wav");
     CHECK(!project.samples[4].used());
-    CHECK(std::string(project.plugins[1].path) == top + "/Melodee/Plugins/Surge XT.vst3");
-    CHECK(std::string(project.plugins[2].path) == "Melodee/Plugins/Mine");
+    CHECK(std::string(project.plugins[1].path) == top + "/PerfectOS/Plugins/Surge XT.vst3");
+    CHECK(std::string(project.plugins[2].path) == "PerfectOS/Plugins/Mine");
     CHECK(!samples_on_card_now(project, top)); // already on this card
     CHECK(!samples_on_card_now(project, ""));
     Project full; // 255 characters saved; on a card whose folder name is longer it would not fit: kept as saved
@@ -8427,7 +8427,7 @@ void synths_as_plugins() {
         auto text = [&](unsigned entry) { return std::string(states[entry].begin(), states[entry].end()); };
         const auto& poly = copy->tracks[0];
         CHECK(poly.engine == EngineKind::Plugin && poly.plugin == 1 && std::string(poly.name) == "FUNK BASS II");
-        CHECK(std::string(copy->plugins[1].path) == "Melodee/Plugins/Ellic Studio - VST - Melodee Poly" && std::string(copy->plugins[1].name) == "Melodee Poly");
+        CHECK(std::string(copy->plugins[1].path) == "PerfectOS/Plugins/Ellic Studio - VST - Melodee Poly" && std::string(copy->plugins[1].name) == "Melodee Poly");
         CHECK(text(1).compare(0, 5, std::string("MVS2\x01", 5)) == 0 && states[1].back() == 0);
         CHECK(text(1).find("melodee-poly 1\nmelodee=0,1,2,3,4,5,6,0,") != std::string::npos);
         auto values = text(1).substr(text(1).find("melodee=") + 8);
@@ -8435,7 +8435,7 @@ void synths_as_plugins() {
         CHECK(std::count(values.begin(), values.end(), ',') == 52 && values.find(",33,") != std::string::npos); // 53 values
         CHECK(text(1).find("\nmelodee_mods=0:0:0,0:0:0,1:1:-45,0:0:0,") != std::string::npos);
         CHECK(copy->tracks[2].engine == EngineKind::Plugin && copy->tracks[2].plugin == 2
-              && std::string(copy->plugins[2].path) == "Melodee/Plugins/Ellic Studio - VST - Melodee PD" && text(2).find("melodee-pd 1\n") == 5);
+              && std::string(copy->plugins[2].path) == "PerfectOS/Plugins/Ellic Studio - VST - Melodee PD" && text(2).find("melodee-pd 1\n") == 5);
         CHECK(copy->tracks[3].engine == EngineKind::Plugin && copy->tracks[3].plugin == 3 && text(3).find("melodee-chip 1\n") == 5);
         CHECK(copy->tracks[1].engine == EngineKind::None && copy->tracks[4].engine == EngineKind::None); // FM6, the 909
         CHECK(copy_bank->at[1][0].events.size() == 1 && copy_bank->at[1][0].events[0].key == 60);          // their notes kept
@@ -12271,38 +12271,38 @@ void spare_steps() {
 // and the lines handed over every 10 s or at 4 KB. The setting is kept with the others.
 void sample_lists() {
     std::vector<std::string> starred;
-    CHECK(star_toggle(starred, "/media/card/Melodee/Samples/Kick.wav"));
+    CHECK(star_toggle(starred, "/media/card/PerfectOS/Samples/Kick.wav"));
     CHECK(star_toggle(starred, "/content/Samples/Drums/Snare.wav"));
-    CHECK(!star_toggle(starred, "/media/card/Melodee/Samples/Kick.wav")); // again: no longer starred
+    CHECK(!star_toggle(starred, "/media/card/PerfectOS/Samples/Kick.wav")); // again: no longer starred
     CHECK(starred.size() == 1 && starred[0] == "/content/Samples/Drums/Snare.wav");
     // A part of a file (a program's pad, a SoundFont's preset) by its '#'; a '#' in a file's or a folder's own name is
     // no part: the factory's "G#m90" phrases star and delete as files.
     std::string whole;
     CHECK(part_of_file("/media/card/Kits/Kit.xpm#3", &whole) && whole == "/media/card/Kits/Kit.xpm");
     CHECK(part_of_file("/content/Projects/Kits/Kalim.XPJ#k2") && part_of_file("/media/card/Kit.xty#1.4"));
-    CHECK(part_of_file("/media/card/Melodee/Samples/Piano.sf2#12", &whole) && whole == "/media/card/Melodee/Samples/Piano.sf2");
+    CHECK(part_of_file("/media/card/PerfectOS/Samples/Piano.sf2#12", &whole) && whole == "/media/card/PerfectOS/Samples/Piano.sf2");
     CHECK(!part_of_file("/content/Samples/Phrases/KeysPh-Kalim1 G#m90 MP.WAV"));
-    CHECK(!part_of_file("/media/card/Melodee/Samples/C# Loops/Strings.wav") && !part_of_file("/media/card/Melodee/Samples/Kit.xpm#"));
+    CHECK(!part_of_file("/media/card/PerfectOS/Samples/C# Loops/Strings.wav") && !part_of_file("/media/card/PerfectOS/Samples/Kit.xpm#"));
     whole = "unchanged";
     CHECK(!part_of_file("/media/card/F#m.wav", &whole) && whole == "unchanged");
     std::vector<std::string> recent;
-    for (int n = 0; n < 20; ++n) recent_add(recent, "/media/card/Melodee/Samples/" + std::to_string(n) + ".wav");
-    CHECK(recent.size() == recent_max && recent.front() == "/media/card/Melodee/Samples/19.wav" && recent.back() == "/media/card/Melodee/Samples/4.wav");
-    recent_add(recent, "/media/card/Melodee/Samples/10.wav"); // loaded again: first, once
-    CHECK(recent.size() == recent_max && recent.front() == "/media/card/Melodee/Samples/10.wav"
-          && std::count(recent.begin(), recent.end(), "/media/card/Melodee/Samples/10.wav") == 1);
-    list_remove(recent, "/media/card/Melodee/Samples/10.wav");
-    CHECK(recent.size() == recent_max - 1 && recent.front() == "/media/card/Melodee/Samples/19.wav");
+    for (int n = 0; n < 20; ++n) recent_add(recent, "/media/card/PerfectOS/Samples/" + std::to_string(n) + ".wav");
+    CHECK(recent.size() == recent_max && recent.front() == "/media/card/PerfectOS/Samples/19.wav" && recent.back() == "/media/card/PerfectOS/Samples/4.wav");
+    recent_add(recent, "/media/card/PerfectOS/Samples/10.wav"); // loaded again: first, once
+    CHECK(recent.size() == recent_max && recent.front() == "/media/card/PerfectOS/Samples/10.wav"
+          && std::count(recent.begin(), recent.end(), "/media/card/PerfectOS/Samples/10.wav") == 1);
+    list_remove(recent, "/media/card/PerfectOS/Samples/10.wav");
+    CHECK(recent.size() == recent_max - 1 && recent.front() == "/media/card/PerfectOS/Samples/19.wav");
     // Kept on the card: a card's file from the card's top, an internal one whole; read back as it was.
-    const std::vector<std::string> kept {"/media/card/Melodee/Samples/Loops/Bass Loop.wav", "/content/Samples/Drums/Kick.wav"};
+    const std::vector<std::string> kept {"/media/card/PerfectOS/Samples/Loops/Bass Loop.wav", "/content/Samples/Drums/Kick.wav"};
     const std::string text = list_text(kept, "/media/card");
-    CHECK(text == "Melodee/Samples/Loops/Bass Loop.wav\n/content/Samples/Drums/Kick.wav\n");
+    CHECK(text == "PerfectOS/Samples/Loops/Bass Loop.wav\n/content/Samples/Drums/Kick.wav\n");
     CHECK(list_read(text, "/media/card", 100) == kept);
-    CHECK(list_read(text, "/media/other", 100)[0] == "/media/other/Melodee/Samples/Loops/Bass Loop.wav"); // another mount point
+    CHECK(list_read(text, "/media/other", 100)[0] == "/media/other/PerfectOS/Samples/Loops/Bass Loop.wav"); // another mount point
     CHECK(list_read("a.wav\r\n\n a\na.wav\n", "/media/card", 100) == std::vector<std::string>({"/media/card/a.wav", "/media/card/ a"}));
     CHECK(list_read("x.wav\n", "", 100).empty()); // no card: a card's path means nothing
     CHECK(list_read("a.wav\nb.wav\nc.wav\n", "/c", 2).size() == 2);
-    CHECK(list_where("/media/card/Melodee/Samples/Loops/Bass Loop.wav") == "Loops");
+    CHECK(list_where("/media/card/PerfectOS/Samples/Loops/Bass Loop.wav") == "Loops");
     CHECK(list_where("/media/card/A folder name too long/x.wav").empty()); // longer than fits beside a name
     CHECK(list_folder(starred_list) && list_folder(recent_list) && !list_folder("/media/card/STARRED"));
 }
@@ -12741,7 +12741,7 @@ void stems_lookup() {
         std::ofstream(folder / "stems" / stems_program_name) << "x";
         return (folder / "stems" / stems_program_name).string();
     };
-    fs::create_directories(card / "Melodee/Samples");
+    fs::create_directories(card / "PerfectOS/Samples");
     fs::create_directories(ram);
     CHECK(find_stems_program("").empty() && find_stems_program(card.string()).empty());
     CHECK(release_sd_folder(ram).empty()); // started by device.py start: no sd-folder

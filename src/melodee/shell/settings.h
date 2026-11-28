@@ -135,7 +135,7 @@ struct Settings {
     // screen times a whole number (0 320 x 240, 1 640 x 480, 2 1280 x 720, 3 1280 x 960), 30 or 60 fps. Off until
     // asked for: on or off, another size or rate rebinds the USB gadget (about a second without USB audio and MIDI).
     bool mirror = false;
-    // File sharing: the card as a network drive (SMB) for the computer on USB-C, at smb://melodee.local, while it is
+    // File sharing: the card as a network drive (SMB) for the computer on USB-C, at smb://perfectos.local, while it is
     // the MPC's (base drivers/file_share.h). On unless turned off; off closes the computer's connection.
     bool file_sharing = true;
     // Screensaver (shell/screensaver.h): the minutes the controls rest before the logo bounces over the screen, one

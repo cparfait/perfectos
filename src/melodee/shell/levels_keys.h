@@ -14,7 +14,7 @@
 //   Chords                B1 SCALE, B2 FILE, B3 SET
 // FILE lists the card's progression files: the encoder moves, Push or B3 PICK takes the one in hand, B1 goes back.
 // SET makes a chord of your own: tap the pad it goes on, then K1 ROOT, K2 CHORD and K3 INVERSION set it (tap the
-// pad to hear it). B3 DONE saves the progression to <card>/Melodee/Progressions (a new one is Mine 1, Mine 2 ...)
+// pad to hear it). B3 DONE saves the progression to <card>/PerfectOS/Progressions (a new one is Mine 1, Mine 2 ...)
 // and waits for the next pad; B1 BACK puts the chord back as it was, and from the pads leaves SET.
 // A track on Drums pads has no keys (another pitch is another drum), nor an audio track (its pads play nothing).
 // Pure, for the shell, the screen and the tests; the jobs are shell/levels_keys.cpp's.

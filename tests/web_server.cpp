@@ -56,13 +56,13 @@ int main() {
     check(json_text("a\"b\\c\n\x01") == "\"a\\\"b\\\\c\\n\\u0001\"", "json_text escapes");
     check(url_decode("Melodee%20Poly+v1.zip") == "Melodee Poly v1.zip", "url_decode");
     check(host_allowed("192.168.155.1:8080") && host_allowed("192.168.155.1") && host_allowed("localhost:8080")
-          && host_allowed("[::1]:8080") && host_allowed("melodee.local") && host_allowed("MPC-Sample.local:80"),
+          && host_allowed("[::1]:8080") && host_allowed("perfectos.local") && host_allowed("MPC-Sample.local:80"),
           "host_allowed takes addresses and .local names");
     check(!host_allowed("") && !host_allowed("evil.example") && !host_allowed("evil.example:8080")
-          && !host_allowed("192.168.155.1.evil.example") && !host_allowed("melodee.local.evil.example")
+          && !host_allowed("192.168.155.1.evil.example") && !host_allowed("perfectos.local.evil.example")
           && !host_allowed(".local"), "host_allowed refuses names");
 
-    // melodee.local's answers: an A question gets the address, anything else nothing.
+    // perfectos.local's answers: an A question gets the address, anything else nothing.
     const uint32_t address = htonl(0xC0A89B01); // 192.168.155.1
     auto query = [](const char* name, uint16_t type, uint16_t id) {
         std::vector<uint8_t> q = {uint8_t(id >> 8), uint8_t(id), 0, 0, 0, 1, 0, 0, 0, 0, 0, 0};
@@ -78,7 +78,7 @@ int main() {
         q.push_back(0); q.push_back(uint8_t(type)); q.push_back(0x80); q.push_back(1); // the unicast-answer bit set
         return q;
     };
-    auto a = query("Melodee.LOCAL", 1, 0x1234);
+    auto a = query("PerfectOS.LOCAL", 1, 0x1234);
     auto reply = mdns_answer(a.data(), a.size(), mdns_name, address, false);
     const size_t a_record = 15 + 10 + 4, nsec = 15 + 10 + 15 + 3;
     check(reply.size() == 12 + a_record + nsec && reply[2] == 0x84 && reply[7] == 1 && reply[11] == 1 && reply[4] == 0 && reply[5] == 0
@@ -86,7 +86,7 @@ int main() {
           && reply[12 + a_record + 15 + 1] == 47 && reply.back() == 0x40, "mDNS answers A, with NSEC beside it");
     auto legacy = mdns_answer(a.data(), a.size(), mdns_name, address, true);
     check(legacy.size() > reply.size() && legacy[0] == 0x12 && legacy[1] == 0x34 && legacy[5] == 1, "mDNS legacy answer keeps id and question");
-    auto aaaa = query("melodee.local", 28, 0);
+    auto aaaa = query("perfectos.local", 28, 0);
     auto none = mdns_answer(aaaa.data(), aaaa.size(), mdns_name, address, false);
     check(none.size() == 12 + nsec + a_record && none[12 + 15 + 1] == 47
           && std::memcmp(none.data() + none.size() - 4, &address, 4) == 0, "mDNS answers AAAA with NSEC: there is none");
@@ -103,18 +103,18 @@ int main() {
         std::string label = text;
         return std::search(packet.begin(), packet.end(), label.begin(), label.end()) != packet.end();
     };
-    check(smb.size() > 12 && smb[7] == 1 && smb[11] == 3 && has(smb, "Melodee") && has(smb, "_smb")
-          && std::memcmp(smb.data() + smb.size() - 4, &address, 4) == 0, "mDNS answers _smb._tcp: Melodee, SRV, TXT and the address");
+    check(smb.size() > 12 && smb[7] == 1 && smb[11] == 3 && has(smb, "PerfectOS") && has(smb, "_smb")
+          && std::memcmp(smb.data() + smb.size() - 4, &address, 4) == 0, "mDNS answers _smb._tcp: PerfectOS, SRV, TXT and the address");
     const uint8_t port445[] = {0, 0, 0, 0, 0x01, 0xbd}; // SRV: priority, weight, port 445
     check(std::search(smb.begin(), smb.end(), port445, port445 + 6) != smb.end(), "mDNS SRV names port 445");
-    auto srv = query("melodee._smb._tcp.local", 33, 0);
+    auto srv = query("perfectos._smb._tcp.local", 33, 0);
     auto srv_reply = mdns_answer(srv.data(), srv.size(), mdns_name, address, false, true);
     check(srv_reply.size() > 12 && srv_reply[7] == 1 && srv_reply[11] == 1, "mDNS answers the SRV, with the address beside it");
     auto types = query("_services._dns-sd._udp.local", 12, 0);
     auto types_reply = mdns_answer(types.data(), types.size(), mdns_name, address, false, true);
     check(types_reply.size() > 12 && types_reply[7] == 1 && has(types_reply, "_smb"), "mDNS lists _smb._tcp among its types");
     auto hello = mdns_announce(mdns_name, address, true), bye = mdns_announce(mdns_name, address, false, true);
-    const uint8_t a_record_head[] = {5, 'l', 'o', 'c', 'a', 'l', 0, 0, 1, 0x80, 1}; // melodee.local A, cache flush
+    const uint8_t a_record_head[] = {5, 'l', 'o', 'c', 'a', 'l', 0, 0, 1, 0x80, 1}; // perfectos.local A, cache flush
     check(hello[7] == 5 && has(hello, "_services") && std::search(hello.begin(), hello.end(), a_record_head, a_record_head + 11) != hello.end()
           && bye[7] == 3 && std::search(bye.begin(), bye.end(), a_record_head, a_record_head + 11) == bye.end(),
           "mDNS announces the SMB server with the address, and says goodbye without it");
@@ -144,7 +144,7 @@ int main() {
           && !card_place(card.string(), "Samples\\..\\x", place, why) && !card_place(card.string(), "/etc", place, why)
           && !card_place(card.string(), "Samples/away", place, why) && !card_place(card.string(), "Samples/away/x", place, why)
           && !card_place("", "Samples", place, why), "card_place refuses ways off the card");
-    check(card_writable("") && card_writable("Samples") && card_writable("Melodee/Plugins") && !card_writable("autorun")
+    check(card_writable("") && card_writable("Samples") && card_writable("PerfectOS/Plugins") && !card_writable("autorun")
           && !card_writable("autorun/melodee") && !card_writable("Autorun") && !card_writable("sample-base/x"), "card_writable");
     check(free_path(card / "Samples/Kicks", "kick.wav") == card / "Samples/Kicks/kick 2.wav"
           && free_path(card / "Samples/Kicks", "snare.wav") == card / "Samples/Kicks/snare.wav", "free_path");

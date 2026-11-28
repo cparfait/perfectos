@@ -287,7 +287,7 @@ std::vector<PluginPage> file_pages(juce::AudioPluginInstance& instance, ClapInst
     if (!card_top.empty()) {
         std::error_code e;
         std::vector<fs::path> found;
-        for (fs::directory_iterator it(fs::path(card_top) / "Melodee" / "Plugin Pages", e), end; !e && it != end; it.increment(e))
+        for (fs::directory_iterator it(fs::path(card_top) / "PerfectOS" / "Plugin Pages", e), end; !e && it != end; it.increment(e))
             if (it->path().extension() == ".json" && it->path().filename().string().rfind("._", 0) != 0) found.push_back(it->path());
         std::sort(found.begin(), found.end());
         for (const auto& path : found)
@@ -416,7 +416,7 @@ juce::File clap_preset_cache(const std::string& home, const std::string& id) {
 fs::path plugin_home(const std::string& card_top) {
     if (const char* own = std::getenv("MELODEE_PLUGIN_HOME")) return own;
     if (card_top.empty()) return {};
-    return fs::path(card_top) / "Melodee" / "Plugin Data";
+    return fs::path(card_top) / "PerfectOS" / "Plugin Data";
 }
 
 // Whether `inside` is `folder` or in it, part by part (so /media/card2 is not in /media/card).
@@ -1754,7 +1754,7 @@ void PluginRack::write_page_problems(const std::string& top) {
         for (const auto& line : lines) text += source + ": " + line + "\n";
     if (text == page_problems_written) return;
     std::error_code e;
-    fs::path folder = fs::path(top) / "Melodee" / "Plugin Pages";
+    fs::path folder = fs::path(top) / "PerfectOS" / "Plugin Pages";
     if (!fs::is_directory(folder, e)) return;
     if (text.empty()) fs::remove(folder / "problems.txt", e);
     else std::ofstream(folder / "problems.txt", std::ios::binary | std::ios::trunc) << text;
@@ -1769,7 +1769,7 @@ void PluginRack::write_screen_problems(const std::string& top) {
         for (const auto& line : lines) text += source + ": " + line + "\n";
     if (text == screen_problems_written) return;
     std::error_code e;
-    fs::path folder = fs::path(top) / "Melodee" / "Plugin Screens";
+    fs::path folder = fs::path(top) / "PerfectOS" / "Plugin Screens";
     if (!fs::is_directory(folder, e)) return;
     if (text.empty()) fs::remove(folder / "problems.txt", e);
     else std::ofstream(folder / "problems.txt", std::ios::binary | std::ios::trunc) << text;
@@ -1783,7 +1783,7 @@ void PluginRack::write_screen_problems(const std::string& top) {
 void PluginRack::find_companion(PluginHandle& handle, const PluginFile& file, const std::string& top, const std::string& stage) {
     if (top.empty()) return;
     std::error_code e;
-    const fs::path root = fs::path(top) / "Melodee" / "Plugin Screens";
+    const fs::path root = fs::path(top) / "PerfectOS" / "Plugin Screens";
     if (!fs::is_directory(root, e)) return;
     CompanionTarget target;
     target.who = identity_of(*handle.instance, handle.clap, file);

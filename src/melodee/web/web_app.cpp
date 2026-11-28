@@ -310,7 +310,7 @@ Reply WebApp::delete_entry(const Request& request) {
     fs::path place;
     std::string why;
     if (!card_place(f.card, rel, place, why)) return fail(f.card.empty() ? 409 : 404, why);
-    if (rel.empty() || !card_writable(rel) || rel == "Melodee") return fail(403, "This one stays"); // Melodee's own folder too
+    if (rel.empty() || !card_writable(rel) || rel == "PerfectOS") return fail(403, "This one stays"); // Melodee's own folder too
     std::error_code error;
     if (!fs::exists(place, error)) return fail(404, "Not found");
     fs::remove_all(place, error);

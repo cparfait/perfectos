@@ -38,7 +38,7 @@
 //   memory  what one host costs (lean=1: a print host, F2a)
 //   close   racks with the same plug-in closed one at a time, each timed; a hang aborts (F2d)
 //   project the bench's busy project as a project file for the app (F2a's check on the MPC): its four samples written
-//           as WAVs in <card>/Melodee/Samples/<name>, the project in <card>/Melodee/Projects/<name>.mldp, track 16 a PLUGIN
+//           as WAVs in <card>/PerfectOS/Samples/<name>, the project in <card>/PerfectOS/Projects/<name>.mldp, track 16 a PLUGIN
 //           track on `plugin` (a path from the card's top) playing an arpeggio (card, name, plugin); effect=PATH puts
 //           a plug-in effect on its chain, with preset program=N in its saved state
 // Nothing opens the audio device. Run on the MPC beside the running app (and a --melodee-dsp-bench for load).
@@ -180,14 +180,14 @@ int memory(const Args& a) {
 
 int project(const Args& a) {
     std::string card = a.get("card", ""), name = a.get("name", "Print Test");
-    std::string plugin = a.get("plugin", "Melodee/Plugins/Ellic Studio - VST - Melodee Poly");
+    std::string plugin = a.get("plugin", "PerfectOS/Plugins/Ellic Studio - VST - Melodee Poly");
     if (card.empty()) { std::fprintf(stderr, "print-spike project: card=DIR (the card's top)\n"); return 1; }
     auto p = std::make_unique<Project>();
     auto b = std::make_unique<PatternBank>();
     busy_project(*p, *b);
-    std::string samples = card + "/Melodee/Samples/" + name;
-    mkdir((card + "/Melodee").c_str(), 0755);
-    mkdir((card + "/Melodee/Samples").c_str(), 0755);
+    std::string samples = card + "/PerfectOS/Samples/" + name;
+    mkdir((card + "/PerfectOS").c_str(), 0755);
+    mkdir((card + "/PerfectOS/Samples").c_str(), 0755);
     mkdir(samples.c_str(), 0755);
     auto data = bench_samples();
     const char* names[] {"Tone", "Noise", "Sweep", "Thump"};
@@ -233,8 +233,8 @@ int project(const Args& a) {
         while (since(t0) < 4) { rig.host->render(out.data(), EngineHost::block, 0.7f); drain(*rig.host); std::this_thread::sleep_for(std::chrono::milliseconds(2)); }
         states = rig.rack->states();
     }
-    std::string dir = card + "/Melodee/Projects", file = dir + "/" + name + ".mldp";
-    mkdir((card + "/Melodee").c_str(), 0755);
+    std::string dir = card + "/PerfectOS/Projects", file = dir + "/" + name + ".mldp";
+    mkdir((card + "/PerfectOS").c_str(), 0755);
     mkdir(dir.c_str(), 0755);
     auto bytes = save_project(*p, *b, &states);
     FILE* f = std::fopen(file.c_str(), "wb");

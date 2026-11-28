@@ -6,7 +6,7 @@
 // The Prog pad layout (model/progression.h) on Keys: the wheel picks the progression from the card's .progression
 // files (shell/progression_file.h), and chords made on the MPC are stored on its pads: on Keys, hold the notes on
 // another layout and press B2 STORE; the layout turns to Prog and the next pad hit takes the chord (B1 BACK: none).
-// Each store saves the progression to <card>/Melodee/Progressions.
+// Each store saves the progression to <card>/PerfectOS/Progressions.
 namespace melodee {
 
 void prog_wheel(Context& c, int delta);  // the next or previous progression on the card, onto the track

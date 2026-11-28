@@ -119,6 +119,23 @@ def png(img, alpha_key=None):
             + chunk(b"IDAT", zlib.compress(b"".join(rows), 9)) + chunk(b"IEND", b""))
 
 
+def crop(img, key, name):
+    """The drawing alone, cut to its bounding box, on transparency: the web page's header logo."""
+    ys = [y for y in range(H) if any(p != key for p in img[y])]
+    xs = [x for x in range(W) if any(img[y][x] != key for y in ys)]
+    part = [row[xs[0]:xs[-1] + 1] for row in img[ys[0]:ys[-1] + 1]]
+    width, height = len(part[0]), len(part)
+
+    def chunk(kind, data):
+        body = kind + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
+    rows = b"".join(b"\x00" + bytes(c for p in row for c in ((0, 0, 0, 0) if p == key else p + (255,))) for row in part)
+    head = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    with open(name, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", head) + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+    return width, height
+
+
 def main(version):
     for char in version:
         if char not in SMALL:
@@ -133,6 +150,7 @@ def main(version):
     mark(logo)
     open("boot-logo.png", "wb").write(png(logo, alpha_key=key))
     open("boot-backdrop.png", "wb").write(png(new(GROUND)))
+    crop(logo, key, "wordmark.png")
     open("sampleboot.txt", "w", newline="\n").write(
         f"Perfect'OS {version}\n\nThe first line of this file is the name shown in the SampleBoot menu.\n"
         "The rest of the file is ignored.\n")

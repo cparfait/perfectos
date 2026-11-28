@@ -62,13 +62,13 @@ bool samples_erase(Context& c) {
     const auto& file = files[std::min<size_t>(c.ui.files_cursor, files.size() - 1)]; // as the page draws the cursor
     if (file.list) return false; // STARRED and RECENT themselves stay
     if (list_folder(c.library->folder())) { c.library->unlist(file.path); return true; } // in a list: off it, the file kept
-    const std::string card = c.library->card(), samples = samples_folder(card); // <card>/Melodee/Samples
+    const std::string card = c.library->card(), samples = samples_folder(card); // <card>/PerfectOS/Samples
     const std::string name = fs::path(file.path).filename().string();
     if (part_of_file(file.path)) { c.notice("Delete: its file, not a preset of it"); return true; }
     if (card.empty() || !within(file.path, card) || file.path == card) { c.notice("Delete: files on the card only"); return true; }
     if (fs::path(file.path).parent_path().string() == card) { c.notice("Delete: not the card's own folders"); return true; }
     // In Melodee's folder only what is in its Samples folder: the samples are the user's, the rest Melodee's.
-    if (within(file.path, (fs::path(card) / "Melodee").string()) && (!within(file.path, samples) || file.path == samples)) {
+    if (within(file.path, (fs::path(card) / "PerfectOS").string()) && (!within(file.path, samples) || file.path == samples)) {
         c.notice("Delete: not in Melodee's folder");
         return true;
     }

@@ -19,7 +19,7 @@ inline std::string prog_place(const std::string& card, const std::string& path) 
         if (folder.empty() || path.size() <= folder.size() + 1 || path.compare(0, folder.size(), folder) || path[folder.size()] != '/') return {};
         return path.substr(folder.size() + 1);
     };
-    if (auto own = under(card + "/Melodee/Progressions"); !own.empty()) return own;
+    if (auto own = under(card + "/PerfectOS/Progressions"); !own.empty()) return own;
     if (auto top = under(card + "/Progressions"); !top.empty()) return "Progressions/" + top;
     if (auto ex = under(samples_folder(card) + "/Expansions"); !ex.empty()) return "Expansions/" + ex;
     if (auto old = under(old_samples_folder(card) + "/Expansions"); !old.empty()) return "Expansions/" + old;
