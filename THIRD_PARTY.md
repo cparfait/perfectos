@@ -5,22 +5,20 @@
 Melodee: Copyright (C) 2026 Kerem Kilic (Ellic Studio), AGPL-3.0-only. The
 full text is in `LICENSE`.
 
+## Perfect'OS
+
+Perfect'OS is a fork of Melodee by Kerem Kilic (Ellic Studio)
+(https://github.com/keremimo/melodee-sample), under the same AGPL-3.0-only
+licence. Everything below about Melodee's sources still holds for it.
+
 ## Boot art
 
-The boot animation's two images are not covered by the AGPL, and neither
-is licensed with this code:
-
-- The Melodee logo (`src/melodee/ui/boot_logo.cpp`): Copyright (C) 2026
-  Kerem Kilic (Ellic Studio), all rights reserved.
-- The night city backdrop (`src/melodee/ui/boot_backdrop.cpp`): Copyright
-  (C) Yasmine Elsen (https://www.smallcutekitty.net), all rights reserved.
-  Made for Kerem Kilic (Ellic Studio), the only one permitted to use it.
-
-A fork may keep both files as they are. No public release of a fork, or of
-any other project built from this code (a binary, an SD card zip, an image
-or any other download), may contain either one: before releasing, replace
-both files with art of the fork's own (`tools/boot_art.py` writes them from
-any two 320 x 240 PNGs).
+Perfect'OS replaces Melodee's boot art with its own: the wordmark
+(`src/melodee/ui/boot_logo.cpp`) and the ground behind it
+(`src/melodee/ui/boot_backdrop.cpp`) are drawn by
+`release/sampleboot/make_branding.py` and are under the AGPL like the rest
+of this code. Melodee's own logo and the night city backdrop, which only
+their authors may use, are not in this fork.
 
 ## sample-base
 

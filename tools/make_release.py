@@ -40,7 +40,7 @@ BASE = ROOT / "base"
 PACKAGE = "autorun/melodee"
 SETUP_LOG = "/run/melodee-sd.log"
 SOURCE_URL = "https://github.com/keremimo/melodee-sample"
-SIGNING_KEY = Path(os.environ.get("MELODEE_SIGNING_KEY", Path.home() / ".config/melodee/release-signing.pem"))
+SIGNING_KEY = Path(os.environ.get("MELODEE_SIGNING_KEY", Path.home() / ".config/perfectos/release-signing.pem"))
 LIST = f"{PACKAGE}/RELEASE.sha256"
 # Firmware 1.4's autorun, at the card's top. Out of the signed list: the update installer of releases before it
 # (base/install/sd-update.sh) refuses a listed path outside autorun/, and an update never needs it.
@@ -64,14 +64,14 @@ def base_device():
 
 def autorun_script(version):
     return ("#!/bin/sh\n"
-            f"# Melodee {version} for the MPC Sample: starts Melodee from autorun/melodee\n"
+            f"# Perfect'OS {version} for the MPC Sample (based on Melodee): starts it from autorun/melodee\n"
             "# once the stock app is up. Delete this autorun folder to uninstall.\n"
             'D=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\n'
             f'/bin/sh "$D/melodee/sd-boot.sh" "$D/melodee" > {SETUP_LOG} 2>&1 || true\n')
 
 
 def autorun_manifest():
-    script = {"path": "autorun.sh", "askQuestion": False, "message": "Start Melodee?",
+    script = {"path": "autorun.sh", "askQuestion": False, "message": "Start Perfect'OS?",
               "yesButtonText": "Start", "noButtonText": "Cancel"}
     return json.dumps({"value0": {"scripts": [script], "files": []}}, indent=2) + "\n"
 
@@ -131,6 +131,16 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     for path in sorted((stems / "licenses").glob("*")):
         files[f"{licenses}/stems/{path.name}"] = path.read_bytes()
     files[TOP] = (BASE / "install/top-autorun.sh").read_bytes()
+    # The boot menus of loaders such as SampleBoot show these. The repository keeps source text only
+    # (base/tools/check_private_files.py), so release/sampleboot/make_branding.py draws them here, with
+    # the version's numbers. The firmware ignores them; RELEASE.sha256 lists them like every other file.
+    drawn = ROOT / "build/sampleboot"
+    drawn.mkdir(parents=True, exist_ok=True)
+    numbers = re.match(r"v?(\d+\.\d+\.\d+)", version)
+    subprocess.run([sys.executable, str(ROOT / "release/sampleboot/make_branding.py"),
+                    numbers.group(1) if numbers else "0.0.0"], cwd=drawn, check=True, stdout=subprocess.DEVNULL)
+    for name in ("sampleboot.png", "sampleboot.txt"):
+        files[f"autorun/{name}"] = (drawn / name).read_bytes()
     assert all(name.startswith("autorun/") or name == TOP for name in files), "the zip is the autorun folder and its top autorun.sh"
     return files
 
@@ -229,7 +239,7 @@ def main():
     for name, data in files.items():
         scan(name, data)
     sign(files)
-    output = ROOT / "dist" / f"Melodee-MPC-Sample-{arguments.version}.zip"
+    output = ROOT / "dist" / f"PerfectOS-MPC-Sample-{arguments.version}.zip"
     write_zip(files, output, int(git("log", "-1", "--format=%ct")))
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     output.with_name(output.name + ".sha256").write_text(f"{digest}  {output.name}\n")

@@ -49,15 +49,13 @@ def literal(name, png, what):
     return f"// {what}: {len(png)} bytes of PNG.\nconst char {name}[] =\n" + "\n".join(lines) + ";\n"
 
 
-BACKDROP = ("// SPDX-License-Identifier: LicenseRef-Melodee-Backdrop\n"
-            "// Copyright (C) Yasmine Elsen (https://www.smallcutekitty.net). All rights reserved.\n"
-            "// Made for Kerem Kilic (Ellic Studio), who alone may use it.\n"
-            "// The boot backdrop is not covered by the AGPL. A fork may keep this file, but no public\n"
-            "// release of a fork may contain it; see THIRD_PARTY.md, Boot art.\n")
-RESERVED = ("// SPDX-License-Identifier: LicenseRef-Melodee-Logo\n"
-            "// Copyright (C) 2026 Kerem Kilic (Ellic Studio). All rights reserved.\n"
-            "// The Melodee logo is not covered by the AGPL. A fork may keep this file, but no public\n"
-            "// release of a fork may contain it; see THIRD_PARTY.md, Boot art.\n")
+# Perfect'OS's boot art: its own drawings (release/sampleboot/make_branding.py draws the wordmark),
+# under the project's licence like the rest of its code. Melodee's original art, which only its
+# author may use, is no longer in this fork.
+BACKDROP = ("// SPDX-License-Identifier: AGPL-3.0-only\n"
+            "// Perfect'OS boot backdrop, drawn for this project by release/sampleboot/make_branding.py.\n")
+RESERVED = ("// SPDX-License-Identifier: AGPL-3.0-only\n"
+            "// Perfect'OS wordmark, drawn for this project by release/sampleboot/make_branding.py.\n")
 
 
 def write(name, header, body):
@@ -68,8 +66,8 @@ def write(name, header, body):
 
 
 def main(logo, backdrop):
-    write("boot_logo.cpp", RESERVED, literal("boot_logo_png", image_chunks(logo), "The Melodee logo on transparency"))
-    write("boot_backdrop.cpp", BACKDROP, literal("boot_backdrop_png", image_chunks(backdrop), "The night city behind it"))
+    write("boot_logo.cpp", RESERVED, literal("boot_logo_png", image_chunks(logo), "The Perfect'OS wordmark on transparency"))
+    write("boot_backdrop.cpp", BACKDROP, literal("boot_backdrop_png", image_chunks(backdrop), "The ground behind it"))
 
 
 if __name__ == "__main__":

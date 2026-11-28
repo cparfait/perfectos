@@ -22,7 +22,7 @@ const char* melodee_version();
 // also checks each release's signature against it.
 constexpr const char* release_key_pem =
     "-----BEGIN PUBLIC KEY-----\n"
-    "MCowBQYDK2VwAyEAzMDuCtv5wbUe9SUfL8g5qiu0+/YEYLB/LwjEEqUlX5w=\n"
+    "MCowBQYDK2VwAyEA4VsCIBTiARlHrYkp2TMvSxxkHt61vsZKkYcQvaETjpo=\n"
     "-----END PUBLIC KEY-----\n";
 
 // Install progress (UiState::update.phase).
