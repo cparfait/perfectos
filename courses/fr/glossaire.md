@@ -1,0 +1,87 @@
+# Glossaire Perfect'OS
+
+Chaque mot en deux phrases : ce que c'est, puis à quoi ça sert. Les leçons
+renvoient ici pour qu'un mot soit toujours expliqué de la même façon.
+
+**Pad** : un des 16 carrés en caoutchouc. Chaque pad joue un son, plus ou moins
+fort selon la force de la frappe.
+
+**Vélocité** : la force avec laquelle tu frappes un pad, de 1 à 127. Elle règle
+le volume du coup, et parfois le son lui-même.
+
+**Kit** : un jeu de 16 sons, un par pad, comme une batterie. Une piste de kit
+joue ces sons quand tu frappes les pads ou quand la séquence les rejoue.
+
+**Sample** (échantillon) : un enregistrement audio, du coup de grosse caisse à
+la boucle de 8 mesures. On le place sur un pad pour le jouer.
+
+**Piste** (track) : une ligne de la séquence, avec son propre son (un kit, un
+instrument, du MIDI ou de l'audio). Perfect'OS en a 16.
+
+**Séquence** : ce que le MPC rejoue en boucle, quelques mesures de toutes tes
+pistes ensemble. On en enchaîne plusieurs pour faire un morceau.
+
+**Pattern** : les notes d'une piste pour une séquence. Une piste peut avoir
+plusieurs patterns et passer de l'un à l'autre.
+
+**Mesure** et **temps** : une mesure dure le plus souvent 4 temps. Le tempo
+(BPM) dit combien de temps par minute.
+
+**Enregistrement en temps réel** (Seq Record) : la séquence tourne et tout ce
+que tu joues est enregistré. On peut repasser par-dessus pour ajouter des coups.
+
+**Décompte** (count-in) : une mesure de métronome avant l'enregistrement, pour
+se caler. Les coups joués pendant le décompte ne sont pas enregistrés.
+
+**Quantification** (Rec Quantize, Time Correct) : recale les notes jouées sur
+la grille la plus proche (croche, double croche...). Ça rend le jeu net ; trop,
+ça le rend raide.
+
+**Swing** : décale un coup sur deux de la grille pour donner du groove. 50 %
+est droit, au-delà ça balance.
+
+**Mute group** (groupe de coupure, ou « choke ») : des pads qui se coupent
+entre eux. Le cas classique : le charley fermé coupe le charley ouvert, comme
+une vraie cymbale qu'on referme. Le groupe 0 veut dire « aucun groupe ».
+
+**Mono / Poly** : en Mono, un pad qui rejoue coupe son coup précédent ; en
+Poly, les coups se superposent.
+
+**Mute** et **Solo** : couper une piste ou un pad (Mute), ou n'écouter que lui
+(Solo). Ça ne l'efface pas : on le remet d'un geste.
+
+**Trim** : régler le début et la fin d'un sample, pour enlever le silence ou
+garder un seul coup.
+
+**Chop** (découpe) : couper un sample en tranches (slices) jouables chacune sur
+un pad. C'est le geste central du sampling sur MPC.
+
+**Slice** (tranche) : un morceau d'un sample découpé. Chaque slice a son début
+et sa fin.
+
+**Threshold** (seuil) : la découpe automatique coupe à chaque attaque plus forte
+que ce seuil. Plus le seuil est haut, moins il y a de tranches.
+
+**Zéro crossing** : l'endroit où l'onde passe par zéro. Couper là évite les
+petits clics.
+
+**Stems** : les parties séparées d'un morceau : batterie, basse, musique (les
+autres instruments) et voix. Perfect'OS les sépare sur l'appareil, sans
+ordinateur.
+
+**Resample** (rééchantillonner) : enregistrer ce que le MPC joue, effets compris,
+pour en faire un nouveau sample. On « fige » ainsi un son travaillé.
+
+**Flatten** (aplatir) : resample d'un seul pad avec ses réglages, qui remplace le
+pad par le son figé.
+
+**Effet** (FX) : un traitement du son : réverbération, délai, filtre,
+compression. On en met sur un pad, une piste ou tout le mix.
+
+**Filtre** : enlève une partie des fréquences. Un passe-bas garde les graves et
+adoucit ; on le règle avec la fréquence de coupure (cutoff).
+
+**Mixer** : la page des volumes, panoramiques et envois de toutes les pistes.
+
+**Projet** : tout ton travail, séquences, sons et réglages, enregistré sur la
+carte SD.
