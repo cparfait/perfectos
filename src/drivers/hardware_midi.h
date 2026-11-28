@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #pragma once
+#include "surface/gamepad.h"
 #include "surface/midi.h"
 #include <alsa/asoundlib.h>
 #include <array>
@@ -25,6 +26,7 @@ struct MidiPorts {
 class HardwareMidi {
 public:
     using Receive = std::function<void(const MidiPortInfo&, const MidiPacket&)>;
+    using GamepadReceive = std::function<void(const GamepadEvent&)>;
     static constexpr unsigned output_packets = 64; // queued complete messages per output port
     static std::vector<MidiPortInfo> enumerate();
     HardwareMidi();
@@ -33,6 +35,11 @@ public:
     HardwareMidi& operator=(const HardwareMidi&) = delete;
     bool rescan(); // true if an open input disappeared; caller must panic
     void read(const Receive& receive);
+    // A game controller's keys and sticks (surface/gamepad.h) that came in
+    // since the last call, in order, on a device that has one; wait() wakes
+    // for them as for MIDI. The MPC has none: nothing ever arrives.
+    void read_gamepad(const GamepadReceive& receive);
+    bool has_gamepad() const;
     // Sleeps until an open input has bytes, wake_handle() is written or
     // `timeout_ns` passes, so input is read as it arrives rather than on the
     // next fixed tick.

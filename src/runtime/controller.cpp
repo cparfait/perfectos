@@ -148,6 +148,12 @@ void Controller::run_midi(Session& session) {
             midi.read([&](const MidiPortInfo& port, const MidiPacket& packet) {
                 midi_packet(session, port, packet, Clock::now() < syncing_until);
             });
+            midi.read_gamepad([&](const GamepadEvent& event) { ++session.hardware_events; gamepad_event(session, event); });
+            GamepadEvent asked; // the `gamepad` command's, as if by hand
+            for (unsigned n = 0; n < 32 && gamepad_requests.pop(asked); ++n) {
+                asked.timestamp_ns = monotonic_ns(); ++session.synthetic_events;
+                gamepad_event(session, asked);
+            }
             auto now = Clock::now();
             if (now >= scan) {
                 if (midi.rescan()) app.midi_lost();
@@ -192,6 +198,12 @@ void Controller::run_midi(Session& session) {
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n'; session.failed.store(true); session.running.store(false);
     }
+}
+
+// MIDI thread. A game controller's key or stick, to the app.
+void Controller::gamepad_event(Session& session, const GamepadEvent& event) {
+    ++session.gamepad_events;
+    app.gamepad(event);
 }
 
 void Controller::Output::refresh() {

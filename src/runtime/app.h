@@ -7,6 +7,7 @@
 #include "drivers/screen_mirror.h"
 #include "runtime/session.h"
 #include "surface/controls.h"
+#include "surface/gamepad.h"
 #include "surface/leds.h"
 #include "surface/midi.h"
 #include <juce_graphics/juce_graphics.h>
@@ -136,6 +137,10 @@ public:
     // MIDI thread: a channel message from the control surface. Wheel Push
     // never arrives while it returns to the stock app.
     virtual void surface(const SurfaceEvent&) {}
+    // MIDI thread: a game controller's key or stick (surface/gamepad.h), on
+    // a device that has one (the TrimUI Brick); never on the MPC. Every pass
+    // of the MIDI loop hands over what came in, as soon as it arrives.
+    virtual void gamepad(const GamepadEvent&) {}
     // MIDI thread: any packet from an external port (DIN or USB MIDI),
     // including clock and SysEx.
     virtual void midi(const MidiPortInfo&, const MidiPacket&) {}
@@ -148,7 +153,9 @@ public:
     // so asking for the same colour again costs nothing.
     virtual void lights(SurfaceLights&, Clock::time_point) {}
 
-    // Screen thread, once per frame: draw the whole 320 x 240 screen. Frames
+    // Screen thread, once per frame: draw the whole canvas, session().canvas
+    // (the 320 x 240 screen on the MPC; a larger panel's own size where the
+    // display driver offers one, with the screen's place in it). Frames
     // come as fast as the panel takes them (it has no vsync), at most 60 a
     // second; animate from the clock, not by counting frames. Not called
     // while a remote prompt is shown or with --headless.
