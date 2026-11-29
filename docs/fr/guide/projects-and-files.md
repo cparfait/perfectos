@@ -315,6 +315,10 @@ le kit (par exemple **PerfectOS › Samples**), puis :
 - ou **glisse le dossier** directement sur la liste des fichiers ;
 - ou envoie le **.zip** du kit : la page propose de le décompresser sur place
   (Annuler l'envoie tel quel).
+- ou envoie une **extension MPC (.xpn)** : la page propose de l'installer dans
+  un dossier à son nom, avec sa jaquette. Une extension protégée (chiffrée)
+  part telle quelle : sur le MPC, sélectionne-la dans Sample Select et
+  appuie sur la molette pour l'installer.
 
 Les fichiers cachés de macOS (`._…`, `__MACOSX`) sont laissés de côté. Sur le
 MPC, le kit apparaît ensuite dans le navigateur (Sample Select).
