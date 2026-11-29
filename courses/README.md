@@ -59,5 +59,5 @@ course from 01 (22.05 kHz mono, as Piper makes them), with Piper
 (https://github.com/rhasspy/piper or its successor piper1-gpl). The voice model is
 not in the repository: pick one, check its licence (each Piper voice has its own,
 from the dataset it was trained on), and pass its path. `./release.sh` ships what is
-in `build/voice/` as `autorun/melodee/lessons/<course>/NN.wav`; a step without its
+in `build/voice/` as `autorun/perfectos/lessons/<course>/NN.wav`; a step without its
 file is silent. On a host, `$PERFECTOS_LESSONS` names the folder instead.

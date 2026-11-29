@@ -18,7 +18,7 @@ The sources come from build/deps/spleeterrt, build/deps/openblas and
 build/deps/spleeter-4stems, which src/melodee/dependencies.py fetches at pinned
 commits and checksums.
 
-Both are files of their own in the release (autorun/melodee/stems/), not part of
+Both are files of their own in the release (autorun/perfectos/stems/), not part of
 Melodee's binary: 80 MB that would sit in RAM the whole session.
 """
 from pathlib import Path

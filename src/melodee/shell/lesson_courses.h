@@ -66,7 +66,7 @@ inline const Lesson& course_at(unsigned n) {
     return courses[n % course_count];
 }
 
-// The folder of the course's voice: autorun/melodee/lessons/<this>/<step>.wav.
+// The folder of the course's voice: autorun/perfectos/lessons/<this>/<step>.wav.
 inline const char* course_id(unsigned n) {
     static const char* const ids[course_count] {"premier-beat", "premiers-samples"};
     return ids[n % course_count];

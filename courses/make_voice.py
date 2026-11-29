@@ -11,7 +11,7 @@ every term a step names is in the language's glossaire.md. It needs nothing else
 
 Without --check, each step's `voix` text is spoken by Piper into
 build/voice/<course>/NN.wav, NN the step over the whole course from 01 (Piper's own
-rate, mono); the release ships them in autorun/melodee/lessons/. The voice model
+rate, mono); the release ships them in autorun/perfectos/lessons/. The voice model
 is not part of the repository; pass the .onnx of a Piper voice whose licence fits.
 """
 import argparse

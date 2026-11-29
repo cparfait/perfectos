@@ -1,7 +1,7 @@
 The voice of Perfect'OS's lessons
 ==================================
 
-The spoken steps in autorun/melodee/lessons/ were made with Piper
+The spoken steps in autorun/perfectos/lessons/ were made with Piper
 (https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later), a program used
 to make them; none of its code is in Perfect'OS.
 

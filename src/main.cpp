@@ -19,10 +19,12 @@ int main(int argc, char** argv) {
     umask(0077);
     try {
         if (auto code = melodee::run_tool(argc, argv)) return *code;
-        auto options = parse_options(argc, argv, "melodee");
+        auto options = parse_options(argc, argv, "perfectos");
         switch (options.mode) {
         case Options::Mode::Run: {
-            if (options.app != "melodee") throw std::runtime_error("This build runs only Melodee, not " + options.app);
+            // Perfect'OS's release names itself perfectos; "melodee" still runs it, for the base's device.py.
+            if (options.app != "perfectos" && options.app != "melodee")
+                throw std::runtime_error("This build runs only Perfect'OS, not " + options.app);
             auto app = std::make_unique<MelodeeApp>(); // Large: keep it off the stack.
             return run_app(*app, options);
         }

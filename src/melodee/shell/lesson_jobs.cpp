@@ -18,7 +18,7 @@
 namespace melodee {
 namespace {
 
-// Perfect'OS's courses speak each step: autorun/melodee/lessons/<course>/<step>.wav beside the app's folder on the
+// Perfect'OS's courses speak each step: autorun/perfectos/lessons/<course>/<step>.wav beside the app's folder on the
 // card (courses/make_voice.py makes them), or under $PERFECTOS_LESSONS. Empty: no voice.
 const std::string& voice_root() {
     static const std::string root = [] {

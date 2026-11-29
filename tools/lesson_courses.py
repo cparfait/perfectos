@@ -8,7 +8,7 @@ Each course becomes one lesson of the engine (shell/lesson.h): its lessons' step
 the other, on one project, so a sample loaded early is still there to chop and separate. The
 step's `geste` is the header's words, its `controle` the control. The spoken `voix` is not in
 the binary: courses/make_voice.py makes one WAV a step, played from the card
-(autorun/melodee/lessons/<course>/<step>.wav, step counted from 01 over the whole course).
+(autorun/perfectos/lessons/<course>/<step>.wav, step counted from 01 over the whole course).
 """
 import json
 from pathlib import Path
@@ -85,7 +85,7 @@ def main():
               "    return courses[n % course_count];",
               "}",
               "",
-              "// The folder of the course's voice: autorun/melodee/lessons/<this>/<step>.wav.",
+              "// The folder of the course's voice: autorun/perfectos/lessons/<this>/<step>.wav.",
               "inline const char* course_id(unsigned n) {",
               "    static const char* const ids[course_count] {" + ", ".join(c_string(c["id"]) for c in courses) + "};",
               "    return ids[n % course_count];",

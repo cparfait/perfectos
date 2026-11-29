@@ -23,7 +23,7 @@ their authors may use, are not in this fork.
 ## Lesson voice
 
 The lessons' spoken steps (made by `courses/make_voice.py` into `build/voice/`,
-shipped in release zips as `autorun/melodee/lessons/`) use Piper's "tom" French
+shipped in release zips as `autorun/perfectos/lessons/`) use Piper's "tom" French
 voice by Tjiho (https://git.bksp.space/Tjiho/French-tts-model-piper, AGPL-3.0),
 and for English lessons "cori" by Bryce Beattie (LibriVox recordings, public
 domain). Piper itself (GPL-3.0) only makes the files. `courses/VOICE.txt`
@@ -91,7 +91,7 @@ own code, under the same licence; the MP3 patents ran out in 2017.
 
 Stems (`src/melodee/shell/stems.h`) runs a program of its own,
 `melodee-stems`, with a model file beside it. Release zips carry both as
-files beside Melodee (`autorun/melodee/stems/`); neither is linked into
+files beside Melodee (`autorun/perfectos/stems/`); neither is linked into
 Melodee's binary. `tools/stems/build.py` builds them from sources
 `src/melodee/dependencies.py` fetches into ignored `build/deps/` at pinned
 commits and checksums:

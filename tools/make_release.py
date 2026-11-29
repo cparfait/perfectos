@@ -3,18 +3,18 @@
 # Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 """Make a Melodee release zip: one autorun folder and an autorun.sh beside
 it, to unzip or copy to the top of the MPC Sample's microSD card. The
-README, licences and source note ride inside it, in autorun/melodee/.
+README, licences and source note ride inside it, in autorun/perfectos/.
 
 At boot the stock app runs autorun/autorun.sh: firmware 1.3.0.12 by itself
 (signed in autorun.check, the firmware's salted digest), firmware 1.4 once
 asked, through the autorun.sh at the card's top (base/install/top-autorun.sh;
-it needs Developer Mode). It hands autorun/melodee/ to the base's SD boot
+it needs Developer Mode). It hands autorun/perfectos/ to the base's SD boot
 scripts (base/install/sd-boot.sh, sd-worker.sh): they check the stock
 firmware and the files, copy Melodee into RAM, run its self-test and start
 it in place of the stock app, which comes back on exit or any failure.
 
 The zip is also an update file (base/docs/APPS.md, "Updates from the
-card"): autorun/melodee/RELEASE.sha256 lists the SHA-256 of every other
+card"): autorun/perfectos/RELEASE.sha256 lists the SHA-256 of every other
 file, and RELEASE.sha256.sig is its Ed25519 signature, made with the key at
 $MELODEE_SIGNING_KEY (default ~/.config/melodee/release-signing.pem). The
 signature is checked against the public key in src/melodee/shell/update.h,
@@ -37,7 +37,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "base"
-PACKAGE = "autorun/melodee"
+PACKAGE = "autorun/perfectos"
 SETUP_LOG = "/run/melodee-sd.log"
 SOURCE_URL = "https://github.com/keremimo/melodee-sample"
 SIGNING_KEY = Path(os.environ.get("MELODEE_SIGNING_KEY", Path.home() / ".config/perfectos/release-signing.pem"))
@@ -64,10 +64,10 @@ def base_device():
 
 def autorun_script(version):
     return ("#!/bin/sh\n"
-            f"# Perfect'OS {version} for the MPC Sample (based on Melodee): starts it from autorun/melodee\n"
+            f"# Perfect'OS {version} for the MPC Sample (based on Melodee): starts it from autorun/perfectos\n"
             "# once the stock app is up. Delete this autorun folder to uninstall.\n"
             'D=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\n'
-            f'/bin/sh "$D/melodee/sd-boot.sh" "$D/melodee" > {SETUP_LOG} 2>&1 || true\n')
+            f'/bin/sh "$D/perfectos/sd-boot.sh" "$D/perfectos" > {SETUP_LOG} 2>&1 || true\n')
 
 
 def autorun_manifest():
@@ -98,7 +98,7 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     for name in device.SD_FILES[1:]:
         files[f"{PACKAGE}/{name}"] = (BASE / "install" / name).read_bytes()
     files[f"{PACKAGE}/SHA256SUMS"] = sums(files, PACKAGE + "/").encode()
-    files[f"{PACKAGE}/app"] = b"melodee\n"
+    files[f"{PACKAGE}/app"] = b"perfectos\n" # sd-worker.sh starts sample-base --app perfectos (src/main.cpp)
     files[f"{PACKAGE}/VERSION"] = f"{version} {commit}\n".encode()
     script, manifest = autorun_script(version), autorun_manifest()
     files["autorun/autorun.sh"] = script.encode()

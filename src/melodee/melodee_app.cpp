@@ -781,8 +781,8 @@ bool MelodeeApp::update_ready() {
         std::error_code error;
         auto exe = std::filesystem::read_symlink("/proc/self/exe", error);
         if (!error) update_setup.script = (exe.parent_path() / "sd-update.sh").string();
-        update_setup.package = "melodee";
-        update_setup.app = "melodee";
+        update_setup.package = "perfectos"; // autorun/perfectos (tools/make_release.py)
+        update_setup.app = "perfectos";
         update_setup.key = "/run/melodee-release-key.pem";
         std::ofstream out(update_setup.key, std::ios::trunc);
         out << melodee::release_key_pem;
