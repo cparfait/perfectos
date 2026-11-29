@@ -1,7 +1,9 @@
-# Glossaire Perfect'OS
+# Glossaire
 
-Chaque mot en deux phrases : ce que c'est, puis à quoi ça sert. Les leçons
-renvoient ici pour qu'un mot soit toujours expliqué de la même façon.
+Chaque mot en deux phrases : ce que c'est, puis à quoi ça sert. Le guide et
+les leçons renvoient ici pour qu'un mot soit toujours expliqué de la même façon.
+
+## L'essentiel
 
 **Pad** : un des 16 carrés en caoutchouc. Chaque pad joue un son, plus ou moins
 fort selon la force de la frappe.
@@ -69,6 +71,10 @@ petits clics.
 autres instruments) et voix. Perfect'OS les sépare sur l'appareil, sans
 ordinateur.
 
+**Stems d'export** : à ne pas confondre avec les stems ci-dessus. Quand tu
+exportes un morceau (**SONG**, **EXPORT**), « stems » veut dire un fichier WAV par
+piste, pour finir le mix sur un ordinateur.
+
 **Resample** (rééchantillonner) : enregistrer ce que le MPC joue, effets compris,
 pour en faire un nouveau sample. On « fige » ainsi un son travaillé.
 
@@ -85,3 +91,84 @@ adoucit ; on le règle avec la fréquence de coupure (cutoff).
 
 **Projet** : tout ton travail, séquences, sons et réglages, enregistré sur la
 carte SD.
+
+## Sons et instruments
+
+**Banque** : un groupe de 16 pads. La touche **PAD BANK** passe d'une banque à
+l'autre, pour avoir plus de 16 sons sur une piste.
+
+**Layer** (couche) : un des sons empilés sur un même pad. Le pad choisit une
+couche selon la vélocité, pour qu'un coup doux et un coup fort ne sonnent pas pareil.
+
+**Keygroup** (instrument échantillonné) : un instrument fait de samples répartis
+sur le clavier, chacun joué sur sa plage de notes. Les pads jouent alors des notes,
+pas des sons différents.
+
+**Enveloppe** : la forme d'un son dans le temps : comment il démarre (attaque),
+s'éteint (decay, release). Elle règle le volume, ou un filtre, au fil du coup.
+
+**LFO** : un oscillateur lent qui fait bouger un réglage tout seul, en boucle
+(un filtre qui s'ouvre et se ferme, un volume qui ondule).
+
+**Plug-in** : un instrument ou un effet ajouté à Perfect'OS, sous forme de
+fichier sur la carte (formats VST3, VST2, LV2, CLAP).
+
+**Preset** : un réglage enregistré d'un instrument ou d'un effet, qu'on rappelle
+d'un geste.
+
+## Séquence et jeu
+
+**Step edit** (édition pas à pas) : placer les notes une par une sur une grille,
+sans jouer en direct.
+
+**Piano roll** : la vue où les notes sont des barres : la hauteur en vertical,
+le temps en horizontal, la longueur de la barre est la durée.
+
+**Overdub** : enregistrer par-dessus ce qui existe déjà, sans l'effacer.
+
+**Boucle** (loop) : un passage qui se répète sans fin. Une séquence tourne en
+boucle tant que tu ne l'arrêtes pas.
+
+**Humanize** : de petits décalages au hasard dans le temps et la vélocité, pour
+qu'un rythme programmé sonne joué à la main.
+
+**Note repeat** : tant que tu tiens un pad, il se rejoue tout seul en rythme
+(croches, doubles croches...).
+
+**Ratchet** : un pas qui se rejoue plusieurs fois très vite dans sa durée, en
+petite rafale.
+
+**Parameter lock** : un réglage (hauteur, filtre...) propre à un seul pas, qui
+ne change que ce coup-là.
+
+**Polymétrie** : des pistes de longueurs différentes qui tournent ensemble ; elles
+se décalent et se retrouvent, ce qui crée des motifs qui évoluent.
+
+**Automation** (Motion) : l'enregistrement des mouvements d'un bouton ou d'un
+fader, que la séquence rejoue ensuite.
+
+**Prise** (take) : un enregistrement, du début où tu lances jusqu'à l'arrêt.
+
+## Mixage
+
+**Panoramique** (pan) : place un son à gauche, au centre ou à droite.
+
+**Envoi** (send) : une part du son d'une piste envoyée vers un effet partagé
+(une réverbération, par exemple), dont le retour se mélange au reste.
+
+**Bus** : un chemin où plusieurs pistes se rejoignent pour recevoir les mêmes
+effets ou le même volume.
+
+**Insert** : un effet placé directement sur le chemin d'une piste ; tout son
+son le traverse.
+
+**Master** : la sortie finale, où tout le mix se rejoint avant les haut-parleurs.
+
+## Connexions
+
+**MIDI** : le langage que s'échangent les instruments électroniques : des notes,
+des réglages, pas de son. Un **canal MIDI** (1 à 16) dit à quel instrument un
+message s'adresse.
+
+**Horloge** (clock, synchronisation) : un signal MIDI qui garde plusieurs machines
+au même tempo, l'une menant les autres.

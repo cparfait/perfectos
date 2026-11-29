@@ -1,0 +1,331 @@
+# Les bases
+
+Précédent : [Si tu viens de l'app d'origine du MPC Sample](coming-from-the-stock-mpc-sample.md) · [Sommaire](../GUIDE.md) · Suivant : [Les pistes](tracks.md)
+
+**En bref :** ce chapitre t'apprend à lire l'écran et à te déplacer dans
+Perfect'OS. Tu y trouves les boutons de navigation, les touches qu'on
+maintient, le Menu, les leçons intégrées, l'annulation, l'effacement, la
+copie, le mute et le solo, et ce que veulent dire les lumières des pads.
+C'est le chapitre à garder sous la main au début. Un mot inconnu ? Regarde
+le [glossaire](../glossaire.md).
+
+## Le panneau
+
+![Les commandes du MPC Sample dans Perfect'OS](../../images/guide/panel.png)
+
+Les vumètres, à droite de l'écran, montrent le mix, gauche et droite, avant
+**MAIN VOLUME** (le volume général). Sur Record et Input Config, et pendant
+qu'un enregistrement attend ou tourne, ils montrent l'entrée audio à la
+place. Ils s'allument comme sur l'app d'origine : les trois lumières vertes
+et la jaune au-delà de −24, −12, −6 et −3 dBFS, la rouge au-delà de
+−0,1 dBFS.
+
+## L'écran
+
+![Les parties d'une page Perfect'OS](../../images/guide/screen.png)
+
+L'en-tête affiche un état, avec un symbole et un mot court : un triangle
+pendant la lecture, un carré à l'arrêt, un point rouge pendant
+l'enregistrement, un anneau rouge quand l'enregistrement est armé (prêt à
+démarrer). La **barre de position** (place bar), sous les touches de
+fonction, montre où en est la lecture : verte pendant la lecture, rouge
+pendant l'enregistrement, ambre quand elle attend le début d'une mesure.
+
+Quand les pads ne jouent pas la piste sélectionnée, la première pastille de
+l'en-tête dit ce qu'ils font : **TRACKS**, **PATTERNS**, **SEQUENCES**,
+**STEPS**, **PAD FX**, **LOOPS**, **LEVELS** ou **CHORDS**. Le bouton de
+cette fonction est allumé fort ; sur le mixer, où les pads choisissent des
+voies, c'est **PAD BANK**. Appuie sur **SAMPLE** pour ouvrir la page du son :
+les pads y jouent de nouveau.
+
+Les listes marchent de la même façon sur toutes les pages : le symbole
+devant un nom dit ce qu'est la ligne (dossier, sample, instrument, plug-in),
+et les infos sur l'élément sont sur le bord droit. **K1** fait défiler
+rapidement n'importe quelle liste.
+
+## Navigation
+
+| Commande | Action |
+| --- | --- |
+| **B1**, **B2**, **B3** | Choisissent la page ou l'action écrite au-dessus de chaque touche. Une touche allumée, pressée de nouveau, passe à sa page suivante. Une touche qui a plusieurs pages affiche leurs noms un instant après chaque appui. |
+| **K1**, **K2**, **K3** | Règlent la valeur de la carte au-dessus de chaque potard. |
+| **SHIFT** + **K1**–**K3** | Règlent la seconde valeur d'une carte qui porte une flèche. |
+| Encodeur (tourner) | Parcourt une liste, ou règle finement la carte entourée. |
+| Encodeur (appuyer) | Ouvre l'élément sous le curseur, ou passe à la carte suivante. L'action a lieu quand tu relâches. |
+| Encodeur (maintenir) | Ouvre le **Menu** (voir plus bas). |
+| **SHIFT** + appui sur l'encodeur | Revient d'une page en arrière. |
+| Le bouton qui a ouvert une page | Sur Fader, Time Correct, Compressor, Settings, Song, Project, Input Config, Step Edit, le navigateur de samples et le panneau PRINT, appuie de nouveau dessus pour fermer la page. |
+| **−** / **+** | Changent l'octave sur les pages de jeu, la banque sur les pages de kit, ou parcourent une liste. |
+| **SHIFT** + **−** / **+** | Annuler / rétablir. |
+
+![Les pages d'une touche, affichées après un appui](../../images/screens/keylist.png)
+
+## Les touches maintenues
+
+Trois touches font la même chose quand tu les maintiens, sur n'importe
+quelle page : les pads choisissent quelque chose et **K1**–**K3** le
+règlent. Relâche, et les cartes de la page reviennent. Les cartes d'une
+touche maintenue passent aussi devant celles de Knob FX.
+
+| Maintiens | Les pads choisissent | K1–K3 règlent |
+| --- | --- | --- |
+| **SAMPLE** | Un pad du kit, sans le jouer | Sa hauteur, son volume et son panoramique |
+| **SEQ** | Une séquence, sur toutes les pistes. Sur Patterns : un pattern de la piste sélectionnée | La longueur et le Q du pattern de la piste sélectionnée, et le swing du projet |
+| **PAD BANK** | Une piste | Son niveau, son panoramique et son envoi vers le bus A |
+
+Rappel : le Q est le pas de quantification, la grille sur laquelle les
+notes se recalent ; le swing décale un coup sur deux de cette grille pour
+donner du groove (voir le [glossaire](../glossaire.md)).
+
+Sur une piste d'instrument, **SAMPLE** maintenu montre les touches (keys)
+avec leur note de base (root), leur gamme et leur disposition, à la place
+des pads.
+
+## Le Menu
+
+Maintiens l'encodeur enfoncé un instant pour ouvrir le **Menu** par-dessus
+n'importe quelle page. Il a deux moitiés. **B1** (**BACK**) le ferme.
+
+**B2** (**HERE**) liste, sous forme de cartes, ce que la page ouverte sait
+faire et qu'aucun bouton imprimé n'indique. Chaque carte affiche son
+raccourci sous son nom : le Menu t'apprend donc aussi les raccourcis.
+Tourne l'encodeur pour choisir une carte, puis enfonce-le.
+
+![Le Menu : HERE](../../images/screens/menuhere.png)
+
+**B3** (**GO**) montre les 16 lieux, disposés comme les pads. Appuie sur un
+pad pour ouvrir son lieu, ou tourne l'encodeur et enfonce-le. Les pads
+s'allument en quatre couleurs : son, séquence, mix et projet. La ligne du
+bas indique comment ouvrir le lieu allumé sans passer par le Menu.
+
+![Le Menu : GO](../../images/screens/menugo.png)
+
+| Pad | Lieu | Pad | Lieu |
+| --- | --- | --- | --- |
+| 1 | Stage | 9 | Mixer |
+| 2 | Browser | 10 | – |
+| 3 | Record | 11 | Effects |
+| 4 | Chop | 12 | Looper |
+| 5 | Sequence | 13 | Song |
+| 6 | Roll | 14 | Project |
+| 7 | Step Edit | 15 | Settings |
+| 8 | Motion | 16 | Learn |
+
+Le Menu s'ouvre sur **HERE** quand la page a quelque chose à lister (Stage,
+les pages du mixer, Sequences, Patterns, Roll, Motion, MOD et Step Edit), et
+sur **GO** sinon. N'importe quel autre bouton ferme le Menu et fait sa
+propre action. Le pad 10 est vide. En mode Basic (voir
+[Settings](settings.md)), les pads 8 et 12 sont vides aussi.
+
+L'en-tête du Menu montre quelle part du processeur les pistes utilisent
+(**CPU**), et la part de la piste sélectionnée (flocon de neige : piste
+gelée).
+
+## Les leçons
+
+Le pad 16 de **GO** ouvre **LEARN**, une liste de leçons courtes. Tourne
+l'encodeur pour en choisir une et enfonce-le, ou appuie sur **B3**
+(**START**). **B1** revient en arrière. Une leçon terminée garde une coche.
+
+| Leçon | Ce qu'elle t'apprend |
+| --- | --- |
+| First beat | Jouer deux pads et les enregistrer dans un pattern. |
+| Sequences | Lancer des séquences depuis la page Sequences, puis un pattern d'une piste avec **SEQ** maintenu. |
+| Mix a track | Ouvrir le mixer, régler le niveau et le panoramique d'une piste, ouvrir ses effets. |
+| Shape a pad | Régler la fin d'un pad sur Trim, puis son accordage (Tune). |
+
+Pendant une leçon :
+
+- Chaque étape utilise une seule commande. L'en-tête affiche le numéro de
+  l'étape et ce qu'il faut faire.
+- Le bouton ou le pad de l'étape clignote, et toutes les autres lumières
+  sont éteintes. **B1**–**B3** et **K1**–**K3** n'ont pas de lumière : c'est
+  l'étiquette de la touche ou la carte du potard qui pulse à l'écran.
+- Tout autre appui ne fait rien.
+- La leçon tourne sur son propre projet, avec le kit d'usine du MPC. Ton
+  projet est d'abord enregistré, puis rouvert à la fin de la leçon. Le
+  projet de la leçon n'est jamais enregistré.
+- La leçon montre les pages du mode Basic, même quand Perfect'OS est en
+  mode Full.
+- Pour quitter, maintiens l'encodeur et appuie sur le pad 16 (**LEAVE**).
+
+Les leçons ont besoin de la carte et des kits d'usine du MPC dans sa
+mémoire interne.
+
+## La reprise des potards
+
+**K1**–**K3** sont des potards absolus : leur position physique correspond
+à une valeur. Quand un potard n'est pas à la valeur de sa carte, la carte
+affiche la valeur en grisé, avec un petit trait là où se trouve le potard.
+Par défaut, les potards utilisent la reprise **Scaled** : la valeur se
+rapproche du potard jusqu'à ce qu'ils se rejoignent. Tu changes ce réglage
+dans [Settings](settings.md) (**KNOBS**).
+
+## Annuler
+
+**SHIFT** + **−** annule, **SHIFT** + **+** rétablit. Perfect'OS garde les
+512 dernières étapes.
+
+Maintiens **SHIFT** + **−** un instant pour ouvrir la liste d'annulation.
+Elle montre les étapes, la plus récente en haut, chacune avec sa piste et
+depuis combien de temps elle date. **NOW** marque où tu en es ; les étapes
+que tu as annulées sont au-dessus, en grisé.
+
+- Tourne l'encodeur, ou appuie sur **−** / **+**, pour choisir une étape.
+  Les étapes au-dessus passent en grisé : elles seront annulées si tu y
+  vas.
+- Enfonce l'encodeur, ou appuie sur **B3** (**UNDO** ou **REDO**, avec le
+  nombre d'étapes), pour revenir en arrière ou en avant, à l'état qui suit
+  cette étape. **START** est l'état d'avant toutes les étapes de la liste.
+- **B1** (**BACK**) ferme la liste sans rien changer. Tout autre bouton la
+  ferme et fait sa propre action.
+
+> **Pour aller plus loin :** une prise d'enregistrement compte pour une
+> étape. Tourner un potard compte pour une étape par commande. Le mute, le
+> solo et le transport (lecture, arrêt...) ne sont pas des étapes
+> d'annulation. Charger ou créer un projet vide l'historique d'annulation.
+
+## Effacer et copier
+
+Les gestes d'effacement avec **ERASE** :
+
+- **ERASE** + pad sur un kit, à l'arrêt : vide le pad.
+- **ERASE** + un pad vide sur un kit, à l'arrêt : comble le trou. Les pads
+  qui suivent descendent d'une place, avec leurs notes, dans sa banque et la
+  suivante.
+- **ERASE** + pad sur un kit, en lecture : maintiens les deux pour effacer
+  les notes de ce pad au passage de la tête de lecture. Les notes hors du
+  temps de maintien restent. Le tout compte pour une seule annulation.
+- **ERASE** + pad sur une piste keygroup, plug-in ou MIDI : efface les notes
+  de cette touche (demande confirmation d'abord).
+- **ERASE** + **CHOP** sur Chop : enlève toutes les coupes, pour que la
+  région redevienne une seule slice (tranche). Une annulation.
+- **ERASE** + **SEQ RECORD** sur un kit : efface toutes les notes du pad
+  sélectionné dans le pattern (demande confirmation d'abord). Avec 16 Levels
+  actif, c'est le pad de 16 Levels : tous les niveaux sont effacés.
+- **ERASE** + potard : remet la valeur à son réglage par défaut.
+- **ERASE** + fader : vide la ligne Motion du fader (demande confirmation
+  d'abord).
+
+> **Pour aller plus loin :** combler un trou décale les pads sur deux
+> banques. Dans la banque A, le pad 1 de B vient sur A16 et les pads de B
+> descendent d'une place, ce qui laisse B16 vide. La banque C ne bouge pas,
+> et un trou dans la banque H ne tire jamais de pad depuis A. Pour enlever
+> un pad et combler le trou, appuie deux fois sur **ERASE** + ce pad : le
+> premier appui affiche `Deleted A05 · again closes gap`, le second indique
+> quels pads ont bougé, par exemple `A06-B01 moved down one`.
+
+**ERASE** pressé seul efface ce que la page a sélectionné :
+
+| Page | ERASE seul |
+| --- | --- |
+| Roll | La note sélectionnée, ou les notes marquées |
+| Step Edit | L'événement sélectionné. En mode STEPS : le pas sous le curseur |
+| Sequences | Le nom et le tempo de la séquence sélectionnée |
+| Patterns | Le pattern (demande confirmation d'abord). Sur les cartes **SEQUENCE** : le nom et le tempo de la séquence |
+| Tracks | La piste (demande confirmation d'abord) |
+| Looper | La boucle sélectionnée (demande confirmation d'abord) |
+| Chaînes d'effets | L'effet sélectionné |
+| Chop | La slice sélectionnée : elle se fond dans celle d'avant (la slice 1 se fond dans la suivante) |
+| Layers | La couche (layer) sélectionnée |
+| Mod | La cible sélectionnée |
+| Project | Le projet sélectionné : appuie deux fois |
+| Song | Le clip sous le curseur |
+| Navigateur de samples, sélecteur de plug-ins | Le fichier ou le dossier sous le curseur, supprimé de la carte (demande confirmation d'abord) |
+
+**SHIFT** + **ERASE** copie. Là où il faut choisir, appuie sur la source,
+puis sur la destination. Appuie sur **ERASE** pour arrêter.
+
+| Où | SHIFT + ERASE copie |
+| --- | --- |
+| **PAD BANK** maintenu, ou Tracks | Des pistes |
+| **SEQ** maintenu, ou Patterns | Les patterns de la piste sélectionnée |
+| Sequences | Une séquence, avec des copies de ses patterns (voir [La page Sequences](sequencing.md)) |
+| Step Edit en mode STEPS | Un pas vers un autre pas |
+| Roll avec des notes marquées | Les notes marquées : enfonce l'encodeur pour les coller au curseur |
+| Roll, Step Edit en mode PLAY, les pages de jeu d'une piste keygroup, plug-in ou MIDI | Les notes d'une touche vers une autre touche |
+| Les pages de jeu d'un kit | Des pads de kit. Pour copier vers un autre kit, maintiens **PAD BANK** et appuie sur le pad de ce kit entre la source et la destination. |
+| Song | Le clip, placé juste après lui-même |
+| Project | Le projet sélectionné |
+| Chaînes d'effets | L'effet sélectionné, placé juste après lui-même |
+| Chop | La slice sélectionnée, sur le prochain pad vide |
+
+Quand une action supprime quelque chose, Perfect'OS demande d'abord. La
+question dit ce qui sera perdu et si l'annulation pourra le récupérer.
+**B1** annule, **B3** confirme. Tu peux aussi tourner l'encodeur pour
+choisir et l'enfoncer.
+
+![Une question avant une perte](../../images/screens/seqclear.png)
+
+## Mute et solo
+
+Le mute coupe une piste ou un pad ; le solo fait l'inverse, tu n'écoutes
+que lui. Rien n'est effacé : tu le remets d'un geste.
+
+Appuie sur **MUTE** pour activer le mode mute. Maintiens **MUTE** pour
+n'être en mode mute que tant que tu le tiens.
+
+- Sur une page de kit, les pads coupent des pads du kit.
+- Sur les autres pages, les pads coupent des pistes.
+- Sur la deuxième rangée du mixer (**PAD BANK**), les pads coupent des
+  sous-mix et des bus.
+- **SHIFT** + pad met en solo.
+- **SHIFT** + **MUTE** réactive tout.
+
+Les pads coupés s'allument en rouge. Les pads en solo s'allument en blanc.
+
+Pendant qu'un pattern joue avec **Mute quantize** activé (Settings >
+**SEQ**), un mute ou un solo attend le prochain pas du **Q** du pattern :
+tes breaks tombent en rythme. Son pad clignote en attendant. Appuie de
+nouveau sur le pad avant pour l'annuler. Avec **Mute quantize** désactivé,
+le mute s'entend tout de suite. Arrêter la lecture applique tout mute
+encore en attente.
+
+Le mute d'une piste est gardé dans la séquence en cours. Lancer une séquence
+remet le mute de chaque piste tel que la séquence l'a gardé, à la mesure
+suivante. Voir [Les séquences](sequencing.md). Le solo et les mutes de pads
+de kit ne sont pas gardés.
+
+Le réglage **Mute** dans [Settings](settings.md) (**SEQ**) décide de ce que
+fait un mute :
+
+- **Audio** : la piste ou le pad se tait tout de suite, comme sur le MPC.
+- **Notes** : la piste ou le pad ne joue plus de nouvelles notes. Ce qui
+  sonne déjà résonne jusqu'au bout.
+
+> **Pour aller plus loin :** en mode **Notes**, une piste MIDI envoie le
+> Note Off de chaque note au moment prévu. Avec **SEQ RECORD** actif, les
+> mutes de pads de kit sont enregistrés dans le pattern. Voir
+> [Le séquençage](sequencing.md) (**Motion**).
+
+## Les lumières des pads
+
+Les pads montrent ce que fait un appui sur la page :
+
+- La couleur d'une piste : les notes ou les pads de la piste. Un pad de kit
+  qui a sa propre couleur s'allume dans cette couleur (voir **COLOUR**).
+- Blanc : le pad sélectionné, ou une fonction du panneau (par exemple
+  pendant que **SHIFT** est maintenu).
+- Rouge : coupé (mute), sur le point d'être effacé, ou en enregistrement.
+- Plus c'est lumineux, plus c'est important : le pad sélectionné, la
+  vélocité d'une note (la force de frappe, de 1 à 127), un pattern en
+  lecture.
+- Un clignotement veut dire que le pad attend la mesure suivante.
+
+Tu peux passer les lumières des pads en blanc ou les éteindre, et régler la
+vitesse à laquelle un pad s'éteint après la fin de son son, dans
+[Settings](settings.md) (**PADS**).
+
+## Le light show
+
+Maintiens **SAMPLE** et appuie sur **MUTE** pour activer ou couper le light
+show. Toutes les lumières du panneau battent au tempo, et un pad que tu
+frappes clignote en blanc. Les pads, les boutons et les pages marchent
+normalement. Pendant le light show, maintiens **SAMPLE** et appuie sur
+**−** / **+** pour choisir son style : **Pulse**, **Sweep**, **Chase**,
+**Ripple** ou **Levels** (les pads affichent le mix comme un vumètre). Le
+light show est éteint au démarrage de Perfect'OS.
+
+---
+
+Précédent : [Si tu viens de l'app d'origine du MPC Sample](coming-from-the-stock-mpc-sample.md) · [Sommaire](../GUIDE.md) · Suivant : [Les pistes](tracks.md)

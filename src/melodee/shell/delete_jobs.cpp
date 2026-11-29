@@ -69,7 +69,7 @@ bool samples_erase(Context& c) {
     if (fs::path(file.path).parent_path().string() == card) { c.notice("Delete: not the card's own folders"); return true; }
     // In Melodee's folder only what is in its Samples folder: the samples are the user's, the rest Melodee's.
     if (within(file.path, (fs::path(card) / "PerfectOS").string()) && (!within(file.path, samples) || file.path == samples)) {
-        c.notice("Delete: not in Melodee's folder");
+        c.notice("Delete: not in the PerfectOS folder");
         return true;
     }
     if (sample_in_use(c, file.path)) { c.notice("In use by this project"); return true; }

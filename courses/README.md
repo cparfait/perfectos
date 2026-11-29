@@ -10,7 +10,7 @@ three levels.
 | The why | `voix` | Two or three sentences the voice says. Explains the MPC word the step uses, once, the first time it appears. |
 | Going further | `plus` | Optional: fine settings, shortcuts, traps. Shown with SHIFT on the step, never spoken. |
 
-MPC words are defined once, in [fr/glossaire.md](fr/glossaire.md); a step names the
+MPC words are defined once, in [docs/fr/glossaire.md](../docs/fr/glossaire.md), shared with the guide; a step names the
 entry it relies on in `termes`, so every lesson explains a word the same way.
 
 ## Files
@@ -18,7 +18,6 @@ entry it relies on in `termes`, so every lesson explains a word the same way.
 - `fr/premier-beat.json`: from an empty project to a recorded, quantized and saved beat.
 - `fr/premiers-samples.json`: load a sample, trim it, chop it, separate it into
   stems, play the parts, and resample.
-- `fr/glossaire.md`: the MPC words, each in two sentences.
 - `make_voice.py`: makes the voice's WAV files from the `voix` texts with Piper.
 
 ## A step

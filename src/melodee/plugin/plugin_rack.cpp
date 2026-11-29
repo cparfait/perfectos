@@ -1810,7 +1810,7 @@ void PluginRack::find_companion(PluginHandle& handle, const PluginFile& file, co
         f.fit = companion_fit(f.manifest, target, why);
         if (f.fit == CompanionFit::Other) continue;
         if (f.fit == CompanionFit::Wrong) { screen_problems[name] = {"not for this " + target.who.name + ": " + why}; continue; }
-        if (stopped.count(name)) { screen_problems[name] = {"stopped earlier; used again once Melodee restarts"}; continue; }
+        if (stopped.count(name)) { screen_problems[name] = {"stopped earlier; used again once Perfect'OS restarts"}; continue; }
         if (!fs::is_regular_file(folder / f.manifest.library, e)) { screen_problems[name] = {"no " + f.manifest.library}; continue; }
         found.push_back(std::move(f));
     }

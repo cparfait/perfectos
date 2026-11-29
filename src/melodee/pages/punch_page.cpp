@@ -34,7 +34,7 @@ namespace {
 using namespace ui;
 
 // ---------- Pad FX ----------
-const char* bank_name(unsigned bank) { static const char* const names[] {"MELODEE 1", "MELODEE 2", "MPC"}; return names[bank % punch_banks]; }
+const char* bank_name(unsigned bank) { static const char* const names[] {"PERFECT 1", "PERFECT 2", "MPC"}; return names[bank % punch_banks]; }
 
 // A punch in the bar drawn (pad-fx C): where it sounds, in the pattern's ticks, and whether the pattern keeps it.
 struct BarPunch { uint32_t tick = 0, length = 0; uint8_t kind = 0; bool kept = false; };

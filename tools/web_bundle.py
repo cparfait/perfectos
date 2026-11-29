@@ -21,6 +21,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+# Perfect'OS serves its French guide (docs/fr: GUIDE.md, QUICKSTART.md, guide/, glossaire.md) when it is there.
+MANUAL = DOCS / "fr" if (DOCS / "fr" / "GUIDE.md").is_file() else DOCS
+FRENCH = MANUAL != DOCS
+L = {  # the pages' own words
+    "quickstart": "Démarrage rapide" if FRENCH else "Quickstart",
+    "quickstart_title": "Du zip à ton premier beat" if FRENCH else "From the zip to a saved beat",
+    "manual": "Manuel" if FRENCH else "Manual",
+    "guide_title": "Guide de Perfect&#39;OS" if FRENCH else "Perfect&#39;OS user guide",
+    "chapter": "Chapitre" if FRENCH else "Chapter",
+    "chapters": "Chapitres" if FRENCH else "Chapters",
+    "previous": "Précédent" if FRENCH else "Previous",
+    "next": "Suivant" if FRENCH else "Next",
+    "on_this_page": "Sur cette page" if FRENCH else "On this page",
+    "files": "Fichiers" if FRENCH else "Files",
+}
 STATIC = ROOT / "src/melodee/web/static"
 REPO = "https://github.com/keremimo/melodee-sample/blob/main/"
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -36,7 +51,9 @@ def slug(text):
 
 def page_of(path):
     """The page a docs file is served as, or None."""
-    rel = path.relative_to(DOCS).as_posix() if path.is_relative_to(DOCS) else None
+    rel = path.relative_to(MANUAL).as_posix() if path.is_relative_to(MANUAL) else None
+    if rel == "glossaire.md":
+        return "/docs/manual/glossaire"
     if rel == "QUICKSTART.md":
         return "/docs/quickstart"
     if rel == "GUIDE.md":
@@ -197,7 +214,7 @@ class Converter:
 
 def nav_lines_out(text):
     """A chapter's "Previous · Contents · Next" lines and the rule before the last: the page draws its own."""
-    lines = [l for l in text.split("\n") if not re.match(r"^(Previous:|Next:|\[Contents\])", l.strip())]
+    lines = [l for l in text.split("\n") if not re.match(r"^(Previous:|Next:|\[Contents\]|Précédent\s?:|Suivant\s?:|\[Sommaire\])", l.strip())]
     while lines and (not lines[-1].strip() or re.match(r"^-{3,}\s*$", lines[-1])):
         lines.pop()
     return "\n".join(lines)
@@ -206,7 +223,7 @@ def nav_lines_out(text):
 def chapters():
     """The guide's chapters in GUIDE.md's order: (slug, title, sections)."""
     out = []
-    for line in (DOCS / "GUIDE.md").read_text().split("\n"):
+    for line in (MANUAL / "GUIDE.md").read_text(encoding="utf-8").split("\n"):
         m = re.match(r"^\d+\. \[([^\]]+)\]\(guide/([\w-]+)\.md\)", line)
         if m:
             out.append([m.group(2), m.group(1), []])
@@ -229,7 +246,7 @@ def shell(title, active, main, description=""):
 
 def toc(headings, here=""):
     items = "".join('<li><a href="%s#%s">%s</a></li>' % (here, a, re.sub(r"<[^>]+>", "", t)) for lvl, t, a in headings if lvl == 2)
-    return '<nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol>%s</ol></nav>' % items
+    return '<nav class="toc" aria-label="%s"><p class="label">%s</p><ol>%s</ol></nav>' % (L["on_this_page"], L["on_this_page"], items)
 
 
 def read_png(path):
@@ -310,51 +327,54 @@ def main():
     out_path = Path(sys.argv[1])
     files, images = {}, set()
 
-    files["/files"] = shell("Files · Perfect'OS", "files", (STATIC / "files.html").read_text())
+    files["/files"] = shell(L["files"] + " · Perfect'OS", "files", (STATIC / "files.html").read_text())
     files["/app.css"] = (STATIC / "app.css").read_text()
     files["/app.js"] = (STATIC / "app.js").read_text()
 
     # Quickstart: one page, its sections at the side.
-    qs = Converter(DOCS / "QUICKSTART.md")
-    body = qs.convert((DOCS / "QUICKSTART.md").read_text())
+    qs = Converter(MANUAL / "QUICKSTART.md")
+    body = qs.convert((MANUAL / "QUICKSTART.md").read_text(encoding="utf-8"))
     body = re.sub(r"^<h1[^>]*>.*?</h1>\n<p>.*?</p>\n<ol>.*?</ol>", "", body, count=1, flags=re.S)  # its own contents list
-    files["/docs/quickstart"] = shell("Quickstart · Perfect'OS", "quickstart",
-        '<div class="doc-layout"><aside>%s</aside><article class="doc"><p class="kicker">Quickstart</p>'
-        '<h1>From the zip to a saved beat</h1>%s</article></div>' % (toc(qs.headings), body))
+    files["/docs/quickstart"] = shell(L["quickstart"] + " · Perfect'OS", "quickstart",
+        '<div class="doc-layout"><aside>%s</aside><article class="doc"><p class="kicker">%s</p>'
+        '<h1>%s</h1>%s</article></div>' % (toc(qs.headings), L["quickstart"], L["quickstart_title"], body))
     images |= qs.images
 
     # The manual: a contents page of chapter cards, then a page per chapter.
     parts = chapters()
-    guide = Converter(DOCS / "GUIDE.md")
-    intro = (DOCS / "GUIDE.md").read_text().split("## Contents")[0]
+    guide = Converter(MANUAL / "GUIDE.md")
+    intro = re.split(r"^## (?:Contents|Sommaire)", (MANUAL / "GUIDE.md").read_text(encoding="utf-8"), maxsplit=1, flags=re.M)[0]
     intro_html = guide.convert("\n".join(l for l in intro.split("\n") if not l.startswith("# ")))
     cards = "".join(
         '<a class="chapter" href="/docs/manual/%s"><span class="num">%02d</span><span class="name">%s</span>'
         '<span class="sections">%s</span></a>' % (s, n + 1, html.escape(t), html.escape(" · ".join(x for x, _ in secs[:4]) + (" …" if len(secs) > 4 else "")))
         for n, (s, t, secs) in enumerate(parts))
-    files["/docs/manual"] = shell("Manual · Perfect'OS", "manual",
-        '<div class="manual-index"><p class="kicker">Manual</p><h1>Perfect&#39;OS user guide</h1><div class="lead">%s</div>'
-        '<div class="chapters">%s</div></div>' % (intro_html, cards))
+    files["/docs/manual"] = shell(L["manual"] + " · Perfect'OS", "manual",
+        '<div class="manual-index"><p class="kicker">%s</p><h1>%s</h1><div class="lead">%s</div>'
+        '<div class="chapters">%s</div></div>' % (L["manual"], L["guide_title"], intro_html, cards))
     for n, (s, title, _) in enumerate(parts):
-        conv = Converter(DOCS / "guide" / (s + ".md"))
-        body = conv.convert(nav_lines_out((DOCS / "guide" / (s + ".md")).read_text()))
+        source = MANUAL / "guide" / (s + ".md")
+        if not source.is_file():  # the glossary sits beside the guide: docs/fr/glossaire.md
+            source = MANUAL / (s + ".md")
+        conv = Converter(source)
+        body = conv.convert(nav_lines_out(source.read_text(encoding="utf-8")))
         body = re.sub(r"^<h1[^>]*>.*?</h1>", "", body, count=1, flags=re.S)
         images |= conv.images
         side = "".join(
             '<li%s><a href="/docs/manual/%s"><span class="num">%02d</span>%s</a>%s</li>' % (
                 ' class="here"' if k == n else "", ps, k + 1, html.escape(pt),
-                toc(conv.headings).replace('<nav class="toc" aria-label="On this page"><p class="label">On this page</p>', '<nav class="toc">') if k == n else "")
+                toc(conv.headings).replace('<nav class="toc" aria-label="%s"><p class="label">%s</p>' % (L["on_this_page"], L["on_this_page"]), '<nav class="toc">') if k == n else "")
             for k, (ps, pt, _) in enumerate(parts))
         prev_next = '<nav class="pager">'
         if n > 0:
-            prev_next += '<a class="prev" href="/docs/manual/%s"><span class="label">Previous</span>%s</a>' % (parts[n - 1][0], html.escape(parts[n - 1][1]))
+            prev_next += '<a class="prev" href="/docs/manual/%s"><span class="label">%s</span>%s</a>' % (parts[n - 1][0], L["previous"], html.escape(parts[n - 1][1]))
         if n + 1 < len(parts):
-            prev_next += '<a class="next" href="/docs/manual/%s"><span class="label">Next</span>%s</a>' % (parts[n + 1][0], html.escape(parts[n + 1][1]))
+            prev_next += '<a class="next" href="/docs/manual/%s"><span class="label">%s</span>%s</a>' % (parts[n + 1][0], L["next"], html.escape(parts[n + 1][1]))
         prev_next += "</nav>"
         files["/docs/manual/" + s] = shell(title + " · Perfect'OS", "manual",
-            '<div class="doc-layout"><aside><details class="chapters-menu" open><summary>Chapters</summary><ol class="chapter-list">%s</ol>'
-            '</details></aside><article class="doc"><p class="kicker">Chapter %d</p><h1>%s</h1>%s%s</article></div>'
-            % (side, n + 1, html.escape(title), body, prev_next))
+            '<div class="doc-layout"><aside><details class="chapters-menu" open><summary>%s</summary><ol class="chapter-list">%s</ol>'
+            '</details></aside><article class="doc"><p class="kicker">%s %d</p><h1>%s</h1>%s%s</article></div>'
+            % (L["chapters"], side, L["chapter"], n + 1, html.escape(title), body, prev_next))
 
     # The device page, with the docs' contents on its Learn cards.
     steps = "".join("<li>%s</li>" % re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", t)) for lvl, t, a in qs.headings if lvl == 2 and re.match(r"\d+\.", t))

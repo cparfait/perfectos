@@ -7,7 +7,7 @@
 
 --check validates every course: the JSON, each step's control against the lesson
 engine's names (src/melodee/shell/lesson.h, base/src/surface/controls.h), and that
-every term a step names is in the language's glossaire.md. It needs nothing else.
+every term a step names is in the language's docs/<language>/glossaire.md. It needs nothing else.
 
 Without --check, each step's `voix` text is spoken by Piper into
 build/voice/<course>/NN.wav, NN the step over the whole course from 01 (Piper's own
@@ -34,7 +34,8 @@ def enum_names(path, enum):
 
 
 def glossary_terms(folder):
-    text = (folder / "glossaire.md").read_text(encoding="utf-8")
+    # One glossary for the guide and the lessons: docs/<language>/glossaire.md (courses/fr -> docs/fr).
+    text = (ROOT / "docs" / folder.name / "glossaire.md").read_text(encoding="utf-8")
     words = re.findall(r"^\*\*([^*]+)\*\*", text, re.M)
     slug = lambda w: re.sub(r"[^a-z0-9]+", "-", w.lower()
                             .translate(str.maketrans("àâäéèêëîïôöùûüç", "aaaeeeeiioouuuc"))).strip("-")
