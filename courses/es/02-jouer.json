@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "Tocar",
+  "minutes": 12,
+  "intro": "Toca un kit, nota la fuerza de tus golpes, cambia de banco y de kit, reparte un sonido con 16 Levels y ajusta la afinación y el volumen de un pad.",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "Los pads",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Un kit es una batería guardada en una caja: un juego de sonidos, uno por pad. Estoy cargando uno de los kits de fábrica de la MPC en la pista 1.",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Toca el pad 1, abajo a la izquierda. Suele ser el bombo, el bum grave. Sube Main Volume si suena muy bajo.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Toca los demás pads uno a uno. El pad 2 suele ser la caja, el golpe seco. Cada pad toca un sonido distinto. Pulsa la rueda para continuar."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Los pads notan tu fuerza, como las teclas de un piano: es la velocidad, de 1 para un toque suave a 127 para un golpe fuerte. Toca el pad 1 muy suave, y luego con firmeza.",
+          "plus": "Si todos los golpes suenan igual de fuertes, puede que Full Level esté activado: Shift y el pad 1 lo activan o lo desactivan.",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "Los bancos",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Mantén Sample. Ves la página Pads: los dieciséis pads del banco, cada uno con su nombre y su forma de onda. La cabecera indica Bank A. Suelta Sample para volver."
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Dieciséis pads no son muchos para un kit de batería. Un kit tiene ciento veintiocho, guardados en ocho bancos de dieciséis, de la A a la H. Pulsa brevemente Pad Bank para pasar al banco B.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Toca el pad 1: en el banco B es otro sonido, o nada si el banco está vacío. Las letras de la A a la H, junto a Main Volume, indican el banco elegido."
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "Para volver al banco A, mantén Shift y pulsa brevemente Pad Bank. Cuidado: mantener Pad Bank elige una pista, y nunca cambia el banco.",
+          "plus": "En las páginas del kit, menos y más también cambian el banco."
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "Cambiar de kit",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Vamos a elegir otro kit de fábrica. Pulsa Sample Select. Se abre el explorador de samples, y la cabecera indica el pad que recibirá un archivo.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B2 THEN B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pulsa B2, el botón del medio encima de la pantalla, hasta ver Internal, los sonidos de fábrica de la MPC. Luego pulsa B3, Preview: cada archivo sonará al llegar a él. Después pulsa la rueda para continuar."
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la rueda para recorrer la lista. Ve a una carpeta y pulsa la rueda para abrirla. Si te equivocas de carpeta, B1 te lleva un nivel arriba."
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "En una carpeta, los kits aparecen primero: una línea con un icono de pads. Gira la rueda hasta un kit y pulsa la rueda. Se abre la ventana Load Kit."
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la rueda hasta Whole Kit y pulsa la rueda: el kit entero sustituye a tus pads, con sus colores. B1, Back, cierra la ventana sin cargar nada."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Vuelve a pulsar Sample Select para cerrar el explorador."
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Toca tu nuevo kit en los pads. ¿Te gustaba más el anterior? Mantén Shift y pulsa menos para deshacer la carga. Pulsa la rueda para continuar."
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "16 Levels toma el último pad que has tocado y lo reparte por los dieciséis pads. Primero, toca el pad 2."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Pulsa brevemente 16 Levels. La cabecera indica Levels: ahora cada pad toca el sonido del pad 2, con una fuerza distinta."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Toca el pad 1 y luego el pad 16. Del pad 1 al pad 16, el mismo sonido suena cada vez más fuerte: una escalera de volumen bajo tus dedos."
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Mantén 16 Levels y gira K1 hasta Tune, luego suelta y toca: cada pad sube un semitono, como un pequeño teclado. Vuelve a ponerlo en Velocity de la misma forma, y luego pulsa la rueda para continuar.",
+          "plus": "Al mantener 16 Levels también aparecen Low y High, en K2 y K3."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Pulsa brevemente 16 Levels para volver al kit normal: cada pad vuelve a tocar su propio sonido."
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "Afinación y volumen",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Vamos a configurar un pad. Toca el pad 1 para seleccionarlo."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Pulsa Sample. Ves la página Trim del pad 1, con su forma de onda.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Pulsa B1, el botón de la izquierda encima de la pantalla. La etiqueta pasa a Tune: K1 ajusta la afinación en semitonos, K2 la afinación fina.",
+          "plus": "En modo Full, fuera de las lecciones, B1 pasa por Layers antes de Tune."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Gira el mando K1 unos pasos hacia la izquierda.",
+          "plus": "Mantén Erase y gira K1: el valor vuelve a su ajuste por defecto."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Toca el pad 1: el bombo suena más grave. Girado hacia la derecha, sonaría más agudo."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Pulsa B3, Mix, el botón de la derecha encima de la pantalla. Esta página ajusta el volumen y el panorama del pad.",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Gira K1, el volumen del pad, y luego toca el pad 1 para oírlo más fuerte o más suave. K3 lo coloca a la izquierda o a la derecha."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Un último atajo: mantén Sample y gira K1 y K2. Ajustan la afinación y el volumen del último pad. Mientras mantienes Sample, tocar un pad lo selecciona sin hacerlo sonar. Pulsa la rueda para terminar."
+        }
+      ]
+    }
+  ]
+}

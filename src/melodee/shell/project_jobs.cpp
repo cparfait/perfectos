@@ -5,6 +5,8 @@
 // project's kit (pads, samples, their effects; no patterns) onto the
 // selected track as one undo; a bank file loads into one bank of it. Push on an MPC kit in the browser
 // asks first (the LOAD KIT sheet): which of its filled banks go into which of the track's banks, or all of it.
+#include <cctype>
+#include <cstdlib>
 #include "melodee/shell/ask.h"
 #include "melodee/shell/card_access.h"
 #include "melodee/shell/context.h"
@@ -35,6 +37,32 @@ void Context::start_new_project(bool kit) {
     if (factory) { open(PageId::Stage); load_kit_file(factory_kit_path, factory_kit_name); return; }
     offer_new_track(*this); // no tracks: the track types on track 1 at once
 }
+
+namespace {
+// Perfect'OS: a kit loaded brings its tempo, so its demo plays at the speed it was made for: the BPM its name states
+// ("Boom Bap 90", "Trap 140 BPM": a number from 60 to 200, the last one), else the tempo its project was saved at.
+int kit_tempo_tenths(const Project& from, const std::string& name) {
+    int found = 0;
+    for (size_t i = 0; i < name.size();) {
+        if (!std::isdigit(static_cast<unsigned char>(name[i]))) { ++i; continue; }
+        size_t j = i;
+        while (j < name.size() && std::isdigit(static_cast<unsigned char>(name[j]))) ++j;
+        const bool alone = (i == 0 || !std::isalpha(static_cast<unsigned char>(name[i - 1]))) && j - i <= 3;
+        const int n = alone ? std::atoi(name.substr(i, j - i).c_str()) : 0;
+        if (n >= 60 && n <= 200) found = n * 10;
+        i = j;
+    }
+    if (found) return found;
+    const int saved = from.seq_tempo ? from.pattern_tempo[0] : from.tempo;
+    return saved >= 300 && saved <= 3000 ? saved : 0;
+}
+void follow_kit_tempo(Context& c, const Project& from, const std::string& name) {
+    const int tenths = kit_tempo_tenths(from, name);
+    if (!tenths || tenths == int(c.tempo_now()) || c.ui.tempo_locked) return;
+    c.set_tempo(tenths);
+    c.notice("Tempo " + std::to_string(tenths / 10) + " BPM, as the kit");
+}
+} // namespace
 
 void Context::load_kit_file(const std::string& path, const std::string& name, bool ask) {
     if (!store) return;
@@ -73,6 +101,7 @@ void Context::load_kit(const Project& from, const std::string& name) {
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
     notice(result.missing ? what + ": " + std::to_string(result.missing) + " pads without a slot" : what);
+    follow_kit_tempo(*this, from, name); // its demo at its own speed
     if (ui.page == PageId::Project) open(PageId::Stage); // the kit's sound (Sample held shows its pads)
 }
 
@@ -108,6 +137,7 @@ void Context::load_kit_banks() {
     edits.push(std::move(edit));
     dirty = true;
     notice(result.missing ? std::to_string(result.missing) + " pads had no slot" : what);
+    follow_kit_tempo(*this, *from, name); // its demo at its own speed
 }
 
 // A bank's card on the LOAD KIT sheet: the kit's next filled bank into it, after the last one none.

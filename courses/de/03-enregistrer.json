@@ -1,0 +1,299 @@
+{
+  "id": "03-enregistrer",
+  "titre": "Aufnehmen",
+  "minutes": 12,
+  "intro": "Du stellst das Tempo ein, nimmst einen Beat in einer Schleife auf, korrigierst ihn, rückst ihn aufs Raster und setzt mit Step Edit Noten einzeln.",
+  "lecons": [
+    {
+      "id": "tempo",
+      "titre": "Tempo und Metronom",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Ich lade ein Drumkit. Stell dir ein Karussell vor, das immer wieder an dir vorbeifährt. Bei jeder Runde legst du etwas darauf, und alles kommt in der nächsten Runde wieder. Der Sequencer der MPC funktioniert so: eine Sequenz spielt in einer Schleife und behält alles, was du spielst.",
+          "termes": [
+            "sequence",
+            "boucle",
+            "kit"
+          ]
+        },
+        {
+          "geste": "HOLD TAP TEMPO",
+          "controle": {
+            "type": "Button",
+            "id": "TapTempo"
+          },
+          "voix": "Um zusammen zu spielen, braucht man eine gemeinsame Geschwindigkeit: das Tempo, gezählt in Schlägen pro Minute. Halte Tap Tempo eine halbe Sekunde, ohne etwas zu drehen. Die Seite Tempo öffnet sich und bleibt offen.",
+          "plus": "Tap Tempo im Rhythmus antippen stellt auch das Tempo ein. Wenn du es hältst und den Drehregler drehst, ändert sich das Tempo in ganzen BPM-Schritten, und die Seite schließt sich beim Loslassen."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Dreh den Regler K1 auf etwa 90. Ein langsames Tempo gibt dir Zeit, deine Schläge gut zu setzen. Schau, wie sich die Zahl auf der Karte K1 ändert.",
+          "plus": "Der Drehregler ändert das Tempo um 0,1 BPM, Minus und Plus um 1 BPM. K3 stellt die Lautstärke des Metronoms ein, B1 halbiert das Tempo und B3 verdoppelt es."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Drück Sample, um zur Seite Stage zurückzukehren, der Hauptseite deiner Spur.",
+          "plus": "Tap Tempo auf der Seite Tempo noch einmal halten schließt sie auch."
+        },
+        {
+          "geste": "CLICK ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Das Metronom tickt auf jedem Schlag, um dich zu führen. Halte Shift und drück Tap Tempo, bis du On auf dem Display liest. Dann drück den Drehregler, um weiterzumachen.",
+          "plus": "Das Metronom wechselt zwischen Off, On und Rec, das es nur während der Aufnahme spielt. Auf der Seite Tempo macht B2, Click, dasselbe."
+        },
+        {
+          "geste": "SEQ + K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0,
+            "avec": "Seq"
+          },
+          "voix": "Die Noten deiner Spur werden in einem Pattern gespeichert. Ein neues Pattern steht auf Free: seine erste Aufnahme legt seine Länge fest. Halte zum Start Seq und dreh K1 auf zwei Takte. Ein Takt dauert vier Schläge.",
+          "termes": [
+            "pattern",
+            "mesure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "In Schleife aufnehmen",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Drück Seq Record. Die Wiedergabe ist gestoppt, also wird die Aufnahme nur scharf geschaltet: die Taste blinkt und wartet.",
+          "plus": "Shift plus Pad 4 schaltet den Vorzähler ein oder aus, und deine Wahl bleibt gespeichert. Läuft die Wiedergabe schon, nimmt Seq Record sofort auf, ohne Vorzähler.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Drück Play. Zuerst hörst du einen Takt Metronom allein. Das ist der Vorzähler, wie ein Schlagzeuger, der eins, zwei, drei, vier zählt.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Warte, bis der Vorzähler zu Ende ist. Schläge, die du während des Vorzählers spielst, werden nicht behalten.",
+          "plus": "Ausnahme: ein Schlag in der allerletzten Sechzehntelnote des Vorzählers wird an den Anfang der Aufnahme gesetzt."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Spiel die Kickdrum auf Pad 1, unten links, auf den Schlägen eins und drei, im Takt des Metronoms."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Lass es laufen. Deine Kick kommt von selbst wieder. Füg die Snare auf Pad 2 hinzu, auf den Schlägen zwei und vier. Jede Runde nimmt obendrauf auf, ohne etwas zu löschen. Das ist Overdub.",
+          "termes": [
+            "overdub"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Füg in der nächsten Runde die Hi-Hat auf Pad 3 hinzu, auf jedem Schlag."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Drück noch einmal Seq Record. Die Aufnahme stoppt, aber die Schleife spielt weiter. Hör dir deinen Beat an."
+        },
+        {
+          "geste": "ERASE + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            3
+          ],
+          "voix": "Ein Hi-Hat-Schlag zu viel? Halte während der Wiedergabe Erase und Pad 3, genau wenn die Schläge vorbeikommen, die du entfernen willst. Die davor und danach bleiben. Dann drück Stop, und drück den Drehregler, um weiterzumachen.",
+          "plus": "Um alle Noten eines Pads zu löschen: schlag darauf, dann Erase plus Seq Record. B3 bestätigt, B1 bricht ab. Shift plus Minus macht die letzte Aktion rückgängig."
+        }
+      ]
+    },
+    {
+      "id": "recaler",
+      "titre": "Quantisieren und Swing",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 10",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            10
+          ],
+          "voix": "Niemand spielt perfekt im Takt. Quantisieren rückt jeden Schlag aufs Raster, wie ein magnetisches Lineal. Rec Quantize macht das während der Aufnahme, und es ist am Anfang eingeschaltet. Shift plus Pad 10 schaltet es ein oder aus. Lass es an, dann drück den Drehregler.",
+          "plus": "Auf der Seite Patterns zeigt die Kopfzeile einen Magneten mit On oder Off. Die Noten rasten auf Q ein, dem Raster des Patterns.",
+          "termes": [
+            "quantification"
+          ]
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Time Correct korrigiert das Timing eines Patterns, das du schon aufgenommen hast. Halte Shift und schlag auf Pad 14. Die Seite Time Correct öffnet sich: K1 stellt das Raster ein, K2 die Stärke, K3 den Swing."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Drück Play, um die Schleife beim Einstellen zu hören."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Dreh K2 in Richtung 100 Prozent. Bei dieser Stärke landen die Noten genau auf dem Raster. Noch hat sich nichts verschoben: Time Correct ändert nur, wie das Pattern spielt.",
+          "plus": "Weiter unten behalten die Noten etwas von deinem Gefühl. Shift plus K1 und Shift plus K2 fügen Humanize hinzu."
+        },
+        {
+          "geste": "COMPARE WITH B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Drück ein paar Mal B3, Quantize, die rechte Taste über dem Display. Du vergleichst dein ursprüngliches Spiel mit dem korrigierten. Hör beim korrigierten Spiel auf, dann drück den Drehregler."
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "Swing verzögert jeden zweiten Schlag, damit der Beat groovt, statt zu marschieren. Dreh K3 in Richtung 60 Prozent. Bei 50 ist er gerade. Darüber swingt er.",
+          "plus": "Swing braucht etwas Stärke: bei 0 Prozent Stärke ist seine Karte ausgegraut.",
+          "termes": [
+            "swing"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Drück B1, Apply, die linke Taste über dem Display. Der Klang ändert sich nicht, aber die Noten sind jetzt wirklich aufs Raster verschoben.",
+          "plus": "Shift plus Minus macht es rückgängig. Shift plus B2, All, wendet dieselben Einstellungen auf die anderen Patterns der Spur an."
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und schlag noch einmal auf Pad 14, um Time Correct zu schließen."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Drück Stop."
+        }
+      ]
+    },
+    {
+      "id": "step-edit",
+      "titre": "Noten einzeln setzen",
+      "etapes": [
+        {
+          "geste": "SHIFT + SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "avec": "Shift"
+          },
+          "voix": "Du musst nicht live spielen. Halte Shift und drück Seq, um Step Edit zu öffnen. Du siehst einen Takt, aufgeteilt in Schritte, mit deinen Noten darauf gestapelt.",
+          "termes": [
+            "step-edit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 5",
+          "controle": {
+            "type": "Pad",
+            "id": 4
+          },
+          "voix": "Schlag auf Pad 5, einen Sound, den du noch nicht benutzt hast. Er steht am Cursor, und ihn wirst du setzen.",
+          "plus": "In diesem Modus geht B2 vorwärts, ohne etwas zu schreiben, und B3 geht zurück und entfernt den Schritt. Der Drehregler bewegt den Cursor."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und drück B1. Oben stehen Steps und der Name des Sounds. Die sechzehn Pads sind jetzt die sechzehn Schritte des Takts, für diesen einen Sound.",
+          "plus": "Halte Sample und schlag auf ein Pad, um einen anderen Sound zu wählen, ohne diesen Modus zu verlassen."
+        },
+        {
+          "geste": "TAP, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tipp auf ein Pad: sein Schritt leuchtet auf dem Display und auf dem Pad. Tipp noch einmal darauf, um ihn zu entfernen. Setz ein paar Schritte, dann drück Play, um sie zu hören, und Stop. Shift plus B1 geht zurück zum normalen Modus, Shift plus Seq verlässt Step Edit. Zum Schluss drück den Drehregler, um abzuschließen.",
+          "plus": "Halte einen Schritt und dreh K1 bis K3, um eine Einstellung nur auf diesem Schritt festzulegen."
+        }
+      ]
+    }
+  ]
+}

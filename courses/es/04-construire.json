@@ -1,0 +1,336 @@
+{
+  "id": "04-construire",
+  "titre": "Construir",
+  "minutes": 14,
+  "intro": "Pondrás tus sonidos en varias pistas, construirás una estrofa y un estribillo, pasarás de uno a otro en directo, silenciarás pistas y harás que dos charles se corten entre sí.",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "Una pista por familia",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Estoy cargando un kit de batería en la pista 1. Piensa en un pequeño grupo: cada músico tiene un instrumento, y eso es una pista. Pones una familia de sonidos en cada pista, para poder ajustar o silenciar cada una sin tocar las demás.",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Primero necesitas un bucle de batería. Haz como en el módulo anterior: Seq Record, luego Play, toca el bombo y la caja, luego Seq Record para dejar de grabar, y Stop. Después pulsa la rueda.",
+          "plus": "Para un bucle de dos compases, mantén Seq y gira K1 antes de grabar.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "Mantén Pad Bank y pulsa el pad 2 para elegir la pista 2. Está vacía, así que la pantalla te ofrece los tipos de pista: Drum, Keygroup, Plugin, MIDI y Audio. El último recuadro, Learn, te devuelve a las lecciones."
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la rueda hasta Drum, una pista de kit para otra familia de sonidos, y luego pulsa la rueda.",
+          "plus": "B1, Cancel, vuelve a la pista no vacía más cercana."
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ahora la pantalla te ofrece las fuentes del kit. Gira la rueda hasta Card, y luego púlsala. Se abre el explorador de samples.",
+          "plus": "Empty crea un kit sin ningún sonido. Input abre la grabación para su primer sample. B1, Back, vuelve a los tipos."
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la rueda para recorrer la lista. Si tu tarjeta está vacía, pulsa B2 para pasar a los sonidos de fábrica. Cuando estés en una carpeta de percusión, pulsa la rueda para abrirla.",
+          "plus": "B1 sube una carpeta. B3 hace sonar cada archivo al pasar por él."
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ve a un sonido de shaker, de pandereta o de conga, mantén Shift y toca un pad: el sonido se carga en el siguiente pad vacío. Carga dos o tres sonidos. Pulsa Sample Select para cerrar el explorador, y luego pulsa la rueda."
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pulsa Play, luego Seq Record, y toca tu percusión encima de la batería. Pulsa Seq Record para parar, y luego Stop. Cada pista ha grabado en su propio patrón. Después pulsa la rueda.",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "Estrofa y estribillo",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Cada músico tiene una carpeta de partituras: cada partitura es un patrón, las notas de una sola pista. La secuencia es la hoja que dice qué patrón suena en cada pista. Pulsa Seq: la página Sequences muestra las dieciséis secuencias, colocadas como los pads.",
+          "plus": "Si se abre otra página de secuencias, vuelve a pulsar Seq para ir a Sequences.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Pulsa B1, el botón de la izquierda encima de la pantalla. Ves la página Patterns de la pista elegida, con Seq 1 en la cabecera. A la derecha, cada pista y el patrón que toca. Las casillas coloreadas contienen notas."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Vuelve a pulsar B1 para volver a Sequences."
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "Mantén Shift y pulsa B2, Capture. La secuencia que elijas a continuación guardará los patrones que suenan ahora.",
+          "plus": "B1, Cancel, abandona antes de que elijas el pad. No se copia ninguna nota, y basta con deshacer una vez."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Toca el pad 1. La casilla de la secuencia 1 se colorea: guarda tu estrofa."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Toca el pad 2. No oyes ningún cambio, y es normal: una secuencia nueva no guarda nada. Pero ahora es la secuencia actual, así que el próximo cambio irá a ella."
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "En esta página, menos y más eligen la pista. Pulsa menos para volver a la pista 1, la batería.",
+          "plus": "En otras páginas, mantener Pad Bank y tocar un pad también elige la pista."
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Vamos a copiar el patrón de batería para el estribillo. Mantén Seq, mantén el pad 1 y pulsa el pad 2. Suéltalo todo. Luego mantén Seq y pulsa el pad 2: la copia empieza a sonar. Después pulsa la rueda.",
+          "plus": "Con Seq mantenido, un pad poco iluminado contiene notas, y un pad brillante es el patrón que suena. Los patrones se comparten entre secuencias: trabajar sobre una copia protege la estrofa."
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Pulsa Sample para volver a Stage, donde los pads tocan la batería. Pulsa Play, luego Seq Record, y añade unos golpes de caja o de crash. Pulsa Seq Record para dejar de grabar, y deja que siga la reproducción. Después pulsa la rueda."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Ese es tu estribillo. La estrofa no ha cambiado, porque has trabajado sobre una copia. Pulsa Seq para volver a la página Sequences.",
+          "plus": "Si se abre Patterns, vuelve a pulsar Seq."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Durante la reproducción, toca el pad 1 para lanzar la estrofa. El pad parpadea, y el cambio llega en el compás siguiente, así sigues a tempo."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Escucha un momento, y luego toca el pad 2: el estribillo vuelve en el compás siguiente. Estás pasando de una parte a otra en directo.",
+          "plus": "Desde cualquier otra página, mantener Seq y Shift y tocar un pad también lanza una secuencia."
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "Silencio y solo",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Abre el mezclador: mantén Pad FX y pulsa Knob FX. En el mezclador, los pads representan las pistas.",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Pulsa Mute. Silenciar una pista es como un músico que apoya las manos en las rodillas: se calla sin borrarse.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Toca el pad 2. Se pone en rojo y ya no oyes la percusión. En modo mute, tocar un pad silencia o reactiva su pista.",
+          "plus": "Si Mute quantize está activado en los ajustes, el silencio espera al siguiente paso de la rejilla, y el pad parpadea."
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "Mantén Shift y toca el pad 1. Se pone en blanco: es el solo, y solo oyes la batería."
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "Mantén Shift y pulsa Mute: todas las pistas vuelven a la vez, sin solo."
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Vuelve a pulsar Mute para salir del modo mute. Los pads vuelven a tocar con normalidad."
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "El charles que se corta",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Cuando el batería cierra el charles, el platillo abierto se para en seco. Eso lo imitamos con un grupo de mute. Pulsa Sample para volver a la página Stage de la pista 1.",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Toca el pad 3, el charles cerrado. Ahora Stage muestra las páginas de este pad."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Pulsa B2, el botón del medio encima de la pantalla, para abrir la página Play. Ahí, K1 ajusta Mono o Poly, y K2 ajusta el grupo de mute."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Gira K2 hasta el grupo 1. El grupo 0 significa sin grupo.",
+          "plus": "El grupo de mute corta los demás pads del mismo grupo, nunca el propio pad."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ahora toca el pad de tu charles abierto, o de un platillo largo, y ponlo también en el grupo 1, con K2. Toca el charles abierto y enseguida el cerrado: el abierto se para en seco. Pulsa la rueda para terminar.",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

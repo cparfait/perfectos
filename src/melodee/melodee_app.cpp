@@ -18,6 +18,7 @@
 #include <unistd.h>
 #include <algorithm>
 #include <cctype>
+#include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <cstdio>
@@ -532,6 +533,23 @@ void MelodeeApp::draw(juce::Graphics& g) {
     page_spec(frame->ui.page).draw(p, *frame);
     draw_overlays(p, *frame);
     boot.draw(g, now); // its fade out, over the app; nothing once it has ended
+    // Perfect'OS: the web page's screen (web/web_app.h /screen), drawn again into a picture of its own about six
+    // times a second, only while a page looks.
+    const int64_t steady = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+    if (web.screen_wanted(steady) && steady - web_screen_at >= 160) {
+        web_screen_at = steady;
+        juce::Image picture(juce::Image::RGB, 320, 240, true);
+        {
+            juce::Graphics shot(picture);
+            ui::Paint q(shot);
+            shot.fillAll(ui::colour::bg);
+            page_spec(frame->ui.page).draw(q, *frame);
+            draw_overlays(q, *frame);
+        }
+        juce::MemoryOutputStream png;
+        if (juce::PNGImageFormat().writeImageToStream(picture, png))
+            web.put_screen(std::string(static_cast<const char*>(png.getData()), png.getDataSize()));
+    }
 }
 
 // The speaker plays while neither headphones nor line out is plugged in (and

@@ -1,0 +1,267 @@
+{
+  "id": "06-stems",
+  "titre": "Stems",
+  "minutes": 15,
+  "intro": "Separerai un loop in batteria, basso, musica e voce, suonerai e silenzierai queste parti, poi congelerai il suono di un pad con i suoi effetti.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Caricare un loop",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Immagina una torta appena uscita dal forno: è tutto mescolato. Un loop preso da un disco è uguale. La funzione Stems lo smonta e ti restituisce i suoi ingredienti: batteria, basso, musica e voce. Succede tutto sul campionatore, senza computer. Iniziamo caricando un loop.",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Colpisci il pad 13, in alto a sinistra. È lì che andrà il loop."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Premi Sample Select. Si apre il browser dei file, e l'intestazione mostra il pad che riceverà il file.",
+          "plus": "B2 passa dalla scheda SD ai suoni di fabbrica dell'MPC. B3 attiva l'anteprima: ogni file suona quando ci arrivi sopra.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. ha messo un loop di prova sulla tua scheda, in Samples: batteria, basso, accordi e una voce, tutto mescolato. Gira la manopola fino al file Lesson Stems Loop. Se sei dentro una cartella, B1 risale. Quando è selezionato, premi la manopola."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Premi la manopola per caricare il loop sul pad 13. Colpisci il pad: lo senti."
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "Separare il loop",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Premi B1, il tasto di sinistra sopra lo schermo. Si apre la pagina Trim, con la forma d'onda del tuo loop.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "Tieni premuto Shift e premi B3, il tasto di destra. La finestra Stems mostra quattro caselle, Drums, Bass, Music e Vocals, con il pad vuoto dove andrà ogni parte, e quanto tempo ci vorrà.",
+          "plus": "B2, Best, è attivo all'inizio: separazione fino a 16 kilohertz in due passaggi. Disattivato, è circa tre volte più veloce ma limitato a 11 kilohertz. Serve un campione di almeno un secondo e quattro pad vuoti."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Ricorda i numeri dei pad indicati, poi premi B3, Separate. Il lavoro gira in sottofondo. Conta meno di un minuto per un loop di circa quindici secondi.",
+          "plus": "Per fermarti a metà, torna alla finestra Stems e premi B1, Cancel."
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "Attendi un momento. Il campionatore sta facendo girare una piccola rete neurale, senza internet. Nel frattempo puoi continuare a suonare."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "È pronto. Le quattro parti sono sui pad vuoti dopo il tuo loop, spesso nel banco successivo. Premi il tasto più per cambiare banco, e meno per tornare indietro. Colpiscili uno per uno: batteria, basso, musica, poi voce. Premi la manopola per continuare.",
+          "plus": "Ogni stem suona come il pad originale: stesso inizio, stessa fine, stessa accordatura. I file sono conservati in PerfectOS, Samples, Stems.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ora colpisci i quattro pad tutti insieme. Senti il tuo loop originale, ricomposto. Tenuti separati, ti permettono di tenere la voce senza la batteria, o la batteria da sola per tagliarla. Premi la manopola per continuare.",
+          "plus": "Un solo Shift più meno, annulla, toglie tutti e quattro i pad in una volta."
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "Mute e solo",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Premi Mute. Ora colpire un pad lo silenzia o lo riattiva, invece di suonarlo. Niente viene cancellato.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Colpisci il pad della voce. Si accende di rosso: è silenziato. Poi tieni premuto Shift e colpisci il pad del basso. È il solo: senti solo il basso. Premi la manopola per continuare."
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tieni premuto Shift e premi Mute per riattivare tutto, poi premi Mute per uscire dalla modalità mute. Poi colpisci il pad della batteria per selezionarlo, e premi la manopola."
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "Congelare un pad",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Seconda idea: invece di separare, congeliamo. Quando un pad suona come ti piace, con i suoi effetti, puoi trasformarlo in un nuovo campione, come la foto di un piatto ben presentato. Per un solo pad, si chiama Flatten. Premi la manopola per continuare.",
+          "plus": "Congelare libera slot di effetti e potenza di calcolo, e ti permette di rielaborare un suono trasformato come un campione nuovo di zecca.",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "Tieni premuto Shift e premi Knob FX. Vedi una catena di effetti, una fila di slot dove il suono passa da un effetto al successivo.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Premi B3 finché l'intestazione indica il tuo pad, per esempio PAD B01. È la catena propria del pad, con quattro slot. Poi gira la manopola fino al più e premila.",
+          "plus": "B3 passa da una catena all'altra: la traccia, un bus, il master, poi l'ultimo pad che hai colpito."
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Il selettore di effetti è aperto. Gli effetti sono divisi in famiglie. Gira la manopola fino a Dirt, la famiglia che sporca il suono, e premila."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la manopola fino a Drive e premila. Colpisci il pad: ora il suo suono è distorto."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Gira il potenziometro K1, sotto lo schermo, per regolare l'effetto. Colpisci il pad per ascoltare.",
+          "plus": "K2 e K3 regolano gli altri valori dell'effetto."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Tieni premuto Shift e premi B1, Flatten. Il campionatore suona il pad una volta e registra il suono, effetto compreso, come un nuovo campione su quello stesso pad. La catena viene svuotata.",
+          "plus": "Il suono congelato è conservato in Samples, Flattened. Il volume, la panoramica e le mandate del pad non cambiano."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Colpisci il pad. È lo stesso suono, ma l'effetto ora è incorporato. Se il risultato non ti piace, tieni premuto Shift e premi meno per annullare. Premi la manopola per continuare."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "Ricampionare",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            11
+          ],
+          "voix": "Un ultimo strumento, il ricampionamento: registrare quello che suona il campionatore per trasformarlo in un campione. Nel tuo progetto, tieni premuto Shift, colpisci il pad 11, poi un pad vuoto. Tutto il tuo pattern finisce su quel pad, pronto da tagliare con Chop. Premi la manopola per finire.",
+          "plus": "Resample prende il pattern selezionato con tutte le tracce che stanno suonando. Nella pagina Song, registra tutto il brano.",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -48,10 +48,13 @@ void voice_play(Context& c) {
     voice_stop(c);
     const char* folder = c.ui.lesson ? lesson_voice_folder(c.ui.lesson - 1u) : nullptr;
     if (!folder || voice_root().empty() || !c.library || !lesson_step(c.ui)) return;
+    // lessons/<language>/<course>/NN.ogg (a release: Ogg, a tenth of the size), else NN.wav (courses/make_voice.py)
     char name[8];
-    std::snprintf(name, sizeof(name), "%02u.wav", unsigned(c.ui.lesson_step) + 1u);
-    const std::string path = voice_root() + "/" + (c.ui.settings.language == 1 ? "fr" : "en") + "/" + folder + "/" + name;
+    std::snprintf(name, sizeof(name), "%02u", unsigned(c.ui.lesson_step) + 1u);
+    const std::string stem = voice_root() + "/" + language_codes[c.ui.settings.language % language_count] + "/" + folder + "/" + name;
     std::error_code error;
+    std::string path = stem + ".ogg";
+    if (!std::filesystem::is_regular_file(path, error)) path = stem + ".wav";
     if (!std::filesystem::is_regular_file(path, error)) return;
     c.lesson_voice = path;
     c.library->preview(path);

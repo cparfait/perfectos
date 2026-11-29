@@ -145,5 +145,6 @@ private:
     std::string web_card;                      // service thread: the card's top folder while home
     uint32_t web_card_at = 0, web_tried_at = 0; // ms: the card last looked up, the port last tried
     bool web_running = false;
+    int64_t web_screen_at = 0; // screen thread: the web page's screen last drawn (ms)
     melodee::web::WebApp web;                  // last: its thread stops first
 };

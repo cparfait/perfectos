@@ -19,23 +19,18 @@ import sys
 import zlib
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from web_words import TABS, from_english  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 # Perfect'OS serves its French guide (docs/fr: GUIDE.md, QUICKSTART.md, guide/, glossaire.md) when it is there.
 MANUAL = DOCS / "fr" if (DOCS / "fr" / "GUIDE.md").is_file() else DOCS
 FRENCH = MANUAL != DOCS
-L = {  # the pages' own words
-    "quickstart": "Démarrage rapide" if FRENCH else "Quickstart",
-    "quickstart_title": "Du zip à ton premier beat" if FRENCH else "From the zip to a saved beat",
-    "manual": "Manuel" if FRENCH else "Manual",
-    "guide_title": "Guide de Perfect&#39;OS" if FRENCH else "Perfect&#39;OS user guide",
-    "chapter": "Chapitre" if FRENCH else "Chapter",
-    "chapters": "Chapitres" if FRENCH else "Chapters",
-    "previous": "Précédent" if FRENCH else "Previous",
-    "next": "Suivant" if FRENCH else "Next",
-    "on_this_page": "Sur cette page" if FRENCH else "On this page",
-    "files": "Fichiers" if FRENCH else "Files",
-}
+L_FR = {'quickstart': 'Démarrage rapide', 'quickstart_title': 'Du zip à ton premier beat', 'manual': 'Manuel', 'guide_title': 'Guide de Perfect&#39;OS', 'chapter': 'Chapitre', 'chapters': 'Chapitres', 'previous': 'Précédent', 'next': 'Suivant', 'on_this_page': 'Sur cette page', 'files': 'Fichiers'}
+L_EN = {'quickstart': 'Quickstart', 'quickstart_title': 'From the zip to a saved beat', 'manual': 'Manual', 'guide_title': 'Perfect&#39;OS user guide', 'chapter': 'Chapter', 'chapters': 'Chapters', 'previous': 'Previous', 'next': 'Next', 'on_this_page': 'On this page', 'files': 'Files'}
+L = L_FR if FRENCH else L_EN  # the pages' own words, in the language being built
+LANG = "fr" if FRENCH else "en"
 STATIC = ROOT / "src/melodee/web/static"
 REPO = "https://github.com/keremimo/melodee-sample/blob/main/"
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -238,9 +233,37 @@ def chapters():
     return out
 
 
+ENGLISH_WORDS = [  # the device and files pages (static/*.html) are written in French; their English pages
+    ("Carte SD", "SD card"), ("Écran du MPC", "MPC screen"), (">en direct<", ">live<"), ("L'écran du MPC, en direct", "The MPC's screen, live"),
+    ("Mise à jour", "Update"), ("Zip de version", "Release .zip"), ("Dépose ici ou choisis", "Drop here or choose"),
+    (">Envoyer<", ">Send<"), (">Envoi<", ">Send<"), ("Installer sur le MPC", "Install on MPC"), (">Sauvegarde<", ">Save<"),
+    (">Vérification<", ">Check<"), (">Copie<", ">Copy<"), (">Redémarrage<", ">Restart<"), (">Installer<", ">Install<"),
+    (">Installés<", ">Installed<"), ("Premiers pas", "First steps"), ("Apprendre pas à pas", "Learn step by step"),
+    ("<li>La machine</li><li>Jouer et enregistrer</li><li>Sampler, chop et stems</li><li>Mixer et faire un morceau</li>",
+     "<li>The machine</li><li>Play and record</li><li>Sample, chop and stems</li><li>Mix and make a song</li>"),
+    ("Démarrage rapide", "Quickstart"), ("Du zip à ton premier beat", "From the zip to a saved beat"), (">Manuel<", ">Manual<"),
+    ("chapitres", "chapters"), ("Lecture seule", "Read-only"), ("        Dossier\n", "        Folder\n"),
+    ("        Envoyer\n", "        Upload\n"), ("Dépose ici pour envoyer", "Drop to upload here"),
+]
+
+
+def to_english(page):
+    for fr, en in ENGLISH_WORDS:
+        page = page.replace(fr, en)
+    return page
+
+
 def shell(title, active, main, description=""):
     page = (STATIC / "shell.html").read_text()
     current = {k: ' aria-current="page"' if k == active else "" for k in ("device", "files", "onboarding", "quickstart", "manual")}
+    if LANG == "fr":
+        page = page.replace('<html lang="en">', '<html lang="fr">')
+    else:  # the other languages' pages: their tabs, under /<language>; the manual is French and English (docs/)
+        for key, word in zip(("device", "files", "onboarding", "quickstart", "manual"), TABS[LANG]):
+            page = re.sub(r"(\{\{%s\}\}>)[^<]+(</a>)" % key, lambda m, word=word: m.group(1) + word + m.group(2), page)
+        page = page.replace('href="/"', 'href="/%s"' % LANG).replace('href="/files"', 'href="/%s/files"' % LANG)
+        page = page.replace('href="/docs/', 'href="/en/docs/').replace('href="/en/docs/premiers-pas"', 'href="/en/docs/quickstart"')
+        page = page.replace('<html lang="en">', '<html lang="%s">' % LANG)
     return (page.replace("{{title}}", html.escape(title))
                 .replace("{{device}}", current["device"])
                 .replace("{{files}}", current["files"])
@@ -329,14 +352,7 @@ def logo(scale_to):
     return write_png(len(cut[0]) * scale_to, len(cut) * scale_to, big, plte, trns), (len(cut[0]), len(cut))
 
 
-def main():
-    out_path = Path(sys.argv[1])
-    files, images = {}, set()
-
-    files["/files"] = shell(L["files"] + " · Perfect'OS", "files", (STATIC / "files.html").read_text())
-    files["/app.css"] = (STATIC / "app.css").read_text()
-    files["/app.js"] = (STATIC / "app.js").read_text()
-
+def build_docs(files, images):
     # Quickstart: one page, its sections at the side.
     qs = Converter(MANUAL / "QUICKSTART.md")
     body = qs.convert((MANUAL / "QUICKSTART.md").read_text(encoding="utf-8"))
@@ -406,12 +422,48 @@ def main():
                 '<div class="doc-layout"><aside>%s</aside><article class="doc"><p class="kicker">Premiers pas · module %d sur %d</p>%s%s</article></div>'
                 % (toc(conv.headings), n, len(modules) - 1, body, pager))
 
+    return qs, parts
+
+
+def main():
+    global MANUAL, L, LANG
+    out_path = Path(sys.argv[1])
+    files, images = {}, set()
+
+    files["/files"] = shell(L["files"] + " · Perfect'OS", "files", (STATIC / "files.html").read_text())
+    files["/app.css"] = (STATIC / "app.css").read_text()
+    files["/app.js"] = (STATIC / "app.js").read_text()
+
+    qs, parts = build_docs(files, images)
+
     # The device page, with the docs' contents on its Learn cards.
     steps = "".join("<li>%s</li>" % re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", t)) for lvl, t, a in qs.headings if lvl == 2 and re.match(r"\d+\.", t))
     names = "".join("<li>%s</li>" % html.escape(t) for _, t, _ in parts)
     files["/"] = shell("Perfect'OS", "device", (STATIC / "device.html").read_text()
                        .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                        .replace("{{chapter_count}}", str(len(parts))))
+
+    # Perfect'OS: the same pages in English, under /en (the English guide in docs/), FR | EN at the top switches.
+    if FRENCH:
+        MANUAL, L, LANG = DOCS, L_EN, "en"
+        english = {}
+        qs_en, parts_en = build_docs(english, images)
+        steps = "".join("<li>%s</li>" % re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", t)) for lvl, t, a in qs_en.headings if lvl == 2 and re.match(r"\d+\.", t))
+        names = "".join("<li>%s</li>" % html.escape(t) for _, t, _ in parts_en)
+        english["/"] = shell("Perfect'OS", "device", to_english((STATIC / "device.html").read_text())
+                             .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
+                             .replace("{{chapter_count}}", str(len(parts_en))))
+        english["/files"] = shell("Files · Perfect'OS", "files", to_english((STATIC / "files.html").read_text()))
+        for path, page in english.items():
+            page = page.replace('href="/docs/', 'href="/en/docs/').replace('href="/en/docs/premiers-pas', 'href="/en/docs/quickstart')
+            files["/en" + (path if path != "/" else "")] = page
+        # German, Italian, Spanish: the device and files pages in their words, the manual the English one.
+        for language in ("de", "it", "es"):
+            LANG = language
+            files["/" + language] = shell("Perfect'OS", "device", from_english(to_english((STATIC / "device.html").read_text())
+                                          .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
+                                          .replace("{{chapter_count}}", str(len(parts_en))), language))
+            files["/" + language + "/files"] = shell("Perfect'OS", "files", from_english(to_english((STATIC / "files.html").read_text()), language))
 
     # The wordmark at 4 screen pixels to each of its own: shown at 1 CSS pixel to each (34 px high), it lands on whole
     # device pixels at 1x, 2x and 4x, and image-rendering: pixelated keeps every block square at 3x.

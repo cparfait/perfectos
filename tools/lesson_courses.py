@@ -16,7 +16,9 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSES = sorted((ROOT / "courses/fr").glob("*.json"))
-ENGLISH = ROOT / "courses/en"  # the same courses in English: the same steps, other words (titles and voice)
+LANGUAGES = ["en", "fr", "de", "it", "es"]  # Settings::language's order (shell/settings.h language_codes)
+# courses/<language>: the same courses in other words (titles and voice), the same steps as courses/fr; a language
+# without a course yet shows its English title.
 OUT = ROOT / "src/melodee/shell/lesson_courses.h"
 ORDER = []  # the order on LEARN: by id (00-bienvenue, 01-la-machine ...)
 STATES = {"libre": "Free", "explication": "Talk", "slices>=4": "Slices", "stems_done": "Stems"}
@@ -63,13 +65,19 @@ def step_code(step):
 
 def main():
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in COURSES]
-    english = {}
+    same = lambda c: [(s["geste"], s["controle"], s.get("pads")) for l in c["lecons"] for s in l["etapes"]]
+    titles = {language: {} for language in LANGUAGES}
     for course in courses:
-        other = json.loads((ENGLISH / f"{course['id']}.json").read_text(encoding="utf-8"))
-        same = lambda c: [(s["geste"], s["controle"]) for l in c["lecons"] for s in l["etapes"]]
-        if other["id"] != course["id"] or same(other) != same(course):
-            raise SystemExit(f"courses/en/{course['id']}.json: its steps must be the French ones")
-        english[course["id"]] = other
+        titles["fr"][course["id"]] = course["titre"]
+        for language in LANGUAGES:
+            path = ROOT / "courses" / language / f"{course['id']}.json"
+            if language == "fr" or not path.is_file():
+                continue
+            other = json.loads(path.read_text(encoding="utf-8"))
+            if other["id"] != course["id"] or same(other) != same(course):
+                raise SystemExit(f"courses/{language}/{course['id']}.json: its steps must be the French ones")
+            titles[language][course["id"]] = other["titre"]
+    english = {cid: {"titre": title} for cid, title in titles["en"].items()}
     courses.sort(key=lambda c: (ORDER.index(c["id"]) if c["id"] in ORDER else len(ORDER), c["id"]))
     lines = ["// SPDX-License-Identifier: AGPL-3.0-only",
              "// Perfect'OS's courses (courses/fr/*.json) as lessons of shell/lesson.h.",
@@ -105,12 +113,13 @@ def main():
               "    return courses[n % course_count];",
               "}",
               "",
-              "// A course's title on LEARN in the lessons' language (Settings::language: 0 English, 1 French), UTF-8.",
+              "// A course's title on LEARN in the lessons' language (Settings::language: en, fr, de, it, es), UTF-8.",
               "inline const char* course_title(unsigned n, unsigned language) {",
-              "    static const char* const titles[2][course_count] {",
-              "        {" + ", ".join(c_utf8(english[c["id"]]["titre"]) for c in courses) + "},",
-              "        {" + ", ".join(c_utf8(c["titre"]) for c in courses) + "}};",
-              "    return titles[language == 1][n % course_count];",
+              "    static const char* const titles[%d][course_count] {" % len(LANGUAGES)]
+    for language in LANGUAGES:
+        lines.append("        {" + ", ".join(c_utf8(titles[language].get(c["id"], titles["en"][c["id"]])) for c in courses) + "},")
+    lines += ["    };",
+              "    return titles[language %% %d][n %% course_count];" % len(LANGUAGES),
               "}",
               "",
               "// The folder of the course's voice: autorun/perfectos/lessons/<en|fr>/<this>/<step>.wav.",

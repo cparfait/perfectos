@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "La macchina",
+  "minutes": 12,
+  "intro": "Fai il giro dei comandi dell'MPC Sample: le pagine, da B1 a B3 sopra lo schermo, da K1 a K3 sotto, Shift, il Menu e l'annullamento.",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "Il giro dei comandi",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Facciamo un giro del campionatore. Pensa al cruscotto di un'auto: tanti comandi, ma ne usi solo pochi alla volta, e ognuno ha il suo posto. Carico un kit così possiamo suonare.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Al centro ci sono i sedici pad, per suonare. Colpisci il pad 1, in basso a sinistra.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "A sinistra dello schermo c'è il grande potenziometro Main Volume. A sinistra dei pad c'è il cursore verticale, il fader, con il tasto Shift appena sopra. A destra dei pad c'è la grande rotella, la manopola: gira, e si preme. Premi la manopola per continuare."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "In basso a destra ci sono i tasti di trasporto. Il triangolo è Play, per avviare la riproduzione. Il quadrato è Stop. Seq Record è appena sopra Play. Premi Stop, il quadrato."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Individua anche Sample, Seq, Pad Bank, Erase, e i tasti meno e più. Non serve ricordare tutto: li vedremo uno alla volta. Premi la manopola per continuare."
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "Lo schermo e le pagine",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Lo schermo mostra una pagina, come una carta posata davanti a te. In alto, tre etichette vanno con i tasti B1, B2 e B3, appena sopra lo schermo. In basso, tre riquadri vanno con i potenziometri K1, K2 e K3, appena sotto. Premi la manopola per continuare."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "La regola è semplice. Quello che leggi in alto, lo scegli con i tasti da B1 a B3. Quello che leggi in basso, lo regoli con i potenziometri da K1 a K3. Sei su Stage, la pagina del suono, con Trim, Play e Mix in alto. Premi la manopola per continuare."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Premi B2, il tasto centrale sopra lo schermo. La pagina cambia: l'etichetta sottolineata in alto indica la pagina aperta."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Premi B3, il tasto di destra. Ancora un'altra pagina. Dei puntini sotto un'etichetta vogliono dire che il tasto ha più pagine: premerlo di nuovo passa alla successiva."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Premi B1, il tasto di sinistra, per tornare alla prima pagina, Trim."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Gira piano il potenziometro K1, sotto lo schermo a sinistra. Il valore nel riquadro di sinistra cambia.",
+          "plus": "Un valore grigio con una lineetta vuol dire che il potenziometro non era nella stessa posizione del valore: continua a girare, e il valore lo raggiunge."
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shift e annullare",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "Alcuni tasti hanno una seconda funzione, scritta in piccolo. La ottieni tenendo premuto Shift, come il tasto delle maiuscole su una tastiera. Tieni premuto Shift e premi meno: annulli quello che hai appena fatto, e il valore torna indietro."
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Tieni premuto Shift e premi più: la modifica ritorna. Perfect O.S. conserva gli ultimi cinquecentododici passaggi del tuo lavoro, quindi niente panico se sbagli.",
+          "plus": "Tenere premuti per un momento Shift più meno mostra la lista degli annullamenti; B1, Back, la chiude."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift funziona anche con i pad. Tieni premuto Shift e colpisci il pad 8: si apre la pagina delle impostazioni, con il riquadro Features in basso."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features sceglie tra Basic, le pagine dell'app originale, e Full, che mostra tutto. Una lezione mostra sempre Basic, quindi per ora lascialo stare. Tieni premuto Shift e colpisci di nuovo il pad 8 per chiudere le impostazioni.",
+          "plus": "Fuori dalle lezioni, resta su Full per seguire il corso: cambiare non cancella niente. Altrove, Shift più una pressione sulla manopola torna indietro di una pagina."
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Altri tasti cambiano quello che fanno i pad finché li tieni premuti. Tieni premuto Pad Bank: in alto, Tracks, Move e Copy. Finché lo tieni, i pad scelgono una traccia. Rilascialo, e la pagina ritorna.",
+          "plus": "Una pressione breve su Pad Bank cambia il banco; tenuto premuto, sceglie una traccia.",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "Il Menu e l'uscita",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Il Menu ti porta ovunque. Tieni premuta la manopola per un momento: si apre sopra la pagina, con Back, Here e Go in alto. Durante una lezione, lì dentro funzionano solo B1 e il pad 16. Premi B1 per chiuderlo, poi premi la manopola per continuare."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "Fuori dalle lezioni, B3, Go, mostra sedici posti disposti come i pad. Pad 1, Stage. Pad 14, Project. Pad 15, Settings. Pad 16, Learn, per le lezioni. La riga in basso ti ricorda la scorciatoia di ogni posto. Premi la manopola per continuare.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Non trovi più la strada tra le pagine? Sample ti riporta sempre su Stage, la pagina del suono. Premi Sample."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Un ultimo comando: Power. Una pressione breve apre la schermata di uscita: B1 per restare, B2 per spegnere, B3 per salvare il progetto e tornare all'app originale. Non provarlo durante la lezione. Premi la manopola per finire.",
+          "plus": "Dopo MPC App, spegni e riaccendi l'MPC per tornare a Perfect'OS; con il firmware 1.4, rispondi Yes alla domanda all'avvio. Riapre il tuo progetto."
+        }
+      ]
+    }
+  ]
+}

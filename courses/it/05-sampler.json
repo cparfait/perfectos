@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "Campionare",
+  "minutes": 15,
+  "intro": "Caricherai un loop, terrai la parte buona, registrerai il tuo suono, taglierai il loop a fette e le trasformerai in un nuovo ritmo.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Caricare un campione",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Carico un kit. Immagina un registratore a nastro con un paio di forbici: registri un suono, tagli il nastro a pezzi, e ogni pezzo risuona sotto un tasto. È il campionamento, il cuore dell'MPC. Il suono catturato si chiama campione, in inglese sample.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Colpisci il pad 13, in alto a sinistra: è quello che riceverà il loop. Il browser carica sempre sull'ultimo pad che hai colpito."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Premi Sample Select. Si apre il browser dei campioni, e l'intestazione mostra il pad che riceverà il file."
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B3, Preview, suona ogni file quando ci arrivi sopra. B2 passa dalla tua scheda ai suoni di fabbrica. Gira la manopola per sfogliare, e B1 risale di una cartella. Premi la manopola per continuare.",
+          "plus": "Il fader regola il volume dell'anteprima. I tuoi file è meglio tenerli in PerfectOS, Samples, sulla scheda."
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. ha messo un loop di batteria sulla tua scheda, in Samples. Gira la manopola fino al file Lesson Drum Loop. Se sei dentro una cartella, B1 risale. Quando è selezionato, premi la manopola."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Premi la manopola per caricare il loop sul pad 13."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Premi di nuovo Sample Select per chiudere il browser.",
+          "plus": "Nel browser, Shift più un pad da 1 a 15 carica il file sul prossimo pad vuoto. Shift più pad 16 apre sempre la pagina Project."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "Tenere la parte buona",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Trim regola l'inizio e la fine del campione, per togliere un silenzio o tenere un solo colpo. Premi B1, il tasto di sinistra sopra lo schermo. La pagina Trim mostra la forma d'onda.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "Gira il potenziometro K1 per spostare l'inizio più avanti. Poi colpisci il pad 13 per sentire solo la parte che hai tenuto.",
+          "plus": "Subito dopo K1 o K2, la manopola sposta il punto in modo molto preciso. Shift più K1 o K2 fa lo zoom su quel punto."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Gira K2 per anticipare la fine. Colpisci il pad dopo ogni modifica."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Registrare il tuo suono",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "Puoi anche catturare il tuo suono. Premi Sample Record. Si apre la pagina Record: K1 sceglie la sorgente, K2 la durata, K3 la soglia di partenza.",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Premi B2, Input, il tasto centrale sopra lo schermo. Si apre la pagina Input Config: sceglie da dove arriva il suono."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Gira K1 fino a Mic, il microfono integrato, o fino a Rear se c'è una sorgente collegata dietro. Con il microfono, è meglio collegare le cuffie: l'altoparlante tace mentre ascolti il microfono.",
+          "plus": "Shift più K3 regola il guadagno. B1, Monitor, regola come senti l'ingresso: Off, Auto o On."
+        },
+        {
+          "geste": "SHIFT + PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tieni premuto Shift e premi la manopola per tornare indietro di una pagina, a Record."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Gira K2 fino a Free: la ripresa dura quanto serve, e si ferma anche da sola dopo un momento di silenzio."
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "Colpisci il pad 14 per avviare la ripresa su questo pad, poi fai il tuo suono: batti le mani, tamburella su un tavolo, o di' ciak. La registrazione parte quando il suono supera la soglia.",
+          "plus": "Non parte niente? Abbassa K3 su Record, o alza il guadagno su Input Config. Il microfono e gli ingressi posteriori non si possono usare contemporaneamente."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Premi Stop per terminare la ripresa. Viene salvata sulla scheda, in Perfect O.S., Samples, Recorded.",
+          "plus": "Anche toccare di nuovo il pad ferma la ripresa. Sample Record la ferma e apre subito Trim."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Premi Sample per tornare alla pagina Stage. Colpisci il pad 14: senti il tuo suono."
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "Tagliare a fette",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Torniamo al loop. Colpisci il pad 13 per sceglierlo."
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Chop taglia il campione in pezzi chiamati fette, ognuna suonabile su un pad. Premi Chop. Vedi la forma d'onda e i suoi tagli, e i pad suonano già le fette.",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3 sceglie come tagliare. Mettilo su Threshold: l'MPC taglia a ogni attacco, dove il suono cambia all'improvviso, come ogni colpo di batteria.",
+          "plus": "Regions taglia in parti uguali, Beats taglia sui battiti, Manual taglia dove tocchi, e Auto sceglie per te.",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Tieni premuto Shift e gira K3 per regolare la soglia. Una soglia alta dà poche fette. Una soglia bassa ne dà tante. Punta a circa otto fette."
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "Colpisci i pad uno per uno: ognuno suona una fetta, nell'ordine del loop. Ogni taglio cade dove l'onda passa per lo zero, così le fette non fanno clic.",
+          "plus": "Un taglio nel posto sbagliato? Colpisci il suo pad e gira la manopola per spostarne l'inizio. Shift più la manopola salta da un attacco all'altro. Erase più Chop toglie tutti i tagli.",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Premi B3, To Pads, il tasto di destra sopra lo schermo. Una finestra mostra il numero di fette, e il primo pad vuoto dove andranno."
+        },
+        {
+          "geste": "CHOOSE POLY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la manopola fino a Poly, così le fette si possono sovrapporre, poi premi la manopola. Le fette finiscono sui pad vuoti, e si apre la pagina Stage.",
+          "plus": "Mono suona una fetta alla volta. Kit raggruppa i suoni simili. Quando il riquadro Pattern è acceso, scrive anche un pattern che suona il loop originale."
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "Un nuovo ritmo",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "Un loop tagliato diventa uno strumento. Inizia un pattern vuoto: tieni premuto Seq e premi il pad 2. Il pad si accende forte, e il pattern 2 è in corso.",
+          "plus": "Un pattern vuoto parte con la lunghezza di quello che stava suonando.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Premi Seq Record per armare la registrazione."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Premi Play, e aspetta che finisca il conteggio iniziale.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Preparati a suonare le fette in un ordine diverso da quello del loop originale."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Suona le fette in disordine, saltane alcune, ripetine altre. Ferma con Seq Record, poi Stop. Hai appena fatto del vero campionamento. Premi la manopola per finire."
+        }
+      ]
+    }
+  ]
+}

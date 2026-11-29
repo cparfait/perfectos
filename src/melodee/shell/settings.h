@@ -27,6 +27,11 @@
 // `settings` file next to the projects (with the project to open at start).
 namespace melodee {
 
+// Perfect'OS's lesson languages, Settings::language's order: the voice folder (lessons/<code>), the name.
+constexpr unsigned language_count = 5;
+inline constexpr const char* language_codes[language_count] {"en", "fr", "de", "it", "es"};
+inline constexpr const char* language_names[language_count] {"English", "Francais", "Deutsch", "Italiano", "Espanol"};
+
 // How a knob or the fader takes over a value it does not sit at (the MPC's
 // MIDI Config): Pickup waits until it reaches the value, Scaled moves the
 // value the way the control goes, scaled so the two meet at the end of its
@@ -47,7 +52,7 @@ struct Settings {
     bool full_features = true;
     uint32_t lessons_done = 0; // a bit a lesson finished (shell/lesson.h): its check on LEARN
     bool welcomed = false;    // Perfect'OS's first start opened LEARN (shell/lights.cpp); kept so it does it once
-    uint8_t language = 0;     // Perfect'OS's lessons: 0 English, 1 French (shell/lesson.h lesson_language); picked at the first start
+    uint8_t language = 0;     // Perfect'OS's lessons: language_codes (en, fr, de, it, es); picked at the first start
     bool usage_log = false;   // Settings' doors, K2 USAGE LOG: what the hands do, kept in Melodee/Usage (shell/usage_log.h)
     uint8_t pad_response = 1; // 0 soft, 1 medium, 2 hard, 3 full level (127, Shift + Pad 1)
     uint8_t response_before = 1; // what Shift + Pad 1 goes back to
@@ -227,7 +232,7 @@ struct Settings {
         case NotePreview: return note_preview ? "On" : "Off";
         case MuteKind: return note_mutes ? "Notes" : "Audio";
         case MuteQuantize: return mute_quantize ? "On" : "Off";
-        case LanguageRow: return language == 1 ? "Francais" : "English";
+        case LanguageRow: return language_names[language % language_count];
         case SeqPads: return seq_pads_sequences ? "Sequences" : "Patterns";
         case PluginSkins: return plugin_skins ? "On" : "Off";
         case RepeatVelocity: return repeat_pressure ? "Pressure" : "Strike";
@@ -278,7 +283,7 @@ struct Settings {
         case NotePreview: note_preview = !note_preview; break;
         case MuteKind: note_mutes = !note_mutes; break;
         case MuteQuantize: mute_quantize = !mute_quantize; break;
-        case LanguageRow: language = uint8_t(language != 1); break;
+        case LanguageRow: language = uint8_t(step_in(language % language_count, language_count, way)); break;
         case SeqPads: seq_pads_sequences = !seq_pads_sequences; break;
         case PluginSkins: plugin_skins = !plugin_skins; break;
         case RepeatVelocity: repeat_pressure = !repeat_pressure; break;
@@ -315,6 +320,7 @@ struct Settings {
         case MirrorSize: return ScreenMirror::size_count;
         case PadFade: return unsigned(fades.size());
         case DirectLevel: return unsigned(direct_levels.size());
+        case LanguageRow: return language_count;
         default: return row < Rows ? 2 : 1; // On / Off, and the two-way rows
         }
     }
@@ -350,7 +356,7 @@ struct Settings {
         case NotePreview: return note_preview;
         case MuteKind: return note_mutes;
         case MuteQuantize: return mute_quantize;
-        case LanguageRow: return language == 1;
+        case LanguageRow: return language % language_count;
         case SeqPads: return seq_pads_sequences;
         case PluginSkins: return plugin_skins;
         case RepeatVelocity: return repeat_pressure;
@@ -398,7 +404,7 @@ struct Settings {
         case NotePreview: note_preview = n; break;
         case MuteKind: note_mutes = n; break;
         case MuteQuantize: mute_quantize = n; break;
-        case LanguageRow: language = uint8_t(n == 1); break;
+        case LanguageRow: language = uint8_t(n % language_count); break;
         case SeqPads: seq_pads_sequences = n; break;
         case PluginSkins: plugin_skins = n; break;
         case RepeatVelocity: repeat_pressure = n; break;
@@ -446,7 +452,7 @@ struct Settings {
     std::string text() const {
         std::ostringstream out;
         // pickup= stays for the builds before parity phase 8, which know only that.
-        out << "features=" << int(full_features) << "\nlessons=" << lessons_done << "\nusage_log=" << int(usage_log) << "\nwelcomed=" << int(welcomed) << "\nlanguage=" << int(language) << "\npad_response=" << int(pad_response) << "\npad_lights=" << int(pad_lights) << "\npad_fade=" << int(pad_fade) << "\ntap_light=" << int(tap_light) << "\nautosave=" << int(autosave)
+        out << "features=" << int(full_features) << "\nlessons=" << lessons_done << "\nusage_log=" << int(usage_log) << "\nlanguage_asked=" << int(welcomed) << "\nlanguage=" << int(language) << "\npad_response=" << int(pad_response) << "\npad_lights=" << int(pad_lights) << "\npad_fade=" << int(pad_fade) << "\ntap_light=" << int(tap_light) << "\nautosave=" << int(autosave)
             << "\npickup=" << int(knob_takeover != Takeover::Instant) << "\nknob_takeover=" << int(knob_takeover)
             << "\nknob_fx_takeover=" << int(knob_fx_takeover) << "\nfader_takeover=" << int(fader_takeover)
             << "\nscreen=" << int(screen) << "\npalette=" << int(palette) << "\nfont=" << int(font) << "\nplace_bar=" << int(place_bottom) << "\ncount_in=" << int(count_in) << "\nrec_quantize=" << int(rec_quantize)
@@ -490,8 +496,8 @@ struct Settings {
             if (key == "features") { full_features = value != 0; features = true; }
             else if (key == "lessons") lessons_done = uint32_t(std::strtoul(line.c_str() + eq + 1, nullptr, 10));
             else if (key == "usage_log") usage_log = value != 0;
-            else if (key == "welcomed") welcomed = value != 0;
-            else if (key == "language") language = uint8_t(value == 1);
+            else if (key == "language_asked") welcomed = value != 0; // an older "welcomed" (before the language) asks once more
+            else if (key == "language") language = uint8_t(std::clamp(value, 0, int(language_count) - 1));
             else if (key == "pad_response") pad_response = uint8_t(std::clamp(value, 0, 3));
             else if (key == "pad_lights") pad_lights = uint8_t(std::clamp(value, 0, 2));
             else if (key == "pad_fade") pad_fade = uint8_t(std::clamp(value, 0, int(fades.size()) - 1));

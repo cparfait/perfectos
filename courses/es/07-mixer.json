@@ -1,0 +1,301 @@
+{
+  "id": "07-mixer",
+  "titre": "Mezclar",
+  "minutes": 15,
+  "intro": "Abrirás el mezclador, ajustarás el volumen y el panorama, compartirás una reverb, pondrás un efecto en una pista y tocarás efectos en directo.",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "Un ritmo para mezclar",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Piensa en un coro. Si los bajos cantan el doble de fuerte de lo que deberían, ya no se oye a las sopranos. Mezclar es ayudar a cada pista a encontrar su sitio, para que el conjunto suene claro. Primero, necesitamos un ritmo que suene en bucle.",
+          "termes": [
+            "mixer",
+            "piste"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Pulsa Seq Record para prepararte para grabar.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Pulsa Play. Un compás de metrónomo te prepara: es la cuenta previa.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Espera a que termine la cuenta previa."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Toca un ritmo corto: el bombo en el pad 1, la caja en el pad 2, el charles en el pad 3. Cuando te guste, pulsa la rueda."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Vuelve a pulsar Seq Record para dejar de grabar. La reproducción sigue. Déjala sonar durante toda la mezcla."
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "Volumen y panorama",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Mantén Pad FX y pulsa Knob FX. Este es el mezclador. Cada pista es un canal, una franja vertical como en una mesa de mezclas, con su número, un medidor que se mueve con el sonido, y su fader.",
+          "plus": "El mezclador también está en el pad 9, Mixer, en la página Go del Menu."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "En el mezclador, los pads no tocan sonidos: eligen un canal. Toca el pad 1 para seleccionar la pista 1, tu batería. Su canal se ilumina.",
+          "plus": "Girar la rueda también pasa de una pista a la siguiente. El pad de una pista vacía abre los recuadros de pista nueva."
+        },
+        {
+          "geste": "FADER, PLUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Mueve el fader, el deslizador del sampler: la pista sube o baja en la mezcla. Luego mantén el botón más. Se abre la ficha de la pista, con su fader, su panorama y sus envíos. Mantén menos para volver a los canales, y luego pulsa la rueda.",
+          "plus": "En un tema de verdad, ajusta cada pista con su fader para que ninguna tape a las demás. La ficha también muestra mute y solo."
+        },
+        {
+          "geste": "SHIFT + K1",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "El panorama coloca el sonido entre el altavoz izquierdo y el derecho. Si Sends no está iluminado, pulsa B1. Luego mantén Shift y gira el mando K1: la batería se desliza hacia la izquierda o hacia la derecha. Pulsa la rueda para continuar.",
+          "plus": "Con Shift, la fila de abajo muestra el panorama, la salida y el envío D.",
+          "termes": [
+            "panoramique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "Compartir una reverb",
+      "etapes": [
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Un envío lleva parte del sonido de una pista a un bus, un canal aparte que lleva un efecto compartido, como una única sala de conciertos para todo el coro. Pulsa Pad Bank: ahora los pads eligen los buses y el máster.",
+          "termes": [
+            "envoi",
+            "bus"
+          ]
+        },
+        {
+          "geste": "TAP PAD 9",
+          "controle": {
+            "type": "Pad",
+            "id": 8
+          },
+          "voix": "Toca el pad 9. Se selecciona el bus A.",
+          "plus": "Después de Pad Bank, los pads 1 a 8 son las submezclas, los pads 9 a 12 son los buses A a D, el pad 15 es la entrada y el pad 16 es el máster."
+        },
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pulsa B1 para mostrar FX, la cadena de efectos del bus. Ve hasta el más con el botón más, y luego pulsa la rueda para abrir el selector de efectos."
+        },
+        {
+          "geste": "PICK SPACE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la rueda hasta la familia Space, las reverbs, y púlsala."
+        },
+        {
+          "geste": "PICK REVERB",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira hasta Reverb y pulsa la rueda. Vuelve el mezclador, con la reverb en el bus A. Ahora el fader ajusta el retorno del bus, el sonido procesado que vuelve a la mezcla.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "SEND A, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Pulsa Pad Bank para volver a las pistas, y toca el pad 1. Pulsa B1 hasta que Sends esté iluminado, y luego gira K1 hasta un treinta por ciento más o menos: ahora la batería suena en una sala. Pulsa la rueda para continuar.",
+          "plus": "El envío de una pista de kit envía el kit entero. Para un solo pad, usa los envíos de pad de la página Sample."
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "Efecto y máster",
+      "etapes": [
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Una inserción se coloca justo en el camino de una pista, como un filtro en el objetivo de una cámara. Pulsa B1 para mostrar FX, ve hasta el más con el botón más, y luego pulsa la rueda.",
+          "termes": [
+            "insert"
+          ]
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la rueda hasta Dirt, la familia que ensucia el sonido, y púlsala."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Elige Drive y pulsa la rueda. Solo la batería suena más sucia y distorsionada. Los mandos K1 a K3 ajustan el efecto."
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pulsa brevemente Mute. El efecto se pone en gris: está anulado. Vuelve a pulsarlo para reactivarlo. Alternar así es la mejor forma de juzgar un efecto. Pulsa la rueda para continuar."
+        },
+        {
+          "geste": "MASTER COMP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            16
+          ],
+          "voix": "Toda la mezcla se junta en el máster, la salida final. Pulsa Pad Bank, toca el pad 16, y luego pulsa B3. Es el compresor del máster, que iguala el nivel. Pulsa la rueda para activarlo.",
+          "plus": "K3 ajusta la cantidad de compresión, K1 el ataque y K2 el release. Las luces a la derecha de la pantalla: el rojo significa que estás cerca de saturar.",
+          "termes": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "Efectos en directo",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Pulsa Sample para salir del mezclador. Los pads vuelven a tocar tus sonidos."
+        },
+        {
+          "geste": "PRESS KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx"
+          },
+          "voix": "Pulsa Knob FX. Ahora los mandos controlan un efecto que puedes tocar en directo, en cualquier página."
+        },
+        {
+          "geste": "PICK, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la rueda para elegir un efecto, y luego púlsala para cargarlo."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Toca algunos pads para pasarlos por el efecto, y luego gira K1, K2 y K3: el sonido cambia en directo. Vuelve a pulsar Knob FX para salir, y luego pulsa la rueda para continuar.",
+          "plus": "B1 y B2 guardan dos ajustes, A y B, y el fader pasa de uno a otro. B3 anula el efecto."
+        },
+        {
+          "geste": "PAD FX, PUNCH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pulsa Pad FX. Cada pad se convierte en un efecto puntual, un punch. Mantén un pad: el efecto suena mientras lo mantienes, más profundo si aprietas fuerte. Luego pulsa Sample para que los pads vuelvan a tocar tus sonidos, y después pulsa la rueda.",
+          "plus": "B2 elige entre el máster y la pista seleccionada. B3, Keep, guarda en el patrón los punches de la última pasada."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Pulsa Stop. Para juzgar una mezcla, hazte tres preguntas. ¿Oigo todas las pistas? ¿Hay una pista que ocupa todo el espacio? ¿Las luces llegan al rojo? Escucha también a muy poco volumen: una buena mezcla sigue sonando clara."
+        }
+      ]
+    }
+  ]
+}

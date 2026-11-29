@@ -140,8 +140,8 @@ garde une coche. Pendant un cours, tourne l'encodeur vers la gauche pour
 réécouter l'étape.
 
 Au premier démarrage, Perfect'OS demande la langue des cours : **English**
-(par défaut) ou **Français**. Pour la changer ensuite : Settings, **SCREEN**,
-**Language**.
+(par défaut), **Français**, **Deutsch**, **Italiano** ou **Español**. Pour la changer ensuite : **B2** dans la liste
+LEARN (il affiche la langue en cours), ou Settings, **SCREEN**, **Language**.
 
 | Cours | Ce qu'il t'apprend |
 | --- | --- |

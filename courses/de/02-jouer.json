@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "Spielen",
+  "minutes": 12,
+  "intro": "Spiel ein Kit, spür die Kraft deiner Schläge, wechsle Bank und Kit, verteil einen Sound mit 16 Levels und stell dann Tonhöhe und Lautstärke eines Pads ein.",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "Die Pads",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Ein Kit ist ein Schlagzeug in einer Kiste: ein Satz Sounds, einer pro Pad. Ich lade eines der Werks-Kits der MPC auf Spur 1.",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Schlag auf Pad 1, unten links. Das ist oft die Kickdrum, das tiefe Bumm. Dreh Main Volume auf, wenn es zu leise ist.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Schlag nacheinander auf die anderen Pads. Pad 2 ist oft die Snare, der Klatsch. Jedes Pad spielt einen anderen Sound. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Die Pads spüren deine Kraft, wie Klaviertasten: das ist die Velocity, die Anschlagstärke, von 1 für eine leichte Berührung bis 127 für einen harten Schlag. Schlag ganz sanft auf Pad 1, dann kräftig.",
+          "plus": "Wenn jeder Schlag gleich laut klingt, ist vielleicht Full Level an: Shift plus Pad 1 schaltet es ein oder aus.",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "Bänke",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Halte Sample. Du siehst die Seite Pads: die sechzehn Pads der Bank, jedes mit seinem Namen und seiner Wellenform. Oben steht Bank A. Lass Sample los, um zurückzugehen."
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Sechzehn Pads sind nicht viel für ein Drumkit. Ein Kit hat hundertachtundzwanzig, verteilt auf acht Bänke zu je sechzehn, von A bis H. Drück kurz Pad Bank, um zu Bank B zu wechseln.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Schlag auf Pad 1: in Bank B ist es ein anderer Sound, oder nichts, wenn die Bank leer ist. Die Buchstaben A bis H, neben Main Volume, zeigen die gewählte Bank."
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "Um zu Bank A zurückzukehren, halte Shift und drück kurz Pad Bank. Vorsicht: Pad Bank gehalten wählt eine Spur und wechselt nie die Bank.",
+          "plus": "Auf den Kit-Seiten wechseln auch Minus und Plus die Bank."
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "Kits wechseln",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Wählen wir ein anderes Werks-Kit. Drück Sample Select. Der Sample-Browser öffnet sich, und oben steht das Pad, das eine Datei bekommt.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B2 THEN B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Drück B2, die mittlere Taste über dem Display, bis du Internal siehst, die Werks-Sounds der MPC. Dann drück B3, Preview: jede Datei spielt, sobald du auf ihr landest. Dann drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler, um durch die Liste zu blättern. Geh zu einem Ordner und drück den Drehregler, um ihn zu öffnen. Wenn du den falschen Ordner erwischst, bringt dich B1 eine Ebene zurück."
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "In einem Ordner kommen die Kits zuerst: eine Zeile mit einem Pad-Symbol. Dreh den Drehregler zu einem Kit und drück den Drehregler. Das Fenster Load Kit öffnet sich."
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler zu Whole Kit und drück den Drehregler: das ganze Kit ersetzt deine Pads, mit seinen Farben. B1, Back, schließt das Fenster, ohne etwas zu laden."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Drück noch einmal Sample Select, um den Browser zu schließen."
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Spiel dein neues Kit auf den Pads. War dir das alte lieber? Halte Shift und drück Minus, um das Laden rückgängig zu machen. Drück den Drehregler, um weiterzumachen."
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "16 Levels nimmt das letzte Pad, das du gespielt hast, und verteilt es auf die sechzehn Pads. Schlag zuerst auf Pad 2."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Drück kurz 16 Levels. Oben steht Levels: jedes Pad spielt jetzt den Sound von Pad 2, mit unterschiedlicher Kraft."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Schlag auf Pad 1, dann auf Pad 16. Von Pad 1 bis Pad 16 spielt derselbe Sound immer lauter: eine Lautstärke-Treppe unter deinen Fingern."
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Halte 16 Levels und dreh K1 auf Tune, dann lass los und spiel: jedes Pad geht einen Halbton höher, wie eine kleine Tastatur. Stell es auf die gleiche Weise zurück auf Velocity, dann drück den Drehregler, um weiterzumachen.",
+          "plus": "Wenn du 16 Levels hältst, siehst du auch Low und High, auf K2 und K3."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Drück kurz 16 Levels, um zum normalen Kit zurückzukehren: jedes Pad spielt wieder seinen eigenen Sound."
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "Tonhöhe und Lautstärke",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Richten wir ein Pad ein. Schlag auf Pad 1, um es auszuwählen."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Drück Sample. Du siehst die Seite Trim von Pad 1, mit seiner Wellenform.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Drück B1, die linke Taste über dem Display. Die Beschriftung wird zu Tune: K1 stellt die Tonhöhe in Halbtönen ein, K2 die Feinstimmung.",
+          "plus": "Im Modus Full, außerhalb der Lektionen, geht B1 vor Tune durch Layers."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Dreh den Regler K1 ein paar Schritte nach links.",
+          "plus": "Halte Erase und dreh K1: der Wert geht auf seine Standardeinstellung zurück."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Schlag auf Pad 1: die Kickdrum ist tiefer. Nach rechts gedreht wäre sie höher."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Drück B3, Mix, die rechte Taste über dem Display. Diese Seite stellt die Lautstärke und das Panorama des Pads ein.",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Dreh K1, die Lautstärke des Pads, dann schlag auf Pad 1, um es lauter oder leiser zu hören. K3 setzt es nach links oder rechts."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Eine letzte Abkürzung: halte Sample und dreh K1 und K2. Sie stellen Tonhöhe und Lautstärke des letzten Pads ein. Solange du Sample hältst, wählt ein Schlag auf ein Pad es aus, ohne es zu spielen. Drück den Drehregler, um abzuschließen."
+        }
+      ]
+    }
+  ]
+}

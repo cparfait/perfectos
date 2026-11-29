@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "Sampeln",
+  "minutes": 15,
+  "intro": "Du lädst eine Schleife, behältst den guten Teil, nimmst deinen eigenen Sound auf, zerschneidest die Schleife in Slices und machst daraus einen neuen Beat.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Ein Sample laden",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Ich lade ein Kit. Stell dir ein Tonbandgerät mit einer Schere vor: du nimmst einen Sound auf, schneidest das Band in Stücke, und jedes Stück spielt wieder unter einer Taste. Das ist Sampling, das Herz der MPC. Der eingefangene Sound heißt Sample.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Schlag auf Pad 13, oben links: es bekommt die Schleife. Der Browser lädt immer auf das letzte Pad, das du gespielt hast."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Drück Sample Select. Der Sample-Browser öffnet sich, und oben steht das Pad, das die Datei bekommt."
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B3, Preview, spielt jede Datei, sobald du auf ihr landest. B2 wechselt zwischen deiner Karte und den Werks-Sounds. Dreh den Drehregler zum Blättern, und B1 geht einen Ordner nach oben. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Der Fader stellt die Lautstärke der Vorschau ein. Deine eigenen Dateien legst du am besten auf der Karte in PerfectOS, Samples ab."
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. hat eine Drum-Schleife auf deine Karte gelegt, in Samples. Dreh den Drehregler zur Datei Lesson Drum Loop. Wenn du in einem Ordner bist, geht B1 nach oben. Wenn sie ausgewählt ist, drück den Drehregler."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Drück den Drehregler, um die Schleife auf Pad 13 zu laden."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Drück noch einmal Sample Select, um den Browser zu schließen.",
+          "plus": "Im Browser lädt Shift plus ein Pad von 1 bis 15 die Datei auf das nächste leere Pad. Shift plus Pad 16 öffnet immer die Seite Project."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "Den guten Teil behalten",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Trim stellt Anfang und Ende des Samples ein, um eine Stille zu entfernen oder nur einen Schlag zu behalten. Drück B1, die linke Taste über dem Display. Die Seite Trim zeigt die Wellenform.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "Dreh den Regler K1, um den Anfang nach hinten zu schieben. Dann schlag auf Pad 13, um nur den behaltenen Teil zu hören.",
+          "plus": "Direkt nach K1 oder K2 bewegt der Drehregler den Punkt ganz fein. Shift plus K1 oder K2 zoomt auf diesen Punkt."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Dreh K2, um das Ende nach vorne zu ziehen. Schlag nach jeder Änderung auf das Pad."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Deinen Sound aufnehmen",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "Du kannst auch deinen eigenen Sound einfangen. Drück Sample Record. Die Seite Record öffnet sich: K1 wählt die Quelle, K2 die Länge, K3 die Startschwelle.",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Drück B2, Input, die mittlere Taste über dem Display. Die Seite Input Config öffnet sich: sie wählt, woher der Sound kommt."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Dreh K1 auf Mic, das eingebaute Mikrofon, oder auf Rear, wenn hinten eine Quelle angeschlossen ist. Mit dem Mikrofon schließt du am besten Kopfhörer an: der Lautsprecher ist stumm, während du das Mikrofon hörst.",
+          "plus": "Shift plus K3 stellt die Verstärkung ein. B1, Monitor, legt fest, wie du den Eingang hörst: Off, Auto oder On."
+        },
+        {
+          "geste": "SHIFT + PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Halte Shift und drück den Drehregler, um eine Seite zurückzugehen, zu Record."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Dreh K2 auf Free: die Aufnahme dauert so lange wie nötig, und sie stoppt auch von selbst nach einem Moment Stille."
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "Schlag auf Pad 14, um die Aufnahme auf diesem Pad zu starten, dann mach deinen Sound: klatsch in die Hände, klopf auf einen Tisch oder sag tschack. Die Aufnahme beginnt, wenn der Sound über die Schwelle geht.",
+          "plus": "Nichts startet? Senk K3 auf Record, oder erhöh die Verstärkung auf Input Config. Das Mikrofon und die hinteren Eingänge können nicht gleichzeitig benutzt werden."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Drück Stop, um die Aufnahme zu beenden. Sie wird auf der Karte gespeichert, in PerfectOS, Samples, Recorded.",
+          "plus": "Ein erneuter Schlag auf das Pad stoppt die Aufnahme auch. Sample Record stoppt sie und öffnet sofort Trim."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Drück Sample, um zur Seite Stage zurückzukehren. Schlag auf Pad 14: du hörst deinen Sound."
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "In Slices zerschneiden",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Zurück zur Schleife. Schlag auf Pad 13, um sie zu wählen."
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Chop schneidet das Sample in Stücke, die Slices heißen, jedes auf einem Pad spielbar. Drück Chop. Du siehst die Wellenform und ihre Schnitte, und die Pads spielen schon die Slices.",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3 wählt, wie geschnitten wird. Stell es auf Threshold: die MPC schneidet bei jedem Anschlag, wo sich der Sound plötzlich ändert, wie bei jedem Trommelschlag.",
+          "plus": "Regions schneidet in gleiche Teile, Beats schneidet auf den Schlägen, Manual schneidet, wo du tippst, und Auto wählt für dich.",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und dreh K3, um die Schwelle einzustellen. Eine hohe Schwelle ergibt wenige Slices. Eine niedrige Schwelle ergibt viele. Ziel auf etwa acht Slices."
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "Schlag nacheinander auf die Pads: jedes spielt einen Slice, in der Reihenfolge der Schleife. Jeder Schnitt liegt dort, wo die Welle die Null kreuzt, damit die Slices nicht knacksen.",
+          "plus": "Ein Schnitt an der falschen Stelle? Schlag auf sein Pad und dreh den Drehregler, um seinen Anfang zu verschieben. Shift plus Drehregler springt von einem Anschlag zum nächsten. Erase plus Chop entfernt alle Schnitte.",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Drück B3, To Pads, die rechte Taste über dem Display. Ein Fenster zeigt die Anzahl der Slices und das erste leere Pad, auf das sie kommen."
+        },
+        {
+          "geste": "CHOOSE POLY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler auf Poly, damit sich die Slices überlappen können, dann drück den Drehregler. Die Slices landen auf den leeren Pads, und die Seite Stage öffnet sich.",
+          "plus": "Mono spielt immer nur einen Slice gleichzeitig. Kit gruppiert ähnliche Sounds. Wenn die Karte Pattern leuchtet, schreibt es auch ein Pattern, das die ursprüngliche Schleife spielt."
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "Ein neuer Beat",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "Eine zerschnittene Schleife wird zum Instrument. Starte ein leeres Pattern: halte Seq und drück Pad 2. Das Pad leuchtet hell, und Pattern 2 läuft.",
+          "plus": "Ein leeres Pattern beginnt mit der Länge des Patterns, das gerade gespielt hat.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Drück Seq Record, um die Aufnahme scharf zu schalten."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Drück Play und warte, bis der Vorzähler zu Ende ist.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Mach dich bereit, die Slices in einer anderen Reihenfolge als in der ursprünglichen Schleife zu spielen."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Spiel die Slices durcheinander, lass manche weg, wiederhole manche. Stopp mit Seq Record, dann Stop. Du hast gerade echtes Sampling gemacht. Drück den Drehregler, um abzuschließen."
+        }
+      ]
+    }
+  ]
+}

@@ -112,6 +112,13 @@ Reply WebApp::handle(const Request& request, const Body& body) {
     const bool get = request.method == "GET" || request.method == "HEAD";
     if (get && request.path == "/status") return status();
     if (get && request.path == "/plugins") return plugins();
+    if (get && request.path == "/screen") { // Perfect'OS: the MPC's screen, the latest one drawn (screen_wanted())
+        screen_asked.store(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(),
+                           std::memory_order_relaxed);
+        std::lock_guard<std::mutex> held(screen_lock);
+        if (screen_png.empty()) return fail(503, "The screen comes in a moment");
+        return {200, "image/png", screen_png};
+    }
     if (request.method == "POST" && request.path == "/update") return upload_update(request, body);
     if (request.method == "POST" && request.path == "/plugin") return upload_plugin(request, body);
     if (request.method == "POST" && request.path == "/plugin/delete") return delete_plugin(request);

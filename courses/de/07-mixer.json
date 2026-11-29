@@ -1,0 +1,301 @@
+{
+  "id": "07-mixer",
+  "titre": "Mixer",
+  "minutes": 15,
+  "intro": "Du öffnest den Mixer, stellst Lautstärke und Panorama ein, teilst einen Hall, legst einen Effekt auf eine Spur und spielst Effekte live.",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "Ein Beat zum Mischen",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Denk an einen Chor. Wenn die Bässe doppelt so laut singen, wie sie sollten, hörst du die Soprane nicht mehr. Mischen heißt, jeder Spur zu helfen, ihren Platz zu finden, damit das Ganze klar klingt. Zuerst brauchen wir einen Beat, der in einer Schleife läuft.",
+          "termes": [
+            "mixer",
+            "piste"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Drück Seq Record, um dich auf die Aufnahme vorzubereiten.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Drück Play. Ein Takt Metronom bereitet dich vor: das ist der Vorzähler.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Warte, bis der Vorzähler zu Ende ist."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Spiel einen kurzen Beat: die Kick auf Pad 1, die Snare auf Pad 2, die Hi-Hat auf Pad 3. Wenn er dir gefällt, drück den Drehregler."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Drück noch einmal Seq Record, um die Aufnahme zu stoppen. Die Wiedergabe läuft weiter. Lass sie während des ganzen Mixes laufen."
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "Lautstärke und Panorama",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Halte Pad FX und drück Knob FX. Das ist der Mixer. Jede Spur ist ein Kanalzug, ein senkrechter Streifen wie auf einem Mischpult, mit seiner Nummer, einer Anzeige, die sich mit dem Sound bewegt, und seinem Fader.",
+          "plus": "Der Mixer ist auch auf Pad 9, Mixer, auf der Seite Go des Menu."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Im Mixer spielen die Pads keine Sounds: sie wählen einen Kanal. Schlag auf Pad 1, um Spur 1 zu wählen, deine Drums. Ihr Kanalzug leuchtet auf.",
+          "plus": "Auch das Drehen des Drehreglers geht von einer Spur zur nächsten. Das Pad einer leeren Spur öffnet die Karten für eine neue Spur."
+        },
+        {
+          "geste": "FADER, PLUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Beweg den Fader, den Schieberegler am Sampler: die Spur wird im Mix lauter oder leiser. Dann halte die Taste Plus. Die Spurkarte öffnet sich, mit ihrem Fader, ihrem Panorama und ihren Sends. Halte Minus, um zu den Kanalzügen zurückzukehren, dann drück den Drehregler.",
+          "plus": "In einem echten Song stell jede Spur mit ihrem Fader so ein, dass keine die anderen übertönt. Die Karte zeigt auch Mute und Solo."
+        },
+        {
+          "geste": "SHIFT + K1",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Das Panorama, kurz Pan, setzt den Sound zwischen den linken und den rechten Lautsprecher. Wenn Sends nicht leuchtet, drück B1. Dann halte Shift und dreh den Regler K1: die Drums gleiten nach links oder nach rechts. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Mit Shift zeigt die untere Reihe Pan, Ausgang und Send D.",
+          "termes": [
+            "panoramique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "Einen Hall teilen",
+      "etapes": [
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Ein Send schickt einen Teil des Sounds einer Spur zu einem Bus, einem eigenen Kanal mit einem gemeinsamen Effekt, wie ein einziger Konzertsaal für den ganzen Chor. Drück Pad Bank: die Pads wählen jetzt die Busse und den Master.",
+          "termes": [
+            "envoi",
+            "bus"
+          ]
+        },
+        {
+          "geste": "TAP PAD 9",
+          "controle": {
+            "type": "Pad",
+            "id": 8
+          },
+          "voix": "Schlag auf Pad 9. Bus A ist ausgewählt.",
+          "plus": "Nach Pad Bank sind die Pads 1 bis 8 die Submixe, 9 bis 12 die Busse A bis D, Pad 15 ist der Eingang und Pad 16 der Master."
+        },
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Drück B1, um FX zu zeigen, die Effektkette des Busses. Geh mit der Taste Plus zum Plus, dann drück den Drehregler, um die Effektauswahl zu öffnen."
+        },
+        {
+          "geste": "PICK SPACE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler zur Familie Space, den Hall-Effekten, und drück ihn."
+        },
+        {
+          "geste": "PICK REVERB",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh zu Reverb und drück den Drehregler. Der Mixer kommt zurück, mit dem Hall auf Bus A. Der Fader stellt jetzt den Bus-Return ein, den bearbeiteten Sound, der in den Mix zurückkommt.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "SEND A, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Drück Pad Bank, um zu den Spuren zurückzukehren, und schlag auf Pad 1. Drück B1, bis Sends leuchtet, dann dreh K1 auf etwa dreißig Prozent: die Drums klingen jetzt wie in einem Saal. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Der Send einer Kit-Spur schickt das ganze Kit. Für ein einzelnes Pad nimm die Pad-Sends auf der Seite Sample."
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "Effekt und Master",
+      "etapes": [
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ein Insert liegt direkt im Weg einer Spur, wie ein Filter auf einem Kameraobjektiv. Drück B1, um FX zu zeigen, geh mit der Taste Plus zum Plus, dann drück den Drehregler.",
+          "termes": [
+            "insert"
+          ]
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler zu Dirt, der Familie, die den Sound aufraut, und drück ihn."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Wähl Drive und drück den Drehregler. Nur die Drums werden schmutziger und verzerrter. Die Regler K1 bis K3 stellen den Effekt ein."
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tipp kurz auf Mute. Der Effekt wird grau: er ist umgangen. Tipp noch einmal darauf, um ihn wieder einzuschalten. Hin- und Herschalten ist die beste Art, einen Effekt zu beurteilen. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "MASTER COMP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            16
+          ],
+          "voix": "Der ganze Mix kommt am Master zusammen, dem Endausgang. Drück Pad Bank, schlag auf Pad 16, dann drück B3. Das ist der Master-Kompressor, der den Pegel gleichmäßiger macht. Drück den Drehregler, um ihn einzuschalten.",
+          "plus": "K3 stellt die Stärke der Kompression ein, K1 den Attack und K2 den Release. Die Lichter rechts auf dem Display: Rot heißt, du bist nah am Übersteuern.",
+          "termes": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "Live-Effekte",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Drück Sample, um den Mixer zu verlassen. Die Pads spielen wieder deine Sounds."
+        },
+        {
+          "geste": "PRESS KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx"
+          },
+          "voix": "Drück Knob FX. Die Regler steuern jetzt einen Effekt, den du live spielen kannst, auf jeder Seite."
+        },
+        {
+          "geste": "PICK, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler, um einen Effekt zu wählen, dann drück ihn, um ihn zu laden."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Schlag auf ein paar Pads, um sie durch den Effekt zu schicken, dann dreh K1, K2 und K3: der Sound ändert sich live. Drück noch einmal Knob FX, um den Effekt zu verlassen, dann drück den Drehregler, um weiterzumachen.",
+          "plus": "B1 und B2 speichern zwei Einstellungen, A und B, und der Fader blendet von einer zur anderen. B3 umgeht den Effekt."
+        },
+        {
+          "geste": "PAD FX, PUNCH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Drück Pad FX. Jedes Pad wird zu einem einmaligen Effekt, einem Punch. Halte ein Pad: der Effekt spielt, solange du es hältst, und tiefer, wenn du fest drückst. Dann drück Sample, damit die Pads wieder deine Sounds spielen, dann drück den Drehregler.",
+          "plus": "B2 wählt zwischen dem Master und der ausgewählten Spur. B3, Keep, behält die Punches des letzten Durchgangs im Pattern."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Drück Stop. Um einen Mix zu beurteilen, stell dir drei Fragen. Höre ich jede Spur? Nimmt eine Spur den ganzen Platz ein? Berühren die Lichter das Rot? Hör auch ganz leise zu: ein guter Mix bleibt klar."
+        }
+      ]
+    }
+  ]
+}

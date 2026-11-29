@@ -1,0 +1,266 @@
+{
+  "id": "08-morceau",
+  "titre": "Song bauen",
+  "minutes": 15,
+  "intro": "Du spielst deine Sequenzen live, machst daraus einen Song auf der Seite Song und lernst dann, wie du ihn speicherst, exportierst und auf einen Computer bringst.",
+  "lecons": [
+    {
+      "id": "jouer",
+      "titre": "Live spielen",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Eine Sequenz läuft endlos in einer Schleife. Ein Song hat einen Anfang, eine Mitte und ein Ende. Denk an eine Playlist: deine Sequenzen sind die Titel, und der Song ist die Reihenfolge, in der du sie spielst. Nehmen wir zuerst eine Sequenz auf.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Drück Seq Record, um dich auf die Aufnahme vorzubereiten."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Drück Play. Ein Takt Metronom bereitet dich vor: das ist der Vorzähler.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Warte, bis der Vorzähler zu Ende ist."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Spiel einen Beat: die Kick auf Pad 1, die Snare auf Pad 2, die Hi-Hat auf Pad 3. Wenn er dir gefällt, drück den Drehregler."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Drück Seq Record, um die Aufnahme zu stoppen. Die Wiedergabe läuft weiter, also stopp sie nicht. Alles, was du von Play bis Stop spielst, merkt sich Perfect O.S. Das ist ein Jam."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Drück Seq. Die Sequenz-Seite zeigt deine sechzehn Sequenzen, angeordnet wie die Pads, mit Nummer 1 unten links. Ein gefärbtes Kästchen enthält Noten."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Schlag auf Pad 2, um Sequenz 2 zu starten. Sie beginnt pünktlich im nächsten Takt. Sie ist leer: in deinem Song wird sie eine Pause sein, ein Break."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Lass ein oder zwei Takte Stille vorbeigehen, dann schlag auf Pad 1, um zu deinem Beat zurückzukehren."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Lass ein paar Takte spielen, dann drück Stop. Du hast gerade einen Jam aufgenommen, ohne etwas scharf zu schalten.",
+          "plus": "Ein Durchgang kürzer als zwei Takte wird nicht behalten. Perfect'OS behält die acht neuesten Jams."
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "titre": "Die Seite Song",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 12",
+          "controle": {
+            "type": "Pad",
+            "id": 11,
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und schlag auf Pad 12. Das ist Song: eine Zeitleiste, Takt für Takt, mit einer Zeile pro Spur. Unten rechts steht die Anzahl der behaltenen Jams.",
+          "termes": [
+            "piste"
+          ]
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und drück B1, Jams. Dein Jam wird vollständig angezeigt, mit den Sequenzen, die du gestartet hast, und den Takten jeder Spur.",
+          "plus": "Der neueste kommt zuerst; der Drehregler wählt einen anderen. B2 spielt ihn ab, und K1 und K2 wählen den ersten und den letzten Takt, die du behältst."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Drück B3, Take. Du kommst zurück zu Song, mit Blöcken auf den Zeilen. Das sind Clips: jeder spielt ein Pattern für ein paar Takte. Die Reihenfolge und Länge der Teile ist das Arrangement.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Drück Play. Song spielt deinen Song ab dem Cursor, Teil für Teil."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Drück Stop, um ihn anzuhalten."
+        },
+        {
+          "geste": "EDIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Der Drehregler bewegt den Cursor um einen Takt. Auf einem Clip verdoppelt B3 ihn direkt dahinter, um einen Teil länger zu machen, und Erase löscht ihn. Shift plus Minus macht rückgängig. Probier es aus, dann drück Sample, um zurückzugehen, und drück den Drehregler, um weiterzumachen.",
+          "plus": "Die Tasten Plus und Minus springen von einer Marke zur nächsten. Pad Bank zeigt alle sechzehn Spuren auf einmal. B2 teilt den Clip unter dem Cursor."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "titre": "Speichern und exportieren",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15,
+            "avec": "Shift"
+          },
+          "voix": "Deine Arbeit lebt in einem Projekt, gespeichert auf der Karte. Halte Shift und schlag auf Pad 16. Die Seite Project zeigt Saved, oder Unsaved, noch nicht gespeichert.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Dieses Übungsprojekt wird hier nicht behalten. In deinem eigenen Projekt drück B1, Save As, tipp mit den Pads einen Namen wie auf einem Handy, dann drück B3, Save. Drück jetzt erst einmal Sample, um zurückzugehen.",
+          "plus": "Pad 14 tippt ein Leerzeichen, Pad 15 wechselt zu Zahlen, Pad 16 löscht, B2 wechselt zwischen Groß- und Kleinschreibung. Das Projekt liegt in PerfectOS, Projects."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Gute Nachricht: Perfect O.S. speichert auch von selbst. Das ist Autosave, drei Sekunden nach deiner letzten Aktion, wenn die Wiedergabe gestoppt ist. Ein Name hilft dir vor allem, es wiederzufinden. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Wenn Autosave in den Einstellungen ausgeschaltet ist, zeigt B1 Save: drück die Taste jedes Mal, wenn du speichern willst."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Exportieren heißt, deinen Song in eine Audiodatei zu schreiben, die jeder Computer abspielen kann. Drück auf Song B1, Export, dreh den Drehregler zu Mixdown, dann B2, um die Datei zu benennen, und B3, um sie zu schreiben. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Die WAV-Datei kommt in PerfectOS, Mixdowns. 32-Bit Float behält die beste Qualität; 16 Bit ist das CD-Format, am besten kompatibel."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Vorsicht bei einem Wort, das dich täuschen kann. Beim Export heißt Stems eine Datei pro Spur, um den Mix auf einem Computer fertigzustellen. Nichts wird aufgeteilt: jeder Teil war in deinem Projekt schon getrennt. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Der Stems-Export schreibt ein WAV pro Spur, pro Bus, pro benutztem Submix, pro gespieltem Kit-Pad, plus den Mix, in PerfectOS, Stems.",
+          "termes": [
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinateur",
+      "titre": "Am Computer",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Um an deine Dateien zu kommen, verbinde die MPC mit einem USB C Kabel mit dem Computer. Öffne in einem Webbrowser perfectos punkt local, dann den Tab Files. Du kannst deine WAV-Dateien anhören und herunterladen, während die MPC weiterläuft. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Wenn die Adresse nicht antwortet, probier http://192.168.155.1. Es gibt auch eine Dateifreigabe: verbinde dich als Gast und öffne SD Card."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Ein anderer Weg: drück auf der Seite Project B2, Open, dann SD card access oben in der Liste. Die Karte erscheint als Laufwerk. Kopier deine Dateien, wirf das Laufwerk am Computer aus, dann drück B1, Eject, an der MPC. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Um eine Session zu beenden, drück kurz die Taste Power. Auf dem Beenden-Bildschirm speichert B2, Power Off, das Projekt und schaltet die MPC aus. Beim nächsten Start öffnet Perfect O.S. dein Projekt wieder. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Gut gemacht! Du hast den ganzen Weg geschafft, von deinem ersten Schlag auf ein Pad bis zu einem exportierten Song. Das ist genau der Weg eines Produzenten an der MPC. Mach die Lektionen wieder, wann immer du willst, und vor allem: mach Musik. Glückwunsch! Drück den Drehregler, um abzuschließen."
+        }
+      ]
+    }
+  ]
+}

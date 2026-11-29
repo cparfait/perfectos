@@ -16,7 +16,8 @@ en arrière.
 
 Sur une page, tourne l'encodeur jusqu'à une ligne. **K1** la règle : sa
 carte affiche le nom de la ligne et sa valeur. **−** / **+** la font avancer
-d'une valeur à la fois. **Sample rate**, **Audio buffer** et les trois
+d'une valeur à la fois. Sur une ligne à deux valeurs (On / Off,
+**Language**…), un appui sur l'encodeur passe à l'autre. **Sample rate**, **Audio buffer** et les trois
 lignes de Screen Mirror ne changent qu'une fois que **K1** s'arrête de
 tourner ; en attendant, la nouvelle valeur s'affiche en orange (ambre). Une
 page qui a plus de lignes que l'écran n'en contient défile : une barre sur
@@ -37,7 +38,7 @@ reste des lignes de ce côté.
 | **PADS** | Réponse des pads (soft, medium, hard, full level), pression des pads, Repeat velocity (Strike : chaque répétition aussi forte que la frappe du pad ; Pressure : aussi forte que la pression sur le pad tenu), lumière des pads (couleurs des pistes, blanc, éteint), **Pad fade** (vitesse à laquelle la lumière d'un pad s'éteint après la fin de son son : 60, 100, 150 ou 250 ms), **Tap Tempo light** (clignote sur le temps pendant la lecture, on ou off) |
 | **SEQ** | **Rec quantize** (on ou off, comme **SHIFT** + **Pad 10** : les notes enregistrées se calent sur le **Q** du pattern), **Follow** (Step Edit et Roll pendant que le pattern joue : Off, Page ou Step ; voir [Séquençage](sequencing.md)), **Note preview** (on ou off : une note que tu écris ou déplaces sur Step Edit ou Roll sans la jouer est entendue une fois ; voir [Séquençage](sequencing.md)), **Mute** (**Audio** : une piste ou un pad coupé se tait tout de suite ; **Notes** : il ne joue plus de nouvelles notes et ce qu'il joue se termine naturellement ; voir [Les bases](basics.md)), **Mute quantize** (on ou off : pendant qu'un pattern joue, les mutes et les solos attendent le pas suivant de son **Q** ; voir [Les bases](basics.md)), **Seq + pad** (**Patterns** : **SEQ** + pad lance un pattern, **SEQ** + **SHIFT** + pad une séquence ; **Sequences** : l'inverse ; voir [Séquençage](sequencing.md)), ce que copie Double Seq, la longueur et la grille de Capture, **Autosave** (On, ou Off : le projet n'est enregistré que quand tu l'enregistres toi-même ; voir [Projets et fichiers](projects-and-files.md)) |
 | **KNOBS** | Reprise (takeover) des boutons, des boutons Knob FX et du fader : Pickup, Scaled ou Instant |
-| **SCREEN** | **Language** (langue des leçons : English ou Français), **Palette** et **Font** (voir plus bas), **Brightness** (20 à 100 %), **Screensaver** (Off, 1, 2, 5, 10 ou 30 min ; voir plus bas), barre de position en haut ou en bas, **Plug-in screens** (l'écran propre d'un plug-in et les illustrations des fichiers de pages, on ou off), Screen mirror (on ou off), sa résolution et sa fréquence d'images : l'écran vu comme une caméra USB par un ordinateur |
+| **SCREEN** | **Language** (langue des leçons : English, Français, Deutsch, Italiano ou Español ; un appui sur l'encodeur passe à la suivante), **Palette** et **Font** (voir plus bas), **Brightness** (20 à 100 %), **Screensaver** (Off, 1, 2, 5, 10 ou 30 min ; voir plus bas), barre de position en haut ou en bas, **Plug-in screens** (l'écran propre d'un plug-in et les illustrations des fichiers de pages, on ou off), Screen mirror (on ou off), sa résolution et sa fréquence d'images : l'écran vu comme une caméra USB par un ordinateur |
 | **AUDIO** | Sample rate et audio buffer, **USB volume**, **USB out**, **USB-C in**, **Direct level**, **File sharing**, et sous les lignes **DSP** et **PDC** : voir le détail juste après ce tableau |
 | **SAMPLING** | Réglages d'Audio Recall, quand une prise Free s'arrête toute seule, et le niveau considéré comme du silence (**Silence below**) |
 | **MIDI** | MIDI Config (voir [MIDI et synchronisation](midi-and-sync.md)) |
@@ -185,6 +186,11 @@ et Manrope, et deux polices pixel : Melodee Pixel et VT323.
 ![Cartes de palettes](../../images/screens/settingspalette.png)
 
 ## Screen Mirror
+
+> **Le plus simple, sur tous les firmwares :** ouvre **http://perfectos.local**
+> dans le navigateur de l'ordinateur. L'onglet **Appareil** montre en haut
+> l'**écran du MPC en direct** (environ six images par seconde). Rien à régler
+> sur le MPC.
 
 Screen Mirror (recopie d'écran) affiche l'écran du MPC sur un ordinateur.
 Il demande le firmware MPC 1.3.0.12. Avec le firmware 1.4, les lignes

@@ -1,0 +1,267 @@
+{
+  "id": "06-stems",
+  "titre": "Stems",
+  "minutes": 15,
+  "intro": "Du teilst eine Schleife in Drums, Bass, Musik und Gesang auf, spielst diese Teile und schaltest sie stumm, und frierst dann den Sound eines Pads mit seinen Effekten ein.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Eine Schleife laden",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Stell dir einen Kuchen frisch aus dem Ofen vor: alles ist miteinander vermischt. Eine Schleife von einer Platte ist genauso. Die Funktion Stems entmischt sie und gibt dir ihre Zutaten zurück: Drums, Bass, Musik und Gesang. Alles passiert auf der MPC, ohne Computer. Laden wir zuerst eine Schleife.",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Schlag auf Pad 13, oben links. Dorthin kommt die Schleife."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Drück Sample Select. Der Datei-Browser öffnet sich, und oben steht das Pad, das die Datei bekommt.",
+          "plus": "B2 wechselt von der SD-Karte zu den Werks-Sounds der MPC. B3 schaltet die Vorschau ein: jede Datei spielt, wenn du auf sie gehst.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. hat eine Testschleife auf deine Karte gelegt, in Samples: Drums, Bass, Akkorde und eine Stimme, alles gemischt. Dreh den Drehregler zur Datei Lesson Stems Loop. Wenn du in einem Ordner bist, geht B1 nach oben. Wenn sie ausgewählt ist, drück den Drehregler."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Drück den Drehregler, um die Schleife auf Pad 13 zu laden. Schlag auf das Pad: du hörst sie."
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "Die Schleife aufteilen",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Drück B1, die linke Taste über dem Display. Die Seite Trim öffnet sich, mit der Wellenform deiner Schleife.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "Halte Shift und drück B3, die rechte Taste. Das Fenster Stems zeigt vier Kästchen, Drums, Bass, Music und Vocals, mit dem leeren Pad, auf das jeder Teil kommt, und wie lange es dauert.",
+          "plus": "B2, Best, ist am Anfang an: Trennung bis 16 Kilohertz in zwei Durchgängen. Ausgeschaltet ist es etwa dreimal schneller, aber auf 11 Kilohertz begrenzt. Du brauchst ein Sample von mindestens einer Sekunde und vier leere Pads."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Merk dir die angezeigten Pad-Nummern, dann drück B3, Separate. Die Arbeit läuft im Hintergrund. Rechne mit weniger als einer Minute für eine Schleife von etwa fünfzehn Sekunden.",
+          "plus": "Um mittendrin abzubrechen, geh zurück zum Fenster Stems und drück B1, Cancel."
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "Bitte warte. Die MPC lässt ein kleines neuronales Netz laufen, ohne Internet. Du kannst in der Zwischenzeit weiterspielen."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Es ist fertig. Die vier Teile liegen auf den leeren Pads nach deiner Schleife, oft in der nächsten Bank. Drück die Taste Plus, um die Bank zu wechseln, und Minus, um zurückzugehen. Schlag nacheinander auf sie: Drums, Bass, Musik, dann Gesang. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Jeder Stem spielt wie das ursprüngliche Pad: gleicher Anfang, gleiches Ende, gleiche Stimmung. Die Dateien liegen in PerfectOS, Samples, Stems.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Schlag jetzt auf alle vier Pads gleichzeitig. Du hörst deine ursprüngliche Schleife, wieder zusammengesetzt. Getrennt kannst du den Gesang ohne die Drums behalten, oder die Drums allein, um sie zu zerschneiden. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Ein einziges Shift plus Minus, Rückgängig, entfernt alle vier Pads auf einmal."
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "Mute und Solo",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Drück Mute. Jetzt schaltet ein Schlag auf ein Pad es stumm oder wieder an, statt es zu spielen. Nichts wird gelöscht.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Schlag auf das Gesangs-Pad. Es leuchtet rot: es ist stumm. Dann halte Shift und schlag auf das Bass-Pad. Das ist Solo: du hörst nur den Bass. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Halte Shift und drück Mute, um alles wieder einzuschalten, dann drück Mute, um den Mute-Modus zu verlassen. Dann schlag auf das Drum-Pad, um es auszuwählen, und drück den Drehregler."
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "Ein Pad einfrieren",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Zweite Idee: statt aufzuteilen, frieren wir ein. Wenn ein Pad mit seinen Effekten so klingt, wie du es magst, kannst du es in ein neues Sample verwandeln, wie ein Foto von einem schön angerichteten Teller. Für ein einzelnes Pad heißt das Flatten. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Einfrieren macht Effekt-Plätze und Rechenleistung frei und lässt dich einen veränderten Sound wie ein ganz neues Sample weiterbearbeiten.",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "Halte Shift und drück Knob FX. Du siehst eine Effektkette, eine Reihe von Plätzen, in denen der Sound von einem Effekt zum nächsten geht.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Drück B3, bis oben dein Pad steht, zum Beispiel PAD B01. Das ist die eigene Kette des Pads, mit vier Plätzen. Dann dreh den Drehregler zum Plus und drück ihn.",
+          "plus": "B3 geht von einer Kette zur nächsten: die Spur, ein Bus, der Master, dann das letzte Pad, das du gespielt hast."
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Die Effektauswahl ist offen. Die Effekte sind in Familien sortiert. Dreh den Drehregler zu Dirt, der Familie, die den Sound aufraut, und drück ihn."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler zu Drive und drück ihn. Schlag auf das Pad: sein Sound ist jetzt verzerrt."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Dreh den Regler K1, unter dem Display, um den Effekt einzustellen. Schlag auf das Pad, um zuzuhören.",
+          "plus": "K2 und K3 stellen die anderen Werte des Effekts ein."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und drück B1, Flatten. Die MPC spielt das Pad einmal und nimmt den Sound samt Effekt als neues Sample auf demselben Pad auf. Die Kette wird geleert.",
+          "plus": "Der eingefrorene Sound liegt in Samples, Flattened. Lautstärke, Panorama und Sends des Pads ändern sich nicht."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Schlag auf das Pad. Es ist derselbe Sound, aber der Effekt ist eingebacken. Wenn dir das Ergebnis nicht gefällt, halte Shift und drück Minus, um es rückgängig zu machen. Drück den Drehregler, um weiterzumachen."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "Resampling",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            11
+          ],
+          "voix": "Ein letztes Werkzeug, das Resampling: aufnehmen, was die MPC spielt, um es in ein Sample zu verwandeln. Halte in deinem Projekt Shift, schlag auf Pad 11, dann auf ein leeres Pad. Dein ganzes Pattern landet auf diesem Pad, bereit zum Zerschneiden mit Chop. Drück den Drehregler, um abzuschließen.",
+          "plus": "Resample nimmt das ausgewählte Pattern mit allen Spuren auf, die spielen. Auf der Seite Song nimmt es den ganzen Song auf.",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}

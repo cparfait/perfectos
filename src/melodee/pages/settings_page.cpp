@@ -267,7 +267,13 @@ void settings_push(Context& c) {
     if (look_row(ui.settings_cursor)) { // the look's cards, the screen drawn in each as the wheel turns
         ui.settings_look = true;
         ui.settings_look_before = ui.settings_cursor == Settings::Palette ? ui.settings.palette : ui.settings.font;
+        return;
     } // other rows: K1 or Minus / Plus
+    // Perfect'OS: Push flips a two-way row (On / Off, Language...) the way K1 would; the rows that reopen the audio
+    // or the camera stay K1's.
+    const unsigned row = ui.settings_cursor;
+    if (row == Settings::LanguageRow) { c.set_setting(row, (ui.settings.choice(row) + 1) % language_count); return; } // the next language, round
+    if (ui.settings.choices(row) == 2 && !Settings::reopens(row)) c.change_setting(row, ui.settings.choice(row) == 0 ? 1 : -1);
 }
 void settings_nudge(Context& c, int way) {
     if (!c.ui.settings_in) { settings_wheel(c, way); return; }

@@ -53,6 +53,10 @@ public:
     bool take_rescan() { return rescan.exchange(false); } // an update zip came: check the card again now
     bool take_note(std::string& text);                    // "Installed Melodee Poly", for the header
     bool take_files_changed() { return files_changed.exchange(false); } // the page changed the card: look again
+    // Perfect'OS: the screen on the page (GET /screen, a PNG). The screen thread draws one only while a page asks
+    // (screen_wanted(), true for two seconds after a request) and hands it over with put_screen().
+    bool screen_wanted(int64_t now_ms) const { return now_ms - screen_asked.load(std::memory_order_relaxed) < 2000; }
+    void put_screen(std::string png) { std::lock_guard<std::mutex> held(screen_lock); screen_png.swap(png); }
 
 private:
     Reply handle(const Request& request, const Body& body);
@@ -74,6 +78,9 @@ private:
     Facts facts;
     std::string note;
     std::atomic<bool> rescan {false}, files_changed {false};
+    std::atomic<int64_t> screen_asked {-100000};
+    std::mutex screen_lock;
+    std::string screen_png; // under screen_lock
     bool closing = false; // under `lock`
 };
 

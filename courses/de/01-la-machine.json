@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "Der Sampler",
+  "minutes": 12,
+  "intro": "Ein Rundgang durch die Bedienelemente der MPC Sample: die Seiten, B1 bis B3 über dem Display, K1 bis K3 darunter, Shift, das Menu und Rückgängig.",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "Der Rundgang",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Machen wir einen Rundgang durch den Sampler. Denk an das Armaturenbrett eines Autos: viele Bedienelemente, aber du benutzt nur wenige auf einmal, und jedes hat seinen Platz. Ich lade ein Kit, damit wir spielen können.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "In der Mitte sind die sechzehn Pads, zum Spielen. Schlag auf Pad 1, unten links.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Links vom Display ist der große Regler Main Volume. Links von den Pads ist der senkrechte Schieberegler, der Fader, mit der Taste Shift direkt darüber. Rechts von den Pads ist das große Rad, der Drehregler: man kann ihn drehen und drücken. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Unten rechts sind die Transporttasten. Das Dreieck ist Play, um die Wiedergabe zu starten. Das Quadrat ist Stop. Seq Record ist direkt über Play. Drück Stop, das Quadrat."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Schau dir auch Sample, Seq, Pad Bank, Erase und die Tasten Minus und Plus an. Du musst dir nicht alles merken: wir sehen sie uns eine nach der anderen an. Drück den Drehregler, um weiterzumachen."
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "Display und Seiten",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Das Display zeigt eine Seite, wie eine Karte, die vor dir liegt. Oben gehören drei Beschriftungen zu den Tasten B1, B2 und B3, direkt über dem Display. Unten gehören drei Karten zu den Reglern K1, K2 und K3, direkt darunter. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Die Regel ist einfach. Was du oben liest, wählst du mit B1 bis B3. Was du unten liest, stellst du mit K1 bis K3 ein. Du bist auf Stage, der Sound-Seite, mit Trim, Play und Mix oben. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Drück B2, die mittlere Taste über dem Display. Die Seite wechselt: die unterstrichene Beschriftung oben zeigt die offene Seite."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Drück B3, die rechte Taste. Wieder eine andere Seite. Kleine Punkte unter einer Beschriftung bedeuten, dass die Taste mehrere Seiten hat: drückst du sie noch einmal, kommt die nächste."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Drück B1, die linke Taste, um zur ersten Seite zurückzukehren, Trim."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Dreh vorsichtig den Regler K1, unter dem Display links. Der Wert auf der linken Karte ändert sich.",
+          "plus": "Ein ausgegrauter Wert mit einem kleinen Strich bedeutet, dass der Regler nicht an derselben Position stand wie der Wert: dreh weiter, und der Wert holt auf."
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shift und Rückgängig",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "Manche Tasten haben eine zweite Funktion, in kleiner Schrift. Du bekommst sie, indem du Shift hältst, wie die Umschalttaste auf einer Tastatur. Halte Shift und drück Minus: du machst rückgängig, was du gerade getan hast, und der Wert kommt zurück."
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und drück Plus: die Änderung kommt zurück. Perfect O.S. merkt sich die letzten fünfhundertzwölf Schritte deiner Arbeit, also keine Panik, wenn du einen Fehler machst.",
+          "plus": "Hältst du Shift plus Minus einen Moment, erscheint die Liste zum Rückgängigmachen; B1, Back, schließt sie."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift funktioniert auch mit den Pads. Halte Shift und schlag auf Pad 8: die Einstellungsseite öffnet sich, mit der Karte Features unten."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features wählt zwischen Basic, den Seiten der Original-App, und Full, das alles zeigt. Eine Lektion zeigt immer Basic, also lass es vorerst so. Halte Shift und schlag noch einmal auf Pad 8, um die Einstellungen zu schließen.",
+          "plus": "Außerhalb der Lektionen bleib auf Full, um dem Kurs zu folgen: Umschalten löscht nichts. Anderswo geht Shift plus ein Druck auf den Drehregler eine Seite zurück."
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Andere Tasten ändern, was die Pads machen, solange du sie hältst. Halte Pad Bank: oben stehen Tracks, Move und Copy. Solange du die Taste hältst, wählen die Pads eine Spur. Lass los, und die Seite kommt zurück.",
+          "plus": "Ein kurzer Druck auf Pad Bank wechselt die Bank; gehalten wählt die Taste eine Spur.",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "Das Menu und Beenden",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Das Menu bringt dich überall hin. Halte den Drehregler einen Moment gedrückt: es öffnet sich über der Seite, mit Back, Here und Go oben. Während einer Lektion funktionieren darin nur B1 und Pad 16. Drück B1, um es zu schließen, dann drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "Außerhalb der Lektionen zeigt B3, Go, sechzehn Orte, angeordnet wie die Pads. Pad 1, Stage. Pad 14, Project. Pad 15, Settings. Pad 16, Learn, für die Lektionen. Die untere Zeile erinnert dich an die Abkürzung jedes Ortes. Drück den Drehregler, um weiterzumachen.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Verloren in den Seiten? Sample bringt dich immer zurück zu Stage, der Sound-Seite. Drück Sample."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Ein letztes Bedienelement: Power. Ein kurzer Druck öffnet den Beenden-Bildschirm: B1 zum Bleiben, B2 zum Ausschalten, B3, um dein Projekt zu speichern und zur Original-App zurückzukehren. Probier es nicht während der Lektion aus. Drück den Drehregler, um abzuschließen.",
+          "plus": "Nach MPC App schalte die MPC aus und wieder ein, um zu Perfect'OS zurückzukommen; bei Firmware 1.4 beantworte die Frage beim Start mit Yes. Es öffnet dein Projekt wieder."
+        }
+      ]
+    }
+  ]
+}

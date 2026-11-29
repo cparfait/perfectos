@@ -1,0 +1,267 @@
+{
+  "id": "06-stems",
+  "titre": "Stems",
+  "minutes": 15,
+  "intro": "Separarás un bucle en batería, bajo, música y voces, tocarás y silenciarás esas partes, y luego congelarás el sonido de un pad con sus efectos.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Cargar un bucle",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Imagina un pastel recién sacado del horno: todo está mezclado. Un bucle sacado de un disco es igual. La función Stems lo desmezcla y te devuelve sus ingredientes: batería, bajo, música y voces. Todo pasa en la MPC, sin ordenador. Empecemos cargando un bucle.",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Toca el pad 13, arriba a la izquierda. Ahí irá el bucle."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Pulsa Sample Select. Se abre el explorador de archivos, y la cabecera indica el pad que recibirá el archivo.",
+          "plus": "B2 cambia de la tarjeta SD a los sonidos de fábrica de la MPC. B3 activa la escucha previa: cada archivo suena al pasar por él.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. ha puesto un bucle de prueba en tu tarjeta, en Samples: batería, bajo, acordes y una voz, todo mezclado. Gira la rueda hasta el archivo Lesson Stems Loop. Si estás dentro de una carpeta, B1 sube. Cuando esté seleccionado, pulsa la rueda."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Pulsa la rueda para cargar el bucle en el pad 13. Toca el pad: puedes oírlo."
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "Separar el bucle",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Pulsa B1, el botón de la izquierda encima de la pantalla. Se abre la página Trim, con la forma de onda de tu bucle.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "Mantén Shift y pulsa B3, el botón de la derecha. La ventana Stems muestra cuatro casillas, Drums, Bass, Music y Vocals, con el pad vacío al que irá cada parte, y cuánto tiempo tardará.",
+          "plus": "B2, Best, está activado al principio: separación hasta 16 kilohercios en dos pasadas. Desactivado, es unas tres veces más rápido, pero limitado a 11 kilohercios. Necesitas un sample de al menos un segundo y cuatro pads vacíos."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Recuerda los números de pad que aparecen, y luego pulsa B3, Separate. El trabajo se hace en segundo plano. Cuenta con menos de un minuto para un bucle de unos quince segundos.",
+          "plus": "Para pararlo a medias, vuelve a la ventana Stems y pulsa B1, Cancel."
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "Espera, por favor. La MPC está ejecutando una pequeña red neuronal, sin internet. Mientras tanto, puedes seguir tocando."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ya está. Las cuatro partes están en los pads vacíos que siguen a tu bucle, a menudo en el banco siguiente. Pulsa el botón más para cambiar de banco, y menos para volver. Tócalas una a una: batería, bajo, música y luego voces. Pulsa la rueda para continuar.",
+          "plus": "Cada stem suena como el pad original: mismo principio, mismo final, misma afinación. Los archivos se guardan en PerfectOS, Samples, Stems.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ahora toca los cuatro pads a la vez. Oyes tu bucle original, recompuesto. Por separado, te permiten quedarte con las voces sin la batería, o solo con la batería para trocearla. Pulsa la rueda para continuar.",
+          "plus": "Un solo Shift y menos, deshacer, quita los cuatro pads a la vez."
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "Silencio y solo",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Pulsa Mute. Ahora tocar un pad lo silencia o lo vuelve a activar, en vez de hacerlo sonar. No se borra nada.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Toca el pad de la voz. Se ilumina en rojo: está silenciado. Luego mantén Shift y toca el pad del bajo. Eso es el solo: solo oyes el bajo. Pulsa la rueda para continuar."
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Mantén Shift y pulsa Mute para reactivarlo todo, y luego pulsa Mute para salir del modo mute. Después toca el pad de la batería para seleccionarlo, y pulsa la rueda."
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "Congelar un pad",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Segunda idea: en vez de separar, congelamos. Cuando un pad suena como te gusta, con sus efectos, puedes convertirlo en un sample nuevo, como una foto de un plato bien presentado. Para un solo pad, esto se llama Flatten. Pulsa la rueda para continuar.",
+          "plus": "Congelar libera huecos de efectos y potencia de cálculo, y te permite retrabajar un sonido transformado como si fuera un sample nuevo.",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "Mantén Shift y pulsa Knob FX. Ves una cadena de efectos, una fila de huecos donde el sonido pasa de un efecto al siguiente.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pulsa B3 hasta que la cabecera muestre el nombre de tu pad, por ejemplo PAD B01. Es la cadena propia del pad, con cuatro huecos. Luego gira la rueda hasta el más, y púlsala.",
+          "plus": "B3 pasa de una cadena a la siguiente: la pista, un bus, el máster y luego el último pad que has tocado."
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "El selector de efectos está abierto. Los efectos están ordenados por familias. Gira la rueda hasta Dirt, la familia que ensucia el sonido, y púlsala."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gira la rueda hasta Drive y púlsala. Toca el pad: ahora su sonido está distorsionado."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Gira el mando K1, debajo de la pantalla, para ajustar el efecto. Toca el pad para escucharlo.",
+          "plus": "K2 y K3 ajustan los demás valores del efecto."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Mantén Shift y pulsa B1, Flatten. La MPC toca el pad una vez y graba el sonido, efecto incluido, como un sample nuevo en ese mismo pad. La cadena se vacía.",
+          "plus": "El sonido congelado se guarda en Samples, Flattened. El volumen, el panorama y los envíos del pad no cambian."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Toca el pad. Es el mismo sonido, pero con el efecto integrado. Si no te gusta el resultado, mantén Shift y pulsa menos para deshacer. Pulsa la rueda para continuar."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "Resample",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            11
+          ],
+          "voix": "Una última herramienta, el resampleo: grabar lo que toca la MPC para convertirlo en un sample. En tu proyecto, mantén Shift, toca el pad 11, y luego un pad vacío. Todo tu patrón cae en ese pad, listo para trocearlo con Chop. Pulsa la rueda para terminar.",
+          "plus": "Resample toma el patrón seleccionado con todas las pistas que están sonando. En la página Song, graba el tema entero.",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}

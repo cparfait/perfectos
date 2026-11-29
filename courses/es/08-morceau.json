@@ -1,0 +1,266 @@
+{
+  "id": "08-morceau",
+  "titre": "Hacer un tema",
+  "minutes": 15,
+  "intro": "Tocarás tus secuencias en directo, las convertirás en un tema en la página Song, y luego aprenderás a guardarlo, exportarlo y pasarlo a un ordenador.",
+  "lecons": [
+    {
+      "id": "jouer",
+      "titre": "Tocar en directo",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Una secuencia suena en bucle sin fin. Un tema tiene un principio, una parte central y un final. Piensa en una lista de reproducción: tus secuencias son las canciones, y el tema es el orden en que las pones. Empecemos grabando una secuencia.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Pulsa Seq Record para prepararte para grabar."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Pulsa Play. Un compás de metrónomo te prepara: es la cuenta previa.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Espera a que termine la cuenta previa."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Toca un ritmo: el bombo en el pad 1, la caja en el pad 2, el charles en el pad 3. Cuando te guste, pulsa la rueda."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Pulsa Seq Record para dejar de grabar. La reproducción sigue, así que no la pares. Perfect O.S. anota todo lo que tocas desde Play hasta Stop. Eso es una jam."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Pulsa Seq. La página de secuencias muestra tus dieciséis secuencias colocadas como los pads, con la número 1 abajo a la izquierda. Una casilla coloreada contiene notas."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Toca el pad 2 para lanzar la secuencia 2. Empieza en el compás siguiente, a tempo. Está vacía: en tu tema, será una pausa, un break."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Deja pasar uno o dos compases de silencio, y luego toca el pad 1 para volver a tu ritmo."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Deja sonar unos compases, y luego pulsa Stop. Acabas de grabar una jam sin armar nada.",
+          "plus": "Una pasada de menos de dos compases no se guarda. Perfect'OS guarda las ocho jams más recientes."
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "titre": "La página Song",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 12",
+          "controle": {
+            "type": "Pad",
+            "id": 11,
+            "avec": "Shift"
+          },
+          "voix": "Mantén Shift y toca el pad 12. Esto es Song: una línea de tiempo, compás a compás, con una fila por pista. Abajo a la derecha, el número de jams guardadas.",
+          "termes": [
+            "piste"
+          ]
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Mantén Shift y pulsa B1, Jams. Tu jam aparece entera, con las secuencias que lanzaste y los compases de cada pista.",
+          "plus": "La más reciente aparece primero; la rueda elige otra. B2 la reproduce, y K1 y K2 eligen el primer y el último compás que se conservan."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Pulsa B3, Take. Vuelves a Song, con bloques en las filas. Son clips: cada uno toca un patrón durante unos compases. El orden y la duración de las partes forman el arreglo.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Pulsa Play. Song reproduce tu tema desde el cursor, parte tras parte."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Pulsa Stop para pararlo."
+        },
+        {
+          "geste": "EDIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "La rueda mueve el cursor de compás en compás. Sobre un clip, B3 lo duplica justo detrás para alargar una parte, y Erase lo borra. Shift y menos deshace. Pruébalo, luego pulsa Sample para volver, y pulsa la rueda para continuar.",
+          "plus": "Los botones más y menos saltan de un marcador al siguiente. Pad Bank muestra las dieciséis pistas a la vez. B2 divide el clip que está bajo el cursor."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "titre": "Guardar y exportar",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15,
+            "avec": "Shift"
+          },
+          "voix": "Tu trabajo vive en un proyecto, guardado en la tarjeta. Mantén Shift y toca el pad 16. La página Project indica Saved, o Unsaved, todavía sin guardar.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Aquí, este proyecto de práctica no se conserva. En tu propio proyecto, pulsa B1, Save As, escribe un nombre con los pads como en un teléfono, y luego pulsa B3, Save. Por ahora, pulsa Sample para volver.",
+          "plus": "El pad 14 escribe un espacio, el pad 15 cambia a números, el pad 16 borra, B2 cambia entre mayúsculas y minúsculas. El proyecto se guarda en PerfectOS, Projects."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Buena noticia: Perfect O.S. también guarda por sí solo. Es el guardado automático, tres segundos después de tu última acción, cuando la reproducción está parada. Ponerle un nombre sirve sobre todo para encontrarlo después. Pulsa la rueda para continuar.",
+          "plus": "Si el guardado automático está desactivado en los ajustes, B1 muestra Save: púlsalo cada vez que quieras guardar."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Exportar es escribir tu tema en un archivo de audio que cualquier ordenador puede reproducir. En Song, pulsa B1, Export, gira la rueda hasta Mixdown, luego B2 para poner nombre al archivo y B3 para escribirlo. Pulsa la rueda para continuar.",
+          "plus": "El archivo WAV va a PerfectOS, Mixdowns. 32-bit float conserva la mejor calidad; 16-bit es el formato del CD, el más compatible."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Cuidado con una palabra que puede confundirte. En la exportación, Stems significa un archivo por pista, para terminar la mezcla en un ordenador. No se separa nada: cada parte ya estaba separada en tu proyecto. Pulsa la rueda para continuar.",
+          "plus": "La exportación Stems escribe un WAV por pista, por bus, por submezcla usada, por pad de kit tocado, más la mezcla, en PerfectOS, Stems.",
+          "termes": [
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinateur",
+      "titre": "En el ordenador",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Para recuperar tus archivos, conecta la MPC al ordenador con un cable USB C. En un navegador web, abre perfectos punto local, y luego la pestaña Files. Puedes escuchar y descargar tus archivos WAV mientras la MPC sigue funcionando. Pulsa la rueda para continuar.",
+          "plus": "Si la dirección no responde, prueba http://192.168.155.1. También hay una carpeta compartida: conéctate como invitado y abre SD Card."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Otra forma: en la página Project, pulsa B2, Open, y luego SD card access, arriba de la lista. La tarjeta aparece como un disco. Copia tus archivos, expulsa el disco en el ordenador, y luego pulsa B1, Eject, en la MPC. Pulsa la rueda para continuar."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Para terminar una sesión, pulsa brevemente el botón Power. En la pantalla de salida, B2, Power Off, guarda el proyecto y apaga la MPC. La próxima vez que la enciendas, Perfect O.S. volverá a abrir tu proyecto. Pulsa la rueda para continuar."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "¡Muy bien! Has hecho todo el camino, desde tu primer golpe en un pad hasta un tema exportado. Ese es exactamente el recorrido de un productor con la MPC. Vuelve a hacer las lecciones cuando quieras y, sobre todo, haz música. ¡Enhorabuena! Pulsa la rueda para terminar."
+        }
+      ]
+    }
+  ]
+}

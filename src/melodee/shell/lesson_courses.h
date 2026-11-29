@@ -277,12 +277,16 @@ inline const Lesson& course_at(unsigned n) {
     return courses[n % course_count];
 }
 
-// A course's title on LEARN in the lessons' language (Settings::language: 0 English, 1 French), UTF-8.
+// A course's title on LEARN in the lessons' language (Settings::language: en, fr, de, it, es), UTF-8.
 inline const char* course_title(unsigned n, unsigned language) {
-    static const char* const titles[2][course_count] {
+    static const char* const titles[5][course_count] {
         {"Welcome", "The Machine", "Playing", "Record", "Build", "Sample", "Stems", "Mixer", "Make a song"},
-        {"Bienvenue", "La machine", "Jouer", "Enregistrer", "Construire", "Sampler", "Stems", "Mixer", "Faire un morceau"}};
-    return titles[language == 1][n % course_count];
+        {"Bienvenue", "La machine", "Jouer", "Enregistrer", "Construire", "Sampler", "Stems", "Mixer", "Faire un morceau"},
+        {"Willkommen", "Der Sampler", "Spielen", "Aufnehmen", "Aufbauen", "Sampeln", "Stems", "Mixer", "Song bauen"},
+        {"Benvenuto", "La macchina", "Suonare", "Registrare", "Costruire", "Campionare", "Stems", "Mixer", "Fare un brano"},
+        {"Bienvenida", "El sampler", "Tocar", "Grabar", "Construir", "Samplear", "Stems", "Mezclar", "Hacer un tema"},
+    };
+    return titles[language % 5][n % course_count];
 }
 
 // The folder of the course's voice: autorun/perfectos/lessons/<en|fr>/<this>/<step>.wav.

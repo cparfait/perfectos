@@ -5,15 +5,24 @@ The spoken steps in autorun/perfectos/lessons/ were made with Piper
 (https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later), a program used
 to make them; none of its code is in Perfect'OS.
 
-French (fr_FR): the "tom" voice, medium quality, by Tjiho, under the GNU Affero
-General Public License, version 3 (the same licence as Perfect'OS; see
-../LICENSE-AGPL-3.0.txt):
-  https://git.bksp.space/Tjiho/French-tts-model-piper
-  https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/tom/medium
+French (fr_FR): a synthetic voice, made with a text-to-speech service under the
+Perfect'OS author's subscription and its terms. Before: the Piper "tom" voice (AGPL-3.0, by Tjiho).
 
-English (en_GB), for the English lessons to come: the "cori" voice, high
-quality, by Bryce Beattie, trained on public-domain LibriVox recordings
-(https://brycebeattie.com/files/tts/, https://librivox.org).
+English: a synthetic voice, made with a text-to-speech service under the
+Perfect'OS author's subscription and its terms, for every course but the last; "08-morceau" is still the Piper "cori" voice (en_GB,
+high quality, by Bryce Beattie, trained on public-domain LibriVox recordings) until it is redone.
+
+German (de_DE): the "thorsten" voice, medium quality, from Thorsten Mueller's
+Thorsten-Voice dataset (https://github.com/thorstenMueller/Thorsten-Voice), CC0.
+
+Italian (it_IT): the "paola" voice, medium quality, dataset CC0
+(https://github.com/OHF-Voice/voice-datasets).
+
+Spanish (es_ES): the "davefx" voice, medium quality, dataset CC0
+(https://github.com/OHF-Voice/voice-datasets).
+
+All from https://huggingface.co/rhasspy/piper-voices. The release ships the
+files as Ogg Vorbis (lessons/<language>/<course>/NN.ogg).
 
 The lessons' texts are Perfect'OS's own (courses/ in its source), under the
 AGPL-3.0. courses/make_voice.py makes these files from them.

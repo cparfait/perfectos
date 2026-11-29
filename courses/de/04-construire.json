@@ -1,0 +1,336 @@
+{
+  "id": "04-construire",
+  "titre": "Aufbauen",
+  "minutes": 14,
+  "intro": "Du verteilst deine Sounds auf mehrere Spuren, baust eine Strophe und einen Refrain, wechselst live zwischen ihnen, schaltest Spuren stumm und lässt zwei Hi-Hats sich gegenseitig abschneiden.",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "Eine Spur pro Familie",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Ich lade ein Drumkit auf Spur 1. Denk an eine kleine Band: jeder Musiker hat ein Instrument, und das ist eine Spur. Du legst eine Sound-Familie auf jede Spur, damit du jede einzeln einstellen oder stummschalten kannst, ohne die anderen anzufassen.",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Zuerst brauchst du eine Drum-Schleife. Mach es wie im vorigen Modul: Seq Record, dann Play, spiel die Kick und die Snare, dann Seq Record, um die Aufnahme zu stoppen, und Stop. Dann drück den Drehregler.",
+          "plus": "Für eine Schleife über zwei Takte halte Seq und dreh K1, bevor du aufnimmst.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "Halte Pad Bank und drück Pad 2, um Spur 2 zu wählen. Sie ist leer, also bietet das Display die Spurtypen an: Drum, Keygroup, Plugin, MIDI und Audio. Die letzte Karte, Learn, bringt dich zurück zu den Lektionen."
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler zu Drum, einer Kit-Spur für eine andere Sound-Familie, dann drück den Drehregler.",
+          "plus": "B1, Cancel, geht zurück zur nächsten Spur, die nicht leer ist."
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Das Display bietet jetzt die Quellen für das Kit an. Dreh den Drehregler zu Card, dann drück ihn. Der Sample-Browser öffnet sich.",
+          "plus": "Empty erzeugt ein Kit ganz ohne Sounds. Input öffnet die Aufnahme für sein erstes Sample. B1, Back, geht zurück zu den Typen."
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dreh den Drehregler, um durch die Liste zu blättern. Wenn deine Karte leer ist, drück B2, um zu den Werks-Sounds zu wechseln. Wenn du auf einem Percussion-Ordner bist, drück den Drehregler, um ihn zu öffnen.",
+          "plus": "B1 geht einen Ordner nach oben. B3 spielt jede Datei, wenn du darüber gehst."
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Geh zu einem Shaker-, Tamburin- oder Conga-Sound, halte Shift und schlag auf ein Pad: der Sound wird auf das nächste leere Pad geladen. Lade zwei oder drei Sounds. Drück Sample Select, um den Browser zu schließen, dann drück den Drehregler."
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Drück Play, dann Seq Record, und spiel deine Percussion über die Drums. Drück Seq Record zum Stoppen, dann Stop. Jede Spur hat in ihr eigenes Pattern aufgenommen. Dann drück den Drehregler.",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "Strophe und Refrain",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Jeder Musiker hat eine Mappe mit Notenblättern: jedes Blatt ist ein Pattern, die Noten einer einzigen Spur. Die Sequenz ist die Karte, die sagt, welches Pattern auf jeder Spur spielt. Drück Seq: die Seite Sequences zeigt die sechzehn Sequenzen, angeordnet wie die Pads.",
+          "plus": "Wenn sich eine andere Sequenz-Seite öffnet, drück noch einmal Seq, um zu Sequences zu gehen.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Drück B1, die linke Taste über dem Display. Du siehst die Seite Patterns der gewählten Spur, mit Seq 1 oben. Rechts jede Spur und das Pattern, das sie spielt. Gefärbte Kästchen enthalten Noten."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Drück noch einmal B1, um zu Sequences zurückzukehren."
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und drück B2, Capture. Die Sequenz, die du als Nächstes wählst, behält die Patterns, die gerade spielen.",
+          "plus": "B1, Cancel, bricht ab, bevor du das Pad wählst. Es werden keine Noten kopiert, und ein einziges Rückgängig reicht."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Schlag auf Pad 1. Das Kästchen von Sequenz 1 ist gefärbt: es behält deine Strophe."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Schlag auf Pad 2. Du hörst keine Änderung, und das ist normal: eine neue Sequenz behält nichts. Aber sie ist jetzt die aktuelle Sequenz, also geht die nächste Änderung in sie."
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "Auf dieser Seite wählen Minus und Plus die Spur. Drück Minus, um zu Spur 1 zurückzukehren, den Drums.",
+          "plus": "Anderswo wählt auch Pad Bank gehalten plus ein Pad die Spur."
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Kopieren wir das Drum-Pattern für den Refrain. Halte Seq, halte Pad 1 und drück Pad 2. Lass alles los. Dann halte Seq und drück Pad 2: die Kopie beginnt zu spielen. Dann drück den Drehregler.",
+          "plus": "Mit gehaltenem Seq enthält ein schwach leuchtendes Pad Noten, und ein hell leuchtendes Pad ist das Pattern, das spielt. Patterns werden von den Sequenzen geteilt: an einer Kopie zu arbeiten schützt die Strophe."
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Drück Sample, um zu Stage zurückzukehren, wo die Pads die Drums spielen. Drück Play, dann Seq Record, und füg ein paar Snare- oder Crash-Schläge hinzu. Drück Seq Record, um die Aufnahme zu stoppen, und lass die Wiedergabe laufen. Dann drück den Drehregler."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Das ist dein Refrain. Die Strophe hat sich nicht verändert, weil du an einer Kopie gearbeitet hast. Drück Seq, um zur Seite Sequences zurückzukommen.",
+          "plus": "Wenn sich Patterns öffnet, drück noch einmal Seq."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Schlag während der Wiedergabe auf Pad 1, um die Strophe zu starten. Das Pad blinkt, dann kommt der Wechsel im nächsten Takt, so bleibst du im Takt."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Hör einen Moment zu, dann schlag auf Pad 2: der Refrain kommt im nächsten Takt zurück. Du wechselst live zwischen den Teilen.",
+          "plus": "Von jeder anderen Seite aus startet auch Seq plus Shift gehalten plus ein Pad eine Sequenz."
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "Mute und Solo",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Öffne den Mixer: halte Pad FX und drück Knob FX. Im Mixer stehen die Pads für die Spuren.",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Drück Mute. Eine Spur stummschalten ist wie ein Musiker, der die Hände auf die Knie legt: sie wird still, ohne gelöscht zu werden.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Schlag auf Pad 2. Es wird rot, und du hörst die Percussion nicht mehr. Im Mute-Modus schaltet ein Schlag auf ein Pad seine Spur stumm oder wieder an.",
+          "plus": "Wenn Mute quantize in den Einstellungen an ist, wartet das Stummschalten auf den nächsten Rasterschritt, und das Pad blinkt."
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und schlag auf Pad 1. Es wird weiß: das ist Solo, und du hörst nur die Drums."
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "Halte Shift und drück Mute: alle Spuren kommen auf einmal zurück, ohne Solo."
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Drück noch einmal Mute, um den Mute-Modus zu verlassen. Die Pads spielen wieder normal."
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "Die abschneidende Hi-Hat",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Wenn der Schlagzeuger die Hi-Hat schließt, verstummt das offene Becken sofort. Das ahmen wir mit einer Mute-Gruppe nach. Drück Sample, um zur Seite Stage von Spur 1 zurückzukehren.",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Schlag auf Pad 3, die geschlossene Hi-Hat. Stage zeigt jetzt die Seiten für dieses Pad."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Drück B2, die mittlere Taste über dem Display, um die Seite Play zu öffnen. Dort stellt K1 Mono oder Poly ein, und K2 die Mute-Gruppe."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Dreh K2 auf Gruppe 1. Gruppe 0 bedeutet keine Gruppe.",
+          "plus": "Die Mute-Gruppe schneidet die anderen Pads derselben Gruppe ab, nie das Pad selbst."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Schlag jetzt auf das Pad deiner offenen Hi-Hat oder eines langen Beckens, und setz es mit K2 auch in Gruppe 1. Schlag auf die offene Hi-Hat, dann sofort auf die geschlossene: die offene verstummt sofort. Drück den Drehregler, um abzuschließen.",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

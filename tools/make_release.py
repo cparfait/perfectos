@@ -29,6 +29,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -152,8 +153,19 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
         files[f"{PACKAGE}/lessons/loops/{loop.name}"] = loop.read_bytes()
     # The courses' voice (courses/make_voice.py), where shell/lesson_jobs.cpp looks for it. None made: silent lessons.
     voice = ROOT / "build/voice"
-    for wav in sorted(voice.glob("*/*/*.wav")) if voice.is_dir() else []: # build/voice/<en|fr>/<course>/NN.wav
-        files[f"{PACKAGE}/lessons/{wav.parent.parent.name}/{wav.parent.name}/{wav.name}"] = wav.read_bytes()
+    # build/voice/<language>/<course>/NN.wav, shipped as Ogg Vorbis (a tenth of the size; the MPC reads Ogg) where
+    # ffmpeg is on the PATH, kept in build/voice-ogg; else as WAV.
+    ffmpeg = shutil.which("ffmpeg")
+    for wav in sorted(voice.glob("*/*/*.wav")) if voice.is_dir() else []:
+        where = f"{PACKAGE}/lessons/{wav.parent.parent.name}/{wav.parent.name}/"
+        if not ffmpeg:
+            files[where + wav.name] = wav.read_bytes()
+            continue
+        ogg = ROOT / "build/voice-ogg" / wav.relative_to(voice).with_suffix(".ogg")
+        if not ogg.is_file() or ogg.stat().st_mtime < wav.stat().st_mtime:
+            ogg.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(wav), "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "4", str(ogg)], check=True)
+        files[where + ogg.name] = ogg.read_bytes()
     if any(name.startswith(f"{PACKAGE}/lessons/") for name in files):
         files[f"{PACKAGE}/licenses/voice/README.txt"] = (ROOT / "courses/VOICE.txt").read_bytes()
     assert all(name.startswith("autorun/") or name == TOP for name in files), "the zip is the autorun folder and its top autorun.sh"

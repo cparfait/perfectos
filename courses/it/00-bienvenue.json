@@ -1,0 +1,150 @@
+{
+  "id": "00-bienvenue",
+  "titre": "Benvenuto",
+  "minutes": 5,
+  "intro": "Scopri cos'è un MPC, cosa ci aggiunge Perfect'OS, i tuoi primi suoni sui pad e come funzionano le lezioni.",
+  "lecons": [
+    {
+      "id": "lecons",
+      "titre": "Le lezioni",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Ti do il benvenuto in Perfect O.S.. Mentre carico un kit di batteria, mettiti a tuo agio. Collega le cuffie o gli altoparlanti, e porta il grande potenziometro Main Volume, a sinistra dello schermo, a circa un quarto.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Ecco come funzionano le lezioni. In alto sullo schermo, poche parole ti dicono cosa fare, e il tasto o il pad da usare lampeggia. Nel frattempo, gli altri tasti non fanno niente. Per riascoltare una spiegazione, gira la manopola verso sinistra. Premi la manopola per continuare.",
+          "plus": "Da B1 a B3, Shift, meno e più, i potenziometri e la manopola non hanno luce: il loro passo è indicato sullo schermo."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Niente di quello che fai durante una lezione viene salvato: puoi provare di tutto. Per uscire, tieni premuta la manopola per un momento: si apre il Menu. Il pad 16, Leave, interrompe la lezione, e B1 chiude il Menu. Premi la manopola per continuare."
+        }
+      ]
+    },
+    {
+      "id": "mpc",
+      "titre": "L'MPC e Perfect'OS",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Un MPC sono tre macchine in una sola scatola. Un campionatore, che conserva suoni registrati chiamati campioni. Una drum machine, per suonare quei suoni su sedici pad. E un sequencer, che risuona in loop quello che hai suonato. Premi la manopola per continuare.",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Akai ha lanciato il primo MPC alla fine degli anni ottanta. I produttori hip-hop lo hanno adottato per tagliare i dischi e risuonare i pezzi sui pad. Oggi lo trovi in quasi tutti gli stili. Premi la manopola per continuare."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. parte dalla scheda microSD, al posto dell'app originale. È una versione derivata da Melodee, l'app creata da Kerem Kiliç, di Ellic Studio. Non cambia niente sul campionatore: togli la scheda, e torna com'era. Premi la manopola per continuare."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. aggiunge sedici tracce per progetto, strumenti plug-in, un mixer, effetti, un looper e una modalità Song per arrangiare un brano. Sa anche separare una canzone in batteria, basso, musica e voce. Premi la manopola per continuare.",
+          "plus": "Quando l'MPC è collegato via USB-C, la pagina web http://perfectos.local trasferisce i file e mostra il manuale.",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "titre": "Primi suoni",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Proviamo subito. Colpisci il pad 1, il quadrato di gomma in basso a sinistra. Senti una cassa. Se è troppo bassa, alza piano Main Volume.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Ora colpisci il pad 2, subito alla sua destra. È il rullante. Colpisci più forte, poi più piano: il pad sente la tua forza, come il tasto di un pianoforte.",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "Il pad 16 è in alto, tutto a destra. Colpiscilo. Ogni pad suona il suo suono, e tutti e sedici insieme formano un kit.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Suona liberamente sui pad, quanto vuoi. Prova un bum sul pad 1 e uno schiocco sul pad 2, uno dopo l'altro. Quando hai finito, premi la manopola per continuare."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Le prossime lezioni ti mostrano il campionatore, poi come suonare un kit, registrare un ritmo, caricare i tuoi campioni, tagliarli e mixare le tue tracce. Falle in ordine. Le trovi nel Menu, su B3, Go, poi pad 16, Learn. Premi la manopola per finire."
+        }
+      ]
+    }
+  ]
+}

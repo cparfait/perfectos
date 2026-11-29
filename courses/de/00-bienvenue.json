@@ -1,0 +1,150 @@
+{
+  "id": "00-bienvenue",
+  "titre": "Willkommen",
+  "minutes": 5,
+  "intro": "Erfahre, was eine MPC ist, was Perfect'OS hinzufügt, spiel deine ersten Sounds auf den Pads und lerne, wie die Lektionen funktionieren.",
+  "lecons": [
+    {
+      "id": "lecons",
+      "titre": "Die Lektionen",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Willkommen bei Perfect O.S.. Während ich ein Drumkit lade, mach es dir bequem. Schließ deine Kopfhörer oder Lautsprecher an und stell den großen Regler Main Volume, links vom Display, auf etwa ein Viertel.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "So funktionieren die Lektionen. Oben auf dem Display sagen dir ein paar Wörter, was zu tun ist, und die Taste oder das Pad, das du brauchst, blinkt. Die anderen Tasten machen solange nichts. Um eine Erklärung noch einmal zu hören, dreh den Drehregler nach links. Drück den Drehregler, um weiterzumachen.",
+          "plus": "B1 bis B3, Shift, Minus und Plus, die Regler und der Drehregler haben kein Licht: ihr Schritt wird auf dem Display angezeigt."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Nichts, was du während einer Lektion machst, wird gespeichert: du kannst alles ausprobieren. Zum Verlassen halte den Drehregler einen Moment gedrückt: das Menu öffnet sich. Pad 16, Leave, beendet die Lektion, und B1 schließt das Menu. Drück den Drehregler, um weiterzumachen."
+        }
+      ]
+    },
+    {
+      "id": "mpc",
+      "titre": "Die MPC und Perfect'OS",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Eine MPC sind drei Geräte in einer Kiste. Ein Sampler, der aufgenommene Sounds speichert, die Samples heißen. Ein Drumcomputer, um diese Sounds auf sechzehn Pads zu spielen. Und ein Sequencer, der das, was du gespielt hast, in einer Schleife wiedergibt. Drück den Drehregler, um weiterzumachen.",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Akai hat die erste MPC Ende der neunzehnhundertachtziger Jahre herausgebracht. Hip-Hop-Produzenten haben damit Platten zerschnitten und die Stücke auf den Pads neu gespielt. Heute findet man sie in fast jedem Musikstil. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. läuft von der microSD-Karte, anstelle der Original-App. Es ist eine Version, die von Melodee abgeleitet ist, der App von Kerem Kiliç, von Ellic Studio. Es verändert nichts an der MPC: nimm die Karte heraus, und alles ist wieder wie vorher. Drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. bringt sechzehn Spuren pro Projekt, Plug-in-Instrumente, einen Mixer, Effekte, einen Looper und einen Song-Modus, um ein Stück zu arrangieren. Es kann auch einen Song in Drums, Bass, Musik und Gesang aufteilen. Drück den Drehregler, um weiterzumachen.",
+          "plus": "Wenn die MPC über USB-C verbunden ist, überträgt die Webseite http://perfectos.local Dateien und zeigt das Handbuch.",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "titre": "Erste Sounds",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Probieren wir es gleich aus. Schlag auf Pad 1, das Gummiquadrat unten links. Du hörst eine Kickdrum. Wenn es zu leise ist, dreh Main Volume langsam auf.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Schlag jetzt auf Pad 2, gleich rechts daneben. Das ist die Snare. Schlag fester, dann sanfter: das Pad spürt deine Kraft, wie eine Klaviertaste.",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "Pad 16 ist ganz oben rechts. Schlag darauf. Jedes Pad spielt seinen eigenen Sound, und alle sechzehn zusammen ergeben ein Kit.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Spiel frei auf den Pads, so lange du willst. Probier ein Bumm auf Pad 1 und einen Klatsch auf Pad 2, einen nach dem anderen. Wenn du fertig bist, drück den Drehregler, um weiterzumachen."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Die nächsten Lektionen zeigen dir den Sampler, dann wie du ein Kit spielst, einen Beat aufnimmst, deine Samples lädst, sie zerschneidest und deine Spuren mischst. Mach sie der Reihe nach. Du findest sie im Menu, unter B3, Go, dann Pad 16, Learn. Drück den Drehregler, um abzuschließen."
+        }
+      ]
+    }
+  ]
+}

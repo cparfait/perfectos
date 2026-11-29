@@ -3,6 +3,36 @@
 // Melodee's web page: the link to the MPC in the header on every page, the
 // device page's update and plug-in uploads, and the docs' side lists.
 "use strict";
+// Perfect'OS: the page in French (/) or English (/en): its own words follow <html lang>, FR · EN switches,
+// and the choice is kept in this browser.
+const LANGUAGE = document.documentElement.lang || "fr";
+const LANGUAGES = ["fr", "en", "de", "it", "es"];
+const TR = {"en": {"Non connecté": "Not connected", "Redémarrage": "Restarting", "Aucune": "None", "Pas de carte SD dans le MPC": "No SD card in the MPC", "Dépose ici ou choisis": "Drop here or choose", "Le MPC ne répond plus": "The MPC stopped answering", "Échec": "Failed", "Appuie sur INSTALL sur le MPC pour passer à ": "Press INSTALL on the MPC to update to ", "Mis à jour : ": "Updated to ", "La mise à jour a échoué": "Update failed", "Installé : ": "Installed ", "Aucun pour l'instant": "None yet", "Pas de carte SD": "No SD card", "Supprimer": "Delete", "Supprimer ": "Delete ", "Supprimé : ": "Deleted ", "Impossible d'ouvrir ce dossier": "Cannot open this folder", "Vide. Dépose des fichiers ici.": "Empty. Drop files here.", "Vide": "Empty", "Carte SD": "SD card", "Écouter": "Play", "Télécharger": "Download", "Nom du nouveau dossier": "New folder name", "Envoi…": "Sending…", "Sauvegarde du projet…": "Saving the project…", "Vérification de la mise à jour…": "Checking the update…", "Copie sur la carte…": "Copying to the card…", "Redémarrage…": "Restarting…", " sur ": " of "}, "de": {"Non connecté": "Nicht verbunden", "Redémarrage": "Neustart", "Aucune": "Keine", "Pas de carte SD dans le MPC": "Keine SD-Karte im MPC", "Dépose ici ou choisis": "Hier ablegen oder auswählen", "Le MPC ne répond plus": "Der MPC antwortet nicht mehr", "Échec": "Fehlgeschlagen", "Appuie sur INSTALL sur le MPC pour passer à ": "Drück INSTALL auf dem MPC für ", "Mis à jour : ": "Aktualisiert: ", "La mise à jour a échoué": "Aktualisierung fehlgeschlagen", "Installé : ": "Installiert: ", "Aucun pour l'instant": "Noch keine", "Pas de carte SD": "Keine SD-Karte", "Supprimer": "Löschen", "Supprimer ": "Löschen: ", "Supprimé : ": "Gelöscht: ", "Impossible d'ouvrir ce dossier": "Dieser Ordner lässt sich nicht öffnen", "Vide. Dépose des fichiers ici.": "Leer. Leg hier Dateien ab.", "Vide": "Leer", "Carte SD": "SD-Karte", "Écouter": "Anhören", "Télécharger": "Herunterladen", "Nom du nouveau dossier": "Name des neuen Ordners", "Envoi…": "Senden…", "Sauvegarde du projet…": "Projekt wird gesichert…", "Vérification de la mise à jour…": "Aktualisierung wird geprüft…", "Copie sur la carte…": "Kopieren auf die Karte…", "Redémarrage…": "Neustart…", " sur ": " von "}, "it": {"Non connecté": "Non connesso", "Redémarrage": "Riavvio", "Aucune": "Nessuna", "Pas de carte SD dans le MPC": "Nessuna scheda SD nell'MPC", "Dépose ici ou choisis": "Trascina qui o scegli", "Le MPC ne répond plus": "L'MPC non risponde più", "Échec": "Non riuscito", "Appuie sur INSTALL sur le MPC pour passer à ": "Premi INSTALL sull'MPC per passare a ", "Mis à jour : ": "Aggiornato: ", "La mise à jour a échoué": "Aggiornamento non riuscito", "Installé : ": "Installato: ", "Aucun pour l'instant": "Nessuno per ora", "Pas de carte SD": "Nessuna scheda SD", "Supprimer": "Elimina", "Supprimer ": "Elimina ", "Supprimé : ": "Eliminato: ", "Impossible d'ouvrir ce dossier": "Impossibile aprire questa cartella", "Vide. Dépose des fichiers ici.": "Vuota. Trascina qui i file.", "Vide": "Vuota", "Carte SD": "Scheda SD", "Écouter": "Ascolta", "Télécharger": "Scarica", "Nom du nouveau dossier": "Nome della nuova cartella", "Envoi…": "Invio…", "Sauvegarde du projet…": "Salvataggio del progetto…", "Vérification de la mise à jour…": "Verifica dell'aggiornamento…", "Copie sur la carte…": "Copia sulla scheda…", "Redémarrage…": "Riavvio…", " sur ": " di "}, "es": {"Non connecté": "No conectado", "Redémarrage": "Reiniciando", "Aucune": "Ninguna", "Pas de carte SD dans le MPC": "No hay tarjeta SD en el MPC", "Dépose ici ou choisis": "Suelta aquí o elige", "Le MPC ne répond plus": "El MPC ya no responde", "Échec": "Error", "Appuie sur INSTALL sur le MPC pour passer à ": "Pulsa INSTALL en el MPC para pasar a ", "Mis à jour : ": "Actualizado: ", "La mise à jour a échoué": "La actualización ha fallado", "Installé : ": "Instalado: ", "Aucun pour l'instant": "Ninguno por ahora", "Pas de carte SD": "No hay tarjeta SD", "Supprimer": "Eliminar", "Supprimer ": "Eliminar ", "Supprimé : ": "Eliminado: ", "Impossible d'ouvrir ce dossier": "No se puede abrir esta carpeta", "Vide. Dépose des fichiers ici.": "Vacía. Suelta archivos aquí.", "Vide": "Vacía", "Carte SD": "Tarjeta SD", "Écouter": "Escuchar", "Télécharger": "Descargar", "Nom du nouveau dossier": "Nombre de la carpeta nueva", "Envoi…": "Enviando…", "Sauvegarde du projet…": "Guardando el proyecto…", "Vérification de la mise à jour…": "Comprobando la actualización…", "Copie sur la carte…": "Copiando en la tarjeta…", "Redémarrage…": "Reiniciando…", " sur ": " de "}};
+const tr = s => (TR[LANGUAGE] && s in TR[LANGUAGE]) ? TR[LANGUAGE][s] : s;
+// The same page in another language: French at /, the others under /<language>.
+function pageIn(language) {
+  const base = location.pathname.replace(/^\/(en|de|it|es)(?=\/|$)/, "") || "/";
+  return language === "fr" ? base : "/" + language + (base === "/" ? "" : base);
+}
+async function goLanguage(language, keep) {
+  let to = pageIn(language);
+  try { const r = await fetch(to, {method: "HEAD"}); if (!r.ok) to = language === "fr" ? "/" : "/" + language; } catch (e) {}
+  if (keep) try { localStorage.setItem("lang", language); } catch (e) {}
+  location.href = to + location.hash;
+}
+(() => {
+  let want = null;
+  try { want = localStorage.getItem("lang"); } catch (e) {}
+  const here = location.pathname.match(/^\/(en|de|it|es)(?=\/|$)/);
+  const shown = here ? here[1] : "fr";
+  // a page in French and English only (the manual) is left alone in a language it does not have
+  if (want && LANGUAGES.includes(want) && want !== shown && !(shown === "en" && location.pathname.startsWith("/en/docs"))) { goLanguage(want, false); return; }
+  document.querySelectorAll("#langs a").forEach(a => {
+    if (a.dataset.lang === shown) a.classList.add("here");
+    a.addEventListener("click", e => { e.preventDefault(); goLanguage(a.dataset.lang, true); });
+  });
+})();
+
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const tones = ["var(--coral)", "var(--amber)", "var(--mint)", "var(--lilac)"];
@@ -19,12 +49,12 @@ function link(state, word) {
 async function status() {
   try {
     const s = await (await fetch("/status", {cache: "no-store"})).json();
-    link(update.watching ? "busy" : "on", "MPC " + s.version);
+    link(update.watching ? "busy" : "on", "Perfect'OS " + s.version);
     device.show(s);
     last = s;
     return s;
   } catch (e) {
-    link(update.watching === "install" ? "busy" : "off", update.watching === "install" ? "Restarting" : "Not connected");
+    link(update.watching === "install" ? "busy" : "off", update.watching === "install" ? tr("Redémarrage") : tr("Non connecté"));
     device.lost();
     return null;
   }
@@ -44,7 +74,7 @@ const device = {
       $("#v-card").innerHTML = gb(s.card_free) + "<small>free</small>";
       $("#g-card").style.width = (s.card_total ? 100 * (1 - s.card_free / s.card_total) : 0) + "%";
     } else {
-      $("#v-card").textContent = "None";
+      $("#v-card").textContent = tr("Aucune");
       $("#g-card").style.width = "0";
     }
     if (s.card !== this.card) { this.card = s.card; plugins(); }
@@ -68,13 +98,13 @@ function Panel(el, path) {
     ready() {
       el.classList.toggle("busy", self.busy);
       $("[data-send]", el).disabled = self.busy || !self.file || !device.card;
-      if (!device.card && !self.busy && last) self.say(last.card === false ? "No SD card in the MPC" : "", "bad");
+      if (!device.card && !self.busy && last) self.say(last.card === false ? tr("Pas de carte SD dans le MPC") : "", "bad");
     },
     pick(file) {
       if (file && !/\.zip$/i.test(file.name)) { self.say("Not a .zip", "bad"); return; }
       self.file = file || null;
       $("[data-name]", el).textContent = file ? file.name : $("[data-name]", el).dataset.empty;
-      $("[data-hint]", el).textContent = file ? gb(file.size) : "Drop here or choose";
+      $("[data-hint]", el).textContent = file ? gb(file.size) : tr("Dépose ici ou choisis");
       drop.classList.toggle("chosen", !!file);
       self.say("");
       self.bar(0);
@@ -84,20 +114,20 @@ function Panel(el, path) {
       const file = self.file;
       self.busy = sending = true;
       self.ready();
-      self.say("Sending…");
+      self.say(tr("Envoi…"));
       const xhr = new XMLHttpRequest();
       xhr.open("POST", path + "?name=" + encodeURIComponent(file.name));
       xhr.setRequestHeader("X-Melodee", "1");
       xhr.setRequestHeader("Content-Type", "application/zip");
       xhr.upload.onprogress = e => { if (e.lengthComputable) self.bar(e.loaded / e.total); };
       xhr.upload.onload = () => { self.bar(1); self.say(path === "/update" ? "Checking the zip…" : "Unzipping…"); };
-      xhr.onerror = () => { sending = self.busy = false; self.say("The MPC stopped answering", "bad"); self.ready(); done(null); };
+      xhr.onerror = () => { sending = self.busy = false; self.say(tr("Le MPC ne répond plus"), "bad"); self.ready(); done(null); };
       xhr.onload = () => {
         sending = false;
         let r = {};
         try { r = JSON.parse(xhr.responseText); } catch (e) {}
         self.pick(null);
-        done(xhr.status === 200 ? r : {error: r.error || "Failed"});
+        done(xhr.status === 200 ? r : {error: r.error || tr("Échec")});
       };
       xhr.send(file);
     },
@@ -130,7 +160,7 @@ const update = {
     update.watching = "offer";
     update.from = last ? last.version : "";
     update.step("ask", "now wait");
-    updatePanel.say("Press INSTALL on the MPC to update to " + r.offered, "ask");
+    updatePanel.say(tr("Appuie sur INSTALL sur le MPC pour passer à ") + r.offered, "ask");
   },
   follow(s) {
     if (!updatePanel) return;
@@ -138,14 +168,14 @@ const update = {
       this.watching = null;
       $$("#update .steps li").forEach(li => li.className = "done");
       updatePanel.busy = false;
-      updatePanel.say("Updated to " + s.version, "ok");
+      updatePanel.say(tr("Mis à jour : ") + s.version, "ok");
       return;
     }
     if (!this.watching) return;
-    const words = {saving: "Saving the project…", checking: "Checking the update…", writing: "Copying to the card…", starting: "Restarting…"};
+    const words = {saving: tr("Sauvegarde du projet…"), checking: tr("Vérification de la mise à jour…"), writing: tr("Copie sur la carte…"), starting: tr("Redémarrage…")};
     if (s.phase === "failed") {
       this.step(this.order[Math.max(2, this.order.indexOf(this.lastPhase || "saving"))], "failed");
-      updatePanel.say(s.error || "Update failed", "bad");
+      updatePanel.say(s.error || tr("La mise à jour a échoué"), "bad");
       this.watching = null;
       updatePanel.busy = false;
     } else if (words[s.phase]) {
@@ -167,7 +197,7 @@ function installed(r) {
   pluginPanel.busy = false;
   if (!r) return;
   if (r.error) { pluginPanel.say(r.error, "bad"); pluginPanel.ready(); return; }
-  pluginPanel.say("Installed " + (r.installed || []).join(", "), "ok");
+  pluginPanel.say(tr("Installé : ") + (r.installed || []).join(", "), "ok");
   plugins(r.installed || []);
 }
 
@@ -184,7 +214,7 @@ async function plugins(fresh = []) {
     if (!p.plugins.length) {
       const li = document.createElement("li");
       li.className = "empty";
-      li.textContent = p.card ? "None yet" : "No SD card";
+      li.textContent = p.card ? tr("Aucun pour l'instant") : tr("Pas de carte SD");
       list.append(li);
       return;
     }
@@ -210,8 +240,8 @@ async function plugins(fresh = []) {
       const del = document.createElement("button");
       del.type = "button";
       del.className = "act del";
-      del.title = "Delete";
-      del.setAttribute("aria-label", "Delete " + item.name);
+      del.title = tr("Supprimer");
+      del.setAttribute("aria-label", tr("Supprimer ") + item.name);
       del.innerHTML = glyphs.del;
       del.addEventListener("click", () => removePlugin(item));
       li.append(del);
@@ -227,7 +257,7 @@ async function removePlugin(item) {
     const r = await fetch("/plugin/delete?file=" + encodeURIComponent(item.file), {method: "POST", headers: {"X-Melodee": "1"}, body: ""});
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.error || "Failed");
-    pluginPanel.say("Deleted " + item.name, "ok");
+    pluginPanel.say(tr("Supprimé : ") + item.name, "ok");
   } catch (e) { pluginPanel.say(e.message, "bad"); }
   plugins();
 }
@@ -264,10 +294,10 @@ const files = {
     const data = await r.json().catch(() => ({}));
     this.crumbs();
     list.innerHTML = "";
-    if (!r.ok) { this.say(data.error || "Cannot open this folder"); this.writable = false; this.tools(); return; }
+    if (!r.ok) { this.say(data.error || tr("Impossible d'ouvrir ce dossier")); this.writable = false; this.tools(); return; }
     this.writable = data.writable;
     this.tools();
-    if (!data.entries.length) { this.say(this.writable ? "Empty. Drop files here." : "Empty"); return; }
+    if (!data.entries.length) { this.say(this.writable ? tr("Vide. Dépose des fichiers ici.") : tr("Vide")); return; }
     data.entries.forEach(e => list.append(this.row(e)));
     this.fresh.clear();
   },
@@ -291,7 +321,7 @@ const files = {
       a.textContent = label;
       return a;
     };
-    nav.append(link("SD card", ""));
+    nav.append(link(tr("Carte SD"), ""));
     parts.forEach((p, i) => {
       const s = document.createElement("span");
       s.className = "sep";
@@ -329,9 +359,9 @@ const files = {
       else b.addEventListener("click", ev => { ev.stopPropagation(); run(); });
       return b;
     };
-    if (audio) acts.append(act("play", "Play", () => this.play(rel)));
-    if (!e.dir) acts.append(act("save", "Download"));
-    if (this.writable) acts.append(act("del", "Delete", () => this.remove(e)));
+    if (audio) acts.append(act("play", tr("Écouter"), () => this.play(rel)));
+    if (!e.dir) acts.append(act("save", tr("Télécharger")));
+    if (this.writable) acts.append(act("del", tr("Supprimer"), () => this.remove(e)));
     li.append(name, size, when, acts);
     if (e.dir) li.addEventListener("click", () => { location.hash = rel.split("/").map(encodeURIComponent).join("/"); });
     else if (audio) li.addEventListener("click", () => this.play(rel));
@@ -359,7 +389,7 @@ const files = {
     return data;
   },
   async folder() {
-    const name = prompt("New folder name");
+    const name = prompt(tr("Nom du nouveau dossier"));
     if (!name) return;
     try {
       await this.post("/mkdir?path=" + encodeURIComponent(this.path) + "&name=" + encodeURIComponent(name.trim()));
@@ -385,7 +415,7 @@ const files = {
     $("#queue").hidden = false;
     let done = 0, failed = [];
     for (const file of queue) {
-      $("#queue-words").textContent = `${done + 1} of ${queue.length} · ${file.name}`;
+      $("#queue-words").textContent = `${done + 1}${tr(" sur ")}${queue.length} · ${file.name}`;
       $("#queue-bar").style.width = "0";
       const r = await new Promise(resolve => {
         const xhr = new XMLHttpRequest();
@@ -394,7 +424,7 @@ const files = {
         xhr.setRequestHeader("Content-Type", "application/octet-stream");
         xhr.upload.onprogress = e => { if (e.lengthComputable) $("#queue-bar").style.width = (100 * e.loaded / e.total) + "%"; };
         xhr.onload = () => { let d = {}; try { d = JSON.parse(xhr.responseText); } catch (e) {} resolve(xhr.status === 200 ? d : {error: d.error || "Failed"}); };
-        xhr.onerror = () => resolve({error: "The MPC stopped answering"});
+        xhr.onerror = () => resolve({error: tr("Le MPC ne répond plus")});
         xhr.send(file);
       });
       done++;
@@ -444,6 +474,17 @@ function docs() {
   $$(".doc h2[id]").forEach(h => watch.observe(h));
 }
 
+// Perfect'OS: the MPC's screen, live (GET /screen, a PNG about six times a second, only while this page shows).
+function screen() {
+  const img = $("#mpc-screen");
+  if (!img) return;
+  const next = () => setTimeout(() => { if (!document.hidden) img.src = "/screen?t=" + Date.now(); else next(); }, 160);
+  img.addEventListener("load", next);
+  img.addEventListener("error", () => setTimeout(next, 800));
+  img.src = "/screen?t=" + Date.now();
+}
+
+screen();
 docs();
 status().then(() => { plugins(); files.start(); });
 setInterval(() => {

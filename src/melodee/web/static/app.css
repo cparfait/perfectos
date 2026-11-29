@@ -244,3 +244,15 @@ button.quiet:hover { color: var(--text); filter: none; border-color: var(--dim);
   .pager .next { grid-column: 1; }
 }
 @media (max-width: 420px) { .tabs a { padding: 0 7px; letter-spacing: .04em; } .card .value { font-size: 17px; } }
+
+/* Perfect'OS: the MPC's screen, live; its pixels kept square */
+.panel.screen { margin: 0 0 18px; }
+.panel.screen img { display: block; width: 100%; max-width: 640px; height: auto; aspect-ratio: 4 / 3; margin: 0 auto;
+  image-rendering: pixelated; background: #101012; border-radius: 6px; }
+
+/* Perfect'OS: the page's languages, the one shown lit */
+.langs { margin-left: auto; margin-right: 14px; display: flex; gap: 8px; }
+.langs a { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--mid, #8a8a92); text-decoration: none; }
+.langs a:hover { color: var(--text, #f2f2f2); }
+.langs a.here { color: var(--logo, #E3262E); }
+.langs + .link { margin-left: 0; }

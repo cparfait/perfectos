@@ -140,7 +140,7 @@ bool menu_button(Context& c, SurfaceButton b) {
     if (!ui.menu) return false;
     if (ui.menu == menu_language_view) { // the first start's language: B3 or Push picks the card in hand, then LEARN
         if (b == B::TopRight || b == B::WheelPush || b == B::TopLeft) {
-            if (b != B::TopLeft) ui.settings.language = uint8_t(ui.menu_row % 2);
+            if (b != B::TopLeft) ui.settings.language = uint8_t(ui.menu_row % language_count);
             if (c.store) c.store->save_settings(ui.settings.text());
             ui.menu = menu_learn_view; ui.menu_row = 0;
         }
@@ -148,6 +148,10 @@ bool menu_button(Context& c, SurfaceButton b) {
     }
     if (ui.menu == menu_learn_view) { // LEARN: B1 back to GO, B3 or Push starts the lesson in hand
         if (b == B::TopLeft) ui.menu = menu_go_view;
+        else if (b == B::TopMiddle) { // B2: the lessons' next language (Settings::language)
+            ui.settings.language = uint8_t((ui.settings.language + 1) % language_count);
+            if (c.store) c.store->save_settings(ui.settings.text());
+        }
         else if (b == B::TopRight || b == B::WheelPush) lesson_start(c, lesson_of_row(ui.menu_row));
         else if (b != B::TopMiddle && b != B::Play && b != B::Stop && b != B::Shift) { ui.menu = menu_closed; return false; }
         return b != B::Play && b != B::Stop && b != B::Shift;
@@ -178,7 +182,7 @@ bool menu_button(Context& c, SurfaceButton b) {
 void menu_wheel(Context& c, int delta) {
     auto& ui = c.ui;
     if (ui.menu == menu_learn_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % lesson_shown) + delta, 0, int(lesson_shown) - 1)); return; }
-    if (ui.menu == menu_language_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % 2) + delta, 0, 1)); return; }
+    if (ui.menu == menu_language_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % language_count) + delta, 0, int(language_count) - 1)); return; }
     if (ui.menu == menu_go_view) { ui.menu_tile = uint8_t(menu_tile_turn(ui, ui.menu_tile, delta)); return; }
     unsigned n = here_count(c);
     if (n) ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % n) + delta, 0, int(n) - 1));

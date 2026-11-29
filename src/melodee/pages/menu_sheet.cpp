@@ -60,15 +60,18 @@ void draw_menu(Paint& p, const Snapshot& s) {
         soft_keys(p, SoftKeys {{"", "", "PICK"}, 2, colour::text, {KeyIcon::None, KeyIcon::None, KeyIcon::Check}});
         CardSheet m;
         m.chip = "WELCOME"; m.title = "LANGUAGE";
-        m.items[0] = card_item(Icon::Play, "English", "LESSONS IN ENGLISH");
-        m.items[1] = card_item(Icon::Play, juce::String::fromUTF8("Fran\xc3\xa7" "ais"), juce::String::fromUTF8("LE\xc3\x87ONS EN FRAN\xc3\x87" "AIS"));
+        static const char* const own[language_count][2] { // each language in its own words, UTF-8
+            {"English", "LESSONS IN ENGLISH"}, {"Fran\xc3\xa7" "ais", "LE\xc3\x87ONS EN FRAN\xc3\x87" "AIS"},
+            {"Deutsch", "LEKTIONEN AUF DEUTSCH"}, {"Italiano", "LEZIONI IN ITALIANO"}, {"Espa\xc3\xb1" "ol", "LECCIONES EN ESPA\xc3\x91" "OL"}};
+        for (unsigned n = 0; n < language_count; ++n)
+            m.items[n] = card_item(Icon::Play, juce::String::fromUTF8(own[n][0]), juce::String::fromUTF8(own[n][1]));
         m.detail = "TURN, THEN PUSH"; m.detail_colour = colour::mid;
-        m.count = 2; m.current = ui.menu_row % 2;
+        m.count = language_count; m.current = ui.menu_row % language_count;
         card_sheet(p, m);
         return;
     }
     if (ui.menu == menu_learn_view) { // LEARN: the lessons as cards, a check on those done
-        soft_keys(p, SoftKeys {{"BACK", "", "START"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}});
+        soft_keys(p, SoftKeys {{"BACK", juce::String(language_names[ui.settings.language % language_count]).toUpperCase(), "START"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}); // B2: the language
         CardSheet m;
         m.chip = "LEARN"; m.title = "LESSONS";
         unsigned done = 0;
