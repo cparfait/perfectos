@@ -57,6 +57,10 @@ public:
     // (screen_wanted(), true for two seconds after a request) and hands it over with put_screen().
     bool screen_wanted(int64_t now_ms) const { return now_ms - screen_asked.load(std::memory_order_relaxed) < 2000; }
     void put_screen(std::string png) { std::lock_guard<std::mutex> held(screen_lock); screen_png.swap(png); }
+    // Perfect'OS: GET /storage, what the MPC's storage service says of its volumes and SD card access's last word,
+    // to see why the card is not found (shell/card_access.h). The service thread fills it when a page asks.
+    bool storage_wanted() { return storage_asked.exchange(false); }
+    void put_storage(std::string json) { std::lock_guard<std::mutex> held(screen_lock); storage_json.swap(json); }
 
 private:
     Reply handle(const Request& request, const Body& body);
@@ -81,6 +85,8 @@ private:
     std::atomic<int64_t> screen_asked {-100000};
     std::mutex screen_lock;
     std::string screen_png; // under screen_lock
+    std::atomic<bool> storage_asked {false};
+    std::string storage_json; // under screen_lock
     bool closing = false; // under `lock`
 };
 

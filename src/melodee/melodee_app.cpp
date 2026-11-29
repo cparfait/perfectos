@@ -855,6 +855,13 @@ void MelodeeApp::web_service(Hardware& hardware) {
                                        unsigned(melodee::web::spare_port), error.c_str());
     }
     if (!web_running) return;
+    if (web.storage_wanted()) { // Perfect'OS: GET /storage, why SD card access finds no card (web/web_app.h)
+        const auto share = hardware.card.status();
+        std::ostringstream out;
+        out << "{\"card_share\":{\"state\":" << int(share.state) << ",\"disk\":\"" << share.disk << "\",\"message\":\"" << share.message
+            << "\"},\"storage\":" << hardware.services.storage_json() << "}";
+        web.put_storage(out.str());
+    }
     if (!web_card_at || now - web_card_at >= 1000) {
         web_card_at = now ? now : 1;
         web_card.clear();
