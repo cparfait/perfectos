@@ -80,15 +80,16 @@ int main() {
     };
     auto a = query("PerfectOS.LOCAL", 1, 0x1234);
     auto reply = mdns_answer(a.data(), a.size(), mdns_name, address, false);
-    const size_t a_record = 15 + 10 + 4, nsec = 15 + 10 + 15 + 3;
+    const size_t name_bytes = std::strlen(mdns_name) + 2; // the name as DNS writes it: a length byte a label, a 0 at the end
+    const size_t a_record = name_bytes + 10 + 4, nsec = name_bytes + 10 + name_bytes + 3;
     check(reply.size() == 12 + a_record + nsec && reply[2] == 0x84 && reply[7] == 1 && reply[11] == 1 && reply[4] == 0 && reply[5] == 0
           && std::memcmp(reply.data() + 12 + a_record - 4, &address, 4) == 0 && reply[0] == 0 && reply[1] == 0
-          && reply[12 + a_record + 15 + 1] == 47 && reply.back() == 0x40, "mDNS answers A, with NSEC beside it");
+          && reply[12 + a_record + name_bytes + 1] == 47 && reply.back() == 0x40, "mDNS answers A, with NSEC beside it");
     auto legacy = mdns_answer(a.data(), a.size(), mdns_name, address, true);
     check(legacy.size() > reply.size() && legacy[0] == 0x12 && legacy[1] == 0x34 && legacy[5] == 1, "mDNS legacy answer keeps id and question");
     auto aaaa = query("perfectos.local", 28, 0);
     auto none = mdns_answer(aaaa.data(), aaaa.size(), mdns_name, address, false);
-    check(none.size() == 12 + nsec + a_record && none[12 + 15 + 1] == 47
+    check(none.size() == 12 + nsec + a_record && none[12 + name_bytes + 1] == 47
           && std::memcmp(none.data() + none.size() - 4, &address, 4) == 0, "mDNS answers AAAA with NSEC: there is none");
     auto other = query("mpc-sample.local", 1, 0);
     check(mdns_answer(other.data(), other.size(), mdns_name, address, false).empty(), "mDNS leaves other names alone");
