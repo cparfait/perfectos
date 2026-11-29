@@ -161,7 +161,7 @@ own folder.
 | **B3** | **PREVIEW**: play each file when you move to it. Melodee keeps this setting when you restart. |
 | Fader | The preview level. It changes the file playing now too. Melodee keeps the level when you restart. |
 | **SHIFT** + **B3** | **STAR**: star the file under the cursor, or take its star off. The key's light shows whether it is starred. |
-| **SHIFT** + pad | Load the file onto the next empty pad. |
+| **SHIFT** + pad 1-15 | Load the file onto the next empty pad (**SHIFT** + Pad 16 still opens Project). |
 | **ERASE** | Delete the file or folder under the cursor from the card. Melodee asks first: **B3 DELETE**, **B1 CANCEL**. In **STARRED** or **RECENT**: take the file off that list. The file stays on the card. |
 
 ### Trim a sample before loading it
@@ -177,7 +177,7 @@ and end.
 1. Move to a sample and turn **K2** (**START**) or **K3** (**END**).
 2. Turn the encoder to move that point in finer steps.
 3. Press the encoder to load the sample onto the last pad you hit, with its
-   start and end set. **SHIFT** + pad loads it onto the next empty pad.
+   start and end set. **SHIFT** + pad 1-15 loads it onto the next empty pad.
 
 With **PREVIEW** on, the part you keep plays once each time you stop moving
 **START**. Each time you stop moving **END**, its last second plays.
@@ -188,7 +188,7 @@ With **PREVIEW** on, the part you keep plays once each time you stop moving
 | **SHIFT** + **K2** / **K3** | Zoom in on the start or the end, as on Trim. |
 | Encoder | Move the point you turned last, in finer steps. |
 | Encoder push | Load the trimmed sample onto the last pad you hit. |
-| **SHIFT** + pad | Load the trimmed sample onto the next empty pad. |
+| **SHIFT** + pad 1-15 | Load the trimmed sample onto the next empty pad. |
 | **−** / **+**, **K1** | Move to another file. The trim view closes. |
 | **B1** | Close the trim view without loading. |
 | **ERASE** | Set the start and end back to the whole sample. **ERASE** + **K2** or **K3**: only that one. |

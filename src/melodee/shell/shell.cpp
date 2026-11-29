@@ -805,7 +805,9 @@ void Shell::hit(unsigned pad, uint8_t velocity, bool down) {
     case PadContext::LoopNow: ui_.shift_used = true; loop_grid_pad(context_, pad, true); return; // the loop grid: at once
     case PadContext::Shift: // the printed Shift + pad jobs, on every page but the browser (its next empty pad)
         ui_.shift_used = true;
-        if (!samples_shift_pad(context_)) shift_pad(context_, pad);
+        // Perfect'OS: Shift + Pad 16 is Project on every page, the browser too (its file goes onto the next
+        // empty pad whichever pad is struck, so pads 1-15 still do it).
+        if (pad % 16 == 15 || !samples_shift_pad(context_)) shift_pad(context_, pad);
         return;
     case PadContext::ResamplePick: context_.resample_pad(kit); return; // Resample (Shift + Pad 11): this pad gets the render
     case PadContext::KeyCopy: key_copy_pad(context_, pad); return;   // a key's notes onto another key (shell/erase_copy.h)

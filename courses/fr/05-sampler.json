@@ -65,7 +65,7 @@
             "id": "SampleSelect"
           },
           "voix": "Appuie de nouveau sur Sample Select pour fermer le navigateur.",
-          "plus": "Shift plus un pad, dans le navigateur, charge le fichier sur le prochain pad vide."
+          "plus": "Shift plus un pad de 1 à 15, dans le navigateur, charge le fichier sur le prochain pad vide. Shift plus le pad 16 ouvre toujours la page Project."
         }
       ]
     },

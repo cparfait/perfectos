@@ -225,7 +225,7 @@ autres gardent chacun leur propre dossier.
 | **B3** | **PREVIEW** : écouter chaque fichier quand tu arrives dessus. Perfect'OS garde ce réglage au redémarrage. |
 | Fader | Le niveau d'écoute. Il change aussi le fichier en cours de lecture. Perfect'OS garde ce niveau au redémarrage. |
 | **SHIFT** + **B3** | **STAR** : mettre une étoile au fichier sous le curseur, ou la retirer. La lumière de la touche montre s'il a une étoile. |
-| **SHIFT** + pad | Charger le fichier sur le prochain pad vide. |
+| **SHIFT** + pad 1 à 15 | Charger le fichier sur le prochain pad vide (**SHIFT** + Pad 16 ouvre toujours Project). |
 | **ERASE** | Supprimer de la carte le fichier ou le dossier sous le curseur. Perfect'OS demande d'abord : **B3 DELETE**, **B1 CANCEL**. Dans **STARRED** ou **RECENT** : retirer le fichier de cette liste. Le fichier reste sur la carte. |
 
 ### Trimer un sample avant de le charger
@@ -254,7 +254,7 @@ dernière seconde joue.
 | **SHIFT** + **K2** / **K3** | Zoomer sur le début ou la fin, comme sur Trim. |
 | Encodeur | Déplacer le dernier point tourné, par pas plus fins. |
 | Appui sur l'encodeur | Charger le sample trimé sur le dernier pad frappé. |
-| **SHIFT** + pad | Charger le sample trimé sur le prochain pad vide. |
+| **SHIFT** + pad 1 à 15 | Charger le sample trimé sur le prochain pad vide. |
 | **−** / **+**, **K1** | Aller à un autre fichier. La vue de trim se ferme. |
 | **B1** | Fermer la vue de trim sans charger. |
 | **ERASE** | Remettre le début et la fin sur le sample entier. **ERASE** + **K2** ou **K3** : seulement celui-là. |
