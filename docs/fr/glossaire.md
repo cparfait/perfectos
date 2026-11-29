@@ -33,7 +33,7 @@ plusieurs patterns et passer de l'un à l'autre.
 que tu joues est enregistré. On peut repasser par-dessus pour ajouter des coups.
 
 **Décompte** (count-in) : une mesure de métronome avant l'enregistrement, pour
-se caler. Les coups joués pendant le décompte ne sont pas enregistrés.
+se caler. Les coups joués pendant le décompte ne sont pas enregistrés, sauf un coup donné tout à la fin, juste avant le départ : il est placé au début de la prise.
 
 **Quantification** (Rec Quantize, Time Correct) : recale les notes jouées sur
 la grille la plus proche (croche, double croche...). Ça rend le jeu net ; trop,

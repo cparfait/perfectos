@@ -95,7 +95,7 @@ Ces commandes marchent de la même façon sur toutes les pages :
 | **SHIFT** + **−** / **+** | Annuler / rétablir. |
 
 L'encodeur est le bouton rotatif cliquable ; **K1**–**K3** sont les trois
-potentiomètres sous l'écran, et **B1**–**B3** les trois touches sous l'écran.
+potentiomètres sous l'écran, et **B1**–**B3** les trois touches au-dessus de l'écran.
 
 Perfect'OS démarre en mode **Full**, qui montre toutes les pages. **Basic**
 montre les pages de l'app d'origine, plus les pistes, les plug-ins, le mixer et

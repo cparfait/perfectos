@@ -141,7 +141,7 @@ button.quiet:hover { color: var(--text); filter: none; border-color: var(--dim);
 @keyframes fresh { from { background: color-mix(in srgb, var(--stripe) 30%, var(--quiet)); } }
 
 /* The device page's way into the docs. */
-.learn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
 .learn-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: var(--surf); border: 1px solid transparent; border-radius: 14px; text-decoration: none; transition: border-color .15s, background .15s; }
 .learn-card:hover { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 6%, var(--surf)); }
 .learn-title { font-size: 22px; font-weight: 500; color: var(--text); }

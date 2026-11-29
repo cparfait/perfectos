@@ -54,6 +54,10 @@ def page_of(path):
     rel = path.relative_to(MANUAL).as_posix() if path.is_relative_to(MANUAL) else None
     if rel == "glossaire.md":
         return "/docs/manual/glossaire"
+    if rel == "premiers-pas/README.md":
+        return "/docs/premiers-pas"
+    if rel and rel.startswith("premiers-pas/") and rel.endswith(".md"):
+        return "/docs/premiers-pas/" + rel[len("premiers-pas/"):-3]
     if rel == "QUICKSTART.md":
         return "/docs/quickstart"
     if rel == "GUIDE.md":
@@ -214,7 +218,8 @@ class Converter:
 
 def nav_lines_out(text):
     """A chapter's "Previous · Contents · Next" lines and the rule before the last: the page draws its own."""
-    lines = [l for l in text.split("\n") if not re.match(r"^(Previous:|Next:|\[Contents\]|Précédent\s?:|Suivant\s?:|\[Sommaire\])", l.strip())]
+    lines = [l for l in text.split("\n") if not re.match(r"^(Previous:|Next:|\[Contents\]|Précédent\s?:|Suivant\s?:|\[Sommaire\]|\[← Précédent\])", l.strip())
+             and not re.search(r"· \[Sommaire\]\(README\.md\)", l)]
     while lines and (not lines[-1].strip() or re.match(r"^-{3,}\s*$", lines[-1])):
         lines.pop()
     return "\n".join(lines)
@@ -235,10 +240,11 @@ def chapters():
 
 def shell(title, active, main, description=""):
     page = (STATIC / "shell.html").read_text()
-    current = {k: ' aria-current="page"' if k == active else "" for k in ("device", "files", "quickstart", "manual")}
+    current = {k: ' aria-current="page"' if k == active else "" for k in ("device", "files", "onboarding", "quickstart", "manual")}
     return (page.replace("{{title}}", html.escape(title))
                 .replace("{{device}}", current["device"])
                 .replace("{{files}}", current["files"])
+                .replace("{{onboarding}}", current["onboarding"])
                 .replace("{{quickstart}}", current["quickstart"])
                 .replace("{{manual}}", current["manual"])
                 .replace("{{main}}", main))
@@ -375,6 +381,30 @@ def main():
             '<div class="doc-layout"><aside><details class="chapters-menu" open><summary>%s</summary><ol class="chapter-list">%s</ol>'
             '</details></aside><article class="doc"><p class="kicker">%s %d</p><h1>%s</h1>%s%s</article></div>'
             % (L["chapters"], side, L["chapter"], n + 1, html.escape(title), body, prev_next))
+
+    # Premiers pas (docs/fr/premiers-pas): the onboarding course, its contents page then a page a module.
+    course = MANUAL / "premiers-pas"
+    if (course / "README.md").is_file():
+        modules = sorted(m for m in course.glob("[0-9][0-9]-*.md"))
+        conv = Converter(course / "README.md")
+        body = conv.convert(nav_lines_out((course / "README.md").read_text(encoding="utf-8")))
+        images |= conv.images
+        files["/docs/premiers-pas"] = shell("Premiers pas · Perfect'OS", "onboarding",
+            '<div class="doc-layout"><aside></aside><article class="doc"><p class="kicker">Premiers pas</p>%s</article></div>' % body)
+        for n, path in enumerate(modules):
+            conv = Converter(path)
+            body = conv.convert(nav_lines_out(path.read_text(encoding="utf-8")))
+            images |= conv.images
+            title = next((t for lvl, t, a in conv.headings if lvl == 1), path.stem)
+            pager = '<nav class="pager">'
+            if n > 0:
+                pager += '<a class="prev" href="/docs/premiers-pas/%s"><span class="label">%s</span>Module %d</a>' % (modules[n - 1].stem, L["previous"], n - 1)
+            if n + 1 < len(modules):
+                pager += '<a class="next" href="/docs/premiers-pas/%s"><span class="label">%s</span>Module %d</a>' % (modules[n + 1].stem, L["next"], n + 1)
+            pager += "</nav>"
+            files["/docs/premiers-pas/" + path.stem] = shell(re.sub(r"<[^>]+>", "", title) + " · Perfect'OS", "onboarding",
+                '<div class="doc-layout"><aside>%s</aside><article class="doc"><p class="kicker">Premiers pas · module %d sur %d</p>%s%s</article></div>'
+                % (toc(conv.headings), n, len(modules) - 1, body, pager))
 
     # The device page, with the docs' contents on its Learn cards.
     steps = "".join("<li>%s</li>" % re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", t)) for lvl, t, a in qs.headings if lvl == 2 and re.match(r"\d+\.", t))
