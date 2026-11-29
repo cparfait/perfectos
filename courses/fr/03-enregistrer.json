@@ -1,0 +1,293 @@
+{
+  "id": "03-enregistrer",
+  "titre": "Enregistrer",
+  "minutes": 12,
+  "intro": "Tu vas régler le tempo, enregistrer un rythme en boucle, le corriger, le recaler sur la grille et poser des notes une par une avec Step Edit.",
+  "lecons": [
+    {
+      "id": "tempo",
+      "titre": "Tempo et métronome",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Je charge un kit de batterie. Imagine un manège qui repasse sans cesse devant toi : à chaque tour, tu y déposes quelque chose, et tout revient au tour suivant. Le séquenceur du MPC marche comme ça : une séquence tourne en boucle et garde tout ce que tu joues.",
+          "termes": [
+            "sequence",
+            "boucle",
+            "kit"
+          ]
+        },
+        {
+          "geste": "HOLD TAP TEMPO",
+          "controle": {
+            "type": "Button",
+            "id": "TapTempo"
+          },
+          "voix": "Pour jouer ensemble, il faut une vitesse commune : le tempo, compté en battements par minute. Maintiens Tap Tempo une demi-seconde sans rien tourner. La page Tempo s'ouvre et reste ouverte.",
+          "plus": "Taper Tap Tempo en rythme règle aussi le tempo. Maintenu en tournant l'encodeur, il change le tempo par BPM entier et la page se referme au relâchement."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Tourne le potard K1 jusqu'à environ 90. Un tempo lent te laisse le temps de bien placer tes coups. Regarde le nombre changer sur la carte de K1.",
+          "plus": "L'encodeur change le tempo de 0,1 BPM, Moins et Plus de 1 BPM. K3 règle le niveau du métronome, B1 divise le tempo par deux et B3 le double."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Appuie sur Sample pour revenir à la page Stage, la page principale de ta piste.",
+          "plus": "Maintenir de nouveau Tap Tempo sur la page Tempo la referme aussi."
+        },
+        {
+          "geste": "CLICK ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Le métronome fait tic sur chaque temps pour te guider. Maintiens Shift et appuie sur Tap Tempo jusqu'à lire On à l'écran. Ensuite, appuie sur la molette pour continuer.",
+          "plus": "Le métronome passe par Off, On et Rec, qui ne le joue que pendant l'enregistrement. Sur la page Tempo, B2, Click, fait la même chose."
+        },
+        {
+          "geste": "SEQ + K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0,
+            "avec": "Seq"
+          },
+          "voix": "Les notes de ta piste sont rangées dans un pattern. Un pattern neuf est sur Free : sa première prise fixe sa longueur. Pour débuter, maintiens Seq et tourne K1 jusqu'à deux mesures. Une mesure dure quatre temps.",
+          "termes": [
+            "pattern",
+            "mesure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Enregistrer en boucle",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Appuie sur Seq Record. La lecture est arrêtée, donc l'enregistrement est seulement armé : le bouton clignote et attend.",
+          "plus": "Shift plus pad 4 active ou coupe le décompte, et ton choix est gardé. Si la lecture tourne déjà, Seq Record enregistre tout de suite, sans décompte.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Appuie sur Play. Tu entends d'abord une mesure de métronome seule : c'est le décompte, comme le batteur qui compte un, deux, trois, quatre.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Attends la fin du décompte. Les coups joués pendant le décompte ne sont pas gardés.",
+          "plus": "Exception : un coup donné dans la toute dernière double croche du décompte est placé au début de la prise."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Joue la grosse caisse sur le pad 1, en bas à gauche, sur les temps un et trois, en suivant le métronome."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Laisse tourner. Ta grosse caisse revient toute seule. Ajoute la caisse claire du pad 2 sur les temps deux et quatre. Chaque tour enregistre par-dessus sans rien effacer : c'est l'overdub.",
+          "termes": [
+            "overdub"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Au tour suivant, ajoute le charley du pad 3 sur chaque temps."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Appuie de nouveau sur Seq Record. L'enregistrement s'arrête, mais la boucle continue de jouer. Écoute ton rythme."
+        },
+        {
+          "geste": "ERASE + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Un coup de charley en trop ? Pendant la lecture, maintiens Erase et le pad 3 au moment où passent les coups à retirer. Ceux d'avant et d'après restent. Puis appuie sur Stop, et sur la molette pour continuer.",
+          "plus": "Pour effacer toutes les notes d'un pad : frappe-le, puis Erase plus Seq Record. B3 confirme, B1 annule. Shift plus Moins annule la dernière action."
+        }
+      ]
+    },
+    {
+      "id": "recaler",
+      "titre": "Recaler et swinguer",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 10",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Personne ne joue pile à l'heure. La quantification recale chaque coup sur la grille, comme une règle aimantée. Rec Quantize le fait pendant l'enregistrement, et il est activé au départ. Shift plus pad 10 l'active ou le coupe. Laisse-le activé, puis appuie sur la molette.",
+          "plus": "Sur la page Patterns, l'en-tête montre un aimant avec On ou Off. Les notes se calent sur le Q, la grille du pattern.",
+          "termes": [
+            "quantification"
+          ]
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Time Correct recale un pattern déjà enregistré. Maintiens Shift et frappe le pad 14. La page Time Correct s'ouvre : K1 règle la grille, K2 la force, K3 le swing."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Appuie sur Play pour entendre la boucle pendant les réglages."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Tourne K2 vers 100 pour cent. À cette force, les notes tombent pile sur la grille. Rien n'est encore déplacé : Time Correct change seulement la façon dont le pattern joue.",
+          "plus": "Plus bas, les notes gardent une partie de ton jeu. Shift plus K1 et Shift plus K2 ajoutent de l'humanize."
+        },
+        {
+          "geste": "COMPARE WITH B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Appuie plusieurs fois sur B3, Quantize, la touche de droite au-dessus de l'écran. Tu compares ton jeu d'origine et le jeu recalé. Finis avec le jeu recalé, puis appuie sur la molette."
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "Le swing décale un coup sur deux pour que le rythme balance au lieu de marcher au pas. Tourne K3 vers 60 pour cent. À 50, c'est droit ; au-delà, ça balance.",
+          "plus": "Le swing a besoin d'un peu de force : à 0 pour cent de force, sa carte est grisée.",
+          "termes": [
+            "swing"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Appuie sur B1, Apply, la touche de gauche au-dessus de l'écran. Le son ne change pas, mais les notes sont maintenant vraiment déplacées sur la grille.",
+          "plus": "Shift plus Moins annule l'opération. Shift plus B2, All, applique les mêmes réglages aux autres patterns de la piste."
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Maintiens Shift et frappe de nouveau le pad 14 pour fermer Time Correct."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Appuie sur Stop."
+        }
+      ]
+    },
+    {
+      "id": "step-edit",
+      "titre": "Poser les notes une par une",
+      "etapes": [
+        {
+          "geste": "SHIFT + SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "avec": "Shift"
+          },
+          "voix": "Tu n'es pas obligé de jouer en direct. Maintiens Shift et appuie sur Seq pour ouvrir Step Edit. Tu vois une mesure découpée en pas, avec tes notes empilées dessus.",
+          "termes": [
+            "step-edit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 5",
+          "controle": {
+            "type": "Pad",
+            "id": 4
+          },
+          "voix": "Frappe le pad 5, un son que tu n'as pas encore utilisé. Il est écrit au curseur, et c'est lui que tu vas placer.",
+          "plus": "Dans ce mode, B2 avance sans rien écrire et B3 recule en retirant le pas. L'encodeur déplace le curseur."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Maintiens Shift et appuie sur B1. L'en-tête affiche Steps et le nom du son. Les seize pads sont maintenant les seize pas de la mesure, pour ce seul son.",
+          "plus": "Maintiens Sample et frappe un pad pour choisir un autre son sans quitter ce mode."
+        },
+        {
+          "geste": "TAP, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tape un pad : son pas s'allume à l'écran et sur le pad. Tape-le de nouveau pour le retirer. Pose quelques pas, puis appuie sur Play pour les entendre, et sur Stop. Shift plus B1 revient au mode normal, Shift plus Seq quitte Step Edit. Appuie enfin sur la molette pour terminer.",
+          "plus": "Maintiens un pas et tourne K1 à K3 pour verrouiller un réglage sur ce seul pas."
+        }
+      ]
+    }
+  ]
+}

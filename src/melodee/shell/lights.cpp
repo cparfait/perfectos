@@ -7,6 +7,7 @@
 #include "melodee/shell/step_sounds.h"
 #include "melodee/shell/history_jobs.h"
 #include "melodee/shell/lesson_jobs.h"
+#include "melodee/shell/menu.h"
 #include "melodee/shell/track_colours.h"
 #include "melodee/shell/features.h"
 #include "melodee/engine/dsp.h"
@@ -312,6 +313,11 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         if (v.settings_read) {
             ui_.settings.read(v.settings); settings_loaded = true; context_.send_click(); context_.send_repeat_velocity(); context_.send_mute_kind();
             if (ui_.settings.usage_log) context_.usage.start(now, (long long)std::time(nullptr), melodee_version(), ui_.settings.full_features);
+            if (!ui_.settings.welcomed) { // Perfect'OS's first start: LEARN, on its first course, Bienvenue
+                ui_.settings.welcomed = true;
+                if (!ui_.lesson && !ui_.menu) { ui_.menu = menu_learn_view; ui_.menu_row = 0; }
+                store_->save_settings(ui_.settings.text());
+            }
         }
     }
     // The backlight stays as the stock app left it until Screen asks for less (and then follows it).

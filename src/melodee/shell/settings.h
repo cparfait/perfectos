@@ -13,6 +13,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <sstream>
 #include <string>
 
@@ -44,7 +45,8 @@ struct Settings {
     // plug-ins, the mixer and Song. Full unless the file says Basic: a first install, and a file without the row
     // (from before it, or never saved with a setting changed), start on Full (read()).
     bool full_features = true;
-    uint8_t lessons_done = 0; // a bit a lesson finished (shell/lesson.h): its check on LEARN
+    uint32_t lessons_done = 0; // a bit a lesson finished (shell/lesson.h): its check on LEARN
+    bool welcomed = false;    // Perfect'OS's first start opened LEARN (shell/lights.cpp); kept so it does it once
     bool usage_log = false;   // Settings' doors, K2 USAGE LOG: what the hands do, kept in Melodee/Usage (shell/usage_log.h)
     uint8_t pad_response = 1; // 0 soft, 1 medium, 2 hard, 3 full level (127, Shift + Pad 1)
     uint8_t response_before = 1; // what Shift + Pad 1 goes back to
@@ -162,13 +164,15 @@ struct Settings {
     void reset_factory() {
         auto kept = favourites;
         bool full = full_features;
-        uint8_t lessons = lessons_done;
+        uint32_t lessons = lessons_done;
         bool usage = usage_log;
+        bool seen = welcomed;
         *this = Settings {};
         favourites = kept;
         full_features = full;
         lessons_done = lessons;
         usage_log = usage;
+        welcomed = seen;
     }
 
     static const char* row_name(unsigned row) {
@@ -435,7 +439,7 @@ struct Settings {
     std::string text() const {
         std::ostringstream out;
         // pickup= stays for the builds before parity phase 8, which know only that.
-        out << "features=" << int(full_features) << "\nlessons=" << int(lessons_done) << "\nusage_log=" << int(usage_log) << "\npad_response=" << int(pad_response) << "\npad_lights=" << int(pad_lights) << "\npad_fade=" << int(pad_fade) << "\ntap_light=" << int(tap_light) << "\nautosave=" << int(autosave)
+        out << "features=" << int(full_features) << "\nlessons=" << lessons_done << "\nusage_log=" << int(usage_log) << "\nwelcomed=" << int(welcomed) << "\npad_response=" << int(pad_response) << "\npad_lights=" << int(pad_lights) << "\npad_fade=" << int(pad_fade) << "\ntap_light=" << int(tap_light) << "\nautosave=" << int(autosave)
             << "\npickup=" << int(knob_takeover != Takeover::Instant) << "\nknob_takeover=" << int(knob_takeover)
             << "\nknob_fx_takeover=" << int(knob_fx_takeover) << "\nfader_takeover=" << int(fader_takeover)
             << "\nscreen=" << int(screen) << "\npalette=" << int(palette) << "\nfont=" << int(font) << "\nplace_bar=" << int(place_bottom) << "\ncount_in=" << int(count_in) << "\nrec_quantize=" << int(rec_quantize)
@@ -477,8 +481,9 @@ struct Settings {
             std::string key = line.substr(0, eq);
             int value = std::atoi(line.c_str() + eq + 1);
             if (key == "features") { full_features = value != 0; features = true; }
-            else if (key == "lessons") lessons_done = uint8_t(std::clamp(value, 0, 255));
+            else if (key == "lessons") lessons_done = uint32_t(std::strtoul(line.c_str() + eq + 1, nullptr, 10));
             else if (key == "usage_log") usage_log = value != 0;
+            else if (key == "welcomed") welcomed = value != 0;
             else if (key == "pad_response") pad_response = uint8_t(std::clamp(value, 0, 3));
             else if (key == "pad_lights") pad_lights = uint8_t(std::clamp(value, 0, 2));
             else if (key == "pad_fade") pad_fade = uint8_t(std::clamp(value, 0, int(fades.size()) - 1));

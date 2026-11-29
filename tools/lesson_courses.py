@@ -17,7 +17,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 COURSES = sorted((ROOT / "courses/fr").glob("*.json"))
 OUT = ROOT / "src/melodee/shell/lesson_courses.h"
-ORDER = ["premier-beat", "premiers-samples"]  # the order on LEARN; others after, by name
+ORDER = []  # the order on LEARN: by id (00-bienvenue, 01-la-machine ...)
 STATES = {"libre": "Free", "slices>=4": "Slices", "stems_done": "Stems"}
 
 

@@ -57,7 +57,12 @@ namespace melodee {
 
 constexpr unsigned lesson_builtin = 4;                         // Melodee's own, the first on LEARN
 constexpr unsigned lesson_count = lesson_builtin + course_count;
-static_assert(lesson_count <= 8, "Settings::lessons_done keeps a bit a lesson");
+static_assert(lesson_count <= 32, "Settings::lessons_done keeps a bit a lesson");
+// LEARN lists Perfect'OS's courses only (at most 12 cards, ui/widgets.h CardSheet); Melodee's four stay
+// here, reached by their numbers, for their tests. The lesson a LEARN row starts:
+constexpr unsigned lesson_shown = course_count;
+static_assert(lesson_shown >= 1 && lesson_shown <= 12, "LEARN shows 1 to 12 cards");
+inline unsigned lesson_of_row(unsigned row) { return lesson_builtin + row % lesson_shown; }
 constexpr uint8_t lesson_knob_travel = 10;    // a knob's step is done once it has moved this far (of 127)
 constexpr uint32_t lesson_wait_ms = 15000;    // the kit not there by then: the lesson ends
 constexpr uint32_t lesson_done_ms = 1500;     // DONE stays this long before the project opens again

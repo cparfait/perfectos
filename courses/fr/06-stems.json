@@ -1,0 +1,263 @@
+{
+  "id": "06-stems",
+  "titre": "Stems",
+  "minutes": 15,
+  "intro": "Tu vas séparer une boucle en batterie, basse, musique et voix, jouer et couper ces parties, puis figer le son d'un pad avec ses effets.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Charger une boucle",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Imagine un gâteau sorti du four : tout est mélangé. Une boucle trouvée sur un disque, c'est pareil. La fonction Stems la démélange et te rend ses ingrédients : batterie, basse, musique et voix. Tout se fait sur le MPC, sans ordinateur. On commence par charger une boucle.",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Frappe le pad 13, en haut à gauche : c'est là que la boucle va arriver."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Appuie sur Sample Select. Le navigateur de fichiers s'ouvre, et l'en-tête indique le pad qui va recevoir le fichier.",
+          "plus": "B2 passe de la carte SD aux sons d'usine du MPC. B3 active l'écoute : chaque fichier joue quand tu passes dessus.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TURN THE WHEEL",
+          "controle": {
+            "type": "Wheel"
+          },
+          "voix": "Tourne la molette pour parcourir la liste. Choisis une boucle avec plusieurs instruments, de la batterie, une basse, une voix, et d'au moins une seconde."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Appuie sur la molette pour charger la boucle sur le pad 13. Frappe le pad : tu l'entends."
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "Séparer la boucle",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Appuie sur B1, la touche de gauche au-dessus de l'écran. La page Trim s'ouvre, avec la forme d'onde de ta boucle.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "Maintiens Shift et appuie sur B3, la touche de droite. La fenêtre Stems montre quatre cases, Drums, Bass, Music et Vocals, avec le pad vide où ira chaque partie, et le temps que ça va prendre.",
+          "plus": "B2, Best, est allumé au départ : séparation jusqu'à 16 kilohertz en deux passes. Éteint, c'est environ trois fois plus rapide mais limité à 11 kilohertz. Il faut un sample d'au moins une seconde et quatre pads vides."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Retiens les numéros des pads indiqués, puis appuie sur B3, Separate. Le travail tourne en fond : compte moins d'une minute pour une boucle d'une quinzaine de secondes.",
+          "plus": "Pour arrêter en route, reviens dans la fenêtre Stems et appuie sur B1, Cancel."
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "Patiente. Le MPC fait tourner un petit réseau de neurones, sans internet. Tu peux continuer à jouer pendant ce temps."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "C'est prêt. Les quatre parties sont sur les pads vides qui suivent ta boucle, souvent dans la banque suivante. Appuie sur la touche plus pour changer de banque, moins pour revenir. Frappe-les un par un : batterie, basse, musique, puis voix. Appuie sur la molette pour continuer.",
+          "plus": "Chaque stem joue comme le pad d'origine : même début, même fin, même accord. Les fichiers sont rangés dans PerfectOS, Samples, Stems.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Maintenant, frappe les quatre pads en même temps. Tu entends ta boucle d'origine, reconstituée. Séparés, ils te laissent garder la voix sans la batterie, ou la batterie seule pour la découper. Appuie sur la molette pour continuer.",
+          "plus": "Un seul Shift plus moins, l'annulation, retire les quatre pads d'un coup."
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "Couper et isoler",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Appuie sur Mute. Maintenant, frapper un pad le coupe ou le rallume au lieu de le jouer. Rien n'est effacé.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Frappe le pad de la voix : il s'allume en rouge, il est coupé. Puis maintiens Shift et frappe le pad de la basse : c'est le solo, tu n'entends plus qu'elle. Appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Maintiens Shift et appuie sur Mute pour tout réactiver, puis appuie sur Mute pour sortir du mode mute. Frappe ensuite le pad de la batterie pour le sélectionner, et appuie sur la molette."
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "Figer un pad",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Deuxième idée : au lieu de séparer, on fige. Quand un pad sonne comme tu veux, avec ses effets, tu peux en faire un nouveau sample, comme une photo d'un plat bien dressé. Pour un seul pad, ça s'appelle Flatten. Appuie sur la molette pour continuer.",
+          "plus": "Figer libère les emplacements d'effets et le processeur, et permet de retravailler un son transformé comme un sample neuf.",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "Maintiens Shift et appuie sur Knob FX. Tu vois une chaîne d'effets, une suite d'emplacements où le son passe d'un effet à l'autre.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Appuie sur B3 jusqu'à ce que l'en-tête nomme ton pad, par exemple PAD B01 : c'est la chaîne propre du pad, quatre emplacements. Puis tourne la molette jusqu'au plus et appuie dessus.",
+          "plus": "B3 passe d'une chaîne à l'autre : la piste, un bus, le master, puis le dernier pad frappé."
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Le choix d'effet est ouvert. Les effets sont rangés par familles. Tourne la molette jusqu'à Dirt, la famille qui salit le son, et appuie dessus."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tourne la molette jusqu'à Drive et appuie dessus. Frappe le pad : son son est maintenant saturé."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Tourne le potard K1, sous l'écran, pour régler l'effet. Frappe le pad pour écouter.",
+          "plus": "K2 et K3 règlent les autres valeurs de l'effet."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Maintiens Shift et appuie sur B1, Flatten. Le MPC joue le pad une fois et enregistre le son, effet compris, comme nouveau sample sur ce même pad. La chaîne se vide.",
+          "plus": "Le son figé est rangé dans Samples, Flattened. Volume, panoramique et envois du pad ne changent pas."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Frappe le pad : c'est le même son, mais l'effet est gravé dedans. Si le résultat ne te plaît pas, maintiens Shift et appuie sur moins pour annuler. Appuie sur la molette pour continuer."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "Rééchantillonner",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dernier outil, le resample : enregistrer ce que le MPC joue pour en faire un sample. Dans ton projet, maintiens Shift, frappe le pad 11, puis un pad vide. Tout ton pattern arrive sur ce pad, prêt à découper avec Chop. Appuie sur la molette pour terminer.",
+          "plus": "Le resample prend le pattern sélectionné avec toutes les pistes qui jouent. Sur la page Song, il enregistre le morceau entier.",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}

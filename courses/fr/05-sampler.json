@@ -1,0 +1,314 @@
+{
+  "id": "05-sampler",
+  "titre": "Sampler",
+  "minutes": 15,
+  "intro": "Tu vas charger une boucle, garder la bonne partie, enregistrer ton propre son, découper la boucle en tranches et en faire un nouveau rythme.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Charger un sample",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Je charge un kit. Imagine un magnétophone équipé de ciseaux : tu enregistres un son, tu coupes la bande en morceaux, et chaque morceau rejoue sous un bouton. C'est le sampling, le cœur du MPC. Le son capturé s'appelle un sample.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Frappe le pad 13, en haut à gauche : c'est lui qui va recevoir la boucle. Le navigateur charge toujours sur le dernier pad frappé."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Appuie sur Sample Select. Le navigateur de samples s'ouvre, et l'en-tête montre le pad qui va recevoir le fichier."
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B3, Preview, fait écouter chaque fichier quand tu passes dessus. B2 passe de ta carte aux sons d'usine. Tourne la molette pour parcourir, B1 remonte d'un dossier. Enfonce la molette pour ouvrir un dossier de boucles.",
+          "plus": "Le fader règle le niveau d'écoute. Tes propres fichiers se rangent de préférence dans PerfectOS, Samples, sur la carte."
+        },
+        {
+          "geste": "TURN THE WHEEL",
+          "controle": {
+            "type": "Wheel"
+          },
+          "voix": "Tourne la molette jusqu'à une boucle de batterie de quelques secondes."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Enfonce la molette pour charger la boucle sur le pad 13."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Appuie de nouveau sur Sample Select pour fermer le navigateur.",
+          "plus": "Shift plus un pad, dans le navigateur, charge le fichier sur le prochain pad vide."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "Garder la bonne partie",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Le trim règle le début et la fin du sample, pour enlever un silence ou ne garder qu'un coup. Appuie sur B1, la touche de gauche au-dessus de l'écran. La page Trim montre la forme d'onde.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Tourne le potard K1 pour avancer le début. Frappe ensuite le pad 13 pour écouter seulement la partie gardée.",
+          "plus": "Juste après K1 ou K2, l'encodeur déplace le point très finement. Shift plus K1 ou K2 zoome sur ce point."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Tourne K2 pour reculer la fin. Frappe le pad après chaque réglage."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Enregistrer ton son",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "Tu peux aussi capturer ton propre son. Appuie sur Sample Record. La page Record s'ouvre : K1 choisit la source, K2 la durée, K3 le seuil de départ.",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Appuie sur B2, Input, la touche du milieu au-dessus de l'écran. La page Input Config s'ouvre : elle choisit d'où vient le son."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Tourne K1 jusqu'à Mic, le micro intégré, ou Rear si une source est branchée derrière. Avec le micro, branche plutôt un casque : le haut-parleur se tait pendant l'écoute du micro.",
+          "plus": "Shift plus K3 règle le gain. B1, Monitor, règle l'écoute de l'entrée : Off, Auto ou On."
+        },
+        {
+          "geste": "SHIFT + PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Maintiens Shift et appuie sur la molette pour revenir d'une page en arrière, sur Record."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Tourne K2 jusqu'à Free : la prise dure le temps qu'il faut, et s'arrête aussi d'elle-même après un moment de silence."
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "Frappe le pad 14 pour lancer la prise sur ce pad, puis fais ton son : claque des mains, tape sur une table, ou dis tchak. L'enregistrement démarre quand le son dépasse le seuil.",
+          "plus": "Rien ne démarre ? Baisse K3 sur Record, ou monte le gain sur Input Config. Le micro et les entrées arrière ne servent pas en même temps."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Appuie sur Stop pour arrêter la prise. Elle est rangée sur la carte, dans PerfectOS, Samples, Recorded.",
+          "plus": "Taper de nouveau le pad arrête aussi la prise. Sample Record l'arrête et ouvre directement Trim."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Appuie sur Sample pour revenir à la page Stage. Frappe le pad 14 : tu entends ton son."
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "Découper en tranches",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Revenons à la boucle. Frappe le pad 13 pour la choisir."
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Le chop coupe le sample en tranches, qu'on appelle des slices, chacune jouable sur un pad. Appuie sur Chop. Tu vois la forme d'onde et ses coupes, et les pads jouent déjà les tranches.",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3 choisit la manière de couper. Mets Threshold : le MPC coupe à chaque attaque, là où le son change brusquement, comme chaque coup de batterie.",
+          "plus": "Regions coupe en parts égales, Beats sur les temps, Manual là où tu tapes, Auto choisit pour toi.",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Maintiens Shift et tourne K3 pour régler le seuil. Seuil haut, peu de tranches ; seuil bas, beaucoup. Vise environ huit tranches."
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "Frappe les pads un par un : chacun joue une tranche, dans l'ordre de la boucle. Chaque coupe tombe là où l'onde passe par zéro, donc les tranches ne claquent pas.",
+          "plus": "Une coupe mal placée ? Frappe son pad et tourne l'encodeur pour déplacer son début. Shift plus encodeur saute d'une attaque à l'autre. Erase plus Chop retire toutes les coupes.",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Appuie sur B3, To Pads, la touche de droite au-dessus de l'écran. Une fenêtre indique le nombre de tranches et le premier pad vide où elles iront."
+        },
+        {
+          "geste": "CHOOSE POLY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tourne la molette jusqu'à Poly, pour que les tranches puissent se superposer, puis enfonce la molette. Les tranches se posent sur les pads vides et la page Stage s'ouvre.",
+          "plus": "Mono joue une tranche à la fois, Kit regroupe les sons qui se ressemblent. La carte Pattern allumée écrit aussi un pattern qui rejoue la boucle d'origine."
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "Un nouveau rythme",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "Une boucle découpée devient un instrument. Lance un pattern vide : maintiens Seq et appuie sur le pad 2. Le pad devient vif, le pattern 2 est lancé.",
+          "plus": "Un pattern vide démarre avec la longueur de celui qui jouait.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Appuie sur Seq Record pour armer l'enregistrement."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Appuie sur Play, et attends la fin du décompte.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Prépare-toi à jouer les tranches dans un autre ordre que la boucle d'origine."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Joue les tranches dans le désordre, saute-en, répète-en. Arrête avec Seq Record, puis Stop. Tu viens de sampler pour de vrai. Appuie sur la molette pour terminer."
+        }
+      ]
+    }
+  ]
+}

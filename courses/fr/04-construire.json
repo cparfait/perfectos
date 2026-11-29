@@ -1,0 +1,325 @@
+{
+  "id": "04-construire",
+  "titre": "Construire",
+  "minutes": 14,
+  "intro": "Tu vas ranger tes sons sur plusieurs pistes, fabriquer un couplet et un refrain, passer de l'un à l'autre en direct, couper des pistes et faire se couper deux charleys.",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "Une piste par famille",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Je charge un kit de batterie sur la piste 1. Pense à un petit groupe de musique : chaque musicien a son instrument, c'est une piste. On met une famille de sons par piste, pour régler ou couper chacune sans toucher aux autres.",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Il faut d'abord une boucle de batterie. Fais comme au module précédent : Seq Record, puis Play, joue la grosse caisse et la caisse claire, puis Seq Record pour arrêter d'enregistrer, et Stop. Appuie ensuite sur la molette.",
+          "plus": "Pour une boucle de deux mesures, maintiens Seq et tourne K1 avant d'enregistrer.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "Maintiens Pad Bank et appuie sur le pad 2 pour choisir la piste 2. Elle est vide, donc l'écran propose les types de piste : Drum, Keygroup, Plugin, MIDI et Audio."
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tourne la molette jusqu'à Drum, une piste de kit pour une autre famille de sons, puis enfonce la molette.",
+          "plus": "B1, Cancel, revient à la piste non vide la plus proche."
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "L'écran propose maintenant les sources du kit. Tourne la molette jusqu'à Card, puis enfonce-la. Le navigateur de samples s'ouvre.",
+          "plus": "Empty crée un kit sans aucun son, Input ouvre l'enregistrement pour son premier sample. B1, Back, revient aux types."
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tourne la molette pour parcourir la liste. Si ta carte est vide, appuie sur B2 pour passer aux sons d'usine. Quand tu es sur un dossier de percussions, enfonce la molette pour l'ouvrir.",
+          "plus": "B1 remonte d'un dossier. B3 fait écouter chaque fichier quand tu passes dessus."
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Va sur un son de shaker, de tambourin ou de conga, maintiens Shift et frappe un pad : le son se charge sur le prochain pad vide. Charge deux ou trois sons. Appuie sur Sample Select pour fermer le navigateur, puis sur la molette."
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Appuie sur Play, puis sur Seq Record, et joue tes percussions par-dessus la batterie. Appuie sur Seq Record pour arrêter, puis sur Stop. Chaque piste a enregistré dans son propre pattern. Appuie ensuite sur la molette.",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "Couplet et refrain",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Chaque musicien a un classeur de partitions : chaque partition est un pattern, les notes d'une seule piste. La séquence, c'est la fiche qui dit quel pattern joue sur chaque piste. Appuie sur Seq : la page Sequences montre les seize séquences, comme les pads.",
+          "plus": "Si une autre page de séquence s'ouvre, appuie encore sur Seq pour aller à Sequences.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Appuie sur B1, la touche de gauche au-dessus de l'écran. Tu vois la page Patterns de la piste choisie, avec Seq 1 dans l'en-tête. À droite, chaque piste et le pattern qu'elle joue. Les cases teintées contiennent des notes."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Appuie de nouveau sur B1 pour revenir à Sequences."
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "Maintiens Shift et appuie sur B2, Capture. La séquence que tu vas choisir gardera les patterns qui jouent maintenant.",
+          "plus": "B1, Cancel, abandonne avant le choix du pad. Aucune note n'est copiée, et une seule annulation suffit."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Frappe le pad 1. La case de la séquence 1 se teinte : elle garde ton couplet."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Frappe le pad 2. Tu n'entends rien de changé, c'est normal : une séquence neuve ne garde rien. Mais c'est maintenant la séquence en main, la prochaine modification sera pour elle."
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "Sur cette page, Moins et Plus choisissent la piste. Appuie sur Moins pour revenir à la piste 1, la batterie.",
+          "plus": "Ailleurs, Pad Bank maintenu plus un pad choisit aussi la piste."
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "On copie le pattern de batterie pour le refrain. Maintiens Seq, maintiens le pad 1 et appuie sur le pad 2. Relâche tout. Puis maintiens Seq et appuie sur le pad 2 : la copie est lancée. Appuie ensuite sur la molette.",
+          "plus": "Seq maintenu, un pad faiblement allumé contient des notes, un pad vif est le pattern qui joue. Les patterns sont partagés entre séquences : travailler sur une copie protège le couplet."
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Appuie sur Sample pour revenir à Stage, où les pads jouent la batterie. Appuie sur Play, puis sur Seq Record, et ajoute des coups de caisse claire ou de crash. Appuie sur Seq Record pour arrêter d'enregistrer, et laisse la lecture tourner. Appuie ensuite sur la molette."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "C'est ton refrain. Le couplet n'a pas bougé, puisque tu as travaillé sur une copie. Appuie sur Seq pour retrouver la page Sequences.",
+          "plus": "Si c'est Patterns qui s'ouvre, appuie encore sur Seq."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Pendant la lecture, frappe le pad 1 pour lancer le couplet. Le pad clignote, puis le changement arrive à la mesure suivante, pour rester en rythme."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Écoute un peu, puis frappe le pad 2 : le refrain revient à la mesure suivante. Tu passes d'une partie à l'autre en direct.",
+          "plus": "Depuis n'importe quelle autre page, Seq maintenu plus Shift plus un pad lance aussi une séquence."
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "Couper et isoler",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Ouvre le mixer : maintiens Pad FX et appuie sur Knob FX. Sur le mixer, les pads représentent les pistes.",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Appuie sur Mute. Couper une piste, c'est comme un musicien qui pose les mains sur ses genoux : elle se tait sans être effacée.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Frappe le pad 2. Il devient rouge et tu n'entends plus les percussions. En mode mute, frapper un pad coupe ou rallume sa piste.",
+          "plus": "Si Mute quantize est activé dans les réglages, la coupure attend le prochain pas de la grille et le pad clignote."
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "Maintiens Shift et frappe le pad 1. Il devient blanc : c'est le solo, tu n'entends plus que la batterie."
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "Maintiens Shift et appuie sur Mute : toutes les pistes se rallument d'un coup, sans solo."
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Appuie de nouveau sur Mute pour quitter le mode mute. Les pads jouent de nouveau normalement."
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "Le charley qui se coupe",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Quand le batteur referme le charley, la cymbale ouverte s'arrête net. On imite ça avec un mute group. Appuie sur Sample pour revenir à la page Stage de la piste 1.",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Frappe le pad 3, le charley fermé. Stage montre maintenant les pages de ce pad."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Appuie sur B2, la touche du milieu au-dessus de l'écran, pour ouvrir la page Play. K1 y règle Mono ou Poly, K2 le mute group."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Tourne K2 jusqu'au groupe 1. Le groupe 0 veut dire aucun groupe.",
+          "plus": "Le mute group coupe les autres pads du même groupe, jamais le pad lui-même."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Frappe maintenant le pad de ton charley ouvert, ou d'une cymbale longue, et mets-le aussi dans le groupe 1 avec K2. Frappe le charley ouvert, puis tout de suite le fermé : l'ouvert s'arrête net. Appuie sur la molette pour terminer.",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

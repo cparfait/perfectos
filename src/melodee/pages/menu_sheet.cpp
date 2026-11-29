@@ -61,14 +61,14 @@ void draw_menu(Paint& p, const Snapshot& s) {
         CardSheet m;
         m.chip = "LEARN"; m.title = "LESSONS";
         unsigned done = 0;
-        for (unsigned k = 0; k < lesson_count; ++k) {
-            const Lesson& l = lesson_at(k);
-            bool finished = ui.settings.lessons_done >> k & 1;
+        for (unsigned k = 0; k < lesson_shown; ++k) { // Perfect'OS's courses (shell/lesson.h lesson_of_row())
+            const Lesson& l = lesson_at(lesson_of_row(k));
+            bool finished = ui.settings.lessons_done >> lesson_of_row(k) & 1;
             done += finished;
             m.items[k] = card_item(finished ? Icon::Check : Icon::Play, l.name, finished ? juce::String("DONE") : juce::String(l.minutes) + " MIN");
         }
-        m.detail = juce::String(done) + " OF " + juce::String(lesson_count) + " DONE"; m.detail_colour = colour::mid;
-        m.count = lesson_count; m.current = ui.menu_row % lesson_count;
+        m.detail = juce::String(done) + " OF " + juce::String(lesson_shown) + " DONE"; m.detail_colour = colour::mid;
+        m.count = lesson_shown; m.current = ui.menu_row % lesson_shown;
         card_sheet(p, m);
         return;
     }
@@ -122,7 +122,7 @@ void draw_menu(Paint& p, const Snapshot& s) {
     juce::String name(ui.lesson && lit == 15 ? "LEAVE THE LESSON" : places[lit].name);
     float nw = p.text(name, zone::pad + 6, fy + 3, fw - 12, 14, caps_text(colour::text));
     juce::String key = places[lit].key[0] ? juce::String::fromUTF8("\xc2\xb7 ") + places[lit].key : juce::String();
-    if (lit == 15 && !ui.lesson) key = juce::String::fromUTF8("\xc2\xb7 ") + juce::String(lesson_count) + " LESSONS";
+    if (lit == 15 && !ui.lesson) key = juce::String::fromUTF8("\xc2\xb7 ") + juce::String(lesson_shown) + " LESSONS";
     p.text(key, zone::pad + 6 + nw + 5, fy + 3, fw - 17 - nw, 14, p.fit(key, caps_text(colour::mid), fw - 17 - nw, type::floor));
 }
 

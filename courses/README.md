@@ -15,9 +15,7 @@ entry it relies on in `termes`, so every lesson explains a word the same way.
 
 ## Files
 
-- `fr/premier-beat.json`: from an empty project to a recorded, quantized and saved beat.
-- `fr/premiers-samples.json`: load a sample, trim it, chop it, separate it into
-  stems, play the parts, and resample.
+- `fr/00-bienvenue.json` to `fr/08-morceau.json`: the « Premiers pas » course (docs/fr/premiers-pas) as nine voiced lessons on the device, the first opened by itself at the first start.
 - `make_voice.py`: makes the voice's WAV files from the `voix` texts with Piper.
 
 ## A step

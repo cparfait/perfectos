@@ -1,0 +1,109 @@
+{
+  "id": "07-mixer",
+  "titre": "Mixer",
+  "minutes": 15,
+  "intro": "Tu vas ouvrir le mixer, régler volume et panoramique, partager une réverbération, mettre un effet sur une piste et jouer des effets en direct.",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "Un rythme à mixer",
+      "etapes": [
+        {"geste": "LOADING KIT", "controle": {"type": "Wait"},
+         "voix": "Pense à une chorale. Si les basses chantent deux fois trop fort, on n'entend plus les sopranos. Mixer, c'est faire en sorte que chaque piste trouve sa place, pour que l'ensemble sonne clair. D'abord, il nous faut un rythme qui tourne.",
+         "termes": ["mixer", "piste"]},
+        {"geste": "PRESS SEQ RECORD", "controle": {"type": "Button", "id": "SeqRecord"},
+         "voix": "Appuie sur Seq Record pour préparer l'enregistrement.",
+         "termes": ["sequence"]},
+        {"geste": "PRESS PLAY", "controle": {"type": "Button", "id": "Play"},
+         "voix": "Appuie sur Play. Une mesure de métronome te prépare : c'est le décompte.",
+         "termes": ["decompte"]},
+        {"geste": "COUNT-IN", "controle": {"type": "Count"},
+         "voix": "Attends la fin du décompte."},
+        {"geste": "PLAY, THEN PUSH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Joue un petit rythme : la grosse caisse sur le pad 1, la caisse claire sur le pad 2, le charley sur le pad 3. Quand il te plaît, appuie sur la molette."},
+        {"geste": "PRESS SEQ RECORD", "controle": {"type": "Button", "id": "SeqRecord"},
+         "voix": "Appuie de nouveau sur Seq Record pour arrêter d'enregistrer. La lecture continue : laisse-la tourner pendant tout le mixage."}
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "Volume et panoramique",
+      "etapes": [
+        {"geste": "PAD FX + KNOB FX", "controle": {"type": "Button", "id": "KnobFx", "avec": "PadFx", "page": "Mixer"},
+         "voix": "Maintiens Pad FX et appuie sur Knob FX. Voici le mixer. Chaque piste y est une strip, une tranche verticale comme sur une table de mixage, avec son numéro, un vumètre qui bouge avec le son, et son fader.",
+         "plus": "Le mixer est aussi sur le pad 9, Mixer, de la page Go du Menu."},
+        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
+         "voix": "Dans le mixer, les pads ne jouent pas de son : ils choisissent un canal. Frappe le pad 1 pour sélectionner la piste 1, ta batterie. Sa strip s'allume.",
+         "plus": "Tourner la molette passe aussi d'une piste à l'autre. Un pad de piste vide ouvre les cartes de nouvelle piste."},
+        {"geste": "FADER, PLUS", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Bouge le fader, la glissière de la machine : la piste monte ou baisse dans le mix. Puis maintiens la touche plus : la carte de la piste s'ouvre, avec son fader, son panoramique et ses envois. Maintiens moins pour revenir aux strips, puis appuie sur la molette.",
+         "plus": "Dans un vrai morceau, règle chaque piste au fader pour qu'aucune n'écrase les autres. La carte montre aussi mute et solo."},
+        {"geste": "SHIFT + K1", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Le panoramique place le son entre le haut-parleur gauche et le droit. Si Sends n'est pas allumé, appuie sur B1. Puis maintiens Shift et tourne le potard K1 : la batterie glisse à gauche ou à droite. Appuie sur la molette pour continuer.",
+         "plus": "Avec Shift, la rangée du bas montre le panoramique, la sortie et l'envoi D.",
+         "termes": ["panoramique"]}
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "Partager une réverb",
+      "etapes": [
+        {"geste": "PRESS PAD BANK", "controle": {"type": "Button", "id": "PadBank"},
+         "voix": "Un envoi prélève une part du son d'une piste vers un bus, un canal à part qui porte un effet partagé, comme une seule salle de concert pour toute la chorale. Appuie sur Pad Bank : les pads choisissent maintenant les bus et le master.",
+         "termes": ["envoi", "bus"]},
+        {"geste": "TAP PAD 9", "controle": {"type": "Pad", "id": 8},
+         "voix": "Frappe le pad 9 : le bus A est sélectionné.",
+         "plus": "Après Pad Bank, les pads 1 à 8 sont les submixes, 9 à 12 les bus A à D, le pad 15 l'entrée et le pad 16 le master."},
+        {"geste": "B1, PLUS, PUSH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Appuie sur B1 pour afficher FX, la chaîne d'effets du bus. Va sur le plus avec la touche plus, puis appuie sur la molette pour ouvrir le choix d'effet."},
+        {"geste": "PICK SPACE", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Tourne la molette jusqu'à la famille Space, celle des réverbérations, et appuie dessus."},
+        {"geste": "PICK REVERB", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Tourne jusqu'à Reverb et appuie sur la molette. Le mixer revient, avec la réverb sur le bus A. Le fader règle maintenant le retour du bus, le son traité qui revient dans le mix.",
+         "termes": ["effet"]},
+        {"geste": "SEND A, PUSH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Appuie sur Pad Bank pour revenir aux pistes et frappe le pad 1. Appuie sur B1 jusqu'à ce que Sends soit allumé, puis tourne K1 jusqu'à environ trente pour cent : la batterie baigne dans une salle. Appuie sur la molette pour continuer.",
+         "plus": "L'envoi d'une piste de kit envoie tout le kit. Pour un seul pad, utilise les envois de pad sur la page Sample."}
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "Effet et master",
+      "etapes": [
+        {"geste": "B1, PLUS, PUSH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Un insert se place directement sur le chemin d'une piste, comme un filtre sur un objectif photo. Appuie sur B1 pour afficher FX, va sur le plus avec la touche plus, puis appuie sur la molette.",
+         "termes": ["insert"]},
+        {"geste": "PICK DIRT", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Tourne la molette jusqu'à Dirt, la famille qui salit le son, et appuie dessus."},
+        {"geste": "PICK DRIVE", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Choisis Drive et appuie sur la molette. Seule la batterie devient plus sale, plus saturée. Les potards K1 à K3 règlent l'effet."},
+        {"geste": "MUTE, THEN PUSH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Appuie brièvement sur Mute : l'effet devient gris, il est contourné. Appuie encore pour le rallumer. Ce va-et-vient est la meilleure façon de juger un effet. Appuie sur la molette pour continuer."},
+        {"geste": "MASTER COMP", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Tout le mix se rejoint au master, la sortie finale. Appuie sur Pad Bank, frappe le pad 16, puis appuie sur B3 : c'est le compresseur du master, qui rend le niveau plus régulier. Appuie sur la molette pour l'activer.",
+         "plus": "K3 règle la quantité de compression, K1 l'attaque et K2 le relâchement. Les voyants à droite de l'écran : le rouge veut dire que tu frôles la saturation.",
+         "termes": ["master"]}
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "Effets en direct",
+      "etapes": [
+        {"geste": "PRESS SAMPLE", "controle": {"type": "Button", "id": "Sample", "page": "Stage"},
+         "voix": "Appuie sur Sample pour quitter le mixer. Les pads rejouent tes sons."},
+        {"geste": "PRESS KNOB FX", "controle": {"type": "Button", "id": "KnobFx"},
+         "voix": "Appuie sur Knob FX. Les potards commandent maintenant un effet à jouer en direct, sur n'importe quelle page."},
+        {"geste": "PICK, THEN PUSH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Tourne la molette pour choisir un effet, puis appuie dessus pour le charger."},
+        {"geste": "PLAY, THEN PUSH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Frappe des pads pour les faire passer dans l'effet, puis tourne K1, K2 et K3 : le son se transforme en direct. Appuie de nouveau sur Knob FX pour sortir, puis sur la molette pour continuer.",
+         "plus": "B1 et B2 gardent deux réglages, A et B, et le fader passe de l'un à l'autre. B3 contourne l'effet."},
+        {"geste": "PAD FX, PUNCH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Appuie sur Pad FX : chaque pad devient un effet ponctuel, un punch. Maintiens un pad : l'effet joue tant que tu le tiens, plus profond si tu appuies fort. Appuie ensuite sur Sample pour que les pads rejouent tes sons, puis sur la molette.",
+         "plus": "B2 choisit entre le master et la piste sélectionnée. B3, Keep, garde dans le pattern les punches du dernier passage."},
+        {"geste": "PRESS STOP", "controle": {"type": "Button", "id": "Stop"},
+         "voix": "Appuie sur Stop. Pour juger un mix, pose-toi trois questions : est-ce que j'entends chaque piste, est-ce qu'une piste prend toute la place, est-ce que les voyants touchent le rouge ? Écoute aussi tout bas : un bon mix reste clair."}
+      ]
+    }
+  ]
+}

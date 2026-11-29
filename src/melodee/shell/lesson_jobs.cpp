@@ -108,7 +108,7 @@ void lesson_leave(Context& c, bool done) {
     ui.lesson = 0; ui.lesson_step = 0; ui.lesson_with = -1;
     ui.menu = menu_closed;
     if (done) {
-        ui.settings.lessons_done |= uint8_t(1u << lesson);
+        ui.settings.lessons_done |= uint32_t(1u << lesson);
         if (c.store) c.store->save_settings(ui.settings.text());
     }
     if (c.host.playing()) c.stop();
