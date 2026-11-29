@@ -6,10 +6,10 @@
    four track colours turning round the page. */
 @font-face { font-family: Rubik; src: url(/font/rubik.ttf) format("truetype"); font-weight: 300 900; font-display: swap; }
 :root {
-  --bg: #17141F; --panel: #1D1926; --surf: #221E2C; --raised: #262033; --quiet: #1A1722; --line: #2E2939;
-  --text: #F3EEF8; --sec: #C9C2D6; --mid: #9A93A8; --dim: #5A5468;
-  --coral: #FF7A5C; --amber: #FFC145; --mint: #46D9B0; --lilac: #9D8CFF; --rec: #FF4848; --play: #5FD97A; --ice: #BFE3FF;
-  --tone: var(--coral);
+  --bg: #101012; --panel: #17171A; --surf: #202024; --raised: #2A2A2E; --quiet: #131316; --line: #2B2B2D; /* PERFECT: the logo's colours (tools/gen_palettes.py) */
+  --text: #F2F2F2; --sec: #C5C5C5; --mid: #989898; --dim: #545455;
+  --coral: #FE5550; --logo: #E3262E; --amber: #FFC145; --mint: #46D9B0; --lilac: #9D8CFF; --rec: #FF4848; --play: #5FD97A; --ice: #BFE3FF;
+  --tone: var(--logo);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -24,12 +24,12 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 96px; }
 .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 24px;
   background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; flex: none; }
-.brand img { display: block; width: 149px; height: 34px; image-rendering: pixelated; }
+.brand img { display: block; width: 124px; height: auto; image-rendering: pixelated; }
 .tabs { display: flex; gap: 4px; height: 100%; }
 .tabs a { display: flex; align-items: center; padding: 0 14px; text-decoration: none; color: var(--mid); font-size: 13px; font-weight: 500;
   letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .tabs a:hover { color: var(--sec); }
-.tabs a[aria-current] { color: var(--text); border-bottom-color: var(--coral); }
+.tabs a[aria-current] { color: var(--text); border-bottom-color: var(--logo); }
 .link { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--mid); white-space: nowrap; }
 .led { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--dim); }
 .link[data-state=on] .led { background: var(--play); border-color: var(--play); box-shadow: 0 0 8px color-mix(in srgb, var(--play) 60%, transparent); }

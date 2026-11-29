@@ -169,6 +169,21 @@ def build(name, bg, surf, text, chroma, shift, tracks, loops, subs):
     return p
 
 
+def perfect(tracks, loops, subs):
+    """PERFECT, Perfect'OS's own and the first: its logo's colours (release/sampleboot/make_branding.py). A neutral
+    near-black ground, white text, and the logo's signal red for recording and for track 1, so the screen's first
+    colour is the logo's; the other tracks keep their hues, made to read on this ground as on the others."""
+    p = build("PERFECT", LOGO_GROUND, (32, 32, 36), LOGO_WHITE, 1.0, 0.0, tracks, loops, subs)
+    grounds = [p["bg"], p["surf"], p["raised"]]
+    p["rec"] = fit_colour(LOGO_RED, grounds, 1.0, 0.0, False)
+    red = [LOGO_RED, (255, 64, 96), (255, 96, 40)]  # the knob shades: the red turned a little each way
+    p["tracks"][0] = [fit_colour(c, grounds, 1.0, 0.0, False) for c in red]
+    return p
+
+
+LOGO_GROUND, LOGO_WHITE, LOGO_RED = (16, 16, 18), (242, 242, 242), (227, 38, 46)
+
+
 def build_lcd(name, bg, surf, text):
     p = dict(bg=bg, surf=surf, text=text, light=True)
     p["panel"] = mix(bg, surf, 0.45)
@@ -203,7 +218,8 @@ def main():
     night["loops"] = [[hexrgb(v) for v in row] for row in loops]
     night["subs"] = [[hexrgb(v) for v in row] for row in subs]
     night["light"] = False
-    all_ = [("NIGHT", night)] + [(n, build(n, bg, surf, text, c, s, tracks, loops, subs)) for n, bg, surf, text, c, s in PALETTES]
+    all_ = [("PERFECT", perfect(tracks, loops, subs)), ("NIGHT", night)]
+    all_ += [(n, build(n, bg, surf, text, c, s, tracks, loops, subs)) for n, bg, surf, text, c, s in PALETTES]
     all_.append((LCD[0], build_lcd(*LCD)))
 
     keys = ["bg", "panel", "surf", "raised", "quiet", "line", "text", "sec", "mid", "dim", "rec", "amber", "play", "ice"]

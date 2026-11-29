@@ -8,7 +8,7 @@
 #include <cstdint>
 
 // Melodee's design tokens at device size (the boards are drawn at 2x: halve
-// them). The palette in use (NIGHT unless Settings > SCREEN > Palette picks
+// them). The palette in use (PERFECT unless Settings > SCREEN > Palette picks
 // another, ui/palettes.h), one colour per track, and the four fixed zones of
 // every screen.
 namespace melodee::ui {
@@ -16,7 +16,7 @@ namespace melodee::ui {
 inline juce::Colour hex(uint32_t rgb, float alpha = 1) { return juce::Colour(0xff000000u | rgb).withAlpha(alpha); }
 
 // The palette in use: use_palette() sets these (the screen thread, before each
-// frame); they start as NIGHT's.
+// frame); they start as PERFECT's.
 namespace colour {
 inline juce::Colour bg, panel, surf, raised, quiet, line, text, sec, mid, dim,
     rec, amber,

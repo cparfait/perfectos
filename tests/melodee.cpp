@@ -1131,10 +1131,10 @@ void settings() {
     for (int n = 0; n < 20; ++n) c.step(Settings::Screen, -1);
     CHECK(c.screen == 20);
     c.step(Settings::PadLights, -1); CHECK(c.pad_lights == 2);
-    // SCREEN's Palette and Font: NIGHT and Rubik first, stopping at the ends, kept in the text, a number out of range kept in.
-    CHECK(c.value_text(Settings::Palette) == "NIGHT" && c.value_text(Settings::Font) == "Rubik");
+    // SCREEN's Palette and Font: PERFECT (the logo's colours) and Rubik first, stopping at the ends, kept in the text, a number out of range kept in.
+    CHECK(c.value_text(Settings::Palette) == "PERFECT" && c.value_text(Settings::Font) == "Rubik");
     c.step(Settings::Palette, -1); CHECK(c.palette == 0);
-    c.step(Settings::Palette, 1); CHECK(c.value_text(Settings::Palette) == "DAY");
+    c.step(Settings::Palette, 1); CHECK(c.value_text(Settings::Palette) == "NIGHT");
     for (int n = 0; n < 20; ++n) c.step(Settings::Font, 1);
     CHECK(c.font + 1u == ui::face_choices && c.value_text(Settings::Font) == "VT323");
     { Settings back; back.read(c.text()); CHECK(back.palette == 1 && back.font + 1u == ui::face_choices); }
