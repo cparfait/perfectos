@@ -873,6 +873,7 @@ void MelodeeApp::web_service(Hardware& hardware) {
     melodee::web::Facts facts;
     facts.version = melodee::melodee_version();
     facts.card = web_card;
+    facts.card_lent = hardware.card.status().state != CardShareState::Home; // SD card access: on a computer
     if (!update_zip.empty() && update_zip != update_declined) {
         facts.offer_zip = update_zip;
         facts.offer_version = update_version;
