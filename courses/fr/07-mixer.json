@@ -54,6 +54,11 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            1,
+            2,
+            3
+          ],
           "voix": "Joue un petit rythme : la grosse caisse sur le pad 1, la caisse claire sur le pad 2, le charley sur le pad 3. Quand il te plaît, appuie sur la molette."
         },
         {
@@ -78,7 +83,7 @@
             "avec": "PadFx",
             "page": "Mixer"
           },
-          "voix": "Maintiens Pad FX et appuie sur Knob FX. Voici le mixer. Chaque piste y est une strip, une tranche verticale comme sur une table de mixage, avec son numéro, un vumètre qui bouge avec le son, et son fader.",
+          "voix": "Maintiens Pad FX et appuie sur Knob FX. Voici le mixeur. Chaque piste y est une strip, une tranche verticale comme sur une table de mixage, avec son numéro, un vumètre qui bouge avec le son, et son fader.",
           "plus": "Le mixer est aussi sur le pad 9, Mixer, de la page Go du Menu."
         },
         {
@@ -87,7 +92,7 @@
             "type": "Pad",
             "id": 0
           },
-          "voix": "Dans le mixer, les pads ne jouent pas de son : ils choisissent un canal. Frappe le pad 1 pour sélectionner la piste 1, ta batterie. Sa strip s'allume.",
+          "voix": "Dans le mixeur, les pads ne jouent pas de son : ils choisissent un canal. Frappe le pad 1 pour sélectionner la piste 1, ta batterie. Sa strip s'allume.",
           "plus": "Tourner la molette passe aussi d'une piste à l'autre. Un pad de piste vide ouvre les cartes de nouvelle piste."
         },
         {
@@ -160,7 +165,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Tourne jusqu'à Reverb et appuie sur la molette. Le mixer revient, avec la réverb sur le bus A. Le fader règle maintenant le retour du bus, le son traité qui revient dans le mix.",
+          "voix": "Tourne jusqu'à Reverb et appuie sur la molette. Le mixeur revient, avec la réverb sur le bus A. Le fader règle maintenant le retour du bus, le son traité qui revient dans le mix.",
           "termes": [
             "effet"
           ]
@@ -171,6 +176,9 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            1
+          ],
           "voix": "Appuie sur Pad Bank pour revenir aux pistes et frappe le pad 1. Appuie sur B1 jusqu'à ce que Sends soit allumé, puis tourne K1 jusqu'à environ trente pour cent : la batterie baigne dans une salle. Appuie sur la molette pour continuer.",
           "plus": "L'envoi d'une piste de kit envoie tout le kit. Pour un seul pad, utilise les envois de pad sur la page Sample."
         }
@@ -221,6 +229,9 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            16
+          ],
           "voix": "Tout le mix se rejoint au master, la sortie finale. Appuie sur Pad Bank, frappe le pad 16, puis appuie sur B3 : c'est le compresseur du master, qui rend le niveau plus régulier. Appuie sur la molette pour l'activer.",
           "plus": "K3 règle la quantité de compression, K1 l'attaque et K2 le relâchement. Les voyants à droite de l'écran : le rouge veut dire que tu frôles la saturation.",
           "termes": [
@@ -240,7 +251,7 @@
             "id": "Sample",
             "page": "Stage"
           },
-          "voix": "Appuie sur Sample pour quitter le mixer. Les pads rejouent tes sons."
+          "voix": "Appuie sur Sample pour quitter le mixeur. Les pads rejouent tes sons."
         },
         {
           "geste": "PRESS KNOB FX",

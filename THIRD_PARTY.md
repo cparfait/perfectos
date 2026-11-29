@@ -87,6 +87,23 @@ own code, under the same licence; the MP3 patents ran out in 2017.
 - Plug-ins themselves are not part of Melodee and none ship with it: each
   is the user's own, under its own licence.
 
+## Lesson loops
+
+`autorun/perfectos/lessons/loops/Lesson Drum Loop.wav` and `Lesson Stems Loop.wav` are synthesized from nothing
+by `tools/make_lesson_loops.py` (drums, bass and chords drawn in code; the voice spoken by the Piper voice of the
+lessons). They are dedicated to the public domain (CC0 1.0). Perfect'OS copies them into the card's
+`PerfectOS/Samples` at start for the Sampler and Stems courses.
+
+## HenrySkillz D.S.B effects
+
+`autorun/perfectos/plugins/HS Effects.clap` is HenrySkillz D.S.B (Drums. Sample. Bass.)'s studio effects
+(HS Saturator, HS Channel Strip, HS Bus Compressor, HS Pump, HS Heat, HS Para EQ, HS Crush, HS Bass Focus,
+HS Tube Strip and more), by Henry Skillz, from
+https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit, under the MIT License
+(Copyright (c) 2026 Henry Skillz; `licenses/henryskillz/LICENSE` in the release). Built unchanged from its
+`src/clap` and `src/fx` by `tools/build_hs_effects.sh`. Perfect'OS copies it into the card's
+`PerfectOS/Plugins` at start. Not made or endorsed by Henry Skillz.
+
 ## Stem separator
 
 Stems (`src/melodee/shell/stems.h`) runs a program of its own,

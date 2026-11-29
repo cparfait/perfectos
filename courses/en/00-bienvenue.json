@@ -1,0 +1,150 @@
+{
+  "id": "00-bienvenue",
+  "titre": "Welcome",
+  "minutes": 5,
+  "intro": "Find out what an MPC is, what Perfect'OS adds to it, your first sounds on the pads, and how the lessons work.",
+  "lecons": [
+    {
+      "id": "lecons",
+      "titre": "The lessons",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Welcome to Perfect O.S.. While I load a drum kit, get comfortable. Plug in your headphones or speakers, and set the big Main Volume knob, left of the screen, to about a quarter.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Here is how the lessons work. At the top of the screen, a few words tell you what to do, and the button or pad to use blinks. Meanwhile, the other buttons do nothing. To hear an explanation again, turn the encoder to the left. Push the encoder to go on.",
+          "plus": "B1 to B3, Shift, minus and plus, the knobs and the encoder have no light: their step is shown on the screen."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Nothing you do during a lesson is saved: you can try anything. To leave, hold the encoder down for a moment: the Menu opens. Pad 16, Leave, stops the lesson, and B1 closes the Menu. Push the encoder to go on."
+        }
+      ]
+    },
+    {
+      "id": "mpc",
+      "titre": "The MPC and Perfect'OS",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "An MPC is three machines in one box. A sampler, which keeps recorded sounds called samples. A drum machine, to play those sounds on sixteen pads. And a sequencer, which plays back what you played, in a loop. Push the encoder to go on.",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Akai launched the first MPC in the late nineteen-eighties. Hip-hop producers took it up to chop records and replay the pieces on the pads. Today, you find it in almost every style. Push the encoder to go on."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. runs from the microSD card, instead of the original app. It is a version derived from Melodee, the app created by Kerem Kiliç, of Ellic Studio. It changes nothing on the MPC: remove the card, and it is back to how it was. Push the encoder to go on."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. adds sixteen tracks per project, plug-in instruments, a mixer, effects, a looper, and a Song mode to arrange a track. It can also split a song into drums, bass, music and vocals. Push the encoder to go on.",
+          "plus": "When the MPC is connected over USB-C, the web page http://perfectos.local transfers files and shows the manual.",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "titre": "First sounds",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Let's try it right away. Hit pad 1, the rubber square at the bottom left. You hear a kick drum. If it's too quiet, slowly turn up Main Volume.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Now hit pad 2, just to its right. That's the snare. Hit harder, then softer: the pad feels your force, like a piano key.",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "Pad 16 is at the very top right. Hit it. Each pad plays its own sound, and all sixteen together make a kit.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Play freely on the pads, as long as you like. Try a boom on pad 1 and a smack on pad 2, one after the other. When you're done, push the encoder to go on."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "The next lessons show you the machine, then how to play a kit, record a beat, load your samples, chop them and mix your tracks. Do them in order. You'll find them in the Menu, on B3, Go, then pad 16, Learn. Push the encoder to finish."
+        }
+      ]
+    }
+  ]
+}

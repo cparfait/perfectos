@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "Playing",
+  "minutes": 12,
+  "intro": "Play a kit, feel the force of your hits, change bank and kit, spread a sound with 16 Levels, then set a pad's pitch and volume.",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "The pads",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "A kit is a drum set packed in a box: a set of sounds, one per pad. I'm loading one of the MPC's factory kits on track 1.",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Hit pad 1, at the bottom left. It's often the kick drum, the deep boom. Turn up Main Volume if it's too quiet.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Hit the other pads one by one. Pad 2 is often the snare, the smack. Each pad plays a different sound. Push the encoder to go on."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "The pads feel your force, like piano keys: that's velocity, from 1 for a light touch to 127 for a hard hit. Hit pad 1 very softly, then firmly.",
+          "plus": "If every hit sounds equally loud, Full Level may be on: Shift plus pad 1 turns it on or off.",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "Banks",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Hold Sample. You see the Pads page: the sixteen pads of the bank, each with its name and waveform. The header shows Bank A. Let go of Sample to go back."
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Sixteen pads isn't much for a drum kit. A kit has a hundred and twenty-eight, stored in eight banks of sixteen, from A to H. Briefly press Pad Bank to move to bank B.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Hit pad 1: in bank B, it's a different sound, or nothing if the bank is empty. The letters A to H, near Main Volume, show the chosen bank."
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "To go back to bank A, hold Shift and briefly press Pad Bank. Careful: holding Pad Bank chooses a track, and never changes the bank.",
+          "plus": "On the kit pages, minus and plus also change the bank."
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "Changing kits",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Let's choose another factory kit. Press Sample Select. The sample browser opens, and the header shows the pad that will receive a file.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B2 THEN B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Press B2, the middle button above the screen, until you see Internal, the MPC's factory sounds. Then press B3, Preview: each file will play when you land on it. Then push the encoder to go on."
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to scroll through the list. Move to a folder and push the encoder to open it. If you pick the wrong folder, B1 takes you back up."
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "In a folder, kits come first: a line with a pads icon. Turn the encoder to a kit and push the encoder. The Load Kit window opens."
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to Whole Kit and push the encoder: the whole kit replaces your pads, with its colours. B1, Back, closes the window without loading anything."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Press Sample Select again to close the browser."
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Play your new kit on the pads. Liked the old one better? Hold Shift and press minus to undo the loading. Push the encoder to go on."
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sixteen Levels takes the last pad you hit and spreads it across the sixteen pads. First, hit pad 2."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Briefly press Sixteen Levels. The header shows Levels: each pad now plays the sound of pad 2, with a different force."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Hit pad 1, then pad 16. From pad 1 to pad 16, the same sound plays louder and louder: a staircase of volume under your fingers."
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Hold Sixteen Levels and turn K1 to Tune, then let go and play: each pad goes up a semitone, like a little keyboard. Set it back to Velocity the same way, then push the encoder to go on.",
+          "plus": "Holding Sixteen Levels also shows Low and High, on K2 and K3."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Briefly press Sixteen Levels to go back to the normal kit: each pad plays its own sound again."
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "Pitch and volume",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Let's set up a pad. Hit pad 1 to select it."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Press Sample. You see the Trim page of pad 1, with its waveform.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Press B1, the left button above the screen. The label becomes Tune: K1 sets the pitch in semitones, K2 the fine tuning.",
+          "plus": "In Full mode, outside lessons, B1 goes through Layers before Tune."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Turn the K1 knob a few steps to the left.",
+          "plus": "Hold Erase and turn K1: the value goes back to its default setting."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Hit pad 1: the kick drum is lower. Turned to the right, it would be higher."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Press B3, Mix, the right button above the screen. This page sets the pad's volume and pan.",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Turn K1, the pad's volume, then hit pad 1 to hear it louder or softer. K3 places it left or right."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "One last shortcut: hold Sample and turn K1 and K2. They set the pitch and volume of the last pad. While you hold Sample, hitting a pad selects it without playing it. Push the encoder to finish."
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ engine's names (src/melodee/shell/lesson.h, base/src/surface/controls.h), and th
 every term a step names is in the language's docs/<language>/glossaire.md. It needs nothing else.
 
 Without --check, each step's `voix` text is spoken by Piper into
-build/voice/<course>/NN.wav, NN the step over the whole course from 01 (Piper's own
+build/voice/<language>/<course>/NN.wav, NN the step over the whole course from 01 (Piper's own
 rate, mono); the release ships them in autorun/perfectos/lessons/. The voice model
 is not part of the repository; pass the .onnx of a Piper voice whose licence fits.
 """
@@ -36,7 +36,9 @@ def enum_names(path, enum):
 
 def glossary_terms(folder):
     # One glossary for the guide and the lessons: docs/<language>/glossaire.md (courses/fr -> docs/fr).
-    text = (ROOT / "docs" / folder.name / "glossaire.md").read_text(encoding="utf-8")
+    # courses/en names the French glossary's terms too (the same steps): docs/fr/glossaire.md where docs/en has none.
+    path = ROOT / "docs" / folder.name / "glossaire.md"
+    text = (path if path.exists() else ROOT / "docs/fr/glossaire.md").read_text(encoding="utf-8")
     words = re.findall(r"^\*\*([^*]+)\*\*", text, re.M)
     slug = lambda w: re.sub(r"[^a-z0-9]+", "-", w.lower()
                             .translate(str.maketrans("àâäéèêëîïôöùûüç", "aaaeeeeiioouuuc"))).strip("-")
@@ -95,7 +97,7 @@ def check(paths):
 
 def speak(path, model, piper):
     course = json.loads(Path(path).read_text(encoding="utf-8"))
-    out = ROOT / "build/voice" / course["id"]
+    out = ROOT / "build/voice" / Path(path).parent.name / course["id"]
     out.mkdir(parents=True, exist_ok=True)
     # Numbered over the whole course from 01, as the engine counts its steps (tools/lesson_courses.py).
     for number, (_, _, step) in enumerate(steps(course), 1):

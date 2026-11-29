@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "The Machine",
+  "minutes": 12,
+  "intro": "Tour the MPC Sample's controls: the pages, B1 to B3 above the screen, K1 to K3 below it, Shift, the Menu and undo.",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "The control tour",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Let's take a tour of the machine. Think of a car's dashboard: lots of controls, but you only use a few at a time, and each one has its place. I'm loading a kit so we can play.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "In the middle are the sixteen pads, for playing. Hit pad 1, at the bottom left.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Left of the screen is the big Main Volume knob. Left of the pads is the vertical slider, the fader, with the Shift button just above it. Right of the pads is the big wheel, the encoder: it turns, and it pushes in. Push the encoder to go on."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "At the bottom right are the transport buttons. The triangle is Play, to start playback. The square is Stop. Seq Record is just above Play. Press Stop, the square."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Also spot Sample, Seq, Pad Bank, Erase, and the minus and plus buttons. No need to remember everything: we'll see them one by one. Push the encoder to go on."
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "The screen and pages",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "The screen shows a page, like a card laid in front of you. At the top, three labels go with the buttons B1, B2 and B3, just above the screen. At the bottom, three cards go with the knobs K1, K2 and K3, just below it. Push the encoder to go on."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "The rule is simple. What you read at the top, you choose with B1 to B3. What you read at the bottom, you set with K1 to K3. You're on Stage, the sound page, with Trim, Play and Mix at the top. Push the encoder to go on."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Press B2, the middle button above the screen. The page changes: the underlined label at the top shows the open page."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Press B3, the right button. Another page again. Small dots under a label mean the button has several pages: pressing it again goes to the next one."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Press B1, the left button, to go back to the first page, Trim."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Gently turn the K1 knob, below the screen on the left. The value on the left card changes.",
+          "plus": "A greyed-out value with a small line means the knob wasn't at the same position as the value: keep turning, and the value catches up."
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shift and undo",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "Some buttons have a second function, written in small letters. You get it by holding Shift, like the shift key on a keyboard. Hold Shift and press minus: you undo what you just did, and the value comes back."
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Hold Shift and press plus: the change comes back. Perfect O.S. keeps the last five hundred and twelve steps of your work, so don't panic if you make a mistake.",
+          "plus": "Holding Shift plus minus for a moment shows the undo list; B1, Back, closes it."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift works with the pads too. Hold Shift and hit pad 8: the settings page opens, with the Features card at the bottom."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features chooses between Basic, the original app's pages, and Full, which shows everything. A lesson always shows Basic, so leave it alone for now. Hold Shift and hit pad 8 again to close the settings.",
+          "plus": "Outside lessons, stay in Full to follow the course: switching erases nothing. Elsewhere, Shift plus a push on the encoder goes back one page."
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Other buttons change what the pads do while you hold them. Hold Pad Bank: at the top, Tracks, Move and Copy. While you hold it, the pads choose a track. Let go, and the page comes back.",
+          "plus": "A short press on Pad Bank changes the bank; held, it chooses a track.",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "The Menu and exit",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "The Menu takes you everywhere. Hold the encoder down for a moment: it opens over the page, with Back, Here and Go at the top. During a lesson, only B1 and pad 16 work in it. Press B1 to close it, then push the encoder to go on."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "Outside lessons, B3, Go, shows sixteen places laid out like the pads. Pad 1, Stage. Pad 14, Project. Pad 15, Settings. Pad 16, Learn, for the lessons. The bottom line reminds you of each place's shortcut. Push the encoder to go on.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Lost in the pages? Sample always brings you back to Stage, the sound page. Press Sample."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "One last control: Power. A short press opens the exit screen: B1 to stay, B2 to power off, B3 to save your project and go back to the original app. Don't try it during the lesson. Push the encoder to finish.",
+          "plus": "After MPC App, turn the MPC off and on again to come back to Perfect'OS; on firmware 1.4, answer Yes to the startup question. It reopens your project."
+        }
+      ]
+    }
+  ]
+}

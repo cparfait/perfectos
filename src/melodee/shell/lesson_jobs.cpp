@@ -9,6 +9,7 @@
 #include "melodee/shell/project_store.h"
 #include "melodee/shell/sample_library.h"
 #include "melodee/shell/stems_find.h"
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -18,7 +19,7 @@
 namespace melodee {
 namespace {
 
-// Perfect'OS's courses speak each step: autorun/perfectos/lessons/<course>/<step>.wav beside the app's folder on the
+// Perfect'OS's courses speak each step: autorun/perfectos/lessons/<en|fr>/<course>/<step>.wav beside the app's folder on the
 // card (courses/make_voice.py makes them), or under $PERFECTOS_LESSONS. Empty: no voice.
 const std::string& voice_root() {
     static const std::string root = [] {
@@ -49,7 +50,7 @@ void voice_play(Context& c) {
     if (!folder || voice_root().empty() || !c.library || !lesson_step(c.ui)) return;
     char name[8];
     std::snprintf(name, sizeof(name), "%02u.wav", unsigned(c.ui.lesson_step) + 1u);
-    const std::string path = voice_root() + "/" + folder + "/" + name;
+    const std::string path = voice_root() + "/" + (c.ui.settings.language == 1 ? "fr" : "en") + "/" + folder + "/" + name;
     std::error_code error;
     if (!std::filesystem::is_regular_file(path, error)) return;
     c.lesson_voice = path;
@@ -119,6 +120,10 @@ void lesson_leave(Context& c, bool done) {
     if (!back.empty() && c.store) c.store->load(back); // the project open before, from its file
     else c.new_project();
     c.notice(done ? std::string(lesson_at(lesson).name) + ": done" : "Lesson left");
+    if (lesson >= lesson_builtin) { // Perfect'OS: a course over, back to LEARN, on the next course (left: the same)
+        ui.menu = menu_learn_view;
+        ui.menu_row = uint8_t(std::min(lesson - lesson_builtin + (done ? 1u : 0u), lesson_shown - 1));
+    }
 }
 
 void lesson_replay(Context& c, uint32_t now) {

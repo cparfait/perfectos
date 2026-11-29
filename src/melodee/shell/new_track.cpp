@@ -33,6 +33,7 @@ bool new_track_lock(Context& c, SurfaceButton button, bool pressed) {
     bool carousel = ui.page == PageId::Stage;
     switch (button) {
     case B::Play: case B::Stop: case B::TapTempo: case B::TopLeft: return false;
+    case B::Shift: return false; // Perfect'OS: Shift + Pad 16 (Project) and Pad 8 (Settings) from an empty track (shell.cpp)
     case B::Erase: if (!carousel) return false; break;     // the picker: the plug-in under the cursor deleted (shell/delete_jobs.h)
     case B::WheelPush: if (!ui.shift) return false; break; // Push makes it (Shift + Push, Back, waits)
     case B::PadBank: if (carousel) return false; break;    // + pad: another track

@@ -103,7 +103,7 @@ bas indique comment ouvrir le lieu allumé sans passer par le Menu.
 | Pad | Lieu | Pad | Lieu |
 | --- | --- | --- | --- |
 | 1 | Stage | 9 | Mixer |
-| 2 | Browser | 10 | – |
+| 2 | Browser | 10 | Other OS |
 | 3 | Record | 11 | Effects |
 | 4 | Chop | 12 | Looper |
 | 5 | Sequence | 13 | Song |
@@ -114,8 +114,17 @@ bas indique comment ouvrir le lieu allumé sans passer par le Menu.
 Le Menu s'ouvre sur **HERE** quand la page a quelque chose à lister (Stage,
 les pages du mixer, Sequences, Patterns, Roll, Motion, MOD et Step Edit), et
 sur **GO** sinon. N'importe quel autre bouton ferme le Menu et fait sa
-propre action. Le pad 10 est vide. En mode Basic (voir
-[Settings](settings.md)), les pads 8 et 12 sont vides aussi.
+propre action. En mode Basic (voir [Settings](settings.md)), les pads 8 et
+12 sont vides.
+
+Le pad 10, **Other OS**, sert à passer à un autre système présent sur la
+carte (Beat-Train, l'app d'origine…). Perfect'OS demande confirmation
+(**B3**, **RESTART**), enregistre le projet, puis le MPC redémarre sur le
+menu de démarrage de la carte, par exemple SampleBoot. Sans menu de
+démarrage sur la carte, le MPC redémarre simplement sur Perfect'OS.
+La même option est proposée quand tu appuies sur le bouton d'alimentation :
+sous **STAY**, **POWER OFF** et **MPC APP**, tourne la molette jusqu'à la
+ligne **OTHER OS** et enfonce-la.
 
 L'en-tête du Menu montre quelle part du processeur les pistes utilisent
 (**CPU**), et la part de la piste sélectionnée (flocon de neige : piste
@@ -123,36 +132,28 @@ gelée).
 
 ## Les leçons
 
-Le pad 16 de **GO** ouvre **LEARN**, une liste de leçons courtes. Tourne
-l'encodeur pour en choisir une et enfonce-le, ou appuie sur **B3**
-(**START**). **B1** revient en arrière. Une leçon terminée garde une coche.
+Le pad 16 de **GO** ouvre **LEARN**, les cours guidés à voix haute. On les
+trouve aussi sur la dernière carte, **Learn**, de l'écran d'une piste vide
+(après **Audio**). Tourne l'encodeur pour en choisir un et enfonce-le, ou
+appuie sur **B3** (**START**). **B1** revient en arrière. Un cours terminé
+garde une coche. Pendant un cours, tourne l'encodeur vers la gauche pour
+réécouter l'étape.
 
-| Leçon | Ce qu'elle t'apprend |
+Au premier démarrage, Perfect'OS demande la langue des cours : **English**
+(par défaut) ou **Français**. Pour la changer ensuite : Settings, **SCREEN**,
+**Language**.
+
+| Cours | Ce qu'il t'apprend |
 | --- | --- |
-| First beat | Jouer deux pads et les enregistrer dans un pattern. |
-| Sequences | Lancer des séquences depuis la page Sequences, puis un pattern d'une piste avec **SEQ** maintenu. |
-| Mix a track | Ouvrir le mixer, régler le niveau et le panoramique d'une piste, ouvrir ses effets. |
-| Shape a pad | Régler la fin d'un pad sur Trim, puis son accordage (Tune). |
-
-Pendant une leçon :
-
-- Chaque étape utilise une seule commande. L'en-tête affiche le numéro de
-  l'étape et ce qu'il faut faire.
-- Le bouton ou le pad de l'étape clignote, et toutes les autres lumières
-  sont éteintes. **B1**–**B3** et **K1**–**K3** n'ont pas de lumière : c'est
-  l'étiquette de la touche ou la carte du potard qui pulse à l'écran.
-- Tout autre appui ne fait rien.
-- La leçon tourne sur son propre projet, avec le kit d'usine du MPC. Ton
-  projet est d'abord enregistré, puis rouvert à la fin de la leçon. Le
-  projet de la leçon n'est jamais enregistré.
-- La leçon montre les pages du mode Basic, même quand Perfect'OS est en
-  mode Full.
-- Pour quitter, maintiens l'encodeur et appuie sur le pad 16 (**LEAVE**).
-
-Les leçons ont besoin de la carte et des kits d'usine du MPC dans sa
-mémoire interne.
-
-> **Pour réécouter :** pendant une leçon de Perfect'OS, tourne la molette vers la gauche : la voix reprend l'explication de l'étape depuis le début. Pendant une étape de pratique libre, où la molette sert à parcourir une liste, elle garde son rôle normal.
+| Bienvenue | Le MPC, Perfect'OS, tes premiers sons et le fonctionnement des leçons. |
+| La machine | Les pages, B1 à B3, K1 à K3, Shift, le Menu et l'annulation. |
+| Jouer | Un kit, la force de frappe, banques et kits, 16 Levels, hauteur et volume d'un pad. |
+| Enregistrer | Le tempo, un rythme en boucle, le corriger, le recaler, Step Edit. |
+| Construire | Plusieurs pistes, un couplet et un refrain, les mutes, deux charleys qui se coupent. |
+| Sampler | Charger une boucle, la trimer, enregistrer ton son, la découper en tranches. |
+| Stems | Séparer une boucle en batterie, basse, musique et voix ; figer un pad. |
+| Mixer | Volume, panoramique, réverbération partagée, effets de piste, effets en direct. |
+| Faire un morceau | Séquences en direct, la page Song, enregistrer, exporter, récupérer sur l'ordinateur. |
 
 ## La reprise des potards
 

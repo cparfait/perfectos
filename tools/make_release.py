@@ -141,10 +141,19 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
                     numbers.group(1) if numbers else "0.0.0"], cwd=drawn, check=True, stdout=subprocess.DEVNULL)
     for name in ("sampleboot.png", "sampleboot.txt"):
         files[f"autorun/{name}"] = (drawn / name).read_bytes()
+    # Plug-ins Perfect'OS ships (tools/build_hs_effects.sh): copied into the card's PerfectOS/Plugins at start
+    # (plugin/plugin_rack.cpp install_shipped_plugins). HenrySkillz D.S.B's HS Effects, MIT.
+    hs = ROOT / "build/ext/hs-out/HS Effects.clap"
+    if hs.is_file():
+        files[f"{PACKAGE}/plugins/HS Effects.clap"] = hs.read_bytes()
+        files[f"{PACKAGE}/licenses/henryskillz/LICENSE"] = (ROOT / "build/ext/hs-kit/LICENSE").read_bytes()
+    # The courses' loops (tools/make_lesson_loops.py, CC0): copied into the card's PerfectOS/Samples at start.
+    for loop in sorted((ROOT / "build/loops").glob("*.wav")):
+        files[f"{PACKAGE}/lessons/loops/{loop.name}"] = loop.read_bytes()
     # The courses' voice (courses/make_voice.py), where shell/lesson_jobs.cpp looks for it. None made: silent lessons.
     voice = ROOT / "build/voice"
-    for wav in sorted(voice.glob("*/*.wav")) if voice.is_dir() else []:
-        files[f"{PACKAGE}/lessons/{wav.parent.name}/{wav.name}"] = wav.read_bytes()
+    for wav in sorted(voice.glob("*/*/*.wav")) if voice.is_dir() else []: # build/voice/<en|fr>/<course>/NN.wav
+        files[f"{PACKAGE}/lessons/{wav.parent.parent.name}/{wav.parent.name}/{wav.name}"] = wav.read_bytes()
     if any(name.startswith(f"{PACKAGE}/lessons/") for name in files):
         files[f"{PACKAGE}/licenses/voice/README.txt"] = (ROOT / "courses/VOICE.txt").read_bytes()
     assert all(name.startswith("autorun/") or name == TOP for name in files), "the zip is the autorun folder and its top autorun.sh"

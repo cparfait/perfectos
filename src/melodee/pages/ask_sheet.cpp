@@ -131,6 +131,12 @@ void draw_ask_sheet(Paint& p, const Snapshot& s) {
         verb = "CLEAR";
         break;
     }
+    case Ask::OtherOs: // MENU GO pad 10 (shell/menu.cpp)
+        sheet.icon = Icon::Power;
+        sheet.title = "Switch to another OS?";
+        sheet.lines = {"The project is saved, the MPC", "restarts on the card's boot menu."};
+        verb = "RESTART"; verb_glyph = Icon::Power;
+        break;
     case Ask::LooperOff:
         sheet.icon = Icon::Power;
         sheet.title = "Turn the Looper off?";

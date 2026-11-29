@@ -1,0 +1,336 @@
+{
+  "id": "04-construire",
+  "titre": "Build",
+  "minutes": 14,
+  "intro": "You will put your sounds on several tracks, build a verse and a chorus, switch between them live, mute tracks, and make two hi-hats cut each other off.",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "One track per family",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "I'm loading a drum kit on track 1. Think of a small band: each musician has an instrument, and that's a track. You put one family of sounds on each track, so you can adjust or mute each one without touching the others.",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "First you need a drum loop. Do as in the previous module: Seq Record, then Play, play the kick and the snare, then Seq Record to stop recording, and Stop. Then push the encoder.",
+          "plus": "For a two-bar loop, hold Seq and turn K1 before you record.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "Hold Pad Bank and press pad 2 to choose track 2. It's empty, so the screen offers the track types: Drum, Keygroup, Plugin, MIDI and Audio. The last card, Learn, takes you back to the lessons."
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to Drum, a kit track for another family of sounds, then push the encoder.",
+          "plus": "B1, Cancel, goes back to the nearest track that isn't empty."
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "The screen now offers the kit sources. Turn the encoder to Card, then push it. The sample browser opens.",
+          "plus": "Empty creates a kit with no sounds at all. Input opens recording for its first sample. B1, Back, returns to the types."
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to browse the list. If your card is empty, press B2 to switch to the factory sounds. When you're on a percussion folder, push the encoder to open it.",
+          "plus": "B1 goes up one folder. B3 plays each file as you pass over it."
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Go to a shaker, tambourine or conga sound, hold Shift and hit a pad: the sound loads onto the next empty pad. Load two or three sounds. Press Sample Select to close the browser, then push the encoder."
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Press Play, then Seq Record, and play your percussion over the drums. Press Seq Record to stop, then Stop. Each track recorded into its own pattern. Then push the encoder.",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "Verse and chorus",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Each musician has a folder of sheet music: each sheet is a pattern, the notes of a single track. The sequence is the card that says which pattern plays on each track. Press Seq: the Sequences page shows the sixteen sequences, laid out like the pads.",
+          "plus": "If another sequence page opens, press Seq again to go to Sequences.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Press B1, the left button above the screen. You see the Patterns page of the chosen track, with Seq 1 in the header. On the right, each track and the pattern it plays. Tinted boxes contain notes."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Press B1 again to go back to Sequences."
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "Hold Shift and press B2, Capture. The sequence you choose next will keep the patterns that are playing now.",
+          "plus": "B1, Cancel, gives up before you choose the pad. No notes are copied, and a single undo is enough."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Hit pad 1. The box for sequence 1 is tinted: it keeps your verse."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Hit pad 2. You don't hear anything change, and that's normal: a new sequence keeps nothing. But it's now the current sequence, so the next change will go to it."
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "On this page, Minus and Plus choose the track. Press Minus to go back to track 1, the drums.",
+          "plus": "Elsewhere, holding Pad Bank plus a pad also chooses the track."
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Let's copy the drum pattern for the chorus. Hold Seq, hold pad 1 and press pad 2. Let go of everything. Then hold Seq and press pad 2: the copy starts playing. Then push the encoder.",
+          "plus": "With Seq held, a dimly lit pad contains notes, and a bright pad is the pattern that's playing. Patterns are shared between sequences: working on a copy protects the verse."
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Press Sample to go back to Stage, where the pads play the drums. Press Play, then Seq Record, and add some snare or crash hits. Press Seq Record to stop recording, and let playback run. Then push the encoder."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "That's your chorus. The verse hasn't changed, since you worked on a copy. Press Seq to get back to the Sequences page.",
+          "plus": "If Patterns opens, press Seq again."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "During playback, hit pad 1 to launch the verse. The pad blinks, then the change comes at the next bar, so you stay in time."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Listen for a moment, then hit pad 2: the chorus comes back at the next bar. You're switching between parts live.",
+          "plus": "From any other page, holding Seq plus Shift plus a pad also launches a sequence."
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "Mute and solo",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Open the mixer: hold Pad FX and press Knob FX. On the mixer, the pads stand for the tracks.",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Press Mute. Muting a track is like a musician resting their hands on their knees: it goes quiet without being erased.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Hit pad 2. It turns red and you no longer hear the percussion. In mute mode, hitting a pad mutes or unmutes its track.",
+          "plus": "If Mute quantize is on in the settings, the mute waits for the next grid step, and the pad blinks."
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "Hold Shift and hit pad 1. It turns white: that's solo, and you only hear the drums."
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "Hold Shift and press Mute: all the tracks come back at once, with no solo."
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Press Mute again to leave mute mode. The pads play normally again."
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "The choking hi-hat",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "When the drummer closes the hi-hat, the open cymbal stops dead. We copy that with a mute group. Press Sample to go back to the Stage page of track 1.",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Hit pad 3, the closed hi-hat. Stage now shows the pages for this pad."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Press B2, the middle button above the screen, to open the Play page. There, K1 sets Mono or Poly, and K2 sets the mute group."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Turn K2 to group 1. Group 0 means no group.",
+          "plus": "The mute group cuts off the other pads in the same group, never the pad itself."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Now hit the pad of your open hi-hat, or of a long cymbal, and put it in group 1 too, with K2. Hit the open hi-hat, then right away the closed one: the open one stops dead. Push the encoder to finish.",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

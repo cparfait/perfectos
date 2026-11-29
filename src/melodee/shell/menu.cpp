@@ -57,6 +57,7 @@ void go(Context& c, unsigned tile) {
         break;
     case 7: c.open(PageId::Motion); break;
     case 8: c.open(PageId::Mixer); break;
+    case 9: ask(c, UiState::Ask::OtherOs, 0); break; // OTHER OS: the boot menu, once asked (shell/ask.cpp)
     case 10: ui.fx_loop = -1; ui.fx_sub = -1; c.open(PageId::Rack); break; // the selected track's chain
     case 11: c.open(PageId::Looper); break;
     case 12: c.open(PageId::Song); break;
@@ -137,6 +138,14 @@ bool menu_button(Context& c, SurfaceButton b) {
     using B = SurfaceButton;
     auto& ui = c.ui;
     if (!ui.menu) return false;
+    if (ui.menu == menu_language_view) { // the first start's language: B3 or Push picks the card in hand, then LEARN
+        if (b == B::TopRight || b == B::WheelPush || b == B::TopLeft) {
+            if (b != B::TopLeft) ui.settings.language = uint8_t(ui.menu_row % 2);
+            if (c.store) c.store->save_settings(ui.settings.text());
+            ui.menu = menu_learn_view; ui.menu_row = 0;
+        }
+        return b != B::Play && b != B::Stop && b != B::Shift;
+    }
     if (ui.menu == menu_learn_view) { // LEARN: B1 back to GO, B3 or Push starts the lesson in hand
         if (b == B::TopLeft) ui.menu = menu_go_view;
         else if (b == B::TopRight || b == B::WheelPush) lesson_start(c, lesson_of_row(ui.menu_row));
@@ -169,6 +178,7 @@ bool menu_button(Context& c, SurfaceButton b) {
 void menu_wheel(Context& c, int delta) {
     auto& ui = c.ui;
     if (ui.menu == menu_learn_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % lesson_shown) + delta, 0, int(lesson_shown) - 1)); return; }
+    if (ui.menu == menu_language_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % 2) + delta, 0, 1)); return; }
     if (ui.menu == menu_go_view) { ui.menu_tile = uint8_t(menu_tile_turn(ui, ui.menu_tile, delta)); return; }
     unsigned n = here_count(c);
     if (n) ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % n) + delta, 0, int(n) - 1));

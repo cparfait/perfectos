@@ -25,7 +25,7 @@ inline bool full_features(const UiState& ui) { return ui.settings.full_features 
 // The MENU's GO: a tile's place is shown. MOTION (pad 8), SENDS (pad 10) and LOOPER (pad 12) are Full's.
 inline bool menu_tile_shown(const UiState& ui, unsigned tile) {
     tile %= 16;
-    if (tile == 9) return false; // SENDS, gone with the mixer (docs/MIXER_PLAN.md step 6): free
+    if (tile == 9) return true; // Perfect'OS: OTHER OS (SENDS' pad, free since the mixer), Basic and Full
     return full_features(ui) || (tile != 7 && tile != 11);
 }
 // Seq's B3 MOTION: Full, or the pattern in hand holds motion.

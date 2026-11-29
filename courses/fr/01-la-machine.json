@@ -35,7 +35,7 @@
             "type": "Etat",
             "quoi": "explication"
           },
-          "voix": "À gauche de l'écran, le gros bouton Main Volume. À gauche des pads, la glissière verticale, le fader, avec la touche Shift juste au-dessus. À droite des pads, la grande molette, l'encodeur : elle tourne et elle s'enfonce. Appuie sur la molette pour continuer."
+          "voix": "À gauche de l'écran, le gros bouton Maïne volume. À gauche des pads, la glissière verticale, le fader, avec la touche Shift juste au-dessus. À droite des pads, la grande molette, l'encodeur : elle tourne et elle s'enfonce. Appuie sur la molette pour continuer."
         },
         {
           "geste": "PRESS STOP",
@@ -185,6 +185,12 @@
             "type": "Etat",
             "quoi": "explication"
           },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
           "voix": "Hors leçon, B3, Go, montre seize lieux disposés comme les pads. Le pad 1, Stage. Le pad 14, Project. Le pad 15, Settings. Le pad 16, Learn, pour les leçons. La ligne du bas rappelle le raccourci de chaque lieu. Appuie sur la molette pour continuer.",
           "termes": [
             "projet"

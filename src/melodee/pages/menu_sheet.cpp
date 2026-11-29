@@ -56,6 +56,17 @@ void draw_menu(Paint& p, const Snapshot& s) {
     unsigned n = menu_here(s.project, ui, items);
     bool here = ui.menu == menu_here_view && n;
     p.fill(0, zone::soft_y, zone::width, zone::soft_h, colour::bg);
+    if (ui.menu == menu_language_view) { // the first start: the lessons' language
+        soft_keys(p, SoftKeys {{"", "", "PICK"}, 2, colour::text, {KeyIcon::None, KeyIcon::None, KeyIcon::Check}});
+        CardSheet m;
+        m.chip = "WELCOME"; m.title = "LANGUAGE";
+        m.items[0] = card_item(Icon::Play, "English", "LESSONS IN ENGLISH");
+        m.items[1] = card_item(Icon::Play, juce::String::fromUTF8("Fran\xc3\xa7" "ais"), juce::String::fromUTF8("LE\xc3\x87ONS EN FRAN\xc3\x87" "AIS"));
+        m.detail = "TURN, THEN PUSH"; m.detail_colour = colour::mid;
+        m.count = 2; m.current = ui.menu_row % 2;
+        card_sheet(p, m);
+        return;
+    }
     if (ui.menu == menu_learn_view) { // LEARN: the lessons as cards, a check on those done
         soft_keys(p, SoftKeys {{"BACK", "", "START"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}});
         CardSheet m;
@@ -65,7 +76,7 @@ void draw_menu(Paint& p, const Snapshot& s) {
             const Lesson& l = lesson_at(lesson_of_row(k));
             bool finished = ui.settings.lessons_done >> lesson_of_row(k) & 1;
             done += finished;
-            m.items[k] = card_item(finished ? Icon::Check : Icon::Play, l.name, finished ? juce::String("DONE") : juce::String(l.minutes) + " MIN");
+            m.items[k] = card_item(finished ? Icon::Check : Icon::Play, juce::String::fromUTF8(course_title(k, ui.settings.language)), finished ? juce::String("DONE") : juce::String(l.minutes) + " MIN");
         }
         m.detail = juce::String(done) + " OF " + juce::String(lesson_shown) + " DONE"; m.detail_colour = colour::mid;
         m.count = lesson_shown; m.current = ui.menu_row % lesson_shown;

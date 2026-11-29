@@ -1193,6 +1193,9 @@ const Preview previews[] {
     // An empty track (shell/new_track.h): the types in the MPC's order, then a type's sources.
     {"stageemptytypes", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Drum); }},
     {"stageemptyaudio", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Audio); }}, // freeze plan F3
+    {"askotheros", [](Shell&, Snapshot& s) { s.ui.ask = UiState::Ask::OtherOs; s.ui.ask_pick = 2; }}, // Perfect'OS: MENU GO pad 10
+    {"menulanguage", [](Shell&, Snapshot& s) { s.ui.menu = menu_language_view; s.ui.menu_row = 1; }}, // Perfect'OS: the first start
+    {"menulearnfr", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }},
     {"stageemptylearn", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Learn); }}, // Perfect'OS: LEARN
     {"stageemptysynth", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Plugin); }},
     {"stageemptykeygroup", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Keygroup); }}, // Push: Samples
@@ -2828,6 +2831,7 @@ const Preview previews[] {
          s.project.root = 2; s.project.scale = 2; s.ui.levels_hit = 9;
      }},
     {"exit", [](Shell&, Snapshot& s) { s.ui.page = PageId::Stage; s.ui.exit_open = true; }},
+    {"exitotheros", [](Shell&, Snapshot& s) { s.ui.page = PageId::Stage; s.ui.exit_open = true; s.ui.exit_pick = 3; }}, // Perfect'OS
     // Updates from the card (shell/update.h): question, install in progress, failed install.
     {"updateask", [](Shell&, Snapshot& s) {
          s.ui.page = PageId::Project; s.ui.project_cursor = 0; preview_projects(s);

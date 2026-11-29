@@ -86,6 +86,7 @@ public:
     bool leaving() const { return leave.load(std::memory_order_relaxed); }
     // Any thread: POWER OFF was chosen on the Exit sheet and the project is on the card: the MPC may turn off.
     bool powering_off() const { return power_off.load(std::memory_order_relaxed); }
+    bool rebooting() const { return reboot.load(std::memory_order_relaxed); } // OTHER OS: restart the MPC
     // Any thread: page, track, the last pad's sample slot and its frames, for `status`.
     std::string summary() const;
 
@@ -192,7 +193,7 @@ private:
     }
     std::atomic<unsigned> power {0};
     unsigned power_seen = 0;
-    std::atomic<bool> leave {false}, power_off {false};
+    std::atomic<bool> leave {false}, power_off {false}, reboot {false};
     SampleLibrary* library_ = nullptr;
     unsigned library_seen = ~0u;
     std::array<int16_t, track_count> keyed_roots_sent = [] { std::array<int16_t, track_count> a {}; a.fill(60); return a; }(); // as the sampler starts

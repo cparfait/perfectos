@@ -25,7 +25,7 @@
             "type": "Pad",
             "id": 0
           },
-          "voix": "Frappe le pad 1, en bas à gauche. C'est souvent la grosse caisse, le boum grave. Monte Main Volume si c'est trop faible.",
+          "voix": "Frappe le pad 1, en bas à gauche. C'est souvent la grosse caisse, le boum grave. Monte Maïne volume si c'est trop faible.",
           "termes": [
             "pad"
           ]
@@ -36,6 +36,9 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            2
+          ],
           "voix": "Frappe les autres pads un par un. Le pad 2 est souvent la caisse claire, le tchak. Chaque pad joue un son différent. Appuie sur la molette pour continuer."
         },
         {
@@ -81,7 +84,7 @@
             "type": "Pad",
             "id": 0
           },
-          "voix": "Frappe le pad 1 : dans la banque B, c'est un autre son, ou rien si la banque est vide. Les lettres A à H, près de Main Volume, montrent la banque choisie."
+          "voix": "Frappe le pad 1 : dans la banque B, c'est un autre son, ou rien si la banque est vide. Les lettres A à H, près de Maïne volume, montrent la banque choisie."
         },
         {
           "geste": "SHIFT + PAD BANK",
@@ -274,6 +277,9 @@
             "type": "Knob",
             "id": 0
           },
+          "pads": [
+            1
+          ],
           "voix": "Tourne K1, le volume du pad, puis frappe le pad 1 pour l'entendre plus fort ou plus doux. K3 le place à gauche ou à droite."
         },
         {

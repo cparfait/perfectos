@@ -41,15 +41,16 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "B3, Preview, fait écouter chaque fichier quand tu passes dessus. B2 passe de ta carte aux sons d'usine. Tourne la molette pour parcourir, B1 remonte d'un dossier. Enfonce la molette pour ouvrir un dossier de boucles.",
+          "voix": "B3, Preview, fait écouter chaque fichier quand tu passes dessus. B2 passe de ta carte aux sons d'usine. Tourne la molette pour parcourir, B1 remonte d'un dossier. Appuie sur la molette pour continuer.",
           "plus": "Le fader règle le niveau d'écoute. Tes propres fichiers se rangent de préférence dans PerfectOS, Samples, sur la carte."
         },
         {
-          "geste": "TURN THE WHEEL",
+          "geste": "FIND THE LOOP",
           "controle": {
-            "type": "Wheel"
+            "type": "Etat",
+            "quoi": "libre"
           },
-          "voix": "Tourne la molette vers la droite jusqu'à une boucle de batterie de quelques secondes."
+          "voix": "Perfect O.S. a déposé une boucle de batterie sur ta carte, dans Samples. Tourne la molette jusqu'au fichier Lesson Drum Loop. Si tu es dans un dossier, B1 remonte. Quand il est sélectionné, appuie sur la molette."
         },
         {
           "geste": "PUSH TO LOAD",
@@ -90,6 +91,9 @@
             "type": "Knob",
             "id": 0
           },
+          "pads": [
+            13
+          ],
           "voix": "Tourne le potard K1 pour avancer le début. Frappe ensuite le pad 13 pour écouter seulement la partie gardée.",
           "plus": "Juste après K1 ou K2, l'encodeur déplace le point très finement. Shift plus K1 ou K2 zoome sur ce point."
         },

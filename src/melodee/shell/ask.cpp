@@ -74,6 +74,7 @@ bool ask_button(Context& c, SurfaceButton button) {
         ui.plugin_replace = false;
     }
     else if (kind == UiState::Ask::InstallUpdate) begin_update(c); // shell/update.h
+    else if (kind == UiState::Ask::OtherOs) switch_os(c);
     else if (kind == UiState::Ask::Rechop) { // issue 24 (3b): the change asked about, and no more asking this visit
         ui.chop_rechop_ok = true;
         auto change = std::move(c.chop_pending);
@@ -87,6 +88,13 @@ bool ask_button(Context& c, SurfaceButton button) {
         c.notice(thaw ? "Thawing track " + std::to_string(t + 1) : "Track " + std::to_string(t + 1) + " live");
     }
     return true;
+}
+
+void switch_os(Context& c) {
+    c.send({Command::Type::Stop});
+    if (c.dirty && !c.project_path.empty() && c.ui.settings.autosave) c.save_project();
+    c.notice("Restarting");
+    c.reboot_at = c.now ? c.now : 1;
 }
 
 std::string ask_title(const Project& project, const UiState& ui) {
@@ -106,6 +114,7 @@ std::string ask_title(const Project& project, const UiState& ui) {
     case UiState::Ask::Unfreeze: return "Unfreeze track " + std::to_string(ui.ask_target % track_count + 1) + "?";
     case UiState::Ask::DeleteFile: return std::string("Delete ") + ui.ask_name.data() + "?";
     case UiState::Ask::ReplacePlugin: return std::string("Replace ") + ui.ask_name.data() + "?";
+    case UiState::Ask::OtherOs: return "Restart on the boot menu?";
     case UiState::Ask::Rechop: return std::string("Rechop ") + (ui.chop_sample < sample_slots ? project.samples[ui.chop_sample].name : "") + "?";
     default: return {};
     }
@@ -134,6 +143,7 @@ std::string ask_detail(const Project& project, const UiState& ui, const Pattern&
     if (ui.ask == UiState::Ask::ClearPattern) return "Its notes and motion go; Shift + Minus brings them back.";
     if (ui.ask == UiState::Ask::ClearTrack) return "Its sound and patterns go; Shift + Minus brings them back.";
     if (ui.ask == UiState::Ask::InstallUpdate) return "The project is saved first, then Perfect'OS restarts.";
+    if (ui.ask == UiState::Ask::OtherOs) return "The project is saved first; pick another OS on the card.";
     if (ui.ask == UiState::Ask::Unfreeze) return "Its sound plays live again; prints stay until what made them changes.";
     if (ui.ask == UiState::Ask::DeleteFile) return "It goes from the card. Undo can't bring it back.";
     if (ui.ask == UiState::Ask::ReplacePlugin) return "Its sound and settings go. Undo brings them back.";

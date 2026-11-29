@@ -50,6 +50,11 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            1,
+            2,
+            3
+          ],
           "voix": "Joue un rythme : la grosse caisse sur le pad 1, la caisse claire sur le pad 2, le charley sur le pad 3. Quand il te plaît, appuie sur la molette."
         },
         {
@@ -183,7 +188,7 @@
             "id": "Sample",
             "page": "Stage"
           },
-          "voix": "Ici, ce projet d'essai n'est pas gardé. Dans ton projet à toi, appuie sur B1, Save As, tape un nom avec les pads comme sur un téléphone, puis appuie sur B3, Save. Pour l'instant, appuie sur Sample pour revenir.",
+          "voix": "Ici, ce projet d'essai n'est pas gardé. Dans ton projet à toi, appuie sur B1, Sèïve aze, tape un nom avec les pads comme sur un téléphone, puis appuie sur B3, Sèïve. Pour l'instant, appuie sur Sample pour revenir.",
           "plus": "Le pad 14 tape une espace, le pad 15 passe aux chiffres, le pad 16 efface, B2 change la casse. Le projet est rangé dans PerfectOS, Projects."
         },
         {
@@ -192,7 +197,7 @@
             "type": "Etat",
             "quoi": "explication"
           },
-          "voix": "Bonne nouvelle : Perfect O.S. enregistre aussi tout seul, c'est l'autosave, trois secondes après ta dernière action, quand la lecture est arrêtée. Lui donner un nom t'aide surtout à le retrouver. Appuie sur la molette pour continuer.",
+          "voix": "Bonne nouvelle : Perfect O.S. enregistre aussi tout seul, c'est l'auto sèïve, trois secondes après ta dernière action, quand la lecture est arrêtée. Lui donner un nom t'aide surtout à le retrouver. Appuie sur la molette pour continuer.",
           "plus": "Si l'autosave est désactivé dans les réglages, B1 affiche Save : appuie dessus chaque fois que tu veux enregistrer."
         },
         {

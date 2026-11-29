@@ -9,6 +9,7 @@
 #include "melodee/shell/sample_decode.h"
 #include "melodee/shell/sample_memory.h"
 #include "melodee/shell/sample_lists.h"
+#include "melodee/shell/stems_find.h"
 #include "drivers/mixer.h"
 #include "drivers/platform.h"
 #include "runtime/app.h"
@@ -562,6 +563,21 @@ void SampleLibrary::service(Hardware& hardware) {
         bool changed = root != root_seen;
         if (changed) { root_seen = root; std::lock_guard<std::mutex> guard(lock); card_top = top; known.root = root; }
         if (changed) lists_read(); // STARRED and RECENT: the new card's
+        if (changed && !root.empty()) { // Perfect'OS: the courses' loops (tools/make_lesson_loops.py) into the card's Samples, once
+            pool.post([root, top] {
+                std::error_code e;
+                const auto exe = fs::read_symlink("/proc/self/exe", e);
+                fs::path from = e ? fs::path() : fs::path(release_sd_folder(exe.parent_path()));
+                from = from.empty() ? fs::path(top) / "autorun/perfectos/lessons/loops" : from / "lessons/loops";
+                if (!fs::is_directory(from, e)) return;
+                fs::create_directories(root, e);
+                for (const auto& item : fs::directory_iterator(from, e)) {
+                    const fs::path to = fs::path(root) / item.path().filename();
+                    std::error_code there;
+                    if (item.is_regular_file(e) && !fs::exists(to, there)) fs::copy_file(item.path(), to, e);
+                }
+            });
+        }
         if (changed) {
             cache.set_folder(top.empty() ? std::string() : top + "/PerfectOS/Cache");
             if (!top.empty() && !cache_tidied) { cache_tidied = true; pool.post([this, tidied = cache] { std::lock_guard<std::mutex> one(copying); tidied.tidy(); }); } // a stat a file: not on this thread

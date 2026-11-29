@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "Sample",
+  "minutes": 15,
+  "intro": "You will load a loop, keep the good part, record your own sound, chop the loop into slices, and turn them into a new beat.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Load a sample",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "I'm loading a kit. Imagine a tape recorder with a pair of scissors: you record a sound, cut the tape into pieces, and each piece plays again under a button. That's sampling, the heart of the MPC. The captured sound is called a sample.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Hit pad 13, top left: it's the one that will get the loop. The browser always loads onto the last pad you hit."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Press Sample Select. The sample browser opens, and the header shows the pad that will get the file."
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B3, Preview, plays each file as you land on it. B2 switches between your card and the factory sounds. Turn the encoder to browse, and B1 goes up a folder. Push the encoder to go on.",
+          "plus": "The fader sets the preview level. Your own files are best kept in PerfectOS, Samples, on the card."
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. put a drum loop on your card, in Samples. Turn the encoder to the file Lesson Drum Loop. If you are inside a folder, B1 goes up. When it is selected, push the encoder."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Push the encoder to load the loop onto pad 13."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Press Sample Select again to close the browser.",
+          "plus": "In the browser, Shift plus a pad from 1 to 15 loads the file onto the next empty pad. Shift plus pad 16 always opens the Project page."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "Keep the good part",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Trim sets the start and the end of the sample, to remove a silence or keep just one hit. Press B1, the left button above the screen. The Trim page shows the waveform.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "Turn the K1 knob to move the start later. Then hit pad 13 to hear only the part you kept.",
+          "plus": "Right after K1 or K2, the encoder moves the point very finely. Shift plus K1 or K2 zooms in on that point."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Turn K2 to move the end earlier. Hit the pad after each change."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Record your sound",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "You can also capture your own sound. Press Sample Record. The Record page opens: K1 chooses the source, K2 the length, K3 the start threshold.",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Press B2, Input, the middle button above the screen. The Input Config page opens: it chooses where the sound comes from."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Turn K1 to Mic, the built-in microphone, or to Rear if a source is plugged in at the back. With the mic, it's best to plug in headphones: the speaker goes quiet while you listen to the mic.",
+          "plus": "Shift plus K3 sets the gain. B1, Monitor, sets how you hear the input: Off, Auto or On."
+        },
+        {
+          "geste": "SHIFT + PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Hold Shift and push the encoder to go back one page, to Record."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Turn K2 to Free: the take lasts as long as it needs, and it also stops by itself after a moment of silence."
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "Hit pad 14 to start the take on this pad, then make your sound: clap your hands, tap on a table, or say chak. Recording starts when the sound goes over the threshold.",
+          "plus": "Nothing starts? Lower K3 on Record, or raise the gain on Input Config. The mic and the rear inputs can't be used at the same time."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Press Stop to end the take. It is saved on the card, in PerfectOS, Samples, Recorded.",
+          "plus": "Tapping the pad again also stops the take. Sample Record stops it and opens Trim straight away."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Press Sample to go back to the Stage page. Hit pad 14: you hear your sound."
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "Chop into slices",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Back to the loop. Hit pad 13 to choose it."
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Chop cuts the sample into pieces called slices, each one playable on a pad. Press Chop. You see the waveform and its cuts, and the pads already play the slices.",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3 chooses how to cut. Set it to Threshold: the MPC cuts at each attack, where the sound changes suddenly, like each drum hit.",
+          "plus": "Regions cuts into equal parts, Beats cuts on the beats, Manual cuts where you tap, and Auto chooses for you.",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Hold Shift and turn K3 to set the threshold. A high threshold gives few slices. A low threshold gives many. Aim for about eight slices."
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "Hit the pads one by one: each one plays a slice, in the order of the loop. Each cut falls where the wave crosses zero, so the slices don't click.",
+          "plus": "A cut in the wrong place? Hit its pad and turn the encoder to move its start. Shift plus the encoder jumps from one attack to the next. Erase plus Chop removes all the cuts.",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Press B3, To Pads, the right button above the screen. A window shows the number of slices, and the first empty pad where they will go."
+        },
+        {
+          "geste": "CHOOSE POLY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to Poly, so the slices can overlap, then push the encoder. The slices land on the empty pads, and the Stage page opens.",
+          "plus": "Mono plays one slice at a time. Kit groups sounds that are alike. When the Pattern card is lit, it also writes a pattern that plays the original loop."
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "A new beat",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "A chopped loop becomes an instrument. Start an empty pattern: hold Seq and press pad 2. The pad turns bright, and pattern 2 is running.",
+          "plus": "An empty pattern starts with the length of the one that was playing.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Press Seq Record to arm recording."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Press Play, and wait for the count-in to end.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Get ready to play the slices in a different order from the original loop."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Play the slices out of order, skip some, repeat some. Stop with Seq Record, then Stop. You've just done some real sampling. Push the encoder to finish."
+        }
+      ]
+    }
+  ]
+}

@@ -45,6 +45,19 @@ bool request_power_off() {
     return waitpid(pid, &status, 0) == pid && WIFEXITED(status) && WEXITSTATUS(status) == 0; // --no-block: it only queues the job
 }
 
+// Service thread: OTHER OS (MENU GO pad 10): the MPC restarts, so the card's boot menu (SampleBoot) comes up. Only
+// on the MPC itself.
+bool request_reboot() {
+    if (access("/usr/bin/MPC Sample", F_OK) != 0) return false;
+    sync();
+    char systemctl[] = "/bin/systemctl", no_block[] = "--no-block", reboot[] = "reboot";
+    char* argv[] = {systemctl, no_block, reboot, nullptr};
+    pid_t pid = 0;
+    if (posix_spawn(&pid, systemctl, nullptr, nullptr, argv, environ) != 0) return false;
+    int status = 0;
+    return waitpid(pid, &status, 0) == pid && WIFEXITED(status) && WEXITSTATUS(status) == 0;
+}
+
 // Service thread: stops the stock web server (Akai's updater, port 80) so the web page (web/web_app.h) takes port 80.
 // Only on the MPC. The base's restore-stock.sh starts it again whenever Melodee stops, a crash too.
 void stop_stock_web_server() {
@@ -576,6 +589,8 @@ void MelodeeApp::service(Hardware& hardware) {
         power_off_asked = true;
         if (!request_power_off()) power_off_failed.store(true);
     }
+    static bool reboot_asked = false;
+    if (shell.rebooting() && !reboot_asked) { reboot_asked = true; request_reboot(); }
     // A short press of Power opens the Exit sheet.
     uint64_t presses = hardware.power.presses();
     if (power_known && presses > power_presses && !hardware.power.pressed()) shell.power_pressed();

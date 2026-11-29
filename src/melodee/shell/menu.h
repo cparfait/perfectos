@@ -23,7 +23,7 @@ namespace melodee {
 class Context;
 
 constexpr uint32_t menu_hold_ms = 300;
-enum MenuView : uint8_t { menu_closed = 0, menu_here_view = 1, menu_go_view = 2, menu_learn_view = 3 }; // UiState::menu
+enum MenuView : uint8_t { menu_closed = 0, menu_here_view = 1, menu_go_view = 2, menu_learn_view = 3, menu_language_view = 4 }; // UiState::menu
 
 // The encoder's push: a tap or a hold.
 struct EncoderHold {
@@ -52,7 +52,7 @@ inline const std::array<MenuPlace, 16>& menu_places() {
         {"RECORD", "SAMPLE RECORD", 0, PageId::Record}, {"CHOP", "CHOP", 0, PageId::Chop},
         {"SEQUENCE", "SEQ", 1, PageId::Scenes}, {"ROLL", "SEQ, B2", 1, PageId::Roll}, // SEQUENCES is wider than a tile's label at the text floor
         {"STEP EDIT", "SHIFT + SEQ", 1, PageId::StepEdit}, {"MOTION", "SEQ, B3", 1, PageId::Motion},
-        {"MIXER", "PAD FX + KNOB FX", 2, PageId::Mixer}, {"", "", 2, PageId::Sends}, // pad 10: free since the mixer (step 6), never shown
+        {"MIXER", "PAD FX + KNOB FX", 2, PageId::Mixer}, {"OTHER OS", "BOOT MENU", 3, PageId::Count}, // pad 10: Perfect'OS restarts on the card's boot menu
         {"EFFECTS", "SHIFT + KNOB FX", 2, PageId::Rack}, {"LOOPER", "LOOP + 16 LEVELS", 2, PageId::Looper},
         {"SONG", "SHIFT + PAD 12", 3, PageId::Song}, {"PROJECT", "SHIFT + PAD 16", 3, PageId::Project},
         {"SETTINGS", "SHIFT + PAD 8", 3, PageId::SettingsPage}, {"LEARN", "", 3, PageId::Count}, // LEARN: the lessons (shell/lesson.h); in one, LEAVE

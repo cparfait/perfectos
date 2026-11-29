@@ -25,6 +25,10 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            1,
+            2
+          ],
           "voix": "Il faut d'abord une boucle de batterie. Fais comme au module précédent : Seq Record, puis Play, joue la grosse caisse et la caisse claire, puis Seq Record pour arrêter d'enregistrer, et Stop. Appuie ensuite sur la molette.",
           "plus": "Pour une boucle de deux mesures, maintiens Seq et tourne K1 avant d'enregistrer.",
           "termes": [
@@ -162,6 +166,10 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            1,
+            2
+          ],
           "voix": "On copie le pattern de batterie pour le refrain. Maintiens Seq, maintiens le pad 1 et appuie sur le pad 2. Relâche tout. Puis maintiens Seq et appuie sur le pad 2 : la copie est lancée. Appuie ensuite sur la molette.",
           "plus": "Seq maintenu, un pad faiblement allumé contient des notes, un pad vif est le pattern qui joue. Les patterns sont partagés entre séquences : travailler sur une copie protège le couplet."
         },
@@ -171,6 +179,9 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            2
+          ],
           "voix": "Appuie sur Sample pour revenir à Stage, où les pads jouent la batterie. Appuie sur Play, puis sur Seq Record, et ajoute des coups de caisse claire ou de crash. Appuie sur Seq Record pour arrêter d'enregistrer, et laisse la lecture tourner. Appuie ensuite sur la molette."
         },
         {
@@ -214,7 +225,7 @@
             "avec": "PadFx",
             "page": "Mixer"
           },
-          "voix": "Ouvre le mixer : maintiens Pad FX et appuie sur Knob FX. Sur le mixer, les pads représentent les pistes.",
+          "voix": "Ouvre le mixeur : maintiens Pad FX et appuie sur Knob FX. Sur le mixeur, les pads représentent les pistes.",
           "termes": [
             "mixer"
           ]

@@ -1,0 +1,267 @@
+{
+  "id": "06-stems",
+  "titre": "Stems",
+  "minutes": 15,
+  "intro": "You will split a loop into drums, bass, music and vocals, play and mute those parts, then freeze a pad's sound with its effects.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Load a loop",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Picture a cake fresh from the oven: everything is mixed together. A loop taken from a record is the same. The Stems feature unmixes it and gives you back its ingredients: drums, bass, music and vocals. It all happens on the MPC, with no computer. Let's start by loading a loop.",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Hit pad 13, at the top left. That is where the loop will go."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Press Sample Select. The file browser opens, and the header shows the pad that will receive the file.",
+          "plus": "B2 switches from the SD card to the MPC's factory sounds. B3 turns on preview: each file plays as you move onto it.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. put a test loop on your card, in Samples: drums, bass, chords and a voice, all mixed. Turn the encoder to the file Lesson Stems Loop. If you are inside a folder, B1 goes up. When it is selected, push the encoder."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Push the encoder to load the loop onto pad 13. Hit the pad: you can hear it."
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "Split the loop",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Press B1, the left button above the screen. The Trim page opens, with the waveform of your loop.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "Hold Shift and press B3, the right button. The Stems window shows four boxes, Drums, Bass, Music and Vocals, with the empty pad where each part will go, and how long it will take.",
+          "plus": "B2, Best, is on at the start: separation up to 16 kilohertz in two passes. Off, it is about three times faster but limited to 11 kilohertz. You need a sample of at least one second and four empty pads."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Remember the pad numbers shown, then press B3, Separate. The job runs in the background. Allow less than a minute for a loop of about fifteen seconds.",
+          "plus": "To stop halfway, go back to the Stems window and press B1, Cancel."
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "Please wait. The MPC is running a small neural network, with no internet. You can keep playing in the meantime."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "It's ready. The four parts are on the empty pads after your loop, often in the next bank. Press the plus button to change bank, and minus to go back. Hit them one by one: drums, bass, music, then vocals. Push the encoder to go on.",
+          "plus": "Each stem plays like the original pad: same start, same end, same tuning. The files are stored in PerfectOS, Samples, Stems.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Now hit all four pads at the same time. You hear your original loop, put back together. Kept apart, they let you keep the vocals without the drums, or the drums alone to chop them up. Push the encoder to go on.",
+          "plus": "A single Shift plus minus, undo, removes all four pads at once."
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "Mute and solo",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Press Mute. Now hitting a pad mutes it or turns it back on, instead of playing it. Nothing is erased.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Hit the vocal pad. It lights up red: it is muted. Then hold Shift and hit the bass pad. That is solo: you only hear the bass. Push the encoder to go on."
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Hold Shift and press Mute to turn everything back on, then press Mute to leave mute mode. Then hit the drum pad to select it, and push the encoder."
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "Freeze a pad",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Second idea: instead of splitting, we freeze. When a pad sounds the way you like, with its effects, you can turn it into a new sample, like a photo of a nicely plated dish. For a single pad, this is called Flatten. Push the encoder to go on.",
+          "plus": "Freezing frees up effect slots and processing power, and lets you rework a transformed sound like a brand new sample.",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "Hold Shift and press Knob FX. You see an effect chain, a row of slots where the sound passes from one effect to the next.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Press B3 until the header names your pad, for example PAD B01. This is the pad's own chain, with four slots. Then turn the encoder to the plus and push it.",
+          "plus": "B3 steps from one chain to the next: the track, a bus, the master, then the last pad you hit."
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "The effect picker is open. The effects are sorted into families. Turn the encoder to Dirt, the family that roughens the sound, and push it."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to Drive and push it. Hit the pad: its sound is now distorted."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Turn knob K1, below the screen, to adjust the effect. Hit the pad to listen.",
+          "plus": "K2 and K3 adjust the effect's other values."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Hold Shift and press B1, Flatten. The MPC plays the pad once and records the sound, effect included, as a new sample on that same pad. The chain is emptied.",
+          "plus": "The frozen sound is stored in Samples, Flattened. The pad's volume, pan and sends do not change."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Hit the pad. It is the same sound, but the effect is baked in. If you don't like the result, hold Shift and press minus to undo. Push the encoder to go on."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "Resample",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            11
+          ],
+          "voix": "One last tool, resampling: recording what the MPC plays to turn it into a sample. In your project, hold Shift, hit pad 11, then an empty pad. Your whole pattern lands on that pad, ready to chop up with Chop. Push the encoder to finish.",
+          "plus": "Resample takes the selected pattern with all the tracks that are playing. On the Song page, it records the whole song.",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}

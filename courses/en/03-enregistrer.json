@@ -1,0 +1,299 @@
+{
+  "id": "03-enregistrer",
+  "titre": "Record",
+  "minutes": 12,
+  "intro": "You will set the tempo, record a looping beat, fix it, snap it to the grid, and place notes one by one with Step Edit.",
+  "lecons": [
+    {
+      "id": "tempo",
+      "titre": "Tempo and metronome",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "I'm loading a drum kit. Imagine a merry-go-round that keeps passing in front of you. On each turn, you put something on it, and everything comes back on the next turn. The MPC sequencer works like that: a sequence plays in a loop and keeps everything you play.",
+          "termes": [
+            "sequence",
+            "boucle",
+            "kit"
+          ]
+        },
+        {
+          "geste": "HOLD TAP TEMPO",
+          "controle": {
+            "type": "Button",
+            "id": "TapTempo"
+          },
+          "voix": "To play together, you need a shared speed: the tempo, counted in beats per minute. Hold Tap Tempo for half a second without turning anything. The Tempo page opens and stays open.",
+          "plus": "Tapping Tap Tempo in rhythm also sets the tempo. If you hold it and turn the encoder, the tempo changes in whole BPM steps, and the page closes when you let go."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Turn the K1 knob to about 90. A slow tempo gives you time to place your hits well. Watch the number change on the K1 card.",
+          "plus": "The encoder changes the tempo by 0.1 BPM, Minus and Plus by 1 BPM. K3 sets the metronome level, B1 halves the tempo and B3 doubles it."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Press Sample to go back to the Stage page, the main page of your track.",
+          "plus": "Holding Tap Tempo again on the Tempo page also closes it."
+        },
+        {
+          "geste": "CLICK ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "The metronome ticks on every beat to guide you. Hold Shift and press Tap Tempo until you read On on the screen. Then push the encoder to go on.",
+          "plus": "The metronome cycles through Off, On and Rec, which plays it only while recording. On the Tempo page, B2, Click, does the same thing."
+        },
+        {
+          "geste": "SEQ + K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0,
+            "avec": "Seq"
+          },
+          "voix": "The notes of your track are stored in a pattern. A new pattern is set to Free: its first take sets its length. To start, hold Seq and turn K1 to two bars. A bar lasts four beats.",
+          "termes": [
+            "pattern",
+            "mesure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Record in a loop",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Press Seq Record. Playback is stopped, so recording is only armed: the button blinks and waits.",
+          "plus": "Shift plus pad 4 turns the count-in on or off, and your choice is kept. If playback is already running, Seq Record records right away, with no count-in.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Press Play. First you hear one bar of metronome on its own. That's the count-in, like a drummer counting one, two, three, four.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Wait for the count-in to end. Hits you play during the count-in are not kept.",
+          "plus": "Exception: a hit in the very last sixteenth note of the count-in is placed at the start of the take."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Play the kick drum on pad 1, bottom left, on beats one and three, following the metronome."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Let it run. Your kick comes back by itself. Add the snare on pad 2, on beats two and four. Each loop records on top without erasing anything. That's overdub.",
+          "termes": [
+            "overdub"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "On the next loop, add the hi-hat on pad 3, on every beat."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Press Seq Record again. Recording stops, but the loop keeps playing. Listen to your beat."
+        },
+        {
+          "geste": "ERASE + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            3
+          ],
+          "voix": "One hi-hat hit too many? During playback, hold Erase and pad 3 just as the hits you want to remove go by. The ones before and after stay. Then press Stop, and push the encoder to go on.",
+          "plus": "To erase all the notes of a pad: hit it, then Erase plus Seq Record. B3 confirms, B1 cancels. Shift plus Minus undoes the last action."
+        }
+      ]
+    },
+    {
+      "id": "recaler",
+      "titre": "Quantize and swing",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 10",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            10
+          ],
+          "voix": "Nobody plays perfectly on time. Quantizing snaps each hit onto the grid, like a magnetic ruler. Rec Quantize does it while you record, and it is on at the start. Shift plus pad 10 turns it on or off. Leave it on, then push the encoder.",
+          "plus": "On the Patterns page, the header shows a magnet with On or Off. Notes snap to Q, the pattern's grid.",
+          "termes": [
+            "quantification"
+          ]
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Time Correct fixes the timing of a pattern you already recorded. Hold Shift and hit pad 14. The Time Correct page opens: K1 sets the grid, K2 the strength, K3 the swing."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Press Play to hear the loop while you adjust."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Turn K2 toward 100 percent. At this strength, the notes land exactly on the grid. Nothing has moved yet: Time Correct only changes how the pattern plays.",
+          "plus": "Lower down, the notes keep some of your feel. Shift plus K1 and Shift plus K2 add humanize."
+        },
+        {
+          "geste": "COMPARE WITH B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Press B3, Quantize, the right button above the screen, a few times. You compare your original playing with the corrected playing. End on the corrected playing, then push the encoder."
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "Swing delays every other hit, so the beat grooves instead of marching. Turn K3 toward 60 percent. At 50, it's straight. Above that, it swings.",
+          "plus": "Swing needs some strength: at 0 percent strength, its card is greyed out.",
+          "termes": [
+            "swing"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Press B1, Apply, the left button above the screen. The sound doesn't change, but the notes are now really moved onto the grid.",
+          "plus": "Shift plus Minus undoes it. Shift plus B2, All, applies the same settings to the other patterns of the track."
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Hold Shift and hit pad 14 again to close Time Correct."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Press Stop."
+        }
+      ]
+    },
+    {
+      "id": "step-edit",
+      "titre": "Place notes one by one",
+      "etapes": [
+        {
+          "geste": "SHIFT + SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "avec": "Shift"
+          },
+          "voix": "You don't have to play live. Hold Shift and press Seq to open Step Edit. You see a bar split into steps, with your notes stacked on them.",
+          "termes": [
+            "step-edit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 5",
+          "controle": {
+            "type": "Pad",
+            "id": 4
+          },
+          "voix": "Hit pad 5, a sound you haven't used yet. It is written at the cursor, and it's the one you will place.",
+          "plus": "In this mode, B2 moves forward without writing anything, and B3 moves back and removes the step. The encoder moves the cursor."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Hold Shift and press B1. The header shows Steps and the name of the sound. The sixteen pads are now the sixteen steps of the bar, for this one sound.",
+          "plus": "Hold Sample and hit a pad to choose another sound without leaving this mode."
+        },
+        {
+          "geste": "TAP, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tap a pad: its step lights up on the screen and on the pad. Tap it again to remove it. Place a few steps, then press Play to hear them, and Stop. Shift plus B1 goes back to normal mode, Shift plus Seq leaves Step Edit. Finally, push the encoder to finish.",
+          "plus": "Hold a step and turn K1 to K3 to lock a setting on that step only."
+        }
+      ]
+    }
+  ]
+}

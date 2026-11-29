@@ -1,0 +1,301 @@
+{
+  "id": "07-mixer",
+  "titre": "Mixer",
+  "minutes": 15,
+  "intro": "You will open the mixer, set volume and pan, share a reverb, put an effect on a track, and play effects live.",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "A beat to mix",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Think of a choir. If the basses sing twice as loud as they should, you can no longer hear the sopranos. Mixing means helping each track find its place, so that the whole thing sounds clear. First, we need a beat that loops.",
+          "termes": [
+            "mixer",
+            "piste"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Press Seq Record to get ready to record.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Press Play. One bar of metronome gets you ready: that is the count-in.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Wait for the count-in to end."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Play a short beat: the kick on pad 1, the snare on pad 2, the hi-hat on pad 3. When you like it, push the encoder."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Press Seq Record again to stop recording. Playback keeps going. Let it run for the whole mix."
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "Volume and pan",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Hold Pad FX and press Knob FX. This is the mixer. Each track is a strip, a vertical slice like on a mixing desk, with its number, a meter that moves with the sound, and its fader.",
+          "plus": "The mixer is also on pad 9, Mixer, on the Go page of the Menu."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "In the mixer, the pads don't play sounds: they pick a channel. Hit pad 1 to select track 1, your drums. Its strip lights up.",
+          "plus": "Turning the encoder also moves from one track to the next. An empty track pad opens the new track cards."
+        },
+        {
+          "geste": "FADER, PLUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Move the fader, the slider on the machine: the track goes up or down in the mix. Then hold the plus button. The track card opens, with its fader, its pan and its sends. Hold minus to go back to the strips, then push the encoder.",
+          "plus": "In a real song, set each track with its fader so that none drowns out the others. The card also shows mute and solo."
+        },
+        {
+          "geste": "SHIFT + K1",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pan places the sound between the left and the right speaker. If Sends is not lit, press B1. Then hold Shift and turn knob K1: the drums slide to the left or to the right. Push the encoder to go on.",
+          "plus": "With Shift, the bottom row shows pan, output and send D.",
+          "termes": [
+            "panoramique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "Share a reverb",
+      "etapes": [
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "A send takes part of a track's sound to a bus, a separate channel that carries a shared effect, like a single concert hall for the whole choir. Press Pad Bank: the pads now pick the buses and the master.",
+          "termes": [
+            "envoi",
+            "bus"
+          ]
+        },
+        {
+          "geste": "TAP PAD 9",
+          "controle": {
+            "type": "Pad",
+            "id": 8
+          },
+          "voix": "Hit pad 9. Bus A is selected.",
+          "plus": "After Pad Bank, pads 1 to 8 are the submixes, 9 to 12 are buses A to D, pad 15 is the input and pad 16 is the master."
+        },
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Press B1 to show FX, the bus's effect chain. Move to the plus with the plus button, then push the encoder to open the effect picker."
+        },
+        {
+          "geste": "PICK SPACE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to the Space family, the reverbs, and push it."
+        },
+        {
+          "geste": "PICK REVERB",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn to Reverb and push the encoder. The mixer comes back, with the reverb on bus A. The fader now sets the bus return, the processed sound that comes back into the mix.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "SEND A, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Press Pad Bank to go back to the tracks, and hit pad 1. Press B1 until Sends is lit, then turn K1 to about thirty percent: the drums now sit in a hall. Push the encoder to go on.",
+          "plus": "The send of a kit track sends the whole kit. For a single pad, use the pad sends on the Sample page."
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "Effect and master",
+      "etapes": [
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "An insert sits right in a track's path, like a filter on a camera lens. Press B1 to show FX, move to the plus with the plus button, then push the encoder.",
+          "termes": [
+            "insert"
+          ]
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to Dirt, the family that roughens the sound, and push it."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Choose Drive and push the encoder. Only the drums get dirtier and more distorted. Knobs K1 to K3 adjust the effect."
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tap Mute briefly. The effect turns grey: it is bypassed. Tap it again to turn it back on. Switching back and forth is the best way to judge an effect. Push the encoder to go on."
+        },
+        {
+          "geste": "MASTER COMP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            16
+          ],
+          "voix": "The whole mix comes together at the master, the final output. Press Pad Bank, hit pad 16, then press B3. This is the master compressor, which makes the level more even. Push the encoder to turn it on.",
+          "plus": "K3 sets the amount of compression, K1 the attack and K2 the release. The lights on the right of the screen: red means you are close to clipping.",
+          "termes": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "Live effects",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Press Sample to leave the mixer. The pads play your sounds again."
+        },
+        {
+          "geste": "PRESS KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx"
+          },
+          "voix": "Press Knob FX. The knobs now control an effect you can play live, on any page."
+        },
+        {
+          "geste": "PICK, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Turn the encoder to choose an effect, then push it to load it."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Hit some pads to send them through the effect, then turn K1, K2 and K3: the sound changes live. Press Knob FX again to leave, then push the encoder to go on.",
+          "plus": "B1 and B2 store two settings, A and B, and the fader moves from one to the other. B3 bypasses the effect."
+        },
+        {
+          "geste": "PAD FX, PUNCH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Press Pad FX. Each pad becomes a one-shot effect, a punch. Hold a pad: the effect plays as long as you hold it, deeper if you press hard. Then press Sample so the pads play your sounds again, then push the encoder.",
+          "plus": "B2 picks between the master and the selected track. B3, Keep, keeps the punches from the last pass in the pattern."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Press Stop. To judge a mix, ask yourself three questions. Can I hear every track? Is one track taking all the room? Do the lights touch the red? Listen at a very low volume too: a good mix stays clear."
+        }
+      ]
+    }
+  ]
+}

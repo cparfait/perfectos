@@ -148,6 +148,9 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            3
+          ],
           "voix": "Un coup de charley en trop ? Pendant la lecture, maintiens Erase et le pad 3 au moment où passent les coups à retirer. Ceux d'avant et d'après restent. Puis appuie sur Stop, et sur la molette pour continuer.",
           "plus": "Pour effacer toutes les notes d'un pad : frappe-le, puis Erase plus Seq Record. B3 confirme, B1 annule. Shift plus Moins annule la dernière action."
         }
@@ -163,6 +166,9 @@
             "type": "Etat",
             "quoi": "libre"
           },
+          "pads": [
+            10
+          ],
           "voix": "Personne ne joue pile à l'heure. La quantification recale chaque coup sur la grille, comme une règle aimantée. Rec Quantize le fait pendant l'enregistrement, et il est activé au départ. Shift plus pad 10 l'active ou le coupe. Laisse-le activé, puis appuie sur la molette.",
           "plus": "Sur la page Patterns, l'en-tête montre un aimant avec On ou Off. Les notes se calent sur le Q, la grille du pattern.",
           "termes": [

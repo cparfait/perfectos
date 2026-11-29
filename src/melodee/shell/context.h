@@ -621,6 +621,7 @@ public:
     unsigned lesson_stems_mark = 0;
     std::string lesson_voice;
     int lesson_voice_track = -1;
+    uint32_t reboot_at = 0; // OTHER OS asked (shell/ask.cpp): when; the MPC restarts a moment later (shell/lights.cpp)
     uint32_t lesson_replay_at = 0; // the encoder turned left: when the voice last started again
     void load_kit_file(const std::string& path, const std::string& name, bool ask = false); // a project's kit onto the selected track, once loaded (ask: the LOAD KIT sheet first)
     void load_kit(const Project& from, const std::string& name);          // that kit onto the selected track, one undo

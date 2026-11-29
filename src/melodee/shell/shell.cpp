@@ -461,6 +461,11 @@ void Shell::press(Button b, bool pressed) {
     if (ui.exit_open) {
         // Only the soft keys answer: B1 stays (even while a save to leave after is on its way), B2 turns
         // the MPC off, B3 leaves for the stock app. Push presses the key the wheel highlights.
+        if (b == Button::WheelPush && !ui.exit_off && ui.exit_pick == 3) { // OTHER OS, the fourth row
+            ui.exit_open = false; leave_after_save = -1; off_after_save = false;
+            switch_os(context_);
+            return;
+        }
         if (b == Button::WheelPush && !ui.exit_off) b = ui.exit_pick == 2 ? Button::TopRight : ui.exit_pick == 1 ? Button::TopMiddle : Button::TopLeft;
         if (b == Button::TopLeft) { ui.exit_open = ui.exit_off = ui.exit_saved = false; leave_after_save = -1; off_after_save = false; }
         if ((b == Button::TopMiddle || b == Button::TopRight) && leave_after_save < 0) {
@@ -706,7 +711,10 @@ void Shell::pot(unsigned n, int position, bool syncing) {
 
 void Shell::wheel(int delta) {
     if (ui_.erase) ui_.erase_used = true; // Erase + the wheel: its release erases nothing
-    if (ui_.exit_open) { if (!ui_.exit_off) ui_.exit_pick = key_pick_turn(ui_.exit_pick, delta); return; } // STAY, POWER OFF, MPC APP
+    if (ui_.exit_open) { // STAY, POWER OFF, MPC APP, then OTHER OS under them
+        if (!ui_.exit_off) ui_.exit_pick = uint8_t(std::clamp(int(ui_.exit_pick) + (delta < 0 ? -1 : 1), 0, 3));
+        return;
+    }
     if (ui_.ask != UiState::Ask::None) { ui_.ask_pick = key_pick_turn(ui_.ask_pick, delta, 0b101); return; } // CANCEL or the verb
     if (ui_.name.open()) { // Shift: the character under the cursor; else the cursor
         if (ui_.shift) { ui_.shift_used = true; ui_.name.step_char(delta); } else ui_.name.move(delta);
@@ -805,6 +813,8 @@ void Shell::hit(unsigned pad, uint8_t velocity, bool down) {
     case PadContext::LoopNow: ui_.shift_used = true; loop_grid_pad(context_, pad, true); return; // the loop grid: at once
     case PadContext::Shift: // the printed Shift + pad jobs, on every page but the browser (its next empty pad)
         ui_.shift_used = true;
+        // An empty track in hand (shell/new_track.h): only the ways out, Settings (pad 8) and Project (pad 16).
+        if (new_track_locked(context_) && pad % 16 != 15 && pad % 16 != 7) return;
         // Perfect'OS: Shift + Pad 16 is Project on every page, the browser too (its file goes onto the next
         // empty pad whichever pad is struck, so pads 1-15 still do it).
         if (pad % 16 == 15 || !samples_shift_pad(context_)) shift_pad(context_, pad);

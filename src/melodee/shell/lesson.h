@@ -44,6 +44,7 @@ struct LessonStep {
     // The page the control opens, when it opens one: the step is done once that page is open (a tap held too long
     // opens nothing, and the step waits for another). Count: none, the step is done as the control is used.
     PageId page = PageId::Count;
+    uint16_t lit = 0;   // Perfect'OS: pads the voice names, a bit each (pad 1 the lowest), lit while the step waits
 };
 struct Lesson {
     const char* name;
@@ -178,7 +179,7 @@ inline bool lesson_takes_knob(const UiState& ui, unsigned knob) {
 inline bool lesson_takes_wheel(const UiState& ui) {
     if (lesson_free(ui)) return true;
     const LessonStep* s = lesson_step(ui);
-    return !ui.menu && s && s->kind == LessonKind::Wheel;
+    return !ui.menu && s && (s->kind == LessonKind::Wheel || s->kind == LessonKind::Push); // Push: the wheel finds what to push (a file)
 }
 inline bool lesson_takes_push(const UiState& ui) {
     if (lesson_free(ui) || lesson_talk(ui)) return true;
@@ -190,7 +191,7 @@ inline bool lesson_takes_push(const UiState& ui) {
 // step does not need the encoder (a Free step browses with it both ways) or needs it turned right (Wheel).
 inline bool lesson_replays(const UiState& ui, int delta) {
     const LessonStep* s = lesson_step(ui);
-    return delta < 0 && s && !ui.menu && (!lesson_takes_wheel(ui) || s->kind == LessonKind::Wheel);
+    return delta < 0 && s && !ui.menu && !lesson_takes_wheel(ui); // a step that turns the wheel (a browser's list) keeps it
 }
 // On to the next step.
 inline void lesson_next(UiState& ui, uint32_t now) {
@@ -239,7 +240,7 @@ inline bool lesson_lights_button(const UiState& ui, SurfaceButton button) {
 }
 inline bool lesson_lights_pad(const UiState& ui, unsigned pad) {
     const LessonStep* s = lesson_step(ui);
-    return s && s->kind == LessonKind::Pad && s->id == pad % 16;
+    return s && ((s->kind == LessonKind::Pad && s->id == pad % 16) || (s->lit >> (pad % 16) & 1));
 }
 // The screen: the soft key (0-2) or the knob card (0-2) that pulses, -1 none.
 inline int lesson_soft_key(const UiState& ui) {

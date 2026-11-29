@@ -282,6 +282,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
     context_.now = now;
     context_.reload_tick(); // a project parked for: built once the audio thread is still; the Loading sheet till it is in
     if (ui_.exit_saved && now - off_saved_at >= 1000) power_off.store(true); // a second to read that it is saved
+    if (context_.reboot_at && now - context_.reboot_at >= 2000) reboot.store(true); // OTHER OS: the save's time, then restart
     context_.song_tick();
     context_.jam_tick();      // jam capture: the bar playing outside Song (shell/jam_jobs.cpp)
     context_.free_tick();     // Free length: a take on a Free pattern grows it (shell/free_length.h)
@@ -315,7 +316,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
             if (ui_.settings.usage_log) context_.usage.start(now, (long long)std::time(nullptr), melodee_version(), ui_.settings.full_features);
             if (!ui_.settings.welcomed) { // Perfect'OS's first start: LEARN, on its first course, Bienvenue
                 ui_.settings.welcomed = true;
-                if (!ui_.lesson && !ui_.menu) { ui_.menu = menu_learn_view; ui_.menu_row = 0; }
+                if (!ui_.lesson && !ui_.menu) { ui_.menu = menu_language_view; ui_.menu_row = 0; } // the language, then LEARN
                 store_->save_settings(ui_.settings.text());
             }
         }

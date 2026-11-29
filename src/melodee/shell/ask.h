@@ -13,6 +13,9 @@ namespace melodee {
 class Context;
 
 void ask(Context& c, UiState::Ask kind, int target);
+// OTHER OS (MENU GO pad 10, the power sheet's fourth row): the project to the card, then the MPC restarts on the
+// card's boot menu (shell/lights.cpp, melodee_app.cpp request_reboot()).
+void switch_os(Context& c);
 // A press while a question is open: true when it was taken (answered or
 // ignored), false for the ones that still do their job (Play, Stop).
 bool ask_button(Context& c, SurfaceButton button);
