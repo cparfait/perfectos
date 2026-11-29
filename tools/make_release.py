@@ -145,6 +145,8 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     voice = ROOT / "build/voice"
     for wav in sorted(voice.glob("*/*.wav")) if voice.is_dir() else []:
         files[f"{PACKAGE}/lessons/{wav.parent.name}/{wav.name}"] = wav.read_bytes()
+    if any(name.startswith(f"{PACKAGE}/lessons/") for name in files):
+        files[f"{PACKAGE}/licenses/voice/README.txt"] = (ROOT / "courses/VOICE.txt").read_bytes()
     assert all(name.startswith("autorun/") or name == TOP for name in files), "the zip is the autorun folder and its top autorun.sh"
     return files
 

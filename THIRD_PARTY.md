@@ -20,6 +20,16 @@ Perfect'OS replaces Melodee's boot art with its own: the wordmark
 of this code. Melodee's own logo and the night city backdrop, which only
 their authors may use, are not in this fork.
 
+## Lesson voice
+
+The lessons' spoken steps (made by `courses/make_voice.py` into `build/voice/`,
+shipped in release zips as `autorun/melodee/lessons/`) use Piper's "tom" French
+voice by Tjiho (https://git.bksp.space/Tjiho/French-tts-model-piper, AGPL-3.0),
+and for English lessons "cori" by Bryce Beattie (LibriVox recordings, public
+domain). Piper itself (GPL-3.0) only makes the files. `courses/VOICE.txt`
+travels with them as `licenses/voice/README.txt`. The voice models are not in
+this repository.
+
 ## sample-base
 
 The runtime, drivers, build and install scripts come from sample-base

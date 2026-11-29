@@ -1,0 +1,19 @@
+The voice of Perfect'OS's lessons
+==================================
+
+The spoken steps in autorun/melodee/lessons/ were made with Piper
+(https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later), a program used
+to make them; none of its code is in Perfect'OS.
+
+French (fr_FR): the "tom" voice, medium quality, by Tjiho, under the GNU Affero
+General Public License, version 3 (the same licence as Perfect'OS; see
+../LICENSE-AGPL-3.0.txt):
+  https://git.bksp.space/Tjiho/French-tts-model-piper
+  https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/tom/medium
+
+English (en_GB), for the English lessons to come: the "cori" voice, high
+quality, by Bryce Beattie, trained on public-domain LibriVox recordings
+(https://brycebeattie.com/files/tts/, https://librivox.org).
+
+The lessons' texts are Perfect'OS's own (courses/ in its source), under the
+AGPL-3.0. courses/make_voice.py makes these files from them.
