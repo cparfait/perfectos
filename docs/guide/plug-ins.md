@@ -7,7 +7,7 @@ Melodee hosts VST3, LV2, CLAP and VST2 plug-ins, instruments and effects.
 ## What runs
 
 Put plug-ins in `PerfectOS/Plugins` on the card (the `Plugins` folder inside
-the `Melodee` folder at the top level), in any subfolders. Earlier versions
+the `PerfectOS` folder at the top level), in any subfolders. Earlier versions
 read a `Plugins` folder at the top level of the card: move its contents into
 `PerfectOS/Plugins`. Projects saved with an earlier version find their
 plug-ins there.
