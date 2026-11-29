@@ -37,6 +37,11 @@ entry it relies on in `termes`, so every lesson explains a word the same way.
 | `Wheel` | | the encoder turned |
 | `Push` | | the encoder pushed |
 | `Etat` | `quoi`: `libre` (play freely, ends on Push), `slices>=4` (Chop has 4 slices or more), `stems_done` (Stems has put its four pads) | every control acts; the step ends as said |
+| `Etat` | `quoi`: `explication` (a spoken explanation) | nothing acts but the encoder: pushed, it goes on |
+
+In a lesson the encoder turned left plays the step's voice again, wherever the step does not need the encoder
+(a `libre` step browses with it both ways; a `Wheel` step needs it turned right). In `voix`, write the name the
+way it is said: « Perfect O.S. », not « Perfect'OS », which the voice reads « perfecto ».
 
 `Etat` is new: Melodee's lessons only wait for a control. Chop and Stems need a
 step that waits for a result (`LessonKind::State`, shell/lesson.h).

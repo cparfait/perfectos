@@ -8,98 +8,282 @@
       "id": "pads",
       "titre": "Les pads",
       "etapes": [
-        {"geste": "LOADING KIT", "controle": {"type": "Wait"},
-         "voix": "Un kit, c'est une batterie rangée dans une boîte : un jeu de sons, un par pad. Je charge un kit d'usine du MPC sur la piste 1.",
-         "termes": ["kit", "piste"]},
-        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
-         "voix": "Frappe le pad 1, en bas à gauche. C'est souvent la grosse caisse, le boum grave. Monte Main Volume si c'est trop faible.",
-         "termes": ["pad"]},
-        {"geste": "PLAY ALL PADS", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Frappe les autres pads un par un. Le pad 2 est souvent la caisse claire, le tchak. Chaque pad joue un son différent. Appuie sur la molette pour continuer."},
-        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
-         "voix": "Les pads sentent ta force, comme les touches d'un piano : c'est la vélocité, de 1 pour une caresse à 127 pour un coup franc. Frappe le pad 1 très doucement, puis franchement.",
-         "plus": "Si tous les coups sonnent aussi fort, Full Level est peut-être actif : Shift plus pad 1 l'active ou le coupe.",
-         "termes": ["velocite"]}
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Un kit, c'est une batterie rangée dans une boîte : un jeu de sons, un par pad. Je charge un kit d'usine du MPC sur la piste 1.",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Frappe le pad 1, en bas à gauche. C'est souvent la grosse caisse, le boum grave. Monte Main Volume si c'est trop faible.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Frappe les autres pads un par un. Le pad 2 est souvent la caisse claire, le tchak. Chaque pad joue un son différent. Appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Les pads sentent ta force, comme les touches d'un piano : c'est la vélocité, de 1 pour une caresse à 127 pour un coup franc. Frappe le pad 1 très doucement, puis franchement.",
+          "plus": "Si tous les coups sonnent aussi fort, Full Level est peut-être actif : Shift plus pad 1 l'active ou le coupe.",
+          "termes": [
+            "velocite"
+          ]
+        }
       ]
     },
     {
       "id": "banques",
       "titre": "Les banques",
       "etapes": [
-        {"geste": "HOLD SAMPLE", "controle": {"type": "Button", "id": "Sample"},
-         "voix": "Maintiens Sample. Tu vois la page Pads : les seize pads de la banque, chacun avec son nom et sa forme d'onde. L'en-tête affiche Bank A. Lâche Sample pour revenir."},
-        {"geste": "PRESS PAD BANK", "controle": {"type": "Button", "id": "PadBank"},
-         "voix": "Seize pads, c'est peu pour une batterie. Un kit en a cent vingt-huit, rangés en huit banques de seize, de A à H. Appuie brièvement sur Pad Bank pour passer à la banque B.",
-         "termes": ["banque"]},
-        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
-         "voix": "Frappe le pad 1 : dans la banque B, c'est un autre son, ou rien si la banque est vide. Les lettres A à H, près de Main Volume, montrent la banque choisie."},
-        {"geste": "SHIFT + PAD BANK", "controle": {"type": "Button", "id": "PadBank", "avec": "Shift"},
-         "voix": "Pour revenir à la banque A, maintiens Shift et appuie brièvement sur Pad Bank. Attention : maintenir Pad Bank sert à choisir une piste, et ne change jamais la banque.",
-         "plus": "Sur les pages du kit, moins et plus changent aussi la banque."}
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Maintiens Sample. Tu vois la page Pads : les seize pads de la banque, chacun avec son nom et sa forme d'onde. L'en-tête affiche Bank A. Lâche Sample pour revenir."
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Seize pads, c'est peu pour une batterie. Un kit en a cent vingt-huit, rangés en huit banques de seize, de A à H. Appuie brièvement sur Pad Bank pour passer à la banque B.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Frappe le pad 1 : dans la banque B, c'est un autre son, ou rien si la banque est vide. Les lettres A à H, près de Main Volume, montrent la banque choisie."
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "Pour revenir à la banque A, maintiens Shift et appuie brièvement sur Pad Bank. Attention : maintenir Pad Bank sert à choisir une piste, et ne change jamais la banque.",
+          "plus": "Sur les pages du kit, moins et plus changent aussi la banque."
+        }
       ]
     },
     {
       "id": "kit",
       "titre": "Changer de kit",
       "etapes": [
-        {"geste": "SAMPLE SELECT", "controle": {"type": "Button", "id": "SampleSelect", "page": "Samples"},
-         "voix": "Choisissons un autre kit d'usine. Appuie sur Sample Select. Le navigateur de samples s'ouvre, et l'en-tête montre le pad qui recevra un fichier.",
-         "termes": ["sample"]},
-        {"geste": "B2 THEN B3", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Appuie sur B2, la touche du milieu au-dessus de l'écran, jusqu'à voir Internal, les sons d'usine du MPC. Puis appuie sur B3, Preview : chaque fichier jouera quand tu arrives dessus. Ensuite, appuie sur la molette pour continuer."},
-        {"geste": "OPEN A FOLDER", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Tourne la molette pour parcourir la liste. Place-toi sur un dossier et appuie sur la molette pour l'ouvrir. Si tu te trompes de dossier, B1 te fait remonter."},
-        {"geste": "PUSH ON A KIT", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Dans un dossier, les kits viennent en premier : une ligne avec une icône de pads. Tourne la molette jusqu'à un kit et appuie dessus. La fenêtre Load Kit s'ouvre."},
-        {"geste": "LOAD WHOLE KIT", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Tourne la molette jusqu'à Whole Kit et appuie dessus : tout le kit remplace tes pads, avec ses couleurs. B1, Back, ferme la fenêtre sans rien charger."},
-        {"geste": "SAMPLE SELECT", "controle": {"type": "Button", "id": "SampleSelect"},
-         "voix": "Appuie de nouveau sur Sample Select pour fermer le navigateur."},
-        {"geste": "PLAY NEW KIT", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Joue ton nouveau kit sur les pads. Tu préférais l'ancien ? Maintiens Shift et appuie sur moins pour annuler le chargement. Appuie sur la molette pour continuer."}
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Choisissons un autre kit d'usine. Appuie sur Sample Select. Le navigateur de samples s'ouvre, et l'en-tête montre le pad qui recevra un fichier.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B2 THEN B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Appuie sur B2, la touche du milieu au-dessus de l'écran, jusqu'à voir Internal, les sons d'usine du MPC. Puis appuie sur B3, Preview : chaque fichier jouera quand tu arrives dessus. Ensuite, appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tourne la molette pour parcourir la liste. Place-toi sur un dossier et appuie sur la molette pour l'ouvrir. Si tu te trompes de dossier, B1 te fait remonter."
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Dans un dossier, les kits viennent en premier : une ligne avec une icône de pads. Tourne la molette jusqu'à un kit et appuie dessus. La fenêtre Load Kit s'ouvre."
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tourne la molette jusqu'à Whole Kit et appuie dessus : tout le kit remplace tes pads, avec ses couleurs. B1, Back, ferme la fenêtre sans rien charger."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Appuie de nouveau sur Sample Select pour fermer le navigateur."
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Joue ton nouveau kit sur les pads. Tu préférais l'ancien ? Maintiens Shift et appuie sur moins pour annuler le chargement. Appuie sur la molette pour continuer."
+        }
       ]
     },
     {
       "id": "levels",
       "titre": "16 Levels",
       "etapes": [
-        {"geste": "TAP PAD 2", "controle": {"type": "Pad", "id": 1},
-         "voix": "Seize Levels prend le dernier pad frappé et l'étale sur les seize pads. Frappe d'abord le pad 2."},
-        {"geste": "PRESS 16 LEVELS", "controle": {"type": "Button", "id": "SixteenLevels"},
-         "voix": "Appuie brièvement sur Seize Levels. L'en-tête affiche Levels : chaque pad joue maintenant le son du pad 2, avec une force différente."},
-        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
-         "voix": "Frappe le pad 1, puis le pad 16. Du pad 1 au pad 16, le même son joue de plus en plus fort : un escalier de volume sous tes doigts."},
-        {"geste": "TRY TUNE", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Maintiens Seize Levels et tourne K1 jusqu'à Tune, puis lâche et joue : chaque pad monte d'un demi-ton, comme un petit clavier. Remets Velocity de la même façon, puis appuie sur la molette pour continuer.",
-         "plus": "Seize Levels maintenu montre aussi Low et High, sur K2 et K3."},
-        {"geste": "PRESS 16 LEVELS", "controle": {"type": "Button", "id": "SixteenLevels"},
-         "voix": "Appuie brièvement sur Seize Levels pour revenir au kit normal : chaque pad rejoue son propre son."}
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Seize Levels prend le dernier pad frappé et l'étale sur les seize pads. Frappe d'abord le pad 2."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Appuie brièvement sur Seize Levels. L'en-tête affiche Levels : chaque pad joue maintenant le son du pad 2, avec une force différente."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Frappe le pad 1, puis le pad 16. Du pad 1 au pad 16, le même son joue de plus en plus fort : un escalier de volume sous tes doigts."
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Maintiens Seize Levels et tourne K1 jusqu'à Tune, puis lâche et joue : chaque pad monte d'un demi-ton, comme un petit clavier. Remets Velocity de la même façon, puis appuie sur la molette pour continuer.",
+          "plus": "Seize Levels maintenu montre aussi Low et High, sur K2 et K3."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Appuie brièvement sur Seize Levels pour revenir au kit normal : chaque pad rejoue son propre son."
+        }
       ]
     },
     {
       "id": "stage",
       "titre": "Hauteur et volume",
       "etapes": [
-        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
-         "voix": "Réglons un pad. Frappe le pad 1 pour le choisir."},
-        {"geste": "PRESS SAMPLE", "controle": {"type": "Button", "id": "Sample"},
-         "voix": "Appuie sur Sample. Tu vois la page Trim du pad 1, avec sa forme d'onde.",
-         "termes": ["trim"]},
-        {"geste": "PRESS B1", "controle": {"type": "Button", "id": "TopLeft"},
-         "voix": "Appuie sur B1, la touche de gauche au-dessus de l'écran. L'étiquette devient Tune : K1 règle la hauteur en demi-tons, K2 l'accord fin.",
-         "plus": "En mode Full, hors leçon, B1 passe d'abord par Layers avant Tune."},
-        {"geste": "TURN K1", "controle": {"type": "Knob", "id": 0},
-         "voix": "Tourne le potard K1 vers la gauche de quelques crans.",
-         "plus": "Maintiens Erase et tourne K1 : la valeur revient à son réglage par défaut."},
-        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
-         "voix": "Frappe le pad 1 : la grosse caisse est plus grave. Vers la droite, elle serait plus aiguë."},
-        {"geste": "PRESS B3", "controle": {"type": "Button", "id": "TopRight"},
-         "voix": "Appuie sur B3, Mix, la touche de droite au-dessus de l'écran. Cette page règle le volume et le panoramique du pad.",
-         "termes": ["panoramique"]},
-        {"geste": "TURN K1", "controle": {"type": "Knob", "id": 0},
-         "voix": "Tourne K1, le volume du pad, puis frappe le pad 1 pour l'entendre plus fort ou plus doux. K3 le place à gauche ou à droite."},
-        {"geste": "PUSH TO FINISH", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Un raccourci pour finir : maintiens Sample et tourne K1 et K2. Ils règlent la hauteur et le volume du dernier pad. Tant que tu tiens Sample, frapper un pad le choisit sans le jouer. Appuie sur la molette pour terminer."}
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Réglons un pad. Frappe le pad 1 pour le choisir."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Appuie sur Sample. Tu vois la page Trim du pad 1, avec sa forme d'onde.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Appuie sur B1, la touche de gauche au-dessus de l'écran. L'étiquette devient Tune : K1 règle la hauteur en demi-tons, K2 l'accord fin.",
+          "plus": "En mode Full, hors leçon, B1 passe d'abord par Layers avant Tune."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Tourne le potard K1 vers la gauche de quelques crans.",
+          "plus": "Maintiens Erase et tourne K1 : la valeur revient à son réglage par défaut."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Frappe le pad 1 : la grosse caisse est plus grave. Vers la droite, elle serait plus aiguë."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Appuie sur B3, Mix, la touche de droite au-dessus de l'écran. Cette page règle le volume et le panoramique du pad.",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Tourne K1, le volume du pad, puis frappe le pad 1 pour l'entendre plus fort ou plus doux. K3 le place à gauche ou à droite."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Un raccourci pour finir : maintiens Sample et tourne K1 et K2. Ils règlent la hauteur et le volume du dernier pad. Tant que tu tiens Sample, frapper un pad le choisit sans le jouer. Appuie sur la molette pour terminer."
+        }
       ]
     }
   ]

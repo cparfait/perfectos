@@ -16,27 +16,27 @@ inline const Lesson& course_at(unsigned n) {
     // Bienvenue: Le MPC et Perfect'OS, Premiers sons, Les lecons.
     static const LessonStep c0[] {
         {"LOADING KIT", K::Wait, 0, -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
         {"TAP PAD 1", K::Pad, 0, -1, PageId::Count},
         {"TAP PAD 2", K::Pad, 1, -1, PageId::Count},
         {"TAP PAD 16", K::Pad, 15, -1, PageId::Count},
         {"PLAY FREELY", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
     };
     // La machine: Le tour des commandes, L'ecran et ses pages, Shift et annuler, Le Menu et la sortie.
     static const LessonStep c1[] {
         {"LOADING KIT", K::Wait, 0, -1, PageId::Count},
         {"TAP PAD 1", K::Pad, 0, -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
         {"PRESS STOP", K::Button, b(B::Stop), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
         {"PRESS B2", K::Button, b(B::TopMiddle), -1, PageId::Count},
         {"PRESS B3", K::Button, b(B::TopRight), -1, PageId::Count},
         {"PRESS B1", K::Button, b(B::TopLeft), -1, PageId::Count},
@@ -47,9 +47,9 @@ inline const Lesson& course_at(unsigned n) {
         {"SHIFT + PAD 8", K::Pad, 7, w(B::Shift), PageId::Count},
         {"HOLD PAD BANK", K::Button, b(B::PadBank), -1, PageId::Count},
         {"OPEN THE MENU", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
         {"PRESS SAMPLE", K::Button, b(B::Sample), -1, PageId::Count},
-        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
     };
     // Jouer: Les pads, Les banques, Changer de kit, 16 Levels, Hauteur et volume.
     static const LessonStep c2[] {
@@ -80,7 +80,7 @@ inline const Lesson& course_at(unsigned n) {
         {"TAP PAD 1", K::Pad, 0, -1, PageId::Count},
         {"PRESS B3", K::Button, b(B::TopRight), -1, PageId::Count},
         {"TURN K1", K::Knob, 0, -1, PageId::Count},
-        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
     };
     // Enregistrer: Tempo et métronome, Enregistrer en boucle, Recaler et swinguer, Poser les notes une par une.
     static const LessonStep c3[] {
@@ -195,7 +195,7 @@ inline const Lesson& course_at(unsigned n) {
         {"PRESS MUTE", K::Button, b(B::Mute), -1, PageId::Count},
         {"MUTE, THEN PUSH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
         {"EXIT, THEN PUSH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
         {"SHIFT + KNOB FX", K::Button, b(B::KnobFx), w(B::Shift), PageId::Rack},
         {"B3 TO PAD CHAIN", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
         {"PICK DIRT", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
@@ -203,7 +203,7 @@ inline const Lesson& course_at(unsigned n) {
         {"TURN K1", K::Knob, 0, -1, PageId::Count},
         {"SHIFT + B1", K::Button, b(B::TopLeft), w(B::Shift), PageId::Count},
         {"PLAY, THEN PUSH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
     };
     // Mixer: Un rythme à mixer, Volume et panoramique, Partager une réverb, Effet et master, Effets en direct.
     static const LessonStep c7[] {
@@ -255,13 +255,13 @@ inline const Lesson& course_at(unsigned n) {
         {"EDIT, THEN PUSH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
         {"SHIFT + PAD 16", K::Pad, 15, w(B::Shift), PageId::Count},
         {"PRESS SAMPLE", K::Button, b(B::Sample), -1, PageId::Stage},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
-        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Free), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO GO ON", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
+        {"PUSH TO FINISH", K::State, uint8_t(LessonState::Talk), -1, PageId::Count},
     };
     static const Lesson courses[course_count] {
         {"Bienvenue", 5, c0, uint8_t(sizeof(c0) / sizeof(c0[0]))},

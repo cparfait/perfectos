@@ -18,5 +18,7 @@ void lesson_leave(Context& c, bool done);
 // Often: a waiting step ends when the kit has loaded (or the lesson, when it never comes), and a finished lesson
 // leaves after showing DONE for a moment.
 void lesson_tick(Context& c, uint32_t now);
+// The encoder turned left in a lesson (lesson_replays()): the step's voice from its start, once a moment.
+void lesson_replay(Context& c, uint32_t now);
 
 } // namespace melodee

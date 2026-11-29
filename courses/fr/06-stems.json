@@ -45,7 +45,7 @@
           "controle": {
             "type": "Wheel"
           },
-          "voix": "Tourne la molette pour parcourir la liste. Choisis une boucle avec plusieurs instruments, de la batterie, une basse, une voix, et d'au moins une seconde."
+          "voix": "Tourne la molette vers la droite pour parcourir la liste. Choisis une boucle avec plusieurs instruments, de la batterie, une basse, une voix, et d'au moins une seconde."
         },
         {
           "geste": "PUSH TO LOAD",
@@ -163,7 +163,7 @@
           "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
           "voix": "Deuxième idée : au lieu de séparer, on fige. Quand un pad sonne comme tu veux, avec ses effets, tu peux en faire un nouveau sample, comme une photo d'un plat bien dressé. Pour un seul pad, ça s'appelle Flatten. Appuie sur la molette pour continuer.",
           "plus": "Figer libère les emplacements d'effets et le processeur, et permet de retravailler un son transformé comme un sample neuf.",
@@ -247,7 +247,7 @@
           "geste": "PUSH TO FINISH",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
           "voix": "Dernier outil, le resample : enregistrer ce que le MPC joue pour en faire un sample. Dans ton projet, maintiens Shift, frappe le pad 11, puis un pad vide. Tout ton pattern arrive sur ce pad, prêt à découper avec Chop. Appuie sur la molette pour terminer.",
           "plus": "Le resample prend le pattern sélectionné avec toutes les pistes qui jouent. Sur la page Song, il enregistre le morceau entier.",

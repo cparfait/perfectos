@@ -8,73 +8,205 @@
       "id": "tour",
       "titre": "Le tour des commandes",
       "etapes": [
-        {"geste": "LOADING KIT", "controle": {"type": "Wait"},
-         "voix": "On va faire le tour de la machine. Pense au tableau de bord d'une voiture : beaucoup de commandes, mais tu n'en utilises que quelques-unes à la fois, et chacune a sa place. Je charge un kit pour qu'on puisse jouer.",
-         "termes": ["kit"]},
-        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
-         "voix": "Au centre, les seize pads, pour jouer. Frappe le pad 1, en bas à gauche.",
-         "termes": ["pad"]},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "À gauche de l'écran, le gros bouton Main Volume. À gauche des pads, la glissière verticale, le fader, avec la touche Shift juste au-dessus. À droite des pads, la grande molette, l'encodeur : elle tourne et elle s'enfonce. Appuie sur la molette pour continuer."},
-        {"geste": "PRESS STOP", "controle": {"type": "Button", "id": "Stop"},
-         "voix": "En bas à droite, les boutons de transport. Le triangle, c'est Play, pour lancer la lecture. Le carré, c'est Stop. Seq Record est juste au-dessus de Play. Appuie sur Stop, le carré."},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Repère aussi Sample, Seq, Pad Bank, Erase, et les touches moins et plus. Pas besoin de tout retenir : on les reverra un par un. Appuie sur la molette pour continuer."}
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "On va faire le tour de la machine. Pense au tableau de bord d'une voiture : beaucoup de commandes, mais tu n'en utilises que quelques-unes à la fois, et chacune a sa place. Je charge un kit pour qu'on puisse jouer.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Au centre, les seize pads, pour jouer. Frappe le pad 1, en bas à gauche.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "À gauche de l'écran, le gros bouton Main Volume. À gauche des pads, la glissière verticale, le fader, avec la touche Shift juste au-dessus. À droite des pads, la grande molette, l'encodeur : elle tourne et elle s'enfonce. Appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "En bas à droite, les boutons de transport. Le triangle, c'est Play, pour lancer la lecture. Le carré, c'est Stop. Seq Record est juste au-dessus de Play. Appuie sur Stop, le carré."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Repère aussi Sample, Seq, Pad Bank, Erase, et les touches moins et plus. Pas besoin de tout retenir : on les reverra un par un. Appuie sur la molette pour continuer."
+        }
       ]
     },
     {
       "id": "pages",
       "titre": "L'ecran et ses pages",
       "etapes": [
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "L'écran montre une page, comme une fiche posée devant toi. En haut, trois étiquettes vont avec les touches B1, B2 et B3, juste au-dessus de l'écran. En bas, trois cartes vont avec les potards K1, K2 et K3, juste en dessous. Appuie sur la molette pour continuer."},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "La règle est simple. Ce que tu lis en haut, tu le choisis avec B1 à B3. Ce que tu lis en bas, tu le règles avec K1 à K3. Tu es sur Stage, la page du son, avec en haut Trim, Play et Mix. Appuie sur la molette pour continuer."},
-        {"geste": "PRESS B2", "controle": {"type": "Button", "id": "TopMiddle"},
-         "voix": "Appuie sur B2, la touche du milieu au-dessus de l'écran. La page change : l'étiquette soulignée en haut montre la page ouverte."},
-        {"geste": "PRESS B3", "controle": {"type": "Button", "id": "TopRight"},
-         "voix": "Appuie sur B3, la touche de droite. Encore une autre page. Des petits points sous une étiquette veulent dire que la touche a plusieurs pages : un nouvel appui passe à la suivante."},
-        {"geste": "PRESS B1", "controle": {"type": "Button", "id": "TopLeft"},
-         "voix": "Appuie sur B1, la touche de gauche, pour revenir à la première page, Trim."},
-        {"geste": "TURN K1", "controle": {"type": "Knob", "id": 0},
-         "voix": "Tourne doucement le potard K1, sous l'écran à gauche. La valeur de la carte de gauche change.",
-         "plus": "Une valeur en grisé avec un petit trait veut dire que le potard n'était pas à la même position que la valeur : continue de tourner, la valeur le rejoint."}
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "L'écran montre une page, comme une fiche posée devant toi. En haut, trois étiquettes vont avec les touches B1, B2 et B3, juste au-dessus de l'écran. En bas, trois cartes vont avec les potards K1, K2 et K3, juste en dessous. Appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "La règle est simple. Ce que tu lis en haut, tu le choisis avec B1 à B3. Ce que tu lis en bas, tu le règles avec K1 à K3. Tu es sur Stage, la page du son, avec en haut Trim, Play et Mix. Appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Appuie sur B2, la touche du milieu au-dessus de l'écran. La page change : l'étiquette soulignée en haut montre la page ouverte."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Appuie sur B3, la touche de droite. Encore une autre page. Des petits points sous une étiquette veulent dire que la touche a plusieurs pages : un nouvel appui passe à la suivante."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Appuie sur B1, la touche de gauche, pour revenir à la première page, Trim."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Tourne doucement le potard K1, sous l'écran à gauche. La valeur de la carte de gauche change.",
+          "plus": "Une valeur en grisé avec un petit trait veut dire que le potard n'était pas à la même position que la valeur : continue de tourner, la valeur le rejoint."
+        }
       ]
     },
     {
       "id": "shift",
       "titre": "Shift et annuler",
       "etapes": [
-        {"geste": "SHIFT + MINUS", "controle": {"type": "Button", "id": "Minus", "avec": "Shift"},
-         "voix": "Certains boutons ont une deuxième fonction, écrite en petit. On l'obtient en maintenant Shift, comme la touche majuscule d'un clavier. Maintiens Shift et appuie sur moins : tu annules ce que tu viens de faire, la valeur revient."},
-        {"geste": "SHIFT + PLUS", "controle": {"type": "Button", "id": "Plus", "avec": "Shift"},
-         "voix": "Maintiens Shift et appuie sur plus : le changement revient. Perfect'OS garde les cinq cent douze dernières étapes de ton travail, alors pas de panique si tu te trompes.",
-         "plus": "Shift plus moins maintenu un instant montre la liste des annulations ; B1, Back, la ferme."},
-        {"geste": "SHIFT + PAD 8", "controle": {"type": "Pad", "id": 7, "avec": "Shift"},
-         "voix": "Shift marche aussi avec les pads. Maintiens Shift et frappe le pad 8 : la page des réglages s'ouvre, avec en bas la carte Features."},
-        {"geste": "SHIFT + PAD 8", "controle": {"type": "Pad", "id": 7, "avec": "Shift"},
-         "voix": "Features choisit entre Basic, les pages de l'app d'origine, et Full, qui montre tout. Une leçon montre toujours Basic, alors n'y touche pas maintenant. Maintiens Shift et frappe de nouveau le pad 8 pour refermer les réglages.",
-         "plus": "Hors leçon, reste en Full pour suivre le cours : le changement n'efface rien. Ailleurs, Shift plus un appui sur la molette revient d'une page en arrière."},
-        {"geste": "HOLD PAD BANK", "controle": {"type": "Button", "id": "PadBank"},
-         "voix": "D'autres boutons changent ce que font les pads tant que tu les maintiens. Maintiens Pad Bank : en haut, Tracks, Move et Copy. Tant que tu le tiens, les pads choisissent une piste. Lâche, et la page revient.",
-         "plus": "Un appui bref sur Pad Bank change de banque ; maintenu, il choisit une piste.",
-         "termes": ["piste", "banque"]}
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "Certains boutons ont une deuxième fonction, écrite en petit. On l'obtient en maintenant Shift, comme la touche majuscule d'un clavier. Maintiens Shift et appuie sur moins : tu annules ce que tu viens de faire, la valeur revient."
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Maintiens Shift et appuie sur plus : le changement revient. Perfect O.S. garde les cinq cent douze dernières étapes de ton travail, alors pas de panique si tu te trompes.",
+          "plus": "Shift plus moins maintenu un instant montre la liste des annulations ; B1, Back, la ferme."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift marche aussi avec les pads. Maintiens Shift et frappe le pad 8 : la page des réglages s'ouvre, avec en bas la carte Features."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features choisit entre Basic, les pages de l'app d'origine, et Full, qui montre tout. Une leçon montre toujours Basic, alors n'y touche pas maintenant. Maintiens Shift et frappe de nouveau le pad 8 pour refermer les réglages.",
+          "plus": "Hors leçon, reste en Full pour suivre le cours : le changement n'efface rien. Ailleurs, Shift plus un appui sur la molette revient d'une page en arrière."
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "D'autres boutons changent ce que font les pads tant que tu les maintiens. Maintiens Pad Bank : en haut, Tracks, Move et Copy. Tant que tu le tiens, les pads choisissent une piste. Lâche, et la page revient.",
+          "plus": "Un appui bref sur Pad Bank change de banque ; maintenu, il choisit une piste.",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
       ]
     },
     {
       "id": "menu",
       "titre": "Le Menu et la sortie",
       "etapes": [
-        {"geste": "OPEN THE MENU", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Le Menu mène partout. Maintiens la molette enfoncée un instant : il s'ouvre par-dessus la page, avec Back, Here et Go en haut. Pendant une leçon, seuls B1 et le pad 16 y marchent. Appuie sur B1 pour le refermer, puis sur la molette pour continuer."},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Hors leçon, B3, Go, montre seize lieux disposés comme les pads. Le pad 1, Stage. Le pad 14, Project. Le pad 15, Settings. Le pad 16, Learn, pour les leçons. La ligne du bas rappelle le raccourci de chaque lieu. Appuie sur la molette pour continuer.",
-         "termes": ["projet"]},
-        {"geste": "PRESS SAMPLE", "controle": {"type": "Button", "id": "Sample"},
-         "voix": "Perdu dans les pages ? Sample te ramène toujours sur Stage, la page du son. Appuie sur Sample."},
-        {"geste": "PUSH TO FINISH", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Dernière commande, Power. Un appui bref ouvre l'écran de sortie : B1 pour rester, B2 pour éteindre, B3 pour enregistrer ton projet et revenir à l'app d'origine. N'essaie pas pendant la leçon. Appuie sur la molette pour terminer.",
-         "plus": "Après MPC App, éteins puis rallume le MPC pour revenir à Perfect'OS ; sur le firmware 1.4, réponds Yes à la question du démarrage. Il rouvre ton projet."}
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Le Menu mène partout. Maintiens la molette enfoncée un instant : il s'ouvre par-dessus la page, avec Back, Here et Go en haut. Pendant une leçon, seuls B1 et le pad 16 y marchent. Appuie sur B1 pour le refermer, puis sur la molette pour continuer."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Hors leçon, B3, Go, montre seize lieux disposés comme les pads. Le pad 1, Stage. Le pad 14, Project. Le pad 15, Settings. Le pad 16, Learn, pour les leçons. La ligne du bas rappelle le raccourci de chaque lieu. Appuie sur la molette pour continuer.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Perdu dans les pages ? Sample te ramène toujours sur Stage, la page du son. Appuie sur Sample."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Dernière commande, Power. Un appui bref ouvre l'écran de sortie : B1 pour rester, B2 pour éteindre, B3 pour enregistrer ton projet et revenir à l'app d'origine. N'essaie pas pendant la leçon. Appuie sur la molette pour terminer.",
+          "plus": "Après MPC App, éteins puis rallume le MPC pour revenir à Perfect'OS ; sur le firmware 1.4, réponds Yes à la question du démarrage. Il rouvre ton projet."
+        }
       ]
     }
   ]

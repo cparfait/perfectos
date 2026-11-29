@@ -32,6 +32,7 @@ enum class LessonKind : uint8_t {
 // What a State step waits for (Perfect'OS's courses, shell/lesson_courses.h).
 enum class LessonState : uint8_t {
     Free,   // play freely; the encoder pushed ends the step
+    Talk,   // an explanation: nothing acts but the encoder, pushed to go on (turned left, the voice again)
     Slices, // Chop holds 4 slices or more
     Stems,  // Stems has put its four pads (Context::stems_done_count moved)
 };
@@ -149,14 +150,19 @@ inline bool lesson_takes_button(const UiState& ui, SurfaceButton button) {
     if (ui.menu) return button == SurfaceButton::TopLeft;
     const LessonStep* s = lesson_step(ui);
     if (!s) return false;
-    if (s->kind == LessonKind::State) return true; // a course's step that lets you play
+    if (s->kind == LessonKind::State && s->id != uint8_t(LessonState::Talk)) return true; // a course's step that lets you play
     if (s->with >= 0 && int(button) == int(s->with)) return true;
     return s->kind == LessonKind::Button && unsigned(button) == s->id && lesson_held(ui, *s);
 }
 // A State step: every control acts until its state holds (lesson_jobs.cpp) or, Free, the encoder is pushed.
 inline bool lesson_free(const UiState& ui) {
     const LessonStep* s = lesson_step(ui);
-    return !ui.menu && s && s->kind == LessonKind::State;
+    return !ui.menu && s && s->kind == LessonKind::State && s->id != uint8_t(LessonState::Talk);
+}
+// A Talk step: an explanation, which the encoder pushed ends.
+inline bool lesson_talk(const UiState& ui) {
+    const LessonStep* s = lesson_step(ui);
+    return !ui.menu && s && s->kind == LessonKind::State && s->id == uint8_t(LessonState::Talk);
 }
 inline bool lesson_takes_pad(const UiState& ui, unsigned pad) {
     if (ui.menu) return pad % 16 == 15;
@@ -175,11 +181,17 @@ inline bool lesson_takes_wheel(const UiState& ui) {
     return !ui.menu && s && s->kind == LessonKind::Wheel;
 }
 inline bool lesson_takes_push(const UiState& ui) {
-    if (lesson_free(ui)) return true;
+    if (lesson_free(ui) || lesson_talk(ui)) return true;
     const LessonStep* s = lesson_step(ui);
     return !ui.menu && s && s->kind == LessonKind::Push;
 }
 
+// The encoder turned left in a lesson: the step's voice again (shell/lesson_jobs.h lesson_replay()), where the
+// step does not need the encoder (a Free step browses with it both ways) or needs it turned right (Wheel).
+inline bool lesson_replays(const UiState& ui, int delta) {
+    const LessonStep* s = lesson_step(ui);
+    return delta < 0 && s && !ui.menu && (!lesson_takes_wheel(ui) || s->kind == LessonKind::Wheel);
+}
 // On to the next step.
 inline void lesson_next(UiState& ui, uint32_t now) {
     ++ui.lesson_step;
@@ -213,7 +225,8 @@ inline void lesson_knob(UiState& ui, unsigned knob, int position, uint32_t now) 
 inline void lesson_wheel(UiState& ui, uint32_t now) { if (!lesson_free(ui) && lesson_takes_wheel(ui)) lesson_next(ui, now); }
 inline void lesson_push(UiState& ui, uint32_t now) {
     const LessonStep* s = lesson_step(ui);
-    const bool free_ends = s && s->kind == LessonKind::State && s->id == uint8_t(LessonState::Free);
+    const bool free_ends = s && s->kind == LessonKind::State
+        && (s->id == uint8_t(LessonState::Free) || s->id == uint8_t(LessonState::Talk));
     if (!ui.menu && (free_ends || (!lesson_free(ui) && lesson_takes_push(ui)))) lesson_next(ui, now);
 }
 

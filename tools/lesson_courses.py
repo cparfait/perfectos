@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COURSES = sorted((ROOT / "courses/fr").glob("*.json"))
 OUT = ROOT / "src/melodee/shell/lesson_courses.h"
 ORDER = []  # the order on LEARN: by id (00-bienvenue, 01-la-machine ...)
-STATES = {"libre": "Free", "slices>=4": "Slices", "stems_done": "Stems"}
+STATES = {"libre": "Free", "explication": "Talk", "slices>=4": "Slices", "stems_done": "Stems"}
 
 
 def c_string(text):

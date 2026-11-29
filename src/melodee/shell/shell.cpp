@@ -239,6 +239,7 @@ void Shell::surface(const SurfaceEvent& event, uint32_t now) {
         }
         case SurfaceControl::Fader: fader_move(context_, input.value, true); return;
         case SurfaceControl::Wheel:
+            if (lesson_replays(ui_, input.delta)) { lesson_replay(context_, now); return; } // turned left: the voice again
             if (!input.delta || !lesson_takes_wheel(ui_)) return;
             wheel(input.delta);
             lesson_wheel(ui_, now);

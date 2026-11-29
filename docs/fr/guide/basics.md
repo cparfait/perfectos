@@ -152,6 +152,8 @@ Pendant une leçon :
 Les leçons ont besoin de la carte et des kits d'usine du MPC dans sa
 mémoire interne.
 
+> **Pour réécouter :** pendant une leçon de Perfect'OS, tourne la molette vers la gauche : la voix reprend l'explication de l'étape depuis le début. Pendant une étape de pratique libre, où la molette sert à parcourir une liste, elle garde son rôle normal.
+
 ## La reprise des potards
 
 **K1**–**K3** sont des potards absolus : leur position physique correspond

@@ -8,50 +8,138 @@
       "id": "mpc",
       "titre": "Le MPC et Perfect'OS",
       "etapes": [
-        {"geste": "LOADING KIT", "controle": {"type": "Wait"},
-         "voix": "Bienvenue dans Perfect'OS. Pendant que je charge un kit de batterie, installe-toi. Branche ton casque ou tes enceintes, et mets le gros bouton Main Volume, à gauche de l'écran, à peu près au quart.",
-         "termes": ["kit"]},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Un MPC, c'est trois machines dans une boîte. Un sampleur, qui garde des sons enregistrés appelés samples. Une boîte à rythmes, pour jouer ces sons sur seize pads. Et un séquenceur, qui rejoue en boucle ce que tu as joué. Appuie sur la molette pour continuer.",
-         "termes": ["sample", "pad", "sequence"]},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Akai a lancé le premier MPC à la fin des années quatre-vingt. Les producteurs de hip-hop l'ont adopté pour découper des disques et rejouer les morceaux sur les pads. Aujourd'hui, on en trouve dans presque tous les styles. Appuie sur la molette pour continuer."},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Perfect'OS tourne depuis la carte microSD, à la place de l'app d'origine. C'est une version dérivée de Melodee, l'app créée par Kerem Kiliç, d'Ellic Studio. Elle ne modifie rien sur le MPC : retire la carte, et il redevient comme avant. Appuie sur la molette pour continuer."},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Perfect'OS ajoute seize pistes par projet, des instruments plug-in, un mixer, des effets, un looper et un mode Song pour arranger un morceau. Il sait aussi séparer un morceau en batterie, basse, musique et voix. Appuie sur la molette pour continuer.",
-         "plus": "Quand le MPC est branché en USB-C, la page web http://perfectos.local transfère des fichiers et montre le manuel.",
-         "termes": ["piste", "projet", "mixer", "stems"]}
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Bienvenue dans Perfect O.S.. Pendant que je charge un kit de batterie, installe-toi. Branche ton casque ou tes enceintes, et mets le gros bouton Main Volume, à gauche de l'écran, à peu près au quart.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Un MPC, c'est trois machines dans une boîte. Un sampleur, qui garde des sons enregistrés appelés samples. Une boîte à rythmes, pour jouer ces sons sur seize pads. Et un séquenceur, qui rejoue en boucle ce que tu as joué. Appuie sur la molette pour continuer.",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Akai a lancé le premier MPC à la fin des années quatre-vingt. Les producteurs de hip-hop l'ont adopté pour découper des disques et rejouer les morceaux sur les pads. Aujourd'hui, on en trouve dans presque tous les styles. Appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. tourne depuis la carte microSD, à la place de l'app d'origine. C'est une version dérivée de Melodee, l'app créée par Kerem Kiliç, d'Ellic Studio. Elle ne modifie rien sur le MPC : retire la carte, et il redevient comme avant. Appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. ajoute seize pistes par projet, des instruments plug-in, un mixer, des effets, un looper et un mode Song pour arranger un morceau. Il sait aussi séparer un morceau en batterie, basse, musique et voix. Appuie sur la molette pour continuer.",
+          "plus": "Quand le MPC est branché en USB-C, la page web http://perfectos.local transfère des fichiers et montre le manuel.",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
       ]
     },
     {
       "id": "pads",
       "titre": "Premiers sons",
       "etapes": [
-        {"geste": "TAP PAD 1", "controle": {"type": "Pad", "id": 0},
-         "voix": "Essayons tout de suite. Frappe le pad 1, le carré en caoutchouc en bas à gauche. Tu entends une grosse caisse. Si c'est trop faible, monte doucement Main Volume.",
-         "termes": ["pad"]},
-        {"geste": "TAP PAD 2", "controle": {"type": "Pad", "id": 1},
-         "voix": "Frappe maintenant le pad 2, juste à sa droite. C'est la caisse claire. Frappe plus fort, puis plus doucement : le pad sent ta force, comme une touche de piano.",
-         "termes": ["velocite"]},
-        {"geste": "TAP PAD 16", "controle": {"type": "Pad", "id": 15},
-         "voix": "Le pad 16 est tout en haut à droite. Frappe-le. Chaque pad joue son propre son, et les seize ensemble forment un kit.",
-         "termes": ["kit"]},
-        {"geste": "PLAY FREELY", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Joue librement sur les pads, aussi longtemps que tu veux. Essaie un boum sur le pad 1 et un tchak sur le pad 2, en alternance. Quand tu as fini, appuie sur la molette pour continuer."}
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Essayons tout de suite. Frappe le pad 1, le carré en caoutchouc en bas à gauche. Tu entends une grosse caisse. Si c'est trop faible, monte doucement Main Volume.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Frappe maintenant le pad 2, juste à sa droite. C'est la caisse claire. Frappe plus fort, puis plus doucement : le pad sent ta force, comme une touche de piano.",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "Le pad 16 est tout en haut à droite. Frappe-le. Chaque pad joue son propre son, et les seize ensemble forment un kit.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Joue librement sur les pads, aussi longtemps que tu veux. Essaie un boum sur le pad 1 et un tchak sur le pad 2, en alternance. Quand tu as fini, appuie sur la molette pour continuer."
+        }
       ]
     },
     {
       "id": "lecons",
       "titre": "Les lecons",
       "etapes": [
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Voici comment marchent les leçons. En haut de l'écran, quelques mots disent quoi faire, et le bouton ou le pad à utiliser clignote. Pendant ce temps, les autres boutons ne font rien. Appuie sur la molette pour continuer.",
-         "plus": "B1 à B3, Shift, moins et plus, les potards et la molette n'ont pas de lumière : leur étape s'affiche à l'écran."},
-        {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Rien de ce que tu fais pendant une leçon n'est enregistré : tu peux tout essayer. Pour quitter, maintiens la molette enfoncée un instant : le Menu s'ouvre. Le pad 16, Leave, arrête la leçon, et B1 referme le Menu. Appuie sur la molette pour continuer."},
-        {"geste": "PUSH TO FINISH", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Les leçons suivantes te font découvrir la machine, jouer un kit, enregistrer un rythme, charger tes samples, les découper et mixer tes pistes. Fais-les dans l'ordre. Tu les retrouves dans le Menu, sur B3, Go, puis le pad 16, Learn. Appuie sur la molette pour terminer."}
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Voici comment marchent les leçons. En haut de l'écran, quelques mots disent quoi faire, et le bouton ou le pad à utiliser clignote. Pendant ce temps, les autres boutons ne font rien. Pour réécouter une explication, tourne la molette vers la gauche. Appuie sur la molette pour continuer.",
+          "plus": "B1 à B3, Shift, moins et plus, les potards et la molette n'ont pas de lumière : leur étape s'affiche à l'écran."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Rien de ce que tu fais pendant une leçon n'est enregistré : tu peux tout essayer. Pour quitter, maintiens la molette enfoncée un instant : le Menu s'ouvre. Le pad 16, Leave, arrête la leçon, et B1 referme le Menu. Appuie sur la molette pour continuer."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Les leçons suivantes te font découvrir la machine, jouer un kit, enregistrer un rythme, charger tes samples, les découper et mixer tes pistes. Fais-les dans l'ordre. Tu les retrouves dans le Menu, sur B3, Go, puis le pad 16, Learn. Appuie sur la molette pour terminer."
+        }
       ]
     }
   ]

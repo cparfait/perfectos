@@ -121,6 +121,12 @@ void lesson_leave(Context& c, bool done) {
     c.notice(done ? std::string(lesson_at(lesson).name) + ": done" : "Lesson left");
 }
 
+void lesson_replay(Context& c, uint32_t now) {
+    if (!c.ui.lesson || (c.lesson_replay_at && now - c.lesson_replay_at < 800)) return; // one turn, one replay
+    c.lesson_replay_at = now ? now : 1;
+    voice_play(c);
+}
+
 void lesson_tick(Context& c, uint32_t now) {
     auto& ui = c.ui;
     if (!ui.lesson) return;

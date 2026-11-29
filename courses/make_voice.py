@@ -24,7 +24,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TYPES = {"Wait", "Count", "Button", "Pad", "Knob", "Wheel", "Push", "Etat"}
-STATES = {"libre", "slices>=4", "stems_done"}
+STATES = {"libre", "explication", "slices>=4", "stems_done"}
 
 
 def enum_names(path, enum):

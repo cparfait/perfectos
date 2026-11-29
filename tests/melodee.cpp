@@ -1636,7 +1636,7 @@ void button_remap() {
             UiState uc; uc.page = PageId::Stage; uc.lesson = uint8_t(lesson_builtin + 1);
             const Lesson& course = lesson_at(lesson_builtin);
             unsigned k = 0;
-            while (k < course.count && course.steps[k].kind != LessonKind::State) ++k;
+            while (k < course.count && !(course.steps[k].kind == LessonKind::State && course.steps[k].id == uint8_t(LessonState::Free))) ++k;
             CHECK(k < course.count && lesson_voice_folder(lesson_builtin) && !lesson_voice_folder(0));
             uc.lesson_step = uint8_t(k);
             CHECK(lesson_free(uc) && lesson_takes_pad(uc, 7) && lesson_takes_button(uc, B::Play) && lesson_takes_knob(uc, 2)
@@ -1644,7 +1644,17 @@ void button_remap() {
             lesson_pad(uc, 7, 2000); lesson_knob(uc, 2, 0, 2000); lesson_knob(uc, 2, 127, 2000); lesson_wheel(uc, 2000);
             lesson_button(uc, B::Play, true, 2000);
             CHECK(uc.lesson_step == k); // playing does not end it
-            lesson_push(uc, 2100); CHECK(uc.lesson_step == k + 1); // premier-beat's is Free: Push ends it
+            lesson_push(uc, 2100); CHECK(uc.lesson_step == k + 1); // a Free one: Push ends it
+            CHECK(lesson_replays(uc, -1) == !lesson_takes_wheel(uc) && !lesson_replays(uc, 1));
+            // A Talk step (an explanation): nothing acts but Push, which ends it; the encoder turned left replays it.
+            unsigned t = 0;
+            while (t < course.count && !(course.steps[t].kind == LessonKind::State && course.steps[t].id == uint8_t(LessonState::Talk))) ++t;
+            CHECK(t < course.count);
+            uc.lesson_step = uint8_t(t);
+            CHECK(lesson_talk(uc) && !lesson_free(uc) && !lesson_takes_pad(uc, 0) && !lesson_takes_button(uc, B::Play) && lesson_takes_push(uc));
+            CHECK(lesson_replays(uc, -1) && !lesson_replays(uc, 1));
+            lesson_pad(uc, 0, 2200); CHECK(uc.lesson_step == t);
+            lesson_push(uc, 2300); CHECK(uc.lesson_step == t + 1);
         }
         // The settings keep the lessons done; a lesson shows Basic's pages.
         Settings done; done.lessons_done = 5;
