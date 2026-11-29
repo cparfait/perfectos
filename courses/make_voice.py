@@ -16,6 +16,7 @@ is not part of the repository; pass the .onnx of a Piper voice whose licence fit
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -99,8 +100,11 @@ def speak(path, model, piper):
     # Numbered over the whole course from 01, as the engine counts its steps (tools/lesson_courses.py).
     for number, (_, _, step) in enumerate(steps(course), 1):
         wav = out / f"{number:02d}.wav"
+        # Piper reads its text as the system's encoding unless told: on Windows an "é" came in as "Ã©" and was
+        # spoken "A tilde copyright". Force UTF-8 on its side as on ours.
+        env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
         subprocess.run([piper, "--model", model, "--output_file", str(wav)],
-                       input=step["voix"].encode("utf-8"), check=True)
+                       input=step["voix"].encode("utf-8"), check=True, env=env)
         print(wav.relative_to(ROOT))
 
 
