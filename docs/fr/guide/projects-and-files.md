@@ -222,7 +222,7 @@ firmware MPC 1.3.0.12 ; avec le firmware 1.4, il ne démarre pas.
 | Dossier | Contenu |
 | --- | --- |
 | `autorun/` | Perfect'OS lui-même. N'y touche pas. |
-| `PerfectOS/Samples/` | Tes samples. Perfect'OS y écrit `Recorded/`, `Edits/`, `Banks/`, `Looper/`, `Expansions/`, `Keygroups/` (programmes créés par l'auto sampler) et `Stems/` (les stems d'un sample). |
+| `PerfectOS/Samples/` | Tes samples. Perfect'OS y écrit `Recorded/`, `Edits/`, `Banks/`, `Looper/`, `Expansions/`, `Keygroups/` (programmes créés par l'auto-sampleur) et `Stems/` (les stems d'un sample). |
 | `PerfectOS/Projects/` | Les projets (`.mldp`), et les dossiers `Loops`, `Prints` et `Audio` de chaque projet |
 | `PerfectOS/Mixdowns/` | Les mixdowns (mix finaux) des morceaux |
 | `PerfectOS/Stems/` | Les stems d'un morceau |

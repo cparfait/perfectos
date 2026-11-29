@@ -25,7 +25,7 @@ Imagine une cuisine. Tu as un frigo pour garder les ingrédients, un plan de
 travail pour les préparer, et un four qui cuit le plat pendant que tu fais
 autre chose. Un MPC, c'est pareil pour la musique :
 
-- **Un sampler** (le frigo et le plan de travail). Il garde des sons
+- **Un sampleur** (le frigo et le plan de travail). Il garde des sons
   enregistrés, qu'on appelle des [samples](../glossaire.md) : un coup de
   grosse caisse, une note de piano, une phrase de chanson. Tu peux les
   couper, les accorder, les transformer.
@@ -126,7 +126,7 @@ quelques vérifications.
 
 ## Récapitulatif
 
-- Un MPC réunit un sampler, une boîte à rythmes et un séquenceur.
+- Un MPC réunit un sampleur, une boîte à rythmes et un séquenceur.
 - Perfect'OS tourne depuis la carte microSD et ne modifie pas le MPC.
 - Il ajoute des pistes, des plug-ins, un mixer, des effets, Song et des
   leçons.

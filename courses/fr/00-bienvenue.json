@@ -12,7 +12,7 @@
          "voix": "Bienvenue dans Perfect'OS. Pendant que je charge un kit de batterie, installe-toi. Branche ton casque ou tes enceintes, et mets le gros bouton Main Volume, à gauche de l'écran, à peu près au quart.",
          "termes": ["kit"]},
         {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
-         "voix": "Un MPC, c'est trois machines dans une boîte. Un sampler, qui garde des sons enregistrés appelés samples. Une boîte à rythmes, pour jouer ces sons sur seize pads. Et un séquenceur, qui rejoue en boucle ce que tu as joué. Appuie sur la molette pour continuer.",
+         "voix": "Un MPC, c'est trois machines dans une boîte. Un sampleur, qui garde des sons enregistrés appelés samples. Une boîte à rythmes, pour jouer ces sons sur seize pads. Et un séquenceur, qui rejoue en boucle ce que tu as joué. Appuie sur la molette pour continuer.",
          "termes": ["sample", "pad", "sequence"]},
         {"geste": "PUSH TO GO ON", "controle": {"type": "Etat", "quoi": "libre"},
          "voix": "Akai a lancé le premier MPC à la fin des années quatre-vingt. Les producteurs de hip-hop l'ont adopté pour découper des disques et rejouer les morceaux sur les pads. Aujourd'hui, on en trouve dans presque tous les styles. Appuie sur la molette pour continuer."},

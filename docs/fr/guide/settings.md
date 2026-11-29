@@ -129,7 +129,7 @@ de jouer, et Full le montre à nouveau.
 
 En Basic, ces fonctions marchent toujours avec leurs propres touches : tous
 les types de pistes, les cartes **TRIG** et **EUCLID** de Step Edit, le gel
-(**SAMPLE RECORD** sur une piste de plug-in), l'auto sampler, les stems d'un
+(**SAMPLE RECORD** sur une piste de plug-in), l'auto-sampleur, les stems d'un
 sample (**SHIFT** + **B3** sur **TRIM**), les stems et l'export MPC sur
 Song, les chaînes d'effets des bus.
 
@@ -169,7 +169,7 @@ sur **Push** ou **B3 KEEP** pour le garder, ou sur **B1 BACK** pour revenir
 à celui que tu avais.
 
 Palettes : NIGHT (par défaut), DAY, CONTRAST, SUNSET, OCEAN, NEON, CANDY,
-LO-FI et LCD. LCD imite l'écran LCD rétroéclairé d'un vieux sampler : lettres
+LO-FI et LCD. LCD imite l'écran LCD rétroéclairé d'un vieux sampleur : lettres
 sombres sur fond gris-vert, sans couleur, toujours avec la police Melodee
 Pixel. Chaque piste garde sa famille de couleur dans toutes les palettes :
 la piste 1 est donc toujours corail ; sur DAY et CANDY, les couleurs sont

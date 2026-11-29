@@ -355,7 +355,7 @@ Quand Perfect'OS redémarre, il rouvre le projet que tu avais ouvert.
   et verrouillage de paramètres (parameter locks).
 - [Song](guide/song.md) : arranger tes patterns en morceau et exporter un
   mixdown (le morceau en un seul fichier audio) ou un projet MPC 3.
-- [Pistes keygroup](guide/instrument-and-midi-tracks.md) et l'auto sampler,
+- [Pistes keygroup](guide/instrument-and-midi-tracks.md) et l'auto-sampleur,
   qui échantillonne un plug-in ou un instrument externe.
 - [Pistes audio](guide/audio-tracks.md) : enregistrer l'entrée dans un
   pattern.
