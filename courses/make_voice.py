@@ -95,7 +95,7 @@ def check(paths):
     return errors
 
 
-def speak(path, model, piper):
+def speak(path, model, piper, speaker=None):
     course = json.loads(Path(path).read_text(encoding="utf-8"))
     out = ROOT / "build/voice" / Path(path).parent.name / course["id"]
     out.mkdir(parents=True, exist_ok=True)
@@ -105,7 +105,7 @@ def speak(path, model, piper):
         # Piper reads its text as the system's encoding unless told: on Windows an "é" came in as "Ã©" and was
         # spoken "A tilde copyright". Force UTF-8 on its side as on ours.
         env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
-        subprocess.run([piper, "--model", model, "--output_file", str(wav)],
+        subprocess.run([piper, "--model", model, "--output_file", str(wav)] + (["--speaker", str(speaker)] if speaker is not None else []),
                        input=step["voix"].encode("utf-8"), check=True, env=env)
         print(wav.relative_to(ROOT))
 
@@ -116,6 +116,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="validate only")
     parser.add_argument("--model", help="a Piper voice (.onnx)")
     parser.add_argument("--piper", default="piper", help="the piper program")
+    parser.add_argument("--speaker", type=int, help="the speaker of a voice with several (es_ES-sharvard: 1, the woman)")
     arguments = parser.parse_args()
     errors = check(arguments.courses)
     if errors:
@@ -125,7 +126,7 @@ def main():
     if not arguments.model:
         sys.exit("--model: the Piper voice to speak with")
     for path in arguments.courses:
-        speak(path, arguments.model, arguments.piper)
+        speak(path, arguments.model, arguments.piper, arguments.speaker)
 
 
 if __name__ == "__main__":

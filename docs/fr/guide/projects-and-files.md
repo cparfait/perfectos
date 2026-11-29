@@ -303,3 +303,26 @@ fermer.
 ---
 
 Précédent : [MIDI et synchronisation](midi-and-sync.md) · [Sommaire](../GUIDE.md) · Suivant : [Réglages](settings.md)
+
+### Envoyer un kit MPC depuis la page web
+
+Dans l'onglet **Fichiers** de http://perfectos.local, ouvre le dossier où ranger
+le kit (par exemple **PerfectOS › Samples**), puis :
+
+- **Dossier de kit** : choisis le dossier du kit sur l'ordinateur. Il est
+  recréé tel quel, sous-dossiers compris (programmes `.xpm`, samples, une
+  extension MPC dézippée…).
+- ou **glisse le dossier** directement sur la liste des fichiers ;
+- ou envoie le **.zip** du kit : la page propose de le décompresser sur place
+  (Annuler l'envoie tel quel).
+
+Les fichiers cachés de macOS (`._…`, `__MACOSX`) sont laissés de côté. Sur le
+MPC, le kit apparaît ensuite dans le navigateur (Sample Select).
+
+### Mises à jour et menu de démarrage
+
+Une mise à jour (un zip de Perfect'OS posé à la racine de la carte, ou envoyé
+par la page web) s'installe là où Perfect'OS démarre : à la racine
+(`autorun/perfectos`) ou dans le dossier d'un menu de démarrage comme
+SampleBoot (`autorun/mods/…/perfectos`). Dans ce cas, les fichiers
+`autorun.sh` du menu ne sont pas touchés.

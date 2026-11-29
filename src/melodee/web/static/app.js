@@ -7,7 +7,7 @@
 // and the choice is kept in this browser.
 const LANGUAGE = document.documentElement.lang || "fr";
 const LANGUAGES = ["fr", "en", "de", "it", "es"];
-const TR = {"en": {"Non connecté": "Not connected", "Redémarrage": "Restarting", "Aucune": "None", "Pas de carte SD dans le MPC": "No SD card in the MPC", "Dépose ici ou choisis": "Drop here or choose", "Le MPC ne répond plus": "The MPC stopped answering", "Échec": "Failed", "Appuie sur INSTALL sur le MPC pour passer à ": "Press INSTALL on the MPC to update to ", "Mis à jour : ": "Updated to ", "La mise à jour a échoué": "Update failed", "Installé : ": "Installed ", "Aucun pour l'instant": "None yet", "Pas de carte SD": "No SD card", "Supprimer": "Delete", "Supprimer ": "Delete ", "Supprimé : ": "Deleted ", "Impossible d'ouvrir ce dossier": "Cannot open this folder", "Vide. Dépose des fichiers ici.": "Empty. Drop files here.", "Vide": "Empty", "Carte SD": "SD card", "Écouter": "Play", "Télécharger": "Download", "Nom du nouveau dossier": "New folder name", "Envoi…": "Sending…", "Sauvegarde du projet…": "Saving the project…", "Vérification de la mise à jour…": "Checking the update…", "Copie sur la carte…": "Copying to the card…", "Redémarrage…": "Restarting…", " sur ": " of "}, "de": {"Non connecté": "Nicht verbunden", "Redémarrage": "Neustart", "Aucune": "Keine", "Pas de carte SD dans le MPC": "Keine SD-Karte im MPC", "Dépose ici ou choisis": "Hier ablegen oder auswählen", "Le MPC ne répond plus": "Der MPC antwortet nicht mehr", "Échec": "Fehlgeschlagen", "Appuie sur INSTALL sur le MPC pour passer à ": "Drück INSTALL auf dem MPC für ", "Mis à jour : ": "Aktualisiert: ", "La mise à jour a échoué": "Aktualisierung fehlgeschlagen", "Installé : ": "Installiert: ", "Aucun pour l'instant": "Noch keine", "Pas de carte SD": "Keine SD-Karte", "Supprimer": "Löschen", "Supprimer ": "Löschen: ", "Supprimé : ": "Gelöscht: ", "Impossible d'ouvrir ce dossier": "Dieser Ordner lässt sich nicht öffnen", "Vide. Dépose des fichiers ici.": "Leer. Leg hier Dateien ab.", "Vide": "Leer", "Carte SD": "SD-Karte", "Écouter": "Anhören", "Télécharger": "Herunterladen", "Nom du nouveau dossier": "Name des neuen Ordners", "Envoi…": "Senden…", "Sauvegarde du projet…": "Projekt wird gesichert…", "Vérification de la mise à jour…": "Aktualisierung wird geprüft…", "Copie sur la carte…": "Kopieren auf die Karte…", "Redémarrage…": "Neustart…", " sur ": " von "}, "it": {"Non connecté": "Non connesso", "Redémarrage": "Riavvio", "Aucune": "Nessuna", "Pas de carte SD dans le MPC": "Nessuna scheda SD nell'MPC", "Dépose ici ou choisis": "Trascina qui o scegli", "Le MPC ne répond plus": "L'MPC non risponde più", "Échec": "Non riuscito", "Appuie sur INSTALL sur le MPC pour passer à ": "Premi INSTALL sull'MPC per passare a ", "Mis à jour : ": "Aggiornato: ", "La mise à jour a échoué": "Aggiornamento non riuscito", "Installé : ": "Installato: ", "Aucun pour l'instant": "Nessuno per ora", "Pas de carte SD": "Nessuna scheda SD", "Supprimer": "Elimina", "Supprimer ": "Elimina ", "Supprimé : ": "Eliminato: ", "Impossible d'ouvrir ce dossier": "Impossibile aprire questa cartella", "Vide. Dépose des fichiers ici.": "Vuota. Trascina qui i file.", "Vide": "Vuota", "Carte SD": "Scheda SD", "Écouter": "Ascolta", "Télécharger": "Scarica", "Nom du nouveau dossier": "Nome della nuova cartella", "Envoi…": "Invio…", "Sauvegarde du projet…": "Salvataggio del progetto…", "Vérification de la mise à jour…": "Verifica dell'aggiornamento…", "Copie sur la carte…": "Copia sulla scheda…", "Redémarrage…": "Riavvio…", " sur ": " di "}, "es": {"Non connecté": "No conectado", "Redémarrage": "Reiniciando", "Aucune": "Ninguna", "Pas de carte SD dans le MPC": "No hay tarjeta SD en el MPC", "Dépose ici ou choisis": "Suelta aquí o elige", "Le MPC ne répond plus": "El MPC ya no responde", "Échec": "Error", "Appuie sur INSTALL sur le MPC pour passer à ": "Pulsa INSTALL en el MPC para pasar a ", "Mis à jour : ": "Actualizado: ", "La mise à jour a échoué": "La actualización ha fallado", "Installé : ": "Instalado: ", "Aucun pour l'instant": "Ninguno por ahora", "Pas de carte SD": "No hay tarjeta SD", "Supprimer": "Eliminar", "Supprimer ": "Eliminar ", "Supprimé : ": "Eliminado: ", "Impossible d'ouvrir ce dossier": "No se puede abrir esta carpeta", "Vide. Dépose des fichiers ici.": "Vacía. Suelta archivos aquí.", "Vide": "Vacía", "Carte SD": "Tarjeta SD", "Écouter": "Escuchar", "Télécharger": "Descargar", "Nom du nouveau dossier": "Nombre de la carpeta nueva", "Envoi…": "Enviando…", "Sauvegarde du projet…": "Guardando el proyecto…", "Vérification de la mise à jour…": "Comprobando la actualización…", "Copie sur la carte…": "Copiando en la tarjeta…", "Redémarrage…": "Reiniciando…", " sur ": " de "}};
+const TR = {"en": {"Non connecté": "Not connected", "Redémarrage": "Restarting", "Aucune": "None", "Pas de carte SD dans le MPC": "No SD card in the MPC", "Dépose ici ou choisis": "Drop here or choose", "Le MPC ne répond plus": "The MPC stopped answering", "Échec": "Failed", "Appuie sur INSTALL sur le MPC pour passer à ": "Press INSTALL on the MPC to update to ", "Mis à jour : ": "Updated to ", "La mise à jour a échoué": "Update failed", "Installé : ": "Installed ", "Aucun pour l'instant": "None yet", "Pas de carte SD": "No SD card", "Supprimer": "Delete", "Supprimer ": "Delete ", "Supprimé : ": "Deleted ", "Impossible d'ouvrir ce dossier": "Cannot open this folder", "Vide. Dépose des fichiers ici.": "Empty. Drop files here.", "Vide": "Empty", "Carte SD": "SD card", "Écouter": "Play", "Télécharger": "Download", "Nom du nouveau dossier": "New folder name", "Envoi…": "Sending…", "Sauvegarde du projet…": "Saving the project…", "Vérification de la mise à jour…": "Checking the update…", "Copie sur la carte…": "Copying to the card…", "Redémarrage…": "Restarting…", " sur ": " of ", "Décompresser le .zip ici ? (Annuler : l'envoyer tel quel)": "Unzip the .zip here? (Cancel: send it as it is)", "envoyés": "uploaded", "Pas un .zip lisible": "Not a readable .zip", "Compression non prise en charge": "Compression not supported"}, "de": {"Non connecté": "Nicht verbunden", "Redémarrage": "Neustart", "Aucune": "Keine", "Pas de carte SD dans le MPC": "Keine SD-Karte im MPC", "Dépose ici ou choisis": "Hier ablegen oder auswählen", "Le MPC ne répond plus": "Der MPC antwortet nicht mehr", "Échec": "Fehlgeschlagen", "Appuie sur INSTALL sur le MPC pour passer à ": "Drück INSTALL auf dem MPC für ", "Mis à jour : ": "Aktualisiert: ", "La mise à jour a échoué": "Aktualisierung fehlgeschlagen", "Installé : ": "Installiert: ", "Aucun pour l'instant": "Noch keine", "Pas de carte SD": "Keine SD-Karte", "Supprimer": "Löschen", "Supprimer ": "Löschen: ", "Supprimé : ": "Gelöscht: ", "Impossible d'ouvrir ce dossier": "Dieser Ordner lässt sich nicht öffnen", "Vide. Dépose des fichiers ici.": "Leer. Leg hier Dateien ab.", "Vide": "Leer", "Carte SD": "SD-Karte", "Écouter": "Anhören", "Télécharger": "Herunterladen", "Nom du nouveau dossier": "Name des neuen Ordners", "Envoi…": "Senden…", "Sauvegarde du projet…": "Projekt wird gesichert…", "Vérification de la mise à jour…": "Aktualisierung wird geprüft…", "Copie sur la carte…": "Kopieren auf die Karte…", "Redémarrage…": "Neustart…", " sur ": " von ", "Décompresser le .zip ici ? (Annuler : l'envoyer tel quel)": "Die .zip hier entpacken? (Abbrechen: so senden, wie sie ist)", "envoyés": "hochgeladen", "Pas un .zip lisible": "Keine lesbare .zip", "Compression non prise en charge": "Komprimierung nicht unterstützt"}, "it": {"Non connecté": "Non connesso", "Redémarrage": "Riavvio", "Aucune": "Nessuna", "Pas de carte SD dans le MPC": "Nessuna scheda SD nell'MPC", "Dépose ici ou choisis": "Trascina qui o scegli", "Le MPC ne répond plus": "L'MPC non risponde più", "Échec": "Non riuscito", "Appuie sur INSTALL sur le MPC pour passer à ": "Premi INSTALL sull'MPC per passare a ", "Mis à jour : ": "Aggiornato: ", "La mise à jour a échoué": "Aggiornamento non riuscito", "Installé : ": "Installato: ", "Aucun pour l'instant": "Nessuno per ora", "Pas de carte SD": "Nessuna scheda SD", "Supprimer": "Elimina", "Supprimer ": "Elimina ", "Supprimé : ": "Eliminato: ", "Impossible d'ouvrir ce dossier": "Impossibile aprire questa cartella", "Vide. Dépose des fichiers ici.": "Vuota. Trascina qui i file.", "Vide": "Vuota", "Carte SD": "Scheda SD", "Écouter": "Ascolta", "Télécharger": "Scarica", "Nom du nouveau dossier": "Nome della nuova cartella", "Envoi…": "Invio…", "Sauvegarde du projet…": "Salvataggio del progetto…", "Vérification de la mise à jour…": "Verifica dell'aggiornamento…", "Copie sur la carte…": "Copia sulla scheda…", "Redémarrage…": "Riavvio…", " sur ": " di ", "Décompresser le .zip ici ? (Annuler : l'envoyer tel quel)": "Decomprimere lo .zip qui? (Annulla: invialo così com'è)", "envoyés": "inviati", "Pas un .zip lisible": "Non è uno .zip leggibile", "Compression non prise en charge": "Compressione non supportata"}, "es": {"Non connecté": "No conectado", "Redémarrage": "Reiniciando", "Aucune": "Ninguna", "Pas de carte SD dans le MPC": "No hay tarjeta SD en el MPC", "Dépose ici ou choisis": "Suelta aquí o elige", "Le MPC ne répond plus": "El MPC ya no responde", "Échec": "Error", "Appuie sur INSTALL sur le MPC pour passer à ": "Pulsa INSTALL en el MPC para pasar a ", "Mis à jour : ": "Actualizado: ", "La mise à jour a échoué": "La actualización ha fallado", "Installé : ": "Instalado: ", "Aucun pour l'instant": "Ninguno por ahora", "Pas de carte SD": "No hay tarjeta SD", "Supprimer": "Eliminar", "Supprimer ": "Eliminar ", "Supprimé : ": "Eliminado: ", "Impossible d'ouvrir ce dossier": "No se puede abrir esta carpeta", "Vide. Dépose des fichiers ici.": "Vacía. Suelta archivos aquí.", "Vide": "Vacía", "Carte SD": "Tarjeta SD", "Écouter": "Escuchar", "Télécharger": "Descargar", "Nom du nouveau dossier": "Nombre de la carpeta nueva", "Envoi…": "Enviando…", "Sauvegarde du projet…": "Guardando el proyecto…", "Vérification de la mise à jour…": "Comprobando la actualización…", "Copie sur la carte…": "Copiando en la tarjeta…", "Redémarrage…": "Reiniciando…", " sur ": " de ", "Décompresser le .zip ici ? (Annuler : l'envoyer tel quel)": "¿Descomprimir el .zip aquí? (Cancelar: enviarlo tal cual)", "envoyés": "enviados", "Pas un .zip lisible": "No es un .zip legible", "Compression non prise en charge": "Compresión no compatible"}};
 const tr = s => (TR[LANGUAGE] && s in TR[LANGUAGE]) ? TR[LANGUAGE][s] : s;
 // The same page in another language: French at /, the others under /<language>.
 function pageIn(language) {
@@ -407,19 +407,39 @@ const files = {
     } catch (err) { alert(err.message); }
   },
   // Files one at a time (the MPC serves one request at a time), into the folder open when they were dropped.
+  // Perfect'OS: an item may carry the folder it sits in (a kit folder sent whole, a kit .zip unpacked here):
+  // those folders are made first, under the one open.
   async upload(list) {
-    const queue = [...list].filter(f => f.size >= 0);
-    if (!queue.length || !this.writable) return;
+    let items = [...list].map(f => f.file ? f : {file: f, dir: (f.webkitRelativePath || "").split("/").slice(0, -1).join("/")});
+    items = items.filter(i => i.file.size >= 0 && !/(^|\/)(__MACOSX|\.)/.test(i.dir + "/" + i.file.name));
+    if (!items.length || !this.writable) return;
     const into = this.path;
+    // A kit .zip: unpacked here (asked first; Cancel sends the .zip as it is).
+    const zips = items.filter(i => /\.zip$/i.test(i.file.name));
+    if (zips.length && confirm(tr("Décompresser le .zip ici ? (Annuler : l'envoyer tel quel)"))) {
+      const rest = items.filter(i => !zips.includes(i));
+      for (const z of zips) {
+        try { rest.push(...await unzipItems(z.file, z.dir)); } catch (e) { alert(z.file.name + ": " + e.message); }
+      }
+      items = rest;
+    }
     sending = true;
     $("#queue").hidden = false;
+    // The folders, parents first; one already there is fine.
+    const dirs = [...new Set(items.flatMap(i => i.dir.split("/").filter(Boolean).map((_, k, a) => a.slice(0, k + 1).join("/"))))]
+      .sort((a, b) => a.split("/").length - b.split("/").length);
+    for (const d of dirs) {
+      const parent = [into, ...d.split("/").slice(0, -1)].filter(Boolean).join("/");
+      await this.post("/mkdir?path=" + encodeURIComponent(parent) + "&name=" + encodeURIComponent(d.split("/").pop())).catch(() => {});
+    }
     let done = 0, failed = [];
-    for (const file of queue) {
-      $("#queue-words").textContent = `${done + 1}${tr(" sur ")}${queue.length} · ${file.name}`;
+    for (const {file, dir} of items) {
+      const where = [into, dir].filter(Boolean).join("/");
+      $("#queue-words").textContent = `${done + 1}${tr(" sur ")}${items.length} · ${dir ? dir + "/" : ""}${file.name}`;
       $("#queue-bar").style.width = "0";
       const r = await new Promise(resolve => {
         const xhr = new XMLHttpRequest();
-        xhr.open("POST", "/upload?path=" + encodeURIComponent(into) + "&name=" + encodeURIComponent(file.name));
+        xhr.open("POST", "/upload?path=" + encodeURIComponent(where) + "&name=" + encodeURIComponent(file.name));
         xhr.setRequestHeader("X-Melodee", "1");
         xhr.setRequestHeader("Content-Type", "application/octet-stream");
         xhr.upload.onprogress = e => { if (e.lengthComputable) $("#queue-bar").style.width = (100 * e.loaded / e.total) + "%"; };
@@ -429,10 +449,10 @@ const files = {
       });
       done++;
       if (r.error) failed.push(file.name + ": " + r.error);
-      else this.fresh.add(r.name);
+      else this.fresh.add(dir ? dir.split("/")[0] : r.name);
     }
     sending = false;
-    $("#queue-words").textContent = failed.length ? failed.join(" · ") : `${done} uploaded`;
+    $("#queue-words").textContent = failed.length ? failed.join(" · ") : `${done} ${tr("envoyés")}`;
     $("#queue-bar").style.width = "100%";
     setTimeout(() => { if (!sending) $("#queue").hidden = true; }, failed.length ? 8000 : 2500);
     if (this.path === into) this.open(into);
@@ -444,15 +464,68 @@ const files = {
     $("#player").addEventListener("ended", () => { this.playing = ""; this.mark(); });
     $("#new-folder").addEventListener("click", () => this.folder());
     $("#upload-input").addEventListener("change", e => { this.upload(e.target.files); e.target.value = ""; });
+    const kit = $("#upload-folder"); // a kit folder, whole
+    if (kit) kit.addEventListener("change", e => { this.upload(e.target.files); e.target.value = ""; });
     const zone = $("#file-list");
     let depth = 0;
     zone.addEventListener("dragenter", e => { e.preventDefault(); if (this.writable && ++depth === 1) zone.classList.add("over"); });
     zone.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; zone.classList.remove("over"); } });
     zone.addEventListener("dragover", e => e.preventDefault());
-    zone.addEventListener("drop", e => { e.preventDefault(); depth = 0; zone.classList.remove("over"); this.upload(e.dataTransfer.files); });
+    zone.addEventListener("drop", async e => { // files, or whole folders (a kit) with what is in them
+      e.preventDefault(); depth = 0; zone.classList.remove("over");
+      const entries = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+      if (entries.some(x => x.isDirectory)) this.upload(await walkEntries(entries, ""));
+      else this.upload(e.dataTransfer.files);
+    });
     go();
   },
 };
+
+// Perfect'OS: a dropped folder's files, each with the folder it sits in (relative to what was dropped).
+async function walkEntries(entries, dir) {
+  const out = [];
+  for (const entry of entries) {
+    if (entry.isFile) out.push({file: await new Promise((ok, no) => entry.file(ok, no)), dir});
+    else if (entry.isDirectory) {
+      const reader = entry.createReader(), children = [];
+      for (;;) { const batch = await new Promise((ok, no) => reader.readEntries(ok, no)); if (!batch.length) break; children.push(...batch); }
+      out.push(...await walkEntries(children, dir ? dir + "/" + entry.name : entry.name));
+    }
+  }
+  return out;
+}
+
+// Perfect'OS: a kit .zip unpacked in the browser (stored or deflated entries, DecompressionStream), each file with
+// its folder. A zip whose files are not all in one folder lands in a folder named after it.
+async function unzipItems(file, dir) {
+  const buf = new Uint8Array(await file.arrayBuffer()), v = new DataView(buf.buffer);
+  let end = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) if (v.getUint32(i, true) === 0x06054b50) { end = i; break; }
+  if (end < 0) throw new Error(tr("Pas un .zip lisible"));
+  const count = v.getUint16(end + 10, true);
+  let at = v.getUint32(end + 16, true);
+  const names = new TextDecoder();
+  const found = [];
+  for (let n = 0; n < count; n++) {
+    if (v.getUint32(at, true) !== 0x02014b50) throw new Error(tr("Pas un .zip lisible"));
+    const method = v.getUint16(at + 10, true), size = v.getUint32(at + 20, true);
+    const nameLen = v.getUint16(at + 28, true), extra = v.getUint16(at + 30, true), note = v.getUint16(at + 32, true);
+    const local = v.getUint32(at + 42, true);
+    const name = names.decode(buf.subarray(at + 46, at + 46 + nameLen)).replace(/\\/g, "/");
+    at += 46 + nameLen + extra + note;
+    const parts = name.split("/").filter(x => x && x !== "." && x !== "..");
+    if (name.endsWith("/") || !parts.length || /^(__MACOSX|\.)/.test(parts[0]) || parts[parts.length - 1].startsWith(".")) continue;
+    const begin = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
+    let bytes = buf.subarray(begin, begin + size);
+    if (method === 8) bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    else if (method !== 0) throw new Error(tr("Compression non prise en charge"));
+    found.push({parts, bytes});
+  }
+  const one = found.length && found.every(f => f.parts.length > 1 && f.parts[0] === found[0].parts[0]);
+  const top = one ? "" : file.name.replace(/\.zip$/i, "");
+  return found.map(f => ({file: new File([f.bytes], f.parts[f.parts.length - 1]),
+                          dir: [dir, top, ...f.parts.slice(0, -1)].filter(Boolean).join("/")}));
+}
 
 // ---- The docs ----
 

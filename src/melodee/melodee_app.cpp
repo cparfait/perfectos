@@ -813,7 +813,23 @@ bool MelodeeApp::update_ready() {
         update_setup_tried = true;
         std::error_code error;
         auto exe = std::filesystem::read_symlink("/proc/self/exe", error);
-        if (!error) update_setup.script = (exe.parent_path() / "sd-update.sh").string();
+        if (!error) {
+            update_setup.script = (exe.parent_path() / "sd-update.sh").string();
+            // Perfect'OS's own (tools/make_release.py, perfectos-update.sh): it updates the folder Perfect'OS was
+            // started from, a boot menu's too. sd-worker.sh leaves it on the card: it goes to /run/perfectos-update
+            // with that folder's name (sd-folder) beside it, read there by the script.
+            std::ifstream in(exe.parent_path() / "sd-folder");
+            std::string sd;
+            std::error_code e;
+            if (std::getline(in, sd) && !sd.empty() && sd[0] == '/' && std::filesystem::is_regular_file(sd + "/perfectos-update.sh", e)) {
+                const std::filesystem::path here = "/run/perfectos-update";
+                std::filesystem::create_directories(here, e);
+                std::filesystem::copy_file(sd + "/perfectos-update.sh", here / "perfectos-update.sh",
+                                           std::filesystem::copy_options::overwrite_existing, e);
+                std::ofstream(here / "sd-folder", std::ios::trunc) << sd << '\n';
+                if (!e) update_setup.script = (here / "perfectos-update.sh").string();
+            }
+        }
         update_setup.package = "perfectos"; // autorun/perfectos (tools/make_release.py)
         update_setup.app = "perfectos";
         update_setup.key = "/run/melodee-release-key.pem";

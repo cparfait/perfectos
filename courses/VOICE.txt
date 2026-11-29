@@ -9,17 +9,18 @@ French (fr_FR): a synthetic voice, made with a text-to-speech service under the
 Perfect'OS author's subscription and its terms. Before: the Piper "tom" voice (AGPL-3.0, by Tjiho).
 
 English: a synthetic voice, made with a text-to-speech service under the
-Perfect'OS author's subscription and its terms, for every course but the last; "08-morceau" is still the Piper "cori" voice (en_GB,
-high quality, by Bryce Beattie, trained on public-domain LibriVox recordings) until it is redone.
+Perfect'OS author's subscription and its terms.
 
-German (de_DE): the "thorsten" voice, medium quality, from Thorsten Mueller's
-Thorsten-Voice dataset (https://github.com/thorstenMueller/Thorsten-Voice), CC0.
+German (de_DE): the "kerstin" voice, medium quality, dataset CC0
+(https://github.com/OHF-Voice/voice-datasets).
 
 Italian (it_IT): the "paola" voice, medium quality, dataset CC0
 (https://github.com/OHF-Voice/voice-datasets).
 
-Spanish (es_ES): the "davefx" voice, medium quality, dataset CC0
-(https://github.com/OHF-Voice/voice-datasets).
+Spanish (es_ES): the "sharvard" voice, medium quality, its woman speaker (F), trained on the
+Sharvard corpus by Aubanel, Garcia Lecumberri, Cooke and Wolters (University of Edinburgh,
+https://datashare.ed.ac.uk/handle/10283/574), under Creative Commons Attribution 3.0
+(http://creativecommons.org/licenses/by/3.0/).
 
 All from https://huggingface.co/rhasspy/piper-voices. The release ships the
 files as Ogg Vorbis (lessons/<language>/<course>/NN.ogg).

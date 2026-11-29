@@ -87,6 +87,39 @@ def readme(version, commit):
     return text.replace("{version}", version).replace("{commit}", commit).replace("{source}", SOURCE_URL).encode()
 
 
+def perfectos_update_script():
+    """install/sd-update.sh (the base's, unchanged in base/), made to update Perfect'OS where it runs from: the card
+    folder the running app was copied from (sd-folder beside it, install/sd-worker.sh). At the card's top
+    (autorun/perfectos) it works as the base's; started by a boot menu (SampleBoot: autorun/mods/<name>/perfectos,
+    or another), it updates that folder and leaves the card's autorun.sh, .json and .check, the menu's, alone."""
+    text = (BASE / "install" / "sd-update.sh").read_text(encoding="utf-8")
+    loops = "    for name in autorun.json autorun.sh autorun.check; do\n"
+    edits = [
+        ("    TARGET=$AUTORUN/$PACKAGE\n",
+         "    TARGET=$AUTORUN/$PACKAGE\n"
+         "    # Perfect'OS: the folder it runs from (sd-folder beside this script), when a boot menu started it.\n"
+         "    LOADER=\n"
+         "    FROM=$(cat \"$(dirname \"$0\")/sd-folder\" 2>/dev/null || true)\n"
+         "    case \"$FROM\" in\n"
+         "        \"$CARD\"/autorun/*/*) [ \"$FROM\" = \"$TARGET\" ] || { TARGET=$FROM; LOADER=1; } ;;\n"
+         "    esac\n"),
+        ("    if [ -f \"$AUTORUN/autorun.sh\" ] && ! grep -qF",
+         "    if [ -z \"$LOADER\" ] && [ -f \"$AUTORUN/autorun.sh\" ] && ! grep -qF"),
+        (loops + "        [ ! -f \"$AUTORUN/$name\" ] || cp",
+         "    [ -n \"$LOADER\" ] ||" + loops[3:] + "        [ ! -f \"$AUTORUN/$name\" ] || cp"),
+        (loops + "        { cp \"$WORK/zip/autorun/$name\"",
+         "    [ -n \"$LOADER\" ] ||" + loops[3:] + "        { cp \"$WORK/zip/autorun/$name\""),
+        (loops + "        if [ -f \"$WORK/old-$name\" ]; then",
+         "    [ -n \"$LOADER\" ] ||" + loops[3:] + "        if [ -f \"$WORK/old-$name\" ]; then"),
+    ]
+    for old, new in edits:
+        if text.count(old) != 1:
+            raise RuntimeError(f"install/sd-update.sh changed: {old.strip()[:60]!r} found {text.count(old)} times")
+        text = text.replace(old, new)
+    first, rest = text.split("\n", 1)  # the #! line stays first
+    return first + "\n# Perfect'OS: made by tools/make_release.py from sample-base's install/sd-update.sh (see there).\n" + rest
+
+
 def collect(binary, version, commit, stems=ROOT / "build/stems"):
     """Every file of the zip, as {path in zip: bytes}. `stems`: the stem separator as tools/stems/build.py leaves it."""
     device = base_device()
@@ -99,6 +132,7 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     for name in device.SD_FILES[1:]:
         files[f"{PACKAGE}/{name}"] = (BASE / "install" / name).read_bytes()
     files[f"{PACKAGE}/SHA256SUMS"] = sums(files, PACKAGE + "/").encode()
+    files[f"{PACKAGE}/perfectos-update.sh"] = perfectos_update_script().encode() # updates where it runs from; in RELEASE.sha256, not SHA256SUMS (what sd-worker copies)
     files[f"{PACKAGE}/app"] = b"perfectos\n" # sd-worker.sh starts sample-base --app perfectos (src/main.cpp)
     files[f"{PACKAGE}/VERSION"] = f"{version} {commit}\n".encode()
     script, manifest = autorun_script(version), autorun_manifest()

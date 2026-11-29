@@ -243,7 +243,8 @@ ENGLISH_WORDS = [  # the device and files pages (static/*.html) are written in F
      "<li>The machine</li><li>Play and record</li><li>Sample, chop and stems</li><li>Mix and make a song</li>"),
     ("Démarrage rapide", "Quickstart"), ("Du zip à ton premier beat", "From the zip to a saved beat"), (">Manuel<", ">Manual<"),
     ("chapitres", "chapters"), ("Lecture seule", "Read-only"), ("        Dossier\n", "        Folder\n"),
-    ("        Envoyer\n", "        Upload\n"), ("Dépose ici pour envoyer", "Drop to upload here"),
+    ("        Envoyer\n", "        Upload\n"), ("Dépose ici pour envoyer", "Drop to upload here"), ("        Dossier de kit\n", "        Kit folder\n"),
+    ("Un dossier entier, ses sous-dossiers compris (un kit MPC)", "A whole folder, its subfolders too (an MPC kit)"),
 ]
 
 
