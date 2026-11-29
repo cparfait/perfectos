@@ -39,6 +39,14 @@ class MidiTests(unittest.TestCase):
             result = subprocess.run([str(binary)], capture_output=True, text=True, check=True)
             self.assertIn("gamepad ok", result.stdout)
 
+    def test_move_surface_decoded_and_its_command(self):
+        with tempfile.TemporaryDirectory() as temp:
+            binary = Path(temp) / "move_surface"
+            subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17", "-Wall", "-Wextra", "-Werror",
+                            "-I" + str(ROOT / "src"), str(ROOT / "tests/move_surface.cpp"), "-o", str(binary)], check=True)
+            result = subprocess.run([str(binary)], capture_output=True, text=True, check=True)
+            self.assertIn("move surface ok", result.stdout)
+
     def test_pad_touch_force_colours_and_pressure_trace(self):
         with tempfile.TemporaryDirectory() as temp:
             binary = Path(temp) / "pad-touch"

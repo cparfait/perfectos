@@ -55,6 +55,7 @@ std::string Controller::command(Session& session, const std::string& text) {
     if (action == "midi" && argument.empty()) return "OK {\"async_send_errors\":" + std::to_string(session.midi_send_errors.load()) + ",\"state\":" + catalog.json + '}';
     if (action == "midi-send") return midi_send_command(argument);
     if (action == "gamepad") return gamepad_command(argument);
+    if (action == "move") return move_command(argument);
 
     // Platform
     if (action == "hardware" && argument.empty()) return "OK {\"platform\":" + platform.json() + ",\"midi\":" + catalog.json +
@@ -82,7 +83,7 @@ std::string Controller::command(Session& session, const std::string& text) {
     auto reply = app.command(action, argument, hardware);
     if (!reply.empty()) return reply;
     auto names = app.command_names();
-    return "ERR use status, hardware, surface, surface-log, surface-sync, push-exit, prompt, power, jacks, led, midi, midi-send, gamepad, mixer, mixer-set, "
+    return "ERR use status, hardware, surface, surface-log, surface-sync, push-exit, prompt, power, jacks, led, midi, midi-send, gamepad, move, mixer, mixer-set, "
            "brightness, storage, storage-mount, storage-unmount, card-share, usb-output, audition, screenshot, clock, clock-in, clock-out or stock" +
            (names.empty() ? std::string() : "; app: " + names);
 }
@@ -107,6 +108,19 @@ std::string Controller::gamepad_command(const std::string& argument) {
                        "or gamepad stick left|right X Y";
     for (unsigned n = 0; n < count; ++n) if (!gamepad_requests.push(events[n])) return "ERR full gamepad queue";
     return "OK gamepad " + argument;
+}
+
+// move [press|hold|release] BUTTON | move pad N [VELOCITY] | move step N | move knob N DELTA | move wheel DELTA |
+// move volume DELTA: one of Ableton Move's controls as if by hand (surface/move_surface.h), to the app on the
+// MIDI thread, on any device (the tests drive a Move's app this way on the host).
+std::string Controller::move_command(const std::string& argument) {
+    MoveInput events[2];
+    unsigned count = move_command_events(argument, events);
+    if (!count) return "ERR use move [press|hold|release] BUTTON (wheel-push row1-row4 shift menu back capture down up undo loop copy "
+                       "left right play rec mute sample delete), move pad N [VELOCITY], move step N, move knob N DELTA, "
+                       "move wheel DELTA or move volume DELTA";
+    for (unsigned n = 0; n < count; ++n) if (!move_requests.push(events[n])) return "ERR full move queue";
+    return "OK move " + argument;
 }
 
 // usb-output [on|off]: what the computer records over USB-C. `on` restarts

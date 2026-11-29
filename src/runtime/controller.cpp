@@ -154,6 +154,12 @@ void Controller::run_midi(Session& session) {
                 asked.timestamp_ns = monotonic_ns(); ++session.synthetic_events;
                 gamepad_event(session, asked);
             }
+            midi.read_move([&](const MoveInput& event) { ++session.hardware_events; move_event(session, event); });
+            MoveInput pressed; // the `move` command's, as if by hand
+            for (unsigned n = 0; n < 32 && move_requests.pop(pressed); ++n) {
+                pressed.timestamp_ns = monotonic_ns(); ++session.synthetic_events;
+                move_event(session, pressed);
+            }
             auto now = Clock::now();
             if (now >= scan) {
                 if (midi.rescan()) app.midi_lost();
@@ -204,6 +210,12 @@ void Controller::run_midi(Session& session) {
 void Controller::gamepad_event(Session& session, const GamepadEvent& event) {
     ++session.gamepad_events;
     app.gamepad(event);
+}
+
+// MIDI thread. One of Ableton Move's controls, to the app.
+void Controller::move_event(Session& session, const MoveInput& event) {
+    ++session.move_events;
+    app.move_input(event);
 }
 
 void Controller::Output::refresh() {

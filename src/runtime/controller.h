@@ -51,6 +51,7 @@ private:
     void midi_packet(Session& session, const MidiPortInfo& port, const MidiPacket& packet, bool syncing);
     void surface_event(Session& session, MidiEvent midi, bool syncing, uint64_t timestamp_ns);
     void gamepad_event(Session& session, const GamepadEvent& event);
+    void move_event(Session& session, const MoveInput& event);
     void record_surface_packets();
     void poll_platform(Session& session);
     void follow_card(Session& session);
@@ -65,6 +66,7 @@ private:
     std::string usb_output_command(const std::string& argument);
     std::string card_share_command(Session& session, const std::string& argument);
     std::string gamepad_command(const std::string& argument);
+    std::string move_command(const std::string& argument);
 
     // App::midi_output()'s view of the MIDI thread's ports and the sync line.
     class Output : public MidiOutput {
@@ -122,5 +124,6 @@ private:
     // Service thread asks, MIDI thread acts.
     MidiQueue<32, MidiSendRequest> midi_output;
     MidiQueue<32, GamepadEvent> gamepad_requests; // `gamepad`: keys and sticks as if by hand
+    MidiQueue<32, MoveInput> move_requests;       // `move`: the Move's controls as if by hand
     std::atomic<bool> audition_requested {false}, sync_requested {false};
 };

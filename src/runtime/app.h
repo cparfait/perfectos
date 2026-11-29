@@ -8,6 +8,7 @@
 #include "runtime/session.h"
 #include "surface/controls.h"
 #include "surface/gamepad.h"
+#include "surface/move_surface.h"
 #include "surface/leds.h"
 #include "surface/midi.h"
 #include <juce_graphics/juce_graphics.h>
@@ -141,6 +142,10 @@ public:
     // a device that has one (the TrimUI Brick); never on the MPC. Every pass
     // of the MIDI loop hands over what came in, as soon as it arrives.
     virtual void gamepad(const GamepadEvent&) {}
+    // MIDI thread: one of Ableton Move's controls (surface/move_surface.h),
+    // on a device that is a Move; never on the MPC. As gamepad(): every pass
+    // of the MIDI loop hands over what came in, as soon as it arrives.
+    virtual void move_input(const MoveInput&) {}
     // MIDI thread: any packet from an external port (DIN or USB MIDI),
     // including clock and SysEx.
     virtual void midi(const MidiPortInfo&, const MidiPacket&) {}

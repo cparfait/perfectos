@@ -44,6 +44,7 @@ struct Session {
     std::atomic<uint32_t> last_input {0};          // pack_last_input(); the service thread writes the power key.
     std::atomic<unsigned> hardware_events {0}, external_events {0}, synthetic_events {0}, clocks {0};
     std::atomic<unsigned> gamepad_events {0}; // Gamepad keys and sticks (surface/gamepad.h), hardware_events too
+    std::atomic<unsigned> move_events {0};    // Ableton Move's controls (surface/move_surface.h), hardware_events too
     std::atomic<unsigned> midi_send_errors {0};
     // Any thread, the audio thread too: the MIDI thread runs a pass now,
     // App::midi_output() among it, instead of at its next wake-up, so a

@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #pragma once
 #include "surface/gamepad.h"
+#include "surface/move_surface.h"
 #include "surface/midi.h"
 #include <alsa/asoundlib.h>
 #include <array>
@@ -27,6 +28,7 @@ class HardwareMidi {
 public:
     using Receive = std::function<void(const MidiPortInfo&, const MidiPacket&)>;
     using GamepadReceive = std::function<void(const GamepadEvent&)>;
+    using MoveReceive = std::function<void(const MoveInput&)>;
     static constexpr unsigned output_packets = 64; // queued complete messages per output port
     static std::vector<MidiPortInfo> enumerate();
     HardwareMidi();
@@ -40,6 +42,11 @@ public:
     // for them as for MIDI. The MPC has none: nothing ever arrives.
     void read_gamepad(const GamepadReceive& receive);
     bool has_gamepad() const;
+    // Ableton Move's controls (surface/move_surface.h) that came in since the
+    // last call, in order, on a device that is a Move; wait() wakes for them
+    // as for MIDI. The MPC has none: nothing ever arrives.
+    void read_move(const MoveReceive& receive);
+    bool has_move() const;
     // Sleeps until an open input has bytes, wake_handle() is written or
     // `timeout_ns` passes, so input is read as it arrives rather than on the
     // next fixed tick.

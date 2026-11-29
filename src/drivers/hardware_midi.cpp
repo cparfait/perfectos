@@ -207,6 +207,10 @@ void HardwareMidi::flush() {
 void HardwareMidi::read_gamepad(const GamepadReceive&) {}
 bool HardwareMidi::has_gamepad() const { return false; }
 
+// Nor Ableton Move's controls.
+void HardwareMidi::read_move(const MoveReceive&) {}
+bool HardwareMidi::has_move() const { return false; }
+
 bool HardwareMidi::has_surface() const {
     return std::any_of(ports.begin(), ports.end(), [](const auto& p) { return p->info.surface && p->input; });
 }
