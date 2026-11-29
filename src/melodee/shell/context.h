@@ -613,6 +613,14 @@ public:
     void ask_new_project();                   // the question, with what happens to unsaved changes
     void start_new_project(bool kit = false); // its B3: saved first if it has a file, then a new one with no tracks and the track types on track 1 (B2 KIT: the factory kit on track 1, Stage)
     std::string lesson_return;                // a lesson runs (shell/lesson_jobs.h): the file of the project open before it, "" none
+    // Perfect'OS's courses (shell/lesson_jobs.cpp): stems landed so far (a State step waits for one more), the step
+    // the voice and the marks were last taken for (its lesson_at), the stems count then, the voice file asked for
+    // (empty: none) and the track it sounds on (-1: none).
+    unsigned stems_done_count = 0;
+    uint32_t lesson_seen_at = 0;
+    unsigned lesson_stems_mark = 0;
+    std::string lesson_voice;
+    int lesson_voice_track = -1;
     void load_kit_file(const std::string& path, const std::string& name, bool ask = false); // a project's kit onto the selected track, once loaded (ask: the LOAD KIT sheet first)
     void load_kit(const Project& from, const std::string& name);          // that kit onto the selected track, one undo
     std::string kit_from;                     // the file Load Kit waits for

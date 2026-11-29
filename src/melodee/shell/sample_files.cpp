@@ -502,6 +502,14 @@ void Context::browser_tick() {
     unsigned arrived = library->previews();
     if (arrived == previews_seen) return;
     previews_seen = arrived;
+    if (!lesson_voice.empty() && library->previewed() == lesson_voice) { // a course's step speaking (shell/lesson_jobs.cpp)
+        Command a {Command::Type::Audition, ui.track, 0, 0, int16_t(100)};
+        a.pad.sample = uint16_t(preview_slot); a.pad.start = 0; a.pad.end = 0;
+        a.pad.level = 100; // as the file is
+        send(a);
+        lesson_voice_track = ui.track;
+        return;
+    }
     auto files = library->files();
     if (!here || !ui.settings.preview || ui.files_cursor >= files.size() || files[ui.files_cursor].path != library->previewed()) return;
     Command a {Command::Type::Audition, ui.track, 0, 0, int16_t(ui.audition_velocity)};

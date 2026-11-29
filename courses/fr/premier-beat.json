@@ -78,8 +78,8 @@
       "id": "sauver",
       "titre": "Sauvegarder",
       "etapes": [
-        {"geste": "SAVE", "controle": {"type": "Etat", "quoi": "project_saved"},
-         "voix": "Dernière étape : sauvegarde ton projet. Ouvre la page Projet, puis appuie sur B1, Save. Ton beat est rangé sur la carte SD.",
+        {"geste": "PUSH TO FINISH", "controle": {"type": "Etat", "quoi": "libre"},
+         "voix": "Dernière étape : la sauvegarde. Une leçon tourne sur un projet d'essai qui n'est pas gardé. Dans ton propre projet, ouvre la page Projet puis appuie sur B1, Save : ton beat est rangé sur la carte SD. Appuie sur la molette pour terminer.",
          "plus": "Save As, sur la même touche, garde une copie sous un autre nom : pratique avant d'essayer quelque chose de risqué.",
          "termes": ["projet"]}
       ]

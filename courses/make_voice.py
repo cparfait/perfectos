@@ -10,7 +10,8 @@ engine's names (src/melodee/shell/lesson.h, base/src/surface/controls.h), and th
 every term a step names is in the language's glossaire.md. It needs nothing else.
 
 Without --check, each step's `voix` text is spoken by Piper into
-build/voice/<course>/<lesson>-<step>.wav (Piper's own rate, mono). The voice model
+build/voice/<course>/NN.wav, NN the step over the whole course from 01 (Piper's own
+rate, mono); the release ships them in autorun/melodee/lessons/. The voice model
 is not part of the repository; pass the .onnx of a Piper voice whose licence fits.
 """
 import argparse
@@ -22,7 +23,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TYPES = {"Wait", "Count", "Button", "Pad", "Knob", "Wheel", "Push", "Etat"}
-STATES = {"sample_loaded", "slices>=4", "stems_done", "stem_pad_hit", "project_saved", "pad_flattened"}
+STATES = {"libre", "slices>=4", "stems_done"}
 
 
 def enum_names(path, enum):
@@ -94,8 +95,9 @@ def speak(path, model, piper):
     course = json.loads(Path(path).read_text(encoding="utf-8"))
     out = ROOT / "build/voice" / course["id"]
     out.mkdir(parents=True, exist_ok=True)
-    for lesson, n, step in steps(course):
-        wav = out / f"{lesson}-{n:02d}.wav"
+    # Numbered over the whole course from 01, as the engine counts its steps (tools/lesson_courses.py).
+    for number, (_, _, step) in enumerate(steps(course), 1):
+        wav = out / f"{number:02d}.wav"
         subprocess.run([piper, "--model", model, "--output_file", str(wav)],
                        input=step["voix"].encode("utf-8"), check=True)
         print(wav.relative_to(ROOT))

@@ -27,6 +27,13 @@ enum class LessonKind : uint8_t {
     Knob,   // id: K1-K3 as 0-2, turned a little
     Wheel,  // the encoder turned
     Push,   // the encoder pushed and let go
+    State,  // id: a LessonState. Every control acts (the lesson lets you play); the step ends as its state says
+};
+// What a State step waits for (Perfect'OS's courses, shell/lesson_courses.h).
+enum class LessonState : uint8_t {
+    Free,   // play freely; the encoder pushed ends the step
+    Slices, // Chop holds 4 slices or more
+    Stems,  // Stems has put its four pads (Context::stems_done_count moved)
 };
 struct LessonStep {
     const char* words;  // the header's: two or three
@@ -44,7 +51,13 @@ struct Lesson {
     uint8_t count;
 };
 
-constexpr unsigned lesson_count = 4;
+} // namespace melodee
+#include "melodee/shell/lesson_courses.h" // Perfect'OS's courses, after Melodee's four lessons
+namespace melodee {
+
+constexpr unsigned lesson_builtin = 4;                         // Melodee's own, the first on LEARN
+constexpr unsigned lesson_count = lesson_builtin + course_count;
+static_assert(lesson_count <= 8, "Settings::lessons_done keeps a bit a lesson");
 constexpr uint8_t lesson_knob_travel = 10;    // a knob's step is done once it has moved this far (of 127)
 constexpr uint32_t lesson_wait_ms = 15000;    // the kit not there by then: the lesson ends
 constexpr uint32_t lesson_done_ms = 1500;     // DONE stays this long before the project opens again
@@ -99,13 +112,19 @@ inline const Lesson& lesson_at(unsigned n) {
         {"TURN K1", K::Knob, 0},
         {"TAP PAD 1", K::Pad, 0},
     };
-    static const Lesson lessons[lesson_count] {
+    static const Lesson lessons[lesson_builtin] {
         {"First beat", 2, beat, uint8_t(sizeof(beat) / sizeof(beat[0]))},
         {"Sequences", 2, sequences, uint8_t(sizeof(sequences) / sizeof(sequences[0]))},
         {"Mix a track", 2, mix, uint8_t(sizeof(mix) / sizeof(mix[0]))},
         {"Shape a pad", 2, shape, uint8_t(sizeof(shape) / sizeof(shape[0]))},
     };
-    return lessons[n % lesson_count];
+    n %= lesson_count;
+    return n < lesson_builtin ? lessons[n] : course_at(n - lesson_builtin);
+}
+// A course (not one of Melodee's four): its folder of voice files, else nullptr.
+inline const char* lesson_voice_folder(unsigned n) {
+    n %= lesson_count;
+    return n < lesson_builtin ? nullptr : course_id(n - lesson_builtin);
 }
 
 // The step in hand; nullptr when no lesson runs or its last step is done (DONE shows, then it ends).
@@ -125,23 +144,33 @@ inline bool lesson_takes_button(const UiState& ui, SurfaceButton button) {
     if (ui.menu) return button == SurfaceButton::TopLeft;
     const LessonStep* s = lesson_step(ui);
     if (!s) return false;
+    if (s->kind == LessonKind::State) return true; // a course's step that lets you play
     if (s->with >= 0 && int(button) == int(s->with)) return true;
     return s->kind == LessonKind::Button && unsigned(button) == s->id && lesson_held(ui, *s);
 }
+// A State step: every control acts until its state holds (lesson_jobs.cpp) or, Free, the encoder is pushed.
+inline bool lesson_free(const UiState& ui) {
+    const LessonStep* s = lesson_step(ui);
+    return !ui.menu && s && s->kind == LessonKind::State;
+}
 inline bool lesson_takes_pad(const UiState& ui, unsigned pad) {
     if (ui.menu) return pad % 16 == 15;
+    if (lesson_free(ui)) return true;
     const LessonStep* s = lesson_step(ui);
     return s && s->kind == LessonKind::Pad && s->id == pad % 16 && lesson_held(ui, *s);
 }
 inline bool lesson_takes_knob(const UiState& ui, unsigned knob) {
+    if (lesson_free(ui)) return true;
     const LessonStep* s = lesson_step(ui);
     return !ui.menu && s && s->kind == LessonKind::Knob && s->id == knob % 3;
 }
 inline bool lesson_takes_wheel(const UiState& ui) {
+    if (lesson_free(ui)) return true;
     const LessonStep* s = lesson_step(ui);
     return !ui.menu && s && s->kind == LessonKind::Wheel;
 }
 inline bool lesson_takes_push(const UiState& ui) {
+    if (lesson_free(ui)) return true;
     const LessonStep* s = lesson_step(ui);
     return !ui.menu && s && s->kind == LessonKind::Push;
 }
@@ -166,15 +195,22 @@ inline void lesson_page(UiState& ui, uint32_t now) {
     const LessonStep* s = lesson_step(ui);
     if (s && s->page != PageId::Count && ui.page == s->page && !ui.menu) lesson_next(ui, now);
 }
-inline void lesson_pad(UiState& ui, unsigned pad, uint32_t now) { if (lesson_takes_pad(ui, pad) && !ui.menu) lesson_next(ui, now); }
+// A State step lets the controls act without ending it: only its own control kind moves a step on.
+inline void lesson_pad(UiState& ui, unsigned pad, uint32_t now) {
+    if (!lesson_free(ui) && lesson_takes_pad(ui, pad) && !ui.menu) lesson_next(ui, now);
+}
 inline void lesson_knob(UiState& ui, unsigned knob, int position, uint32_t now) {
-    if (!lesson_takes_knob(ui, knob)) return;
+    if (lesson_free(ui) || !lesson_takes_knob(ui, knob)) return;
     if (ui.lesson_pot < 0) { ui.lesson_pot = int16_t(position); return; }
     int moved = position - ui.lesson_pot;
     if ((moved < 0 ? -moved : moved) >= int(lesson_knob_travel)) lesson_next(ui, now);
 }
-inline void lesson_wheel(UiState& ui, uint32_t now) { if (lesson_takes_wheel(ui)) lesson_next(ui, now); }
-inline void lesson_push(UiState& ui, uint32_t now) { if (lesson_takes_push(ui)) lesson_next(ui, now); }
+inline void lesson_wheel(UiState& ui, uint32_t now) { if (!lesson_free(ui) && lesson_takes_wheel(ui)) lesson_next(ui, now); }
+inline void lesson_push(UiState& ui, uint32_t now) {
+    const LessonStep* s = lesson_step(ui);
+    const bool free_ends = s && s->kind == LessonKind::State && s->id == uint8_t(LessonState::Free);
+    if (!ui.menu && (free_ends || (!lesson_free(ui) && lesson_takes_push(ui)))) lesson_next(ui, now);
+}
 
 // The lights: whether a button or a pad is the one that blinks (the step's, and the button held with it).
 inline bool lesson_lights_button(const UiState& ui, SurfaceButton button) {

@@ -7,13 +7,54 @@
 #include "melodee/shell/menu.h"
 #include "melodee/shell/project_kits.h"
 #include "melodee/shell/project_store.h"
+#include "melodee/shell/sample_library.h"
+#include "melodee/shell/stems_find.h"
 #include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <memory>
 #include <string>
 
 namespace melodee {
 namespace {
+
+// Perfect'OS's courses speak each step: autorun/melodee/lessons/<course>/<step>.wav beside the app's folder on the
+// card (courses/make_voice.py makes them), or under $PERFECTOS_LESSONS. Empty: no voice.
+const std::string& voice_root() {
+    static const std::string root = [] {
+        if (const char* forced = std::getenv("PERFECTOS_LESSONS"); forced && *forced) return std::string(forced);
+        std::error_code error;
+        const auto exe = std::filesystem::read_symlink("/proc/self/exe", error);
+        const std::string sd = error ? std::string() : release_sd_folder(exe.parent_path());
+        return sd.empty() ? std::string() : sd + "/lessons";
+    }();
+    return root;
+}
+
+void voice_stop(Context& c) {
+    if (c.lesson_voice_track >= 0) {
+        Command stop {Command::Type::Audition, uint8_t(c.lesson_voice_track)};
+        stop.pad.sample = no_sample;
+        c.send(stop);
+        c.lesson_voice_track = -1;
+    }
+    if (!c.lesson_voice.empty() && c.library) c.library->preview("");
+    c.lesson_voice.clear();
+}
+
+// The step in hand's voice, read as the browser's preview is; Context::browser_tick plays it once it is read.
+void voice_play(Context& c) {
+    voice_stop(c);
+    const char* folder = c.ui.lesson ? lesson_voice_folder(c.ui.lesson - 1u) : nullptr;
+    if (!folder || voice_root().empty() || !c.library || !lesson_step(c.ui)) return;
+    char name[8];
+    std::snprintf(name, sizeof(name), "%02u.wav", unsigned(c.ui.lesson_step) + 1u);
+    const std::string path = voice_root() + "/" + folder + "/" + name;
+    std::error_code error;
+    if (!std::filesystem::is_regular_file(path, error)) return;
+    c.lesson_voice = path;
+    c.library->preview(path);
+}
 
 // What a lesson's project holds before its first step: for Sequences, two sequences of track 1 to switch between.
 void lesson_patterns(unsigned lesson, PatternBank& bank) {
@@ -63,6 +104,7 @@ void lesson_leave(Context& c, bool done) {
     auto& ui = c.ui;
     if (!ui.lesson) return;
     const unsigned lesson = (ui.lesson - 1u) % lesson_count;
+    voice_stop(c);
     ui.lesson = 0; ui.lesson_step = 0; ui.lesson_with = -1;
     ui.menu = menu_closed;
     if (done) {
@@ -86,8 +128,19 @@ void lesson_tick(Context& c, uint32_t now) {
         if (now - ui.lesson_at >= lesson_done_ms) lesson_leave(c, true);
         return;
     }
+    if (c.lesson_seen_at != ui.lesson_at) { // a new step: its voice, and where the results it waits for stand now
+        c.lesson_seen_at = ui.lesson_at;
+        c.lesson_stems_mark = c.stems_done_count;
+        voice_play(c);
+    }
     lesson_page(ui, now); // a step that opens a page: done once it is open
     const LessonStep* s = lesson_step(ui);
+    if (s && s->kind == LessonKind::State) { // a course's step: play on until its result holds (Free: until Push)
+        const auto state = LessonState(s->id);
+        if ((state == LessonState::Slices && ui.slices.count >= 4)
+            || (state == LessonState::Stems && c.stems_done_count != c.lesson_stems_mark)) lesson_next(ui, now);
+        return;
+    }
     if (s && s->kind == LessonKind::Count) { // the take has begun: playing, the count-in over (or off)
         if (now - ui.lesson_at >= lesson_count_ms && c.host.playing() && !c.host.count_in()) lesson_next(ui, now);
         return;

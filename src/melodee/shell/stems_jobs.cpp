@@ -225,6 +225,7 @@ void Context::stems_landed() {
     notice(edit.what);
     edits.push(std::move(edit));
     dirty = true;
+    ++stems_done_count; // a course's step waiting for the stems (shell/lesson_jobs.cpp)
 }
 
 } // namespace melodee

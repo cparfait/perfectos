@@ -1630,6 +1630,22 @@ void button_remap() {
         lesson_knob(u, 0, 60, 1200); lesson_knob(u, 0, 64, 1200); CHECK(u.lesson_step == 2); // a nudge is not a turn
         lesson_knob(u, 0, 60 + lesson_knob_travel, 1300); CHECK(u.lesson_step == 3 && lesson_takes_pad(u, 1) && lesson_knob_card(u) == -1);
         u.lesson_step = 5; CHECK(lesson_soft_key(u) == 0 && lesson_knob_card(u) == -1); // PRESS B1: back from the effects
+        // Perfect'OS's courses (shell/lesson_courses.h), after the four: a State step lets every control act and ends
+        // only as its state says (Free: Push). Only a course has a voice folder.
+        {
+            UiState uc; uc.page = PageId::Stage; uc.lesson = uint8_t(lesson_builtin + 1);
+            const Lesson& course = lesson_at(lesson_builtin);
+            unsigned k = 0;
+            while (k < course.count && course.steps[k].kind != LessonKind::State) ++k;
+            CHECK(k < course.count && lesson_voice_folder(lesson_builtin) && !lesson_voice_folder(0));
+            uc.lesson_step = uint8_t(k);
+            CHECK(lesson_free(uc) && lesson_takes_pad(uc, 7) && lesson_takes_button(uc, B::Play) && lesson_takes_knob(uc, 2)
+                  && lesson_takes_wheel(uc) && lesson_takes_push(uc));
+            lesson_pad(uc, 7, 2000); lesson_knob(uc, 2, 0, 2000); lesson_knob(uc, 2, 127, 2000); lesson_wheel(uc, 2000);
+            lesson_button(uc, B::Play, true, 2000);
+            CHECK(uc.lesson_step == k); // playing does not end it
+            lesson_push(uc, 2100); CHECK(uc.lesson_step == k + 1); // premier-beat's is Free: Push ends it
+        }
         // The settings keep the lessons done; a lesson shows Basic's pages.
         Settings done; done.lessons_done = 5;
         Settings read_back; read_back.read(done.text()); CHECK(read_back.lessons_done == 5);

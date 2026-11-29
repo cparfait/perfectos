@@ -141,6 +141,10 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
                     numbers.group(1) if numbers else "0.0.0"], cwd=drawn, check=True, stdout=subprocess.DEVNULL)
     for name in ("sampleboot.png", "sampleboot.txt"):
         files[f"autorun/{name}"] = (drawn / name).read_bytes()
+    # The courses' voice (courses/make_voice.py), where shell/lesson_jobs.cpp looks for it. None made: silent lessons.
+    voice = ROOT / "build/voice"
+    for wav in sorted(voice.glob("*/*.wav")) if voice.is_dir() else []:
+        files[f"{PACKAGE}/lessons/{wav.parent.name}/{wav.name}"] = wav.read_bytes()
     assert all(name.startswith("autorun/") or name == TOP for name in files), "the zip is the autorun folder and its top autorun.sh"
     return files
 

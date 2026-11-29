@@ -39,18 +39,25 @@ entry it relies on in `termes`, so every lesson explains a word the same way.
 | `Knob` | `id`: 0-2 for K1-K3, `avec` | turned a little |
 | `Wheel` | | the encoder turned |
 | `Push` | | the encoder pushed |
-| `Etat` | `quoi`: a state the engine can read (`slices>=4`, `stems_done`, `sample_loaded`) | the state holds |
+| `Etat` | `quoi`: `libre` (play freely, ends on Push), `slices>=4` (Chop has 4 slices or more), `stems_done` (Stems has put its four pads) | every control acts; the step ends as said |
 
 `Etat` is new: Melodee's lessons only wait for a control. Chop and Stems need a
-step that waits for a result. It is planned for the engine change that loads these
-files (next step of the roadmap); until then these files are the content, not yet
-read by the device.
+step that waits for a result (`LessonKind::State`, shell/lesson.h).
+
+## On the device
+
+`python3 tools/lesson_courses.py` turns these files into
+`src/melodee/shell/lesson_courses.h`: each course is one lesson on LEARN, after
+Melodee's four, its lessons' steps one after the other on one project (a sample
+loaded early is still there to chop and separate). Run it after changing a course.
 
 ## The voice
 
 `python make_voice.py fr/premier-beat.json --model fr_FR-<voice>.onnx` writes one
-WAV per step into `build/voice/<lesson>/<step>.wav` (22.05 kHz mono, as Piper
-makes them), with Piper (https://github.com/rhasspy/piper or its successor
-piper1-gpl). The voice model is not in the repository: pick one, check its
-licence (each Piper voice has its own, from the dataset it was trained on),
-and pass its path. The WAVs go on the card beside the lessons.
+WAV per step into `build/voice/<course>/NN.wav`, NN the step counted over the whole
+course from 01 (22.05 kHz mono, as Piper makes them), with Piper
+(https://github.com/rhasspy/piper or its successor piper1-gpl). The voice model is
+not in the repository: pick one, check its licence (each Piper voice has its own,
+from the dataset it was trained on), and pass its path. `./release.sh` ships what is
+in `build/voice/` as `autorun/melodee/lessons/<course>/NN.wav`; a step without its
+file is silent. On a host, `$PERFECTOS_LESSONS` names the folder instead.
