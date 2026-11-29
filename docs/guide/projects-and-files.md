@@ -58,7 +58,7 @@ In the list:
 
 - Turn the encoder to move. **K1** jumps, **K2** sorts.
 - Push the encoder or press **B3** to open a folder. **B1** goes back.
-  At the top of `Melodee/Projects`, **B1** goes up to the card's own folders,
+  At the top of `PerfectOS/Projects`, **B1** goes up to the card's own folders,
   so a project or kit anywhere on the card can be loaded. At the card's top,
   **B1** closes the list.
 - **B2** switches between the card and the MPC's internal drive
@@ -138,8 +138,8 @@ not changed. **SAVE AS** on the Project page makes a Melodee project
 
 A project plays its samples from where they are on the card. It keeps no
 copies. To move to a new card, copy the folders from the old card to the new
-one with the same names, for example `Melodee/Projects`, `Melodee/Samples`
-and `Melodee/Plugins`. Projects and bank files then find their samples and
+one with the same names, for example `PerfectOS/Projects`, `PerfectOS/Samples`
+and `PerfectOS/Plugins`. Projects and bank files then find their samples and
 plug-ins at the same place on the new card.
 
 ## SD card access
@@ -164,7 +164,7 @@ as a network drive. Melodee keeps working and keeps the card.
 1. Connect the MPC to the computer with a USB-C cable.
 2. On a Mac, choose **Melodee** under **Network** in the Finder sidebar,
    or choose **Go** > **Connect to Server** and enter
-   **smb://melodee.local**. On Windows, open `\\192.168.155.1` in File
+   **smb://perfectos.local**. On Windows, open `\\192.168.155.1` in File
    Explorer.
 3. Connect as **Guest**, or enter any name with an empty password.
 4. Open **SD Card**. Copy your files.
@@ -186,35 +186,35 @@ again and Melodee asks whether to eject anyway.
 | Folder | Contents |
 | --- | --- |
 | `autorun/` | Melodee itself. Do not change it. |
-| `Melodee/Samples/` | Your samples. Melodee writes `Recorded/`, `Edits/`, `Banks/`, `Looper/`, `Expansions/`, `Keygroups/` (auto sampled programs) and `Stems/` (a sample's stems) here. |
-| `Melodee/Projects/` | Projects (`.mldp`), and each project's `Loops`, `Prints` and `Audio` folders |
-| `Melodee/Mixdowns/` | Song mixdowns |
-| `Melodee/Stems/` | A song's stems |
-| `Melodee/MIDI/` | Exported MIDI files |
-| `Melodee/MPC 3/` | MPC 3 projects exported from Song |
-| `Melodee/Ableton/` | Ableton Live Sets exported from Song, a folder each |
-| `Melodee/Progressions/` | Chord progressions you make |
-| `Melodee/Sounds/` | Sounds you save |
-| `Melodee/Cache/` | Decoded instrument samples, and long MP3, FLAC, Ogg and AIFF samples as WAV. Safe to delete: Melodee makes them again. |
-| `Melodee/Plugins/` | VST3, LV2, CLAP and VST2 plug-ins |
-| `Melodee/Plugin Data/` | Plug-in settings and presets |
-| `Melodee/Crashes/` | Crash reports, one file a crash (see [Troubleshooting](exit-and-troubleshooting.md#troubleshooting)) |
-| `Melodee/SysEx/` | `.syx` files for MIDI tracks |
-| `Melodee/settings` | Melodee's settings |
+| `PerfectOS/Samples/` | Your samples. Melodee writes `Recorded/`, `Edits/`, `Banks/`, `Looper/`, `Expansions/`, `Keygroups/` (auto sampled programs) and `Stems/` (a sample's stems) here. |
+| `PerfectOS/Projects/` | Projects (`.mldp`), and each project's `Loops`, `Prints` and `Audio` folders |
+| `PerfectOS/Mixdowns/` | Song mixdowns |
+| `PerfectOS/Stems/` | A song's stems |
+| `PerfectOS/MIDI/` | Exported MIDI files |
+| `PerfectOS/MPC 3/` | MPC 3 projects exported from Song |
+| `PerfectOS/Ableton/` | Ableton Live Sets exported from Song, a folder each |
+| `PerfectOS/Progressions/` | Chord progressions you make |
+| `PerfectOS/Sounds/` | Sounds you save |
+| `PerfectOS/Cache/` | Decoded instrument samples, and long MP3, FLAC, Ogg and AIFF samples as WAV. Safe to delete: Melodee makes them again. |
+| `PerfectOS/Plugins/` | VST3, LV2, CLAP and VST2 plug-ins |
+| `PerfectOS/Plugin Data/` | Plug-in settings and presets |
+| `PerfectOS/Crashes/` | Crash reports, one file a crash (see [Troubleshooting](exit-and-troubleshooting.md#troubleshooting)) |
+| `PerfectOS/SysEx/` | `.syx` files for MIDI tracks |
+| `PerfectOS/settings` | Melodee's settings |
 
 Melodee makes no other folders at the top of the card. `Samples/` and
 `SysEx/` there, where older versions kept them, are still read. Move what
-is in `Samples/` into `Melodee/Samples`, and projects find their samples in
+is in `Samples/` into `PerfectOS/Samples`, and projects find their samples in
 the new place.
 
 ## The web page
 
 While Melodee runs, connect the MPC to a computer with USB-C and open
-**http://melodee.local** (or **http://192.168.155.1**) in a browser. It has
+**http://perfectos.local** (or **http://192.168.155.1**) in a browser. It has
 four tabs:
 
 - **Device**: the version running, the card's free space and the plug-ins
-  in `Melodee/Plugins`. Drop a Melodee release zip on **Update** and press
+  in `PerfectOS/Plugins`. Drop a Melodee release zip on **Update** and press
   **Send** (see [Update Melodee](#update-melodee)), or a plug-in's
   `-mpc-sample.zip` on **Plug-ins** and press **Install** (see
   [What runs](plug-ins.md#what-runs)).
@@ -235,7 +235,7 @@ Melodee stops, the MPC's own web page comes back.
    Do not unzip it.
 2. Copy the zip to the top level of the card, with **SD card access** or
    a card reader. Or send it from a browser: with the MPC connected to the
-   computer by USB-C, open **http://melodee.local** (or **http://192.168.155.1**), choose the zip
+   computer by USB-C, open **http://perfectos.local** (or **http://192.168.155.1**), choose the zip
    under **Update** and press **Send**.
 3. When playback is stopped, Melodee asks **Update to <version>?**. Press
    **B3** (**INSTALL**). To keep this version for now, press **B1**
@@ -251,7 +251,7 @@ Melodee only offers official releases. A zip that was changed, or that
 did not come from Melodee's releases page, is ignored. If the update fails
 (for example, the card is full), the screen shows the reason and nothing is
 changed. Press **B1** to close it. The previous version stays on the card
-in `autorun/melodee.prev`.
+in `autorun/perfectos.prev`.
 
 Melodee 0.1.0 cannot update this way. To move from 0.1.0, install the new
 version by hand, as in [Install](../../README.md#install).

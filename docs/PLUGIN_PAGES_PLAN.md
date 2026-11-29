@@ -4,7 +4,7 @@ Status: all picks made 2026-11-22: 1 a, 2 (own pages, then groups), 3 c, 4 a (en
 of this file). Steps 1-4 built 2026-11-22 (step 4: skins, example in docs/examples/plugin-skin) (step 2: a page shows several pictures'
 parts, so it keeps them all and draws the one its row in hand turns most of; step 3: the
 format reference is docs/PLUGIN_PAGES.md). Kerem then asked for the plug-in's own GUI
-window in a browser at melodee.local: a plan of its own, parked on keep/plugin-windows.
+window in a browser at perfectos.local: a plan of its own, parked on keep/plugin-windows.
 Mockups: https://claude.ai/artifact/TCsNHN1KRY76cWyhUEMyYR; files in
 build/plugin-pages-mock: sheet-s1.png (level 0), sheet-s6.png (skins),
 sheet-s2.png, sheet-s3.png, sheet-s7.png, sheet-s8.png (picks 1-4), sheet-s9.png
@@ -44,7 +44,7 @@ three on K1-K3) and at most one **picture** drawn above the cards.
 
 Pages come from the first source that has them:
 
-1. A page file in the card's `Melodee/Plugin Pages/` (the user's or the
+1. A page file in the card's `PerfectOS/Plugin Pages/` (the user's or the
    community's; any file name, matched by the IDs inside).
 2. A page file in the plug-in's package (the maker's).
 3. A page file in Melodee's own library (built into the binary).
@@ -139,7 +139,7 @@ pages. Example:
 - Unknown keys and picture kinds are skipped; a parameter that does not
   resolve is dropped from its page. A file that does not parse, matches no
   loaded parameter, or has a version above 1 is skipped for the next source.
-  The reason goes to `Melodee/Plugin Pages/problems.txt` (one line per file,
+  The reason goes to `PerfectOS/Plugin Pages/problems.txt` (one line per file,
   rewritten at each load).
 
 Where a maker puts it:
@@ -264,7 +264,7 @@ Each step builds, passes the host tests and runs on the MPC before the next.
 - docs/PLUGIN_PAGES.md: the skin section, with a filmstrip how-to.
 
 **Later.** The web page's Plug-ins tab lists each loaded plug-in's page source
-and problems, and takes a page file upload into `Melodee/Plugin Pages/`.
+and problems, and takes a page file upload into `PerfectOS/Plugin Pages/`.
 Level 2: docs/PLUGIN_SCREENS_PLAN.md.
 
 ## PR 34

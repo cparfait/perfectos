@@ -166,8 +166,8 @@ Press **B1** (**EXPORT**):
 
 ![Export](../images/screens/songexport.png)
 
-Exports go to `Melodee/Mixdowns`, `Melodee/Stems/<name>/` and
-`Melodee/MIDI` on the card. A `.mid` file in the browser loads its notes
+Exports go to `PerfectOS/Mixdowns`, `PerfectOS/Stems/<name>/` and
+`PerfectOS/MIDI` on the card. A `.mid` file in the browser loads its notes
 onto the selected track's pattern.
 
 ### Stems of kit pads
@@ -190,7 +190,7 @@ is pad A01 of track 3, named after its sample.
 
 ### MPC 3 project
 
-**MPC 3** writes `Melodee/MPC 3/<name>.xpj` and its `<name>_[ProjectData]`
+**MPC 3** writes `PerfectOS/MPC 3/<name>.xpj` and its `<name>_[ProjectData]`
 folder with the samples. MPC One, Live, Key, X and the MPC 3 software open it.
 
 - Each kit track becomes a drum track. Its pads keep their samples, layers,
@@ -217,7 +217,7 @@ folder with the samples. MPC One, Live, Key, X and the MPC 3 software open it.
 
 ### Ableton Live Set
 
-**LIVE SET** writes `Melodee/Ableton/<name> Project/` with `<name>.als` in
+**LIVE SET** writes `PerfectOS/Ableton/<name> Project/` with `<name>.als` in
 it and a copy of every sample in `Samples/Imported/`. Copy the whole folder
 to a computer and open the `.als` in Ableton Live 12.1 or later.
 

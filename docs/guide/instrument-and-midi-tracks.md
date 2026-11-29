@@ -146,7 +146,7 @@ their octave. While it samples, the marks over the keys light as each note is
 done, and the note being recorded is drawn as it plays: the held part, then
 the release. **B1 CANCEL** stops it and deletes what was made.
 
-When it is done, the program is in **Melodee/Samples/Keygroups/<name>/**:
+When it is done, the program is in **PerfectOS/Samples/Keygroups/<name>/**:
 
 - **<name>.xty**: the track file for MPC 3. Melodee's browser shows this
   one.
@@ -318,9 +318,9 @@ with no chord is dark.
 Melodee looks for progressions in these folders on the SD card, and in their
 subfolders up to four deep (for example a folder for each genre):
 
-- `Melodee/Progressions` (your own progressions)
+- `PerfectOS/Progressions` (your own progressions)
 - `Progressions`
-- `Melodee/Samples/Expansions` (in each expansion's folders)
+- `PerfectOS/Samples/Expansions` (in each expansion's folders)
 
 ### Make your own chords
 
@@ -331,10 +331,10 @@ subfolders up to four deep (for example a folder for each genre):
 
 ![Store a chord](../images/screens/keysprogstore.png)
 
-Melodee saves the progression to `Melodee/Progressions` on the SD card. A
+Melodee saves the progression to `PerfectOS/Progressions` on the SD card. A
 new progression is named Mine 1, Mine 2 and so on. When you add a chord to a
 progression from another folder, Melodee saves the changed copy in
-`Melodee/Progressions` and does not change the original file.
+`PerfectOS/Progressions` and does not change the original file.
 
 The project keeps the progression of each track, its key and its voicing.
 
@@ -390,7 +390,7 @@ change rows.
 | **PADS** | **LAYOUT**, as on Keys | **NOTE**: on Drums, the note of the last pad played, with its General MIDI drum name | |
 | **EXPRESS** | **BEND** | **PRESSURE**: how pad pressure goes out (Poly, Channel or Off) | |
 | **AUDIO** | **INPUT** | **MONITOR** | **LEVEL** |
-| **SYSEX** | **FILE**: a `.syx` file in `Melodee/SysEx` on the card | **ON LOAD**: send it when the project loads | Push the encoder to send it now |
+| **SYSEX** | **FILE**: a `.syx` file in `PerfectOS/SysEx` on the card | **ON LOAD**: send it when the project loads | Push the encoder to send it now |
 
 The first three slots are the **CC** page's knobs on Stage.
 

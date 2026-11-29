@@ -78,7 +78,7 @@ page and control, read the [user guide](docs/GUIDE.md).
   plug-ins, the mixer and Song. Full shows every page. Melodee starts on
   Full.
 - **Web page**: connect the MPC to a computer by USB-C and open
-  http://melodee.local to install updates and plug-ins, manage the card's
+  http://perfectos.local to install updates and plug-ins, manage the card's
   files and read this guide. The MPC can also show up as a USB webcam with
   Melodee's screen.
 - **Updates from the card**: copy a release zip to the card and Melodee
@@ -113,7 +113,7 @@ The [quickstart](docs/QUICKSTART.md) has the full steps, with screenshots.
 
 ### Plug-ins
 
-Put plug-ins in `Melodee/Plugins` on the card (the `Plugins` folder inside
+Put plug-ins in `PerfectOS/Plugins` on the card (the `Plugins` folder inside
 the `Melodee` folder at the top level), in any subfolders. Melodee loads:
 
 - VST3 bundles with a `Contents/aarch64-linux/` build
@@ -129,7 +129,7 @@ The Melodee synths are free downloads:
 [Melodee Poly](https://github.com/keremimo/mpc-vst-melodee-poly/releases/latest), [Melodee PD](https://github.com/keremimo/mpc-vst-melodee-pd/releases/latest) and
 [Melodee Chip](https://github.com/keremimo/mpc-vst-melodee-chip/releases/latest). From each release, download the
 `-mpc-sample.zip`, unzip it and copy the plug-in folder inside (for example
-`Ellic Studio - VST - Melodee Poly`) into `Melodee/Plugins`. The synths also run on
+`Ellic Studio - VST - Melodee Poly`) into `PerfectOS/Plugins`. The synths also run on
 MPC OS devices that load Open MPC plug-ins; those devices use the
 `-mpc-aarch64.zip` or `-mpc-armv7.zip`.
 

@@ -26,7 +26,7 @@ You need:
 - The release zip, `Melodee-MPC-Sample-<version>.zip`.
 
 The zip holds the `autorun` folder and an `autorun.sh` file. The
-`README.txt` and the licences are in `autorun/melodee/`.
+`README.txt` and the licences are in `autorun/perfectos/`.
 
 To install Melodee:
 
@@ -34,11 +34,11 @@ To install Melodee:
    that folder somewhere safe. Melodee's `autorun` folder replaces it.
 2. Unzip the release and copy the `autorun` folder and `autorun.sh` to
    the top level of the card. The card now has `autorun.sh`,
-   `autorun/autorun.sh` and `autorun/melodee/`. Do not edit or rename
+   `autorun/autorun.sh` and `autorun/perfectos/`. Do not edit or rename
    anything inside them: the MPC does not start an autorun whose files
    have changed.
 3. Optional: to use plug-ins, make a folder named `Plugins` inside the
-   `Melodee` folder on the card (`Melodee/Plugins`) and copy your plug-ins
+   `Melodee` folder on the card (`PerfectOS/Plugins`) and copy your plug-ins
    into it. A plug-in's release zip can go in as it is: Melodee unzips it
    the next time the plug-in picker opens. See
    [Plug-ins](guide/plug-ins.md) for what runs.
@@ -51,7 +51,7 @@ Melodee changes nothing on the MPC itself. To stop it from starting, delete
 the `autorun` folder and `autorun.sh` from the card.
 
 While Melodee runs, connect the MPC to a computer with USB-C and open
-**http://melodee.local** in a browser. The page installs plug-ins and
+**http://perfectos.local** in a browser. The page installs plug-ins and
 updates, moves files to and from the card, and holds this quickstart and
 the user guide. To update Melodee later, see
 [Update Melodee](guide/projects-and-files.md#update-melodee).
@@ -113,7 +113,7 @@ and **B3** for its compressor (see
 ## 4. Load samples into a kit
 
 Melodee reads WAV (16, 24 or 32-bit), MP3, FLAC, Ogg Vorbis and AIFF files (any sample rate;
-a WAV up to 6 hours) from `Melodee/Samples` on the card, or anywhere else on it. It can
+a WAV up to 6 hours) from `PerfectOS/Samples` on the card, or anywhere else on it. It can
 also read the MPC's internal factory samples.
 
 1. Select track 1 (hold **PAD BANK**, press pad 1). In a new project it
@@ -216,7 +216,7 @@ STEPS edits the last pad you hit.
 
 Melodee loads VST3, LV2, CLAP and VST2 instruments built for the MPC's ARM processor,
 including the Melodee Poly, Melodee PD and Melodee Chip synths. Put them in
-the `Melodee/Plugins` folder on the card first (see [step 1](#1-install)). The
+the `PerfectOS/Plugins` folder on the card first (see [step 1](#1-install)). The
 Melodee synths are free downloads; see [Plug-ins](guide/plug-ins.md).
 
 1. Hold **PAD BANK** and press pad 2 to select track 2.
@@ -229,7 +229,7 @@ Melodee synths are free downloads; see [Plug-ins](guide/plug-ins.md).
    ![Stage on an empty track](images/screens/stageemptysynth.png)
 
 3. Turn the encoder to **Plugin** and push it. The plug-in picker opens on
-   the `Melodee/Plugins` folder.
+   the `PerfectOS/Plugins` folder.
 4. Turn the encoder to a plug-in and push the encoder to load it.
    Plug-ins that cannot run on the MPC are dimmed. Once it loads, Melodee
    goes back to the page you were on.
@@ -277,7 +277,7 @@ Press **B3** (**SAVE**) or push the encoder to save. Press **B1** to cancel.
 
 ![Naming a project](images/screens/nameproject.png)
 
-Projects are saved in `Melodee/Projects` on the card. To open another
+Projects are saved in `PerfectOS/Projects` on the card. To open another
 project, press **B2** (**OPEN**) on the Project page.
 
 ## 9. Exit Melodee

@@ -6,13 +6,13 @@ Melodee hosts VST3, LV2, CLAP and VST2 plug-ins, instruments and effects.
 
 ## What runs
 
-Put plug-ins in `Melodee/Plugins` on the card (the `Plugins` folder inside
+Put plug-ins in `PerfectOS/Plugins` on the card (the `Plugins` folder inside
 the `Melodee` folder at the top level), in any subfolders. Earlier versions
 read a `Plugins` folder at the top level of the card: move its contents into
-`Melodee/Plugins`. Projects saved with an earlier version find their
+`PerfectOS/Plugins`. Projects saved with an earlier version find their
 plug-ins there.
 
-The plug-in picker opens on `Melodee/Plugins` (the header says
+The plug-in picker opens on `PerfectOS/Plugins` (the header says
 **PLUGINS**), and after that on the folder and row you left it on. Press
 **B1** (**BACK**) to go up a folder, as far as the top of the card, to load
 a plug-in kept anywhere else on the card. At the top of the card the header
@@ -56,18 +56,18 @@ The Melodee synths are Open MPC plug-ins:
 Each has factory presets, pad pressure and its own mod matrix. They are free
 downloads: [Melodee Poly](https://github.com/keremimo/mpc-vst-melodee-poly/releases/latest), [Melodee PD](https://github.com/keremimo/mpc-vst-melodee-pd/releases/latest) and
 [Melodee Chip](https://github.com/keremimo/mpc-vst-melodee-chip/releases/latest). From each release, download the
-`-mpc-sample.zip` and copy it into `Melodee/Plugins`. The next time the plug-in
+`-mpc-sample.zip` and copy it into `PerfectOS/Plugins`. The next time the plug-in
 picker opens, Melodee unzips it, deletes the zip and lists the plug-in folder
 (for example `Ellic Studio - VST - Melodee Poly`). A zip that cannot be
 unzipped stays, dimmed, with **Won't unzip** (or **Card full** when the
 card has no room for it). Zips in other folders on the
 card are left as they are. Other MPC plug-in releases install the same
-way: copy their `-mpc-sdk.zip` into `Melodee/Plugins`.
+way: copy their `-mpc-sdk.zip` into `PerfectOS/Plugins`.
 
 To install a plug-in without moving the card, connect the MPC to a computer
-with USB-C and open **http://melodee.local** (or **http://192.168.155.1**) while Melodee runs. On
+with USB-C and open **http://perfectos.local** (or **http://192.168.155.1**) while Melodee runs. On
 **Device**, drop the `-mpc-sample.zip` on **Plug-ins** and press **Install**. Melodee
-unzips it into `Melodee/Plugins` and the header shows **Plug-in installed**.
+unzips it into `PerfectOS/Plugins` and the header shows **Plug-in installed**.
 An open plug-in picker lists it at once.
 To remove one, press the delete button on its row under **Installed**.
 The same page updates Melodee: drop the release zip on **Update**, press
@@ -129,7 +129,7 @@ first page under **B1**, and Stage moves there as soon as the plug-in is open
 - A page with an envelope (attack, decay, sustain, release) or a filter
   (cutoff and resonance) draws it above the row.
 - A page file sets the pages by hand: which parameters, their order, shorter
-  names and a picture. Put it in `Melodee/Plugin Pages/` on the card; some
+  names and a picture. Put it in `PerfectOS/Plugin Pages/` on the card; some
   plug-ins bring their own, and Melodee has one for Neural Amp Modeler. The
   format is in [Plug-in page files](../PLUGIN_PAGES.md).
 - A page file can bring a skin: the maker's own art for the page, with its
@@ -176,7 +176,7 @@ plug-in's programs is not listed twice. A CLAP plug-in's presets, and an
 MPC plug-in's preset files, show a moment
 after it loads; until then the page says **LOOKING**. The first time,
 Melodee reads every preset file, which takes a while for a plug-in with
-thousands. It keeps what it read in `Melodee/Plugin Data/.cache`, so later
+thousands. It keeps what it read in `PerfectOS/Plugin Data/.cache`, so later
 it reads only new or changed files.
 
 The project saves each plug-in's state, so presets and edits come back when
@@ -243,14 +243,14 @@ Plug-in makers: [Plug-in screens](../PLUGIN_SCREENS.md).
 ### A screen installed apart from the plug-in
 
 A companion screen gives a VST2 plug-in a page of its own without changing
-the plug-in. Copy the screen's folder into `Melodee/Plugin Screens/` on the
-card; the plug-in stays in `Melodee/Plugins/` as it is.
+the plug-in. Copy the screen's folder into `PerfectOS/Plugin Screens/` on the
+card; the plug-in stays in `PerfectOS/Plugins/` as it is.
 
 - It shows on **PANEL** as a plug-in's own screen does, when the plug-in
   has none of its own.
 - Melodee checks that the screen is for that plug-in and that every
   parameter it uses is where it expects. When one is not, Melodee shows its
-  own pages and says why in `Melodee/Plugin Screens/problems.txt`.
+  own pages and says why in `PerfectOS/Plugin Screens/problems.txt`.
 - A screen that stops working is closed: Melodee's pages come back with a
   notice, and the plug-in plays on.
 - Delete the screen's folder to go back to Melodee's pages. Projects never
@@ -266,9 +266,9 @@ It plays amp and pedal captures (`.nam` files) with a cab
 IR. Its MPC Sample build is a free download:
 [Neural Amp Modeler](https://github.com/keremimo/mpc-vst-neural-amp-modeler/releases/latest).
 From the release, download `NeuralAmpModeler-<version>-mpc-sample.zip` and
-copy it into `Melodee/Plugins`. The next time the plug-in picker opens,
+copy it into `PerfectOS/Plugins`. The next time the plug-in picker opens,
 Melodee unzips it into the `Neural Amp Modeler` folder. Put the files it plays in
-`Melodee/Plugin Data/Neural Amp Modeler`:
+`PerfectOS/Plugin Data/Neural Amp Modeler`:
 
 - `Models`: `.nam` captures, in folders if you like.
 - `IRs`: cab impulse responses (`.wav`).
@@ -286,11 +286,11 @@ about four times that. Melodee leaves it as you set it. A cab IR longer than
 The TONE3000 plug-in plays its amp captures at the size its preset or the
 saved project gives, lite or full. Full takes about three times the
 processor of lite and can crackle. TONE3000 reads its presets from
-`.config/TONE3000/Presets` in `Melodee/Plugin Data`.
+`.config/TONE3000/Presets` in `PerfectOS/Plugin Data`.
 
 ## Plugin Data
 
-Plug-ins save their settings and presets in `Melodee/Plugin Data` on the
+Plug-ins save their settings and presets in `PerfectOS/Plugin Data` on the
 card, laid out as a Linux home folder. Most use a hidden `.config` folder
 there. On a Mac, press Cmd-Shift-. in Finder to show it.
 

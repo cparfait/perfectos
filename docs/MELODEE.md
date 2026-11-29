@@ -383,7 +383,7 @@ beat; the meters show the mix.
     (`shell/new_track.h`), animated as the wheel moves: the types Drum,
     Keygroup, Plugin, MIDI; Push on Drum or MIDI opens its sources, B1 BACK
     goes back. Keygroup (Samples; B1 CANCEL at its top leaves the track
-    empty) and Plugin (the plug-in picker on Melodee/Plugins; the track
+    empty) and Plugin (the plug-in picker on PerfectOS/Plugins; the track
     turns PLUGIN only once one is picked) are made at once. Drum: Card
     (Samples), Empty, Input (Sample Record). MIDI: Out jack / USB-C (first) /
     All USB. Making one is one undo step. No knob cards. Until the track is
@@ -434,19 +434,19 @@ beat; the meters show the mix.
   (Pad Bank, bank lights). Pads show the chord's short name (C#m9; a slash
   bass on a second line), the file's Root chord in the track's colour, a pad
   with no chord dark. The encoder walks the card's progressions
-  (Melodee/Progressions, Progressions, Melodee/Samples/Expansions, Samples/Expansions, each with its
+  (PerfectOS/Progressions, Progressions, PerfectOS/Samples/Expansions, Samples/Expansions, each with its
   subfolders four deep, issue 65) and shows the
   name large for 1.5 s; 16 Levels FILE shows them a folder at a time
   (shell/progression_tree.h): the folder's folders first, then its files;
   B3 OPEN or Push opens a folder, B1 BACK goes up one (at the top it
-  closes), B3 PICK or Push puts a file on the track; Melodee/Progressions'
+  closes), B3 PICK or Push puts a file on the track; PerfectOS/Progressions'
   own files and folders sit at the top, beside Progressions and Expansions; K1 KEY moves every chord (−6..+5 semitones, names
   follow), K2 VOICING File / Close / Open / Spread, −/+ the octave (OCT 2
   plays the file's notes). A chord holds up to eight notes
   (`notes_per_step`). Storing: on Scale, Chromatic or Chords with pads held,
   B2 STORE takes the held keys, turns the layout to Prog and the next pad
   takes them (B1 BACK cancels); the progression is saved as
-  Melodee/Progressions/<file>.progression (a new one Mine N). The project
+  PerfectOS/Progressions/<file>.progression (a new one Mine N). The project
   keeps each track's progression, key and voicing (PROG section).
 - **Drums** (K3's last layout): a drum plug-in's or MIDI drum machine's pads
   play as a kit's, notes 36 up whatever the key, octave or transpose: pad 1
@@ -593,7 +593,7 @@ a mix strip (level, pan, mute, solo, send and bus) and a chain of six.
 - **Kept**: with the project, as `<project> Loops/Loop N.wav` beside its
   file (hidden on Project, and moved, renamed, duplicated and deleted with
   it); a loop saved stopped comes back stopped. **Commit to pad** (a kit
-  track selected): `Melodee/Samples/Looper/L<n> Loop m.wav` onto the kit's next empty
+  track selected): `PerfectOS/Samples/Looper/L<n> Loop m.wav` onto the kit's next empty
   pad, one undo; + note writes a note at bar 1 as long as the loop (the
   pattern made long enough) and stops the loop.
 
@@ -1065,12 +1065,12 @@ hold to steer, Shift + Seq to zoom in**.
   through it. MIDI clock in still leads; BPM per pattern waits while the
   song with a lane plays. **B1
   Export**: B2 audio mixdown (Name sheet; once through, tails up to 10 s,
-  `Melodee/Mixdowns/<name>.wav`, 32-bit float at the device's rate so a mix
+  `PerfectOS/Mixdowns/<name>.wav`, 32-bit float at the device's rate so a mix
   past full scale is kept, not clipped; Stop drops it), B3 New pattern
   (the song laid end to end into the first free pattern number). Roadmap
   P4: the wheel picks what B2 makes: the mixdown as 32-bit float, 24-bit
   or 16-bit (integer PCM, TPDF dithered, a step's worth: the only files
-  Melodee dithers; float needs none), STEMS (`Melodee/Stems/<name>/`: the
+  Melodee dithers; float needs none), STEMS (`PerfectOS/Stems/<name>/`: the
   mix as `Mix.wav` and each track with a sound, `NN <name>.wav`, as it
   leaves for the master or its submix after its chain, strip, level, pan
   and mute, each bus a track sends into, after its chain at its return,
@@ -1086,12 +1086,12 @@ hold to steer, Shift + Seq to zoom in**.
   come in more passes of the song, its chance, S&H and the kits' random
   picks reseeded at each; every file the same frames, each pass in real
   time), a MIDI FILE
-  (`Melodee/MIDI/<name>.mid`, format 1 at 960 ticks a quarter, the tempo
+  (`PerfectOS/MIDI/<name>.mid`, format 1 at 960 ticks a quarter, the tempo
   and time signature first: the song's tracks as they play it, or with no
   song each track's pattern once; a kit's pads as notes 36 on, on channel
   10, a MIDI track on its own), an MPC 3 project
-  (`Melodee/MPC 3/<name>.xpj`, `shell/mpc3_export.h`) or an Ableton LIVE
-  SET (`Melodee/Ableton/<name> Project/<name>.als` and its samples in
+  (`PerfectOS/MPC 3/<name>.xpj`, `shell/mpc3_export.h`) or an Ableton LIVE
+  SET (`PerfectOS/Ableton/<name> Project/<name>.als` and its samples in
   `Samples/Imported/`, Live 12.1 or later, `shell/live_export.h` in the
   core: each pattern a Session View clip in the scene of its number, the
   song in Arrangement View, a kit a Drum Rack of Simplers, a plug-in track
@@ -1255,8 +1255,8 @@ program when LEVEL is −1 dB (its loudest sample at -1 dB, 24 dB at
 most), and the program `<name>.xpm` beside them: the MPC 2
 XML with the MPC's own layout (128 instruments, four layers each, the
 program's pads JSON, pad note and group maps; a loop is a slice loop).
-The WAVs and the .xpm are in `Melodee/Samples/Keygroups/<name>/<name>_[TrackData]/`,
-and `Melodee/Samples/Keygroups/<name>/<name>.xty` beside that folder is the same
+The WAVs and the .xpm are in `PerfectOS/Samples/Keygroups/<name>/<name>_[TrackData]/`,
+and `PerfectOS/Samples/Keygroups/<name>/<name>.xty` beside that folder is the same
 program as MPC 3's track file (`write_mpc3_track()`, `shell/mpc3_export.h`:
 the MPC 3 export's Keygroup track on its own, gzip under a
 SerialisableTrackData header). MPC 3 looks for a track file's samples in
@@ -1477,7 +1477,7 @@ not read into memory: it is read from
 the card as it plays, as an instrument's files are (`engine/stream_pager.h`,
 read in place). A WAV is read where it lies. A long MP3, FLAC, Ogg or AIFF
 is first decoded, a piece at a time, into a PCM WAV in the card's
-`Melodee/Cache` (`shell/sample_cache.h`, `wav_copy()`; the load is
+`PerfectOS/Cache` (`shell/sample_cache.h`, `wav_copy()`; the load is
 `SampleLibrary::card_copy()`), and that WAV is read from the card as it
 plays. The WAV is at the file's own rate, in the bits a FLAC or an AIFF
 keeps (16, 24, or 32-bit float, the same values), in 16 bits, dithered, for
@@ -1543,7 +1543,7 @@ the file holds, to the bit.
   (KIT) first, then instruments (XPM, XTY, SFZ), then folders, then files;
   an expansion's `[Previews]` and a program's own `_[TrackData]` are not
   listed; wheel and −/+ move, Push opens a folder or loads onto the last pad
-  (keeping its settings), B1 back out, B2 the drive (CARD from `Melodee/Samples`,
+  (keeping its settings), B1 back out, B2 the drive (CARD from `PerfectOS/Samples`,
   or INTERNAL: the factory categories and the stock app's User folder, read
   only; each drive keeps its folder and row, so B2 there and back lands
   where it was), the fader the preview's level (Settings' `preview_level`, 100 as
@@ -1558,12 +1558,12 @@ the file holds, to the bit.
   behind; Shift + pad loads onto the
   next empty pad. Shift + B3 STAR (its LED lit on a starred file) stars or
   unstars the file under the cursor; a starred row shows a star. The card's
-  `Melodee/Samples` and the card's top lead with two rows, STARRED (by name)
+  `PerfectOS/Samples` and the card's top lead with two rows, STARRED (by name)
   and RECENT (the last 16 files loaded from the browser, newest first), each
   with how many it holds; Push opens one as a folder, its rows each with the
   folder its file is in, B1 back to where it opened. Erase in one takes the
   row off that list and keeps the file. They are kept on the card as
-  `Melodee/Starred.txt` and `Melodee/Recent.txt`, a path a line (a card's
+  `PerfectOS/Starred.txt` and `PerfectOS/Recent.txt`, a path a line (a card's
   file from the card's top, an internal one whole; `shell/sample_lists.h`);
   a file gone from the card is left out. Melodee writes only to the card. On **Pads** every pad that
   sounds lights, with a head through its waveform as far as its newest voice
@@ -1605,7 +1605,7 @@ the file holds, to the bit.
   streamed as it is, at its own rate: nothing is decoded first, the pager
   turns each chunk of it to floats in memory as a voice nears it, and an
   instrument of WAV files opens at once. FLAC, Ogg and AIFF files (and an
-  .sf2's sounds) are decoded once into `Melodee/Cache` on the first load
+  .sf2's sounds) are decoded once into `PerfectOS/Cache` on the first load
   and stream from there.
   Chop, Trim Sample, Save Sample, Normalize and Warp refuse on it; Cloud stays
   in the held start. SD card access lets go of instruments and reloads them
@@ -1645,7 +1645,7 @@ the file holds, to the bit.
   opens it, its presets inside it by bank and program (those with nothing to
   play left out), and Push on one loads it onto a pad as an SFZ does,
   `<file>.sf2#<preset>`. The file is mapped, never read whole: only the
-  chosen preset's sounds are taken out, one a pass, into `Melodee/Cache`,
+  chosen preset's sounds are taken out, one a pass, into `PerfectOS/Cache`,
   then streamed as an SFZ's are. Carried over: key and velocity ranges (the
   preset's over its instrument's), root (overriding or the sound's own),
   coarse and fine tune with the sound's correction, scale tuning, attenuation
@@ -1701,7 +1701,7 @@ the file holds, to the bit.
   the kit's colour again as `PadSound::kit_colour`, in PKCL and BKCL, for COLOUR's Kit).
   Shift + pad on it says Push loads a kit.
 - **MPC expansions** (`.xpn`, tagged INSTALL): Push installs one onto the card,
-  a file a pass, into `Melodee/Samples/Expansions/<its title>` (from its
+  a file a pass, into `PerfectOS/Samples/Expansions/<its title>` (from its
   `Expansion.xml`), then opens that folder; a file already there at its size
   is kept, so installing again only finishes what was left. B3 PREVIEW on a
   program plays its own preview, `[Previews]/<program file>.mp3` or `.wav`,
@@ -1709,7 +1709,7 @@ the file holds, to the bit.
   nearest middle C and a kit stays quiet.
 - **Banks** (kit tracks only): one bank of a kit's sixteen pads as a file.
   **Save Bank** is Shift + Sample Select on Samples: the Name sheet (the kit's
-  name and bank letter first), then `Melodee/Samples/Banks/<name>.mldb` with every
+  name and bank letter first), then `PerfectOS/Samples/Banks/<name>.mldb` with every
   pad's values, its own chain and the paths of the files it plays (nothing
   is copied). Bank files show in the browser tagged BANK; **Push** on one
   loads it into the bank in view (Pad Bank picks it): its sixteen pads and
@@ -1877,7 +1877,7 @@ the file holds, to the bit.
   playing on from the last cut, the take going on; played to the end, no
   red; a take, however it
   goes on, is one undo step (`Context::open_take` / `end_take`, ended by any
-  other control, undo, leaving the page or playing out). Shift + B1 Extract (`Melodee/Samples/Edits/<NAME>-Slice n.wav`
+  other control, undo, leaving the page or playing out). Shift + B1 Extract (`PerfectOS/Samples/Edits/<NAME>-Slice n.wav`
   onto the next empty pad), Shift + B2 Split, Shift + B3 Merge; Erase + pad
   takes a slice out (into the one before; slice 1 into the one after, the
   pads after it moving down one; `Context::chop_erase`), Erase + Chop every cut. B3 TO PADS asks how they play, as Simpler's Playback
@@ -1942,9 +1942,9 @@ the file holds, to the bit.
   the MPC 3 export's layer root) play it from that note, the nearest way
   from C.
 - **Trim Sample** (Shift + Pad 13): the region as
-  `Melodee/Samples/Edits/<NAME>-Trimmed.wav` in a new slot, the pad onto all of it;
+  `PerfectOS/Samples/Edits/<NAME>-Trimmed.wav` in a new slot, the pad onto all of it;
   one undo; then Stage's TRIM. **Save Sample** (Shift + Sample Select on a kit): the Name
-  sheet, then `Melodee/Samples/<name>.wav`; the pad unchanged.
+  sheet, then `PerfectOS/Samples/<name>.wav`; the pad unchanged.
 - **Input Config** (Shift + Sample; B2 on Record): K1 source (Mic, Rear,
   Rear L, Rear R, Resample, USB, USB L, USB R, then **Track n** for each
   track with a sound of its own: a synth, another kit; not the kit
@@ -1972,7 +1972,7 @@ the file holds, to the bit.
   round: a track source's own pattern); other pads tapped during the take
   cut it there. The pad again, Stop or Push ends it and Record stays;
   Sample Record ends it and opens Stage's TRIM.
-  `Melodee/Samples/Recorded/TAKE n.wav`: with a card it is written there as it is
+  `PerfectOS/Samples/Recorded/TAKE n.wav`: with a card it is written there as it is
   recorded, so a Free take goes on past the 60 s the recorder's buffer holds
   (up to 6 hours; a card that cannot keep up cuts it short, and says so),
   and it is loaded from the file once done, a long one played from the
@@ -1985,14 +1985,14 @@ the file holds, to the bit.
   Free, the take ends on its own after a quiet stretch (Settings: Take auto
   end), cut 10 ms after the last sound; Push or Stop end it sooner.
 - **Audio Recall** (Shift + Sample Record): the source always fills a 25 s
-  ring; this copies it out as `Melodee/Samples/Recorded/RECALL n.wav` onto the next
+  ring; this copies it out as `PerfectOS/Samples/Recorded/RECALL n.wav` onto the next
   empty pad, cut as Settings says: the last phrase (after the last quiet gap
   of Recall gap, the default), from the first sound, or the whole 25 s;
   the quiet after the last sound left out unless Recall trim end is off.
   One undo.
 - **Resample** (Shift + Pad 11, then a pad): the selected track's pattern
   with every track playing, rendered in real time onto that pad
-  (`Melodee/Samples/Recorded/RESAMPLE n.wav`, written there as it plays, up to 6 hours,
+  (`PerfectOS/Samples/Recorded/RESAMPLE n.wav`, written there as it plays, up to 6 hours,
   then loaded from it; without a card 60 s, in memory). One undo. On **Song**
   (roadmap P3) it is the song's: from bar 1 to its end, once, loop or not,
   on through its tails as the mixdown plays it, onto the pad tapped (the
@@ -2006,7 +2006,7 @@ the file holds, to the bit.
   slower, better separation below; B3 SEPARATE (or Push) starts it, B1
   calls it off, and it goes on
   with the sheet closed (the pads play the kit meanwhile). The files are
-  `Melodee/Samples/Stems/<NAME> DRUMS.wav`, `<NAME> BASS.wav`, `<NAME> MUSIC.wav`
+  `PerfectOS/Samples/Stems/<NAME> DRUMS.wav`, `<NAME> BASS.wav`, `<NAME> MUSIC.wav`
   and `<NAME> VOCALS.wav`, 44.1 kHz and as long as the sample to the frame.
   They land together on those pads, one undo, each pad as the sample's pad
   was at SEPARATE: its region, loop, tune, warp, envelope and filter, and
@@ -2031,7 +2031,7 @@ the file holds, to the bit.
   swapped, and Deezer's Wiener filter (`--mwf`) were tried on TAKE 13 and
   left out: scored against Demucs v4's stems, none did better and the
   Wiener filter did 0.7 to 1 dB worse. The program and its model
-  are files on the card, `autorun/melodee/stems/melodee-stems` and
+  are files on the card, `autorun/perfectos/stems/melodee-stems` and
   `spleeter-4stems.f16` beside it (80 MB; with `device.py install-sd`, in
   `autorun/sample-base/stems/`, or `sample-base/stems/` at the card's top
   for an install from before), not part of the binary. Melodee looks
@@ -2251,7 +2251,7 @@ while following.
   AUDIO: an input (Rear L / R, Rear, Mic, USB) as the track's sound
   through its strip, chain, sends, stems and bounce, MONITOR and LEVEL;
   IN USE while the ADC is routed to the other input. SYSEX: a `.syx` from
-  the card's `Melodee/SysEx` folder (K1), ON LOAD, Push sends it in pieces paced
+  the card's `PerfectOS/SysEx` folder (K1), ON LOAD, Push sends it in pieces paced
   for the jacks while everything else waits behind it.
 
 ### Project and system
@@ -2267,7 +2267,7 @@ while following.
   Chop is not on is emptied, its chop with it, so the file keeps only what
   plays and its audio leaves memory; nothing is deleted from the card. The header
   carries UNSAVED (amber) while there are changes. The list: files
-  (`.mldp`) in `Melodee/Projects` on the card, in folders, each row a glyph
+  (`.mldp`) in `PerfectOS/Projects` on the card, in folders, each row a glyph
   first and its facts last: **SD card access** at the top, folders with how
   many they hold (Push or B3 in, B1 or Shift + Push out, B1 at the top back
   to the tiles) and projects with their tracks and tempo, the open one
@@ -2316,7 +2316,7 @@ while following.
   Projects and samples wait for it, 5 s at most (2.8 s for 800 folders,
   0.1 s when they are still in memory).
 - **MPC Sample projects** (`.xpj`): listed beside Melodee's, wherever they
-  sit under `Melodee/Projects`; the row **MPC Sample** at the top opens the
+  sit under `PerfectOS/Projects`; the row **MPC Sample** at the top opens the
   stock app's own `MPC-Sample/Projects`. Their sheet has Load and Load kit
   only, and the `.xpj` and its `_[ProjectData]` folder are only read: Load
   opens a copy, unsaved, and Save makes a `.mldp` that plays the samples
@@ -2405,7 +2405,7 @@ while following.
   play at their own rate (Sampler), and takes, Audio Recall, Resample,
   mixdowns and loops are recorded and saved at it (Sampler, Looper). Plug-ins are loaded
   again at the new rate, Monitor hears the source at it, and effects keep
-  their timing at it (Effects). Kept in `Melodee/settings` with the project to open at
+  their timing at it (Effects). Kept in `PerfectOS/settings` with the project to open at
   start. **MIDI**: MIDI Config's page. **ABOUT**: how the machine is
   doing, the page to open when something crackles: RENDER (each core's load
   as a meter, the audio blocks' share of their time), AUDIO (rate and
@@ -2579,11 +2579,11 @@ factory sounds as presets, pad pressure and an eight-route mod matrix of
 its own. They were Melodee's built-in PROPHET, CZ and SID engines, the same
 voices to the sample; FM6 and the 909 kit are gone. Copy a synth's folder
 (`Ellic Studio - VST - Melodee Poly`, from its aarch64 release) into
-`Melodee/Plugins/` on the card.
+`PerfectOS/Plugins/` on the card.
 
 A project saved while the synths were built in (0.1.0-alpha.6 and before)
 opens a PROPHET, CZ or SID track as a PLUGIN track on Melodee Poly, PD or
-Chip, named from the card's top (`Melodee/Plugins/Ellic Studio - VST - …`, so it
+Chip, named from the card's top (`PerfectOS/Plugins/Ellic Studio - VST - …`, so it
 plays from whichever card holds it), with the track's values and routes as
 the plug-in's state: it sounds as it did. An FM6 or 909 track opens empty,
 its patterns kept (`model/project_file.cpp`, `legacy_engine` in
@@ -2591,9 +2591,9 @@ its patterns kept (`model/project_file.cpp`, `legacy_engine` in
 
 ## Plug-ins
 
-VST3, LV2, CLAP and VST2 plug-ins, instruments and effects, from `Melodee/Plugins/` on
+VST3, LV2, CLAP and VST2 plug-ins, instruments and effects, from `PerfectOS/Plugins/` on
 the card, in any folders under it. Builds before this one read `Plugins/` at the card's top;
-a project saved then names its plug-ins there and opens each from `Melodee/Plugins/` once
+a project saved then names its plug-ins there and opens each from `PerfectOS/Plugins/` once
 it is moved, or from the old folder while it is still there (`card_plugin_path()` in
 `plugin/plugin_files.h`).
 
@@ -2615,9 +2615,9 @@ it is moved, or from the old folder while it is still there (`card_plugin_path()
 - **An instrument.** PLUGIN is an engine like the others: SYNTH on Stage,
   or K1 on Sounds, then the PLUG-INS picker opens on the card's folder,
   and after that on the folder and row it was left on. B1 BACK goes up a
-  folder, past Melodee/Plugins as far as the card's top (header CARD, B1
+  folder, past PerfectOS/Plugins as far as the card's top (header CARD, B1
   CANCEL there; autorun and sample-base not listed), so a plug-in anywhere
-  on the card loads. Release zips are unzipped only inside Melodee/Plugins;
+  on the card loads. Release zips are unzipped only inside PerfectOS/Plugins;
   elsewhere a zip is not listed.
   Sample Select on a PLUGIN track opens the picker again (Shift + B1
   PLUG-INS on Stage's B1 pages too); CANCEL goes back where it came from,
@@ -2661,7 +2661,7 @@ it is moved, or from the old folder while it is still there (`card_plugin_path()
   discovery names, and preset-load loads one by its file. The rack looks
   for them once the plug-in plays, reading each file the first time
   (Surge XT's 3,563 take a while) and keeping what it read in
-  `Melodee/Plugin Data/.cache/melodee/`, so later it reads only new or
+  `PerfectOS/Plugin Data/.cache/melodee/`, so later it reads only new or
   changed files. Each preset's folder under its location is its folder in
   PRESETS; with more than one location holding presets (Surge XT: Factory,
   Third Party, User), each location is a folder too, named without the
@@ -2724,7 +2724,7 @@ it is moved, or from the old folder while it is still there (`card_plugin_path()
   sequencer (LXRXXL BAZZLINE) plays only the notes it is sent.
 - **Plugin Data.** Plug-ins keep presets and settings under their home
   folder, and the MPC's is read only: before a plug-in opens, `$HOME` is
-  `Melodee/Plugin Data` on the card, laid out as on a Linux computer. Most
+  `PerfectOS/Plugin Data` on the card, laid out as on a Linux computer. Most
   use `.config` there, which a Mac's Finder hides (Cmd-Shift-. shows it):
   TONE3000 reads its presets from `.config/TONE3000/Presets` when it
   opens.
@@ -2799,7 +2799,7 @@ it is moved, or from the old folder while it is still there (`card_plugin_path()
   the page says it stopped working and picking it again reopens it.
 - **Saving.** A project names each plug-in by path (`Project::plugins`,
   32 entries) and keeps what each saves of itself (its state) in the file.
-  A path not starting at `/` is the card's (`Melodee/Plugins/...` from its top): it
+  A path not starting at `/` is the card's (`PerfectOS/Plugins/...` from its top): it
   opens from whichever card is in, and tries again when a card comes.
 - A plug-in picked over one in use asks first ("Replace <name>?") and is one
   undo step: the old plug-in loads again with its state as it was, and a redo
@@ -2813,7 +2813,7 @@ it is moved, or from the old folder while it is still there (`card_plugin_path()
 
 ## Files on the card
 
-- `Melodee/Projects/**.mldp`: tagged sections, so older files stay
+- `PerfectOS/Projects/**.mldp`: tagged sections, so older files stay
   readable and only what differs from empty is written (`EVNT` events,
   `MOTK` each pattern's motion (older files' `MOT2` / `MOTP` / `MOTW` land in their patterns), `TIME`, `PAD4` / `KITX` / `PMUT` kits,
   `KNFX`, `CMPR`, `PFXP`, `FADR`, `CHAN` (a track's pattern chain), `KEPT` (punches kept with a pattern), `MIDC`, `MIDT`, `PVER`, `PTCH` (notes' pitches on a kit pad), `SLCE` (slice notes recorded on Chop: each note's slice), `SNDS` (a track's
@@ -2830,14 +2830,14 @@ it is moved, or from the old folder while it is still there (`card_plugin_path()
   `SMPX`, so the pads and layers on the samples past the 64th open empty,
   and the rest of the project plays. Saving the project from that build
   writes it without those pads; to keep them, do not save it there.
-- `Melodee/Sounds/<name>.mlds`: a sound's values and mod routes.
-- `Melodee/Plugins/`: plug-ins, read only (above, "Plug-ins").
-- `Melodee/Plugin Data/`: the plug-ins' home: their presets and settings
+- `PerfectOS/Sounds/<name>.mlds`: a sound's values and mod routes.
+- `PerfectOS/Plugins/`: plug-ins, read only (above, "Plug-ins").
+- `PerfectOS/Plugin Data/`: the plug-ins' home: their presets and settings
   (above, "Plug-ins").
-- `Melodee/settings`: Melodee's settings, MIDI Config, Input Config, the
+- `PerfectOS/settings`: Melodee's settings, MIDI Config, Input Config, the
   favourites, the project to open at start (`start=`) and the one last
   opened or saved (`last=`), opened at start when none is set.
-- `Melodee/Usage/usage-<unix time>.txt`: the usage log, only while
+- `PerfectOS/Usage/usage-<unix time>.txt`: the usage log, only while
   Settings' K2 USAGE LOG (on the doors) is on, a file each start
   (`shell/usage_log.h`; `usage_log=` in the settings). Lines for pages
   opened, presses, knobs and wheel turns that changed nothing on a page
@@ -2845,35 +2845,35 @@ it is moved, or from the old folder while it is still there (`card_plugin_path()
   sent, from a button's press to its release), undo and redo with the time
   since the last edit, MENU picks and lesson steps; no names. Written by the
   project store's thread every 10 s; `tools/usage_report.py` ranks them.
-- `Melodee/Samples/`: loaded from anywhere under it; Melodee writes
+- `PerfectOS/Samples/`: loaded from anywhere under it; Melodee writes
   `Recorded/`, `Edits/` and saved samples there, bank files in `Banks/`,
   committed loops in `Looper/`, expansions in `Expansions/`, auto sampled
   programs in `Keygroups/`, and a sample's stems in `Stems/`
   (`samples_folder()`, model/card_folders.h). Older builds wrote these to
   `Samples/` at the card's top: still browsed, and a project's sample saved
-  there opens from the same place in `Melodee/Samples` once it is moved
+  there opens from the same place in `PerfectOS/Samples` once it is moved
   (`card_sample_path()`, followed as each slot loads; the project saves the
   new path).
-- `autorun/melodee/stems/`: the program Stems runs and its model (above,
+- `autorun/perfectos/stems/`: the program Stems runs and its model (above,
   "Stems"), part of the release.
-- `Melodee/Cache/*.f32`: an instrument's FLAC, Ogg, AIFF and SoundFont
+- `PerfectOS/Cache/*.f32`: an instrument's FLAC, Ogg, AIFF and SoundFont
   samples decoded for streaming at their own rate (WAV files are streamed as
   they are), named by the source's name, size and date; the least lately
   played go past 4 GB, and any not played for 30 days. Safe to delete: they
   are made again. Files from earlier builds (decoded to 44.1 kHz) are no
   longer read: each instrument is decoded again once, and the old files age out.
-- `Melodee/Cache/*.wav`: a kit pad's MP3, FLAC, Ogg or AIFF sample longer
+- `PerfectOS/Cache/*.wav`: a kit pad's MP3, FLAC, Ogg or AIFF sample longer
   than 10 s as a PCM WAV at its own rate, read from the card as it plays
   (above, "Sampler"). Named, counted in the 4 GB and aged as the `.f32`
   files are. Safe to delete: each is made again when its sample next loads.
-- `Melodee/Projects/**/<project> Loops/Loop N.wav`: a project's loops.
-  `Melodee/Mixdowns/` holds song mixdowns, `Melodee/Stems/` stems,
-  `Melodee/MIDI/` MIDI files, `Melodee/MPC 3/` and `Melodee/Ableton/`
-  exported projects, `Melodee/SysEx/` a MIDI track's `.syx`
+- `PerfectOS/Projects/**/<project> Loops/Loop N.wav`: a project's loops.
+  `PerfectOS/Mixdowns/` holds song mixdowns, `PerfectOS/Stems/` stems,
+  `PerfectOS/MIDI/` MIDI files, `PerfectOS/MPC 3/` and `PerfectOS/Ableton/`
+  exported projects, `PerfectOS/SysEx/` a MIDI track's `.syx`
   files (`SysEx/` at the card's top, where older builds read them, too).
 
 Melodee makes no folder at the card's top: what it writes is under
-`Melodee/`. `autorun/` is the release's, which the stock firmware starts;
+`PerfectOS/`. `autorun/` is the release's, which the stock firmware starts;
 so is `autorun.sh` at the card's top, the only autorun firmware 1.4 runs
 (`base/install/top-autorun.sh`: it runs `autorun/autorun.sh`).
 
@@ -3017,7 +3017,7 @@ reason (for example SD card is full, Invalid update file, Autorun folder is
 not Melodee's), the card is not changed, and B1 closes the sheet. If the
 new version does not start within 30 seconds, the script restores the
 card and restarts the current version, which shows **Update to v0.2.0
-failed**. The previous version stays on the card in `autorun/melodee.prev`.
+failed**. The previous version stays on the card in `autorun/perfectos.prev`.
 The update only replaces an autorun set up by Melodee's release zip, or
 installs one on a card without an autorun. It does not change a card whose
 `autorun.sh` starts something else (`device.py install-sd`, MPC Sample
@@ -3040,7 +3040,7 @@ instead of the card (for device tests). `status` adds `melodee_update`
 ### Web page
 
 While Melodee runs, a computer connected to the MPC by USB-C opens
-**http://melodee.local** or **http://192.168.155.1** (`web/`). The name is
+**http://perfectos.local** or **http://192.168.155.1** (`web/`). The name is
 answered by Melodee's own multicast DNS responder (`web/mdns.*`: A, with an
 NSEC so a computer asking for AAAA does not wait), beside systemd-resolved,
 which keeps answering for `mpc-sample.local`; it goes when Melodee stops.
@@ -3056,7 +3056,7 @@ downloads any file, uploads files by button or drop into the folder open
 folders and deletes files or folders after the browser asks. `autorun/` and
 `sample-base/` are not listed and the server refuses any path into them
 (their real place, so a link or another case does not reach them either);
-the card's top and `Melodee/` cannot be deleted. Paths are checked to stay on the card (no `..`, no hidden parts,
+the card's top and `PerfectOS/` cannot be deleted. Paths are checked to stay on the card (no `..`, no hidden parts,
 links followed). A change makes the sample browser and the project list look
 again. The last two
 are this repository's `QUICKSTART.md`, `GUIDE.md` and `guide/*.md` with
@@ -3064,7 +3064,7 @@ their images, turned into pages by `tools/web_bundle.py` at build time and
 carried in the binary (`web/web_bundle.*`, about 5 MB); they read the same
 with no internet. The page's own files are in `src/melodee/web/static/`, in
 the device's colours and Rubik. **Device** shows the version running, the
-card's free space and the plug-ins in `Melodee/Plugins`, and takes two kinds
+card's free space and the plug-ins in `PerfectOS/Plugins`, and takes two kinds
 of zip:
 
 - **Update**: a Melodee release zip. It is written to the card's top folder
@@ -3074,11 +3074,11 @@ of zip:
   new version once it has restarted. A zip that is not a newer signed
   release is deleted again.
 - **Plug-ins**: a plug-in zip (a release's `-mpc-sample.zip`). It is written
-  to `Melodee/Plugins` and unzipped at once (`unzip_plugins()`); the header
+  to `PerfectOS/Plugins` and unzipped at once (`unzip_plugins()`); the header
   shows **Plug-in installed** and an open picker lists it at once, its
   cursor on the same plug-in. A folder of the same name is replaced. A zip that will not unzip
   is deleted again. **Installed** below lists them and scrolls; each row's delete button
-  removes that entry from `Melodee/Plugins` (`POST /plugin/delete?file=`,
+  removes that entry from `PerfectOS/Plugins` (`POST /plugin/delete?file=`,
   one name straight in the folder), the header shows **Plug-in removed** and
   an open picker lists without it.
 
@@ -3097,8 +3097,8 @@ off) makes the card a network drive for the computer on USB-C:
 for it under the name MELODEE, and the base serves the card's mount point as
 **SD Card** over SMB 2 and 3 while the card is the MPC's. A Mac finds it as
 **Melodee** under Network (the mDNS responder adds a DNS-SD `_smb._tcp`
-record, port 445 on `melodee.local`, while `session().file_share` is
-`serving`) or at **smb://melodee.local**. The name `guest` logs in as a
+record, port 445 on `perfectos.local`, while `session().file_share` is
+`serving`) or at **smb://perfectos.local**. The name `guest` logs in as a
 guest; any other name with an empty password as a user. While the computer
 has **SD Card** open, SD card access shows **OPEN ON COMPUTER** and does not
 lend the card. Firmware 1.3.0.12 only: on 1.4 the base's module does not
