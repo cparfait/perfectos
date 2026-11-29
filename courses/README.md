@@ -41,7 +41,8 @@ entry it relies on in `termes`, so every lesson explains a word the same way.
 
 In a lesson the encoder turned left plays the step's voice again, wherever the step does not need the encoder
 (a `libre` step browses with it both ways; a `Wheel` step needs it turned right). In `voix`, write the name the
-way it is said: « Perfect O.S. », not « Perfect'OS », which the voice reads « perfecto ».
+way it is said: « Perfect O.S. », not « Perfect'OS », which the voice reads « perfecto »; « Akaille » for Akai;
+« sampleur » for the machine (« sampler » is the verb).
 
 `Etat` is new: Melodee's lessons only wait for a control. Chop and Stems need a
 step that waits for a result (`LessonKind::State`, shell/lesson.h).
