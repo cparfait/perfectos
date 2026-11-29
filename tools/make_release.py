@@ -180,11 +180,11 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     # (plugin/plugin_rack.cpp install_shipped_plugins). HenrySkillz D.S.B's HS Effects, MIT.
     hs = ROOT / "build/ext/hs-out/HS Effects.clap"
     if hs.is_file():
-        files[f"{PACKAGE}/plugins/HS Effects.clap"] = hs.read_bytes()
+        files[f"{PACKAGE}/plugins/HS_Effects.clap"] = hs.read_bytes() # sd-update.sh takes no spaces: "_" stands for one
         files[f"{PACKAGE}/licenses/henryskillz/LICENSE"] = (ROOT / "build/ext/hs-kit/LICENSE").read_bytes()
     # The courses' loops (tools/make_lesson_loops.py, CC0): copied into the card's PerfectOS/Samples at start.
     for loop in sorted((ROOT / "build/loops").glob("*.wav")):
-        files[f"{PACKAGE}/lessons/loops/{loop.name}"] = loop.read_bytes()
+        files[f"{PACKAGE}/lessons/loops/{loop.name.replace(' ', '_')}"] = loop.read_bytes() # copied back with spaces
     # The courses' voice (courses/make_voice.py), where shell/lesson_jobs.cpp looks for it. None made: silent lessons.
     voice = ROOT / "build/voice"
     # build/voice/<language>/<course>/NN.wav, shipped as Ogg Vorbis (a tenth of the size; the MPC reads Ogg) where
@@ -203,6 +203,9 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     if any(name.startswith(f"{PACKAGE}/lessons/") for name in files):
         files[f"{PACKAGE}/licenses/voice/README.txt"] = (ROOT / "courses/VOICE.txt").read_bytes()
     assert all(name.startswith("autorun/") or name == TOP for name in files), "the zip is the autorun folder and its top autorun.sh"
+    # sd-update.sh (path_ok) refuses a release with any other character in a path: no update would install.
+    odd = [name for name in files if re.search(r"[^A-Za-z0-9._+/-]", name)]
+    assert not odd, f"paths sd-update.sh refuses: {odd[:5]}"
     return files
 
 

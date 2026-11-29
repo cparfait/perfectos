@@ -572,7 +572,9 @@ void SampleLibrary::service(Hardware& hardware) {
                 if (!fs::is_directory(from, e)) return;
                 fs::create_directories(root, e);
                 for (const auto& item : fs::directory_iterator(from, e)) {
-                    const fs::path to = fs::path(root) / item.path().filename();
+                    std::string name = item.path().filename().string(); // shipped with "_" for spaces (sd-update.sh)
+                    std::replace(name.begin(), name.end(), '_', ' ');
+                    const fs::path to = fs::path(root) / name;
                     std::error_code there;
                     if (item.is_regular_file(e) && !fs::exists(to, there)) fs::copy_file(item.path(), to, e);
                 }

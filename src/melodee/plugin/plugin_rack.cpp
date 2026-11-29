@@ -1267,7 +1267,9 @@ void install_shipped_plugins(const std::string& top, const std::string& folder) 
     fs::create_directories(folder, e);
     for (const auto& item : fs::directory_iterator(from, e)) {
         if (!item.is_regular_file(e)) continue;
-        const fs::path to = fs::path(folder) / item.path().filename();
+        std::string name = item.path().filename().string(); // shipped with "_" for spaces (sd-update.sh)
+        std::replace(name.begin(), name.end(), '_', ' ');
+        const fs::path to = fs::path(folder) / name;
         std::error_code missing;
         if (fs::exists(to, missing) && fs::file_size(to, missing) == item.file_size(e)) continue;
         fs::copy_file(item.path(), to, fs::copy_options::overwrite_existing, e);
