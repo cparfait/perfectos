@@ -8,6 +8,7 @@
 #include "melodee/plugin/plugin_pages.h"
 #include "melodee/plugin/plugin_skin.h"
 #include "melodee/shell/menu.h"
+#include "melodee/ui/cover_art.h"
 #include "melodee/shell/track_colours.h"
 #include "melodee/shell/mixer_channels.h"
 #include "melodee/shell/history_list.h"
@@ -1871,6 +1872,16 @@ const Preview previews[] {
          s.files[5].starred = true;
          s.ui.files_count = uint16_t(s.files.size()); s.ui.turning = 0; s.ui.turned_at = s.now; // K1 JUMP turned
          s.ui.files_audio = true; // a sample under the cursor: K2 START, K3 END (the trim sheet)
+     }},
+    {"samplescover", [](Shell&, Snapshot& s) { // Perfect'OS: a kit with its cover (ui/cover_art.h); $PERFECTOS_COVER_KITS holds them
+         s.ui.page = PageId::Samples; s.ui.track = 3; s.ui.files_cursor = 0;
+         const char* kits = std::getenv("PERFECTOS_COVER_KITS");
+         s.sample_root = kits ? kits : "/media/card/PerfectOS/Samples";
+         s.files_folder = s.sample_root; s.files_top = false;
+         cover::read_at_once(true);
+         for (auto name : {"BoomBap Essentials", "LOOPER", "RECORDED"}) s.files.push_back({s.sample_root + "/" + name, name, 0, true});
+         for (auto name : {"BREAK", "DRUM LOOP"}) s.files.push_back({s.sample_root + "/" + name + ".wav", name, 0, false});
+         s.ui.files_count = uint16_t(s.files.size());
      }},
     {"samplesstar", [](Shell&, Snapshot& s) { // Shift held on the browser: B3 STAR, its LED lit on a starred file
          s.ui.page = PageId::Samples; s.ui.track = 3; s.ui.files_cursor = 2; s.sample_root = "/media/card/PerfectOS/Samples";

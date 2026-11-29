@@ -27,6 +27,7 @@
 #include "melodee/shell/smf_jobs.h"
 #include "melodee/pages/common.h"
 #include "melodee/pages/pages.h"
+#include "melodee/ui/cover_art.h"
 #include "melodee/engine/dsp.h"
 #include "melodee/shell/sample_library.h"
 #include "melodee/shell/sample_lists.h"
@@ -105,6 +106,15 @@ void draw_list(Paint& p, const Snapshot& s) {
     }
     const bool in_list = list_folder(s.files_folder);
     unsigned count = unsigned(s.files.size()), cursor = std::min<unsigned>(s.ui.files_cursor, count - 1);
+    // Perfect'OS: the cover of the kit under the cursor (a folder with an Expansion.xml), else of the one open, at
+    // the right as an MPC Live II shows its expansions; the list narrows beside it (ui/cover_art.h).
+    std::shared_ptr<const cover::Art> art;
+    if (!s.ui.browse.up() && !s.ui.sheet_open) {
+        if (s.files[cursor].folder && !s.files[cursor].presets && !s.files[cursor].list) art = cover::find(s.files[cursor].path);
+        if (!art && !in_list) art = cover::find(s.files_folder);
+    }
+    constexpr float cover_w = 94;
+    const float list_w = zone::width - 2 * zone::pad - (art ? cover_w + 6 : 0);
     unsigned first = cursor < 2 ? 0 : std::min(cursor - 2, count > visible ? count - visible : 0);
     // The trim sheet rising: the list goes up with it until the file's row is the top one.
     const float lift = sheet_rise(s) * float(cursor - first) * (list_row_h + list_row_gap);
@@ -150,10 +160,47 @@ void draw_list(Paint& p, const Snapshot& s) {
             r.played = heard.through; r.played_wake = heard.wake; r.played_head = heard.strength;
         }
         p.g.saveState();
-        list_row(p, zone::pad, zone::picture_y + 0.5f + row * (list_row_h + list_row_gap) - lift, zone::width - 2 * zone::pad, r);
+        list_row(p, zone::pad, zone::picture_y + 0.5f + row * (list_row_h + list_row_gap) - lift, list_w, r);
         p.g.restoreState();
     }
     p.g.restoreState();
+    if (art) { // the cover, its title (two lines at most), its maker and type
+        const float x = zone::width - zone::pad - cover_w, y = zone::picture_y + 2;
+        p.fill(x, y, cover_w, cover_w, colour::surf, 4);
+        if (art->picture.isValid()) {
+            const float k = std::min(cover_w / art->picture.getWidth(), cover_w / art->picture.getHeight());
+            const float w = art->picture.getWidth() * k, h = art->picture.getHeight() * k;
+            p.g.saveState();
+            juce::Path round;
+            round.addRoundedRectangle(x, y, cover_w, cover_w, 4);
+            p.g.reduceClipRegion(round);
+            p.g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+            p.g.drawImage(art->picture, juce::Rectangle<float>(x + (cover_w - w) / 2, y + (cover_w - h) / 2, w, h));
+            p.g.restoreState();
+        } else {
+            icon(p, Icon::Pads, x + cover_w / 2 - 14, y + cover_w / 2 - 14, 28, colour::dim, 1.4f);
+        }
+        const auto title_style = plain(colour::text, type::small, Weight::SemiBold);
+        float ty = y + cover_w + 4;
+        juce::StringArray words = juce::StringArray::fromTokens(art->title, " ", "");
+        juce::String line;
+        int lines = 0;
+        for (int k = 0; k < words.size() && lines < 2; ++k) { // the title on two lines at most, by words
+            const juce::String tried = line.isEmpty() ? words[k] : line + " " + words[k];
+            if (line.isNotEmpty() && p.width(tried, title_style) > cover_w) {
+                p.text(line, x, ty, cover_w, 12, p.fit(line, title_style, cover_w, type::floor)); ty += 12; ++lines; line = words[k];
+            } else line = tried;
+        }
+        if (lines < 2 && line.isNotEmpty()) { p.text(line, x, ty, cover_w, 12, p.fit(line, title_style, cover_w, type::floor)); ty += 12; }
+        // Its maker and type, or what of them fits: both, the maker, the type.
+        const auto fact_style = caps_text(colour::mid);
+        juce::String fact;
+        for (const juce::String& tried : {art->maker.isNotEmpty() && art->type.isNotEmpty() ? art->maker + " - " + art->type : juce::String(),
+                                          art->maker, art->type})
+            if (tried.isNotEmpty() && p.width(tried, p.fit(tried, fact_style, cover_w, type::floor)) <= cover_w) { fact = tried; break; }
+        if (fact.isNotEmpty() && ty + 11 < zone::picture_y + zone::picture_h)
+            p.text(fact, x, ty + 1, cover_w, 11, p.fit(fact, fact_style, cover_w, type::floor));
+    }
 }
 
 // The trim sheet (shell/browse_trim.h), under the file's row: the whole file with the part kept tinted and a box on
