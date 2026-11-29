@@ -3,6 +3,7 @@
 #include "melodee/shell/new_track.h"
 #include "melodee/engine/midi_engine.h"
 #include "melodee/shell/context.h"
+#include "melodee/shell/menu.h"
 #include "melodee/shell/sample_library.h"
 #include "melodee/shell/stage_map.h"
 #include "melodee/shell/track_copy.h"
@@ -79,6 +80,7 @@ void offer_new_track(Context& c) {
 void new_track_push(Context& c) {
     auto& ui = c.ui;
     if (ui.new_sources) { make_new_track(c, new_pick_choice(ui)); return; }
+    if (NewType(ui.new_pick % new_type_count) == NewType::Learn) { ui.menu = menu_learn_view; ui.menu_row = 0; return; } // the lessons
     ui.new_type = uint8_t(ui.new_pick % new_type_count);
     auto list = type_sources(NewType(ui.new_type));
     if (list.count == 1) { make_new_track(c, list.items[0]); return; } // Keygroup, Plugin: nothing to pick

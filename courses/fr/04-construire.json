@@ -38,7 +38,7 @@
             "id": 1,
             "avec": "PadBank"
           },
-          "voix": "Maintiens Pad Bank et appuie sur le pad 2 pour choisir la piste 2. Elle est vide, donc l'écran propose les types de piste : Drum, Keygroup, Plugin, MIDI et Audio."
+          "voix": "Maintiens Pad Bank et appuie sur le pad 2 pour choisir la piste 2. Elle est vide, donc l'écran propose les types de piste : Drum, Keygroup, Plugin, MIDI et Audio. La dernière carte, Learn, ramène aux leçons."
         },
         {
           "geste": "CHOOSE DRUM",

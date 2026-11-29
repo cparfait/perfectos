@@ -1508,7 +1508,7 @@ void button_remap() {
         basic.reset_factory(); CHECK(!basic.full_features);                 // Reset Factory Settings keeps it
         { Settings rowless = basic; rowless.read(""); CHECK(rowless.full_features); } // no row read: Full, whatever came before
         UiState f; f.track = 0; f.page = PageId::Stage;
-        CHECK(full_features(f) && menu_tile_shown(f, 7) && !menu_tile_shown(f, 9) && looper_shown(f) && follow_shown(f) && new_pick_count(f) == 5);
+        CHECK(full_features(f) && menu_tile_shown(f, 7) && !menu_tile_shown(f, 9) && looper_shown(f) && follow_shown(f) && new_pick_count(f) == 6);
         f.settings.full_features = false;
         // GO: MOTION and LOOPER are left out (pad 10 is free since the mixer); the other tiles keep their pads; the
         // wheel passes over them.
@@ -1534,7 +1534,7 @@ void button_remap() {
         f.page = PageId::Looper; CHECK(!loop_grid_held(f)); f.loop_held = false; f.page = PageId::Stage;
         f.settings.full_features = false;
         // A new track: every type, MIDI and Audio too.
-        CHECK(new_pick_count(f) == 5 && NewType(4) == NewType::Audio);
+        CHECK(new_pick_count(f) == 6 && NewType(4) == NewType::Audio && NewType(5) == NewType::Learn);
         { UiState pick = f; pick.new_pick = 3; new_pick_turn(pick, 1, 1000); CHECK(pick.new_pick == 4); } // on to Audio, the end
         // Stage: a kit pad has the stock app's seven pages; SENDS goes on any track.
         Track kit; kit.engine = EngineKind::Sampler;
@@ -1660,7 +1660,7 @@ void button_remap() {
         Settings done; done.lessons_done = 5;
         Settings read_back; read_back.read(done.text()); CHECK(read_back.lessons_done == 5);
         done.reset_factory(); CHECK(done.lessons_done == 5);
-        UiState full; CHECK(full_features(full)); full.lesson = 1; CHECK(!full_features(full) && new_pick_count(full) == 5);
+        UiState full; CHECK(full_features(full)); full.lesson = 1; CHECK(!full_features(full) && new_pick_count(full) == 6);
         // GO's pad 16 is LEARN.
         CHECK(std::string(menu_places()[15].name) == "LEARN" && menu_tile_shown(full, 15));
     }
@@ -6360,9 +6360,9 @@ void stage() {
     // Its carousel as on the MPC: the types (Drum, Keygroup, Plugin, MIDI, Audio), then the opened type's sources.
     {
         UiState u;
-        CHECK(new_pick_count(u) == 5 && new_pick_choice(u) == NewChoice::Count); // the types: nothing made yet
+        CHECK(new_pick_count(u) == 6 && new_pick_choice(u) == NewChoice::Count); // the types: nothing made yet
         new_pick_turn(u, 9, 1);
-        CHECK(u.new_pick == 4);                // the wheel stops at the last type (Audio)
+        CHECK(u.new_pick == 5);                // the wheel stops at the last card (Learn, after Audio)
         new_pick_turn(u, -9, 2);
         CHECK(u.new_pick == 0);                // and at the first (Drum)
         u.new_sources = true; u.new_type = uint8_t(NewType::Drum); u.new_pick = 0;

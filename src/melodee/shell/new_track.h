@@ -27,7 +27,8 @@ constexpr unsigned new_choice_count = unsigned(NewChoice::Count);
 
 // The track types, in the MPC's order, and each one's sources (the first is the one the carousel opens on,
 // a type with one source makes it at once).
-enum class NewType : uint8_t { Drum, Keygroup, Plugin, Midi, Audio, Count };
+// Perfect'OS: Learn, after Audio, makes no track: Push opens LEARN, the lessons (shell/menu.h menu_learn_view).
+enum class NewType : uint8_t { Drum, Keygroup, Plugin, Midi, Audio, Learn, Count };
 constexpr unsigned new_type_count = unsigned(NewType::Count);
 struct NewSources { NewChoice items[3]; uint8_t count, first; };
 constexpr NewSources type_sources(NewType type) {

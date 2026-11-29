@@ -105,7 +105,8 @@ choix des types de piste.
 
 Choisis une piste vide avec **PAD BANK** + pad, ou appuie sur **SAMPLE**
 sur une piste vide. Stage affiche les types de piste comme sur le MPC :
-**Drum**, **Keygroup**, **Plugin**, **MIDI** et **Audio**. Tourne
+**Drum**, **Keygroup**, **Plugin**, **MIDI** et **Audio**, puis une carte
+**Learn** pour les leçons. Tourne
 l'encodeur pour parcourir les cartes et enfonce-le pour choisir la carte du
 milieu. Créer une piste compte pour une étape d'annulation.
 
@@ -118,6 +119,7 @@ milieu. Créer une piste compte pour une étape d'annulation.
 | **Plugin** | Crée une piste plug-in. Le sélecteur de plug-ins s'ouvre. La piste reste vide tant que tu n'as pas choisi de plug-in. |
 | **MIDI** | Ouvre les ports MIDI (plus bas). |
 | **Audio** | Crée une [piste audio](audio-tracks.md), qui enregistre l'entrée audio dans ses patterns. Stage s'ouvre sur son **INPUT**. |
+| **Learn** | Ne crée pas de piste : ouvre **LEARN**, la liste des leçons guidées à voix haute. **B1** referme la liste. |
 
 Drum et MIDI affichent ensuite leurs sources. Un appui crée la carte du
 milieu. **B1** (**BACK**) revient aux types.
