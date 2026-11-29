@@ -26,6 +26,15 @@ struct DisplayCanvas {
         c.y = 0;
         return c;
     }
+    bool one_colour = false; // a panel that shows one colour on black (Ableton Move's): lit where a pixel is light
     // True when the image is the screen alone, as on the MPC.
     constexpr bool screen_only() const { return width == screen_width && height == screen_height && scale == 1; }
+    // A panel smaller than the MPC's screen (Ableton Move's 128 x 64): no 320 x 240 screen fits in it, so an app
+    // draws for its size itself; scale 0 and no place for one.
+    static constexpr DisplayCanvas small(int width, int height, bool one_colour) {
+        DisplayCanvas c;
+        c.width = width; c.height = height; c.scale = 0; c.one_colour = one_colour;
+        return c;
+    }
+    constexpr bool smaller() const { return width < screen_width || height < screen_height; }
 };

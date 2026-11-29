@@ -37,6 +37,9 @@ int main() {
                   "the Brick's 1024 x 768: the screen at x3, 32 px in, 48 rows under it");
     constexpr auto wide = DisplayCanvas::fit(1280, 720);
     static_assert(wide.scale == 3 && wide.x == 160, "a wide panel: limited by its height");
+    constexpr auto move = DisplayCanvas::small(128, 64, true);
+    static_assert(move.smaller() && !move.screen_only() && move.one_colour && move.scale == 0 && !mpc.smaller() && !brick.smaller(),
+                  "Ableton Move's 128 x 64: smaller than the screen, one colour, the app's own drawing");
     constexpr auto small = DisplayCanvas::fit(200, 100);
     static_assert(small.scale == 1 && small.x == 0, "never under 1, never off the left edge");
     std::puts("gamepad ok");
