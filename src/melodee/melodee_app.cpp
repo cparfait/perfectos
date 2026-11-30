@@ -676,6 +676,16 @@ void MelodeeApp::card_access(Hardware& hardware) {
     case CardRequest::Force: card.take_back(true); break;
     default: break;
     }
+    // Perfect'OS: the card comes back by itself once the computer ejected it, or once the cable is out (no computer
+    // holds it any more): nothing waits on B1.
+    {
+        const auto& lent = card.status();
+        if (lent.state == CardShareState::Lent) {
+            if (lent.ejected) card.take_back(false);
+            else if (card_was_connected && !lent.connected) card.take_back(true);
+        }
+        card_was_connected = card.status().state == CardShareState::Lent && card.status().connected;
+    }
     const auto& now = card.status();
     if (now.state == CardShareState::Home && library.instruments_away()) library.restore_instruments(); // back, or never lent
     if (now.returns != card_returns) { // back: its projects and samples read again

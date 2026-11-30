@@ -112,6 +112,7 @@ private:
     std::atomic<bool> power_off_failed {false}; // it could not be asked (or this is not the MPC): leave for the stock app
     melodee::CardNote card_note = melodee::CardNote::None; // service thread: why the last lend did not start
     uint64_t card_returns = 0;
+    bool card_was_connected = false; // Perfect'OS: lent and a computer on it, last pass (card_access())
     // The card's folders read ahead of the kernel's driver (shell/card_warm.h): once when the card is found and again
     // when it comes back from being lent. Projects, samples and so the plug-ins wait for it, a few seconds at most.
     melodee::CardWarm card_warm;

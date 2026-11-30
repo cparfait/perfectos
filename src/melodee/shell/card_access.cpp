@@ -65,9 +65,9 @@ const char* card_detail(const CardView& card) {
     case lending: return "Projects and samples wait until it is ejected.";
     case returning: return "Projects and samples are read again.";
     case lent:
-        if (card.ejected) return "Press B1 to eject.";
+        if (card.ejected) return "Ejected: it comes back now.";
         if (card.locked) return "Still mounted. Eject it there, or press B1 again.";
-        return card.connected ? "Eject it on the computer, then press B1." : "The card mounts when a computer connects.";
+        return card.connected ? "Eject it on the computer: it comes back by itself." : "The card mounts when a computer connects.";
     default: break;
     }
     switch (card.note) {
