@@ -148,6 +148,12 @@ public:
     // on a device that is a Move; never on the MPC. As gamepad(): every pass
     // of the MIDI loop hands over what came in, as soon as it arrives.
     virtual void move_input(const MoveInput&) {}
+    // Audio thread, on a device whose controls come in its own audio cycle
+    // (Ableton Move): one of them in the cycle that read it, before that
+    // cycle's render(), so a pad can sound in this very block; it reaches
+    // move_input() on the MIDI thread afterwards as ever. As render(): never
+    // allocate, block, lock or touch files.
+    virtual void move_now(const MoveInput&) {}
     // MIDI thread: any packet from an external port (DIN or USB MIDI),
     // including clock and SysEx.
     virtual void midi(const MidiPortInfo&, const MidiPacket&) {}

@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #pragma once
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -108,6 +109,25 @@ inline MoveInput decode_move(const uint8_t* bytes, size_t size, uint64_t timesta
         }
     }
     return in;
+}
+
+// The audio thread's way in for a device whose controls come in its own audio cycle (Ableton Move's SPI cycle): the
+// driver calls move_now() with each control in the cycle that read it, before that cycle's render(), so a pad can
+// sound in the block it was read; the control then reaches App::move_input() on the MIDI thread as ever. The
+// runtime points it at App::move_now() (run_app()); nothing is called before it does, nor on a device that never
+// calls it (the MPC). The hook must not allocate, lock, wait or touch files.
+using MoveNowHook = void (*)(void* context, const MoveInput& input);
+struct MoveNowRoute {
+    std::atomic<MoveNowHook> hook {nullptr};
+    std::atomic<void*> context {nullptr};
+};
+inline MoveNowRoute& move_now_route() {
+    static MoveNowRoute route;
+    return route;
+}
+inline void move_now(const MoveInput& input) {
+    auto& route = move_now_route();
+    if (MoveNowHook hook = route.hook.load(std::memory_order_acquire)) hook(route.context.load(std::memory_order_relaxed), input);
 }
 
 inline MoveInput move_key(move_surface::Button b, bool down) {

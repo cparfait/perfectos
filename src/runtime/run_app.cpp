@@ -94,6 +94,10 @@ int run_app(App& app, const Options& options) {
     if (display) session.canvas = display->canvas(); // the image the app draws: the panel's (drivers/display_canvas.h)
     app.attach(session);
     AudioRoute route {app, usb_output};
+    // A device whose controls come in its audio cycle hands them to the app there (surface/move_surface.h move_now()).
+    move_now_route().context.store(&app, std::memory_order_relaxed);
+    move_now_route().hook.store([](void* context, const MoveInput& input) { static_cast<App*>(context)->move_now(input); },
+                                std::memory_order_release);
     if (options.usb_output != "off") usb_output.start(options.usb_output);
     auto deadline = options.seconds ? std::chrono::steady_clock::now() + std::chrono::seconds(options.seconds)
                                     : std::chrono::steady_clock::time_point::max();
@@ -171,6 +175,7 @@ int run_app(App& app, const Options& options) {
         throw;
     }
     session.running.store(false); audio_thread.join(); control_thread.join();
+    move_now_route().hook.store(nullptr, std::memory_order_release);
     // The codec powers down before the controller's mixer restores the speaker switch, so restoring it does
     // not start the speaker's amplifier for the moment before.
     audio.reset();
