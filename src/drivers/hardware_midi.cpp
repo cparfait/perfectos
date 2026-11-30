@@ -210,6 +210,7 @@ bool HardwareMidi::has_gamepad() const { return false; }
 // Nor Ableton Move's controls.
 void HardwareMidi::read_move(const MoveReceive&) {}
 bool HardwareMidi::has_move() const { return false; }
+void HardwareMidi::send_move_lights(const MoveLights&, std::chrono::steady_clock::time_point) {}
 
 bool HardwareMidi::has_surface() const {
     return std::any_of(ports.begin(), ports.end(), [](const auto& p) { return p->info.surface && p->input; });

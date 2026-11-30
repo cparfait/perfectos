@@ -8,6 +8,7 @@
 #include "runtime/session.h"
 #include "surface/controls.h"
 #include "surface/gamepad.h"
+#include "surface/move_lights.h"
 #include "surface/move_surface.h"
 #include "surface/leds.h"
 #include "surface/midi.h"
@@ -157,6 +158,12 @@ public:
     // MIDI thread, every 5 ms: request surface lights. Only changes are sent,
     // so asking for the same colour again costs nothing.
     virtual void lights(SurfaceLights&, Clock::time_point) {}
+    // MIDI thread, every 5 ms right after lights(), on a device that is a
+    // Move (never on the MPC): request Ableton Move's own lights
+    // (surface/move_lights.h). As with lights(), only changes are sent; an
+    // app that sets none leaves the device to show the MPC's lights its own
+    // way, if it has one.
+    virtual void move_lights(MoveLights&, Clock::time_point) {}
 
     // Screen thread, once per frame: draw the whole canvas, session().canvas
     // (the 320 x 240 screen on the MPC; a larger panel's own size where the

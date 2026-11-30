@@ -187,6 +187,10 @@ void Controller::run_midi(Session& session) {
             if (now >= lights_due) {
                 app.lights(lights, now);
                 lights.update(send_surface, 48);
+                if (midi.has_move()) {
+                    app.move_lights(move_lights, now);
+                    midi.send_move_lights(move_lights, now);
+                }
                 lights_due = now + std::chrono::milliseconds(5);
             }
             midi.flush();
@@ -200,6 +204,10 @@ void Controller::run_midi(Session& session) {
         // Leave the surface dark for the next app rather than frozen mid-frame.
         lights.release();
         lights.update(send_surface, 64);
+        if (midi.has_move() && move_lights.lit()) { // the Move's lights the app set, off
+            move_lights.all_off();
+            midi.send_move_lights(move_lights, Clock::now());
+        }
         midi.flush();
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n'; session.failed.store(true); session.running.store(false);

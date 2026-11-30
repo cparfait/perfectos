@@ -20,12 +20,15 @@
 //   Knobs    CC 71-78, the volume knob CC 79 and the wheel CC 14, relative: 1-63 clockwise, 64-127 the other way.
 //   Buttons  CCs, 127 pressed and 0 released (move_buttons below).
 //   Sense    CC 114 the audio input (0 microphone, 127 line in), CC 115 the output (0 speaker, 127 line out).
+// The lights (surface/move_lights.h) answer to the same numbers on the same channel: pads and steps by note, the
+// buttons and the knobs' rings by CC, the icons under the steps CC 16-31.
 namespace move_surface {
 
 constexpr uint8_t channel = 15; // MIDI channel 16, as a status nibble
 constexpr uint8_t pad_first_note = 68, step_first_note = 16;
 constexpr unsigned pads = 32, pad_columns = 8, pad_rows = 4, steps = 16, knobs = 8, touches = 10;
 constexpr uint8_t knob_first_cc = 71, volume_cc = 79, wheel_cc = 14, in_sense_cc = 114, out_sense_cc = 115;
+constexpr uint8_t step_icon_first_cc = 16; // the icon under step 1; step 16's is CC 31 (lights only)
 constexpr unsigned touch_volume = 8, touch_wheel = 9;
 
 enum class Button : uint8_t {

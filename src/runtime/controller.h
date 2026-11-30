@@ -102,6 +102,7 @@ private:
     ClockIo clock;
     PowerButton power;
     SurfaceLights lights;
+    MoveLights move_lights; // a Move's own (App::move_lights()), MIDI thread
     Output output {midi, clock}; // MIDI thread: App::midi_output()
 
     // Surface diagnostics; the MIDI thread queues packets, the service thread keeps them.
