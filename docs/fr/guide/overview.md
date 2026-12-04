@@ -38,8 +38,9 @@ Un **projet** Perfect'OS (tout ton travail, enregistré sur la carte SD) contien
   mouvements de potards (Motion), jusqu'à 128 mesures. Chaque piste joue un
   seul pattern à la fois et peut changer de pattern de son côté.
 - **128 séquences**. Une séquence, c'est ce que le MPC rejoue en boucle :
-  toutes tes pistes ensemble. La séquence 3, c'est le pattern 3 de chaque
-  piste. Lance une séquence pour changer toutes les pistes d'un coup.
+  toutes tes pistes ensemble. Elle garde un pattern pour chaque piste, ou
+  garde la piste coupée (off). Lance une séquence pour changer toutes les
+  pistes d'un coup.
 - **Un morceau** (Song) : un arrangement de clips de patterns sur une ligne
   de temps, avec une ligne (lane) par piste.
 - **Un mixer** : un niveau, un panoramique et quatre envois (sends) par

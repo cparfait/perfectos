@@ -104,6 +104,12 @@ void lesson_start(Context& c, unsigned lesson) {
     c.ui.lesson = uint8_t(lesson % lesson_count + 1);
     c.ui.lesson_step = 0; c.ui.lesson_pot = -1; c.ui.lesson_with = -1;
     c.ui.lesson_at = c.now;
+    if (c.lesson_sequences_was < 0) { // the courses' sequences, launched at the next bar, whatever Settings says
+        c.lesson_sequences_was = int8_t(c.ui.settings.sequences);
+        c.lesson_launch_was = int8_t(c.ui.settings.launch_at_end);
+    }
+    c.ui.settings.sequences = true;
+    c.ui.settings.launch_at_end = false;
     c.load_kit_file(factory_kit_path, factory_kit_name); // onto track 1; the first step waits for it
 }
 
@@ -113,6 +119,11 @@ void lesson_leave(Context& c, bool done) {
     const unsigned lesson = (ui.lesson - 1u) % lesson_count;
     voice_stop(c);
     ui.lesson = 0; ui.lesson_step = 0; ui.lesson_with = -1;
+    if (c.lesson_sequences_was >= 0) { // Settings as they were before the lesson
+        ui.settings.sequences = c.lesson_sequences_was != 0;
+        ui.settings.launch_at_end = c.lesson_launch_was != 0;
+        c.lesson_sequences_was = c.lesson_launch_was = -1;
+    }
     ui.menu = menu_closed;
     if (done) {
         ui.settings.lessons_done |= uint32_t(1u << lesson);

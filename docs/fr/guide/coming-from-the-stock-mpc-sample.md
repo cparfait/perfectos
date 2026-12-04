@@ -74,7 +74,7 @@ plug-ins, le mixer et Song (voir [Basic et Full](settings.md)).
 | Un projet, c'est un kit. | Un projet a 16 pistes. Chaque piste peut être un kit, un keygroup, un instrument plug-in, une piste MIDI ou une piste audio. Un nouveau projet n'a aucune piste : il s'ouvre sur la piste 1 avec le choix des types de piste. Pour démarrer avec le kit d'usine du MPC sur la piste 1, appuie sur **B3** (**NEW**) sur la page Project, puis sur **B2** (**KIT**). |
 | **PAD BANK** maintenu + Pads 1–8 saute aux banques A–H. | **PAD BANK** maintenu + pad sélectionne la piste 1–16. Pour changer de banque, maintiens **PAD BANK** et tourne l'encodeur, ou appuie sur **−** / **+**. |
 | **SAMPLE** ouvre le mode Sample. | **SAMPLE** ouvre **Stage**, les pages de son de la piste sélectionnée, depuis n'importe quelle page. Sur un kit, Stage contient les pages du mode Sample. Sur Stage, **SAMPLE** revient à la première page de **B1**. Maintiens **SAMPLE** pour voir les pads de la piste : **Pads** sur un kit, **Keys** sur un instrument. |
-| En mode Sequence, les pads choisissent les séquences. | Pareil : **SEQ** ouvre **Sequences**, et les pads lancent une séquence sur toutes les pistes. **B2** et **B3** ouvrent **Roll** et **Motion**. Maintiens **SEQ** sur n'importe quelle page pour voir les patterns de la piste sélectionnée ; **SHIFT** + pad lance alors une séquence. |
+| En mode Sequence, les pads choisissent les séquences. | Avec Settings > **SEQ** > **Sequences** sur **On** (c'est désactivé par défaut : patterns seulement), pareil : **SEQ** ouvre **Sequences**, et les pads lancent une séquence sur toutes les pistes. **B2** et **B3** ouvrent **Roll** et **Motion**. Maintiens **SEQ** sur n'importe quelle page pour voir les patterns de la piste sélectionnée ; **SHIFT** + pad lance alors une séquence. |
 | Une séquence joue tous les pads du kit. | Une séquence garde un pattern par piste. Chaque piste a ses propres 128 patterns, en banques A–H. Pour mettre une piste sur un autre pattern dans la séquence, appuie de nouveau sur **B1** pour **Patterns**, ou maintiens **SEQ** et appuie sur un pad. |
 | Le mode Song est une liste de séquences. | **Song** est une ligne de temps avec une ligne (lane) par piste. Tu y poses des clips de patterns, tu ajoutes des repères (markers) et des changements de tempo. Le morceau d'un projet d'origine s'ouvre sous forme de clips, avec un repère par étape. |
 | Les projets sont sur le disque interne. | Les projets de Perfect'OS sont sur la carte, dans `PerfectOS/Projects`. Dans la liste des projets, **B2** (**INTERNAL**) montre le disque interne. Les projets d'origine s'ouvrent en copie (voir [Les projets MPC Sample](projects-and-files.md)). |
@@ -99,13 +99,17 @@ Voici les gestes que les habitués de l'app d'origine cherchent en premier.
    piste 1 affiche les types de piste : enfonce l'encodeur sur **Drum**,
    puis sur une source. **SAMPLE SELECT**, **SAMPLE**, **CHOP**, **SAMPLE
    RECORD** et **16 LEVELS** marchent sur le kit comme sur l'app d'origine.
-3. **Tape sur SEQ pour les séquences, maintiens-le pour les patterns.** Un
+3. **Tape sur SEQ pour les séquences, maintiens-le pour les patterns.** Les
+   séquences sont désactivées par défaut : mets d'abord Settings > **SEQ** >
+   **Sequences** sur **On** (sinon, **SEQ** ouvre Patterns). Un
    appui bref sur **SEQ** ouvre **Sequences** (ou Patterns, Roll ou Motion,
    si l'une de ces pages était la dernière ouverte sur la piste). Maintenir
    **SEQ** transforme les pads en patterns de la piste sélectionnée, depuis
    n'importe quelle page ; **SHIFT** + pad lance une séquence sur toutes les
-   pistes. Le changement arrive à la mesure suivante, ou tout de suite si la
-   lecture est arrêtée.
+   pistes. Le changement arrive quand le pattern ou la séquence en cours se
+   termine, comme sur l'app d'origine, ou tout de suite si la lecture est
+   arrêtée. Pour changer à la mesure suivante, mets Settings > **SEQ** >
+   **Launch** sur **Next bar**.
 
    ![SEQ maintenu : le panneau](../../images/screens/seqsheet.png)
 

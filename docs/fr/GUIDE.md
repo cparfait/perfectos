@@ -43,6 +43,7 @@ Perfect'OS est un fork de Melodee par Kerem Kiliç (Ellic Studio).
    - [La page Pads](guide/kits-and-sampling.md#la-page-pads)
    - [Charger des samples](guide/kits-and-sampling.md#charger-des-samples)
    - [Instruments échantillonnés](guide/kits-and-sampling.md#instruments-échantillonnés)
+   - [Expansions et pochettes](guide/kits-and-sampling.md#expansions-et-pochettes)
    - [Banques](guide/kits-and-sampling.md#banques)
    - [Chop](guide/kits-and-sampling.md#chop)
    - [Enregistrer un sample](guide/kits-and-sampling.md#enregistrer-un-sample)

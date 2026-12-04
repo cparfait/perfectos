@@ -103,8 +103,8 @@ la case du pattern en lecture.
 Un nouveau projet n'a aucune piste : il s'ouvre sur la piste 1, avec le
 choix des types de piste.
 
-Choisis une piste vide avec **PAD BANK** + pad, ou appuie sur **SAMPLE**
-sur une piste vide. Stage affiche les types de piste comme sur le MPC :
+Choisis une piste vide avec **PAD BANK** + pad (sur le mixer, enfonce
+ensuite l'encodeur), ou appuie sur **SAMPLE** sur une piste vide. Stage affiche les types de piste comme sur le MPC :
 **Drum**, **Keygroup**, **Plugin**, **MIDI** et **Audio**, puis une carte
 **Learn** pour les leçons. Tourne
 l'encodeur pour parcourir les cartes et enfonce-le pour choisir la carte du

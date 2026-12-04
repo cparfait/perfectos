@@ -84,7 +84,8 @@ sort.
   - La molette de pitch fait varier la hauteur des pistes de plug-in et des
     kits (2 demi-tons dans chaque sens sur un kit). La molette de modulation
     et la molette de pitch s'enregistrent comme des lignes Motion
-    (automations) sur la piste sélectionnée.
+    (automations) sur la piste sélectionnée, comme la pression sur une piste
+    de plug-in ou une piste MIDI.
   - La pédale de sustain (CC 64) tient les notes d'un kit. Les pistes de
     plug-in reçoivent tous les CC tels qu'ils arrivent. Les pistes MIDI
     renvoient les CC sur leur propre port et leur propre canal.
@@ -248,8 +249,8 @@ selon la version de MIDI Control Center.
    103 et 104.
 2. Bouge le fader 1 pour choisir une piste. Appuie sur un pad de la banque A
    pour lancer le pattern de cette piste, ou sur un pad de la banque B pour
-   lancer une séquence. Les deux démarrent à la mesure suivante (tout de
-   suite à l'arrêt).
+   lancer une séquence. Les deux démarrent comme le dit Settings > **SEQ** >
+   **Launch** (tout de suite à l'arrêt).
 
 Utilise pour Remote un canal sur lequel aucune piste ne joue. Les Remote CC
 n'arrivent pas jusqu'aux pistes.

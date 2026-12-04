@@ -36,11 +36,11 @@ reste des lignes de ce côté.
 | Page | Réglages |
 | --- | --- |
 | **PADS** | Réponse des pads (soft, medium, hard, full level), pression des pads, Repeat velocity (Strike : chaque répétition aussi forte que la frappe du pad ; Pressure : aussi forte que la pression sur le pad tenu), lumière des pads (couleurs des pistes, blanc, éteint), **Pad fade** (vitesse à laquelle la lumière d'un pad s'éteint après la fin de son son : 60, 100, 150 ou 250 ms), **Tap Tempo light** (clignote sur le temps pendant la lecture, on ou off) |
-| **SEQ** | **Rec quantize** (on ou off, comme **SHIFT** + **Pad 10** : les notes enregistrées se calent sur le **Q** du pattern), **Follow** (Step Edit et Roll pendant que le pattern joue : Off, Page ou Step ; voir [Séquençage](sequencing.md)), **Note preview** (on ou off : une note que tu écris ou déplaces sur Step Edit ou Roll sans la jouer est entendue une fois ; voir [Séquençage](sequencing.md)), **Mute** (**Audio** : une piste ou un pad coupé se tait tout de suite ; **Notes** : il ne joue plus de nouvelles notes et ce qu'il joue se termine naturellement ; voir [Les bases](basics.md)), **Mute quantize** (on ou off : pendant qu'un pattern joue, les mutes et les solos attendent le pas suivant de son **Q** ; voir [Les bases](basics.md)), **Seq + pad** (**Patterns** : **SEQ** + pad lance un pattern, **SEQ** + **SHIFT** + pad une séquence ; **Sequences** : l'inverse ; voir [Séquençage](sequencing.md)), ce que copie Double Seq, la longueur et la grille de Capture, **Autosave** (On, ou Off : le projet n'est enregistré que quand tu l'enregistres toi-même ; voir [Projets et fichiers](projects-and-files.md)) |
-| **KNOBS** | Reprise (takeover) des boutons, des boutons Knob FX et du fader : Pickup, Scaled ou Instant |
-| **SCREEN** | **Language** (langue des leçons : English, Français, Deutsch, Italiano ou Español ; un appui sur l'encodeur passe à la suivante), **Palette** et **Font** (voir plus bas), **Brightness** (20 à 100 %), **Screensaver** (Off, 1, 2, 5, 10 ou 30 min ; voir plus bas), barre de position en haut ou en bas, **Plug-in screens** (l'écran propre d'un plug-in et les illustrations des fichiers de pages, on ou off), Screen mirror (on ou off), sa résolution et sa fréquence d'images : l'écran vu comme une caméra USB par un ordinateur |
+| **SEQ** | **Sequences** (**Off**, par défaut : patterns seulement, pas de page Sequences ; **On** : les séquences, voir [Séquençage](sequencing.md#séquences) ; une leçon le met sur **On** le temps de la leçon), **Rec quantize** (on ou off, comme **SHIFT** + **Pad 10** : les notes enregistrées se calent sur le **Q** du pattern), **Follow** (Step Edit et Roll pendant que le pattern joue : Off, Page ou Step ; voir [Séquençage](sequencing.md)), **Note preview** (on ou off : une note que tu écris ou déplaces sur Step Edit ou Roll sans la jouer est entendue une fois ; voir [Séquençage](sequencing.md)), **Mute** (**Audio** : une piste ou un pad coupé se tait tout de suite ; **Notes** : il ne joue plus de nouvelles notes et ce qu'il joue se termine naturellement ; voir [Les bases](basics.md)), **Mute quantize** (on ou off : pendant qu'un pattern joue, les mutes et les solos attendent le pas suivant de son **Q** ; voir [Les bases](basics.md)), **Launch** (**Pattern end**, par défaut : un pattern ou une séquence que tu lances pendant la lecture démarre quand celui qui joue se termine, comme sur l'app d'origine ; **Next bar** : à la mesure suivante ; une leçon le met sur **Next bar** le temps de la leçon ; voir [Séquençage](sequencing.md#quand-un-lancement-démarre)), **Seq + pad** (**Patterns** : **SEQ** + pad lance un pattern, **SEQ** + **SHIFT** + pad une séquence ; **Sequences** : l'inverse ; voir [Séquençage](sequencing.md)), ce que copie Double Seq, la longueur et la grille de Capture, **Autosave** (On, ou Off : le projet n'est enregistré que quand tu l'enregistres toi-même ; voir [Projets et fichiers](projects-and-files.md)) |
+| **KNOBS** | Reprise (takeover) des boutons, des boutons Knob FX et du fader : Pickup, Scaled ou Instant. **Fader lock** (on ou off : le fader commande le volume du dernier pad sur toutes les pages sauf le mixer ; voir [Mixer et effets](mixer-and-effects.md#fader)) |
+| **SCREEN** | **Language** (langue des leçons : English, Français, Deutsch, Italiano ou Español ; un appui sur l'encodeur passe à la suivante), **Palette** et **Font** (voir plus bas), **Brightness** (20 à 100 %), **Screensaver** (Off, 1, 2, 5, 10 ou 30 min ; voir plus bas), **Screensaver art** (Logo ou Cover), **Expansions** (l'ordre des expansions dans le navigateur : Track type, Name ou Maker ; voir [Kits et sampling](kits-and-sampling.md#expansions-et-pochettes)), barre de position en haut ou en bas, **Plug-in screens** (l'écran propre d'un plug-in et les illustrations des fichiers de pages, on ou off), Screen mirror (on ou off), sa résolution et sa fréquence d'images : l'écran du MPC sur un ordinateur, comme caméra USB ou par le réseau (voir plus bas) |
 | **AUDIO** | Sample rate et audio buffer, **USB volume**, **USB out**, **USB-C in**, **Direct level**, **File sharing**, et sous les lignes **DSP** et **PDC** : voir le détail juste après ce tableau |
-| **SAMPLING** | Réglages d'Audio Recall, quand une prise Free s'arrête toute seule, et le niveau considéré comme du silence (**Silence below**) |
+| **SAMPLING** | **Recall length** (25 s, 1, 2 ou 4 min : jusqu'où remonte Audio Recall ; voir [Kits et sampling](kits-and-sampling.md#audio-recall-et-resample)), les autres réglages d'Audio Recall, quand une prise Free s'arrête toute seule, et le niveau considéré comme du silence (**Silence below**) |
 | **MIDI** | MIDI Config (voir [MIDI et synchronisation](midi-and-sync.md)) |
 | **ABOUT** | L'état du MPC : charge du processeur, décrochages audio, place sur la carte, charge des plug-ins. **B3** affiche la version et ce sur quoi Perfect'OS est construit. |
 
@@ -160,6 +160,11 @@ prise de sample est armée ou en cours d'enregistrement, ou qu'un rendu
 tourne. N'importe quel bouton, bouton rotatif, pad ou note MIDI fait revenir
 la page, et fait aussi son action habituelle. Désactivé par défaut.
 
+**Screensaver art** choisit ce qui rebondit : **Logo**, ou **Cover**, la
+pochette du kit ou du keygroup de la piste sélectionnée (voir
+[Expansions et pochettes](kits-and-sampling.md#expansions-et-pochettes)). Une
+piste sans pochette affiche le logo.
+
 ## Palette et police
 
 Dans **SCREEN**, appuie sur **Push** sur **Palette** ou **Font** pour
@@ -193,11 +198,15 @@ et Manrope, et deux polices pixel : Melodee Pixel et VT323.
 > sur le MPC.
 
 Screen Mirror (recopie d'écran) affiche l'écran du MPC sur un ordinateur.
-Il demande le firmware MPC 1.3.0.12. Avec le firmware 1.4, les lignes
-restent, mais l'ordinateur ne voit aucune caméra.
-
 Dans **SCREEN**, avec **Screen mirror** activé, un ordinateur branché en
-USB-C voit le MPC comme une caméra appelée **MPC Sample**. Choisis-la dans
+USB-C peut montrer l'écran du MPC. Avec le firmware 1.3.0.12, le MPC est une
+caméra USB. Avec le firmware 1.4, il envoie l'écran par le réseau USB-C à la
+place : voir [Par le réseau](#par-le-réseau-firmware-14).
+
+### Comme une caméra (firmware 1.3.0.12)
+
+Un ordinateur branché en USB-C voit le MPC comme une caméra appelée
+**MPC Sample**. Choisis-la dans
 n'importe quelle appli de caméra (QuickTime Player, OBS, un appel vidéo)
 pour montrer l'écran. Les Mac, les PC Windows et Linux et les iPad en USB-C
 l'acceptent ; les iPhone n'acceptent pas les caméras USB.
@@ -237,6 +246,33 @@ l'actives, le désactives ou changes la résolution.
 > affiche la caméra, l'image s'arrête un instant puis reprend.
 
 ![Screen Mirror dans SCREEN](../../images/screens/settingsmirror.png)
+
+### Par le réseau (firmware 1.4)
+
+Le firmware 1.4 ne laisse pas les applis charger le pilote de caméra, alors le
+MPC envoie l'écran sous forme de flux vidéo par le réseau USB-C :
+
+- Dans un navigateur sur l'ordinateur, ouvre **perfectos.local/mirror**.
+  L'écran remplit la fenêtre, avec des pixels bien nets. Dans le coin, tu
+  trouves les étapes pour OBS et l'adresse du flux : clique dessus pour la
+  copier. Le coin se cache quand la souris ne bouge plus ; bouge la souris
+  pour le faire revenir.
+- Dans OBS, ajoute une **Media Source**, décoche **Local File** et colle
+  `http://perfectos.local:8090/stream.mjpg` comme entrée. Pour des pixels
+  nets, fais un clic droit sur la source et choisis **Scale Filtering** >
+  **Point**. VLC ouvre la même adresse (**File** > **Open Network**).
+
+Les applis qui n'acceptent que des caméras, comme QuickTime Player ou un
+appel vidéo, ne le voient pas. La **Virtual Camera** d'OBS peut le leur
+transmettre.
+
+**Resolution** et **Frame rate** marchent comme plus haut ; toutes les
+tailles sont en JPEG. Le MPC ne fabrique les images que pendant qu'un
+navigateur ou une appli les affiche, et seulement quand l'écran a changé.
+Sous les lignes : **READY** (personne ne regarde) ou **LIVE** (un navigateur
+ou une appli l'affiche), et l'adresse à droite. Rien ne se reconnecte quand
+tu l'actives, le désactives ou changes la résolution : l'audio USB et le MIDI
+continuent.
 
 ---
 

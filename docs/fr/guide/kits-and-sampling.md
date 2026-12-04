@@ -132,9 +132,16 @@ un exemple.
 
 ### TUNE
 
-**TUNE** : **K1** les demi-tons, **K2** l'accord fin en cents, **K3** Warp
-(Off, 50–200 %, ou Seq pour caler le sample sur le tempo). **SHIFT** + **K3**
-règle le nombre de temps contenus dans le sample.
+**TUNE** : **K1** les demi-tons, **K2** l'accord fin en cents (−90 à +90),
+**K3** Warp (Off, 50–200 %, ou Seq pour caler le sample sur le tempo).
+**SHIFT** + **K3** règle le nombre de temps contenus dans le sample.
+
+L'accordeur (tuner) sous la forme d'onde montre la note que joue un coup sur
+le pad, et de combien de cents elle est à côté de cette note (en orange quand
+elle est fausse, en vert à moins de 3 cents). Appuie sur **SHIFT** + **B1**
+(**TUNE**) pour régler **K2** de façon que cette note soit juste ; l'annulation
+(**SHIFT** + **−**) revient en arrière. Un sample sans note unique (une
+batterie, une phrase, un accord) affiche **No note**, et **TUNE** ne fait rien.
 
 ### PLAY
 
@@ -380,17 +387,101 @@ vraie hauteur, comme les pads.
 > part, avec ses notes. Un pad issu d'un programme de batterie MPC reste sur
 > son kit.
 
+## Expansions et pochettes
+
+Le navigateur affiche la pochette (cover) des expansions MPC, et des autres
+bibliothèques de sons qui ont une image. Une **expansion** est un pack de sons
+pour MPC, avec des kits et des keygroups.
+
+Dans `PerfectOS/Samples/Expansions`, il montre une expansion à la fois : sa
+pochette, son nom, son créateur (maker), et combien de kits (icône de pads) et
+de keygroups (icône de clavier) elle contient. Les points montrent où tu es
+dans le dossier. Tourne la molette **Data** pour passer de l'une à l'autre, et
+appuie sur **Push** pour en ouvrir une. Une expansion sans image affiche ses
+initiales. Un `.xpn` qui n'est pas encore installé affiche sa pochette avec une
+flèche vers le bas : **Push** l'installe.
+
+N'importe quel autre dossier prend la même vue quand au moins la moitié de ses
+lignes sont des expansions (des dossiers avec un `Expansion.xml`, ou des
+fichiers `.xpn`). Les packs rangés dans un dossier à toi, par exemple `Packs`,
+montrent donc aussi leur pochette. Un dossier de samples avec une seule
+expansion au milieu reste une liste.
+
+![Le dossier Expansions](../../images/screens/samplesexpansions.png)
+
+Sur une piste keygroup, les expansions qui ont des keygroups viennent en
+premier, et dans un dossier les programmes keygroup passent avant les kits.
+Sur toutes les autres pistes, les kits viennent en premier. Settings >
+**SCREEN** > **Expansions** règle l'ordre des expansions : **Track type**
+(comme ci-dessus), **Name** (le nom) ou **Maker** (le créateur indiqué dans
+l'`Expansion.xml` de l'expansion, puis le nom). Track type et Maker ont besoin
+de lire chaque expansion une fois : la première fois qu'un dossier s'ouvre, il
+est trié par nom. Perfect'OS lit chaque programme pour distinguer un kit d'un
+keygroup : peu importe comment l'expansion se décrit elle-même.
+
+À l'intérieur d'une expansion, une bande de sa pochette passe au-dessus de la
+liste. Les dossiers qu'elle contient montrent la même bande.
+
+![Dans une expansion](../../images/screens/samplesexpansion.png)
+
+Quand le curseur est sur un `.xpn` dans n'importe quel autre dossier, une
+fenêtre sous sa ligne montre sa pochette, son nom, son créateur, ses programmes
+et sa taille avant que tu l'installes.
+
+![Une expansion avant son installation](../../images/screens/samplesxpn.png)
+
+La pochette s'affiche aussi sur **LOAD KIT**, à côté des infos d'un keygroup
+sur **ZONES**, et sur les lignes de **STARRED** et **RECENT**, où elle prend la
+place du nom du dossier. Le réglage **Screensaver art** peut la faire rebondir
+sur l'écran (voir [Réglages](settings.md#économiseur-décran)).
+
+D'où vient une pochette :
+
+| Quoi | Sa pochette |
+| --- | --- |
+| Une expansion | L'image que nomme son `Expansion.xml`, sinon n'importe quel JPEG, PNG ou GIF dans son dossier principal |
+| Un autre dossier | Une image appelée `cover`, `folder` ou `artwork` (`.jpg`, `.png` ou `.gif`) |
+| Un preset DecentSampler | Son image de fond ; un dossier de presets prend celle du premier |
+| Un fichier | La pochette de son dossier, ou celle d'un dossier au-dessus, dans `PerfectOS/Samples` |
+
 ## Banques
 
-Un fichier de banque enregistre une banque de 16 pads, avec leurs réglages et
-leurs effets.
+Un fichier de banque enregistre des banques de ton kit, avec les réglages et
+les effets de leurs pads : une banque de 16 pads, plusieurs banques, ou toutes
+les banques remplies. Les fichiers de banque sont enregistrés dans
+`PerfectOS/Samples/Banks`.
 
-- Pour enregistrer la banque affichée : ouvre le navigateur de samples et
-  appuie sur **SHIFT** + **SAMPLE SELECT**. Donne un nom à la banque. Elle est
-  enregistrée dans `PerfectOS/Samples/Banks`.
-- Pour charger une banque : choisis la banque avec **PAD BANK**, puis appuie
-  sur l'encodeur sur un fichier de banque (l'icône de couches empilées) dans le
-  navigateur.
+### Enregistrer des banques
+
+1. Ouvre le navigateur de samples et appuie sur **SHIFT** + **SAMPLE SELECT**.
+   **SAVE BANK** s'ouvre, avec la banque affichée déjà choisie.
+2. Pour ajouter une banque, tourne jusqu'à sa carte et appuie. Appuie de
+   nouveau pour la retirer.
+3. Tourne jusqu'à **SAVE** et appuie. Donne un nom au fichier et appuie sur
+   **B3** (**SAVE**).
+
+| Carte | Ce qu'elle fait |
+| --- | --- |
+| **SAVE** | Enregistre les banques choisies en dessous dans un seul fichier. |
+| **WHOLE KIT** | Enregistre toutes les banques remplies du kit dans un seul fichier. |
+| **BANK A** à **BANK H** | Les banques de ton kit. Un appui choisit une banque ou la retire. Une banque vide ne peut pas être choisie. |
+
+Un kit qui n'a qu'une banque remplie passe directement au nom. **B1**
+(**BACK**) ferme la fenêtre sans enregistrer.
+
+### Charger des banques
+
+- Un fichier d'une seule banque : choisis la banque avec **PAD BANK**, puis
+  appuie sur l'encodeur sur le fichier de banque (l'icône de couches
+  empilées) dans le navigateur. Il remplace la banque affichée.
+- Un fichier de plusieurs banques : appuie sur l'encodeur dessus. **LOAD KIT**
+  s'ouvre, et chaque banque du fichier va dans la banque d'où elle a été
+  enregistrée (`from A`, `from B`). Change les cartes comme pour un kit MPC
+  (voir plus bas), puis tourne jusqu'à **LOAD** et appuie. **WHOLE KIT** met
+  chaque banque du fichier dans sa propre banque et vide les autres banques
+  de ton kit.
+
+Une banque venue d'un fichier remplace les 16 pads de la banque où elle va.
 
 ![Fichiers de banque dans le navigateur](../../images/screens/banks.png)
 
@@ -447,8 +538,9 @@ allumé, les slices que tu tapes sont enregistrées (voir
 | **SHIFT** + encodeur | Déplacer cette coupe jusqu'à l'attaque suivante ou précédente. |
 | **−** / **+** | La slice d'avant / d'après. |
 | **SHIFT** + **K1** / **K2** | Zoomer sur le début / la fin de la slice. |
-| **PAD BANK** | Les 16 slices suivantes sur les pads (A : 1–16, B : 17–32, jusqu'à D). **SHIFT** + **PAD BANK** : les 16 précédentes. |
+| **PAD BANK** | Les 16 slices suivantes sur les pads (A : 1–16, B : 17–32, jusqu'à H). **SHIFT** + **PAD BANK** : les 16 précédentes. Sur la fenêtre **TO PADS** : la banque où commencent les slices. |
 | **B1** (**CANCEL**) | Quitter sans changer les pads. |
+| **B2** (**PREVIEW**) | Active ou coupe l'écoute d'une coupe après l'avoir déplacée. La LED s'allume quand c'est actif. Pas en Auto, où **B2** est **CLEAN**. |
 | **B3** (**TO PADS**) | Poser les slices sur des pads, en Poly, Mono, Thru ou Kit, avec un pattern qui les joue. |
 | **SHIFT** + **B1** (**EXTRACT**) | Enregistrer la slice comme nouveau fichier dans `PerfectOS/Samples/Edits` et la poser sur le prochain pad vide. **SHIFT** + **ERASE** fait la même chose. |
 | **SHIFT** + **B2** (**SPLIT**) | Couper la slice en deux. |
@@ -473,7 +565,7 @@ Sélectionner une slice avec **−** / **+** amène les pads sur sa banque.
    c'est la ligne la plus large, avec **START** en bas à gauche.
 2. Tourne l'encodeur pour déplacer le début. L'écran zoome sur la coupe. Quand
    tu t'arrêtes, tu entends la coupe une fois, d'un peu avant jusque dans la
-   slice.
+   slice (avec **B2** **PREVIEW** actif).
 3. Pour faire sauter la coupe d'une attaque à l'autre, maintiens **SHIFT** et
    tourne l'encodeur. Les attaques (hits) sont les petites marques le long du
    bas de la forme d'onde.
@@ -589,7 +681,10 @@ mini-tranche. **ERASE** + **CHOP** retire aussi les coupes à la main.
 1. Appuie sur **B3** (**TO PADS**). La fenêtre montre le nombre de slices et le
    premier pad vide où elles iront, par exemple **from A05**. Elle démarre sur
    ton dernier choix.
-2. Tourne l'encodeur jusqu'à **POLY**, **MONO**, **THRU** ou **KIT** :
+2. Pour commencer dans une autre banque, appuie sur **PAD BANK** (**SHIFT** +
+   **PAD BANK** pour la banque d'avant). La fenêtre montre le premier pad vide
+   à partir du pad 1 de cette banque, par exemple **from C01**.
+3. Tourne l'encodeur jusqu'à **POLY**, **MONO**, **THRU** ou **KIT** :
    - **POLY** : les slices jouent les unes par-dessus les autres.
    - **MONO** : une slice à la fois. Les slices partagent un mute group.
    - **THRU** : une slice à la fois, et chacune joue jusqu'à la fin de la
@@ -599,8 +694,12 @@ mini-tranche. **ERASE** + **CHOP** retire aussi les coupes à la main.
      longue d'entre elles. Les grosses caisses viennent d'abord, puis les
      caisses claires, les charleys et le reste. Les charleys partagent un mute
      group. La carte indique combien il y a de sons.
-3. Appuie sur l'encodeur. Les slices vont sur les pads vides à partir de ce
+4. Appuie sur l'encodeur. Les slices vont sur les pads vides à partir de ce
    pad, et Stage s'ouvre.
+
+Les pads déjà remplis sont sautés : les slices passent autour. S'il n'y a plus
+de pad vide à partir de la banque choisie, la fenêtre affiche
+**no empty pad from C01** et reste ouverte.
 
 **B1** (**BACK**) ferme la fenêtre. MONO, THRU et les charleys de KIT utilisent
 le mute group du pad découpé, ou le premier libre. Les slices posées sur des
@@ -635,7 +734,7 @@ n'est pris pour une slice.
 3. Tape les pads des slices. Chaque slice joue avec le son propre du pad
    (accord, enveloppe, filtre, effets) et est enregistrée comme une note de ce
    pad. Une note dure aussi longtemps que tu maintiens son pad. **PAD BANK**
-   donne accès aux slices 17–64.
+   donne accès aux slices 17–128.
 4. Appuie de nouveau sur **SEQ RECORD** pour arrêter l'enregistrement.
 
 Tant que Seq Record est éteint ou que le transport est arrêté, les pads jouent
@@ -731,9 +830,20 @@ prise, les pads jouent cette piste.
 ## Audio Recall et Resample
 
 - **Audio Recall** (**SHIFT** + **SAMPLE RECORD**) : l'entrée est toujours
-  enregistrée dans une mémoire tampon de 25 secondes. Audio Recall pose la
-  dernière phrase sur le prochain pad vide. Pratique pour garder une idée que
-  tu viens de jouer sans avoir lancé l'enregistrement.
+  enregistrée dans une mémoire tampon. Audio Recall pose la dernière phrase
+  sur le prochain pad vide. Pratique pour garder une idée que tu viens de
+  jouer sans avoir lancé l'enregistrement. La mémoire tampon dure
+  25 secondes ; règle **Recall length** dans Settings (**SAMPLING**) sur 1, 2
+  ou 4 minutes pour en avoir plus. Une mémoire plus longue prend plus de
+  mémoire vive (4 minutes à 48 kHz : environ 92 Mo), et une nouvelle durée
+  repart d'une mémoire vide.
+- Avec **Resample** comme source dans Input Config, la mémoire tampon
+  enregistre le mix avant **MAIN VOLUME** : les patterns qui jouent, les
+  changements d'effets et de samples au moment où tu les fais, et une entrée
+  que tu écoutes par une piste audio, une boucle ou l'entrée **AUDIO** d'une
+  piste MIDI. Le son d'un ordinateur par l'USB-C n'y est que si **USB-C in**
+  est sur **Tracks** (Settings, **AUDIO**) : en **Direct**, il part tout
+  droit vers les prises jack.
 - **Resample** (**SHIFT** + **Pad 11**, puis un pad) : le **resample**
   enregistre ce que le MPC joue pour en faire un nouveau sample. Ici, il
   enregistre le pattern sélectionné, avec toutes les pistes qui jouent, sur le

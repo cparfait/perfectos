@@ -21,7 +21,9 @@ la boucle de 8 mesures. On le place sur un pad pour le jouer.
 instrument, du MIDI ou de l'audio). Perfect'OS en a 16.
 
 **Séquence** : ce que le MPC rejoue en boucle, quelques mesures de toutes tes
-pistes ensemble. On en enchaîne plusieurs pour faire un morceau.
+pistes ensemble. On en enchaîne plusieurs pour faire un morceau. Dans
+Perfect'OS, les séquences sont désactivées par défaut : active-les dans
+Settings > **SEQ** > **Sequences**.
 
 **Pattern** : les notes d'une piste pour une séquence. Une piste peut avoir
 plusieurs patterns et passer de l'un à l'autre.
@@ -115,6 +117,10 @@ fichier sur la carte (formats VST3, VST2, LV2, CLAP).
 
 **Preset** : un réglage enregistré d'un instrument ou d'un effet, qu'on rappelle
 d'un geste.
+
+**Expansion** : un pack de sons pour MPC (kits et keygroups), vendu ou offert,
+souvent avec une image de pochette (cover). Le navigateur de samples affiche
+cette pochette (voir [Expansions et pochettes](guide/kits-and-sampling.md#expansions-et-pochettes)).
 
 ## Séquence et jeu
 

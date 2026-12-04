@@ -155,6 +155,11 @@ LEARN (il affiche la langue en cours), ou Settings, **SCREEN**, **Language**.
 | Mixer | Volume, panoramique, réverbération partagée, effets de piste, effets en direct. |
 | Faire un morceau | Séquences en direct, la page Song, enregistrer, exporter, récupérer sur l'ordinateur. |
 
+Pendant un cours, Perfect'OS met Settings > **SEQ** > **Sequences** sur
+**On** et **Launch** sur **Next bar**, pour que les séquences et les
+patterns changent à la mesure suivante. À la fin du cours, il remet ces deux
+réglages comme tu les avais (voir [Séquences](sequencing.md#séquences)).
+
 ## La reprise des potards
 
 **K1**–**K3** sont des potards absolus : leur position physique correspond
@@ -284,9 +289,9 @@ nouveau sur le pad avant pour l'annuler. Avec **Mute quantize** désactivé,
 le mute s'entend tout de suite. Arrêter la lecture applique tout mute
 encore en attente.
 
-Le mute d'une piste est gardé dans la séquence en cours. Lancer une séquence
-remet le mute de chaque piste tel que la séquence l'a gardé, à la mesure
-suivante. Voir [Les séquences](sequencing.md). Le solo et les mutes de pads
+Avec **Sequences** activé (Settings > **SEQ**), le mute d'une piste est
+gardé dans la séquence en cours. Lancer une séquence remet le mute de chaque
+piste tel que la séquence l'a gardé, quand ses patterns démarrent. Voir [Les séquences](sequencing.md). Le solo et les mutes de pads
 de kit ne sont pas gardés.
 
 Le réglage **Mute** dans [Settings](settings.md) (**SEQ**) décide de ce que
@@ -313,7 +318,7 @@ Les pads montrent ce que fait un appui sur la page :
 - Plus c'est lumineux, plus c'est important : le pad sélectionné, la
   vélocité d'une note (la force de frappe, de 1 à 127), un pattern en
   lecture.
-- Un clignotement veut dire que le pad attend la mesure suivante.
+- Un clignotement veut dire que le pad attend que son lancement démarre.
 
 Tu peux passer les lumières des pads en blanc ou les éteindre, et régler la
 vitesse à laquelle un pad s'éteint après la fin de son son, dans

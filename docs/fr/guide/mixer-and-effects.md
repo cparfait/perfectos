@@ -94,7 +94,8 @@ pour ouvrir le mixer. Il est aussi sur le pad 9 (**MIXER**) du **GO** du Menu.
 
 Le mixer s'ouvre sur les strips : tous les canaux de la rangée côte à côte,
 chacun avec son numéro, un vumètre stéréo, son fader et **M** ou **S** quand
-mute ou solo est actif. La strip du canal sélectionné est allumée.
+mute ou solo est actif. La strip du canal sélectionné est allumée. Son nom
+s'affiche dans sa couleur à côté de **SELECT**.
 
 Maintiens **+** pour ouvrir la carte du canal sélectionné. Maintiens **−**
 pour revenir aux strips. Le mixer reste sur la vue que tu as quittée jusqu'au
@@ -121,9 +122,9 @@ Le bloc que tu choisis reste quand tu choisis un autre canal.
 
 | Commande | Action |
 | --- | --- |
-| Pads | Sélectionnent un canal. Pas de son. Une piste vide ouvre ses [cartes de nouvelle piste](tracks.md). |
+| Pads | Sélectionnent un canal. Pas de son. Une piste vide est seulement sélectionnée : enfonce l'encodeur pour ouvrir ses [cartes de nouvelle piste](tracks.md). **B1** (**CANCEL**) sur ces cartes te ramène au mixer. |
 | Encodeur | Tourner : sélectionne le canal suivant. |
-| Appui sur l'encodeur | Sur EQ ou COMP : active ou coupe. Sur FX : édite l'effet allumé sur sa page FX ; sur le **+**, ouvre le choix d'effet. |
+| Appui sur l'encodeur | Sur EQ ou COMP : active ou coupe. Sur FX : édite l'effet allumé sur sa page FX ; sur le **+**, ouvre le choix d'effet. Sur une piste vide : ses cartes de nouvelle piste. |
 | **SHIFT** + appui sur l'encodeur | Nomme la piste sélectionnée (voir [Nommer](projects-and-files.md)). |
 | **−** / **+** | Parcourent le bloc allumé : première et deuxième rangée de SENDS et COMP, les trois groupes de l'EQ, les effets et le **+** de FX. Agissent quand tu relâches. |
 | Maintenir **+** | La carte. |
@@ -525,6 +526,12 @@ valeur que suit le fader, son nom et le fader. Appuie à nouveau sur **SHIFT** +
 - **K1**–**K3** sont les valeurs favorites de la piste. Tournes-en une et le
   fader la prend. N'importe quel potentiomètre de n'importe quelle page fait
   de même tant que le fader n'est pas épinglé.
+- **B1** (**LOCK**) verrouille le fader sur le volume du dernier pad que tu
+  as joué, sur toutes les pages sauf le mixer, où il commande toujours le
+  niveau du canal sélectionné. Les potards et les cibles du fader ne le
+  changent pas. Sur une piste sans pads, il commande le niveau de la piste.
+  Le verrou vaut pour toutes les pistes. Tu le trouves aussi dans Settings,
+  **KNOBS**, **Fader lock**.
 - **B2** (**PIN**) garde le fader sur sa cible actuelle.
 - **B3** (**FADER**) active ou coupe le fader.
 - Tourne l'encodeur pour choisir une cible du fader. La cible que tu choisis

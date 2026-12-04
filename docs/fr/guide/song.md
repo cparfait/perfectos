@@ -62,6 +62,11 @@ où en est le morceau : une boucle placée au milieu d'un clip plus long reste
 donc en place. Un clip que tu modifies pendant qu'il joue s'entend à partir de
 la mesure suivante.
 
+Un clip qui se termine au milieu de son pattern coupe ses sons à sa fin : les
+samples one-shot et les notes tenues ne débordent pas sur la mesure suivante.
+Un clip qui se termine à la fin de son pattern les laisse résonner. Un clip
+coupé (mute) placé après lui les arrête.
+
 **Ligne de tempo** : **SHIFT** + **K1** (**BAR TEMPO**) règle le tempo à
 partir de la mesure du curseur. Descends sous 30 (**Off**) pour retirer ce
 point. **SHIFT** + **K2** (**SHAPE**) fait du changement un **Step** (un saut
@@ -105,7 +110,10 @@ lances devient un clip.
 2. Appuie sur **SEQ RECORD**.
 3. Lance des patterns ou des séquences : sur Patterns, sur Sequences, ou avec
    **SEQ** maintenu. Chaque lancement démarre un clip sur la ligne de cette
-   piste à la mesure suivante. Le clip s'allonge d'une mesure à la fois tant
+   piste au moment où il démarre : à la mesure suivante, ou, avec Settings >
+   **SEQ** > **Launch** sur **Pattern end**, quand le clip qui joue sur la
+   piste (pour une séquence, le plus long des clips qui jouent) arrive au
+   bout de son pattern. En attendant, le clip en cours continue. Le clip s'allonge d'une mesure à la fois tant
    que le pattern joue. Après 128 mesures, un nouveau clip prend le relais.
 4. Appuie à nouveau sur **SEQ RECORD**, ou sur **STOP**. Chaque clip se
    termine avec la mesure qui était en train de jouer.
@@ -249,12 +257,14 @@ logiciel MPC 3 l'ouvrent.
   hauteurs, devient une piste keygroup à part. Ses notes la suivent.
 - Une piste keygroup devient une piste keygroup MPC.
 - Une piste audio devient une piste audio MPC. La prise de chaque pattern
-  devient une région audio dans sa séquence.
+  devient une région audio dans chaque séquence qui le joue.
 - Une piste plug-in devient une piste audio de ses rendus (prints). L'export
   rend d'abord chaque pattern qui contient des notes, en sautant les rendus
   déjà à jour. Le projet doit avoir un fichier pour ses rendus : enregistre-le
   d'abord.
-- Chaque numéro de pattern devient une séquence. Le morceau devient une seule
+- Chaque séquence devient une séquence. Chaque piste joue le pattern que la
+  séquence garde pour elle, rien là où la séquence garde la piste coupée, et
+  le pattern 3 dans la séquence 3 là où elle ne garde rien. Le morceau devient une seule
   séquence, **Song**, au premier numéro libre, et MPC 3 s'ouvre dessus.
 - Une piste MIDI devient une piste MIDI MPC sur son canal, avec sa banque et
   son programme. Choisis son port de sortie sur le MPC.
@@ -274,9 +284,10 @@ dedans et une copie de chaque sample dans `Samples/Imported/`. Copie tout le
 dossier sur un ordinateur et ouvre le `.als` dans Ableton Live 12.1 ou plus
 récent.
 
-- Chaque pattern devient un clip dans la Session View, dans la scène de son
-  numéro : A1 est la première scène, B1 la dix-septième. Les scènes gardent
-  leurs noms et leurs tempos.
+- Chaque séquence devient une scène dans la Session View, avec son nom et
+  son tempo. Le clip d'une piste dans cette scène est le pattern que la
+  séquence garde pour elle, aucun là où elle garde la piste coupée, et le
+  pattern 3 dans la scène 3 là où elle ne garde rien.
 - Le morceau est disposé dans l'Arrangement View. Ses marqueurs deviennent
   des locators, sa boucle devient la boucle de Live et ses changements de
   tempo deviennent de l'automation de tempo.

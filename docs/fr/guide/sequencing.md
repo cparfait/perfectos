@@ -20,14 +20,38 @@ Quelques mots à connaître (voir aussi le [glossaire](../glossaire.md)) :
 - **Séquence** : la liste qui dit quel pattern joue sur chaque piste. Lancer
   une séquence change tous les patterns d'un coup.
 - **Mesure** et **temps** : une mesure dure le plus souvent 4 temps. Les
-  changements de pattern ou de séquence arrivent en général « à la mesure
-  suivante », pour rester en rythme.
+  changements de pattern ou de séquence arrivent toujours au début d'une
+  mesure, pour rester en rythme.
 
 ## Séquences
 
+Les séquences sont désactivées par défaut : chaque piste joue le pattern sur
+lequel tu la mets, et rien d'autre ne le change. Pour utiliser les séquences,
+mets [Settings](settings.md) > **SEQ** > **Sequences** sur **On**. Avec
+**Sequences** sur Off :
+
+- **SEQ** ouvre Patterns. Il n'y a pas de page Sequences, et **B1** reste
+  sur Patterns.
+- Un pattern que tu lances et un mute que tu règles ne sont gardés dans
+  aucune séquence. L'en-tête de Patterns n'affiche pas de séquence, les
+  cases n'affichent pas **S1** et la liste des pistes n'affiche pas de ≠.
+- **SHIFT** + pad avec **SEQ** maintenu lance un pattern, comme un pad seul.
+- Passer **Sequences** sur Off laisse chaque piste où elle en est. Ce que
+  gardent les séquences du projet reste dans le fichier et revient quand tu
+  remets **Sequences** sur **On**.
+
+> **Pendant une leçon :** pendant une leçon (carte **Learn**), Perfect'OS
+> met **Sequences** sur **On** et **Launch** sur
+> **Next bar** (voir [Quand un lancement démarre](#quand-un-lancement-démarre)),
+> pour que tout réponde à la mesure suivante. À la fin de la leçon,
+> Perfect'OS remet ces deux réglages comme tu les avais.
+
+La suite de cette section vaut pour **Sequences** sur **On**.
+
 Une séquence garde un pattern pour chaque piste, ou garde la piste éteinte.
-Lancer une séquence met chaque piste sur son pattern à la mesure suivante,
-comme sur l'appli d'origine du MPC.
+Lancer une séquence met chaque piste sur son pattern quand la séquence qui
+joue se termine, comme sur l'appli d'origine du MPC (voir
+[Quand un lancement démarre](#quand-un-lancement-démarre)).
 
 - La séquence que tu as lancée en dernier est la **séquence en main**. Quand
   tu lances un pattern sur une piste (sur la page Patterns, ou en maintenant
@@ -36,12 +60,12 @@ comme sur l'appli d'origine du MPC.
   chaque piste continue de jouer. Le premier pattern que tu y lances lui fait
   garder les patterns de toutes les pistes, tels qu'ils jouent à ce moment.
 - **SEQ** + **STOP** éteint la piste sélectionnée dans la séquence en main.
-  Elle s'arrête à la mesure suivante. Appuie de nouveau sur **SEQ** +
+  Elle s'arrête là où un lancement démarrerait. Appuie de nouveau sur **SEQ** +
   **STOP**, ou lance un de ses patterns, pour la rallumer.
 - Une séquence garde les mutes des pistes (une piste « mutée » est coupée,
   sans être effacée). Coupe une piste (**MUTE** + pad) et la séquence en main
   la garde coupée. Lancer une séquence coupe et rétablit ses pistes comme
-  elle les garde, à la mesure suivante. Une piste pour laquelle la séquence
+  elle les garde, quand ses patterns démarrent. Une piste pour laquelle la séquence
   ne garde rien conserve son mute.
 - Les patterns sont partagés. Quand deux séquences gardent le même pattern,
   une modification change les deux. Pour n'en changer qu'une, copie le
@@ -52,6 +76,34 @@ comme sur l'appli d'origine du MPC.
   séquence (ces trois outils sont expliqués plus bas et dans le chapitre
   [Song](song.md)).
 
+### Quand un lancement démarre
+
+Pendant la lecture, [Settings](settings.md) > **SEQ** > **Launch** décide
+quand un lancement démarre :
+
+- **Pattern end** (par défaut, comme sur l'appli d'origine) : un pattern que
+  tu lances démarre quand le pattern qui joue sur sa piste se termine. Une
+  séquence démarre quand le plus long des patterns qui jouent, toutes pistes
+  confondues, se termine. Toutes ses pistes démarrent ensemble, avec le
+  tempo et les mutes de la séquence. Une piste éteinte avec **SEQ** +
+  **STOP** s'arrête au même moment.
+- **Next bar** : le lancement démarre à la mesure suivante.
+
+Un lancement démarre toujours au début d'une mesure. Quand la longueur d'un
+pattern n'est pas un nombre entier de mesures, le lancement démarre au
+premier début de mesure après la fin du pattern. Pendant qu'un lancement
+attend, sa case ou son pad clignote et le message dit quand il démarre
+(**next bar**, ou **in 3 bars**). Appuie sur un autre pad pour changer ce
+qui vient ensuite. À l'arrêt, un lancement démarre tout de suite.
+
+Les chaînes, le résultat de VARY, une nouvelle prise, une capture, une
+annulation et un clip ouvert sur Song démarrent à la mesure suivante.
+Pendant que la song joue, Seq Record écrit un lancement là où il démarre
+(voir [Song](song.md)).
+
+Pendant une leçon, Perfect'OS met **Launch** sur **Next bar**, puis le remet
+comme avant à la fin.
+
 Appuie sur **SEQ** pour ouvrir les pages de séquence. **B1** à **B3** sont
 **SEQUENCES**, **ROLL** et **MOTION**. **SEQ** ouvre la dernière de ces pages
 ouverte sur la piste sélectionnée (Sequences, tant que tu n'en as pas ouvert
@@ -60,7 +112,8 @@ une autre). Sur l'une de ces pages, **SEQ** va à Sequences. **SHIFT** +
 
 **Sequences** affiche les 16 séquences de la banque, disposées comme les pads :
 pad 1 en bas à gauche, pad 13 en haut à gauche. Appuie sur un pad pour lancer
-sa séquence à la mesure suivante (tout de suite si la lecture est arrêtée).
+sa séquence (voir [Quand un lancement démarre](#quand-un-lancement-démarre) ;
+tout de suite si la lecture est arrêtée).
 Voir [Page Sequences](#page-sequences) pour le reste de la page.
 
 ![Sequences](../../images/screens/scenes.png)
@@ -86,7 +139,7 @@ sa vitesse (**×2**) à droite.
 Chaque case affiche :
 
 - Le numéro du pattern. ▶ quand il joue. **NEXT** et un anneau qui clignote
-  quand il est en attente pour la mesure suivante.
+  quand il est en attente (voir [Quand un lancement démarre](#quand-un-lancement-démarre)).
 - Une teinte quand le pattern contient des notes.
 - Une flèche quand le pattern a une follow action.
 - Les séquences qui gardent le pattern : **S1 S2**, ou **S1 +2** s'il y en a
@@ -103,7 +156,7 @@ place. Les pads s'allument comme les cases.
 
 | Commande | Action |
 | --- | --- |
-| Pad | Lance le pattern de la piste sélectionnée à la mesure suivante (tout de suite si la lecture est arrêtée). |
+| Pad | Lance le pattern de la piste sélectionnée (voir [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout de suite si la lecture est arrêtée). |
 | Maintenir un pad + pad | Copie le pattern. |
 | **ERASE** + pad | Vide le pattern : ses notes et son Motion (demande confirmation). |
 | **ERASE** seul | Vide de la même façon le pattern de la piste sélectionnée (demande confirmation). |
@@ -157,8 +210,8 @@ de la piste sélectionnée, comme sur Patterns :
 
 - Le pattern qui joue est vif, un pattern en attente clignote, les patterns
   qui contiennent des notes sont faiblement allumés.
-- Appuie sur un pad pour lancer ce pattern sur la piste sélectionnée à la
-  mesure suivante (tout de suite si la lecture est arrêtée). Les autres
+- Appuie sur un pad pour lancer ce pattern sur la piste sélectionnée (voir
+  [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout de suite si la lecture est arrêtée). Les autres
   pistes continuent de jouer. Un pattern vide démarre avec la longueur de
   celui qui joue. La séquence en main le garde.
 - Appuie sur d'autres pads pendant le même maintien pour faire une
@@ -180,8 +233,8 @@ de la piste sélectionnée, comme sur Patterns :
   **SHIFT** + pad, règle **Seq + pad** sur **Sequences** dans
   [Réglages](settings.md) > **SEQ**. La copie d'un pattern se fait alors avec
   **SEQ** + **SHIFT** + pad maintenu + pad.
-- **STOP** éteint la piste sélectionnée dans la séquence en main, à partir de
-  la mesure suivante. Appuie de nouveau pour rallumer la piste.
+- **STOP** éteint la piste sélectionnée dans la séquence en main, là où un
+  lancement démarrerait. Appuie de nouveau pour rallumer la piste.
 - **K1** à **K3** règlent la longueur, la grille et le swing du pattern de la
   piste sélectionnée. L'encodeur règle le tempo. Pousse-le pour passer des
   BPM entiers aux dixièmes, et inversement.
@@ -554,20 +607,74 @@ sur le pad, le pas ne change pas.
 
 **Motion**
 
-Motion affiche sous forme de lignes (lanes) les mouvements de boutons
-enregistrés dans le pattern. Pour enregistrer du Motion, tourne un bouton
-pendant que **SEQ RECORD** est actif. Pour effacer une ligne, maintiens
-**ERASE** et tourne son bouton (demande confirmation).
+Motion liste chaque ligne (lane) du pattern qui contient des mouvements de
+boutons enregistrés, une rangée par ligne : le nom de la ligne à gauche, sa
+courbe sur toute la longueur du pattern à droite. L'en-tête affiche combien de
+lignes contient le pattern. Une ligne dont l'emplacement d'effet a été vidé
+depuis est listée aussi, par son emplacement et son paramètre
+(**FX 2 PARAM 1**), pour que tu puisses effacer ses points. Pour enregistrer
+du Motion, tourne un bouton pendant que **SEQ RECORD** est actif, sur
+n'importe quelle page. Sur une piste de plug-in ou une piste MIDI, la pression
+sur les pads s'enregistre aussi, une ligne **PRESSURE** par note
+(**PRESSURE C4**). Un pattern sans Motion affiche **No motion**.
+
+La ligne en main a la rangée haute. **K1**–**K3** sont son groupe de trois
+lignes (lignes 1–3, 4–6, etc.), chacune marquée de la couleur de son bouton ;
+les autres rangées sont grises. Sept rangées s'affichent à la fois. S'il y en
+a plus, la liste suit la ligne en main, et une flèche avec un nombre indique
+combien de lignes restent en dessous.
+
+| Commande | Action |
+| --- | --- |
+| **−** / **+** | La ligne précédente ou suivante. Après **K3**, les trois lignes suivantes passent sur les boutons. |
+| **K1**–**K3** | Tourner : met cette ligne en main. Avec **SEQ RECORD** actif, le mouvement s'enregistre dedans. La ligne d'un pad de kit sélectionne ce pad. |
+| Pad (kit) | Joue le pad et met sa première ligne en main. Les pads qui ont du Motion sont allumés, celui de la ligne en main en blanc. |
+| Encodeur | Parcourt les points de la ligne en main. L'en-tête affiche où se trouve le point sous le curseur et sa valeur. |
+| **ERASE** (à l'arrêt) | Efface le point sous le curseur. |
+| **ERASE** maintenu (en lecture) | Efface les points de la ligne en main au passage de la tête de lecture, affichés en rouge. Relâche pour arrêter. Une seule annulation. |
+| **ERASE** + **K1**–**K3** | Efface tout de suite la ligne de ce bouton. **SHIFT** + **−** la rétablit. |
+
+Pour effacer un point :
+
+1. Choisis la ligne avec **−** / **+**, son bouton ou son pad.
+2. Tourne l'encodeur pour parcourir les points de la ligne. Le point sous le
+   curseur est blanc.
+3. Appuie sur **ERASE**. Le point disparaît, et le curseur passe au suivant.
 
 Sur un kit, les mutes de pads sont enregistrés aussi. Avec **SEQ RECORD**
 actif, maintiens **MUTE** et appuie sur un pad : le mute entre dans le pattern
 sur la ligne **MUTE** du pad, coupé ou non, sans étapes intermédiaires. Chaque
 passage du pattern commence avec les mutes tels que tu les as réglés, et
-**STOP** les remet en place. La ligne apparaît sur Motion quand son pad a été
-frappé en dernier (**A05 MUTE**) ; tourne son bouton pour couper ou rétablir
-le pad à cet endroit.
+**STOP** les remet en place. La ligne apparaît sur Motion sous le nom
+**A05 MUTE** ; tourne son bouton pour couper ou rétablir le pad à cet
+endroit.
 
 ![Motion](../../images/screens/motion.png)
+
+Tu peux aussi dessiner du Motion à la main, sous forme de points reliés par
+des lignes droites, sans **SEQ RECORD**. Maintiens **SHIFT** et appuie sur
+**B3** (**DRAW**) pour activer ou couper le mode dessin. Tant qu'il est
+actif, l'en-tête affiche **DRAW** et la position du curseur.
+
+Les points vont sur la ligne en main. Pour commencer une nouvelle ligne,
+tourne d'abord son paramètre, sur n'importe quelle page : en mode dessin,
+Motion la liste comme une rangée vide, et **SHIFT** + **B3** la met en main.
+Sur un pattern qui n'a pas encore de Motion, la première ligne proposée est
+le tune du dernier pad du kit, sinon le premier favori de la piste.
+
+| Commande | Action en mode dessin |
+| --- | --- |
+| Encodeur | Déplace le curseur d'un pas de Q à la fois. Il s'arrête sur chaque point de la ligne en chemin, et va jusqu'à la fin du pattern : un point à cet endroit est la valeur que la ligne atteint quand le pattern recommence. |
+| **PUSH** | Ajoute un point au curseur, à la valeur qu'a la ligne à cet endroit. La ligne va en ligne droite de ce point au suivant. Avant le premier point, la ligne garde la valeur du premier point ; après le dernier, celle du dernier. |
+| **PUSH** sur un point | Le fait passer d'une ligne droite vers le point suivant à une marche qui tient la valeur (les points enregistrés tiennent leur valeur). Les points d'une ligne **MUTE** tiennent toujours. |
+| **K1**–**K3** | Avec **SEQ RECORD** coupé : règle la valeur du point sous le curseur. La carte affiche la valeur du point. Le fader fait de même quand il suit ce bouton. |
+| **SHIFT** + encodeur | Déplace le point sous le curseur le long du pattern. |
+| **ERASE** | Efface le point sous le curseur. |
+
+Les points pleins sont reliés par une ligne, les points cerclés tiennent leur
+valeur. Chaque modification compte pour une étape d'annulation.
+
+![Les points de Motion](../../images/screens/motionpoints.png)
 
 **B3** a trois pages : **MOTION**, **MOD** et **MACRO**. Appuie de nouveau
 sur **B3** pour passer de l'une à l'autre. Les points sous la touche montrent
@@ -707,8 +814,7 @@ Une séquence garde un pattern, ou off, pour chaque piste (voir
 [Séquences](#séquences)). Patterns affiche la séquence en main dans son
 en-tête.
 
-- Sur Patterns, pousse l'encodeur pour relancer la séquence en main à la
-  mesure suivante : chaque piste revient au pattern qu'elle garde, au tempo
+- Sur Patterns, pousse l'encodeur pour relancer la séquence en main : chaque piste revient au pattern qu'elle garde, au tempo
   de la séquence.
 - **SHIFT** + **B1** (**SEQUENCE**) : **K1** règle le tempo de la séquence en
   main (sous 30, c'est **None**), **K2** sa couleur. Pousse l'encodeur pour
@@ -737,8 +843,8 @@ au suivant, rejouer, s'arrêter...).
 **SEQ** ouvre **Sequences**. Sur Patterns, appuie sur **B1**.
 
 - Les pads sont les 16 séquences de la banque, disposées comme les pads.
-  Appuie sur un pad pour lancer sa séquence à la mesure suivante. **PAD
-  BANK** fait défiler les banques.
+  Appuie sur un pad pour lancer sa séquence (voir
+  [Quand un lancement démarre](#quand-un-lancement-démarre)). **PAD BANK** fait défiler les banques.
 - Une case est teintée quand la séquence garde des patterns, et unie quand
   elle ne garde rien (elle est neuve). Un tiret marque une séquence qui ne
   garde que du silence : toutes les pistes éteintes ou sur un pattern vide.
