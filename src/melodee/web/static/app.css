@@ -256,3 +256,20 @@ button.quiet:hover { color: var(--text); filter: none; border-color: var(--dim);
 .langs a:hover { color: var(--text, #f2f2f2); }
 .langs a.here { color: var(--logo, #E3262E); }
 .langs + .link { margin-left: 0; }
+
+/* Perfect'OS: the ☰ button folds the menus away for reading (app.js); the header slides off while scrolling down. */
+.navtoggle { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-right: -14px; padding: 0;
+  border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--mid); cursor: pointer; }
+.navtoggle:hover, .navtoggle[aria-pressed=true] { color: var(--text); border-color: var(--dim); }
+.navtoggle .bars, .navtoggle .bars::before, .navtoggle .bars::after { display: block; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
+.navtoggle .bars { position: relative; }
+.navtoggle .bars::before, .navtoggle .bars::after { content: ""; position: absolute; left: 0; }
+.navtoggle .bars::before { top: -5px; }
+.navtoggle .bars::after { top: 5px; }
+.top { transition: transform .25s ease; }
+body.top-away .top { transform: translateY(-100%); }
+body.nav-hidden .top .tabs, body.nav-hidden .top .langs { display: none; }
+body.nav-hidden .doc-layout, .doc-layout.no-aside { grid-template-columns: minmax(0, 1fr); }
+body.nav-hidden .doc-layout aside, .doc-layout.no-aside aside { display: none; }
+body.nav-hidden .doc, .doc-layout.no-aside .doc { margin: 0 auto; }
+@media (max-width: 860px) { .navtoggle { margin: 0; } body.nav-hidden .top { padding-bottom: 12px; } }
