@@ -332,3 +332,4 @@ body.nav-hidden .doc, .doc-layout.no-aside .doc { margin: 0 auto; }
 .sk-wave { display: block; width: 100%; height: 160px; background: var(--quiet); border: 1px solid var(--line); border-radius: 10px; cursor: ew-resize; touch-action: none; }
 .sk-list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sk-list .sk-del { color: var(--rec); }
+.sk-zoom { min-width: 44px; font-size: 18px; padding-left: 12px; padding-right: 12px; }
