@@ -309,7 +309,7 @@ body.nav-hidden .doc, .doc-layout.no-aside .doc { margin: 0 auto; }
 .sk-row input[type=text] { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surf); color: inherit; font: inherit; }
 .sk-check { grid-template-columns: auto 1fr; }
 .sk-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.sk-actions .button { display: inline-flex; align-items: center; text-decoration: none; }
+.sk-actions .button { display: inline-flex; align-items: center; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--bg); background: var(--coral); border-radius: 9px; padding: 11px 18px; cursor: pointer; }
 .sk-error { color: #ff6b6b; }
 .sk-bar { height: 10px; border-radius: 6px; background: var(--quiet); overflow: hidden; margin: 12px 0 8px; }
 .sk-bar span { display: block; height: 100%; width: 0; background: var(--accent, #5FD97A); transition: width .4s ease; }
