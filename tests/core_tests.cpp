@@ -12401,7 +12401,7 @@ void stock_compressor_color() {
     std::vector<float> l(441000), r;
     for (size_t n = 0; n < l.size(); ++n) l[n] = std::sin(float(n) * 0.0142476f);
     r = l;
-    for (size_t s = 0; s < l.size(); s += 128) v.process(&l[s], &r[s], 128);
+    for (size_t s = 0; s < l.size(); s += 128) v.process(&l[s], &r[s], unsigned(std::min<size_t>(128, l.size() - s))); // the last block is short
     double lo = 1e9, hi = -1e9;
     for (size_t s = 44100; s + 441 < l.size(); s += 441) {
         double c = 0, q = 0;
