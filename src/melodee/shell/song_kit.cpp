@@ -30,9 +30,10 @@ constexpr unsigned most_seconds = 600;          // ten minutes
 constexpr const char* song_kit_charter = "Perfect'OS Song to Kit"; // song.ini's charter: a Beat-Train song made here
 constexpr uint64_t headroom = uint64_t(192) << 20;
 
-// 24-bit stereo PCM WAV written as it comes; its sizes are put in at the end.
+// 24-bit (or 16-bit) stereo PCM WAV written as it comes; its sizes are put in at the end.
 class WavOut {
 public:
+    explicit WavOut(unsigned bits = 24) : width(bits == 16 ? 2 : 3) {}
     ~WavOut() { if (file) std::fclose(file); }
     bool open(const std::string& path) {
         file = std::fopen(path.c_str(), "wb");
@@ -41,12 +42,13 @@ public:
         return std::fwrite(header, 1, sizeof header, file) == sizeof header;
     }
     bool write(const float* left, const float* right, size_t frames) {
-        std::vector<unsigned char> bytes(frames * 6);
+        std::vector<unsigned char> bytes(frames * 2 * width);
         for (size_t n = 0; n < frames; ++n)
             for (unsigned side = 0; side < 2; ++side) {
                 const float v = std::clamp(side ? right[n] : left[n], -1.0f, 1.0f);
+                unsigned char* at = &bytes[(n * 2 + side) * width];
+                if (width == 2) { const int32_t s = int32_t(std::lrint(v * 32767.0f)); at[0] = uint8_t(s); at[1] = uint8_t(s >> 8); continue; }
                 const int32_t s = int32_t(std::lrint(v * 8388607.0f));
-                unsigned char* at = &bytes[n * 6 + side * 3];
                 at[0] = uint8_t(s); at[1] = uint8_t(s >> 8); at[2] = uint8_t(s >> 16);
             }
         count += uint32_t(frames);
@@ -54,12 +56,12 @@ public:
     }
     bool close() {
         if (!file) return false;
-        const uint32_t data = count * 6;
+        const uint32_t data = count * 2 * width;
         unsigned char h[44];
         auto put32 = [&](int at, uint32_t v) { for (int i = 0; i < 4; ++i) h[at + i] = uint8_t(v >> (8 * i)); };
         auto put16 = [&](int at, uint16_t v) { h[at] = uint8_t(v); h[at + 1] = uint8_t(v >> 8); };
         std::memcpy(h, "RIFF", 4); put32(4, 36 + data); std::memcpy(h + 8, "WAVEfmt ", 8); put32(16, 16);
-        put16(20, 1); put16(22, 2); put32(24, rate); put32(28, rate * 6); put16(32, 6); put16(34, 24);
+        put16(20, 1); put16(22, 2); put32(24, rate); put32(28, rate * 2 * width); put16(32, uint16_t(2 * width)); put16(34, uint16_t(8 * width));
         std::memcpy(h + 36, "data", 4); put32(40, data);
         bool fine = std::fseek(file, 0, SEEK_SET) == 0 && std::fwrite(h, 1, sizeof h, file) == sizeof h;
         fine = std::fclose(file) == 0 && fine;
@@ -70,6 +72,7 @@ public:
 private:
     std::FILE* file = nullptr;
     uint32_t count = 0;
+    unsigned width;
 };
 
 // A name as a file's: no character a card's file system refuses, no space or dot at its end, at most `most` long.
@@ -130,19 +133,38 @@ int distance(const HitSound& a, const HitSound& b) {
     return std::abs(a.low - b.low) + std::abs(a.mid - b.mid) + std::abs(a.high - b.high) + std::abs(a.ring - b.ring) / 2;
 }
 
-// The best `count` of a kind, unlike each other where they can be.
+// The song's main sounds of a kind first, to play its beat again: the sound most of its hits share (the most others
+// within a distance of 10), as its cleanest hit; then the next most common sound unlike those, and so on. What is
+// left over goes by cleanness alone.
 std::vector<Candidate*> pick(std::vector<Candidate>& all, HitKind kind, unsigned count) {
     std::vector<Candidate*> of;
     for (auto& c : all) if (c.kind == kind && !c.used) of.push_back(&c);
-    std::sort(of.begin(), of.end(), [](const Candidate* a, const Candidate* b) { return a->score > b->score; });
+    std::vector<unsigned> shared(of.size(), 0);
+    for (size_t i = 0; i < of.size(); ++i)
+        for (size_t j = i + 1; j < of.size(); ++j)
+            if (distance(of[i]->sound, of[j]->sound) <= 10) { ++shared[i]; ++shared[j]; }
     std::vector<Candidate*> chosen;
+    auto unlike_chosen = [&](const Candidate* c) {
+        for (auto* d : chosen) if (distance(c->sound, d->sound) <= 10) return false;
+        return true;
+    };
+    while (chosen.size() < count) {
+        size_t most = of.size();
+        for (size_t i = 0; i < of.size(); ++i)
+            if (!of[i]->used && unlike_chosen(of[i]) && (most == of.size() || shared[i] > shared[most])) most = i;
+        if (most == of.size() || shared[most] < 2) break; // a sound heard once or twice is no part of the beat
+        Candidate* best = nullptr;
+        for (auto* c : of)
+            if (!c->used && unlike_chosen(c) && distance(c->sound, of[most]->sound) <= 10 && (!best || c->score > best->score)) best = c;
+        best->used = true;
+        chosen.push_back(best);
+    }
+    std::sort(of.begin(), of.end(), [](const Candidate* a, const Candidate* b) { return a->score > b->score; });
     for (int pass = 0; pass < 2 && chosen.size() < count; ++pass)
         for (auto* c : of) {
             if (chosen.size() >= count) break;
             if (c->used) continue;
-            bool unlike = true;
-            for (auto* d : chosen) unlike = unlike && distance(c->sound, d->sound) > 10;
-            if (pass == 0 && !unlike) continue;
+            if (pass == 0 && !unlike_chosen(c)) continue;
             c->used = true;
             chosen.push_back(c);
         }
@@ -209,9 +231,11 @@ std::string beattrain_folder(const std::string& card_top, const std::string& nam
 
 // A Beat-Train song (beattrain.js; the open song.ini + notes.mid drum chart format) from the drum stem's hits: the
 // four stems as its audio (drums.wav the part the player mutes), its chart at four levels. Lanes: kick 0, snare 1
-// (red), hat 2 (yellow), perc 3 (blue), cymbal 4 (green); Expert 96.., Hard 84.., Medium 72.., Easy 60..
+// (red), hat 2 (yellow), perc 3 (blue, a tom: marked 111 as pro drums do), cymbal 4 (green, a cymbal: the orange
+// pad); Expert 96.., Hard 84.., Medium 72.., Easy 60.. And its pad sounds, as Beat-Train and Trackyard keep them:
+// sounds/kick, red, yellow, blue, orange and green.wav, 16-bit, the kit's own one shots from `kit_dir`.
 std::string write_beattrain(const std::string& folder, const std::string& name, const std::vector<Candidate>& hits,
-                            unsigned bpm, const std::array<std::string, 4>& stem_paths) {
+                            unsigned bpm, const std::array<std::string, 4>& stem_paths, const std::string& kit_dir) {
     struct Note { uint32_t frame; uint8_t lane; uint8_t strength; };
     std::vector<Note> notes;
     for (const auto& h : hits) {
@@ -245,6 +269,7 @@ std::string write_beattrain(const std::string& folder, const std::string& name, 
             const uint32_t t = tick_of(n.frame);
             events.push_back({t, 1, uint8_t(base + n.lane)});
             events.push_back({t + 60, 0, uint8_t(base + n.lane)});
+            if (level == 3 && n.lane == 3) { events.push_back({t, 1, 111}); events.push_back({t + 60, 0, 111}); } // a tom
         }
     }
     std::sort(events.begin(), events.end(), [](const Event& a, const Event& b) {
@@ -292,13 +317,33 @@ std::string write_beattrain(const std::string& folder, const std::string& name, 
     }
     {
         std::ofstream ini(folder + "/song.ini", std::ios::trunc);
-        ini << "[song]\nname = " << name << "\nartist = \ncharter = " << song_kit_charter << "\ndelay = 0\n";
+        ini << "[song]\nname = " << name << "\nartist = \ncharter = " << song_kit_charter << "\ndelay = 0\npro_drums = True\n";
         if (!ini) return "Could not write to the SD card";
     }
     static const char* const audio[] = {"drums.wav", "bass.wav", "music.wav", "vocals.wav"};
     for (unsigned s = 0; s < stem_count; ++s) {
         fs::copy_file(stem_paths[s], folder + "/" + audio[s], fs::copy_options::overwrite_existing, error);
         if (error) return "Could not copy the stems";
+    }
+    // The pad sounds: each colour's first one shot of its kind in the kit, else the next likest.
+    static const std::pair<const char*, std::array<const char*, 3>> voices[] = {
+        {"kick", {"KICK 1", "KICK 2", ""}}, {"red", {"SNARE 1", "SNARE 2", ""}}, {"yellow", {"HAT 1", "OPEN HAT 1", "HAT 2"}},
+        {"blue", {"PERC 1", "SNARE 2", "SNARE 3"}}, {"orange", {"CYMBAL 1", "OPEN HAT 1", "HAT 2"}}, {"green", {"PERC 2", "PERC 1", ""}},
+    };
+    fs::remove_all(folder + "/sounds", error);
+    for (const auto& [voice, words] : voices) {
+        for (const char* word : words) {
+            const std::string shot = kit_dir + "/" + name + " " + word + ".wav";
+            if (!*word || !fs::exists(shot, error)) continue;
+            SampleData data;
+            if (!read_wav(shot, data, 10).empty() || data.frames == 0) continue;
+            fs::create_directories(folder + "/sounds", error);
+            WavOut out(16);
+            const std::vector<float>& right = data.right.empty() ? data.left : data.right;
+            if (!out.open(folder + "/sounds/" + voice + ".wav") || !out.write(data.left.data(), right.data(), data.frames) || !out.close())
+                return "Could not write to the SD card";
+            break;
+        }
     }
     return {};
 }
@@ -409,7 +454,7 @@ std::string SongKit::work(const Job& job) {
         const std::string song = beattrain_folder(job.card_top, job.name);
         if (song.empty()) return "No free name in BeatTrain/Songs";
         set([&](SongKitStatus& st) { st.fraction = 0.6f; st.seconds_left = 5; st.bpm = bpm; });
-        if (auto failed = write_beattrain(song, job.name, hits, bpm, job.given); !failed.empty()) return failed;
+        if (auto failed = write_beattrain(song, job.name, hits, bpm, job.given, samples + "/Song Kits/" + job.name); !failed.empty()) return failed;
         set([&](SongKitStatus& st) { st.beattrain = relative_to(song, job.card_top); });
         return {};
     }
@@ -688,8 +733,9 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     bank_set.banks.push_back({0, kit});
     bank_set.banks.push_back({1, stems_bank});
 
-    // ---- bank C: the kit's sounds as Beat-Train's lanes (beattrain.js): the bottom row the kick, the columns above
-    // pads 1-4 snare (red), hat (yellow), perc (blue), cymbal (green), so the pads sound as the game's notes.
+    // ---- bank C: the kit's sounds on Beat-Train's own pads (beattrain.js, as the Beat-Train app): pads 1-4 snare
+    // (red), hat (yellow), tom (blue), cymbal (orange); pad 5 the kick, 8 the floor tom (green); 6 and 7, which the
+    // game leaves free, a second snare (a clap) and an open hat; 9-16 more of each, so the pads sound as its notes.
     {
         auto of = [&](std::initializer_list<const char*> kinds) {
             std::vector<unsigned> found;
@@ -702,20 +748,21 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
         BankFile lanes;
         copy_text(lanes.name, sizeof lanes.name, "BEAT-TRAIN");
         unsigned refs = 0;
-        auto place = [&](unsigned to, const std::vector<unsigned>& from, unsigned nth) {
+        std::array<bool, 16> taken {};
+        auto place = [&](unsigned to, const std::vector<unsigned>& from, unsigned nth) { // a sound not on a pad yet first
             if (from.empty()) return;
-            const unsigned pad = from[nth % from.size()];
+            unsigned pad = from[nth % from.size()];
+            for (size_t i = 0; i < from.size(); ++i)
+                if (!taken[from[(nth + i) % from.size()]]) { pad = from[(nth + i) % from.size()]; break; }
+            taken[pad] = true;
             lanes.samples[refs] = kit.samples[pad];
             lanes.pads[to] = kit.pads[pad];
             lanes.pads[to].sample = uint16_t(refs++);
         };
-        for (unsigned n = 0; n < 4; ++n) place(n, kicks, n);
-        for (unsigned row = 0; row < 3; ++row) {
-            place(4 + row * 4, snares, row);
-            place(5 + row * 4, hats, row);
-            place(6 + row * 4, percs, row);
-            place(7 + row * 4, cymbals, row);
-        }
+        place(4, kicks, 0); place(0, snares, 0); place(1, hats, 0); place(3, cymbals, 0); // the beat's main sounds
+        place(2, percs, 0); place(7, percs, 0);
+        place(5, snares, 0); place(6, of({"OPEN HAT", "HAT"}), 0); place(12, kicks, 0); place(9, hats, 0);
+        place(8, snares, 0); place(10, percs, 0); place(11, cymbals, 0); place(13, kicks, 0); place(14, hats, 0); place(15, percs, 0);
         if (refs) bank_set.banks.push_back({2, lanes});
     }
 
@@ -793,7 +840,7 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     set([&](SongKitStatus& s) { s.pads = pads_rel; s.bpm = bpm; s.bank = fs::path(bank_path).stem().string(); });
     // ---- the Beat-Train song (a kit without it is still a kit)
     const std::string song = beattrain_folder(job.card_top, name);
-    if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths).empty())
+    if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths, kit_dir).empty())
         set([&](SongKitStatus& s) { s.beattrain = relative_to(song, job.card_top); });
     return {};
 }

@@ -285,9 +285,10 @@ and you strike them on the pads in time.
    connected**.
 3. Pick a song, then **Play**. Three seconds of countdown, then go.
 
-**The pads:** the bottom row (pads 1 to 4) is the kick, an orange bar across
-the screen. The four columns above are the four colours: red (snare),
-yellow, blue and green, left to right.
+**The pads**, as in the Beat-Train app: pad 1 the snare (red), 2 the hi-hat
+(yellow), 3 the tom (blue), 4 the cymbal (green), 5 the kick (the orange bar
+across the screen), 8 the floor tom (green too). The other pads play no
+note.
 
 **Songs** come from the card's `BeatTrain/Songs` folder, one folder a song,
 in the open `song.ini` + `notes.mid` + `.ogg` files format (Clone Hero's).
@@ -301,14 +302,20 @@ the **PART DRUMS** part of `notes.mid`.
 - **Audio offset**: if your hits always land a little early or late, shift
   them here, in 5 ms steps.
 - **Mute the song's drums**: `drums.ogg` goes quiet and you play the drums.
+- **Pad sounds**: when the song has a `sounds` folder (one sound a colour:
+  `kick`, `red`, `yellow`, `blue`, `orange`, `green`, as Beat-Train and
+  Trackyard keep them), the computer plays the right sound on each hit.
+- **Delete**, beside **Play**, removes the song's folder from the card once
+  you confirm.
 
 Each hit is judged **Perfect** (within 45 ms), **Great** (90 ms) or **Good**
 (150 ms). A note that goes by unstruck is a **Miss** and resets the streak.
 Every 10 notes in a row the multiplier goes up, to x4. Each song's best score
 stays in the browser.
 
-The MPC also plays its pads' sounds during the game: load a drum kit to hear
-yourself. Without the MPC the keyboard plays too: Space for the kick, D F J K
+The MPC also plays its pads' sounds during the game: load the kit's bank and
+go to **PAD BANK C**, laid out as Beat-Train, or turn the MPC down to hear
+only the computer. Without the MPC the keyboard plays too: Space for the kick, D F J K
 for the colours.
 
 ## From a song to a kit on the web page
@@ -341,9 +348,9 @@ separates it itself: about a minute per minute of song, three times that with
   7 an open hat or cymbal (the three hats cut each other), 9-16 the other
   hits.
 - A bank in `Samples/Banks`, named `<name> <tempo> BPM`: bank A is the kit,
-  bank B the four stems on pads 1-4, bank C the kit's sounds laid out as
-  Beat-Train (the bottom row the kick, then a column each of snare, hat,
-  perc, cymbal), banks D, E and F 16 chops of the bass, the music and the
+  bank B the four stems on pads 1-4, bank C the kit's sounds on
+  Beat-Train's pads (1 snare, 2 hi-hat, 3 tom, 4 cymbal, 5 kick, 8 floor
+  tom), banks D, E and F 16 chops of the bass, the music and the
   vocals, bar by bar on the tempo (a near silent stem gets no bank). Open it
   from the sample browser's **Banks** folder like a bank you saved: the LOAD
   KIT sheet puts each bank in its place (A to F). The tempo in its name sets the
@@ -359,7 +366,8 @@ cut**, then **Save**: the MPC cuts the sound again from the drum stem and
 replaces the file. On the MPC, load the bank again to hear the new sound.
 
 **Beat-Train.** Each kit also makes a song in `BeatTrain/Songs/<name>`: its drum
-chart (4 levels) from the drum stem's hits, and the four stems as its audio.
+chart (4 levels) from the drum stem's hits, the four stems as its audio, and
+a `sounds` folder with the kit's sounds for each pad.
 **Play in Beat-Train** opens the game's page. For a kit made before, **Make for
 Beat-Train** in the list makes it.
 

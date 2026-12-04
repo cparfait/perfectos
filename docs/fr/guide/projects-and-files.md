@@ -342,9 +342,10 @@ défilent à l'écran, et tu les frappes sur les pads au bon moment.
 3. Choisis un morceau, puis **Jouer**. Trois secondes de décompte, et c'est
    parti.
 
-**Les pads :** la rangée du bas (pads 1 à 4) est la grosse caisse, une barre
-orange qui traverse l'écran. Les quatre colonnes au-dessus sont les quatre
-couleurs : rouge (caisse claire), jaune, bleu et vert, de gauche à droite.
+**Les pads**, comme dans l'appli Beat-Train : pad 1 la caisse claire (rouge),
+2 le charleston (jaune), 3 le tom (bleu), 4 la cymbale (vert), 5 la grosse
+caisse (la barre orange qui traverse l'écran), 8 le tom basse (vert aussi).
+Les autres pads ne jouent pas de note.
 
 **Les morceaux** viennent du dossier `BeatTrain/Songs` de la carte, un
 dossier par morceau, au format ouvert `song.ini` + `notes.mid` + fichiers
@@ -360,6 +361,12 @@ BeatTrain du menu de démarrage. Le jeu lit la partie **PART DRUMS** du
   décale ici, par pas de 5 ms.
 - **Couper la batterie du morceau** : le fichier `drums.ogg` se tait, c'est
   toi qui joues la batterie.
+- **Sons des pads** : quand le morceau a un dossier `sounds` (un son par
+  couleur : `kick`, `red`, `yellow`, `blue`, `orange`, `green`, comme ceux
+  de Beat-Train et de Trackyard), l'ordinateur joue le bon son à chaque
+  frappe.
+- **Supprimer**, à côté de **Jouer**, efface le dossier du morceau de la
+  carte, après confirmation.
 
 Chaque frappe est jugée **Parfait** (à 45 ms près), **Bien** (90 ms) ou
 **Juste** (150 ms). Une note passée sans frappe est **Ratée** et remet la
@@ -367,8 +374,9 @@ série à zéro. Toutes les 10 notes réussies d'affilée, le multiplicateur
 monte, jusqu'à x4. Le meilleur score de chaque morceau reste dans le
 navigateur.
 
-Le MPC joue aussi les sons de ses pads pendant la partie : prends un kit de
-batterie pour t'entendre. Sans MPC, le clavier joue aussi : Espace pour la
+Le MPC joue aussi les sons de ses pads pendant la partie : charge la banque
+du kit et passe en **PAD BANK C**, rangée comme Beat-Train, ou baisse le
+volume du MPC pour n'entendre que l'ordinateur. Sans MPC, le clavier joue aussi : Espace pour la
 grosse caisse, D F J K pour les couleurs.
 
 ## D'un morceau à un kit, sur la page web
@@ -404,8 +412,8 @@ pendant ce temps.
   charlestons se coupent entre eux), 9 à 16 les autres percussions.
 - Une banque dans `Samples/Banks`, nommée `<nom> <tempo> BPM` : la banque A
   est le kit, la banque B les quatre stems sur les pads 1 à 4, la banque C
-  les sons du kit rangés comme Beat-Train (rangée du bas la grosse caisse,
-  puis une colonne caisse claire, charleston, percussion, cymbale), les
+  les sons du kit sur les pads de Beat-Train (1 caisse claire, 2 charleston,
+  3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse), les
   banques D, E et F 16 chops de la basse, de la musique et des voix, mesure
   par mesure sur le tempo (une piste presque muette n'a pas de banque).
   Ouvre-la depuis le navigateur de samples, dossier **Banks**, comme une
@@ -424,8 +432,9 @@ redécoupe le son dans la piste de batterie et remplace le fichier. Sur la MPC,
 recharge la banque pour entendre le nouveau son.
 
 **Beat-Train.** Chaque kit crée aussi un morceau dans `BeatTrain/Songs/<nom>` :
-sa partition de batterie (4 niveaux) tirée des coups de la piste de batterie, et
-les quatre stems comme son. **Jouer dans Beat-Train** ouvre la page du jeu. Pour
+sa partition de batterie (4 niveaux) tirée des coups de la piste de batterie,
+les quatre stems comme son, et un dossier `sounds` avec les sons du kit pour
+chaque pad. **Jouer dans Beat-Train** ouvre la page du jeu. Pour
 un kit créé avant, **Créer pour Beat-Train** dans la liste le fabrique.
 
 **Supprimer un kit.** **Supprimer**, dans la liste, montre d'abord tout ce qui

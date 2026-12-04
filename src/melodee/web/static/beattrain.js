@@ -2,8 +2,10 @@
 // Perfect'OS: Beat-Train on the page (beattrain.html). A drum chart in the open song.ini + notes.mid format (as Clone
 // Hero's) from BeatTrain/Songs on the card, its audio played by this computer, and the MPC's pads as the drums: GET
 // /pads hands over each hit with the MPC's own time (web_app.cpp), so a hit is judged where it was struck, not when
-// its reply came. The lanes: the bottom row of pads is the kick, each column above it a colour (red, yellow, blue,
-// green), as the chart's five drum notes. A keyboard plays too: Space the kick, D F J K the colours.
+// its reply came. The pads as the Beat-Train app has them: 1-4 snare (red), hi-hat (yellow), tom (blue), cymbal (the
+// fourth lane), 5 the kick, 8 the floor tom (the fourth lane too); a song's sounds/ folder (kick, red, yellow, blue,
+// orange, green .wav, as Beat-Train and Trackyard write it) is played on each hit. A keyboard plays too: Space the
+// kick, D F J K the colours.
 "use strict";
 
 const BT_WORDS = {
@@ -18,7 +20,7 @@ const BT_WORDS = {
     "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "No SD card in the MPC, or the card is lent to the computer.",
     "Pas de partition de batterie à ce niveau.": "No drum part at this level.", "Pas de notes.mid dans ce dossier.": "No notes.mid in this folder.",
     "Pas de son lisible dans ce dossier.": "No playable audio in this folder.", "Meilleur score": "Best score", "Parfait": "Perfect", "Bien": "Great",
-    "Juste": "Good", "Raté": "Miss", "Série max": "Best streak", "Fin du morceau": "End of the song", "Arrêté": "Stopped", "Grosse caisse": "Kick"},
+    "Juste": "Good", "Raté": "Miss", "Série max": "Best streak", "Fin du morceau": "End of the song", "Arrêté": "Stopped", "Grosse caisse": "Kick", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "The pads, as in Beat-Train: 1 snare, 2 hi-hat, 3 tom, 4 cymbal, 5 kick, 8 floor tom.", "Sons des pads (dossier sounds du morceau)": "Pad sounds (the song's sounds folder)", "Supprimer": "Delete", "Supprimer ce morceau de la carte ?": "Delete this song from the card?", "Impossible de supprimer :": "Could not delete:"},
   de: {"Joue la batterie sur tes pads": "Spiel Schlagzeug auf deinen Pads", "Pads : en attente": "Pads: warten", "Pads : connectés": "Pads: verbunden",
     "Pads : tape un pad pour tester": "Pads: schlag ein Pad zum Testen", "Pads : MPC introuvable": "Pads: MPC nicht gefunden", "Morceaux": "Songs", "Actualiser": "Aktualisieren",
     "Les morceaux viennent du dossier BeatTrain/Songs de la carte.": "Die Songs kommen aus dem Ordner BeatTrain/Songs der Karte.",
@@ -30,7 +32,7 @@ const BT_WORDS = {
     "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "Keine SD-Karte im MPC, oder sie ist an den Computer verliehen.",
     "Pas de partition de batterie à ce niveau.": "Keine Schlagzeugspur in dieser Stufe.", "Pas de notes.mid dans ce dossier.": "Keine notes.mid in diesem Ordner.",
     "Pas de son lisible dans ce dossier.": "Kein abspielbares Audio in diesem Ordner.", "Meilleur score": "Bestwert", "Parfait": "Perfekt", "Bien": "Gut",
-    "Juste": "Knapp", "Raté": "Daneben", "Série max": "Beste Serie", "Fin du morceau": "Songende", "Arrêté": "Gestoppt", "Grosse caisse": "Bassdrum"},
+    "Juste": "Knapp", "Raté": "Daneben", "Série max": "Beste Serie", "Fin du morceau": "Songende", "Arrêté": "Gestoppt", "Grosse caisse": "Bassdrum", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "Die Pads wie in Beat-Train: 1 Snare, 2 Hi-Hat, 3 Tom, 4 Becken, 5 Bassdrum, 8 Standtom.", "Sons des pads (dossier sounds du morceau)": "Pad-Klänge (Ordner sounds des Songs)", "Supprimer": "Löschen", "Supprimer ce morceau de la carte ?": "Diesen Song von der Karte löschen?", "Impossible de supprimer :": "Löschen fehlgeschlagen:"},
   it: {"Joue la batterie sur tes pads": "Suona la batteria sui pad", "Pads : en attente": "Pad: in attesa", "Pads : connectés": "Pad: collegati",
     "Pads : tape un pad pour tester": "Pad: colpisci un pad per provare", "Pads : MPC introuvable": "Pad: MPC non trovato", "Morceaux": "Brani", "Actualiser": "Aggiorna",
     "Les morceaux viennent du dossier BeatTrain/Songs de la carte.": "I brani vengono dalla cartella BeatTrain/Songs della scheda.",
@@ -42,7 +44,7 @@ const BT_WORDS = {
     "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "Nessuna scheda SD nell'MPC, oppure è prestata al computer.",
     "Pas de partition de batterie à ce niveau.": "Nessuna parte di batteria a questo livello.", "Pas de notes.mid dans ce dossier.": "Nessun notes.mid in questa cartella.",
     "Pas de son lisible dans ce dossier.": "Nessun audio riproducibile in questa cartella.", "Meilleur score": "Record", "Parfait": "Perfetto", "Bien": "Ottimo",
-    "Juste": "Buono", "Raté": "Mancato", "Série max": "Serie migliore", "Fin du morceau": "Fine del brano", "Arrêté": "Fermato", "Grosse caisse": "Cassa"},
+    "Juste": "Buono", "Raté": "Mancato", "Série max": "Serie migliore", "Fin du morceau": "Fine del brano", "Arrêté": "Fermato", "Grosse caisse": "Cassa", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "I pad, come in Beat-Train: 1 rullante, 2 charleston, 3 tom, 4 piatto, 5 cassa, 8 timpano.", "Sons des pads (dossier sounds du morceau)": "Suoni dei pad (cartella sounds del brano)", "Supprimer": "Elimina", "Supprimer ce morceau de la carte ?": "Eliminare questo brano dalla scheda?", "Impossible de supprimer :": "Impossibile eliminare:"},
   es: {"Joue la batterie sur tes pads": "Toca la batería en tus pads", "Pads : en attente": "Pads: esperando", "Pads : connectés": "Pads: conectados",
     "Pads : tape un pad pour tester": "Pads: toca un pad para probar", "Pads : MPC introuvable": "Pads: MPC no encontrado", "Morceaux": "Canciones", "Actualiser": "Actualizar",
     "Les morceaux viennent du dossier BeatTrain/Songs de la carte.": "Las canciones vienen de la carpeta BeatTrain/Songs de la tarjeta.",
@@ -54,7 +56,7 @@ const BT_WORDS = {
     "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "No hay tarjeta SD en el MPC, o está prestada al ordenador.",
     "Pas de partition de batterie à ce niveau.": "No hay parte de batería en este nivel.", "Pas de notes.mid dans ce dossier.": "No hay notes.mid en esta carpeta.",
     "Pas de son lisible dans ce dossier.": "No hay audio reproducible en esta carpeta.", "Meilleur score": "Mejor puntuación", "Parfait": "Perfecto", "Bien": "Genial",
-    "Juste": "Bien", "Raté": "Fallo", "Série max": "Mejor racha", "Fin du morceau": "Fin de la canción", "Arrêté": "Parado", "Grosse caisse": "Bombo"},
+    "Juste": "Bien", "Raté": "Fallo", "Série max": "Mejor racha", "Fin du morceau": "Fin de la canción", "Arrêté": "Parado", "Grosse caisse": "Bombo", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "Los pads, como en Beat-Train: 1 caja, 2 charles, 3 tom, 4 platillo, 5 bombo, 8 tom de suelo.", "Sons des pads (dossier sounds du morceau)": "Sonidos de los pads (carpeta sounds de la canción)", "Supprimer": "Eliminar", "Supprimer ce morceau de la carte ?": "¿Eliminar esta canción de la tarjeta?", "Impossible de supprimer :": "No se pudo eliminar:"},
 };
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -71,15 +73,20 @@ window.addEventListener("DOMContentLoaded", () => {
     {name: "Bleu", colour: "#4FA3FF", key: "j"},
     {name: "Vert", colour: "#5FD97A", key: "k"},
   ];
-  const laneOfPad = pad => pad < 4 ? 0 : 1 + (pad % 4); // pad 0 is pad 1, bottom left
+  const PAD_LANES = {0: 1, 1: 2, 2: 3, 3: 4, 4: 0, 7: 4}; // pad 0 is pad 1, bottom left; the others play nothing
+  const PAD_VOICES = {0: "red", 1: "yellow", 2: "blue", 3: "orange", 4: "kick", 7: "green"};
+  const laneOfPad = pad => (pad in PAD_LANES ? PAD_LANES[pad] : -1);
+  const VOICES = ["kick", "red", "yellow", "blue", "orange", "green"];
   const WINDOWS = [[0.045, "Parfait", 300], [0.090, "Bien", 200], [0.150, "Juste", 100]]; // seconds either side
   const MISS = 0.150;
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem("bt." + k); localStorage.setItem("bt." + k, v); } catch (e) {} return null; };
 
   // ---- settings
-  const diff = el("bt-diff"), speed = el("bt-speed"), offset = el("bt-offset"), mute = el("bt-mute");
+  const diff = el("bt-diff"), speed = el("bt-speed"), offset = el("bt-offset"), mute = el("bt-mute"), padSounds = el("bt-sounds");
   for (const [input, key] of [[diff, "diff"], [speed, "speed"], [offset, "offset"]]) { const v = store(key); if (v !== null) input.value = v; }
   if (store("mute") !== null) mute.checked = store("mute") === "1";
+  if (store("sounds") !== null) padSounds.checked = store("sounds") === "1";
+  padSounds.addEventListener("change", () => store("sounds", padSounds.checked ? "1" : "0"));
   const shown = () => { el("bt-speed-v").textContent = (+speed.value).toFixed(1) + "x"; el("bt-offset-v").textContent = (+offset.value > 0 ? "+" : "") + offset.value + " ms"; };
   for (const [input, key] of [[diff, "diff"], [speed, "speed"], [offset, "offset"]]) input.addEventListener("input", () => { store(key, input.value); shown(); });
   mute.addEventListener("change", () => { store("mute", mute.checked ? "1" : "0"); if (game) game.setMute(mute.checked); });
@@ -91,8 +98,8 @@ window.addEventListener("DOMContentLoaded", () => {
   for (let row = 3; row >= 0; --row) for (let col = 0; col < 4; ++col) {
     const pad = row * 4 + col, lane = LANES[laneOfPad(pad)];
     const cell = document.createElement("span");
-    cell.className = "bt-pad";
-    cell.style.setProperty("--c", lane.colour);
+    cell.className = "bt-pad" + (lane ? "" : " off");
+    if (lane) cell.style.setProperty("--c", lane.colour);
     cell.textContent = pad + 1;
     padsBox.appendChild(cell);
     padCells[pad] = cell;
@@ -127,7 +134,12 @@ window.addEventListener("DOMContentLoaded", () => {
       if (firstPoll) { firstPoll = false; since = data.next; continue; } // hits from before the page opened are old
       since = data.next;
       if (data.hits.length && !padSeen) { padSeen = true; linkState("on", "Pads : connectés"); }
-      for (const [pad, velocity, at] of data.hits) { flash(pad); if (game) game.hit(laneOfPad(pad), pageMsOf(at), velocity); }
+      for (const [pad, velocity, at] of data.hits) {
+        flash(pad);
+        if (!game || laneOfPad(pad) < 0) continue;
+        game.sound(PAD_VOICES[pad], velocity);
+        game.hit(laneOfPad(pad), pageMsOf(at), velocity);
+      }
     }
   }
   window.perfectosBusy = true; // app.js asks no /status meanwhile: the MPC answers one request at a time
@@ -139,6 +151,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const lane = LANES.findIndex(l => l.key === e.key.toLowerCase());
     if (lane < 0 || !game) return;
     e.preventDefault();
+    game.sound(["kick", "red", "yellow", "blue", "orange"][lane], 100);
     game.hit(lane, performance.now(), 100);
   });
 
@@ -159,17 +172,26 @@ window.addEventListener("DOMContentLoaded", () => {
     for (const f of folders) {
       const path = SONGS + "/" + f.name;
       const li = document.createElement("li");
-      li.innerHTML = '<div class="bt-song"><b></b><span class="aside"></span></div><button type="button"></button>';
+      li.innerHTML = '<div class="bt-song"><b></b><span class="aside"></span></div><button class="quiet bt-del" type="button"></button><button class="bt-play" type="button"></button>';
       li.querySelector("b").textContent = f.name;
-      li.querySelector("button").textContent = T("Jouer");
+      li.querySelector(".bt-play").textContent = T("Jouer");
+      li.querySelector(".bt-del").textContent = T("Supprimer");
+      li.querySelector(".bt-del").addEventListener("click", () => removeSong(path, f.name));
       ul.appendChild(li);
       let ini = {};
       try { const r = await fetch(file(path + "/song.ini"), {cache: "no-store"}); if (r.ok) ini = parseIni(await r.text()); } catch (e) {}
       if (ini.name) li.querySelector("b").textContent = ini.name + (ini.artist ? " · " + ini.artist : "");
       const best = store("best." + path);
       li.querySelector(".aside").textContent = best ? T("Meilleur score") + " " + (+best).toLocaleString() : (ini.charter || "");
-      li.querySelector("button").addEventListener("click", () => start(path, ini, li.querySelector("b").textContent));
+      li.querySelector(".bt-play").addEventListener("click", () => start(path, ini, li.querySelector("b").textContent));
     }
+  }
+  // Supprimer: the song's whole folder in BeatTrain/Songs (its chart, audio and sounds), once asked
+  async function removeSong(path, name) {
+    if (!confirm(T("Supprimer ce morceau de la carte ?") + "\n\n" + path)) return;
+    const r = await fetch("/delete?path=" + encodeURIComponent(path), {method: "POST", headers: {"X-Melodee": "1"}});
+    if (!r.ok) { let why = r.status; try { why = (await r.json()).error || why; } catch (e) {} alert(T("Impossible de supprimer :") + " " + why); }
+    loadSongs();
   }
   el("bt-reload").addEventListener("click", loadSongs);
 
@@ -256,14 +278,23 @@ window.addEventListener("DOMContentLoaded", () => {
         const buf = await audio.decodeAudioData(await (await fetch(file(path + "/" + s.name))).arrayBuffer());
         tracks.push({buf, drums: /^drums/i.test(s.name)});
       }
-      game = window.btGame = new Game(path, title, notes, tracks, (+ini.delay || 0) / 1000);
+      const hits = {}; // the pad sounds: sounds/<voice>.wav (or .ogg, .mp3)
+      if (entries.some(e => e.dir && /^sounds$/i.test(e.name))) {
+        const dir = entries.find(e => e.dir && /^sounds$/i.test(e.name)).name;
+        for (const e of await list(path + "/" + dir)) {
+          const m = e.name.match(/^(\w+)\.(wav|ogg|mp3)$/i);
+          if (e.dir || !m || !VOICES.includes(m[1].toLowerCase()) || hits[m[1].toLowerCase()]) continue;
+          try { hits[m[1].toLowerCase()] = await audio.decodeAudioData(await (await fetch(file(path + "/" + dir + "/" + e.name))).arrayBuffer()); } catch (err) {}
+        }
+      }
+      game = window.btGame = new Game(path, title, notes, tracks, (+ini.delay || 0) / 1000, hits);
     } catch (e) { alert(String(e.message || e)); }
     finally { el("bt-list").querySelectorAll("button").forEach(b => { b.disabled = false; }); }
   }
 
   class Game {
-    constructor(path, title, notes, tracks, delay) {
-      this.path = path; this.title = title; this.notes = notes; this.delay = delay; this.tracks = tracks;
+    constructor(path, title, notes, tracks, delay, hits) {
+      this.path = path; this.title = title; this.notes = notes; this.delay = delay; this.tracks = tracks; this.hits = hits || {};
       this.score = 0; this.combo = 0; this.best = 0; this.counts = {Parfait: 0, Bien: 0, Juste: 0, "Raté": 0};
       this.judged = 0; this.points = 0; this.pops = []; this.flashes = [0, 0, 0, 0, 0]; this.next = 0;
       this.length = Math.max(notes[notes.length - 1].t + 2, ...tracks.map(t => t.buf.duration));
@@ -282,6 +313,15 @@ window.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(this.frame);
     }
     setMute(on) { this.drumGain.gain.value = on ? 0 : 1; }
+    // A pad's sound from the song's sounds/ folder, as loud as it was struck; orange and green stand in for each other
+    sound(voice, velocity) {
+      if (!padSounds.checked || this.over || !voice) return;
+      const buf = this.hits[voice] || (voice === "orange" && this.hits.green) || (voice === "green" && this.hits.orange);
+      if (!buf) return;
+      const src = audio.createBufferSource(), gain = audio.createGain();
+      src.buffer = buf; gain.gain.value = Math.max(0.15, Math.min(1, velocity / 127));
+      src.connect(gain); gain.connect(audio.destination); src.start();
+    }
     // The song's second heard at page time `ms`: the audio clock where the speakers are, then the chart's delay and
     // the player's own offset.
     songAt(ms) {
@@ -380,7 +420,7 @@ window.addEventListener("DOMContentLoaded", () => {
   el("bt-again").addEventListener("click", () => {
     if (!game) return;
     const old = game;
-    game = new Game(old.path, old.title, old.notes.map(n => ({...n, judged: false})), old.tracks, old.delay);
+    game = new Game(old.path, old.title, old.notes.map(n => ({...n, judged: false})), old.tracks, old.delay, old.hits);
   });
   el("bt-back").addEventListener("click", () => { game = null; el("bt-result").hidden = true; el("bt-setup").hidden = false; loadSongs(); });
   el("bt-stop").addEventListener("click", () => { if (game) game.finish(false); });
