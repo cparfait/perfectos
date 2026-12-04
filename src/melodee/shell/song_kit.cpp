@@ -1,0 +1,598 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Perfect'OS: a song made into stems and a drum kit (shell/song_kit.h).
+#include "melodee/shell/song_kit.h"
+#include "melodee/engine/auto_chop.h"
+#include "melodee/engine/onsets.h"
+#include "melodee/engine/sample_data.h"
+#include "melodee/model/card_folders.h"
+#include "melodee/model/project_file.h"
+#include "melodee/shell/sample_decode.h"
+#include "melodee/shell/sample_library.h"
+#include "melodee/shell/stems.h"
+#include <algorithm>
+#include <cctype>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <map>
+
+namespace melodee {
+namespace {
+namespace fs = std::filesystem;
+constexpr unsigned rate = 44100;
+constexpr unsigned overlap = 2 * rate;          // the pieces' crossfade
+constexpr unsigned most_seconds = 600;          // ten minutes
+constexpr uint64_t headroom = uint64_t(192) << 20;
+
+// 24-bit stereo PCM WAV written as it comes; its sizes are put in at the end.
+class WavOut {
+public:
+    ~WavOut() { if (file) std::fclose(file); }
+    bool open(const std::string& path) {
+        file = std::fopen(path.c_str(), "wb");
+        if (!file) return false;
+        unsigned char header[44] {};
+        return std::fwrite(header, 1, sizeof header, file) == sizeof header;
+    }
+    bool write(const float* left, const float* right, size_t frames) {
+        std::vector<unsigned char> bytes(frames * 6);
+        for (size_t n = 0; n < frames; ++n)
+            for (unsigned side = 0; side < 2; ++side) {
+                const float v = std::clamp(side ? right[n] : left[n], -1.0f, 1.0f);
+                const int32_t s = int32_t(std::lrint(v * 8388607.0f));
+                unsigned char* at = &bytes[n * 6 + side * 3];
+                at[0] = uint8_t(s); at[1] = uint8_t(s >> 8); at[2] = uint8_t(s >> 16);
+            }
+        count += uint32_t(frames);
+        return std::fwrite(bytes.data(), 1, bytes.size(), file) == bytes.size();
+    }
+    bool close() {
+        if (!file) return false;
+        const uint32_t data = count * 6;
+        unsigned char h[44];
+        auto put32 = [&](int at, uint32_t v) { for (int i = 0; i < 4; ++i) h[at + i] = uint8_t(v >> (8 * i)); };
+        auto put16 = [&](int at, uint16_t v) { h[at] = uint8_t(v); h[at + 1] = uint8_t(v >> 8); };
+        std::memcpy(h, "RIFF", 4); put32(4, 36 + data); std::memcpy(h + 8, "WAVEfmt ", 8); put32(16, 16);
+        put16(20, 1); put16(22, 2); put32(24, rate); put32(28, rate * 6); put16(32, 6); put16(34, 24);
+        std::memcpy(h + 36, "data", 4); put32(40, data);
+        bool fine = std::fseek(file, 0, SEEK_SET) == 0 && std::fwrite(h, 1, sizeof h, file) == sizeof h;
+        fine = std::fclose(file) == 0 && fine;
+        file = nullptr;
+        return fine;
+    }
+    uint32_t frames() const { return count; }
+private:
+    std::FILE* file = nullptr;
+    uint32_t count = 0;
+};
+
+// A name as a file's: no character a card's file system refuses, no space or dot at its end, at most `most` long.
+std::string clean_name(const std::string& name, size_t most) {
+    std::string clean;
+    for (char c : name) {
+        if (static_cast<unsigned char>(c) < 32) continue;
+        clean += std::strchr("/\\:\"*?<>|", c) ? '-' : c;
+    }
+    if (clean.size() > most) clean.resize(most);
+    while (!clean.empty() && (clean.back() == ' ' || clean.back() == '.')) clean.pop_back();
+    while (!clean.empty() && clean.front() == ' ') clean.erase(clean.begin());
+    return clean;
+}
+
+uint64_t memory_available() { // bytes; 0 where /proc does not say (a host)
+    std::ifstream in("/proc/meminfo");
+    std::string key;
+    uint64_t kb = 0;
+    while (in >> key >> kb) {
+        if (key == "MemAvailable:") return kb * 1024;
+        in.ignore(256, '\n');
+    }
+    return 0;
+}
+
+std::string relative_to(const std::string& path, const std::string& top) {
+    const std::string lead = top + "/";
+    return path.rfind(lead, 0) == 0 ? path.substr(lead.size()) : path;
+}
+
+void copy_text(char* to, size_t size, const std::string& text) {
+    std::memset(to, 0, size);
+    std::strncpy(to, text.c_str(), size - 1);
+}
+
+// The drum stem's hits, with what they sound like.
+enum class HitKind { Kick, Snare, Hat, Cymbal, Perc };
+struct Candidate {
+    uint32_t frame = 0, gap = 0; // gap: frames to the next hit
+    uint8_t strength = 0;
+    HitSound sound;
+    HitKind kind = HitKind::Perc;
+    float score = 0;
+    bool used = false;
+};
+
+HitKind kind_of(const HitSound& s) {
+    const int low = s.low, mid = s.mid, high = s.high;
+    if (low >= mid + 8 && low >= high + 8) return HitKind::Kick;
+    if (high >= mid + 4 && high >= low + 12) return s.ring >= 20 ? HitKind::Cymbal : HitKind::Hat;
+    if (mid >= low - 4 && mid + 8 >= high) return HitKind::Snare;
+    if (high > mid && high > low) return HitKind::Snare; // a clap, a snare's rattle
+    return HitKind::Perc;
+}
+
+int distance(const HitSound& a, const HitSound& b) {
+    return std::abs(a.low - b.low) + std::abs(a.mid - b.mid) + std::abs(a.high - b.high) + std::abs(a.ring - b.ring) / 2;
+}
+
+// The best `count` of a kind, unlike each other where they can be.
+std::vector<Candidate*> pick(std::vector<Candidate>& all, HitKind kind, unsigned count) {
+    std::vector<Candidate*> of;
+    for (auto& c : all) if (c.kind == kind && !c.used) of.push_back(&c);
+    std::sort(of.begin(), of.end(), [](const Candidate* a, const Candidate* b) { return a->score > b->score; });
+    std::vector<Candidate*> chosen;
+    for (int pass = 0; pass < 2 && chosen.size() < count; ++pass)
+        for (auto* c : of) {
+            if (chosen.size() >= count) break;
+            if (c->used) continue;
+            bool unlike = true;
+            for (auto* d : chosen) unlike = unlike && distance(c->sound, d->sound) > 10;
+            if (pass == 0 && !unlike) continue;
+            c->used = true;
+            chosen.push_back(c);
+        }
+    return chosen;
+}
+
+// A CRC-32 as zip files keep.
+uint32_t crc32_of(const std::vector<char>& bytes) {
+    static uint32_t table[256];
+    static bool made = false;
+    if (!made) {
+        for (uint32_t n = 0; n < 256; ++n) {
+            uint32_t c = n;
+            for (int k = 0; k < 8; ++k) c = c & 1 ? 0xEDB88320u ^ (c >> 1) : c >> 1;
+            table[n] = c;
+        }
+        made = true;
+    }
+    uint32_t crc = 0xFFFFFFFFu;
+    for (char b : bytes) crc = table[(crc ^ uint8_t(b)) & 0xFF] ^ (crc >> 8);
+    return crc ^ 0xFFFFFFFFu;
+}
+} // namespace
+
+SongKit::~SongKit() {
+    cancelled.store(true);
+    if (worker.joinable()) worker.join();
+}
+
+bool SongKit::start(const std::string& source, const std::string& card_top, const std::string& name, bool best, std::string& why) {
+    if (running.load()) { why = "A song is being made into a kit"; return false; }
+    if (worker.joinable()) worker.join();
+    std::error_code error;
+    if (!fs::is_regular_file(source, error)) { why = "No such file"; return false; }
+    Job job {source, card_top, clean_name(name.empty() ? fs::path(source).stem().string() : name, 20), best, {}};
+    if (job.name.empty()) job.name = "SONG";
+    return begin(job);
+}
+
+bool SongKit::start_kit(const std::array<std::string, 4>& stems, const std::string& card_top, const std::string& name, std::string& why) {
+    if (running.load()) { why = "A song is being made into a kit"; return false; }
+    if (worker.joinable()) worker.join();
+    std::error_code error;
+    for (const auto& stem : stems)
+        if (!fs::is_regular_file(stem, error)) { why = "A stem is missing on the card"; return false; }
+    Job job {stems[0], card_top, clean_name(name, 20), false, stems};
+    if (job.name.empty()) job.name = "SONG";
+    return begin(job);
+}
+
+bool SongKit::begin(const Job& job) {
+    cancelled.store(false);
+    finished.store(false);
+    {
+        std::lock_guard<std::mutex> held(lock);
+        state = SongKitStatus {};
+        state.busy = true;
+        state.phase = "read";
+        state.name = job.name;
+    }
+    running.store(true);
+    worker = std::thread([this, job] { run(job); });
+    return true;
+}
+
+SongKitStatus SongKit::status() const {
+    std::lock_guard<std::mutex> held(lock);
+    return state;
+}
+
+void SongKit::set(const std::function<void(SongKitStatus&)>& change) {
+    std::lock_guard<std::mutex> held(lock);
+    change(state);
+}
+
+void SongKit::run(Job job) {
+    const std::string failed = work(job);
+    set([&](SongKitStatus& s) {
+        s.busy = false;
+        s.error = failed;
+        if (failed.empty()) { s.phase = "done"; s.fraction = 1; s.seconds_left = 0; }
+    });
+    if (failed.empty()) finished.store(true);
+    running.store(false);
+}
+
+std::string SongKit::work(const Job& job) {
+    const std::string samples = samples_folder(job.card_top);
+    if (samples.empty()) return "No SD card";
+    if (!job.given[0].empty()) { // the stems are there (separated on the computer): the kit alone
+        std::error_code error;
+        const std::string kits_dir = samples + "/Song Kits", banks_dir = samples + "/Banks";
+        fs::create_directories(kits_dir, error);
+        fs::create_directories(banks_dir, error);
+        std::string name;
+        for (unsigned n = 1; n < 1000 && name.empty(); ++n) {
+            const std::string tried = job.name + (n > 1 ? " " + std::to_string(n) : std::string());
+            if (!fs::exists(kits_dir + "/" + tried, error)) name = tried;
+        }
+        if (name.empty()) return "No free name";
+        std::array<uint32_t, stem_count> frames {};
+        std::array<std::string, stem_count> rel;
+        for (unsigned s = 0; s < stem_count; ++s) {
+            AudioReader stem;
+            if (!stem.open(job.given[s], most_seconds + 10).empty()) return std::string("Cannot read the ") + stem_name(s) + " stem";
+            frames[s] = uint32_t(uint64_t(stem.frames()) * rate / std::max(1u, stem.rate()));
+            rel[s] = relative_to(job.given[s], job.card_top);
+        }
+        const std::string kit_dir = kits_dir + "/" + name;
+        set([&](SongKitStatus& st) { st.name = name; st.phase = "kit"; st.fraction = 0.1f; st.seconds_left = 10; st.stems = rel;
+                                     st.kit_folder = relative_to(kit_dir, job.card_top); });
+        return make_kit(job, name, job.given, frames, kit_dir, banks_dir);
+    }
+    AudioReader reader;
+    if (auto failed = reader.open(job.source, most_seconds); !failed.empty()) return "Cannot read the song: " + failed;
+    const unsigned own_rate = reader.rate();
+    if (!own_rate || !reader.frames()) return "Cannot read the song";
+    const uint64_t whole = uint64_t(reader.frames()) * rate / own_rate; // 44.1 kHz frames, about
+    if (whole < 4 * rate) return "The song is under four seconds";
+
+    // The program and its model, as STEMS finds them.
+    StemsJob proto;
+    proto.engine = SampleLibrary::stems_program(job.card_top);
+    std::error_code error;
+    if (proto.engine.empty() || !fs::is_regular_file(proto.engine, error)) return "No stems program on the card";
+    const char* model = std::getenv("MELODEE_STEMS_MODEL");
+    proto.model = model && *model ? std::string(model) : (fs::path(proto.engine).parent_path() / "spleeter-4stems.f16").string();
+    if (!fs::is_regular_file(proto.model, error)) return "No stems model on the card";
+    const char* run_in = std::getenv("MELODEE_STEMS_WORK");
+    proto.work = std::string(run_in && *run_in ? run_in : "/run/melodee-stems") + "-songkit";
+    proto.best = job.best;
+
+    // Pieces as long as memory lets: 45 s, else 30, else 20.
+    uint32_t piece = 0;
+    const uint64_t free = memory_available();
+    for (unsigned seconds : {45u, 30u, 20u}) {
+        if (!free || stems_memory(seconds * rate, job.best) + headroom <= free) { piece = seconds * rate; break; }
+    }
+    if (!piece) return job.best ? "Not enough memory: try with BEST off" : "Not enough memory";
+    const uint32_t step = piece - overlap;
+    const unsigned pieces = unsigned(whole <= piece ? 1 : 1 + (whole - piece + step - 1) / step);
+
+    // Free names: "<name>", else "<name> 2" ..., for the stems, the kit's folder and its bank.
+    const std::string stems_dir = samples + "/Stems", kits_dir = samples + "/Song Kits", banks_dir = samples + "/Banks";
+    fs::create_directories(stems_dir, error);
+    fs::create_directories(kits_dir, error);
+    fs::create_directories(banks_dir, error);
+    std::string name;
+    std::array<std::string, stem_count> stem_paths;
+    for (unsigned n = 1; n < 1000 && name.empty(); ++n) {
+        const std::string tried = job.name + (n > 1 ? " " + std::to_string(n) : std::string());
+        bool free_name = !fs::exists(kits_dir + "/" + tried, error);
+        for (unsigned s = 0; s < stem_count; ++s) {
+            stem_paths[s] = stems_dir + "/" + tried + " " + stem_name(s) + ".wav";
+            free_name = free_name && !fs::exists(stem_paths[s], error);
+        }
+        if (free_name) name = tried;
+    }
+    if (name.empty()) return "No free name";
+    const std::string kit_dir = kits_dir + "/" + name;
+    set([&](SongKitStatus& s) { s.name = name; s.phase = "stems"; s.pieces = pieces; s.fraction = 0.02f;
+                                s.kit_folder = relative_to(kit_dir, job.card_top); });
+
+    // ---- the stems, a piece at a time
+    std::array<WavOut, stem_count> out;
+    for (unsigned s = 0; s < stem_count; ++s)
+        if (!out[s].open(stem_paths[s])) return "Could not write to the SD card";
+    auto drop_stems = [&] {
+        for (unsigned s = 0; s < stem_count; ++s) { out[s].close(); fs::remove(stem_paths[s], error); }
+    };
+    std::array<std::vector<float>, stem_count> tail_left, tail_right; // the last piece's overlap, to crossfade into
+    std::vector<float> carry_left, carry_right;                      // the song's last `overlap` frames read
+    const std::string piece_dir = stems_dir + "/.songkit-pieces"; // on the card, not in RAM: the program has that
+    StemSeparator separator;
+    const auto began = std::chrono::steady_clock::now();
+    for (unsigned p = 0; p < pieces; ++p) {
+        if (cancelled.load()) { drop_stems(); return "stopped"; }
+        // The piece: what was carried over, then the song's next frames, converted to 44.1 kHz.
+        const uint32_t want = piece - uint32_t(carry_left.size());
+        const uint32_t own_want = uint32_t(std::ceil(double(want) * own_rate / rate));
+        std::vector<float> l(own_want), r(own_want);
+        const uint32_t got = reader.read(l.data(), r.data(), own_want);
+        l.resize(got); r.resize(got);
+        std::vector<float> fresh_l, fresh_r;
+        if (own_rate == rate) { fresh_l = std::move(l); fresh_r = std::move(r); }
+        else if (got) resample(l.data(), r.data(), got, own_rate, rate, fresh_l, fresh_r);
+        StemsJob part = proto;
+        part.left = carry_left; part.right = carry_right;
+        part.left.insert(part.left.end(), fresh_l.begin(), fresh_l.end());
+        part.right.insert(part.right.end(), fresh_r.begin(), fresh_r.end());
+        const bool last = p + 1 == pieces || reader.ended() || got < own_want;
+        const uint32_t frames = uint32_t(part.left.size());
+        if (frames < rate / 2 && p > 0) break; // nothing worth a piece left: the last one's tail is written below
+        if (frames > overlap) {
+            carry_left.assign(part.left.end() - overlap, part.left.end());
+            carry_right.assign(part.right.end() - overlap, part.right.end());
+        }
+        if (frames < stems_least_frames) { part.left.resize(stems_least_frames, 0.0f); part.right.resize(stems_least_frames, 0.0f); }
+        fs::create_directories(piece_dir, error);
+        for (unsigned s = 0; s < stem_count; ++s) part.paths[s] = piece_dir + "/" + std::string(stem_name(s)) + ".wav";
+        if (!separator.start(std::move(part))) { drop_stems(); return "The stems program is busy"; }
+        StemsResult result;
+        while (!separator.take(result)) {
+            if (cancelled.load()) separator.cancel();
+            const auto progress = separator.progress();
+            const double done = (p + progress.fraction) / pieces;
+            const double spent = std::chrono::duration<double>(std::chrono::steady_clock::now() - began).count();
+            set([&](SongKitStatus& s) {
+                s.piece = p + 1;
+                s.fraction = float(0.02 + 0.83 * done);
+                s.seconds_left = done > 0.05 ? unsigned(spent / done * (1 - done)) + 10
+                                             : (pieces - p) * stems_seconds(piece, job.best) + 10;
+            });
+            std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        }
+        if (result.error == "stopped" || cancelled.load()) { drop_stems(); fs::remove_all(piece_dir, error); return "stopped"; }
+        if (!result.error.empty()) { drop_stems(); fs::remove_all(piece_dir, error); return "Stems: " + result.error; }
+        for (unsigned s = 0; s < stem_count; ++s) {
+            SampleData stem;
+            if (!read_wav(result.paths[s], stem, 120).empty()) { drop_stems(); return "Stems: a piece could not be read"; }
+            fs::remove(result.paths[s], error);
+            uint32_t n = std::min<uint32_t>(stem.frames, frames);
+            stem.left.resize(n); stem.right.resize(n);
+            // Its start crossfaded with the last piece's overlap.
+            const uint32_t fade = std::min<uint32_t>(uint32_t(tail_left[s].size()), n);
+            for (uint32_t k = 0; k < fade; ++k) {
+                const float w = float(k + 1) / float(fade + 1);
+                stem.left[k] = tail_left[s][k] * (1 - w) + stem.left[k] * w;
+                stem.right[k] = tail_right[s][k] * (1 - w) + stem.right[k] * w;
+            }
+            // Its overlap kept for the next piece, unless it is the last.
+            const uint32_t keep = last || n <= overlap + fade ? 0 : overlap;
+            if (!out[s].write(stem.left.data(), stem.right.data(), n - keep)) { drop_stems(); return "Could not write to the SD card"; }
+            tail_left[s].assign(stem.left.end() - keep, stem.left.end());
+            tail_right[s].assign(stem.right.end() - keep, stem.right.end());
+        }
+        if (last) break;
+    }
+    for (unsigned s = 0; s < stem_count; ++s) { // a tail left when the song ended between pieces
+        if (!tail_left[s].empty()) out[s].write(tail_left[s].data(), tail_right[s].data(), tail_left[s].size());
+        if (!out[s].close()) { drop_stems(); return "Could not write to the SD card"; }
+    }
+    fs::remove_all(piece_dir, error);
+    std::array<std::string, stem_count> stems_rel;
+    for (unsigned s = 0; s < stem_count; ++s) stems_rel[s] = relative_to(stem_paths[s], job.card_top);
+    set([&](SongKitStatus& s) { s.stems = stems_rel; s.phase = "kit"; s.fraction = 0.86f; s.seconds_left = 10; });
+
+    std::array<uint32_t, stem_count> stem_frames;
+    for (unsigned s = 0; s < stem_count; ++s) stem_frames[s] = out[s].frames();
+    return make_kit(job, name, stem_paths, stem_frames, kit_dir, banks_dir);
+}
+
+// The kit and the bank, from the four stems' files (separated here, or sent by the page: start_kit()).
+std::string SongKit::make_kit(const Job& job, const std::string& name, const std::array<std::string, 4>& stem_paths,
+                              const std::array<uint32_t, 4>& stem_frames, const std::string& kit_dir, const std::string& banks_dir) {
+    std::error_code error;
+    // ---- the kit, from the drum stem's hits
+    SampleData drums;
+    if (auto failed = read_wav(stem_paths[0], drums, most_seconds + 10); !failed.empty()) return "The drum stem could not be read";
+    std::vector<Candidate> hits;
+    std::vector<unsigned> tempos;
+    const uint32_t window = 30 * rate;
+    for (uint32_t from = 0; from < drums.frames; from += window) {
+        if (cancelled.load()) return "stopped";
+        const uint32_t to = std::min<uint32_t>(drums.frames, from + window);
+        if (to - from < rate) break;
+        std::vector<float> mono(to - from);
+        for (uint32_t n = from; n < to; ++n) mono[n - from] = drums.left[n] + drums.right[n];
+        std::array<Hit, max_hits> found {};
+        BeatGrid beats;
+        AutoRead autos;
+        const unsigned count = find_hits_in(mono, found, beats, &autos);
+        if (beats.found()) tempos.push_back(beats.tempo);
+        for (unsigned k = 0; k < count; ++k) {
+            Candidate c;
+            c.frame = from + found[k].frame;
+            c.strength = found[k].strength;
+            if (k < autos.sounds.size()) c.sound = autos.sounds[k];
+            hits.push_back(c);
+        }
+    }
+    if (hits.empty()) return "No drum hits found in the song";
+    std::sort(hits.begin(), hits.end(), [](const Candidate& a, const Candidate& b) { return a.frame < b.frame; });
+    for (size_t k = 0; k < hits.size(); ++k) {
+        hits[k].gap = k + 1 < hits.size() ? hits[k + 1].frame - hits[k].frame : drums.frames - hits[k].frame;
+        hits[k].kind = kind_of(hits[k].sound);
+        hits[k].score = float(hits[k].strength) + std::min(1000.0f * hits[k].gap / rate, 250.0f) / 5.0f;
+    }
+    unsigned bpm = 0;
+    if (!tempos.empty()) {
+        std::nth_element(tempos.begin(), tempos.begin() + tempos.size() / 2, tempos.end());
+        bpm = (tempos[tempos.size() / 2] + 5) / 10;
+    }
+
+    // Pads 1-16 (bank A): what goes where, and the word each is named by.
+    struct Slot { HitKind kind; const char* word; Candidate* hit = nullptr; };
+    std::array<Slot, 16> slots {{
+        {HitKind::Kick, "KICK"}, {HitKind::Kick, "KICK"}, {HitKind::Snare, "SNARE"}, {HitKind::Snare, "SNARE"},
+        {HitKind::Hat, "HAT"}, {HitKind::Hat, "HAT"}, {HitKind::Cymbal, "OPEN HAT"}, {HitKind::Snare, "SNARE"},
+        {HitKind::Perc, "PERC"}, {HitKind::Perc, "PERC"}, {HitKind::Perc, "PERC"}, {HitKind::Perc, "PERC"},
+        {HitKind::Perc, "PERC"}, {HitKind::Perc, "PERC"}, {HitKind::Perc, "PERC"}, {HitKind::Perc, "PERC"},
+    }};
+    auto fill = [&](HitKind kind, std::initializer_list<unsigned> pads) {
+        auto chosen = pick(hits, kind, unsigned(pads.size()));
+        size_t i = 0;
+        for (unsigned pad : pads) if (i < chosen.size()) slots[pad].hit = chosen[i++];
+    };
+    fill(HitKind::Kick, {0, 1});
+    fill(HitKind::Snare, {2, 3, 7});
+    fill(HitKind::Hat, {4, 5});
+    fill(HitKind::Cymbal, {6});
+    if (!slots[6].hit) fill(HitKind::Hat, {6}); // no cymbal: a third hat
+    fill(HitKind::Perc, {8, 9, 10, 11, 12, 13, 14, 15});
+    // Pads left empty: the next best hits of any kind, named by theirs, only those unlike every sound already on a
+    // pad (a song with few drums leaves pads empty rather than eight copies of its snare).
+    static const char* const kind_words[] = {"KICK", "SNARE", "HAT", "CYMBAL", "PERC"};
+    auto unlike_all = [&](const Candidate& c) {
+        for (const auto& slot : slots) if (slot.hit && distance(slot.hit->sound, c.sound) <= 14) return false;
+        return true;
+    };
+    for (auto& slot : slots) {
+        if (slot.hit) continue;
+        Candidate* best = nullptr;
+        for (auto& c : hits) if (!c.used && unlike_all(c) && (!best || c.score > best->score)) best = &c;
+        if (!best) break;
+        best->used = true;
+        slot.hit = best;
+        slot.word = kind_words[int(best->kind)];
+    }
+
+    // The one shots: from just before the hit to the next hit, or its ring and a little more (1.5 s at most, a
+    // cymbal 2.5 s), faded out, peaks at -1 dB.
+    fs::create_directories(kit_dir, error);
+    BankSet bank_set;
+    const std::string bank_name = bpm ? name + " " + std::to_string(bpm) + " BPM" : name;
+    copy_text(bank_set.name, sizeof bank_set.name, bank_name);
+    BankFile kit, stems_bank;
+    copy_text(kit.name, sizeof kit.name, "KIT");
+    copy_text(stems_bank.name, sizeof stems_bank.name, "STEMS");
+    std::vector<std::string> pads_rel(16);
+    std::map<std::string, unsigned> numbered; // KICK 1, KICK 2 ...
+    for (unsigned pad = 0; pad < 16; ++pad) {
+        auto& slot = slots[pad];
+        if (!slot.hit) continue;
+        const Candidate& c = *slot.hit;
+        const uint32_t start = c.frame > 44 ? c.frame - 44 : 0;
+        const bool cymbal = c.kind == HitKind::Cymbal;
+        uint32_t length = std::min<uint32_t>(c.gap > 22 ? c.gap - 22 + (c.frame - start) : c.gap, uint32_t(c.sound.ring) * 441 + rate / 10);
+        length = std::clamp<uint32_t>(length, rate * 6 / 100, cymbal ? rate * 5 / 2 : rate * 3 / 2);
+        length = std::min<uint32_t>(length, drums.frames - start);
+        if (length < 64) continue;
+        std::vector<float> l(drums.left.begin() + start, drums.left.begin() + start + length);
+        std::vector<float> r(drums.right.begin() + start, drums.right.begin() + start + length);
+        float peak = 0;
+        for (uint32_t n = 0; n < length; ++n) peak = std::max({peak, std::fabs(l[n]), std::fabs(r[n])});
+        const float gain = peak > 1e-5f ? 0.891f / peak : 1.0f;
+        const uint32_t fade_in = std::min<uint32_t>(22, length / 4), fade_out = std::min<uint32_t>(rate / 50, length / 3);
+        for (uint32_t n = 0; n < length; ++n) {
+            float w = gain;
+            if (n < fade_in) w *= float(n) / fade_in;
+            if (n >= length - fade_out) w *= float(length - n) / fade_out;
+            l[n] *= w; r[n] *= w;
+        }
+        const std::string word = slot.word;
+        const std::string label = word + " " + std::to_string(++numbered[word]);
+        const std::string path = kit_dir + "/" + name + " " + label + ".wav";
+        WavOut shot;
+        if (!shot.open(path) || !shot.write(l.data(), r.data(), length) || !shot.close()) return "Could not write to the SD card";
+        pads_rel[pad] = relative_to(path, job.card_top);
+        auto& ref = kit.samples[pad];
+        copy_text(ref.path, sizeof ref.path, path);
+        copy_text(ref.name, sizeof ref.name, label);
+        ref.frames = length;
+        auto& sound = kit.pads[pad];
+        sound = PadSound {};
+        sound.sample = uint16_t(pad);
+        sound.play = PadPlay::OneShot;
+        if (slot.kind == HitKind::Hat || slot.kind == HitKind::Cymbal) sound.group = 1; // the open hat stops when a closed one hits
+    }
+    for (unsigned s = 0; s < stem_count; ++s) { // bank B: the four stems
+        auto& ref = stems_bank.samples[s];
+        copy_text(ref.path, sizeof ref.path, stem_paths[s]);
+        copy_text(ref.name, sizeof ref.name, stem_name(s));
+        ref.frames = stem_frames[s];
+        auto& sound = stems_bank.pads[s];
+        sound = PadSound {};
+        sound.sample = uint16_t(s);
+        sound.play = PadPlay::OneShot;
+        sound.mono = true;
+        sound.own_tempo = uint16_t(bpm * 10);
+    }
+    bank_set.banks.push_back({0, kit});
+    bank_set.banks.push_back({1, stems_bank});
+    std::string bank_path;
+    for (unsigned n = 1; n < 1000 && bank_path.empty(); ++n) {
+        const std::string tried = banks_dir + "/" + bank_name + (n > 1 ? " " + std::to_string(n) : std::string()) + ".mldb";
+        if (!fs::exists(tried, error)) bank_path = tried;
+    }
+    if (bank_path.empty()) return "No free name for the bank";
+    {
+        const auto bytes = save_banks(bank_set);
+        std::ofstream file(bank_path, std::ios::binary | std::ios::trunc);
+        file.write(reinterpret_cast<const char*>(bytes.data()), std::streamsize(bytes.size()));
+        if (!file) return "Could not write the bank";
+    }
+    set([&](SongKitStatus& s) { s.pads = pads_rel; s.bpm = bpm; s.bank = fs::path(bank_path).stem().string(); });
+    return {};
+}
+
+std::string SongKit::zip_folder(const std::string& folder, const std::string& zip_path) {
+    std::error_code error;
+    std::vector<fs::path> files;
+    for (const auto& entry : fs::directory_iterator(folder, error)) {
+        std::string ext = entry.path().extension().string();
+        for (auto& ch : ext) ch = char(std::tolower(static_cast<unsigned char>(ch)));
+        if (entry.is_regular_file(error) && ext == ".wav") files.push_back(entry.path());
+    }
+    if (files.empty()) return "No sounds in the kit";
+    std::sort(files.begin(), files.end());
+    std::ofstream zip(zip_path, std::ios::binary | std::ios::trunc);
+    if (!zip) return "Could not write the zip";
+    auto u16 = [&](std::string& b, uint16_t v) { b += char(v & 255); b += char(v >> 8); };
+    auto u32 = [&](std::string& b, uint32_t v) { for (int i = 0; i < 4; ++i) b += char((v >> (8 * i)) & 255); };
+    std::string central;
+    uint32_t at = 0;
+    const std::string top = fs::path(folder).filename().string();
+    for (const auto& path : files) {
+        std::ifstream in(path, std::ios::binary);
+        std::vector<char> bytes((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        const std::string name = top + "/" + path.filename().string();
+        const uint32_t crc = crc32_of(bytes), size = uint32_t(bytes.size());
+        std::string local = "PK\x03\x04";
+        u16(local, 20); u16(local, 0x0800); u16(local, 0); u16(local, 0); u16(local, 0x21); // UTF-8 names, stored, 1980-01-01
+        u32(local, crc); u32(local, size); u32(local, size); u16(local, uint16_t(name.size())); u16(local, 0);
+        local += name;
+        zip.write(local.data(), std::streamsize(local.size()));
+        zip.write(bytes.data(), std::streamsize(bytes.size()));
+        std::string entry = "PK\x01\x02";
+        u16(entry, 20); u16(entry, 20); u16(entry, 0x0800); u16(entry, 0); u16(entry, 0); u16(entry, 0x21);
+        u32(entry, crc); u32(entry, size); u32(entry, size); u16(entry, uint16_t(name.size()));
+        u16(entry, 0); u16(entry, 0); u16(entry, 0); u16(entry, 0); u32(entry, 0); u32(entry, at);
+        entry += name;
+        central += entry;
+        at += uint32_t(local.size()) + size;
+    }
+    std::string end = "PK\x05\x06";
+    u16(end, 0); u16(end, 0); u16(end, uint16_t(files.size())); u16(end, uint16_t(files.size()));
+    u32(end, uint32_t(central.size())); u32(end, at); u16(end, 0);
+    zip.write(central.data(), std::streamsize(central.size()));
+    zip.write(end.data(), std::streamsize(end.size()));
+    return zip ? std::string() : "Could not write the zip";
+}
+
+} // namespace melodee

@@ -5,6 +5,8 @@
 #include "melodee/web/web_bundle.h"
 #include "melodee/plugin/plugin_files.h"
 #include "melodee/shell/update.h"
+#include "melodee/shell/sample_library.h"
+#include <array>
 #include <fcntl.h>
 #include <unistd.h>
 #include <chrono>
@@ -93,6 +95,7 @@ void WebApp::publish(const Facts& now) {
         std::lock_guard<std::mutex> held(lock);
         facts = now;
     }
+    if (song_kit.take_finished()) files_changed.store(true); // its stems, sounds and bank show in the browser
     mdns.share_files(now.file_sharing);
     published.notify_all();
 }
@@ -167,6 +170,12 @@ Reply WebApp::handle(const Request& request, const Body& body) {
     }
     if (get && request.path == "/mirror") return mirror();
     if (get && request.path == "/pads") return pads(request); // Perfect'OS: Beat-Train on the page
+    if (get && request.path == "/songkit/status") return song_kit_status(); // Perfect'OS: Song to Kit
+    if (get && request.path == "/songkit/zip") return song_kit_zip(request);
+    if (request.method == "POST" && request.path == "/songkit/start") return song_kit_start(request);
+    if (request.method == "POST" && request.path == "/songkit/kit") return song_kit_from_stems(request);
+    if (get && request.path == "/stems/model") return stems_model();
+    if (request.method == "POST" && request.path == "/songkit/stop") { song_kit.cancel(); return song_kit_status(); }
     if (request.method == "POST" && request.path == "/update") return upload_update(request, body);
     if (request.method == "POST" && request.path == "/plugin") return upload_plugin(request, body);
     if (request.method == "POST" && request.path == "/plugin/delete") return delete_plugin(request);
@@ -385,6 +394,78 @@ Reply WebApp::delete_entry(const Request& request) {
     ::sync();
     files_changed.store(true);
     return {200, "application/json; charset=utf-8", "{}"};
+}
+
+} // namespace melodee::web
+
+namespace melodee::web {
+
+// Perfect'OS: Song to Kit (web_app.h).
+Reply WebApp::song_kit_start(const Request& request) {
+    Facts f = current();
+    if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
+    if (f.stems_busy) return fail(409, "STEMS is separating a sample on the MPC: wait for it");
+    fs::path file;
+    std::string why;
+    if (!card_place(f.card, query_of(request, "path"), file, why)) return fail(404, why);
+    if (!song_kit.start(file.string(), f.card, query_of(request, "name"), query_of(request, "best") == "1", why)) return fail(409, why);
+    return song_kit_status();
+}
+
+Reply WebApp::song_kit_from_stems(const Request& request) {
+    Facts f = current();
+    if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
+    std::array<std::string, 4> stems;
+    const char* keys[4] = {"drums", "bass", "music", "vocals"};
+    for (unsigned n = 0; n < 4; ++n) {
+        fs::path file;
+        std::string why;
+        if (!card_place(f.card, query_of(request, keys[n]), file, why)) return fail(404, why);
+        stems[n] = file.string();
+    }
+    std::string why;
+    if (!song_kit.start_kit(stems, f.card, query_of(request, "name"), why)) return fail(409, why);
+    return song_kit_status();
+}
+
+// The stems program's model (78 MB), for the page's own separator (stems-engine.js); the page keeps a copy.
+Reply WebApp::stems_model() {
+    Facts f = current();
+    if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
+    const std::string program = melodee::SampleLibrary::stems_program(f.card);
+    std::error_code error;
+    const fs::path model = program.empty() ? fs::path() : fs::path(program).parent_path() / "spleeter-4stems.f16";
+    if (model.empty() || !fs::is_regular_file(model, error)) return fail(404, "No stems model on the card");
+    return {200, "application/octet-stream", {}, model.string(), {}};
+}
+
+Reply WebApp::song_kit_status() {
+    const auto s = song_kit.status();
+    std::string pads = "[", stems = "[";
+    for (size_t n = 0; n < s.pads.size(); ++n) pads += (n ? "," : "") + json_text(s.pads[n]);
+    for (size_t n = 0; n < s.stems.size(); ++n) stems += (n ? "," : "") + json_text(s.stems[n]);
+    char fraction[16];
+    std::snprintf(fraction, sizeof fraction, "%.3f", double(s.fraction));
+    return {200, "application/json; charset=utf-8",
+            std::string("{\"busy\":") + (s.busy ? "true" : "false") + ",\"phase\":" + json_text(s.phase) + ",\"fraction\":" + fraction
+                + ",\"piece\":" + std::to_string(s.piece) + ",\"pieces\":" + std::to_string(s.pieces)
+                + ",\"seconds_left\":" + std::to_string(s.seconds_left) + ",\"error\":" + json_text(s.error)
+                + ",\"name\":" + json_text(s.name) + ",\"bank\":" + json_text(s.bank) + ",\"bpm\":" + std::to_string(s.bpm)
+                + ",\"kit\":" + json_text(s.kit_folder) + ",\"pads\":" + pads + "],\"stems\":" + stems + "]}"};
+}
+
+Reply WebApp::song_kit_zip(const Request& request) {
+    Facts f = current();
+    fs::path folder;
+    std::string why;
+    if (!card_place(f.card, query_of(request, "path"), folder, why)) return fail(f.card.empty() ? 409 : 404, why);
+    std::error_code error;
+    if (!fs::is_directory(folder, error)) return fail(404, "Not a folder");
+    const fs::path zip = fs::path(f.card) / ".perfectos-kit.zip";
+    if (auto failed = melodee::SongKit::zip_folder(folder.string(), zip.string()); !failed.empty()) return fail(500, failed);
+    Reply reply {200, "application/zip", {}, zip.string(), {}};
+    reply.download = folder.filename().string() + ".zip";
+    return reply;
 }
 
 } // namespace melodee::web

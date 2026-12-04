@@ -311,6 +311,48 @@ The MPC also plays its pads' sounds during the game: load a drum kit to hear
 yourself. Without the MPC the keyboard plays too: Space for the kick, D F J K
 for the colours.
 
+## From a song to a kit on the web page
+
+The web page's **Song → Kit** tab makes a song (MP3, WAV, FLAC, Ogg, AIFF
+or M4A, 10 minutes at most) into its four stems and a 16-pad drum kit,
+saved as a bank on the card.
+
+1. Open **perfectos.local**, tab **Song → Kit**.
+2. Choose the song and name the kit (else it takes the file's name).
+3. **Separate on**: **this PC** (the default) or **the MPC**.
+4. **Send and make the kit**. The bar shows how far it is.
+
+**On this PC**, the browser separates the song with the computer's
+processor: the same engine as the MPC's (Spleeter), but a few seconds per
+minute of song. The first time, the page loads the separation model from the
+card (78 MB) and keeps it. The four stems are sent to the MPC, which cuts the
+kit. Keep the page open until the end.
+
+**On the MPC**, the song goes to `PerfectOS/Samples/Imports` and the machine
+separates it itself: about a minute per minute of song, three times that with
+**Best quality**. You can close the page and keep playing meanwhile.
+
+**What you get:**
+
+- The four stems in `Samples/Stems`: `<name> DRUMS`, `BASS`, `MUSIC` and
+  `VOCALS`.
+- The kit's sounds in `Samples/Song Kits/<name>`: the drum stem's hits,
+  sorted by their sound. Pads 1-2 kicks, 3-4 and 8 snares, 5-6 closed hats,
+  7 an open hat or cymbal (the three hats cut each other), 9-16 the other
+  hits.
+- A bank in `Samples/Banks`, named `<name> <tempo> BPM`: bank A is the kit,
+  bank B the four stems on pads 1-4. Open it from the sample browser's
+  **Banks** folder like a bank you saved: the LOAD KIT sheet puts each bank
+  in its place (A and B). The tempo in its name sets the
+  project's.
+
+The page shows the 16 pads: click them to hear each sound. **Download the kit
+(.zip)** gets the kit's sounds onto the computer, and each stem has its own
+download link. Kits made before are listed at the bottom of the page.
+
+The MPC separates one thing at a time: while STEMS runs on the machine, the
+page waits for it.
+
 ## Update Perfect'OS
 
 1. Download the new release zip (`PerfectOS-MPC-Sample-<version>.zip`).

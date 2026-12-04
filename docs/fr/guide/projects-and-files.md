@@ -371,6 +371,50 @@ Le MPC joue aussi les sons de ses pads pendant la partie : prends un kit de
 batterie pour t'entendre. Sans MPC, le clavier joue aussi : Espace pour la
 grosse caisse, D F J K pour les couleurs.
 
+## D'un morceau à un kit, sur la page web
+
+L'onglet **Morceau → Kit** de la page web fait d'un morceau (MP3, WAV,
+FLAC, Ogg, AIFF ou M4A, 10 minutes au plus) ses quatre stems et un kit de
+batterie de 16 pads, sauvegardé comme banque sur la carte.
+
+1. Ouvre **perfectos.local**, onglet **Morceau → Kit**.
+2. Choisis le morceau et donne un nom au kit (sinon, celui du fichier).
+3. **Séparer sur** : **ce PC** (par défaut) ou **la MPC**.
+4. **Envoyer et créer le kit**. La barre dit où il en est.
+
+**Sur ce PC**, c'est le navigateur qui sépare le morceau, avec le
+processeur de l'ordinateur : le même moteur que la MPC (Spleeter), mais
+quelques secondes par minute de morceau. La première fois, la page charge
+le modèle de séparation depuis la carte (78 Mo) et le garde ensuite. Les
+quatre stems sont envoyés au MPC, qui découpe le kit. Garde la page ouverte
+jusqu'à la fin.
+
+**Sur la MPC**, le morceau va dans `PerfectOS/Samples/Imports` et la machine
+le sépare elle-même : environ une minute par minute de morceau, trois fois
+plus avec **Meilleure qualité**. Tu peux fermer la page et continuer à jouer
+pendant ce temps.
+
+**Ce que tu obtiens :**
+
+- Les quatre stems dans `Samples/Stems` : `<nom> DRUMS`, `BASS`, `MUSIC`
+  et `VOCALS`.
+- Les sons du kit dans `Samples/Song Kits/<nom>` : les coups de la piste de
+  batterie, triés par leur son. Pads 1-2 grosses caisses, 3-4 et 8 caisses
+  claires, 5-6 charleston fermé, 7 charleston ouvert ou cymbale (les trois
+  charlestons se coupent entre eux), 9 à 16 les autres percussions.
+- Une banque dans `Samples/Banks`, nommée `<nom> <tempo> BPM` : la banque A
+  est le kit, la banque B les quatre stems sur les pads 1 à 4. Ouvre-la
+  depuis le navigateur de samples, dossier **Banks**, comme une banque que
+  tu as sauvegardée : la fiche LOAD KIT met chaque banque à sa place (A et B).
+  Le tempo de son nom règle celui du projet.
+
+La page montre les 16 pads : clique-les pour écouter chaque son. **Télécharger
+le kit (.zip)** récupère les sons du kit sur l'ordinateur, et chaque stem a son
+lien de téléchargement. Les kits déjà créés sont listés en bas de la page.
+
+Le MPC ne sépare qu'une chose à la fois : pendant un STEMS sur la machine, la
+page attend qu'il finisse.
+
 ## Mettre à jour Perfect'OS
 
 1. Télécharge le zip de la nouvelle version

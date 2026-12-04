@@ -130,6 +130,14 @@ commits and checksums:
   its weights out as SpleeterRT's network code reads them, as 16-bit
   floats; the weights themselves are Deezer's.
 
+The web page's Song to Kit can separate on the computer instead:
+`src/melodee/web/static/stems-engine.js` is the same SpleeterRT network and
+STFT code (same commit, unchanged) with Melodee's own driver
+`tools/stems/wasm/stems_wasm.c` and matrix code `tools/stems/wasm/wasm_blas.c`
+(both AGPL-3.0-only, in place of OpenBLAS), compiled to WebAssembly by
+`tools/stems/wasm/build.sh` (Emscripten 4.0.10). The browser fetches the model
+from the card, through the MPC (`/stems/model`); the page carries no weights.
+
 Release zips carry the GPL, MIT and BSD texts and these addresses in
 `licenses/stems/`. The idea of running Spleeter on a sampler this way
 comes from Charles Vestal's Stems module for Schwung

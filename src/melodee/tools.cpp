@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
+#include "melodee/shell/song_kit.h"
 #include "melodee/tools.h"
 #include "melodee/plugin/clap_instance.h"
 #include "melodee/shell/app_profile.h"
@@ -4179,6 +4180,33 @@ std::optional<int> run_tool(int argc, char** argv) {
     // --self-test is what device.py and the SD boot run before stopping the stock app.
     if (argc == 3 && (!std::strcmp(argv[1], "--melodee-sound") || !std::strcmp(argv[1], "--self-test"))) return sound(argv[2]);
     if (argc == 3 && !std::strcmp(argv[1], "--mpc-import")) return mpc_import(argv[2]);
+    if (argc >= 4 && !std::strcmp(argv[1], "--song-kit")) { // Perfect'OS: SONG CARD_TOP [NAME], as the page's Song to Kit
+        SongKit kit;
+        std::string why;
+        // --song-kit stems:DRUMS,BASS,MUSIC,VOCALS CARD_TOP NAME: the kit alone from stems already made (the page's way)
+        bool started = false;
+        if (!std::strncmp(argv[2], "stems:", 6)) {
+            std::array<std::string, 4> stems;
+            std::string list = argv[2] + 6;
+            for (auto& stem : stems) { const auto comma = list.find(','); stem = list.substr(0, comma); list = comma == std::string::npos ? "" : list.substr(comma + 1); }
+            started = kit.start_kit(stems, argv[3], argc > 4 ? argv[4] : "", why);
+        } else {
+            started = kit.start(argv[2], argv[3], argc > 4 ? argv[4] : "", false, why);
+        }
+        if (!started) { std::fprintf(stderr, "%s\n", why.c_str()); return 1; }
+        while (kit.busy()) {
+            const auto s = kit.status();
+            std::printf("%s %.0f%% piece %u/%u\n", s.phase.c_str(), s.fraction * 100.0, s.piece, s.pieces);
+            std::fflush(stdout);
+            std::this_thread::sleep_for(std::chrono::seconds(2));
+        }
+        const auto s = kit.status();
+        if (!s.error.empty()) { std::fprintf(stderr, "song kit: %s\n", s.error.c_str()); return 1; }
+        std::printf("bank %s, %u BPM\n", s.bank.c_str(), s.bpm);
+        for (size_t n = 0; n < s.pads.size(); ++n) std::printf("pad %zu: %s\n", n + 1, s.pads[n].c_str());
+        for (const auto& stem : s.stems) std::printf("stem: %s\n", stem.c_str());
+        return 0;
+    }
     if (argc >= 5 && !std::strcmp(argv[1], "--mpc3-export")) return project_export(false, argv[2], argv[3], argv[4], argc - 5, argv + 5); // IN FOLDER NAME [CHANGE...]
     if (argc >= 5 && !std::strcmp(argv[1], "--live-export")) return project_export(true, argv[2], argv[3], argv[4], argc - 5, argv + 5);  // the same, a Live Set
     if (argc == 3 && !std::strcmp(argv[1], "--instrument-read")) return instrument_read(argv[2]);

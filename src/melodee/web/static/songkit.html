@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Perfect'OS: Song to Kit. A song sent to the card, separated into stems on the MPC, its drums cut into a kit and
+     saved as a bank (shell/song_kit.h, web_app.cpp /songkit). songkit.js does the rest. -->
+<section class="sk" id="sk">
+  <div class="sk-head">
+    <p class="label" data-t>Morceau → Kit</p>
+    <h1 class="sk-title" data-t>Un morceau en stems et en kit de batterie</h1>
+    <p class="aside" data-t>Choisis un morceau (MP3, WAV, FLAC, Ogg, AIFF, M4A, 10 min au plus) : ce PC le sépare en 4 stems et les envoie à la MPC, qui découpe les coups de batterie en un kit de 16 pads et le sauvegarde comme banque.</p>
+  </div>
+
+  <div class="panel sk-start" id="sk-start">
+    <header><h2 data-t>Nouveau kit</h2></header>
+    <label class="sk-row"><span data-t>Morceau</span><input id="sk-file" type="file" accept=".mp3,.wav,.flac,.ogg,.aif,.aiff,.m4a,.aac,audio/*"></label>
+    <label class="sk-row"><span data-t>Nom du kit</span><input id="sk-name" type="text" maxlength="20" placeholder="Mon morceau"></label>
+    <label class="sk-row"><span data-t>Séparer sur</span><select id="sk-where"><option value="pc" data-t>ce PC (rapide)</option><option value="mpc" data-t>la MPC (plus lent, sans le PC)</option></select></label>
+    <label class="sk-row sk-check"><input id="sk-best" type="checkbox"><span data-t>Meilleure qualité (environ 3 fois plus long)</span></label>
+    <div class="sk-actions"><button id="sk-go" type="button" data-t>Envoyer et créer le kit</button></div>
+    <p class="aside sk-error" id="sk-error" hidden></p>
+  </div>
+
+  <div class="panel sk-work" id="sk-work" hidden>
+    <header><h2 id="sk-work-title"></h2><button class="quiet" id="sk-stop" type="button" data-t>Arrêter</button></header>
+    <div class="sk-bar"><span id="sk-bar"></span></div>
+    <p class="aside" id="sk-work-word"></p>
+  </div>
+
+  <div class="panel sk-done" id="sk-done" hidden>
+    <header><h2 id="sk-done-title"></h2></header>
+    <p class="aside" id="sk-done-word"></p>
+    <h3 data-t>Banque A : le kit</h3>
+    <p class="aside" data-t>Clique un pad pour l'écouter.</p>
+    <div class="sk-pads" id="sk-pads"></div>
+    <h3 data-t>Banque B : les stems</h3>
+    <ul class="sk-stems" id="sk-stems"></ul>
+    <div class="sk-actions">
+      <a class="button" id="sk-zip" href="#" data-t>Télécharger le kit (.zip)</a>
+      <button class="quiet" id="sk-again" type="button" data-t>Un autre morceau</button>
+    </div>
+  </div>
+
+  <div class="panel sk-kits">
+    <header><h2 data-t>Kits déjà créés</h2><button class="quiet" id="sk-reload" type="button" data-t>Actualiser</button></header>
+    <ul class="sk-list" id="sk-list"></ul>
+  </div>
+</section>
+<script src="/songkit.js" defer></script>

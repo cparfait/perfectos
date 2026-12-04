@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #pragma once
+#include "melodee/shell/song_kit.h"
 #include "melodee/web/mdns.h"
 #include "melodee/web/web_server.h"
 #include <atomic>
@@ -45,6 +46,7 @@ struct Facts {
     bool file_sharing = false;           // the SMB server serves the card (base drivers/file_share.h): offered by name
     bool card_lent = false;              // Perfect'OS: SD card access has the card on a computer (the pages say so)
     uint16_t mirror_port = 0;            // Screen Mirror's network stream listens there (base drivers/mirror_stream.h)
+    bool stems_busy = false;             // Perfect'OS: a STEMS job runs on the MPC (Song to Kit waits for it)
 };
 
 class WebApp {
@@ -102,6 +104,15 @@ private:
     std::string storage_json; // under screen_lock
     struct PadHit { uint64_t seq; int pad, velocity; int64_t at_us; };
     Reply pads(const Request& request);
+    // Perfect'OS: Song to Kit (songkit.html, shell/song_kit.h): POST /songkit/start?path=&name=&best= starts a job on a
+    // song on the card, GET /songkit/status says how far it is, POST /songkit/stop calls it off, GET /songkit/zip?path=<a
+    // kit folder> hands the kit's sounds over as a zip.
+    Reply song_kit_start(const Request& request);
+    Reply song_kit_status();
+    Reply song_kit_zip(const Request& request);
+    Reply song_kit_from_stems(const Request& request); // POST /songkit/kit?drums=&bass=&music=&vocals=&name=
+    Reply stems_model();                                // GET /stems/model
+    melodee::SongKit song_kit;
     std::atomic<int64_t> pads_asked {-100000000}; // microseconds, as at_us
     std::mutex pads_lock;
     std::condition_variable pads_came;

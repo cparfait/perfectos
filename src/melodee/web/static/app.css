@@ -301,3 +301,28 @@ body.nav-hidden .doc, .doc-layout.no-aside .doc { margin: 0 auto; }
 .bt-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
 .bt-actions { display: flex; gap: 10px; }
 @media (max-width: 860px) { .bt-setup { grid-template-columns: 1fr; } .bt-stage { flex-direction: column; } .bt-hud { flex-direction: row; flex-wrap: wrap; } }
+
+/* Perfect'OS: Song to Kit (songkit.html) */
+.sk { display: flex; flex-direction: column; gap: 18px; }
+.sk-title { margin: 4px 0 6px; }
+.sk-row { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: 12px; margin: 10px 0; }
+.sk-row input[type=text] { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surf); color: inherit; font: inherit; }
+.sk-check { grid-template-columns: auto 1fr; }
+.sk-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.sk-actions .button { display: inline-flex; align-items: center; text-decoration: none; }
+.sk-error { color: #ff6b6b; }
+.sk-bar { height: 10px; border-radius: 6px; background: var(--quiet); overflow: hidden; margin: 12px 0 8px; }
+.sk-bar span { display: block; height: 100%; width: 0; background: var(--accent, #5FD97A); transition: width .4s ease; }
+.sk-bar span.sending { background: #4FA3FF; }
+.sk-pads { display: grid; grid-template-columns: repeat(4, minmax(0, 92px)); gap: 8px; margin: 10px 0 18px; }
+.sk-pad { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; height: 70px; padding: 7px 9px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surf); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.sk-pad b { font-size: 11px; color: var(--mid); font-weight: 500; }
+.sk-pad span { font-size: 12px; font-weight: 600; }
+.sk-pad.empty { opacity: .45; cursor: default; }
+.sk-pad.hit { animation: sk-hit .3s ease-out; }
+@keyframes sk-hit { from { background: #FF8A3D; color: #111; } }
+.sk-stems, .sk-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.sk-stems span { display: inline-block; min-width: 70px; font-weight: 600; }
+@media (max-width: 640px) { .sk-row { grid-template-columns: 1fr; } }
+.sk-row select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surf); color: inherit; font: inherit; }
