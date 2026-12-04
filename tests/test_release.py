@@ -18,6 +18,11 @@ import make_release  # noqa: E402
 
 @unittest.skipUnless((ROOT / "build/deps/rubik/OFL.txt").is_file(), "dependencies not fetched")
 class ReleaseTests(unittest.TestCase):
+    def test_built_as_finds_the_version_alone(self):
+        self.assertTrue(make_release.built_as(b"\x00v0.2.4\x00", "v0.2.4"))
+        self.assertFalse(make_release.built_as(b"\x00v0.1.2\x00", "v0.2.4"))
+        self.assertFalse(make_release.built_as(b"\x00v0.2.41\x00", "v0.2.4"))
+
     def collect(self):
         with tempfile.TemporaryDirectory() as temp:
             binary = Path(temp) / "melodee"

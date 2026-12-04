@@ -284,6 +284,13 @@ def write_zip(files, output, timestamp):
             archive.writestr(info, files[name])
 
 
+def built_as(binary_bytes, version):
+    """Whether the build to ship was made as `version` (MELODEE_VERSION, shell/update.cpp): a stale stripped copy
+    (build/melodee.release left from an earlier ./release.sh) would ship an old app under a new version's name, and
+    the MPC would go on reporting and offering the old one."""
+    return re.search(rb"(?<![\w.])" + re.escape(version.encode()) + rb"(?![\w.])", binary_bytes) is not None
+
+
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
@@ -299,6 +306,9 @@ def main():
     if git("status", "--porcelain") and not arguments.allow_dirty:
         raise SystemExit("Commit first: a release names the commit its source is at")
     commit = git("rev-parse", "--short=12", "HEAD")
+    binary = Path(arguments.binary)
+    if binary.is_file() and not built_as(binary.read_bytes(), arguments.version):
+        raise SystemExit(f"{binary} was not built as {arguments.version}: run ./release.sh {arguments.version}")
     files = collect(Path(arguments.binary), arguments.version, commit)
     for name, data in files.items():
         scan(name, data)
