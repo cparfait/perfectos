@@ -341,9 +341,12 @@ separates it itself: about a minute per minute of song, three times that with
   7 an open hat or cymbal (the three hats cut each other), 9-16 the other
   hits.
 - A bank in `Samples/Banks`, named `<name> <tempo> BPM`: bank A is the kit,
-  bank B the four stems on pads 1-4. Open it from the sample browser's
-  **Banks** folder like a bank you saved: the LOAD KIT sheet puts each bank
-  in its place (A and B). The tempo in its name sets the
+  bank B the four stems on pads 1-4, bank C the kit's sounds laid out as
+  Beat-Train (the bottom row the kick, then a column each of snare, hat,
+  perc, cymbal), banks D, E and F 16 chops of the bass, the music and the
+  vocals, bar by bar on the tempo (a near silent stem gets no bank). Open it
+  from the sample browser's **Banks** folder like a bank you saved: the LOAD
+  KIT sheet puts each bank in its place (A to F). The tempo in its name sets the
   project's.
 
 The page shows the 16 pads: click them to hear each sound. **Download the kit

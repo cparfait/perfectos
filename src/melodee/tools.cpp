@@ -4210,6 +4210,22 @@ std::optional<int> run_tool(int argc, char** argv) {
         if (!s.beattrain.empty()) std::printf("beattrain: %s\n", s.beattrain.c_str());
         return 0;
     }
+    if (argc == 3 && !std::strcmp(argv[1], "--bank-read")) { // a bank file's banks, pads, files and regions
+        std::ifstream in(argv[2], std::ios::binary);
+        const std::vector<uint8_t> data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        BankSet set;
+        if (!load_banks(data, set)) { std::fprintf(stderr, "not a bank file\n"); return 1; }
+        std::printf("set %s: %zu banks\n", set.name, set.banks.size());
+        for (const auto& entry : set.banks) {
+            std::printf("bank %c %s\n", char('A' + entry.from), entry.bank.name);
+            for (unsigned pad = 0; pad < bank_pads; ++pad) {
+                const auto& sound = entry.bank.pads[pad];
+                if (sound.sample == no_sample) continue;
+                std::printf("  pad %2u: %s [%u, %u) group %u\n", pad + 1, entry.bank.samples[sound.sample].name, sound.start, sound.end, sound.group);
+            }
+        }
+        return 0;
+    }
     if (argc >= 5 && !std::strcmp(argv[1], "--mpc3-export")) return project_export(false, argv[2], argv[3], argv[4], argc - 5, argv + 5); // IN FOLDER NAME [CHANGE...]
     if (argc >= 5 && !std::strcmp(argv[1], "--live-export")) return project_export(true, argv[2], argv[3], argv[4], argc - 5, argv + 5);  // the same, a Live Set
     if (argc == 3 && !std::strcmp(argv[1], "--instrument-read")) return instrument_read(argv[2]);

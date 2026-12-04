@@ -403,9 +403,14 @@ pendant ce temps.
   claires, 5-6 charleston fermé, 7 charleston ouvert ou cymbale (les trois
   charlestons se coupent entre eux), 9 à 16 les autres percussions.
 - Une banque dans `Samples/Banks`, nommée `<nom> <tempo> BPM` : la banque A
-  est le kit, la banque B les quatre stems sur les pads 1 à 4. Ouvre-la
-  depuis le navigateur de samples, dossier **Banks**, comme une banque que
-  tu as sauvegardée : la fiche LOAD KIT met chaque banque à sa place (A et B).
+  est le kit, la banque B les quatre stems sur les pads 1 à 4, la banque C
+  les sons du kit rangés comme Beat-Train (rangée du bas la grosse caisse,
+  puis une colonne caisse claire, charleston, percussion, cymbale), les
+  banques D, E et F 16 chops de la basse, de la musique et des voix, mesure
+  par mesure sur le tempo (une piste presque muette n'a pas de banque).
+  Ouvre-la depuis le navigateur de samples, dossier **Banks**, comme une
+  banque que tu as sauvegardée : la fiche LOAD KIT met chaque banque à sa
+  place (A à F).
   Le tempo de son nom règle celui du projet.
 
 La page montre les 16 pads : clique-les pour écouter chaque son. **Télécharger

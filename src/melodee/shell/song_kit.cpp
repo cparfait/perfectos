@@ -632,6 +632,7 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     copy_text(kit.name, sizeof kit.name, "KIT");
     copy_text(stems_bank.name, sizeof stems_bank.name, "STEMS");
     std::vector<std::string> pads_rel(16);
+    std::array<std::string, 16> words; // each pad's word (KICK, SNARE ...), for bank C
     std::map<std::string, unsigned> numbered; // KICK 1, KICK 2 ...
     for (unsigned pad = 0; pad < 16; ++pad) {
         auto& slot = slots[pad];
@@ -656,6 +657,7 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
             l[n] *= w; r[n] *= w;
         }
         const std::string word = slot.word;
+        words[pad] = word;
         const std::string label = word + " " + std::to_string(++numbered[word]);
         const std::string path = kit_dir + "/" + name + " " + label + ".wav";
         WavOut shot;
@@ -685,6 +687,97 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     }
     bank_set.banks.push_back({0, kit});
     bank_set.banks.push_back({1, stems_bank});
+
+    // ---- bank C: the kit's sounds as Beat-Train's lanes (beattrain.js): the bottom row the kick, the columns above
+    // pads 1-4 snare (red), hat (yellow), perc (blue), cymbal (green), so the pads sound as the game's notes.
+    {
+        auto of = [&](std::initializer_list<const char*> kinds) {
+            std::vector<unsigned> found;
+            for (const char* kind : kinds)
+                for (unsigned pad = 0; pad < 16; ++pad) if (words[pad] == kind) found.push_back(pad);
+            return found;
+        };
+        const std::vector<unsigned> kicks = of({"KICK"}), snares = of({"SNARE"}), hats = of({"HAT", "OPEN HAT"}),
+                                    percs = of({"PERC", "SNARE"}), cymbals = of({"CYMBAL", "OPEN HAT", "PERC"});
+        BankFile lanes;
+        copy_text(lanes.name, sizeof lanes.name, "BEAT-TRAIN");
+        unsigned refs = 0;
+        auto place = [&](unsigned to, const std::vector<unsigned>& from, unsigned nth) {
+            if (from.empty()) return;
+            const unsigned pad = from[nth % from.size()];
+            lanes.samples[refs] = kit.samples[pad];
+            lanes.pads[to] = kit.pads[pad];
+            lanes.pads[to].sample = uint16_t(refs++);
+        };
+        for (unsigned n = 0; n < 4; ++n) place(n, kicks, n);
+        for (unsigned row = 0; row < 3; ++row) {
+            place(4 + row * 4, snares, row);
+            place(5 + row * 4, hats, row);
+            place(6 + row * 4, percs, row);
+            place(7 + row * 4, cymbals, row);
+        }
+        if (refs) bank_set.banks.push_back({2, lanes});
+    }
+
+    // ---- banks D, E, F: 16 chops of the bass, music and vocals stems, each pad a part of the stem's file (its start
+    // and end): bars on the drums' grid (the first kick on a bar's start), else half bars or beats where the song is
+    // short, the silent ones left out, the rest spread over the song in its order. A silent stem has no bank.
+    {
+        const Candidate* first_kick = nullptr;
+        for (const auto& h : hits) if (h.kind == HitKind::Kick) { first_kick = &h; break; }
+        const uint32_t beat = bpm ? uint32_t(60.0 * rate / bpm) : 0, bar = beat * 4;
+        const uint32_t origin = bar && first_kick ? first_kick->frame % bar : 0;
+        static const char* const chop_names[] = {"", "BASS", "MUSIC", "VOCALS"};
+        uint8_t into = 3;
+        for (unsigned s = 1; s < stem_count && s < 4; ++s) {
+            if (cancelled.load()) return "stopped";
+            SampleData stem;
+            if (!read_wav(stem_paths[s], stem, most_seconds + 10).empty() || stem.frames < rate) continue;
+            auto energy = [&](uint32_t from, uint32_t to) {
+                double sum = 0;
+                for (uint32_t n = from; n < to; n += 4) sum += double(stem.left[n]) * stem.left[n] + double(stem.right[n]) * stem.right[n];
+                return sum / std::max<uint32_t>(1, (to - from) / 4);
+            };
+            std::vector<std::pair<uint32_t, uint32_t>> best;
+            const std::vector<uint32_t> lengths = bar ? std::vector<uint32_t>{bar, bar / 2, beat}
+                                                      : std::vector<uint32_t>{std::max<uint32_t>(rate / 4, stem.frames / 16)};
+            for (uint32_t length : lengths) {
+                if (length < rate / 8) continue;
+                std::vector<std::pair<uint32_t, uint32_t>> spans;
+                std::vector<double> loud;
+                for (uint32_t at = origin; at + length <= stem.frames; at += length) {
+                    spans.push_back({at, at + length});
+                    loud.push_back(energy(at, at + length));
+                }
+                if (spans.empty()) continue;
+                const double top = *std::max_element(loud.begin(), loud.end());
+                std::vector<std::pair<uint32_t, uint32_t>> heard;
+                for (size_t k = 0; k < spans.size(); ++k) if (loud[k] > 1e-5 && loud[k] > top * 0.02) heard.push_back(spans[k]); // -50 dB
+                if (heard.size() > best.size()) best = heard;
+                if (best.size() >= 16) break;
+            }
+            if (best.size() < 4) continue; // a stem near silent: no bank
+            BankFile chops;
+            copy_text(chops.name, sizeof chops.name, chop_names[s]);
+            auto& ref = chops.samples[0];
+            copy_text(ref.path, sizeof ref.path, stem_paths[s]);
+            copy_text(ref.name, sizeof ref.name, chop_names[s]);
+            ref.frames = stem_frames[s];
+            const size_t count = std::min<size_t>(16, best.size());
+            for (size_t pad = 0; pad < count; ++pad) {
+                const auto& span = best[pad * best.size() / count];
+                auto& sound = chops.pads[pad];
+                sound = PadSound {};
+                sound.sample = 0;
+                sound.start = span.first;
+                sound.end = span.second;
+                sound.play = PadPlay::OneShot;
+                sound.mono = true;
+                sound.own_tempo = uint16_t(bpm * 10);
+            }
+            bank_set.banks.push_back({into++, chops});
+        }
+    }
     std::string bank_path;
     for (unsigned n = 1; n < 1000 && bank_path.empty(); ++n) {
         const std::string tried = banks_dir + "/" + bank_name + (n > 1 ? " " + std::to_string(n) : std::string()) + ".mldb";
