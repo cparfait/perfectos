@@ -1772,9 +1772,9 @@ void button_remap() {
         // wheel passes over them.
         CHECK(!menu_tile_shown(f, 7) && menu_tile_shown(f, 9) && !menu_tile_shown(f, 11) && menu_tile_shown(f, 8) && menu_tile_shown(f, 6) && menu_tile_shown(f, 15));
         CHECK(menu_tile_turn(f, 6, 1) == 0 && menu_tile_turn(f, 0, -1) == 6); // STEP EDIT, then the bottom row: MOTION is passed over
-        CHECK(menu_tile_turn(f, 8, 1) == 10 && menu_tile_turn(f, 10, 1) == 4 && menu_tile_turn(f, 4, -1) == 10); // MIXER, EFFECTS, then the row below
+        CHECK(menu_tile_turn(f, 8, 1) == 9 && menu_tile_turn(f, 9, 1) == 10 && menu_tile_turn(f, 10, 1) == 4 && menu_tile_turn(f, 4, -1) == 10); // MIXER, OTHER OS (Perfect'OS), EFFECTS, then the row below
         CHECK(menu_tile_turn(f, 12, -1) == 12 && menu_tile_turn(f, 3, 1) == 3 && menu_tile_turn(f, 12, 15) == 3);
-        f.settings.full_features = true; CHECK(menu_tile_turn(f, 6, 1) == 7 && menu_tile_turn(f, 8, 1) == 10); f.settings.full_features = false;
+        f.settings.full_features = true; CHECK(menu_tile_turn(f, 6, 1) == 7 && menu_tile_turn(f, 8, 1) == 9); f.settings.full_features = false;
         // HERE: no LOOPER, no FREEZE, no FOLLOW TO ALL.
         std::array<MenuItem, menu_here_max> items {};
         f.page = PageId::Scenes;
