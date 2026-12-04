@@ -119,8 +119,10 @@ propre action. En mode Basic (voir [Settings](settings.md)), les pads 8 et
 
 Le pad 10, **Other OS**, sert à passer à un autre système présent sur la
 carte (Beat-Train, l'app d'origine…). Perfect'OS demande confirmation
-(**B3**, **RESTART**), enregistre le projet, puis le MPC redémarre sur le
-menu de démarrage de la carte, par exemple SampleBoot. Sans menu de
+(**B3**, **RESTART**), enregistre le projet s'il a des modifications, puis
+le MPC redémarre sur le menu de démarrage de la carte, par exemple
+SampleBoot (voir
+[Passer à un autre système](exit-and-troubleshooting.md#passer-à-un-autre-système-other-os)). Sans menu de
 démarrage sur la carte, le MPC redémarre simplement sur Perfect'OS.
 La même option est proposée quand tu appuies sur le bouton d'alimentation :
 sous **STAY**, **POWER OFF** et **MPC APP**, tourne la molette jusqu'à la
@@ -137,11 +139,20 @@ trouve aussi sur la dernière carte, **Learn**, de l'écran d'une piste vide
 (après **Audio**). Tourne l'encodeur pour en choisir un et enfonce-le, ou
 appuie sur **B3** (**START**). **B1** revient en arrière. Un cours terminé
 garde une coche. Pendant un cours, tourne l'encodeur vers la gauche pour
-réécouter l'étape.
+réécouter l'étape (sauf dans une étape où tu te sers de l'encodeur, par
+exemple pour parcourir une liste). Les pads dont parle la voix s'allument
+tant que l'étape t'attend. À la fin d'un cours, tu reviens à la liste
+LEARN.
+
+Pour les cours Sampler et Stems, Perfect'OS copie deux boucles libres de
+droits dans `PerfectOS/Samples` : **Lesson Drum Loop** et **Lesson Stems
+Loop**. Tu peux les garder pour t'entraîner.
 
 Au premier démarrage, Perfect'OS demande la langue des cours : **English**
 (par défaut), **Français**, **Deutsch**, **Italiano** ou **Español**. Pour la changer ensuite : **B2** dans la liste
-LEARN (il affiche la langue en cours), ou Settings, **SCREEN**, **Language**.
+LEARN (il affiche la langue en cours), ou Settings, **SCREEN**, **Language**
+(voir [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du
+MPC restent en anglais.
 
 | Cours | Ce qu'il t'apprend |
 | --- | --- |

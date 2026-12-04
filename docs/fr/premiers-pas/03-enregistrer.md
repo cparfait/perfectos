@@ -206,7 +206,8 @@ envie de bouger la tête ?
   », « Time Correct », « Step Edit » et « Tempo ».
 - [Les bases](../guide/basics.md) : « Effacer et copier » et « Annuler ».
 - Sur la machine : maintiens l'encodeur pour ouvrir le Menu, appuie sur
-  **B3** (**GO**), puis sur le pad 16 (**LEARN**), et choisis « Premier beat
-  ». La leçon reprend l'enregistrement et la quantification pas à pas.
+  **B3** (**GO**), puis sur le pad 16 (**LEARN**), et choisis
+  « Enregistrer ». La leçon reprend l'enregistrement et la quantification
+  pas à pas.
 
 [← Précédent](02-jouer.md) · [Sommaire](README.md) · [Suivant →](04-construire.md)

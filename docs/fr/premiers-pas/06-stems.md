@@ -191,8 +191,8 @@ sample de la même façon.
   (Flatten) ».
 - [Pistes](../guide/tracks.md), partie « Geler une piste », pour figer une
   piste entière.
-- La leçon sur l'appareil « Premiers samples » reprend la séparation en
-  stems pas à pas : Menu (maintiens l'encodeur) → page **GO** (**B3**) →
-  pad 16 **LEARN** → « Premiers samples ».
+- La leçon sur l'appareil « Stems » reprend la séparation en stems pas à
+  pas, avec la boucle **Lesson Stems Loop** : Menu (maintiens l'encodeur) →
+  page **GO** (**B3**) → pad 16 **LEARN** → « Stems ».
 
 [← Précédent](05-sampler.md) · [Sommaire](README.md) · [Suivant →](07-mixer.md)

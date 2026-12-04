@@ -18,6 +18,7 @@
 #include "drivers/sd_update.h"
 #include "drivers/usb_audio.h"
 #include "runtime/app.h"
+#include <chrono>
 #include <array>
 #include <atomic>
 #include <cstdint>
@@ -34,7 +35,7 @@ public:
     AudioFormat audio_format() const override { return {shell.audio_rate(), shell.audio_periods()}; } // any thread: Settings'
     void audio_opened(const AudioFormat& format) override;              // audio thread
     ScreenMirrorMode screen_mirror() const override { return shell.screen_mirror(); } // any thread: Settings' Screen Mirror
-    FileSharing file_sharing() const override { return {shell.file_sharing(), "MELODEE"}; } // any thread: Settings' File sharing
+    FileSharing file_sharing() const override { return {shell.file_sharing(), "PERFECTOS"}; } // any thread: Settings' File sharing
     const UsbStems* stems() const override { return &stem_block; }    // audio thread
     const AudioBlock* usb_mix() const override { return usb_full ? &usb_block : nullptr; } // audio thread: Settings' USB volume
     void surface(const SurfaceEvent& event) override;                   // MIDI thread
@@ -113,6 +114,7 @@ private:
     melodee::CardNote card_note = melodee::CardNote::None; // service thread: why the last lend did not start
     uint64_t card_returns = 0;
     bool card_was_connected = false; // Perfect'OS: lent and a computer on it, last pass (card_access())
+    std::chrono::steady_clock::time_point card_ejected_since {}, card_gone_since {}; // Perfect'OS: how long, for card_access()
     // The card's folders read ahead of the kernel's driver (shell/card_warm.h): once when the card is found and again
     // when it comes back from being lent. Projects, samples and so the plug-ins wait for it, a few seconds at most.
     melodee::CardWarm card_warm;

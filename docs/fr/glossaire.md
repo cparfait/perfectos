@@ -178,3 +178,17 @@ message s'adresse.
 
 **Horloge** (clock, synchronisation) : un signal MIDI qui garde plusieurs machines
 au même tempo, l'une menant les autres.
+
+## La carte et les systèmes
+
+**SD card access** (carte prêtée) : la carte du MPC apparaît comme un disque sur
+l'ordinateur branché en USB-C. Éjecte-la sur l'ordinateur et elle revient toute
+seule au MPC (voir [Accès à la carte SD](guide/projects-and-files.md#accès-à-la-carte-sd)).
+
+**Menu de démarrage** (boot menu, par exemple SampleBoot) : un menu qui
+s'affiche à l'allumage et te laisse choisir quel système lancer depuis la carte.
+**OTHER OS** redémarre le MPC sur ce menu (voir
+[Passer à un autre système](guide/exit-and-troubleshooting.md#passer-à-un-autre-système-other-os)).
+
+**LEARN** (leçons) : les cours guidés à voix haute de Perfect'OS, sur le MPC, en
+cinq langues. Tu les ouvres depuis le Menu, page **GO**, pad 16.

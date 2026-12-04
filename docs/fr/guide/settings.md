@@ -16,8 +16,9 @@ en arrière.
 
 Sur une page, tourne l'encodeur jusqu'à une ligne. **K1** la règle : sa
 carte affiche le nom de la ligne et sa valeur. **−** / **+** la font avancer
-d'une valeur à la fois. Sur une ligne à deux valeurs (On / Off,
-**Language**…), un appui sur l'encodeur passe à l'autre. **Sample rate**, **Audio buffer** et les trois
+d'une valeur à la fois. Sur une ligne à deux valeurs (On / Off…), un appui
+sur l'encodeur passe à l'autre. Sur **Language**, un appui passe à la langue
+suivante. **Sample rate**, **Audio buffer** et les trois
 lignes de Screen Mirror ne changent qu'une fois que **K1** s'arrête de
 tourner ; en attendant, la nouvelle valeur s'affiche en orange (ambre). Une
 page qui a plus de lignes que l'écran n'en contient défile : une barre sur
@@ -38,11 +39,11 @@ reste des lignes de ce côté.
 | **PADS** | Réponse des pads (soft, medium, hard, full level), pression des pads, Repeat velocity (Strike : chaque répétition aussi forte que la frappe du pad ; Pressure : aussi forte que la pression sur le pad tenu), lumière des pads (couleurs des pistes, blanc, éteint), **Pad fade** (vitesse à laquelle la lumière d'un pad s'éteint après la fin de son son : 60, 100, 150 ou 250 ms), **Tap Tempo light** (clignote sur le temps pendant la lecture, on ou off) |
 | **SEQ** | **Sequences** (**Off**, par défaut : patterns seulement, pas de page Sequences ; **On** : les séquences, voir [Séquençage](sequencing.md#séquences) ; une leçon le met sur **On** le temps de la leçon), **Rec quantize** (on ou off, comme **SHIFT** + **Pad 10** : les notes enregistrées se calent sur le **Q** du pattern), **Follow** (Step Edit et Roll pendant que le pattern joue : Off, Page ou Step ; voir [Séquençage](sequencing.md)), **Note preview** (on ou off : une note que tu écris ou déplaces sur Step Edit ou Roll sans la jouer est entendue une fois ; voir [Séquençage](sequencing.md)), **Mute** (**Audio** : une piste ou un pad coupé se tait tout de suite ; **Notes** : il ne joue plus de nouvelles notes et ce qu'il joue se termine naturellement ; voir [Les bases](basics.md)), **Mute quantize** (on ou off : pendant qu'un pattern joue, les mutes et les solos attendent le pas suivant de son **Q** ; voir [Les bases](basics.md)), **Launch** (**Pattern end**, par défaut : un pattern ou une séquence que tu lances pendant la lecture démarre quand celui qui joue se termine, comme sur l'app d'origine ; **Next bar** : à la mesure suivante ; une leçon le met sur **Next bar** le temps de la leçon ; voir [Séquençage](sequencing.md#quand-un-lancement-démarre)), **Seq + pad** (**Patterns** : **SEQ** + pad lance un pattern, **SEQ** + **SHIFT** + pad une séquence ; **Sequences** : l'inverse ; voir [Séquençage](sequencing.md)), ce que copie Double Seq, la longueur et la grille de Capture, **Autosave** (On, ou Off : le projet n'est enregistré que quand tu l'enregistres toi-même ; voir [Projets et fichiers](projects-and-files.md)) |
 | **KNOBS** | Reprise (takeover) des boutons, des boutons Knob FX et du fader : Pickup, Scaled ou Instant. **Fader lock** (on ou off : le fader commande le volume du dernier pad sur toutes les pages sauf le mixer ; voir [Mixer et effets](mixer-and-effects.md#fader)) |
-| **SCREEN** | **Language** (langue des leçons : English, Français, Deutsch, Italiano ou Español ; un appui sur l'encodeur passe à la suivante), **Palette** et **Font** (voir plus bas), **Brightness** (20 à 100 %), **Screensaver** (Off, 1, 2, 5, 10 ou 30 min ; voir plus bas), **Screensaver art** (Logo ou Cover), **Expansions** (l'ordre des expansions dans le navigateur : Track type, Name ou Maker ; voir [Kits et sampling](kits-and-sampling.md#expansions-et-pochettes)), barre de position en haut ou en bas, **Plug-in screens** (l'écran propre d'un plug-in et les illustrations des fichiers de pages, on ou off), Screen mirror (on ou off), sa résolution et sa fréquence d'images : l'écran du MPC sur un ordinateur, comme caméra USB ou par le réseau (voir plus bas) |
+| **SCREEN** | **Language** (langue des leçons : English, Français, Deutsch, Italiano ou Español ; un appui sur l'encodeur passe à la suivante ; voir [La langue des leçons](#la-langue-des-leçons)), **Palette** et **Font** (voir plus bas), **Brightness** (20 à 100 %), **Screensaver** (Off, 1, 2, 5, 10 ou 30 min ; voir plus bas), **Screensaver art** (Logo ou Cover), **Expansions** (l'ordre des expansions dans le navigateur : Track type, Name ou Maker ; voir [Kits et sampling](kits-and-sampling.md#expansions-et-pochettes)), barre de position en haut ou en bas, **Plug-in screens** (l'écran propre d'un plug-in et les illustrations des fichiers de pages, on ou off), Screen mirror (on ou off), sa résolution et sa fréquence d'images : l'écran du MPC sur un ordinateur, comme caméra USB ou par le réseau (voir plus bas) |
 | **AUDIO** | Sample rate et audio buffer, **USB volume**, **USB out**, **USB-C in**, **Direct level**, **File sharing**, et sous les lignes **DSP** et **PDC** : voir le détail juste après ce tableau |
 | **SAMPLING** | **Recall length** (25 s, 1, 2 ou 4 min : jusqu'où remonte Audio Recall ; voir [Kits et sampling](kits-and-sampling.md#audio-recall-et-resample)), les autres réglages d'Audio Recall, quand une prise Free s'arrête toute seule, et le niveau considéré comme du silence (**Silence below**) |
 | **MIDI** | MIDI Config (voir [MIDI et synchronisation](midi-and-sync.md)) |
-| **ABOUT** | L'état du MPC : charge du processeur, décrochages audio, place sur la carte, charge des plug-ins. **B3** affiche la version et ce sur quoi Perfect'OS est construit. |
+| **ABOUT** | L'état du MPC : charge du processeur, décrochages audio, place sur la carte, charge des plug-ins. **B3** affiche la version, le site de Perfect'OS (**WEB** : perfectos.cparfait.ovh) et ce sur quoi Perfect'OS est construit. |
 
 > **Pour aller plus loin :** la reprise (takeover) décide comment un bouton
 > reprend la main sur une valeur quand sa position ne correspond pas à la
@@ -107,6 +108,31 @@ Ces choix faits en dehors de Settings y sont gardés aussi :
 - La façon dont **TO PADS** de Chop joue les tranches : **POLY**, **MONO**,
   **THRU** ou **KIT**
 - Le dernier type de Chop choisi (**K3** sur Chop)
+
+## La langue des leçons
+
+Les leçons de **LEARN** (voir [Les leçons](basics.md#les-leçons)) parlent
+cinq langues : English, Français, Deutsch, Italiano et Español. La langue
+choisie règle la voix et le titre des cours. Les pages du MPC, elles,
+restent en anglais.
+
+**Au premier démarrage**, Perfect'OS affiche **WELCOME** / **LANGUAGE** :
+une carte par langue, chacune écrite dans sa propre langue (« Français :
+LEÇONS EN FRANÇAIS »). Tourne l'encodeur jusqu'à ta langue et enfonce-le, ou
+appuie sur **B3** (**PICK**). La liste **LEARN** s'ouvre ensuite, sur le
+premier cours. **English** est la carte choisie au départ, et la langue par
+défaut.
+
+**Pour changer de langue ensuite**, deux façons :
+
+- Settings (**SHIFT** + **Pad 8**), page **SCREEN**, ligne **Language** :
+  un appui sur l'encodeur passe à la langue suivante (ou tourne **K1**).
+- Dans la liste **LEARN** (Menu, **GO**, pad 16) : **B2** affiche la langue
+  en cours ; chaque appui passe à la suivante.
+
+Le choix est gardé dans les réglages de Perfect'OS. La page web a son
+propre choix de langue, en haut à droite (voir
+[La page web](projects-and-files.md#la-page-web)).
 
 ## Basic et Full
 

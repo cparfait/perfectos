@@ -331,10 +331,13 @@ aucun dossier à la racine de la carte : tout ce qu'il écrit est dans
 
 Pour transférer des samples sans retirer la carte, branche le MPC à un
 ordinateur en USB-C et ouvre **http://perfectos.local** pendant que Perfect'OS
-tourne. Sur **Files**, ouvre un dossier, puis dépose des fichiers sur la liste
-ou appuie sur **Upload**. Clique sur un sample pour l'écouter dans le
-navigateur web, sur la flèche pour le télécharger, sur la corbeille pour le
-supprimer. **Folder** crée un nouveau dossier.
+tourne. Sur **Fichiers** (Files), ouvre un dossier, puis dépose des fichiers
+sur la liste ou clique sur **Envoyer** (Upload). Clique sur un sample pour
+l'écouter dans le navigateur web, sur la flèche pour le télécharger, sur la
+corbeille pour le supprimer. **Dossier** (Folder) crée un nouveau dossier.
+**Dossier de kit** envoie un kit entier, sous-dossiers compris, et un `.zip`
+de kit ou une extension `.xpn` peuvent être décompressés sur place (voir
+[Envoyer un kit MPC depuis la page web](projects-and-files.md#envoyer-un-kit-mpc-depuis-la-page-web)).
 
 ## Instruments échantillonnés
 
@@ -514,6 +517,35 @@ pour en activer une.
 
 Une carte en rouge remplace des pads que tu as déjà. **B1** (**BACK**) ferme
 la fenêtre sans charger.
+
+## Le tempo d'un kit
+
+Quand tu charges un kit, Perfect'OS règle le tempo du projet sur celui du
+kit. Sa démo joue ainsi à la vitesse pour laquelle elle a été faite.
+L'en-tête affiche par exemple **Tempo 92 BPM, as the kit**.
+
+Perfect'OS trouve le tempo du kit ainsi :
+
+1. Dans le nom du kit. Un nombre de 60 à 200 écrit à part, comme dans
+   « Funk 92 BPM » ou « Boom Bap 90 », donne le tempo. S'il y a plusieurs
+   nombres, c'est le dernier qui compte. Un nombre collé à des lettres
+   (« Kit808 ») ne compte pas.
+2. Sinon, dans le projet d'où vient le kit : le tempo auquel il a été
+   enregistré (avec un tempo par pattern, celui du pattern 1).
+
+Ça marche quand tu charges un kit depuis le navigateur de samples (**LOAD**
+ou **WHOLE KIT** sur **LOAD KIT**), avec **Load kit** sur la liste des
+projets, ou avec **B2** (**KIT**) pour un nouveau projet. Charger un fichier
+de banque ne change pas le tempo.
+
+Le tempo ne change pas s'il est déjà le bon, ni quand une horloge MIDI
+mène le tempo (**MIDI sync in** sur **MIDI Clock**, voir
+[MIDI et synchronisation](midi-and-sync.md)). Si tu veux un autre tempo,
+règle-le ensuite comme d'habitude (voir [Tempo](sequencing.md#tempo)).
+
+> **Pour aller plus loin :** un programme de batterie MPC (`.xpm`) ne garde
+> pas de tempo. Sans nombre dans son nom, il ramène le tempo à 120 BPM, la
+> valeur de départ d'un projet.
 
 ## Chop
 

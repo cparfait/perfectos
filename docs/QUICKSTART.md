@@ -1,7 +1,8 @@
-# Melodee quickstart
+# Perfect'OS quickstart
 
 This guide takes you from the release zip to a saved beat with a kit and a
-plug-in instrument. For every page and control, read the
+plug-in instrument. Perfect'OS is a fork of Melodee 0.12 by Kerem Kilic
+(Ellic Studio), under the AGPL-3.0. For every page and control, read the
 [user guide](GUIDE.md).
 
 1. [Install](#1-install)
@@ -12,61 +13,67 @@ plug-in instrument. For every page and control, read the
 6. [Record a beat](#6-record-a-beat)
 7. [Add a plug-in instrument](#7-add-a-plug-in-instrument)
 8. [Save the project](#8-save-the-project)
-9. [Exit Melodee](#9-exit-melodee)
+9. [Exit Perfect'OS](#9-exit-perfectos)
 
 ## 1. Install
 
 You need:
 
 - An Akai MPC Sample with firmware **1.3.0.12**, **1.4.0.7** or
-  **1.4.0.8**. On any other firmware Melodee does not start and the stock app keeps running.
+  **1.4.0.8**. On any other firmware Perfect'OS does not start and the stock app keeps running.
 - On firmware 1.4: **Developer Mode** on, in the stock app's Settings on
   the **DEV ENHANCEMENTS (BETA)** page.
 - A microSD card.
-- The release zip, `Melodee-MPC-Sample-<version>.zip`.
+- The release zip, `PerfectOS-MPC-Sample-<version>.zip`.
 
 The zip holds the `autorun` folder and an `autorun.sh` file. The
 `README.txt` and the licences are in `autorun/perfectos/`.
 
-To install Melodee:
+To install Perfect'OS:
 
 1. Back up the card. If it has an `autorun` folder at its top level, move
-   that folder somewhere safe. Melodee's `autorun` folder replaces it.
+   that folder somewhere safe. Perfect'OS's `autorun` folder replaces it.
 2. Unzip the release and copy the `autorun` folder and `autorun.sh` to
    the top level of the card. The card now has `autorun.sh`,
    `autorun/autorun.sh` and `autorun/perfectos/`. Do not edit or rename
    anything inside them: the MPC does not start an autorun whose files
    have changed.
 3. Optional: to use plug-ins, make a folder named `Plugins` inside the
-   `Melodee` folder on the card (`PerfectOS/Plugins`) and copy your plug-ins
-   into it. A plug-in's release zip can go in as it is: Melodee unzips it
+   `PerfectOS` folder on the card (`PerfectOS/Plugins`) and copy your plug-ins
+   into it. A plug-in's release zip can go in as it is: Perfect'OS unzips it
    the next time the plug-in picker opens. See
    [Plug-ins](guide/plug-ins.md) for what runs.
 4. Put the card in the MPC and switch it on. The stock app starts first.
    On firmware 1.4 it asks whether to run the card's autorun script: press
-   Yes. A few seconds later Melodee starts, with a new project open on
+   Yes. A few seconds later Perfect'OS starts, with a new project open on
    track 1.
+5. The first time, Perfect'OS asks for the lessons' language: **English**
+   (the default), **Français**, **Deutsch**, **Italiano** or **Español**.
+   Turn the encoder to one and push it (**B1** keeps English). **LEARN**,
+   the list of lessons, opens next: push to start the first one, or press
+   **B1** twice to go to your project. You can change the language later
+   (see [Lesson language](guide/basics.md#lesson-language)).
 
-Melodee changes nothing on the MPC itself. To stop it from starting, delete
+Perfect'OS changes nothing on the MPC itself. To stop it from starting, delete
 the `autorun` folder and `autorun.sh` from the card.
 
-While Melodee runs, connect the MPC to a computer with USB-C and open
+While Perfect'OS runs, connect the MPC to a computer with USB-C and open
 **http://perfectos.local** in a browser. The page installs plug-ins and
 updates, moves files to and from the card, and holds this quickstart and
-the user guide. To update Melodee later, see
-[Update Melodee](guide/projects-and-files.md#update-melodee).
+the user guide. To update Perfect'OS later, see
+[Update Perfect'OS](guide/projects-and-files.md#update-perfectos).
 
 ## 2. Learn the controls
 
 The printed buttons keep their MPC meaning. The jobs printed under the pads
 are **SHIFT** + pad, as on the stock app. The map below shows what each
-button does in Melodee.
+button does in Perfect'OS.
 
-![The MPC Sample's controls in Melodee](images/guide/panel.png)
+![The MPC Sample's controls in Perfect'OS](images/guide/panel.png)
 
 Every page uses the same layout:
 
-![The parts of a Melodee page](images/guide/screen.png)
+![The parts of a Perfect'OS page](images/guide/screen.png)
 
 These controls work the same on every page:
 
@@ -80,17 +87,20 @@ These controls work the same on every page:
 | **SHIFT** + encoder push | Go back one page. |
 | **SHIFT** + **−** / **+** | Undo / redo. |
 
-Melodee starts on **Full**, which shows every page. **Basic** shows the
+Perfect'OS starts on **Full**, which shows every page. **Basic** shows the
 stock app's pages plus tracks, plug-ins, the mixer and Song. To switch, press
 **SHIFT** + **Pad 8** (Settings) and turn **K1** (**FEATURES**). See
 [Basic and Full](guide/settings.md#basic-and-full).
 
-Melodee has four short lessons. Hold the encoder, press **B3** (**GO**),
-then pad 16 (**LEARN**). See [Lessons](guide/basics.md#lessons).
+Perfect'OS has nine voiced lessons on **LEARN**: a voice explains each step
+in your language and the pads it names light up. Turn the encoder left to
+hear a step again. To open LEARN, hold the encoder, press **B3** (**GO**),
+then pad 16, or pick the **Learn** card on an empty track. See
+[Lessons](guide/basics.md#lessons).
 
 ## 3. Select a track
 
-Melodee has 16 tracks, one for each pad. Pad 1 (bottom left) is track 1.
+Perfect'OS has 16 tracks, one for each pad. Pad 1 (bottom left) is track 1.
 
 To select a track, hold **PAD BANK** and press a pad. This works on any
 page.
@@ -112,7 +122,7 @@ and **B3** for its compressor (see
 
 ## 4. Load samples into a kit
 
-Melodee reads WAV (16, 24 or 32-bit), MP3, FLAC, Ogg Vorbis and AIFF files (any sample rate;
+Perfect'OS reads WAV (16, 24 or 32-bit), MP3, FLAC, Ogg Vorbis and AIFF files (any sample rate;
 a WAV up to 6 hours) from `PerfectOS/Samples` on the card, or anywhere else on it. It can
 also read the MPC's internal factory samples.
 
@@ -214,7 +224,7 @@ STEPS edits the last pad you hit.
 
 ## 7. Add a plug-in instrument
 
-Melodee loads VST3, LV2, CLAP and VST2 instruments built for the MPC's ARM processor,
+Perfect'OS loads VST3, LV2, CLAP and VST2 instruments built for the MPC's ARM processor,
 including the Melodee Poly, Melodee PD and Melodee Chip synths. Put them in
 the `PerfectOS/Plugins` folder on the card first (see [step 1](#1-install)). The
 Melodee synths are free downloads; see [Plug-ins](guide/plug-ins.md).
@@ -231,7 +241,7 @@ Melodee synths are free downloads; see [Plug-ins](guide/plug-ins.md).
 3. Turn the encoder to **Plugin** and push it. The plug-in picker opens on
    the `PerfectOS/Plugins` folder.
 4. Turn the encoder to a plug-in and push the encoder to load it.
-   Plug-ins that cannot run on the MPC are dimmed. Once it loads, Melodee
+   Plug-ins that cannot run on the MPC are dimmed. Once it loads, Perfect'OS
    goes back to the page you were on.
 
    ![The plug-in picker](images/screens/plugins.png)
@@ -261,7 +271,7 @@ Record the plug-in track the same way as the kit in
 
 ## 8. Save the project
 
-Melodee saves the project by itself, three seconds after you last used a
+Perfect'OS saves the project by itself, three seconds after you last used a
 control while nothing plays. A new project is saved as **Project 1**,
 **Project 2** and so on. To give it a name of its own:
 
@@ -270,7 +280,7 @@ control while nothing plays. A new project is saved as **Project 1**,
 
 ![Project: SAVE AS, OPEN, NEW](images/screens/project.png)
 
-Melodee asks for a name. The pads type like phone
+Perfect'OS asks for a name. The pads type like phone
 keys: each pad shows the letter it types next. Pad 14 types a space, pad 15
 switches to digits and pad 16 deletes. Turn the encoder to move the cursor.
 Press **B3** (**SAVE**) or push the encoder to save. Press **B1** to cancel.
@@ -280,18 +290,21 @@ Press **B3** (**SAVE**) or push the encoder to save. Press **B1** to cancel.
 Projects are saved in `PerfectOS/Projects` on the card. To open another
 project, press **B2** (**OPEN**) on the Project page.
 
-## 9. Exit Melodee
+## 9. Exit Perfect'OS
 
 Press **POWER** briefly. The Exit screen opens:
 
-- **B1** (**STAY**): go back to Melodee.
+- **B1** (**STAY**): go back to Perfect'OS.
 - **B2** (**POWER OFF**): save the project and switch the MPC off.
 - **B3** (**MPC APP**): save the project and go back to the stock app until
   the next time the MPC is switched on.
+- **OTHER OS**: turn the encoder to the row under the keys and push it. The
+  MPC restarts on the card's boot menu, such as SampleBoot, to start another
+  system (see [Other OS](guide/basics.md#other-os)).
 
 ![The Exit screen](images/screens/exitcard.png)
 
-When Melodee starts again, it opens the project you had open.
+When Perfect'OS starts again, it opens the project you had open.
 
 ## Next steps
 
@@ -309,3 +322,5 @@ When Melodee starts again, it opens the project you had open.
 - [Looper](guide/looper.md): press **LOOP** and **16 LEVELS** together (in
   Full).
 - [Effects](guide/mixer-and-effects.md): effect chains, Knob FX and Pad FX.
+- [What Perfect'OS adds](guide/overview.md#what-perfectos-adds): what
+  Perfect'OS brings on top of Melodee.

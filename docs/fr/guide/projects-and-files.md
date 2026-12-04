@@ -88,7 +88,9 @@ modifications.
   actions sont des cartes. Le projet ouvert propose Save, Save as new,
   Rename, Duplicate, Move to folder, New folder here, Open at start et
   Delete. Un autre projet propose d'abord Load et **Load kit** (sans les
-  patterns), qui charge son premier kit sur la piste sélectionnée.
+  patterns), qui charge son premier kit sur la piste sélectionnée. Le
+  tempo du projet prend alors celui du kit (voir
+  [Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).
 - Save (ou Load) est déjà choisi quand la fiche s'ouvre. Tourne l'encodeur
   pour choisir une autre carte et appuie dessus. **B1** ferme la fiche.
   Delete affiche **PRESS AGAIN** : appuie une fois de plus pour supprimer.
@@ -179,11 +181,27 @@ depuis la carte, sans la sortir.
 1. Relie le MPC à l'ordinateur avec un câble USB-C.
 2. Ouvre la liste des projets (**SHIFT** + **Pad 16**, **B2**) et appuie
    sur l'encodeur sur **SD card access**, tout en haut.
-3. La carte apparaît sur l'ordinateur comme un disque. Copie tes fichiers.
-4. Éjecte le disque sur l'ordinateur.
-5. Appuie sur **B1** (**EJECT**). Perfect'OS relit la carte.
+3. La carte apparaît sur l'ordinateur comme un disque. Pendant ce temps,
+   on dit que la carte est « prêtée » à l'ordinateur. Copie tes fichiers.
+4. Éjecte le disque sur l'ordinateur. La carte revient toute seule au MPC
+   (l'écran affiche **Ejected: it comes back now.**) et Perfect'OS relit
+   ses projets et ses samples. Tu n'as rien à presser sur le MPC.
 
 ![SD card access](../../images/screens/cardaccess.png)
+
+La carte revient aussi toute seule si tu débranches le câble USB-C pendant
+qu'elle est prêtée. Éjecte quand même toujours le disque avant, pour ne pas
+abîmer un fichier en cours de copie.
+
+Tu peux aussi reprendre la carte depuis le MPC : appuie sur **B1**
+(**EJECT**). Si l'ordinateur ne l'a pas encore lâchée, l'écran affiche
+**Still mounted. Eject it there, or press B1 again.** Appuie de nouveau sur
+**B1** : Perfect'OS demande **Eject anyway?**. **B3** la reprend quand même,
+**B1** la laisse à l'ordinateur.
+
+Pendant que la carte est prêtée, l'onglet **Fichiers** de la page web le dit
+(« La carte est prêtée à l'ordinateur ») au lieu de parler d'une carte
+absente.
 
 ## Partage de fichiers
 
@@ -193,7 +211,7 @@ un ordinateur branché en USB-C peut aussi ouvrir la carte comme un disque
 réseau. Perfect'OS continue de fonctionner et garde la carte.
 
 1. Relie le MPC à l'ordinateur avec un câble USB-C.
-2. Sur un Mac, choisis **PerfectOS** sous **Réseau** (**Network**) dans la
+2. Sur un Mac, choisis **PERFECTOS** sous **Réseau** (**Network**) dans la
    barre latérale du Finder, ou choisis **Aller** > **Se connecter au
    serveur** (**Go** > **Connect to Server**) et saisis
    **smb://perfectos.local**. Sur Windows, ouvre `\\192.168.155.1` dans
@@ -222,7 +240,7 @@ firmware MPC 1.3.0.12 ; avec le firmware 1.4, il ne démarre pas.
 | Dossier | Contenu |
 | --- | --- |
 | `autorun/` | Perfect'OS lui-même. N'y touche pas. |
-| `PerfectOS/Samples/` | Tes samples. Perfect'OS y écrit `Recorded/`, `Edits/`, `Banks/`, `Looper/`, `Expansions/`, `Keygroups/` (programmes créés par l'auto-sampleur) et `Stems/` (les stems d'un sample). |
+| `PerfectOS/Samples/` | Tes samples. Perfect'OS y écrit `Recorded/`, `Edits/`, `Banks/`, `Looper/`, `Expansions/`, `Keygroups/` (programmes créés par l'auto-sampleur) et `Stems/` (les stems d'un sample). Perfect'OS y copie aussi les deux boucles des leçons, **Lesson Drum Loop** et **Lesson Stems Loop**. |
 | `PerfectOS/Projects/` | Les projets (`.mldp`), et les dossiers `Loops`, `Prints` et `Audio` de chaque projet |
 | `PerfectOS/Mixdowns/` | Les mixdowns (mix finaux) des morceaux |
 | `PerfectOS/Stems/` | Les stems d'un morceau |
@@ -232,7 +250,7 @@ firmware MPC 1.3.0.12 ; avec le firmware 1.4, il ne démarre pas.
 | `PerfectOS/Progressions/` | Les progressions d'accords que tu crées |
 | `PerfectOS/Sounds/` | Les sons que tu enregistres |
 | `PerfectOS/Cache/` | Les samples d'instruments décodés, et les longs samples MP3, FLAC, Ogg et AIFF convertis en WAV. Tu peux le supprimer sans risque : Perfect'OS les refait. |
-| `PerfectOS/Plugins/` | Les plug-ins VST3, LV2, CLAP et VST2 |
+| `PerfectOS/Plugins/` | Les plug-ins VST3, LV2, CLAP et VST2, dont `HS Effects.clap` que Perfect'OS y copie au démarrage (voir [Plug-ins](plug-ins.md#les-effets-hs-fournis-hs-effects)) |
 | `PerfectOS/Plugin Data/` | Les réglages et presets des plug-ins |
 | `PerfectOS/Crashes/` | Les rapports de plantage, un fichier par plantage (voir [Quitter et dépanner](exit-and-troubleshooting.md)) |
 | `PerfectOS/SysEx/` | Les fichiers `.syx` pour les pistes MIDI |
@@ -249,25 +267,67 @@ Perfect'OS ne crée aucun autre dossier en haut de la carte.
 
 Pendant que Perfect'OS tourne, relie le MPC à un ordinateur en USB-C et
 ouvre **http://perfectos.local** (ou **http://192.168.155.1**) dans un
-navigateur. La page a quatre onglets :
+navigateur.
 
-- **Device** : la version qui tourne, la place libre sur la carte et les
-  plug-ins de `PerfectOS/Plugins`. Dépose un zip de version de Perfect'OS
-  sur **Update** et appuie sur **Send** (voir
+La page parle cinq langues : **FR**, **EN**, **DE**, **IT** et **ES**, en
+haut à droite. Clique sur une langue pour changer : le navigateur s'en
+souvient pour la prochaine fois. Le manuel n'existe qu'en français et en
+anglais. Ce guide donne les noms de la page en français, avec les noms
+anglais entre parenthèses.
+
+La page a cinq onglets :
+
+- **Appareil** (Device) : en haut, la **Version** de Perfect'OS qui tourne,
+  la place libre sur la **Carte SD** et le nombre de **Plug-ins**. Dessous,
+  l'**écran du MPC en direct** (environ six images par seconde, seulement
+  pendant que la page est affichée). Dépose un zip de version de Perfect'OS
+  sur **Mise à jour** (Update) et clique sur **Envoyer** (Send) (voir
   [Mettre à jour Perfect'OS](#mettre-à-jour-perfectos)), ou le fichier
-  `-mpc-sample.zip` d'un plug-in sur **Plug-ins** et appuie sur **Install**
-  (voir [Plug-ins](plug-ins.md)).
-- **Files** : les dossiers de la carte. Écoute les fichiers audio dans le
-  navigateur, télécharge des fichiers, envoie des fichiers (avec **Upload**
-  ou en les déposant sur la liste), crée des dossiers et supprime des
-  fichiers ou des dossiers. Le navigateur demande confirmation avant de
-  supprimer. Un envoi ne remplace jamais un fichier du même nom. Le dossier
-  `autorun` n'est pas affiché.
-- **Quickstart** et **Manual** : le guide de démarrage rapide et ce guide.
-  Ils marchent sans connexion internet.
+  `-mpc-sample.zip` d'un plug-in sur **Plug-ins** et clique sur
+  **Installer** (Install) (voir [Plug-ins](plug-ins.md)). **Installés**
+  liste les plug-ins de `PerfectOS/Plugins`.
+- **Fichiers** (Files) : les dossiers de la carte. Écoute les fichiers audio
+  dans le navigateur, télécharge des fichiers, envoie des fichiers (avec
+  **Envoyer** ou en les déposant sur la liste), crée des dossiers avec
+  **Dossier**, et supprime des fichiers ou des dossiers. Le navigateur
+  demande confirmation avant de supprimer. Un envoi ne remplace jamais un
+  fichier du même nom. Le dossier `autorun` n'est pas affiché. Pour envoyer
+  un kit entier, voir juste après.
+- **Premiers pas**, **Démarrage** (Quickstart) et **Manuel** (Manual) : le
+  parcours pas à pas, le guide de démarrage rapide et ce guide. Ils marchent
+  sans connexion internet.
 
-Les envois attendent tant que la carte est sur un ordinateur avec SD card
-access. Quand Perfect'OS s'arrête, la page web d'origine du MPC revient.
+Les envois attendent tant que la carte est prêtée à l'ordinateur avec SD
+card access. Quand Perfect'OS s'arrête, la page web d'origine du MPC
+revient.
+
+> **Pour aller plus loin :** deux autres adresses existent.
+> **perfectos.local/mirror** montre l'écran du MPC en grand, pour une vidéo
+> ou OBS (voir [Screen Mirror](settings.md#screen-mirror)).
+> **perfectos.local/storage** affiche, en texte brut (JSON), ce que le MPC sait de
+> ses disques et de la carte. Elle sert à comprendre pourquoi la carte n'est
+> pas trouvée, par exemple pour un rapport de problème.
+
+### Envoyer un kit MPC depuis la page web
+
+Dans l'onglet **Fichiers**, ouvre le dossier où ranger le kit (par exemple
+**PerfectOS › Samples**), puis :
+
+- **Dossier de kit** : choisis le dossier du kit sur l'ordinateur. Il est
+  recréé tel quel, sous-dossiers compris (programmes `.xpm`, samples, une
+  extension MPC dézippée…).
+- ou **glisse le dossier** directement sur la liste des fichiers ;
+- ou envoie le **.zip** du kit : la page propose de le décompresser sur place
+  (**Annuler** l'envoie tel quel).
+- ou envoie une **extension MPC (.xpn)**, ou plusieurs à la fois : la page
+  propose de les installer, chacune dans un dossier à son nom, avec sa
+  pochette (**Annuler** les envoie telles quelles).
+  Une extension protégée (chiffrée) part telle quelle : sur le MPC,
+  sélectionne-la dans le navigateur (**SAMPLE SELECT**) et appuie sur
+  l'encodeur pour l'installer.
+
+Les fichiers cachés de macOS (`._…`, `__MACOSX`) sont laissés de côté. Sur le
+MPC, le kit apparaît ensuite dans le navigateur (**SAMPLE SELECT**).
 
 ## Mettre à jour Perfect'OS
 
@@ -276,10 +336,11 @@ access. Quand Perfect'OS s'arrête, la page web d'origine du MPC revient.
 2. Copie le zip à la racine (tout en haut) de la carte, avec **SD card
    access** ou un lecteur de cartes. Ou envoie-le depuis un navigateur : avec
    le MPC relié à l'ordinateur en USB-C, ouvre **http://perfectos.local** (ou
-   **http://192.168.155.1**), choisis le zip sous **Update** et appuie sur
-   **Send**.
+   **http://192.168.155.1**), dépose le zip sur **Mise à jour** (Update)
+   dans l'onglet **Appareil** et clique sur **Envoyer** (Send).
 3. Quand la lecture est arrêtée, Perfect'OS demande **Update to
-   <version>?**. Appuie sur **B3** (**INSTALL**). Pour garder cette version
+   <version>?**. Il ne le propose que pour une version plus récente que
+   celle qui tourne. Appuie sur **B3** (**INSTALL**). Pour garder cette version
    pour l'instant, appuie sur **B1** (**LATER**). Perfect'OS redemande après
    SD card access ou au prochain démarrage.
 4. Perfect'OS enregistre le projet, vérifie le zip, l'écrit sur la carte et
@@ -294,8 +355,23 @@ Si la mise à jour échoue (par exemple parce que la carte est pleine),
 l'écran affiche la raison et rien n'est changé. Appuie sur **B1** pour le
 fermer.
 
+### Mise à jour avec un menu de démarrage (SampleBoot)
+
+La mise à jour marche de la même façon si Perfect'OS démarre depuis un menu
+de démarrage comme SampleBoot (voir
+[Passer à un autre système](exit-and-troubleshooting.md#passer-à-un-autre-système-other-os)).
+Envoie le zip par la page web, ou copie-le à la racine de la carte, puis
+réponds **B3** (**INSTALL**) comme d'habitude.
+
+Perfect'OS se met à jour là où il démarre : à la racine de la carte
+(`autorun/perfectos`), ou dans son dossier du menu de démarrage (par exemple
+`autorun/mods/PerfectOS/perfectos`). Dans ce cas, les fichiers du menu
+(`autorun.sh`, `autorun.json`, `autorun.check`) ne sont pas touchés : le
+menu reste en place et les autres systèmes aussi.
+
 > **Pour aller plus loin :** la version précédente reste sur la carte, dans
-> `autorun/perfectos.prev`. La version 0.1.0 ne peut pas se mettre à jour de
+> `autorun/perfectos.prev` (avec un menu de démarrage : `perfectos.prev`, à
+> côté du dossier `perfectos` de Perfect'OS). La version 0.1.0 ne peut pas se mettre à jour de
 > cette façon. Pour passer de la 0.1.0 à une version plus récente, installe
 > la nouvelle version à la main, comme expliqué dans
 > [Install](../../../README.md#install).
@@ -303,30 +379,3 @@ fermer.
 ---
 
 Précédent : [MIDI et synchronisation](midi-and-sync.md) · [Sommaire](../GUIDE.md) · Suivant : [Réglages](settings.md)
-
-### Envoyer un kit MPC depuis la page web
-
-Dans l'onglet **Fichiers** de http://perfectos.local, ouvre le dossier où ranger
-le kit (par exemple **PerfectOS › Samples**), puis :
-
-- **Dossier de kit** : choisis le dossier du kit sur l'ordinateur. Il est
-  recréé tel quel, sous-dossiers compris (programmes `.xpm`, samples, une
-  extension MPC dézippée…).
-- ou **glisse le dossier** directement sur la liste des fichiers ;
-- ou envoie le **.zip** du kit : la page propose de le décompresser sur place
-  (Annuler l'envoie tel quel).
-- ou envoie une **extension MPC (.xpn)** : la page propose de l'installer dans
-  un dossier à son nom, avec sa jaquette. Une extension protégée (chiffrée)
-  part telle quelle : sur le MPC, sélectionne-la dans Sample Select et
-  appuie sur la molette pour l'installer.
-
-Les fichiers cachés de macOS (`._…`, `__MACOSX`) sont laissés de côté. Sur le
-MPC, le kit apparaît ensuite dans le navigateur (Sample Select).
-
-### Mises à jour et menu de démarrage
-
-Une mise à jour (un zip de Perfect'OS posé à la racine de la carte, ou envoyé
-par la page web) s'installe là où Perfect'OS démarre : à la racine
-(`autorun/perfectos`) ou dans le dossier d'un menu de démarrage comme
-SampleBoot (`autorun/mods/…/perfectos`). Dans ce cas, les fichiers
-`autorun.sh` du menu ne sont pas touchés.

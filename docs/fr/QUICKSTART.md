@@ -54,11 +54,23 @@ Pour installer Perfect'OS :
    Sur le firmware 1.4, le MPC demande s'il doit lancer le script de la
    carte : réponds Yes. Quelques secondes plus tard, Perfect'OS démarre, avec
    un nouveau projet ouvert sur la piste 1.
+5. Au tout premier démarrage, Perfect'OS te demande la langue des leçons
+   (**WELCOME** / **LANGUAGE**) : English, Français, Deutsch, Italiano ou
+   Español. Tourne l'encodeur jusqu'à ta langue et enfonce-le. La liste des
+   leçons (**LEARN**) s'ouvre ensuite : enfonce l'encodeur pour suivre le
+   premier cours, ou appuie sur **SAMPLE** pour la fermer et commencer à
+   jouer. Les pages du MPC
+   restent en anglais. Tu peux changer de langue plus tard (voir
+   [La langue des leçons](guide/settings.md#la-langue-des-leçons)).
 
 > **Pour aller plus loin :** si tu utilises le menu de démarrage SampleBoot,
 > ne copie pas `autorun.sh` à la racine. Copie seulement le dossier `autorun`
 > du zip dans le dossier `autorun/mods/` de SampleBoot, sous le nom de ton
-> choix.
+> choix. Les mises à jour se font ensuite là, comme d'habitude (voir
+> [Mise à jour avec un menu de démarrage](guide/projects-and-files.md#mise-à-jour-avec-un-menu-de-démarrage-sampleboot)).
+> Pour passer de Perfect'OS à un autre système de la carte sans éteindre,
+> utilise **OTHER OS** (voir
+> [Passer à un autre système](guide/exit-and-troubleshooting.md#passer-à-un-autre-système-other-os)).
 
 Perfect'OS ne modifie rien sur le MPC lui-même. Pour l'empêcher de démarrer,
 supprime le dossier `autorun` et le fichier `autorun.sh` de la carte.
@@ -102,9 +114,9 @@ montre les pages de l'app d'origine, plus les pistes, les plug-ins, le mixer et
 Song. Pour changer, appuie sur **SHIFT** + **Pad 8** (Settings) et tourne
 **K1** (**FEATURES**). Voir [Basic et Full](guide/settings.md).
 
-Perfect'OS propose quatre courtes leçons. Maintiens l'encodeur, appuie sur
-**B3** (**GO**), puis sur le pad 16 (**LEARN**). Voir
-[Leçons](guide/basics.md).
+Perfect'OS propose neuf cours guidés à voix haute, de « Bienvenue » à
+« Faire un morceau ». Maintiens l'encodeur, appuie sur **B3** (**GO**), puis
+sur le pad 16 (**LEARN**). Voir [Les leçons](guide/basics.md#les-leçons).
 
 ## 3. Sélectionner une piste
 
@@ -169,7 +181,9 @@ appuie sur n'importe quel pad.
 > instruments SFZ, des programmes et expansions MPC, EXS24, SoundFont et
 > DecentSampler. Voir [Kits et sampling](guide/kits-and-sampling.md). Appuie
 > sur un kit MPC pour ouvrir **LOAD KIT** : il charge tout le kit, ou seulement
-> les banques que tu choisis.
+> les banques que tu choisis. Charger un kit règle aussi le tempo sur
+> celui du kit (voir
+> [Le tempo d'un kit](guide/kits-and-sampling.md#le-tempo-dun-kit)).
 
 ## 5. Modifier un pad
 
@@ -342,6 +356,9 @@ Appuie brièvement sur **POWER**. L'écran de sortie s'ouvre :
 - **B2** (**POWER OFF**) : enregistre le projet et éteint le MPC.
 - **B3** (**MPC APP**) : enregistre le projet et revient à l'app d'origine
   jusqu'au prochain allumage du MPC.
+- **OTHER OS**, la ligne du bas (tourne l'encodeur jusqu'à elle et
+  enfonce-le) : redémarre le MPC sur le menu de démarrage de la carte, par
+  exemple SampleBoot, pour lancer un autre système.
 
 ![L'écran de sortie](../images/screens/exitcard.png)
 

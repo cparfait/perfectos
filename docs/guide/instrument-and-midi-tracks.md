@@ -76,7 +76,7 @@ To make one: select an empty track, turn to **Keygroup** and push the
 encoder. Pick the instrument or sample in the browser. **SAMPLE SELECT** on
 the track opens the browser again to change it. **B3** (**PREVIEW**) plays
 each sample, program or instrument when you move to it, as on a kit. The
-fader sets the preview level. Melodee keeps both when you restart.
+fader sets the preview level. Perfect'OS keeps both when you restart.
 
 | Key | Pages |
 | --- | --- |
@@ -96,7 +96,7 @@ project's keygroup tracks open as keygroup tracks.
 
 ### A single sample's note
 
-When a sample is loaded or recorded, Melodee finds the note it holds: a bass
+When a sample is loaded or recorded, Perfect'OS finds the note it holds: a bass
 note, a sung note, a synth note, or the root of a chord stab. A keygroup
 track of that one sample plays it at its own pitch on the key of that note,
 between G3 and F#4. The pads and a MIDI keyboard then play the notes they
@@ -127,7 +127,9 @@ almost no CPU and opens on MPC One, Live, Key, X, Force and MPC Beats.
    sheet shows **OPENING** and starts the check when it is ready; **WAITING**
    means a print is under way.
 4. Set the cards. **B2** (or the encoder) shows the next row.
-5. Press **B3 SAMPLE** (or push the encoder).
+5. Press **B3 SAMPLE** (or push the encoder). To put each note on a pad of a
+   kit instead, hold **SHIFT**: **B3** reads **TO PADS** (see
+   [Auto sample onto pads](#auto-sample-onto-pads)).
 
 | Row | K1 | K2 | K3 |
 | --- | --- | --- | --- |
@@ -148,14 +150,14 @@ the release. **B1 CANCEL** stops it and deletes what was made.
 
 When it is done, the program is in **PerfectOS/Samples/Keygroups/<name>/**:
 
-- **<name>.xty**: the track file for MPC 3. Melodee's browser shows this
+- **<name>.xty**: the track file for MPC 3. Perfect'OS's browser shows this
   one.
 - **<name>_[TrackData]**: the samples, and **<name>.xpm**, the program for
   an MPC on version 2 and MPC Beats. To use it there, copy the whole
   **<name>** folder and load the .xpm from inside **<name>_[TrackData]**.
   An .xpm holds 4 velocity layers a keygroup. With more, each of its 4 plays
   the velocities of two (8 layers: layers 2, 4, 6 and 8). The .xty and the
-  keygroup track in Melodee have all of them.
+  keygroup track in Perfect'OS have all of them.
 
 The first empty track becomes a keygroup track with the plug-in track's
 patterns, Song clips, mix and pitch bend. With **TAP** at Pre FX it also
@@ -215,13 +217,13 @@ Some things samples cannot hold, so the program does not have them:
 - More than one split. One is found; a plug-in with three sounds side by
   side gets two.
 - On an MPC, the mono side of a split cuts its last note but does not glide,
-  and a program plays as mono or poly as a whole. In Melodee each side plays
+  and a program plays as mono or poly as a whole. In Perfect'OS each side plays
   as the plug-in did, unless the program has more than 4 velocity layers: the
   track then plays the .xty, where the mono side does not glide either.
 
 ### Auto sample an external instrument
 
-Auto sample also works on a MIDI track. Melodee plays the instrument over
+Auto sample also works on a MIDI track. Perfect'OS plays the instrument over
 MIDI and records its sound from an input. This runs in real time: each note
 plays for its hold and its release.
 
@@ -238,7 +240,7 @@ plays for its hold and its release.
 
 ![The AUTO SAMPLE sheet on a MIDI track](../images/screens/autosamplemidi.png)
 
-Melodee first listens to the input once with nothing playing, then plays
+Perfect'OS first listens to the input once with nothing playing, then plays
 one short note to measure how long the instrument takes to answer. The check
 (**CHECKING**) follows, and the sampling starts straight after it without
 listening to the input again. Each sample starts where its sound starts.
@@ -260,6 +262,26 @@ listening to the input again. Each sample starts where its sound starts.
   **SAMPLE** again.
 - The program goes on the first empty track as a keygroup track with the
   MIDI track's patterns, Song clips and mix. The MIDI track stays as it was.
+
+### Auto sample onto pads
+
+As DFOS's auto sampler does, Perfect'OS can put each sampled note on its own
+pad of a new kit, instead of making a keygroup. This works on a plug-in
+track and on a MIDI track.
+
+1. Open the AUTO SAMPLE sheet and set it as above.
+2. Hold **SHIFT**. **B3** now reads **TO PADS**.
+3. Press **SHIFT** + **B3** (or **SHIFT** + push the encoder).
+
+The sampling is the same. Then the first empty track becomes a kit, named
+after the program. Each note goes on its own pad, the lowest note on pad
+A01, then up from there. When a note has several velocity layers, its
+loudest one is used. The header says how many pads were filled.
+
+This suits a drum machine sampled sound by sound (one MIDI note per sound,
+**STEP** at 1), or synth one-shots. The samples stay in
+**PerfectOS/Samples/Keygroups/<name>/** with the program. With no empty
+track, the files are saved and no kit is made.
 
 ## Keys
 
@@ -293,7 +315,7 @@ card, and **B3** (**SET**), to make chords of your own. See
 Stage has **CHORDS** and **CHORD FILE** too.
 
 The **Prog** layout plays a chord progression: each pad plays one chord.
-Melodee reads MPC 3 progression files (`.progression`). A progression has up
+Perfect'OS reads MPC 3 progression files (`.progression`). A progression has up
 to 48 chords, 16 in each of pad banks A to C.
 
 ![Prog layout](../images/screens/keysprog.png)
@@ -315,7 +337,7 @@ with no chord is dark.
 | **−** / **+** | Octave |
 | **PAD BANK** | Banks A–C |
 
-Melodee looks for progressions in these folders on the SD card, and in their
+Perfect'OS looks for progressions in these folders on the SD card, and in their
 subfolders up to four deep (for example a folder for each genre):
 
 - `PerfectOS/Progressions` (your own progressions)
@@ -331,9 +353,9 @@ subfolders up to four deep (for example a folder for each genre):
 
 ![Store a chord](../images/screens/keysprogstore.png)
 
-Melodee saves the progression to `PerfectOS/Progressions` on the SD card. A
+Perfect'OS saves the progression to `PerfectOS/Progressions` on the SD card. A
 new progression is named Mine 1, Mine 2 and so on. When you add a chord to a
-progression from another folder, Melodee saves the changed copy in
+progression from another folder, Perfect'OS saves the changed copy in
 `PerfectOS/Progressions` and does not change the original file.
 
 The project keeps the progression of each track, its key and its voicing.
@@ -357,7 +379,7 @@ USB device by name), **K2** channel. The picture shows the notes going out.
 
 ![DEVICE](../images/screens/stagemidi.png)
 
-**PROGRAM**: bank MSB, bank LSB and program number. Melodee sends them
+**PROGRAM**: bank MSB, bank LSB and program number. Perfect'OS sends them
 when they change and when the track loads. **Off** sends none.
 
 **EDIT** (**B3**): every page of the MIDI track (see
@@ -396,7 +418,7 @@ The first three slots are the **CC** page's knobs on Stage.
 
 ### Hear the instrument through the track
 
-The **AUDIO** page brings the instrument's sound back into Melodee on the
+The **AUDIO** page brings the instrument's sound back into Perfect'OS on the
 MIDI track. It then plays through the track's level, pan, effects and sends,
 as any other track's sound does.
 

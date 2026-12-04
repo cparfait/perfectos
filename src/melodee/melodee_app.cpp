@@ -705,15 +705,31 @@ void MelodeeApp::card_access(Hardware& hardware) {
     case CardRequest::Force: card.take_back(true); break;
     default: break;
     }
-    // Perfect'OS: the card comes back by itself once the computer ejected it, or once the cable is out (no computer
-    // holds it any more): nothing waits on B1.
+    // Perfect'OS: the card comes back by itself once the computer ejected it (for 2 s), or once the cable has been out
+    // for 6 s after a computer had it: nothing waits on B1. A short drop of the link (the computer's power saving, the
+    // gadget binding again) never takes it from under the computer.
     {
+        using CardClock = std::chrono::steady_clock;
+        const auto at = CardClock::now();
         const auto& lent = card.status();
-        if (lent.state == CardShareState::Lent) {
-            if (lent.ejected) card.take_back(false);
-            else if (card_was_connected && !lent.connected) card.take_back(true);
+        if (lent.state != CardShareState::Lent) {
+            card_ejected_since = card_gone_since = {};
+            card_was_connected = false;
+        } else {
+            if (!lent.ejected) card_ejected_since = {};
+            else if (card_ejected_since == CardClock::time_point {}) card_ejected_since = at;
+            if (lent.connected) { card_gone_since = {}; card_was_connected = true; }
+            else if (card_gone_since == CardClock::time_point {}) card_gone_since = at;
+            if (card_ejected_since != CardClock::time_point {} && at - card_ejected_since >= std::chrono::seconds(2)) {
+                card.take_back(false);
+                card_ejected_since = card_gone_since = {};
+            } else if (card_was_connected && card_gone_since != CardClock::time_point {}
+                       && at - card_gone_since >= std::chrono::seconds(6)) {
+                card.take_back(true);
+                card_ejected_since = card_gone_since = {};
+                card_was_connected = false;
+            }
         }
-        card_was_connected = card.status().state == CardShareState::Lent && card.status().connected;
     }
     const auto& now = card.status();
     if (now.state == CardShareState::Home && library.instruments_away()) library.restore_instruments(); // back, or never lent

@@ -164,11 +164,11 @@ own folder.
 | Encoder push | Open a folder, or load the file onto the last pad you hit. The pad keeps its settings. |
 | **B1** | Go back out of a folder. At the top, **CANCEL** closes the browser. |
 | **B2** | Switch between the card (**CARD**) and the MPC's factory samples (**INTERNAL**). The key names the other drive. Each drive keeps its folder and row. The internal drive is read only. |
-| **B3** | **PREVIEW**: play each file when you move to it. Melodee keeps this setting when you restart. |
-| Fader | The preview level. It changes the file playing now too. Melodee keeps the level when you restart. |
+| **B3** | **PREVIEW**: play each file when you move to it. Perfect'OS keeps this setting when you restart. |
+| Fader | The preview level. It changes the file playing now too. Perfect'OS keeps the level when you restart. |
 | **SHIFT** + **B3** | **STAR**: star the file under the cursor, or take its star off. The key's light shows whether it is starred. |
 | **SHIFT** + pad 1-15 | Load the file onto the next empty pad (**SHIFT** + Pad 16 still opens Project). |
-| **ERASE** | Delete the file or folder under the cursor from the card. Melodee asks first: **B3 DELETE**, **B1 CANCEL**. In **STARRED** or **RECENT**: take the file off that list. The file stays on the card. |
+| **ERASE** | Delete the file or folder under the cursor from the card. Perfect'OS asks first: **B3 DELETE**, **B1 CANCEL**. In **STARRED** or **RECENT**: take the file off that list. The file stays on the card. |
 
 ### Trim a sample before loading it
 
@@ -211,7 +211,7 @@ one like a folder; **B1** goes back.
 - **RECENT**: the last 16 files you loaded from the browser, newest first.
 
 Each row shows the folder its file is in. A file deleted or moved on the
-card is left out. Melodee keeps the two lists in `PerfectOS/Starred.txt` and
+card is left out. Perfect'OS keeps the two lists in `PerfectOS/Starred.txt` and
 `PerfectOS/Recent.txt`. Push on a MIDI file (a note icon, **MIDI**) puts its notes on the
 track's pattern in place of the notes there.
 
@@ -224,30 +224,33 @@ track's pattern in place of the notes there.
 - A file the open project uses is not deleted (**In use by this project**).
   Take it off its pad or track first, or open another project.
 - Only files on the card can be deleted, and not the folders at the top of
-  the card or anything in the `Melodee` folder outside `PerfectOS/Samples`.
+  the card or anything in the `PerfectOS` folder outside `PerfectOS/Samples`.
   Plug-ins are deleted in the plug-in picker, projects on the Project page.
 
 Put your samples in `PerfectOS/Samples` on the card, or anywhere else on it.
-Melodee reads WAV (16, 24 or 32-bit), MP3, FLAC, Ogg Vorbis and AIFF files, any sample
+Perfect'OS reads WAV (16, 24 or 32-bit), MP3, FLAC, Ogg Vorbis and AIFF files, any sample
 rate. A sample can be up to 6 hours long. One longer than 10 seconds plays
 from the card, not from memory: a WAV straight from its file, an MP3, FLAC,
-Ogg or AIFF from a WAV that Melodee makes of it in `PerfectOS/Cache` on the
+Ogg or AIFF from a WAV that Perfect'OS makes of it in `PerfectOS/Cache` on the
 card. Making that WAV takes a moment the first time the sample loads; later
 loads use it again. Your own file is not changed. Without a card, or with no
 room on it, a long MP3, FLAC, Ogg or AIFF is read into memory whole. MP3, FLAC, Ogg and AIFF rows show their format at
-the right. A row with a pad chip is a sample this kit already plays. Melodee
-writes recordings and edits into `PerfectOS/Samples` too. Melodee makes no
-folders at the top of the card: everything it writes is in `Melodee`.
+the right. A row with a pad chip is a sample this kit already plays. Perfect'OS
+writes recordings and edits into `PerfectOS/Samples` too. Perfect'OS makes no
+folders at the top of the card: everything it writes is in `PerfectOS`.
 
 Older versions kept samples in a `Samples` folder at the top of the card.
 Those still load. To tidy the card, move what is in it into
 `PerfectOS/Samples`: projects then find their samples in the new place.
 
 To move samples without taking the card out, connect the MPC to a computer
-with USB-C and open **http://perfectos.local** while Melodee runs. On
+with USB-C and open **http://perfectos.local** while Perfect'OS runs. On
 **Files**, open a folder, then drop files on the list or press **Upload**.
 Press a sample to hear it in the browser, the arrow to download it, the bin
-to delete it. **Folder** makes a new folder.
+to delete it. **Folder** makes a new folder. **Kit folder** sends a whole
+folder, and a kit's `.zip` or an MPC expansion (`.xpn`) can be unpacked on
+the way (see
+[Send a kit from the web page](projects-and-files.md#send-a-kit-from-the-web-page)).
 
 ## Sampled instruments
 
@@ -276,7 +279,7 @@ while for a large library. After that the instrument opens at once.
 On an instrument pad, Stage's **TRIM** page shows **ZONES**: the
 instrument's key and velocity zones over a keyboard. The key you play
 selects the zone. **K1** selects a zone, **K2** tunes it and **K3** sets its
-level, for this pad only. If the instrument asks for something Melodee does
+level, for this pad only. If the instrument asks for something Perfect'OS does
 not play, it is named on this page.
 
 An instrument has its velocity layers in its zones, so an instrument pad has
@@ -320,7 +323,7 @@ Settings > SCREEN > **Expansions** sets the order of the expansions:
 **Track type** (as above), **Name**, or **Maker** (the maker in the
 expansion's `Expansion.xml`, then the name). Track type and Maker need each
 expansion read once: the first time a folder opens, it is listed by name.
-Melodee reads each program to tell a kit from a keygroup, so it does not
+Perfect'OS reads each program to tell a kit from a keygroup, so it does not
 matter what the expansion calls itself.
 
 Inside an expansion, a band of its cover runs over the list. Folders inside
@@ -412,6 +415,22 @@ the encoder to move between the cards; push it to press one.
 A card in red replaces pads you already have. **B1** (**BACK**) closes the
 sheet without loading.
 
+### Kit tempo
+
+When you load a kit, Perfect'OS sets the project's tempo to the kit's, so
+its demo plays at the speed it was made for. The header says, for example,
+**Tempo 92 BPM, as the kit**.
+
+- The tempo comes from the kit's name first: a number from 60 to 200 in it,
+  as in "Funk 92 BPM" or "Boom Bap 90". With several, the last one counts.
+- Without one, Perfect'OS uses the tempo the kit's project was saved at.
+- Nothing changes when the kit has no tempo, when the project already plays
+  at it, or while MIDI clock in leads the tempo (see
+  [MIDI and sync](midi-and-sync.md)).
+
+To go back to your tempo, set it again (hold **TAP TEMPO** for the Tempo
+page, or hold **SEQ** and turn the encoder).
+
 ## Chop
 
 Press **CHOP** to slice the last pad's sample. The pads play the slices: tap
@@ -478,7 +497,7 @@ cut lands just before the hit's attack.
 
 **Regions chop**: cuts the region into 2 to 64 equal slices.
 
-**Beats chop**: Melodee finds the sample's own tempo and where its beats
+**Beats chop**: Perfect'OS finds the sample's own tempo and where its beats
 fall when it loads. Beats cuts a slice every division: 1/16, 1/8, 1/4 (one
 beat), 1/2, 1 bar, 2 bars or 4 bars (a bar follows the project's time
 signature). It counts from the beat nearest the region's start, so a
@@ -488,13 +507,13 @@ right. Each cut lands on the hit at that place, if there is one. To cut on
 the bar, set the region's start near the bar's first beat. A sample with no
 steady beat uses the project's tempo.
 
-**Auto chop**: Melodee works out what the sample is and cuts it to suit.
+**Auto chop**: Perfect'OS works out what the sample is and cuts it to suit.
 What it found shows at the top right:
 
 - **DRUMS**: a steady beat led by drums.
 - **MUSIC**: a steady beat led by notes or chords.
 
-  Both are cut on the beats Melodee finds in the sample, each cut on the hit
+  Both are cut on the beats Perfect'OS finds in the sample, each cut on the hit
   there: every beat, every 2, 4, 8 or 16 beats, or eighths (each beat, and
   its strongest hit halfway to the next), whichever comes nearest
   **SLICES**. The tempo shows too.
@@ -509,7 +528,7 @@ shorter than 80 % of an eighth note (150 ms where there is no beat), and Auto
 keeps its cuts that far from your hand cuts.
 
 **B2** (**CLEAN**) on Auto finds the cuts on the sample's drums alone. The
-first time, Melodee separates the sample as **STEMS** does (with **BEST**
+first time, Perfect'OS separates the sample as **STEMS** does (with **BEST**
 off: about 15 seconds for 13 seconds of sound); the header shows
 **SEPARATING** and the time left, and **B1** (**CANCEL**) calls it off. Then
 the picture shows the drums stem and the cuts are found on it, so hits under
@@ -518,7 +537,7 @@ lays the drums stem. Press **B2** again to cut from the sample. The four
 stems stay in `PerfectOS/Samples/Stems`.
 
 A chop holds at most 128 slices: if a type needs more, the last slice runs to
-the end, and Melodee says so.
+the end, and Perfect'OS says so.
 
 ### Manual chop
 
@@ -616,20 +635,20 @@ slice note on a slice the chop no longer has is silent.
 
 Changing the chop type or amount, **SPLIT**, **MERGE**, **ERASE** + pad and
 **ERASE** + **CHOP** change which part of the sample a slice number plays.
-When recorded slice notes use the slices that would change, Melodee asks
+When recorded slice notes use the slices that would change, Perfect'OS asks
 first (**Rechop?**, with how many notes change sound). **B3** (**RECHOP**)
 goes ahead; it asks once a visit to Chop. Undo (**SHIFT** + **−**) takes the
 change back.
 
 An MPC 3 export puts each slice that is played on a free pad of the kit and
 moves its notes there, as TO PADS would. If the kit has no free pad left, the
-notes play the whole pad, and Melodee says how many.
+notes play the whole pad, and Perfect'OS says how many.
 
 ### Slices in the WAV file
 
 As on the MPC, slices belong to the sample and are stored in its WAV file.
-Melodee also stores the chop type, its amount and your hand cuts there, so
-they are kept after a restart. When you change the slices, Melodee writes
+Perfect'OS also stores the chop type, its amount and your hand cuts there, so
+they are kept after a restart. When you change the slices, Perfect'OS writes
 them back into the WAV file, so the MPC and other projects using the file
 see the same slices. Slices made on an MPC load with the file, from an MPC
 project or from the sample browser. They open as a Manual chop, with every
@@ -685,7 +704,7 @@ inputs, Rear shows **IN USE** the same way.
 
 ![Input Config](../images/screens/inputconfig.png)
 
-To sample a Melodee track, choose **Track** as the source. During the take
+To sample a Perfect'OS track, choose **Track** as the source. During the take
 the pads play that track.
 
 ## Audio Recall and Resample
@@ -772,7 +791,7 @@ to choose the type:
   Levels opens in Zones when Scale or Tune was chosen.
 - **Chords**: each pad plays a chord of the track's chord progression, with
   the pad's one sample at every note of the chord. Hold **16 LEVELS** and
-  turn the encoder to pick a progression from the card: Melodee's own in
+  turn the encoder to pick a progression from the card: Perfect'OS's own in
   `PerfectOS/Progressions`, and the `.progression` files of MPC expansions.
   **K2** (**KEY**) moves the progression to another key and **K3**
   (**VOICING**) sets how the notes are spread. A kit plays the first 16
@@ -818,7 +837,7 @@ Levels on or off.
 
 In Scale and Chords, a sample that holds one note, such as a bass note, a
 sung note or a synth note, plays from that note, so pad 1 plays the root of
-the key. A chord stab plays from its chord's root. Melodee finds the note
+the key. A chord stab plays from its chord's root. Perfect'OS finds the note
 when the sample is loaded or recorded. A drum or a phrase plays as if it
 were a C, as do the samples of projects saved with older versions.
 

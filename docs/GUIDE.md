@@ -1,12 +1,39 @@
-# Melodee user guide
+# Perfect'OS user guide
 
-This guide explains every part of Melodee for the Akai MPC Sample. If you
-have not installed Melodee yet, start with the [quickstart](QUICKSTART.md).
+This guide explains every part of Perfect'OS for the Akai MPC Sample. If you
+have not installed Perfect'OS yet, start with the [quickstart](QUICKSTART.md).
 For the complete control reference, see [MELODEE.md](MELODEE.md).
+
+Perfect'OS is a fork of Melodee 0.12 by Kerem Kilic (Ellic Studio), under
+the AGPL-3.0. Everything Melodee does, Perfect'OS does too.
+
+## What Perfect'OS adds
+
+- Lessons in five languages, picked at first start:
+  [Lesson language](guide/basics.md#lesson-language),
+  [Language](guide/settings.md#language)
+- Voiced lessons on **LEARN**: [Lessons](guide/basics.md#lessons)
+- Restart on another OS: [Other OS](guide/basics.md#other-os)
+- **SHIFT** + **Pad 16** opens Project on every page:
+  [The Project page](guide/projects-and-files.md#the-project-page)
+- Auto sample onto the pads of a kit:
+  [Auto sample onto pads](guide/instrument-and-midi-tracks.md#auto-sample-onto-pads)
+- A kit brings its tempo: [Kit tempo](guide/kits-and-sampling.md#kit-tempo)
+- SD card access that ends by itself:
+  [SD card access](guide/projects-and-files.md#sd-card-access)
+- The web page in five languages, with the MPC's screen, kit folders, kit zips
+  and expansions: [The web page](guide/projects-and-files.md#the-web-page)
+- HenrySkillz D.S.B's effects: [HS Effects](guide/plug-ins.md#hs-effects)
+- Updates under a boot menu such as SampleBoot:
+  [Updates and boot menus](guide/projects-and-files.md#updates-and-boot-menus)
+
+See also [What Perfect'OS adds](guide/overview.md#what-perfectos-adds) in
+the overview.
 
 ## Contents
 
 1. [Overview](guide/overview.md)
+   - [What Perfect'OS adds](guide/overview.md#what-perfectos-adds)
 2. [Coming from the stock MPC Sample](guide/coming-from-the-stock-mpc-sample.md)
    - [What stays the same](guide/coming-from-the-stock-mpc-sample.md#what-stays-the-same)
    - [What is different](guide/coming-from-the-stock-mpc-sample.md#what-is-different)
@@ -17,6 +44,7 @@ For the complete control reference, see [MELODEE.md](MELODEE.md).
    - [Navigation](guide/basics.md#navigation)
    - [Held keys](guide/basics.md#held-keys)
    - [The Menu](guide/basics.md#the-menu)
+   - [Other OS](guide/basics.md#other-os)
    - [Lessons](guide/basics.md#lessons)
    - [Knob takeover](guide/basics.md#knob-takeover)
    - [Undo](guide/basics.md#undo)
@@ -37,6 +65,7 @@ For the complete control reference, see [MELODEE.md](MELODEE.md).
    - [Sampled instruments](guide/kits-and-sampling.md#sampled-instruments)
    - [Expansions and covers](guide/kits-and-sampling.md#expansions-and-covers)
    - [Banks](guide/kits-and-sampling.md#banks)
+   - [Kit tempo](guide/kits-and-sampling.md#kit-tempo)
    - [Chop](guide/kits-and-sampling.md#chop)
    - [Record a sample](guide/kits-and-sampling.md#record-a-sample)
    - [Audio Recall and Resample](guide/kits-and-sampling.md#audio-recall-and-resample)
@@ -48,6 +77,7 @@ For the complete control reference, see [MELODEE.md](MELODEE.md).
    - [Plug-in instruments](guide/plug-ins.md#plug-in-instruments)
    - [Drum machine plug-ins](guide/plug-ins.md#drum-machine-plug-ins)
    - [Plug-in effects](guide/plug-ins.md#plug-in-effects)
+   - [HS Effects](guide/plug-ins.md#hs-effects)
    - [A plug-in's own screen](guide/plug-ins.md#a-plug-ins-own-screen)
    - [Neural Amp Modeler](guide/plug-ins.md#neural-amp-modeler)
    - [Plugin Data](guide/plug-ins.md#plugin-data)
@@ -55,6 +85,7 @@ For the complete control reference, see [MELODEE.md](MELODEE.md).
 7. [Instrument and MIDI tracks](guide/instrument-and-midi-tracks.md)
    - [Stage on a plug-in track](guide/instrument-and-midi-tracks.md#stage-on-a-plug-in-track)
    - [Keygroup tracks](guide/instrument-and-midi-tracks.md#keygroup-tracks)
+   - [Auto sample onto pads](guide/instrument-and-midi-tracks.md#auto-sample-onto-pads)
    - [Keys](guide/instrument-and-midi-tracks.md#keys)
    - [Chord progressions](guide/instrument-and-midi-tracks.md#chord-progressions)
    - [MIDI tracks](guide/instrument-and-midi-tracks.md#midi-tracks)
@@ -107,9 +138,11 @@ For the complete control reference, see [MELODEE.md](MELODEE.md).
    - [SD card access](guide/projects-and-files.md#sd-card-access)
    - [Files on the card](guide/projects-and-files.md#files-on-the-card)
    - [The web page](guide/projects-and-files.md#the-web-page)
-   - [Update Melodee](guide/projects-and-files.md#update-melodee)
+   - [Update Perfect'OS](guide/projects-and-files.md#update-perfectos)
+   - [Updates and boot menus](guide/projects-and-files.md#updates-and-boot-menus)
 15. [Settings](guide/settings.md)
    - [Basic and Full](guide/settings.md#basic-and-full)
+   - [Language](guide/settings.md#language)
    - [Palette and Font](guide/settings.md#palette-and-font)
    - [Screen Mirror](guide/settings.md#screen-mirror)
 16. [Exit and troubleshooting](guide/exit-and-troubleshooting.md)

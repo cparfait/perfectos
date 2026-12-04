@@ -58,10 +58,15 @@ partie sur les éditeurs de patterns. Le light show est expliqué dans
 | 5 | Compressor | 13 | Trim Sample |
 | 6 | Half Speed | 14 | Time Correct |
 | 7 | Double Speed | 15 | Warp : Time stretch ou Pitch |
-| 8 | Settings (MIDI Config en est une page) | 16 | Project |
+| 8 | Settings (MIDI Config en est une page) | 16 | Project, depuis toutes les pages |
 
-Dans le navigateur de samples, **SHIFT** + pad charge plutôt le fichier
-sélectionné sur le prochain pad vide.
+**SHIFT** + **Pad 16** ouvre Project depuis toutes les pages, y compris le
+navigateur de samples et l'écran d'une piste vide (les types de piste).
+
+Dans le navigateur de samples, **SHIFT** + pad 1 à 15 charge plutôt le
+fichier sélectionné sur le prochain pad vide. Sur l'écran d'une piste vide,
+seuls **SHIFT** + **Pad 8** (Settings) et **SHIFT** + **Pad 16** (Project)
+marchent.
 
 ---
 

@@ -59,6 +59,14 @@ Autour du projet :
 - **Le Menu** : maintiens l'encodeur enfoncé sur n'importe quelle page. Il
   liste les actions de la page et les 16 lieux, et ouvre les leçons (voir
   [Le Menu](basics.md)).
+- **Les leçons** (**LEARN**) : des cours guidés à voix haute, sur le MPC, en
+  cinq langues (English, Français, Deutsch, Italiano, Español). Perfect'OS
+  te demande la langue au premier démarrage (voir
+  [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du MPC
+  restent en anglais.
+- **Project depuis partout** : **SHIFT** + **Pad 16** ouvre la page Project
+  depuis n'importe quelle page, même le navigateur de samples (voir
+  [Projets et fichiers](projects-and-files.md)).
 - **Basic et Full** : Perfect'OS démarre en mode Full, qui montre toutes les
   pages de ce guide. Basic montre les pages de l'app d'origine, plus les
   pistes, les plug-ins, le mixer et Song (voir
@@ -71,13 +79,31 @@ Autour du projet :
   samples dans `PerfectOS/Samples`. Le seul autre dossier dont Perfect'OS a
   besoin à la racine de la carte, c'est `autorun` (voir
   [Les fichiers sur la carte](projects-and-files.md)).
+- **Les kits et le tempo** : charger un kit règle le tempo du projet sur
+  celui du kit, lu dans son nom (« Funk 92 BPM ») ou dans son projet (voir
+  [Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).
+- **Les effets HS** : Perfect'OS est livré avec les effets HS Effects de
+  HenrySkillz D.S.B, installés tout seuls dans `PerfectOS/Plugins` (voir
+  [Plug-ins](plug-ins.md#les-effets-hs-fournis-hs-effects)).
+- **La carte sur l'ordinateur** : avec SD card access, la carte apparaît
+  comme un disque sur l'ordinateur. Éjecte-la sur l'ordinateur et elle
+  revient toute seule au MPC (voir
+  [Accès à la carte SD](projects-and-files.md#accès-à-la-carte-sd)).
 - **La page web** : branche le MPC à un ordinateur en USB-C et ouvre
-  **http://perfectos.local** pendant que Perfect'OS tourne. Ses onglets
-  sont **Device** (mises à jour et zips de plug-ins), **Files** (les
-  fichiers de la carte), **Quickstart** et **Manual** (ce guide).
+  **http://perfectos.local** pendant que Perfect'OS tourne. Elle parle cinq
+  langues. Ses onglets sont **Appareil** (la version, l'écran du MPC en
+  direct, les mises à jour et les zips de plug-ins), **Fichiers** (les
+  fichiers de la carte, et l'envoi de kits entiers et d'extensions MPC),
+  **Premiers pas**, **Démarrage** et **Manuel** (ce guide). Voir
+  [La page web](projects-and-files.md#la-page-web).
 - **Les mises à jour** : un zip de version copié sur la carte, ou envoyé
-  depuis la page web, met Perfect'OS à jour (voir
-  [Mettre Perfect'OS à jour](projects-and-files.md)).
+  depuis la page web, met Perfect'OS à jour, même installé sous un menu de
+  démarrage comme SampleBoot (voir
+  [Mettre Perfect'OS à jour](projects-and-files.md#mettre-à-jour-perfectos)).
+- **Les autres systèmes** : si la carte a un menu de démarrage comme
+  SampleBoot, **OTHER OS** redémarre le MPC sur ce menu pour lancer un autre
+  système (voir
+  [Passer à un autre système](exit-and-troubleshooting.md#passer-à-un-autre-système-other-os)).
 
 ---
 

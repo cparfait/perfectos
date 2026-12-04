@@ -2,11 +2,11 @@
 
 Previous: [Overview](overview.md) · [Contents](../GUIDE.md) · Next: [Basics](basics.md)
 
-Melodee keeps the MPC Sample's printed controls. If you know the stock app,
+Perfect'OS keeps the MPC Sample's printed controls. If you know the stock app,
 most of what you do still works. This chapter lists what is the same, what
 is different, and how to change your habits.
 
-Melodee starts on **Full**, which shows every page. **Basic** shows the
+Perfect'OS starts on **Full**, which shows every page. **Basic** shows the
 stock app's pages plus tracks, plug-ins, the mixer and Song (see
 [Basic and Full](settings.md#basic-and-full)).
 
@@ -36,12 +36,13 @@ stock app's pages plus tracks, plug-ins, the mixer and Song (see
 - **SEQ RECORD** and **PLAY** record a pattern. **ERASE** + pad erases a pad
   or its notes, as on the stock app. **ERASE** + **SEQ RECORD** erases the
   selected pad's notes, and asks first in the stock app's words.
-- **SHIFT** + **Pad 12** opens Song. **SHIFT** + **Pad 16** opens Project.
+- **SHIFT** + **Pad 12** opens Song. **SHIFT** + **Pad 16** opens Project,
+  on every page, also in the sample browser.
 - Press **STOP** twice to stop all notes: the second press, while stopped,
   sends all notes off.
 - Hold **TAP TEMPO** and turn the encoder to set the tempo. Held without a
   turn, it opens the Tempo page.
-- Push the encoder to move to the next knob card. Melodee adds one thing to
+- Push the encoder to move to the next knob card. Perfect'OS adds one thing to
   the encoder: hold it to open the Menu (see [The Menu](basics.md#the-menu)).
 - The project saves in the background. **SHIFT** + **Pad 16**, **B1**
   (**SAVE AS**) saves it under a new name.
@@ -51,7 +52,7 @@ stock app's pages plus tracks, plug-ins, the mixer and Song (see
 
 ## What is different
 
-| On the stock app | In Melodee |
+| On the stock app | In Perfect'OS |
 | --- | --- |
 | A project is one kit. | A project has 16 tracks. Each track can be a kit, a keygroup, a plug-in instrument, a MIDI track or an audio track. A new project has none: it opens on track 1 with the track types. To start with the MPC's factory kit on track 1, press **B3** (**NEW**) on the Project page, then **B2** (**KIT**). |
 | **PAD BANK** held + Pads 1–8 jumps to bank A–H. | **PAD BANK** held + pad selects track 1–16. To jump banks, hold **PAD BANK** and turn the encoder or press **−** / **+**. |
@@ -59,7 +60,7 @@ stock app's pages plus tracks, plug-ins, the mixer and Song (see
 | In Sequence mode the pads select sequences. | With Settings > **SEQ** > **Sequences** on (it is off by default: patterns only), the same: **SEQ** opens **Sequences**, and the pads launch a sequence on every track. **B2** and **B3** open **Roll** and **Motion**. Hold **SEQ** on any page for the selected track's patterns; **SHIFT** + pad then launches a sequence. |
 | A sequence plays every pad of the kit. | A sequence keeps one pattern for each track. Each track has its own 128 patterns, in banks A–H. To put one track on a different pattern in the sequence, press **B1** again for **Patterns**, or hold **SEQ** and press a pad. |
 | Song mode is a list of sequences. | **Song** is a timeline with a lane per track. You place pattern clips on it, add markers and tempo changes. A stock project's song opens as clips, one marker a step. |
-| Projects are on the internal drive. | Melodee's projects are on the card in `PerfectOS/Projects`. On the project list, **B2** (**INTERNAL**) shows the internal drive. Stock projects open as copies (see [MPC Sample projects](projects-and-files.md#mpc-sample-projects)). |
+| Projects are on the internal drive. | Perfect'OS's projects are on the card in `PerfectOS/Projects`. On the project list, **B2** (**INTERNAL**) shows the internal drive. Stock projects open as copies (see [MPC Sample projects](projects-and-files.md#mpc-sample-projects)). |
 | **SHIFT** + **KNOB FX** (FX Select) picks pad effects. | **SHIFT** + **KNOB FX** opens the effect chains: Track, Bus, Master and, on a kit, Pad. |
 | **SHIFT** + **SEQ RECORD** brings the last loop into the sequence. | **SHIFT** + **SEQ RECORD** (Recall) puts the last phrase you played on every track into each track's next empty pattern. |
 | **SAMPLE RECORD** records a sample. | On a kit, the same. On a keygroup, plug-in or MIDI track, **SAMPLE RECORD** opens the **PRINT** sheet, which freezes the track to audio (see [Freeze a track](tracks.md#freeze-a-track)). On an audio track it opens the track's **INPUT**. |
@@ -92,7 +93,7 @@ These are the actions stock users look for first.
 
    ![SEQ held: the sheet](../images/screens/seqsheet.png)
 
-4. **Use SHIFT + encoder push to go back.** Melodee's pages open from each
+4. **Use SHIFT + encoder push to go back.** Perfect'OS's pages open from each
    other. **SHIFT** + push goes back one page. **B1** is BACK or CANCEL on
    every sheet. A page you opened with a **SHIFT** + pad job closes when you
    press that job again.

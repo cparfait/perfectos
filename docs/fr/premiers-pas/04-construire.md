@@ -194,8 +194,7 @@ t'arrêter.
 - [Kits et sampling](../guide/kits-and-sampling.md) : la page **PLAY** et
   les mute groups.
 - Sur la machine : Menu (maintiens l'encodeur) → **B3** (**GO**) → pad 16
-  (**LEARN**). « Premier beat » contient une étape sur le charley qui se
-  coupe, et la leçon « Sequences » fait lancer des séquences et des
-  patterns.
+  (**LEARN**) → « Construire ». La leçon reprend les pistes, le couplet et
+  le refrain, les mutes et le charley qui se coupe.
 
 [← Précédent](03-enregistrer.md) · [Sommaire](README.md) · [Suivant →](05-sampler.md)

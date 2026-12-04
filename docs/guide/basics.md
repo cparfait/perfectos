@@ -4,7 +4,7 @@ Previous: [Coming from the stock MPC Sample](coming-from-the-stock-mpc-sample.md
 
 ## The panel
 
-![The MPC Sample's controls in Melodee](../images/guide/panel.png)
+![The MPC Sample's controls in Perfect'OS](../images/guide/panel.png)
 
 The level meters right of the screen show the mix, left and right, before
 **MAIN VOLUME**. On Record and Input Config, and while a recording waits or
@@ -14,7 +14,7 @@ red light past −0.1 dBFS.
 
 ## The screen
 
-![The parts of a Melodee page](../images/guide/screen.png)
+![The parts of a Perfect'OS page](../images/guide/screen.png)
 
 The header shows a state with a symbol and a short word: a play triangle, a
 stop square, a red dot while recording, a red ring while recording is
@@ -84,7 +84,7 @@ the lit place opens without the Menu.
 | Pad | Place | Pad | Place |
 | --- | --- | --- | --- |
 | 1 | Stage | 9 | Mixer |
-| 2 | Browser | 10 | – |
+| 2 | Browser | 10 | Other OS |
 | 3 | Record | 11 | Effects |
 | 4 | Chop | 12 | Looper |
 | 5 | Sequence | 13 | Song |
@@ -95,40 +95,104 @@ the lit place opens without the Menu.
 The Menu opens on **HERE** when the page has something to list (Stage, the
 mixer's pages, Sequences, Patterns, Roll, Motion, MOD and Step Edit), and on
 **GO** otherwise. Any other button closes the Menu and does its own job.
-Pad 10 is empty. In Basic (see [Settings](settings.md#basic-and-full)),
-pads 8 and 12 are empty too.
+In Basic (see [Settings](settings.md#basic-and-full)), pads 8 and 12 are
+empty.
 
 The Menu's header shows how much of the processor the tracks use (**CPU**),
 and the selected track's share (snowflake: frozen).
 
+## Other OS
+
+Pad 10 on **GO**, **Other OS**, switches to another system on the card,
+through the card's boot menu.
+
+1. Hold the encoder, press **B3** (**GO**), then pad 10.
+2. Perfect'OS asks **Switch to another OS?**. Press **B3** (**RESTART**),
+   or **B1** to stay.
+3. With **Autosave** on, the project is saved first. Then the MPC restarts.
+
+The MPC starts again on the card's boot menu, such as SampleBoot, where you
+pick the system. Without a boot menu on the card, it starts Perfect'OS
+again.
+
+The Exit screen has the same choice: press **POWER**, then turn the encoder
+past **STAY**, **POWER OFF** and **MPC APP** to the **OTHER OS** row and push
+it (see [Exit](exit-and-troubleshooting.md#exit)).
+
 ## Lessons
 
-Pad 16 on **GO** opens **LEARN**, a list of short lessons. Turn the encoder
-to pick one and push it, or press **B3** (**START**). **B1** goes back. A
-finished lesson keeps a check.
+Pad 16 on **GO** opens **LEARN**, the voiced lessons. They are also on the
+last card of an empty track, **Learn**, after **Audio** (see
+[Make a new track](tracks.md#make-a-new-track)).
 
-| Lesson | What it covers |
+LEARN shows the courses as cards, with how long each takes. Turn the encoder
+to pick one and push it, or press **B3** (**START**). **B1** goes back to
+**GO**. A finished course keeps a check and reads **DONE**.
+
+| Course | What it covers |
 | --- | --- |
-| First beat | Play two pads and record them into a pattern. |
-| Sequences | Launch sequences from the Sequences page, then a track's pattern with **SEQ** held. The lesson turns Settings > **SEQ** > **Sequences** on. |
-| Mix a track | Open the mixer, set a track's level and pan, open its effects. |
-| Shape a pad | Set a pad's end on Trim, then its tune. |
+| Welcome | How the lessons work, the MPC and Perfect'OS, your first sounds. |
+| The Machine | The pages, **B1**–**B3**, **K1**–**K3**, **SHIFT**, undo, the Menu and exit. |
+| Playing | The pads, velocity, banks, changing kits, 16 Levels, a pad's pitch and volume. |
+| Record | Tempo and metronome, a beat in a loop, quantize and swing, Step Edit. |
+| Build | One track per family, a verse and a chorus, mute and solo, two hi-hats that choke. |
+| Sample | Load a loop, keep the good part, record your sound, chop it into slices, a new beat. |
+| Stems | Split a loop into drums, bass, music and vocals, mute and solo, freeze a pad, resample. |
+| Mixer | Volume and pan, a shared reverb, track effects and the master, live effects. |
+| Make a song | Sequences live, the Song page, save and export, get it on the computer. |
 
-During a lesson:
+During a course:
 
-- Each step uses one control. The header shows the step number and what to
-  do.
-- The step's button or pad blinks, and every other light is off. **B1**–**B3**
-  and **K1**–**K3** have no light: the key's label or the knob's card
-  pulses on the screen instead.
-- Any other press does nothing.
-- The lesson runs on its own project, with the MPC's factory kit. Your
-  project is saved first and opens again when the lesson ends. The lesson's
+- A voice speaks each step in the lesson language. The first course
+  starts by explaining how the lessons work.
+- The header shows the step number and what to do. The step's button or pad
+  blinks, and the pads the voice names light up. **B1**–**B3** and
+  **K1**–**K3** have no light: the key's label or the knob's card pulses on
+  the screen instead.
+- Most steps take one control, and any other press does nothing. In an
+  explanation, push the encoder to go on. In a step where you play freely,
+  every control works; push the encoder when you are done. Some steps wait
+  for a result, such as four slices on Chop.
+- Turn the encoder left to hear the step again. This does not work in a step
+  that uses the encoder itself.
+- The course runs on its own project, with the MPC's factory kit. Your
+  project is saved first and opens again when the course ends. The course's
   project is never saved.
-- The lesson shows Basic's pages, also when Melodee is on Full.
+- Perfect'OS sets Settings > **SEQ** > **Sequences** to **On** and
+  **Launch** to **Next bar**, so sequences and patterns change at the next
+  bar. Your two settings come back when the course ends (see
+  [Sequences](sequencing.md#sequences)).
+- The course shows Basic's pages, also when Perfect'OS is on Full.
 - To leave, hold the encoder and press pad 16 (**LEAVE**).
 
+At the end, **DONE** shows a moment, your project opens again and LEARN
+comes back on the next course. A course you leave comes back on LEARN as it
+was.
+
+The Sample and Stems courses use two royalty-free loops, **Lesson Drum
+Loop** and **Lesson Stems Loop**. Perfect'OS copies them into
+`PerfectOS/Samples` when it starts.
+
 Lessons need the card and the MPC's factory kits on its internal storage.
+They do not start during a take. An MPC Sample project you just opened must
+be saved first (Project, **B1**).
+
+### Lesson language
+
+The lessons speak English, Français, Deutsch, Italiano or Español. English
+is the default. The voice and the course titles follow it; the rest of the
+screen stays in English.
+
+At first start, Perfect'OS asks for the language: the **LANGUAGE** cards
+show each language in its own words. Turn the encoder to one and push it, or
+press **B3** (**PICK**). **B1** keeps English. LEARN then opens.
+
+To change it later:
+
+- On LEARN, press **B2**. It shows the language in use; each press moves to
+  the next one.
+- Or open Settings > **SCREEN** > **Language** (see
+  [Language](settings.md#language)).
 
 ## Knob takeover
 
@@ -139,7 +203,7 @@ until they meet. Change this in [Settings](settings.md) (**KNOBS**).
 
 ## Undo
 
-**SHIFT** + **−** undoes, **SHIFT** + **+** redoes. Melodee keeps the last
+**SHIFT** + **−** undoes, **SHIFT** + **+** redoes. Perfect'OS keeps the last
 512 steps.
 
 Hold **SHIFT** + **−** for a moment to open the undo list. It shows the
@@ -212,7 +276,7 @@ creating a project clears the undo history.
 | Effect chains | The selected effect, placed after itself |
 | Chop | The selected slice, onto the next empty pad |
 
-When an action deletes something, Melodee asks first. The question says
+When an action deletes something, Perfect'OS asks first. The question says
 what is lost and whether undo brings it back. **B1** cancels, **B3** does
 it. Or turn the encoder to pick one and push it.
 
@@ -274,7 +338,7 @@ light on the panel keeps time with the tempo, and a pad you press flashes
 white. The pads, buttons and pages work as usual. While the light show is
 on, hold **SAMPLE** and press **−** / **+** to pick its style: **Pulse**,
 **Sweep**, **Chase**, **Ripple** or **Levels** (the pads show the mix as a
-meter). The light show is off when Melodee starts.
+meter). The light show is off when Perfect'OS starts.
 
 ---
 

@@ -110,6 +110,10 @@ ensuite l'encodeur), ou appuie sur **SAMPLE** sur une piste vide. Stage affiche 
 l'encodeur pour parcourir les cartes et enfonce-le pour choisir la carte du
 milieu. Créer une piste compte pour une étape d'annulation.
 
+Tant que cet écran est affiché, les raccourcis **SHIFT** + pad sont
+bloqués, sauf deux : **SHIFT** + **Pad 8** ouvre Settings et **SHIFT** +
+**Pad 16** ouvre Project (pour ouvrir un autre projet, par exemple).
+
 ![Une piste vide](../../images/screens/stageemptytypes.png)
 
 | Type | Appui sur l'encodeur |

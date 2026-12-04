@@ -4,7 +4,9 @@ Previous: [MIDI and sync](midi-and-sync.md) · [Contents](../GUIDE.md) · Next: 
 
 ## The Project page
 
-Press **SHIFT** + **Pad 16**.
+Press **SHIFT** + **Pad 16**. It works on every page, also in the sample
+browser (where **SHIFT** + pad 1–15 loads a file onto the next empty pad)
+and on an empty track's types.
 
 ![Project](../images/screens/project.png)
 
@@ -21,7 +23,7 @@ Or turn the encoder to pick one and push it.
 
 ### Saving
 
-Melodee saves the project in the background, as the stock app does. Three
+Perfect'OS saves the project in the background, as the stock app does. Three
 seconds after you last used a control it writes the project to its file, as
 long as nothing plays, records or prints. A new project gets a file of its
 own the first time: **Project 1**, **Project 2** and so on.
@@ -101,14 +103,14 @@ marker, sequence or track.
 
 ## MPC Sample projects
 
-Melodee opens stock MPC Sample projects (`.xpj`), wherever they are on the
+Perfect'OS opens stock MPC Sample projects (`.xpj`), wherever they are on the
 card. When the card has the stock app's `MPC-Sample/Projects` folder, the
 project list shows it as the **MPC Sample** folder. Press **B2**
 (**INTERNAL**) for the projects on the MPC's internal drive, with the
 factory demos and kits.
 
 Their sheet has Load and Load kit. Load opens a copy. The stock project is
-not changed. **SAVE AS** on the Project page makes a Melodee project
+not changed. **SAVE AS** on the Project page makes a Perfect'OS project
 (`.mldp`) that plays the samples from where they are.
 
 - Each Drum track becomes a kit track. Each sequence becomes that numbered
@@ -124,7 +126,7 @@ not changed. **SAVE AS** on the Project page makes a Melodee project
   - When the sequences have their own tempos, the tempo lane changes the
     tempo where a step's tempo differs from the step before. With one
     global tempo, or **Ignore Tempo** on, the song has no tempo lane.
-  - Melodee has one song. When the project has more than one song with
+  - Perfect'OS has one song. When the project has more than one song with
     steps, the first opens. The message after loading says when something
     was left out.
 - MPC 3 projects open the same way. Their Keygroup tracks become keygroup
@@ -151,18 +153,25 @@ taking it out.
 2. Open the project list (**SHIFT** + **Pad 16**, **B2**) and push the
    encoder on **SD card access** at the top.
 3. The card appears on the computer as a drive. Copy your files.
-4. Eject the drive on the computer.
-5. Press **B1** (**EJECT**). Melodee reads the card again.
+4. Eject the drive on the computer. The MPC takes the card back by itself
+   (**Ejected on the computer**) and reads it again.
 
 ![SD card access](../images/screens/cardaccess.png)
 
+Unplugging the USB-C cable also gives the card back to the MPC. You can
+still press **B1** (**EJECT**) to take it back at once.
+
+While the card is lent to the computer, the web page cannot reach it: its
+**Files** tab and its uploads say the card is lent to the computer (SD card
+access) instead of "no SD card".
+
 ## File sharing
 
-While Melodee runs, a computer connected with USB-C can also open the card
-as a network drive. Melodee keeps working and keeps the card.
+While Perfect'OS runs, a computer connected with USB-C can also open the card
+as a network drive. Perfect'OS keeps working and keeps the card.
 
 1. Connect the MPC to the computer with a USB-C cable.
-2. On a Mac, choose **Melodee** under **Network** in the Finder sidebar,
+2. On a Mac, choose **PERFECTOS** under **Network** in the Finder sidebar,
    or choose **Go** > **Connect to Server** and enter
    **smb://perfectos.local**. On Windows, open `\\192.168.155.1` in File
    Explorer.
@@ -179,14 +188,14 @@ While the card is mounted on the computer, the pads still play the selected
 track, and **PLAY**, **STOP** and **MAIN VOLUME** still work. The other
 controls wait. USB audio and USB MIDI keep working. If you press **B1**
 before you eject the drive, the page shows **STILL MOUNTED**. Press **B1**
-again and Melodee asks whether to eject anyway.
+again and Perfect'OS asks whether to eject anyway.
 
 ## Files on the card
 
 | Folder | Contents |
 | --- | --- |
-| `autorun/` | Melodee itself. Do not change it. |
-| `PerfectOS/Samples/` | Your samples. Melodee writes `Recorded/`, `Edits/`, `Banks/`, `Looper/`, `Expansions/`, `Keygroups/` (auto sampled programs) and `Stems/` (a sample's stems) here. |
+| `autorun/` | Perfect'OS itself. Do not change it. |
+| `PerfectOS/Samples/` | Your samples. Perfect'OS writes `Recorded/`, `Edits/`, `Banks/`, `Looper/`, `Expansions/`, `Keygroups/` (auto sampled programs) and `Stems/` (a sample's stems) here. |
 | `PerfectOS/Projects/` | Projects (`.mldp`), and each project's `Loops`, `Prints` and `Audio` folders |
 | `PerfectOS/Mixdowns/` | Song mixdowns |
 | `PerfectOS/Stems/` | A song's stems |
@@ -195,66 +204,109 @@ again and Melodee asks whether to eject anyway.
 | `PerfectOS/Ableton/` | Ableton Live Sets exported from Song, a folder each |
 | `PerfectOS/Progressions/` | Chord progressions you make |
 | `PerfectOS/Sounds/` | Sounds you save |
-| `PerfectOS/Cache/` | Decoded instrument samples, and long MP3, FLAC, Ogg and AIFF samples as WAV. Safe to delete: Melodee makes them again. |
+| `PerfectOS/Cache/` | Decoded instrument samples, and long MP3, FLAC, Ogg and AIFF samples as WAV. Safe to delete: Perfect'OS makes them again. |
 | `PerfectOS/Plugins/` | VST3, LV2, CLAP and VST2 plug-ins |
 | `PerfectOS/Plugin Data/` | Plug-in settings and presets |
 | `PerfectOS/Crashes/` | Crash reports, one file a crash (see [Troubleshooting](exit-and-troubleshooting.md#troubleshooting)) |
 | `PerfectOS/SysEx/` | `.syx` files for MIDI tracks |
-| `PerfectOS/settings` | Melodee's settings |
+| `PerfectOS/settings` | Perfect'OS's settings |
 
-Melodee makes no other folders at the top of the card. `Samples/` and
+Perfect'OS makes no other folders at the top of the card. `Samples/` and
 `SysEx/` there, where older versions kept them, are still read. Move what
 is in `Samples/` into `PerfectOS/Samples`, and projects find their samples in
 the new place.
 
 ## The web page
 
-While Melodee runs, connect the MPC to a computer with USB-C and open
-**http://perfectos.local** (or **http://192.168.155.1**) in a browser. It has
-four tabs:
+While Perfect'OS runs, connect the MPC to a computer with USB-C and open
+**http://perfectos.local** (or **http://192.168.155.1**) in a browser. Its
+header shows **Perfect'OS** and the version running while the MPC answers.
+It has these tabs:
 
-- **Device**: the version running, the card's free space and the plug-ins
-  in `PerfectOS/Plugins`. Drop a Melodee release zip on **Update** and press
-  **Send** (see [Update Melodee](#update-melodee)), or a plug-in's
+- **Device**: the MPC's screen, live (about six pictures a second), the
+  version running, the card's free space and the plug-ins in
+  `PerfectOS/Plugins`. Drop a Perfect'OS release zip on **Update** and press
+  **Send** (see [Update Perfect'OS](#update-perfectos)), or a plug-in's
   `-mpc-sample.zip` on **Plug-ins** and press **Install** (see
   [What runs](plug-ins.md#what-runs)).
 - **Files**: the folders on the card. Play audio files in the browser,
   download files, upload files (with **Upload** or by dropping them on the
-  list), make folders and delete files or folders. The browser asks before
-  it deletes. An upload never replaces a file of the same name. The
-  `autorun` folder is not shown.
-- **Quickstart** and **Manual**: the quickstart and this guide. They work
-  without an internet connection.
+  list), make folders (**Folder**) and delete files or folders. The browser
+  asks before it deletes. An upload never replaces a file of the same name.
+  The `autorun` folder is not shown. Whole kit folders, kit zips and MPC
+  expansions go up in one go (see
+  [Send a kit from the web page](#send-a-kit-from-the-web-page)).
+- **First steps**, **Quickstart** and **Manual**: step-by-step pages (in
+  French; in the other languages this tab opens the quickstart), the
+  quickstart and this guide. They work without an internet connection.
+
+The page speaks French, English, German, Italian and Spanish. Pick one with
+**FR**, **EN**, **DE**, **IT** or **ES** at the top right; the browser
+remembers it. The manual is in French and English: the German, Italian and
+Spanish pages show this English guide.
+
+For Screen Mirror in a browser or OBS, open **perfectos.local/mirror** (see
+[Screen Mirror](settings.md#screen-mirror)). **perfectos.local/storage**
+shows, as raw text, how the MPC sees its storage and the card; it helps when
+SD card access finds no card.
 
 Uploads wait while the card is on a computer with SD card access. When
-Melodee stops, the MPC's own web page comes back.
+Perfect'OS stops, the MPC's own web page comes back.
 
-## Update Melodee
+### Send a kit from the web page
 
-1. Download the new release zip (`Melodee-MPC-Sample-<version>.zip`).
+On **Files**, open the folder the kit goes in (for example
+**PerfectOS › Samples**), then:
+
+- **Kit folder**: choose the kit's folder on the computer. It is made again
+  as it is, subfolders too (`.xpm` programs, samples, an unzipped MPC
+  expansion).
+- Or drag the folder onto the file list.
+- Or send the kit's **.zip**. The page asks to unzip it here; **Cancel**
+  sends the zip as it is.
+- Or send **MPC expansions** (`.xpn`), one or several at once. The page asks
+  once, then installs each one here, in a folder of its name. **Cancel** sends the
+  `.xpn` as it is. A protected (encrypted) expansion goes as it is: on the
+  MPC, select it in the sample browser and push the encoder to install it
+  (see [Expansions and covers](kits-and-sampling.md#expansions-and-covers)).
+
+macOS's hidden files (`._…`, `__MACOSX`) are left out. On the MPC, the kit
+then shows in the sample browser.
+
+## Update Perfect'OS
+
+1. Download the new release zip (`PerfectOS-MPC-Sample-<version>.zip`).
    Do not unzip it.
 2. Copy the zip to the top level of the card, with **SD card access** or
    a card reader. Or send it from a browser: with the MPC connected to the
    computer by USB-C, open **http://perfectos.local** (or **http://192.168.155.1**), choose the zip
    under **Update** and press **Send**.
-3. When playback is stopped, Melodee asks **Update to <version>?**. Press
+3. When playback is stopped, Perfect'OS asks **Update to <version>?**. Press
    **B3** (**INSTALL**). To keep this version for now, press **B1**
-   (**LATER**). Melodee asks again after SD card access or the next time
+   (**LATER**). Perfect'OS asks again after SD card access or the next time
    it starts.
-4. Melodee saves the project, checks the zip, writes it to the card and
-   restarts. The header then shows **Updated to <version>**. Melodee
+4. Perfect'OS saves the project, checks the zip, writes it to the card and
+   restarts. The header then shows **Updated to <version>**. Perfect'OS
    deletes the zip from the card.
 
 ![Update question](../images/screens/updateask.png)
 
-Melodee only offers official releases. A zip that was changed, or that
-did not come from Melodee's releases page, is ignored. If the update fails
+Perfect'OS only offers official releases newer than the one running. A
+zip that was changed, or that did not come from Perfect'OS's releases page,
+is ignored. If the update fails
 (for example, the card is full), the screen shows the reason and nothing is
 changed. Press **B1** to close it. The previous version stays on the card
 in `autorun/perfectos.prev`.
 
 Melodee 0.1.0 cannot update this way. To move from 0.1.0, install the new
 version by hand, as in [Install](../../README.md#install).
+
+### Updates and boot menus
+
+An update installs where Perfect'OS runs from: at the card's top
+(`autorun/perfectos`), or in a boot menu's folder such as SampleBoot's
+(`autorun/mods/<name>/perfectos`). Under a boot menu, the menu's own
+`autorun.sh` files are left alone. The steps are the same in both cases.
 
 ---
 

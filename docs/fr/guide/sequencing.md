@@ -908,6 +908,9 @@ pour la fermer.
 Chaque changement de tempo est une étape d'annulation : un tour de **K1** ou
 de l'encodeur, ou un appui sur **B1**, **B3**, **−** / **+** ou **TAP TEMPO**.
 
+Charger un kit change aussi le tempo : le projet prend le tempo du kit (voir
+[Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).
+
 ---
 
 Précédent : [Pistes audio](audio-tracks.md) · [Sommaire](../GUIDE.md) · Suivant : [Song](song.md)

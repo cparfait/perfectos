@@ -88,6 +88,8 @@ escalier de volume sous tes doigts.
    Tu dois voir : la fenêtre **LOAD KIT**. Tourne l'encodeur jusqu'à
    **WHOLE KIT** et appuie dessus : tout le kit remplace tes pads, avec
    ses couleurs. **B1** (**BACK**) ferme la fenêtre sans rien charger.
+   Le tempo du projet prend aussi celui du kit, s'il en a un (voir
+   [Le tempo d'un kit](../guide/kits-and-sampling.md#le-tempo-dun-kit)).
 
    ![LOAD KIT](../../images/screens/samplesloadkit.png)
 
@@ -175,8 +177,7 @@ jouer une petite mélodie.
   la page Pads, charger des samples, les banques, 16 Levels.
 - [Les bases](../guide/basics.md) : les lumières des pads.
 - [Réglages](../guide/settings.md) : la page **PADS** (réponse des pads).
-- Leçon sur l'appareil « Premier beat » : Menu (maintiens l'encodeur), **GO**
-  (**B3**), pad 16 **LEARN**. Sa première partie, « Jouer les pads », reprend
-  ce module avec une voix.
+- Leçon sur l'appareil « Jouer » : Menu (maintiens l'encodeur), **GO**
+  (**B3**), pad 16 **LEARN**. Elle reprend ce module avec une voix.
 
 [← Précédent](01-la-machine.md) · [Sommaire](README.md) · [Suivant →](03-enregistrer.md)

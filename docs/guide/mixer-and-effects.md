@@ -49,7 +49,7 @@ selected channel's strip is lit. Its name shows in its colour next to
 **SELECT**.
 
 Hold **+** to open the selected channel's card. Hold **−** to go back to the
-strips. The mixer stays on the view you left it on until Melodee restarts.
+strips. The mixer stays on the view you left it on until Perfect'OS restarts.
 
 ![The card](../images/screens/mixercard.png)
 
@@ -309,7 +309,7 @@ names the chain in view, and the dots under **FX** show where you are.
 
 ![The effect picker](../images/screens/fxpick.png)
 
-Melodee has 41 effects in six families:
+Perfect'OS has 41 effects in six families:
 
 | Family | Effects |
 | --- | --- |
@@ -356,7 +356,7 @@ performance effect on any page until you press **KNOB FX** again.
 ![Knob FX](../images/screens/knobfx.png)
 
 - Turn the encoder or press **−** / **+** to choose the effect: the MPC's 28,
-  then Melodee's 15. Push the encoder to load it.
+  then Perfect'OS's 15. Push the encoder to load it.
 - **B1** (**A**) and **B2** (**B**) hold two settings of the knobs. The
   fader moves the effect from A to B.
 - Press pads to send kit pads (on a kit) or tracks through the effect.

@@ -150,7 +150,7 @@ void Context::load_kit_banks(bool whole) {
     edits.push(std::move(edit));
     dirty = true;
     notice(result.missing ? std::to_string(result.missing) + " pads had no slot" : what);
-    follow_kit_tempo(*this, *from, name); // its demo at its own speed
+    if (from) follow_kit_tempo(*this, *from, name); // its demo at its own speed (a bank file has no project)
 }
 
 // A bank's card on the LOAD KIT sheet: the kit's next filled bank into it, after the last one none.

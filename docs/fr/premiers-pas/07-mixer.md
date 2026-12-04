@@ -206,7 +206,7 @@ transition. Avec **B3** (**KEEP**), garde-le dans le pattern.
 - [Mixer et effets](../guide/mixer-and-effects.md) : l'EQ, le compresseur,
   les submixes, les envois de pad, les 41 effets et Flex Beat.
 - [Les bases](../guide/basics.md), partie « Mute et solo ».
-- La leçon sur l'appareil « Mix a track » : Menu (maintiens l'encodeur) →
-  page **GO** (**B3**) → pad 16 **LEARN** → « Mix a track ».
+- La leçon sur l'appareil « Mixer » : Menu (maintiens l'encodeur) →
+  page **GO** (**B3**) → pad 16 **LEARN** → « Mixer ».
 
 [← Précédent](06-stems.md) · [Sommaire](README.md) · [Suivant →](08-morceau.md)

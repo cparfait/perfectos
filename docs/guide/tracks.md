@@ -79,7 +79,8 @@ A new project has no tracks: it opens on track 1 with the track types.
 
 Select an empty track with **PAD BANK** + pad (on the mixer, then push the
 encoder), or press **SAMPLE** on an empty track. Stage shows the track types
-as on the MPC: **Drum**, **Keygroup**, **Plugin**, **MIDI** and **Audio**. Turn the encoder to move along the
+as on the MPC: **Drum**, **Keygroup**, **Plugin**, **MIDI** and **Audio**,
+then **Learn** for the lessons. Turn the encoder to move along the
 cards and push it to pick the card in the middle. Making a track is one undo
 step.
 
@@ -92,6 +93,7 @@ step.
 | **Plugin** | Makes a plug-in track. The plug-in picker opens. The track stays empty until you pick a plug-in. |
 | **MIDI** | Opens the MIDI ports (below). |
 | **Audio** | Makes an [audio track](audio-tracks.md), which records the input into its patterns. Stage opens on its **INPUT**. |
+| **Learn** | Makes no track: opens **LEARN**, the voiced lessons (see [Lessons](basics.md#lessons)). **B1** goes back to the Menu's **GO**. |
 
 Drum and MIDI show their sources next. Push makes the card in the middle.
 **B1** (**BACK**) goes back to the types.
@@ -109,9 +111,9 @@ Drum and MIDI show their sources next. Push makes the card in the middle.
 
 Until the track is made, the other buttons wait. **PLAY**, **STOP** and
 **TAP TEMPO** still work, and **PAD BANK** + pad selects another track.
-To reach Project or Settings, hold the encoder for the
-[Menu](basics.md#the-menu), press **B3** (**GO**), then pad 14 (Project)
-or pad 15 (Settings).
+To reach Project, press **SHIFT** + **Pad 16**; for Settings, **SHIFT** +
+**Pad 8**. Or hold the encoder for the [Menu](basics.md#the-menu), press
+**B3** (**GO**), then pad 14 (Project) or pad 15 (Settings).
 
 On the types, **B1** (**CANCEL**) selects the nearest track that is not
 empty. When every track is empty, **B1** has no job.

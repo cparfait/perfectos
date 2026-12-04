@@ -6,14 +6,16 @@ Press **SHIFT** + **Pad 8**. Turn the encoder to a page and push it (or
 press **B3**, **OPEN**) to open it. **B1** goes back.
 
 On a page, turn the encoder to a row. **K1** sets it: its card shows the
-row's name and value. **−** / **+** step it one value at a time. **Sample
+row's name and value. **−** / **+** step it one value at a time. On a row
+with two values (On / Off), push the encoder to switch; on **Language**,
+push moves to the next language. **Sample
 rate**, **Audio buffer** and the three Screen Mirror rows change once **K1**
 stops turning; until then the new value shows in amber. A page with more
 rows than the screen holds scrolls: a
 bar at the right edge shows where you are, with an arrow at the top or
 bottom while more rows are that way. On the first page and on **AUDIO**,
 the header shows the sample rate and the buffer (in ms) the audio runs at,
-and in amber the audio dropouts since Melodee started.
+and in amber the audio dropouts since Perfect'OS started.
 
 ![Settings](../images/screens/settings.png)
 
@@ -22,11 +24,11 @@ and in amber the audio dropouts since Melodee started.
 | **PADS** | Pad response (soft, medium, hard, full level), pad pressure, Repeat velocity (Strike: every repeat as hard as the pad was struck; Pressure: as hard as the pad is held), pad lights (track colours, white, off), **Pad fade** (how fast a pad's light fades after its sound stops: 60, 100, 150 or 250 ms), **Tap Tempo light** (flashes on the beat while playing, on or off) |
 | **SEQ** | **Sequences** (**Off**, the default: patterns only, no Sequences page; **On**: sequences, see [Sequencing](sequencing.md#sequences)), **Rec quantize** (on or off, as **SHIFT** + **Pad 10**: recorded notes land on the pattern's **Q**), **Follow** (Step Edit and Roll while the pattern plays: Off, Page or Step; see [Sequencing](sequencing.md)), **Note preview** (on or off: a note you write or move on Step Edit or Roll without playing it is heard once; see [Sequencing](sequencing.md)), **Mute** (**Audio**: a muted track or pad is silent at once; **Notes**: it plays no new notes and what it plays rings out; see [Basics](basics.md)), **Mute quantize** (on or off: while a pattern plays, mutes and solos wait for the next step of its **Q**; see [Basics](basics.md#mute-and-solo)), **Launch** (**Pattern end**: a pattern or sequence you launch while playing starts when the one playing ends, as on the stock app; **Next bar**: at the next bar; see [Sequencing](sequencing.md#when-a-launch-starts)), **Seq + pad** (**Patterns**: **SEQ** + pad launches a pattern, **SEQ** + **SHIFT** + pad a sequence; **Sequences**: the other way round; see [Sequencing](sequencing.md)), what Double Seq copies, Capture length and grid, **Autosave** (On, or Off: the project is saved only when you save it; see [Projects and files](projects-and-files.md)) |
 | **KNOBS** | Knob, Knob FX and fader takeover: Pickup, Scaled or Instant. **Fader lock** (on or off: the fader controls the last pad's volume on every page except the mixer; see [Mixer and effects](mixer-and-effects.md#fader)) |
-| **SCREEN** | **Palette** and **Font** (see below), **Brightness** (20 to 100 %), **Screensaver** (Off, 1, 2, 5, 10 or 30 min; see below), **Screensaver art** (Logo or Cover), **Expansions** (the order of expansions in the browser: Track type, Name or Maker), place bar at the top or bottom, **Plug-in screens** (a plug-in's own screen and page files' art, on or off), Screen mirror (on or off), its resolution and frame rate: the screen as a USB camera for a computer |
-| **AUDIO** | Sample rate (44.1, 48 or 96 kHz; 44.1 kHz only on MPC firmware 1.4) and audio buffer (256 to 1024 frames). A longer buffer gives fewer crackles on a busy project. A shorter one responds sooner. **USB volume**: what a computer records from the MPC over USB-C (inputs 1 and 2). **Full** (the default) sends the mix at full level whatever **MAIN VOLUME** is set to; **Knob** follows **MAIN VOLUME**, as the jacks do. **USB out**: what a computer records on inputs 3 to 18 after the mix. **Tracks** (the default): tracks 1 to 16, one mono input each. **Submixes**: submixes 1 to 8 in stereo (3 and 4 submix 1, up to 17 and 18 submix 8), each as it goes into the master. Changing it keeps the computer connected. **USB-C in**: **Direct** (the default) plays what a computer sends straight to the jacks, about 3 ms after it arrives, wherever Melodee would play it (a MIDI track's **AUDIO** input on USB with **MONITOR** on, Input Config's monitor, a loop), at the level and pan it would have there but without effects; **Tracks** plays it through those, with their effects, about 8 ms later. **Direct level**: −24 to +6 dB on top (0 dB: as loud as **Tracks**), then **MAIN VOLUME**. Turning it on or off, muting and the volume knob fade it in a few milliseconds. **File sharing**: the card as a network drive for a computer on USB-C (on or off; see [Projects and files](projects-and-files.md#file-sharing)). Under the rows: **DSP**, the audio's processor load, with the dropouts in amber, and **PDC**, how long plug-in delay compensation holds the sound back while a plug-in needs it. |
+| **SCREEN** | **Language** (the lessons' language: English, Français, Deutsch, Italiano or Español; see [Language](#language)), **Palette** and **Font** (see below), **Brightness** (20 to 100 %), **Screensaver** (Off, 1, 2, 5, 10 or 30 min; see below), **Screensaver art** (Logo or Cover), **Expansions** (the order of expansions in the browser: Track type, Name or Maker), place bar at the top or bottom, **Plug-in screens** (a plug-in's own screen and page files' art, on or off), Screen mirror (on or off), its resolution and frame rate: the screen as a USB camera for a computer |
+| **AUDIO** | Sample rate (44.1, 48 or 96 kHz; 44.1 kHz only on MPC firmware 1.4) and audio buffer (256 to 1024 frames). A longer buffer gives fewer crackles on a busy project. A shorter one responds sooner. **USB volume**: what a computer records from the MPC over USB-C (inputs 1 and 2). **Full** (the default) sends the mix at full level whatever **MAIN VOLUME** is set to; **Knob** follows **MAIN VOLUME**, as the jacks do. **USB out**: what a computer records on inputs 3 to 18 after the mix. **Tracks** (the default): tracks 1 to 16, one mono input each. **Submixes**: submixes 1 to 8 in stereo (3 and 4 submix 1, up to 17 and 18 submix 8), each as it goes into the master. Changing it keeps the computer connected. **USB-C in**: **Direct** (the default) plays what a computer sends straight to the jacks, about 3 ms after it arrives, wherever Perfect'OS would play it (a MIDI track's **AUDIO** input on USB with **MONITOR** on, Input Config's monitor, a loop), at the level and pan it would have there but without effects; **Tracks** plays it through those, with their effects, about 8 ms later. **Direct level**: −24 to +6 dB on top (0 dB: as loud as **Tracks**), then **MAIN VOLUME**. Turning it on or off, muting and the volume knob fade it in a few milliseconds. **File sharing**: the card as a network drive for a computer on USB-C (on or off; see [Projects and files](projects-and-files.md#file-sharing)). Under the rows: **DSP**, the audio's processor load, with the dropouts in amber, and **PDC**, how long plug-in delay compensation holds the sound back while a plug-in needs it. |
 | **SAMPLING** | **Recall length** (25 s, 1, 2 or 4 min: how far back Audio Recall reaches; see [Kits and sampling](kits-and-sampling.md#audio-recall-and-resample)), Audio Recall's other settings, when a Free take ends on its own, and the level that counts as silence (**Silence below**) |
 | **MIDI** | MIDI Config (see [MIDI and sync](midi-and-sync.md)) |
-| **ABOUT** | How the MPC is doing: processor load, audio dropouts, card space, plug-in load. **B3** shows the version and what Melodee is built on. |
+| **ABOUT** | How the MPC is doing: processor load, audio dropouts, card space, plug-in load. **B3** shows the version, the site **perfectos.cparfait.ovh**, what Perfect'OS is based on (Melodee by Kerem Kilic, Ellic Studio) and built on, and its licence (AGPL-3.0). |
 
 ![SEQ](../images/screens/settingsseq.png)
 
@@ -35,7 +37,7 @@ and in amber the audio dropouts since Melodee started.
 Settings are the same for every project. A sample rate change stops
 playback for about a second while the audio restarts.
 
-Melodee keeps the settings on the card, in `PerfectOS/settings`. These
+Perfect'OS keeps the settings on the card, in `PerfectOS/settings`. These
 choices made outside Settings are kept there too:
 
 - **Full Level** (**SHIFT** + **Pad 1**), **Count-In** (**SHIFT** + **Pad 4**)
@@ -47,11 +49,12 @@ choices made outside Settings are kept there too:
 - **BEST** (**B2**) on a sample's stems
 - How Chop's **TO PADS** plays the slices: **POLY**, **MONO**, **THRU** or **KIT**
 - The Chop type picked last (**K3** on Chop)
+- The courses you finished on LEARN
 
 ## Basic and Full
 
 On the first Settings page, **K1** (**FEATURES**) switches between **Basic**
-and **Full**. Melodee starts on Full and stays there until Basic is
+and **Full**. Perfect'OS starts on Full and stays there until Basic is
 picked.
 
 **Full** shows every page. **Basic** shows the stock app's pages plus
@@ -72,21 +75,32 @@ These still work in Basic by their own keys: every track type, Step Edit's
 track), the auto sampler, a sample's stems (**SHIFT** + **B3** on
 **TRIM**), stems and MPC export on Song, the buses' effect chains.
 
+## Language
+
+In **SCREEN**, **Language** sets the lessons' language: **English** (the
+default), **Français**, **Deutsch**, **Italiano** or **Español**. The
+lessons' voice and the course titles on LEARN follow it. The rest of the
+screen stays in English. Push the encoder on the row, or turn **K1**, to
+change it.
+
+Perfect'OS asks for it at first start, and **B2** on LEARN changes it too
+(see [Lesson language](basics.md#lesson-language)).
+
 ## Usage log
 
 On the first Settings page, **K2** (**USAGE LOG**) turns the usage log on
 or off. It is off until you turn it on.
 
-With it on, Melodee writes what your hands do to a file in
+With it on, Perfect'OS writes what your hands do to a file in
 `PerfectOS/Usage` on the card: the pages you open, presses and turns that
 did nothing on a page, undo, MENU picks and lesson steps. It writes no
 project, sample, plug-in or file names. A new file starts each time
-Melodee starts. Send the files to the developer to show where Melodee is
+Perfect'OS starts. Send the files to the developer to show where Perfect'OS is
 hard to use. `tools/usage_report.py` in the source lists what they hold.
 
 ## Screensaver
 
-With **Screensaver** set, the Melodee logo bounces around the screen once
+With **Screensaver** set, the Perfect'OS logo bounces around the screen once
 the controls have rested that long. It changes colour at each edge, and the
 screen dims to the second lowest brightness step. It does
 not start while the sequencer plays, a sample take is armed or recording,
@@ -119,6 +133,10 @@ drawn only at whole sizes of its grid, so its edges stay sharp.
 ![Palette cards](../images/screens/settingspalette.png)
 
 ## Screen Mirror
+
+The simplest way, on every firmware: open **http://perfectos.local** in the
+computer's browser. The **Device** tab shows the MPC's screen live at the
+top. Nothing to set on the MPC.
 
 In **SCREEN**, with **Screen mirror** on, a computer connected by USB-C can
 show the MPC's screen. On firmware 1.3.0.12 the MPC is a USB camera. On
@@ -157,7 +175,7 @@ The MPC never unplugs the camera while an app shows it. Turning it off or
 changing the resolution or frame rate then waits, with **IN USE** under the rows, until
 you close the camera in that app. SD card access says **CAMERA IN USE**
 and does not start, and a new sample rate reaches the computer once the
-camera is closed. If Melodee restarts while an app shows the camera, the
+camera is closed. If Perfect'OS restarts while an app shows the camera, the
 picture stops for a moment and then goes on.
 
 ![Screen Mirror in SCREEN](../images/screens/settingsmirror.png)

@@ -40,10 +40,23 @@ show is in [Light show](basics.md#light-show).
 | 5 | Compressor | 13 | Trim Sample |
 | 6 | Half Speed | 14 | Time Correct |
 | 7 | Double Speed | 15 | Warp: Time stretch or Pitch |
-| 8 | Settings (MIDI Config is one page) | 16 | Project |
+| 8 | Settings (MIDI Config is one page) | 16 | Project, on every page |
 
-On the sample browser, **SHIFT** + pad loads the selected file onto the next
-empty pad instead.
+On the sample browser, **SHIFT** + pad 1–15 loads the selected file onto the
+next empty pad instead. **SHIFT** + **Pad 16** opens Project there too, and
+on an empty track's types (where **SHIFT** + **Pad 8**, Settings, also works).
+
+## Perfect'OS additions
+
+| Where | Control | Job |
+| --- | --- | --- |
+| The Menu's **GO** | Pad 10 | **Other OS**: restart on the card's boot menu (see [Other OS](basics.md#other-os)) |
+| The Menu's **GO** | Pad 16 | **LEARN**, the voiced lessons (see [Lessons](basics.md#lessons)) |
+| LEARN | **B2** | The lessons' next language |
+| In a lesson | Encoder turned left | Hear the step again |
+| Exit screen | Encoder to **OTHER OS**, push | Restart on the card's boot menu |
+| AUTO SAMPLE | **SHIFT** + **B3**, or **SHIFT** + encoder push | **TO PADS**: each note on its own pad of a new kit (see [Auto sample onto pads](instrument-and-midi-tracks.md#auto-sample-onto-pads)) |
+| Settings | Encoder push on a two-value row or **Language** | The next value |
 
 ---
 

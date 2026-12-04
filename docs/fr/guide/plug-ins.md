@@ -108,17 +108,18 @@ Tu peux installer un plug-in sans retirer la carte :
 1. Relie le MPC à un ordinateur en USB-C, Perfect'OS allumé.
 2. Ouvre **http://perfectos.local** (ou **http://192.168.155.1**) dans un
    navigateur.
-3. Sur **Device**, dépose le `-mpc-sample.zip` sur **Plug-ins** et clique sur
-   **Install**.
+3. Sur **Appareil** (Device), dépose le `-mpc-sample.zip` sur **Plug-ins**
+   et clique sur **Installer** (Install).
 
 Perfect'OS le décompresse dans `PerfectOS/Plugins` et l'en-tête affiche
 **Plug-in installed**. Un sélecteur de plug-ins ouvert le montre tout de
 suite. Pour en retirer un, clique sur le bouton de suppression de sa ligne,
-sous **Installed**.
+sous **Installés** (Installed).
 
 La même page met Perfect'OS à jour : dépose le zip de la version sur
-**Update**, clique sur **Send**, puis appuie sur **INSTALL** sur le MPC. Ses
-onglets **Quickstart** et **Manual** contiennent ce guide.
+**Mise à jour** (Update), clique sur **Envoyer** (Send), puis appuie sur
+**INSTALL** sur le MPC. Ses onglets **Démarrage** (Quickstart) et **Manuel**
+(Manual) contiennent ce guide.
 
 > **Pour aller plus loin :** une nouvelle version d'un plug-in utilisé par une
 > piste se met en place toute seule. Copie-la par-dessus l'ancien fichier sur
@@ -277,6 +278,27 @@ emplacements à la place (voir
 [L'écran propre d'un plug-in](#lécran-propre-dun-plug-in)).
 
 ![La fiche d'un effet plug-in](../../images/screens/rackpluginsheet.png)
+
+### Les effets HS fournis (HS Effects)
+
+Perfect'OS est livré avec un plug-in d'effets prêt à l'emploi : **HS
+Effects**, les effets de studio de HenrySkillz D.S.B (Drums. Sample. Bass.),
+par Henry Skillz, sous licence MIT. Tu n'as rien à télécharger : au
+démarrage, Perfect'OS copie le fichier `HS Effects.clap` dans
+`PerfectOS/Plugins` sur la carte, s'il n'y est pas encore (ou s'il y est dans
+une autre version).
+
+Ce seul fichier contient plusieurs effets, par exemple **HS Saturator**,
+**HS Channel Strip**, **HS Bus Compressor**, **HS Pump**, **HS Heat**,
+**HS Para EQ**, **HS Crush**, **HS Bass Focus** et **HS Tube Strip**. Charge
+l'un d'eux comme n'importe quel effet plug-in : sur une chaîne d'effets,
+ouvre le sélecteur d'effets, choisis la famille **Plug-ins**, puis l'effet
+HS voulu.
+
+> **Pour aller plus loin :** si tu supprimes `HS Effects.clap` de la carte,
+> Perfect'OS le remet au démarrage suivant. Perfect'OS n'est ni fait ni
+> soutenu par Henry Skillz. La licence des effets est dans
+> `autorun/perfectos/licenses/henryskillz`.
 
 ## L'écran propre d'un plug-in
 

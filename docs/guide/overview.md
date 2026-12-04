@@ -2,10 +2,15 @@
 
 [Contents](../GUIDE.md) · Next: [Coming from the stock MPC Sample](coming-from-the-stock-mpc-sample.md)
 
-Melodee is a groovebox app for the MPC Sample. It runs from the microSD card
+Perfect'OS is a groovebox app for the MPC Sample. It runs from the microSD card
 in place of the stock app. It changes nothing on the MPC itself.
 
-A Melodee **project** has:
+Perfect'OS is a fork of Melodee 0.12, the groovebox app by Kerem Kilic
+(Ellic Studio), under the same licence (AGPL-3.0). Everything Melodee does,
+Perfect'OS does too. See [What Perfect'OS adds](#what-perfectos-adds) for
+the rest.
+
+A Perfect'OS **project** has:
 
 - **16 tracks**, one for each pad. A new project has none: it opens on
   track 1 with the track types (see [Make a new track](tracks.md#make-a-new-track)).
@@ -36,23 +41,59 @@ A Melodee **project** has:
 Around the project:
 
 - **The Menu**: hold the encoder on any page. It lists the page's jobs and
-  the 16 places, and opens the lessons (see [The Menu](basics.md#the-menu)).
-- **Basic and Full**: Melodee starts on Full, which shows every page in this
+  the 16 places, opens the lessons and restarts on another OS (see
+  [The Menu](basics.md#the-menu)).
+- **Basic and Full**: Perfect'OS starts on Full, which shows every page in this
   guide. Basic shows the stock app's pages plus tracks, plug-ins, the mixer
   and Song (see [Basic and Full](settings.md#basic-and-full)).
 - **Plug-ins** go in `PerfectOS/Plugins` on the card. The plug-in picker
   can also load one from any folder on the card (see
   [Plug-ins](plug-ins.md)).
-- **The card**: everything Melodee makes is in the `Melodee` folder, such
+- **The card**: everything Perfect'OS makes is in the `PerfectOS` folder, such
   as projects in `PerfectOS/Projects` and samples in `PerfectOS/Samples`. The
-  only other folder Melodee needs at the card's top is `autorun` (see
+  only other folder Perfect'OS needs at the card's top is `autorun` (see
   [Files on the card](projects-and-files.md#files-on-the-card)).
 - **The web page**: connect the MPC to a computer with USB-C and open
-  **http://perfectos.local** while Melodee runs. Its tabs are **Device**
-  (updates and plug-in zips), **Files** (the card's files), **Quickstart**
-  and **Manual** (this guide).
+  **http://perfectos.local** while Perfect'OS runs. Its tabs are **Device**
+  (the MPC's screen live, updates and plug-in zips), **Files** (the card's
+  files, kits and expansions), **First steps**, **Quickstart** and
+  **Manual** (this guide). The page speaks five languages (see
+  [The web page](projects-and-files.md#the-web-page)).
 - **Updates**: a release zip copied to the card, or sent from the web page,
-  updates Melodee (see [Update Melodee](projects-and-files.md#update-melodee)).
+  updates Perfect'OS (see [Update Perfect'OS](projects-and-files.md#update-perfectos)).
+
+## What Perfect'OS adds
+
+On top of Melodee 0.12, Perfect'OS adds:
+
+- **Five languages for the lessons**: English (the default), Français,
+  Deutsch, Italiano and Español. You pick one at first start (see
+  [Lesson language](basics.md#lesson-language) and
+  [Language](settings.md#language)).
+- **Voiced lessons**: nine courses on **LEARN**, spoken in your language,
+  with the pads the voice names lit (see [Lessons](basics.md#lessons)).
+- **Other OS**: restart the MPC on the card's boot menu, such as
+  SampleBoot, to start another system (see [Other OS](basics.md#other-os)
+  and [Exit](exit-and-troubleshooting.md#exit)).
+- **SHIFT + Pad 16 everywhere**: it opens Project on every page, also in the
+  sample browser and on an empty track (see
+  [The Project page](projects-and-files.md#the-project-page)).
+- **Auto sample onto pads**: sample a plug-in or an instrument with each
+  note on its own pad of a new kit (see
+  [Auto sample onto pads](instrument-and-midi-tracks.md#auto-sample-onto-pads)).
+- **Kit tempo**: loading a kit sets the project's tempo to the kit's (see
+  [Kit tempo](kits-and-sampling.md#kit-tempo)).
+- **SD card access that ends by itself**: eject the card on the computer, or
+  unplug the cable, and the MPC takes it back (see
+  [SD card access](projects-and-files.md#sd-card-access)).
+- **A richer web page**: five languages, the version in the header, the
+  MPC's screen live, whole kit folders, kit zips and MPC expansions sent in
+  one go (see [The web page](projects-and-files.md#the-web-page)).
+- **HS Effects**: HenrySkillz D.S.B's effects, installed on the card for
+  you (see [HS Effects](plug-ins.md#hs-effects)).
+- **Updates under a boot menu**: an update installs where Perfect'OS runs,
+  at the card's top or under a boot menu (see
+  [Updates and boot menus](projects-and-files.md#updates-and-boot-menus)).
 
 ---
 

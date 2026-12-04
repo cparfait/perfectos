@@ -81,9 +81,11 @@ quelques vérifications.
 3. **Facultatif : branche le MPC à un ordinateur en USB-C**, et ouvre
    **http://perfectos.local** dans un navigateur pendant que Perfect'OS
    tourne.
-   Tu dois voir : la page de Perfect'OS, avec ses onglets **Device**,
-   **Files**, **Quickstart** et **Manual**. Tu pourras y lire ce cours à côté
-   de la machine.
+   Tu dois voir : la page de Perfect'OS, avec ses onglets **Appareil**,
+   **Fichiers**, **Premiers pas**, **Démarrage** et **Manuel**, et l'écran du
+   MPC en direct. Tu pourras y lire ce cours à côté de la machine. Les
+   boutons **FR**, **EN**, **DE**, **IT** et **ES**, en haut à droite,
+   changent la langue de la page.
 
 ### Comment le cours fonctionne
 
@@ -97,11 +99,17 @@ quelques vérifications.
   écrits exactement comme sur la machine ou sur l'écran.
 - Un mot nouveau est expliqué une fois, et toujours dans le
   [glossaire](../glossaire.md).
-- Perfect'OS contient aussi des **leçons sur l'appareil**. Elles te guident
-  geste par geste : le bouton à presser clignote, et une voix t'explique
-  ce qui se passe. Tu les ouvres depuis le Menu (maintiens l'encodeur), page
-  **GO** (**B3**), pad 16 **LEARN**, puis « Premier beat » ou « Premiers
-  samples ». Le cours te dira quand les faire.
+- Perfect'OS contient aussi des **leçons sur l'appareil**, une par module
+  de ce cours, de « Bienvenue » à « Faire un morceau ». Elles te guident
+  geste par geste : une voix t'explique ce qui se passe, et les pads dont
+  elle parle s'allument. Tu les ouvres depuis le Menu (maintiens
+  l'encodeur), page **GO** (**B3**), pad 16 **LEARN**. Le cours te dira
+  quand les faire.
+- Au tout premier démarrage, Perfect'OS te demande la langue des leçons :
+  tourne l'encodeur jusqu'à **Français** et enfonce-le. Tu peux la changer
+  plus tard avec **B2** dans la liste **LEARN** (voir
+  [La langue des leçons](../guide/settings.md#la-langue-des-leçons)). Les
+  pages du MPC, elles, restent en anglais.
 
 ### À la fin du cours, tu sauras
 
@@ -135,7 +143,7 @@ quelques vérifications.
 
 ## Petit défi
 
-Retrouve sur ta carte microSD, depuis l'onglet **Files** de
+Retrouve sur ta carte microSD, depuis l'onglet **Fichiers** de
 http://perfectos.local ou en lisant la carte sur un ordinateur, le dossier
 `PerfectOS`. C'est là que Perfect'OS range tout ce qu'il crée : tes projets
 dans `PerfectOS/Projects`, tes samples dans `PerfectOS/Samples`.

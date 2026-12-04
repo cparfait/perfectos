@@ -18,6 +18,11 @@ nothing else changes it. To use sequences, set [Settings](settings.md) >
   project's sequences keep stays in the file and comes back when you turn
   **Sequences** on.
 
+During a lesson, Perfect'OS sets **Sequences** to **On** and **Launch** to
+**Next bar** (see [When a launch starts](#when-a-launch-starts)), so
+everything answers at the next bar. When the lesson ends, both settings go
+back to what you had (see [Lessons](basics.md#lessons)).
+
 The rest of this section is for **Sequences** on.
 
 A sequence keeps one pattern for each track, or keeps the track off.
@@ -249,7 +254,7 @@ A new pattern is **Free**: you do not set its length before you record. The
 - A pattern grows to 128 bars at most. While the song plays, takes do not
   grow.
 
-**Recall** (**SHIFT** + **SEQ RECORD**): Melodee always keeps the notes you
+**Recall** (**SHIFT** + **SEQ RECORD**): Perfect'OS always keeps the notes you
 play, recording or not. Recall puts the last phrase into patterns: every
 track that played goes into the pattern it plays when that one is empty,
 else into its next empty pattern, and those patterns start playing. In a

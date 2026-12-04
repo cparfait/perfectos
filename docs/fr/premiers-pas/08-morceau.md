@@ -138,7 +138,7 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
 
 13. **Relie le MPC à l'ordinateur avec un câble USB-C et ouvre
     http://perfectos.local** dans un navigateur (ou **http://192.168.155.1**).
-    Va dans l'onglet **Files**, puis dans `PerfectOS/Mixdowns`.
+    Va dans l'onglet **Fichiers**, puis dans `PerfectOS/Mixdowns`.
     Tu dois voir : ton fichier WAV. Tu peux l'écouter dans le navigateur et le
     télécharger. Perfect'OS continue de tourner pendant ce temps.
 
@@ -146,8 +146,10 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
     **Pad 16**), appuie sur **B2** (**OPEN**), puis appuie sur l'encodeur sur
     **SD card access**, tout en haut de la liste.
     Tu dois voir : la carte apparaître sur l'ordinateur comme un disque.
-    Copie tes fichiers, **éjecte le disque sur l'ordinateur**, puis appuie
-    sur **B1** (**EJECT**) sur le MPC. Perfect'OS relit la carte.
+    Copie tes fichiers, puis **éjecte le disque sur l'ordinateur**. La
+    carte revient toute seule au MPC et Perfect'OS la relit : tu n'as rien
+    à presser. Débrancher le câble la rend aussi au MPC, mais éjecte
+    toujours d'abord.
 
     ![SD card access](../../images/screens/cardaccess.png)
 
@@ -173,8 +175,11 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
   ta dernière action.
 - **SD card access ne démarre pas.** Tant que l'ordinateur a **SD Card**
   ouvert par le partage de fichiers, il ne démarre pas : éjecte d'abord ce
-  disque sur l'ordinateur. Si le MPC affiche **STILL MOUNTED**, éjecte le
-  disque sur l'ordinateur avant d'appuyer sur **B1**.
+  disque sur l'ordinateur.
+- **La carte ne revient pas au MPC.** L'ordinateur la garde encore : éjecte
+  le disque sur l'ordinateur, ou débranche le câble. Pour la reprendre
+  quand même depuis le MPC, appuie deux fois sur **B1**, puis sur **B3**
+  (**EJECT**).
 - **Le partage de fichiers n'apparaît pas.** Il demande le firmware MPC
   1.3.0.12 ; avec le firmware 1.4, il ne démarre pas. Utilise la page web ou
   SD card access.

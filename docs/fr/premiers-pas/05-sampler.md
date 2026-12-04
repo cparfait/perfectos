@@ -165,7 +165,7 @@ inventer un rythme qui n'existait pas.
 - **Je ne trouve pas mes fichiers.** Vérifie le lecteur avec **B2**
   (**CARD** ou **INTERNAL**). Pour copier des sons depuis un ordinateur sans
   retirer la carte, branche le MPC en USB-C et ouvre
-  **http://perfectos.local**, page **Files**.
+  **http://perfectos.local**, onglet **Fichiers**.
 - **L'enregistrement ne démarre pas.** Le son ne dépasse pas le seuil :
   baisse **K3** sur Record, monte le gain (**SHIFT** + **K3** sur Input
   Config), ou appuie de nouveau sur l'encodeur pour démarrer tout de suite.
@@ -202,7 +202,8 @@ parts égales et remélange-les.
 - [Projets et fichiers](../guide/projects-and-files.md) : où sont rangés tes
   fichiers sur la carte.
 - Sur la machine : Menu (maintiens l'encodeur) → **B3** (**GO**) → pad 16
-  (**LEARN**) → « Premiers samples ». La leçon reprend le chargement, le
-  trim et le chop, puis ouvre la porte aux stems.
+  (**LEARN**) → « Sampler ». La leçon reprend le chargement, le trim,
+  l'enregistrement et le chop, avec la boucle **Lesson Drum Loop** que
+  Perfect'OS copie dans `PerfectOS/Samples`.
 
 [← Précédent](04-construire.md) · [Sommaire](README.md) · [Suivant →](06-stems.md)
