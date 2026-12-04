@@ -71,7 +71,7 @@ void draw(Paint& p, const Snapshot& s) {
     else if (sheet.error[0]) h.left.push_back(chip(Icon::Warn, juce::String::fromUTF8(sheet.error).toUpperCase(), colour::amber)); // why the last run failed
     else h.left.push_back(chip(kind_icon, !a.found.heard ? "AUTO SAMPLE" : a.found.split ? "SPLIT" : a.found.kind == AutoKind::Mono ? "MONO" : drums ? "DRUMS" : "KEYS", colour::ice));
     h.right.push_back(tag_of(s, t));
-    SoftKeys keys {{busy ? "CANCEL" : "BACK", busy ? "" : rows[sheet.row % 3], busy ? "" : "SAMPLE"}, -1, c,
+    SoftKeys keys {{busy ? "CANCEL" : "BACK", busy ? "" : rows[sheet.row % 3], busy ? "" : s.ui.shift ? "TO PADS" : "SAMPLE"}, -1, c, // Shift: onto pads
                    {KeyIcon::Back, KeyIcon::None, KeyIcon::None}};
     if (!busy) {
         keys.dots[1] = 3; keys.dot_at[1] = uint8_t(sheet.row % 3);
@@ -300,10 +300,16 @@ void draw(Paint& p, const Snapshot& s) {
 void soft(Context& c, int key) {
     if (key == 0) c.auto_sheet_cancel();
     if (key == 1) c.auto_sheet_row(1);
-    if (key == 2) c.auto_sheet_go();
+    if (key == 2) { // SAMPLE: a keygroup; with Shift, TO PADS: each note onto a pad of a new kit (shell/auto_sample.cpp)
+        if (!c.ui.auto_sheet.sampling && !c.ui.auto_sheet.checking) c.ui.auto_sheet.to_pads = c.ui.shift;
+        c.auto_sheet_go();
+    }
 }
 
-void push(Context& c) { c.auto_sheet_go(); }
+void push(Context& c) {
+    if (!c.ui.auto_sheet.sampling && !c.ui.auto_sheet.checking) c.ui.auto_sheet.to_pads = c.ui.shift;
+    c.auto_sheet_go();
+}
 void wheel(Context& c, int delta) { if (delta) c.auto_sheet_row(delta > 0 ? 1 : -1); } // the wheel walks the rows too
 
 // The pads play the track to try it; not an instrument outside while it is sampled (it would be in the samples).

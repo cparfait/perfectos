@@ -11,7 +11,9 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <cstdlib>
 #include <filesystem>
+#include <map>
 
 namespace melodee {
 namespace fs = std::filesystem;
@@ -222,8 +224,60 @@ int Context::first_empty_track() const {
     return -1;
 }
 
+namespace {
+// A key as print_engine.cpp names it in a sample's file ("C#3", "A-1"): its note, -1000 when it is not one.
+int key_of_word(const std::string& word) {
+    static const int semis[] {9, 11, 0, 2, 4, 5, 7}; // A B C D E F G
+    if (word.empty() || word[0] < 'A' || word[0] > 'G') return -1000;
+    size_t at = 1;
+    int note = semis[word[0] - 'A'];
+    if (at < word.size() && word[at] == '#') { ++note; ++at; }
+    if (at >= word.size()) return -1000;
+    return note + 12 * std::atoi(word.c_str() + at);
+}
+} // namespace
+
+// Perfect'OS, as DFOS's Auto Sampler: each sampled key onto its own pad of a new kit track, its loudest layer, the
+// lowest key on pad A01 (64 keys at most). The samples stay in Keygroups/<name>/ with the program.
+void Context::autosample_pads(const AutoSampleResult& r) {
+    namespace fs = std::filesystem;
+    const int target = first_empty_track();
+    if (target < 0) { notice("Saved Keygroups/" + r.name + ", no empty track"); return; }
+    // The WAV files beside the program: "<name>-<key>-V<velocity>.wav"; the loudest layer of each key.
+    std::map<int, std::pair<int, fs::path>> keys; // key: (velocity, file)
+    std::error_code e;
+    const std::string lead = r.name + "-";
+    for (const auto& item : fs::directory_iterator(fs::path(r.program).parent_path(), e)) {
+        std::string stem = item.path().stem().string();
+        if (item.path().extension() != ".wav" && item.path().extension() != ".WAV") continue;
+        if (stem.rfind(lead, 0) != 0) continue;
+        const size_t v = stem.rfind("-V");
+        if (v == std::string::npos || v < lead.size()) continue;
+        const int key = key_of_word(stem.substr(lead.size(), v - lead.size()));
+        const int velocity = std::atoi(stem.c_str() + v + 2);
+        if (key == -1000) continue;
+        auto it = keys.find(key);
+        if (it == keys.end() || velocity > it->second.first) keys[key] = {velocity, item.path()};
+    }
+    if (keys.empty()) { notice("Auto sample: no samples"); return; }
+    const unsigned t = unsigned(target);
+    load_sound(t, EngineKind::Sampler, 0); // an empty kit, as NEW TRACK's Empty
+    project.tracks[t].set_name(r.name.c_str());
+    select_track(t);
+    project.tracks[t].last_pad = 0;
+    unsigned placed = 0;
+    for (const auto& [key, take] : keys) {
+        if (placed >= sampler_pads) break;
+        load_file(take.second.string(), take.second.stem().string(), true); // the next empty pad
+        ++placed;
+    }
+    dirty = true;
+    notice("Track " + std::to_string(t + 1) + ": " + std::to_string(placed) + " pads");
+}
+
 // The program on the first empty track, a KEYGROUP track with the plug-in track's patterns, mix and name; one undo.
 void Context::autosample_landed(const AutoSampleResult& r) {
+    if (ui.auto_sheet.to_pads) { autosample_pads(r); return; } // Perfect'OS: SHIFT + B3, TO PADS
     const unsigned from = r.track % track_count;
     const int target = first_empty_track();
     const std::string short_name = r.name; // Keygroups/<name>/

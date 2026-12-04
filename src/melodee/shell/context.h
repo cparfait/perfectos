@@ -481,6 +481,7 @@ public:
     bool autosample_check(unsigned track, const AutoSampleSettings& settings); // the check alone (AutoFindings); false: not started
     void autosample_tick();
     void autosample_landed(const AutoSampleResult& result);
+    void autosample_pads(const AutoSampleResult& result); // Perfect'OS: each key onto a pad of a new kit (SHIFT + B3)
     int first_empty_track() const; // -1: none
     int8_t autosample_track = -1;
     // Flatten (shell/flatten_jobs.cpp, engine/pad_flatten.h): Shift + B1 on the pad EFFECTS page renders the kit pad

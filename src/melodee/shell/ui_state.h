@@ -562,6 +562,7 @@ struct UiState {
         // the key it is about (an input that clips there), -1 none.
         char error[48] {};
         int16_t error_key = -1;
+        bool to_pads = false; // Perfect'OS: SHIFT + B3 (TO PADS): each note onto a pad of a new kit, as DFOS does
     };
     AutoSheet auto_sheet;
     // The STEMS sheet (shell/stems_jobs.cpp): the kit pad whose sample is separated, the sample it held when the

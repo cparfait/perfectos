@@ -183,6 +183,13 @@ frappe.
 
 ![La fiche AUTO SAMPLE](../../images/screens/autosample.png)
 
+> **Sur des pads, comme DFOS :** maintiens **SHIFT** et appuie sur **B3**
+> (**TO PADS**) au lieu de **B3** (**SAMPLE**). L'échantillonnage est le
+> même, mais chaque note enregistrée va sur son propre pad d'un nouveau kit
+> (la note la plus grave sur A01, la couche la plus forte), au lieu d'un
+> keygroup. Pratique pour sampler une boîte à rythmes son par son (une note
+> MIDI par son, **STEP** à 1) ou des one-shots de synthé.
+
 Sous les touches, la fiche indique combien de samples elle va créer, les
 touches, la durée approximative de l'échantillonnage (**TIME**, une fois que
 la vérification a joué le plug-in) et la place maximale prise sur la carte
