@@ -71,6 +71,7 @@ void raise_priority() {
 // a named PCM) and its rate now.
 struct Target { std::string pcm, control; long rate = -1; };
 Target find_target(const std::string& requested, const char* control) {
+    if (requested == "host") return {find_usb_host_pcm(!strcmp(control, "Capture Rate")), {}, -1};
     if (requested != "auto") return {requested, {}, -1};
     Uac2Gadget gadget = find_uac2_gadget();
     return {gadget.pcm, gadget.control, gadget.pcm.empty() ? -1 : uac2_rate(gadget.control, control)};
@@ -120,6 +121,30 @@ Uac2Gadget find_uac2_gadget() {
         std::string id = gadget ? snd_ctl_card_info_get_id(info) : "";
         snd_ctl_close(ctl);
         if (gadget && !id.empty()) return {"hw:CARD=" + id + ",DEV=0", "hw:CARD=" + id};
+    }
+    return {};
+}
+
+std::string find_usb_host_pcm(bool capture) {
+    snd_ctl_card_info_t* info; snd_ctl_card_info_alloca(&info);
+    snd_pcm_info_t* pcm; snd_pcm_info_alloca(&pcm);
+    int card = -1;
+    for (unsigned n = 0; n < 32 && snd_card_next(&card) >= 0 && card >= 0; ++n) {
+        snd_ctl_t* ctl = nullptr;
+        if (snd_ctl_open(&ctl, ("hw:" + std::to_string(card)).c_str(), SND_CTL_NONBLOCK) < 0) continue;
+        std::string found;
+        if (snd_ctl_card_info(ctl, info) >= 0 && !strcmp(snd_ctl_card_info_get_driver(info), "USB-Audio")) {
+            std::string id = snd_ctl_card_info_get_id(info);
+            int device = -1;
+            for (unsigned d = 0; d < 8 && found.empty() && snd_ctl_pcm_next_device(ctl, &device) >= 0 && device >= 0; ++d) {
+                snd_pcm_info_set_device(pcm, unsigned(device));
+                snd_pcm_info_set_subdevice(pcm, 0);
+                snd_pcm_info_set_stream(pcm, capture ? SND_PCM_STREAM_CAPTURE : SND_PCM_STREAM_PLAYBACK);
+                if (snd_ctl_pcm_info(ctl, pcm) >= 0) found = "hw:CARD=" + id + ",DEV=" + std::to_string(device);
+            }
+        }
+        snd_ctl_close(ctl);
+        if (!found.empty()) return found;
     }
     return {};
 }
