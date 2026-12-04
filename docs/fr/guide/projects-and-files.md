@@ -412,6 +412,21 @@ La page montre les 16 pads : clique-les pour écouter chaque son. **Télécharge
 le kit (.zip)** récupère les sons du kit sur l'ordinateur, et chaque stem a son
 lien de téléchargement. Les kits déjà créés sont listés en bas de la page.
 
+**Recadrer un son du kit.** Clique un pad : sa forme d'onde s'ouvre dans la
+piste de batterie, autour du coup. Glisse le trait vert (début) et le trait
+rouge (fin), écoute avec **Écouter la découpe**, puis **Enregistrer** : la MPC
+redécoupe le son dans la piste de batterie et remplace le fichier. Sur la MPC,
+recharge la banque pour entendre le nouveau son.
+
+**Beat-Train.** Chaque kit crée aussi un morceau dans `BeatTrain/Songs/<nom>` :
+sa partition de batterie (4 niveaux) tirée des coups de la piste de batterie, et
+les quatre stems comme son. **Jouer dans Beat-Train** ouvre la page du jeu. Pour
+un kit créé avant, **Créer pour Beat-Train** dans la liste le fabrique.
+
+**Supprimer un kit.** **Supprimer**, dans la liste, montre d'abord tout ce qui
+partira de la carte (les sons du kit, sa banque, ses quatre stems et son morceau
+Beat-Train), puis le supprime si tu confirmes. On ne peut pas l'annuler.
+
 Le MPC ne sépare qu'une chose à la fois : pendant un STEMS sur la machine, la
 page attend qu'il finisse.
 

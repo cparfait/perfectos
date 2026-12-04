@@ -174,6 +174,10 @@ Reply WebApp::handle(const Request& request, const Body& body) {
     if (get && request.path == "/songkit/zip") return song_kit_zip(request);
     if (request.method == "POST" && request.path == "/songkit/start") return song_kit_start(request);
     if (request.method == "POST" && request.path == "/songkit/kit") return song_kit_from_stems(request);
+    if (request.method == "POST" && request.path == "/songkit/recut") return song_kit_recut(request);
+    if (get && request.path == "/songkit/files") return song_kit_files(request, false);
+    if (request.method == "POST" && request.path == "/songkit/beattrain") return song_kit_chart(request);
+    if (request.method == "POST" && request.path == "/songkit/delete") return song_kit_files(request, true);
     if (get && request.path == "/stems/model") return stems_model();
     if (request.method == "POST" && request.path == "/songkit/stop") { song_kit.cancel(); return song_kit_status(); }
     if (request.method == "POST" && request.path == "/update") return upload_update(request, body);
@@ -451,7 +455,60 @@ Reply WebApp::song_kit_status() {
                 + ",\"piece\":" + std::to_string(s.piece) + ",\"pieces\":" + std::to_string(s.pieces)
                 + ",\"seconds_left\":" + std::to_string(s.seconds_left) + ",\"error\":" + json_text(s.error)
                 + ",\"name\":" + json_text(s.name) + ",\"bank\":" + json_text(s.bank) + ",\"bpm\":" + std::to_string(s.bpm)
-                + ",\"kit\":" + json_text(s.kit_folder) + ",\"pads\":" + pads + "],\"stems\":" + stems + "]}"};
+                + ",\"kit\":" + json_text(s.kit_folder) + ",\"beattrain\":" + json_text(s.beattrain)
+                + ",\"pads\":" + pads + "],\"stems\":" + stems + "]}"};
+}
+
+Reply WebApp::song_kit_recut(const Request& request) {
+    Facts f = current();
+    if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
+    const std::string rel = query_of(request, "path");
+    if (rel.rfind("PerfectOS/Samples/Song Kits/", 0) != 0 || fs::path(rel).extension() != ".wav")
+        return fail(403, "Only a Song Kit's sounds are cut here");
+    fs::path target, source;
+    std::string why;
+    if (!card_place(f.card, rel, target, why)) return fail(404, why);
+    if (!card_place(f.card, query_of(request, "source"), source, why)) return fail(404, why);
+    std::error_code error;
+    if (!fs::is_regular_file(target, error) || !fs::is_regular_file(source, error)) return fail(404, "Not found");
+    const long from = std::atol(query_of(request, "from").c_str()), length = std::atol(query_of(request, "length").c_str());
+    if (from < 0 || length <= 0) return fail(400, "No such part");
+    if (auto failed = melodee::SongKit::recut(source.string(), uint32_t(from), uint32_t(length), target.string()); !failed.empty())
+        return fail(500, failed);
+    ::sync();
+    files_changed.store(true);
+    return {200, "application/json; charset=utf-8", "{}"};
+}
+
+Reply WebApp::song_kit_chart(const Request& request) {
+    Facts f = current();
+    if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
+    std::string why;
+    if (!song_kit.start_chart(f.card, query_of(request, "name"), why)) return fail(409, why);
+    return song_kit_status();
+}
+
+Reply WebApp::song_kit_files(const Request& request, bool remove) {
+    Facts f = current();
+    if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
+    const std::string name = query_of(request, "name");
+    const auto files = melodee::SongKit::kit_files(f.card, name);
+    if (remove) {
+        if (song_kit.busy()) return fail(409, "A song is being made into a kit: wait for it");
+        if (files.empty()) return fail(404, "Not found");
+        std::error_code error;
+        for (const auto& file : files) {
+            fs::remove_all(file, error);
+            if (error) return fail(500, "Could not delete it");
+        }
+        ::sync();
+        files_changed.store(true);
+    }
+    const std::string top = (fs::path(f.card) / "").string();
+    std::string out = "{\"files\":[";
+    for (size_t n = 0; n < files.size(); ++n)
+        out += (n ? "," : "") + json_text(files[n].rfind(top, 0) == 0 ? files[n].substr(top.size()) : files[n]);
+    return {200, "application/json; charset=utf-8", out + "]}"};
 }
 
 Reply WebApp::song_kit_zip(const Request& request) {

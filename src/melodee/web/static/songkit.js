@@ -16,7 +16,7 @@ const SK_WORDS = {
     "encore environ": "about", "restantes": "left", "Kit prêt": "Kit ready", "Arrêté.": "Stopped.", "Échec": "Failed",
     "Sur la MPC : navigateur de samples, dossier Banks, banque": "On the MPC: sample browser, Banks folder, bank",
     "La carte est prêtée à l'ordinateur : reprends-la sur la MPC d'abord.": "The card is lent to the computer: take it back on the MPC first.",
-    "Aucun kit pour l'instant.": "No kits yet.", "zip": "zip", "Écouter": "Play", "Télécharger": "Download", "pad vide": "empty pad"},
+    "Aucun kit pour l'instant.": "No kits yet.", "zip": "zip", "Écouter": "Play", "Arrêter": "Stop", "Télécharger": "Download", "pad vide": "empty pad", "Jouer dans Beat-Train": "Play in Beat-Train", "Créer pour Beat-Train": "Make for Beat-Train", "Supprimer": "Delete", "Rien à supprimer.": "Nothing to delete.", "Supprimer définitivement de la carte SD :": "Delete from the SD card for good:", "Cette suppression ne peut pas être annulée.": "This cannot be undone.", "Partition Beat-Train…": "Beat-Train chart…", "Clique un pad pour l'écouter et le recadrer.": "Click a pad to hear it and trim it.", "Écouter la découpe": "Play the cut", "Enregistrer": "Save", "Fermer": "Close", "Pad": "Pad", "Recherche du son dans la piste de batterie…": "Finding the sound in the drum stem…", "Glisse le trait vert (début) et le trait rouge (fin), puis Enregistrer.": "Drag the green line (start) and the red line (end), then Save.", "Son introuvable dans la piste de batterie : seuls le début et la fin du son lui-même se recadrent.": "Sound not found in the drum stem: only the sound's own start and end can be trimmed.", "Enregistré. Sur la MPC, recharge la banque pour entendre le nouveau son.": "Saved. On the MPC, load the bank again to hear the new sound."},
   de: {"Séparer sur": "Trennen auf", "ce PC (rapide)": "diesem PC (schnell)", "la MPC (plus lent, sans le PC)": "der MPC (langsamer, ohne PC)", "Chargement du modèle de séparation (78 Mo, une seule fois)…": "Trennmodell wird geladen (78 MB, nur einmal)…", "Pas de modèle de séparation sur la carte": "Kein Trennmodell auf der Karte", "Préparation de la séparation…": "Trennung wird vorbereitet…", "Séparation sur ce PC": "Trennung auf diesem PC", "Envoi des stems au MPC": "Stems werden an die MPC gesendet", "Choisis un morceau (MP3, WAV, FLAC, Ogg, AIFF, M4A, 10 min au plus) : ce PC le sépare en 4 stems et les envoie à la MPC, qui découpe les coups de batterie en un kit de 16 pads et le sauvegarde comme banque.": "Wähle einen Song (MP3, WAV, FLAC, Ogg, AIFF, M4A, höchstens 10 Min.): dieser PC trennt ihn in 4 Stems und sendet sie an die MPC, die die Drum-Schläge zu einem 16-Pad-Kit schneidet und als Bank speichert.", "Conversion du morceau en WAV…": "Song wird in WAV umgewandelt…", "Ce navigateur ne sait pas lire ce fichier : convertis-le en MP3 ou WAV.": "Dieser Browser kann die Datei nicht lesen: wandle sie in MP3 oder WAV um.", "le MPC ne répond pas (relié en USB, Perfect'OS allumé ?)": "die MPC antwortet nicht (per USB verbunden, Perfect'OS an?)", "Morceau → Kit": "Song → Kit", "Un morceau en stems et en kit de batterie": "Ein Song als Stems und Drum-Kit",
     "Envoie un MP3 (ou WAV, FLAC, Ogg, AIFF, M4A, 10 min au plus) : la MPC le sépare en 4 stems, découpe les coups de batterie en un kit de 16 pads et le sauvegarde comme banque.":
       "Sende eine MP3 (oder WAV, FLAC, Ogg, AIFF, M4A, höchstens 10 Min.): die MPC trennt sie in 4 Stems, schneidet die Drum-Schläge zu einem 16-Pad-Kit und speichert es als Bank.",
@@ -28,7 +28,7 @@ const SK_WORDS = {
     "encore environ": "noch etwa", "restantes": "", "Kit prêt": "Kit fertig", "Arrêté.": "Gestoppt.", "Échec": "Fehlgeschlagen",
     "Sur la MPC : navigateur de samples, dossier Banks, banque": "Auf der MPC: Sample-Browser, Ordner Banks, Bank",
     "La carte est prêtée à l'ordinateur : reprends-la sur la MPC d'abord.": "Die Karte ist am Computer: hole sie zuerst auf der MPC zurück.",
-    "Aucun kit pour l'instant.": "Noch keine Kits.", "zip": "zip", "Écouter": "Anhören", "Télécharger": "Herunterladen", "pad vide": "leeres Pad"},
+    "Aucun kit pour l'instant.": "Noch keine Kits.", "zip": "zip", "Écouter": "Anhören", "Arrêter": "Stopp", "Télécharger": "Herunterladen", "pad vide": "leeres Pad", "Jouer dans Beat-Train": "In Beat-Train spielen", "Créer pour Beat-Train": "Für Beat-Train erstellen", "Supprimer": "Löschen", "Rien à supprimer.": "Nichts zu löschen.", "Supprimer définitivement de la carte SD :": "Endgültig von der SD-Karte löschen:", "Cette suppression ne peut pas être annulée.": "Das lässt sich nicht rückgängig machen.", "Partition Beat-Train…": "Beat-Train-Noten…", "Clique un pad pour l'écouter et le recadrer.": "Klick ein Pad zum Anhören und Zuschneiden.", "Écouter la découpe": "Schnitt anhören", "Enregistrer": "Speichern", "Fermer": "Schließen", "Pad": "Pad", "Recherche du son dans la piste de batterie…": "Suche den Klang in der Drum-Spur…", "Glisse le trait vert (début) et le trait rouge (fin), puis Enregistrer.": "Zieh die grüne Linie (Anfang) und die rote (Ende), dann Speichern.", "Son introuvable dans la piste de batterie : seuls le début et la fin du son lui-même se recadrent.": "Klang nicht in der Drum-Spur gefunden: nur Anfang und Ende des Klangs selbst lassen sich zuschneiden.", "Enregistré. Sur la MPC, recharge la banque pour entendre le nouveau son.": "Gespeichert. Lade die Bank auf dem MPC neu, um den neuen Klang zu hören."},
   it: {"Séparer sur": "Separa su", "ce PC (rapide)": "questo PC (veloce)", "la MPC (plus lent, sans le PC)": "la MPC (più lento, senza PC)", "Chargement du modèle de séparation (78 Mo, une seule fois)…": "Caricamento del modello di separazione (78 MB, una volta sola)…", "Pas de modèle de séparation sur la carte": "Nessun modello di separazione sulla scheda", "Préparation de la séparation…": "Preparazione della separazione…", "Séparation sur ce PC": "Separazione su questo PC", "Envoi des stems au MPC": "Invio degli stem alla MPC", "Choisis un morceau (MP3, WAV, FLAC, Ogg, AIFF, M4A, 10 min au plus) : ce PC le sépare en 4 stems et les envoie à la MPC, qui découpe les coups de batterie en un kit de 16 pads et le sauvegarde comme banque.": "Scegli un brano (MP3, WAV, FLAC, Ogg, AIFF, M4A, massimo 10 min): questo PC lo separa in 4 stem e li invia alla MPC, che taglia i colpi di batteria in un kit da 16 pad e lo salva come banco.", "Conversion du morceau en WAV…": "Conversione del brano in WAV…", "Ce navigateur ne sait pas lire ce fichier : convertis-le en MP3 ou WAV.": "Questo browser non legge il file: convertilo in MP3 o WAV.", "le MPC ne répond pas (relié en USB, Perfect'OS allumé ?)": "la MPC non risponde (collegata via USB, Perfect'OS acceso?)", "Morceau → Kit": "Brano → Kit", "Un morceau en stems et en kit de batterie": "Un brano in stem e kit di batteria",
     "Envoie un MP3 (ou WAV, FLAC, Ogg, AIFF, M4A, 10 min au plus) : la MPC le sépare en 4 stems, découpe les coups de batterie en un kit de 16 pads et le sauvegarde comme banque.":
       "Invia un MP3 (o WAV, FLAC, Ogg, AIFF, M4A, massimo 10 min): la MPC lo separa in 4 stem, taglia i colpi di batteria in un kit da 16 pad e lo salva come banco.",
@@ -40,7 +40,7 @@ const SK_WORDS = {
     "encore environ": "circa", "restantes": "rimanenti", "Kit prêt": "Kit pronto", "Arrêté.": "Fermato.", "Échec": "Errore",
     "Sur la MPC : navigateur de samples, dossier Banks, banque": "Sulla MPC: browser dei sample, cartella Banks, banco",
     "La carte est prêtée à l'ordinateur : reprends-la sur la MPC d'abord.": "La scheda è prestata al computer: riprendila prima sulla MPC.",
-    "Aucun kit pour l'instant.": "Ancora nessun kit.", "zip": "zip", "Écouter": "Ascolta", "Télécharger": "Scarica", "pad vide": "pad vuoto"},
+    "Aucun kit pour l'instant.": "Ancora nessun kit.", "zip": "zip", "Écouter": "Ascolta", "Arrêter": "Stop", "Télécharger": "Scarica", "pad vide": "pad vuoto", "Jouer dans Beat-Train": "Suona in Beat-Train", "Créer pour Beat-Train": "Crea per Beat-Train", "Supprimer": "Elimina", "Rien à supprimer.": "Niente da eliminare.", "Supprimer définitivement de la carte SD :": "Eliminare definitivamente dalla scheda SD:", "Cette suppression ne peut pas être annulée.": "Non si può annullare.", "Partition Beat-Train…": "Spartito Beat-Train…", "Clique un pad pour l'écouter et le recadrer.": "Clicca un pad per ascoltarlo e rifilarlo.", "Écouter la découpe": "Ascolta il taglio", "Enregistrer": "Salva", "Fermer": "Chiudi", "Pad": "Pad", "Recherche du son dans la piste de batterie…": "Cerco il suono nella traccia di batteria…", "Glisse le trait vert (début) et le trait rouge (fin), puis Enregistrer.": "Trascina la linea verde (inizio) e quella rossa (fine), poi Salva.", "Son introuvable dans la piste de batterie : seuls le début et la fin du son lui-même se recadrent.": "Suono non trovato nella traccia di batteria: si rifilano solo inizio e fine del suono stesso.", "Enregistré. Sur la MPC, recharge la banque pour entendre le nouveau son.": "Salvato. Sul MPC ricarica il banco per sentire il nuovo suono."},
   es: {"Séparer sur": "Separar en", "ce PC (rapide)": "este PC (rápido)", "la MPC (plus lent, sans le PC)": "la MPC (más lento, sin el PC)", "Chargement du modèle de séparation (78 Mo, une seule fois)…": "Cargando el modelo de separación (78 MB, solo una vez)…", "Pas de modèle de séparation sur la carte": "No hay modelo de separación en la tarjeta", "Préparation de la séparation…": "Preparando la separación…", "Séparation sur ce PC": "Separando en este PC", "Envoi des stems au MPC": "Enviando los stems a la MPC", "Choisis un morceau (MP3, WAV, FLAC, Ogg, AIFF, M4A, 10 min au plus) : ce PC le sépare en 4 stems et les envoie à la MPC, qui découpe les coups de batterie en un kit de 16 pads et le sauvegarde comme banque.": "Elige una canción (MP3, WAV, FLAC, Ogg, AIFF, M4A, 10 min como máximo): este PC la separa en 4 stems y los envía a la MPC, que corta los golpes de batería en un kit de 16 pads y lo guarda como banco.", "Conversion du morceau en WAV…": "Convirtiendo la canción a WAV…", "Ce navigateur ne sait pas lire ce fichier : convertis-le en MP3 ou WAV.": "Este navegador no puede leer el archivo: conviértelo a MP3 o WAV.", "le MPC ne répond pas (relié en USB, Perfect'OS allumé ?)": "la MPC no responde (conectada por USB, ¿Perfect'OS encendido?)", "Morceau → Kit": "Canción → Kit", "Un morceau en stems et en kit de batterie": "Una canción en stems y kit de batería",
     "Envoie un MP3 (ou WAV, FLAC, Ogg, AIFF, M4A, 10 min au plus) : la MPC le sépare en 4 stems, découpe les coups de batterie en un kit de 16 pads et le sauvegarde comme banque.":
       "Envía un MP3 (o WAV, FLAC, Ogg, AIFF, M4A, 10 min como máximo): la MPC lo separa en 4 stems, corta los golpes de batería en un kit de 16 pads y lo guarda como banco.",
@@ -52,7 +52,7 @@ const SK_WORDS = {
     "encore environ": "unos", "restantes": "restantes", "Kit prêt": "Kit listo", "Arrêté.": "Parado.", "Échec": "Error",
     "Sur la MPC : navigateur de samples, dossier Banks, banque": "En la MPC: navegador de samples, carpeta Banks, banco",
     "La carte est prêtée à l'ordinateur : reprends-la sur la MPC d'abord.": "La tarjeta está prestada al ordenador: recupérala primero en la MPC.",
-    "Aucun kit pour l'instant.": "Aún no hay kits.", "zip": "zip", "Écouter": "Escuchar", "Télécharger": "Descargar", "pad vide": "pad vacío"},
+    "Aucun kit pour l'instant.": "Aún no hay kits.", "zip": "zip", "Écouter": "Escuchar", "Arrêter": "Detener", "Télécharger": "Descargar", "pad vide": "pad vacío", "Jouer dans Beat-Train": "Tocar en Beat-Train", "Créer pour Beat-Train": "Crear para Beat-Train", "Supprimer": "Eliminar", "Rien à supprimer.": "Nada que eliminar.", "Supprimer définitivement de la carte SD :": "Eliminar definitivamente de la tarjeta SD:", "Cette suppression ne peut pas être annulée.": "No se puede deshacer.", "Partition Beat-Train…": "Partitura Beat-Train…", "Clique un pad pour l'écouter et le recadrer.": "Haz clic en un pad para oírlo y recortarlo.", "Écouter la découpe": "Escuchar el corte", "Enregistrer": "Guardar", "Fermer": "Cerrar", "Pad": "Pad", "Recherche du son dans la piste de batterie…": "Buscando el sonido en la pista de batería…", "Glisse le trait vert (début) et le trait rouge (fin), puis Enregistrer.": "Arrastra la línea verde (inicio) y la roja (final), luego Guardar.", "Son introuvable dans la piste de batterie : seuls le début et la fin du son lui-même se recadrent.": "Sonido no encontrado en la pista de batería: solo se recortan el inicio y el final del propio sonido.", "Enregistré. Sur la MPC, recharge la banque pour entendre le nouveau son.": "Guardado. En el MPC, vuelve a cargar el banco para oír el nuevo sonido."},
 };
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -294,7 +294,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     stopping = true; post("/songkit/stop");
   });
-  el("sk-again").addEventListener("click", () => { show("sk-done", false); show("sk-start", true); el("sk-file").value = ""; el("sk-name").value = ""; });
+  el("sk-again").addEventListener("click", () => { stop(); show("sk-done", false); show("sk-start", true); el("sk-file").value = ""; el("sk-name").value = ""; });
 
   // ---- how far it is
   let watching = false;
@@ -312,6 +312,7 @@ window.addEventListener("DOMContentLoaded", () => {
         const left = s.seconds_left ? " · " + T("encore environ") + " " + minutes(s.seconds_left) + (T("restantes") ? " " + T("restantes") : "") : "";
         if (s.phase === "read") el("sk-work-title").textContent = T("Lecture du morceau…");
         else if (s.phase === "stems") el("sk-work-title").textContent = T("Séparation des stems") + (s.pieces > 1 ? " · " + T("morceau") + " " + s.piece + "/" + s.pieces : "");
+        else if (s.phase === "chart") el("sk-work-title").textContent = T("Partition Beat-Train…");
         else el("sk-work-title").textContent = T("Découpe du kit…");
         el("sk-work-word").textContent = s.name + " · " + Math.round(s.fraction * 100) + " %" + left;
       }
@@ -329,14 +330,34 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
     if (s.phase !== "done") { show("sk-start", true); return; }
-    showKit(s.name + (s.bpm ? " · " + s.bpm + " BPM" : ""), s.kit, s.pads, s.stems, s.bank);
+    if (!s.pads || !s.pads.length) { show("sk-start", true); list(); return; } // a Beat-Train song for a kit made before
+    showKit(s.name + (s.bpm ? " · " + s.bpm + " BPM" : ""), s.kit, s.pads, s.stems, s.bank, s.beattrain);
     list();
   }
 
   // ---- a kit: its pads to hear (pad 13 top left, as on the MPC), its stems, its zip
-  let playing = null;
-  const play = path => { if (playing) playing.pause(); playing = new Audio(fileUrl(path)); playing.play().catch(() => {}); };
-  function showKit(title, kit, pads, stems, bank) {
+  // One sound at a time. A stem's button is its stop while it plays (onStop puts the button back: ended, stopped,
+  // or another sound started).
+  let playing = null, onStop = null;
+  const stop = () => {
+    if (playing) { playing.pause(); playing = null; }
+    if (onStop) { const done = onStop; onStop = null; done(); }
+  };
+  const play = (path, stopped) => {
+    stop();
+    const audio = new Audio(fileUrl(path));
+    playing = audio;
+    onStop = stopped || null;
+    audio.addEventListener("ended", () => { if (playing === audio) stop(); });
+    audio.play().catch(() => { if (playing === audio) stop(); });
+  };
+  let shown = "";
+  function showKit(title, kit, pads, stems, bank, beattrain) {
+    stop();
+    stopEditVoice();
+    edit = null;
+    show("sk-edit", false);
+    kitStem = (stems && stems[0]) || "";
     el("sk-done-title").textContent = T("Kit prêt") + " : " + title;
     el("sk-done-word").textContent = bank ? T("Sur la MPC : navigateur de samples, dossier Banks, banque") + " « " + bank + " »." : "";
     const box = el("sk-pads");
@@ -349,7 +370,12 @@ window.addEventListener("DOMContentLoaded", () => {
       b.innerHTML = "<b></b><span></span>";
       b.querySelector("b").textContent = pad + 1;
       b.querySelector("span").textContent = path ? base(path).replace(/^.*? ((OPEN HAT|KICK|SNARE|HAT|CYMBAL|PERC) \d+)$/, "$1") : T("pad vide");
-      if (path) b.addEventListener("click", () => { play(path); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); });
+      if (path) b.addEventListener("click", () => {
+        play(path); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit");
+        box.querySelectorAll(".sk-pad.picked").forEach(p => p.classList.remove("picked"));
+        b.classList.add("picked");
+        openEdit(path, pad + 1);
+      });
       box.appendChild(b);
     }
     const ul = el("sk-stems");
@@ -359,15 +385,151 @@ window.addEventListener("DOMContentLoaded", () => {
       const li = document.createElement("li");
       li.innerHTML = "<span></span> <button type='button' class='quiet'></button> <a></a>";
       li.querySelector("span").textContent = base(path).split(" ").pop();
-      li.querySelector("button").textContent = T("Écouter");
-      li.querySelector("button").addEventListener("click", () => play(path));
+      const listen = li.querySelector("button");
+      listen.textContent = T("Écouter");
+      listen.addEventListener("click", () => {
+        if (listen.classList.contains("on")) { stop(); return; }
+        play(path, () => { listen.classList.remove("on"); listen.textContent = T("Écouter"); });
+        listen.classList.add("on");
+        listen.textContent = T("Arrêter");
+      });
       li.querySelector("a").textContent = T("Télécharger");
       li.querySelector("a").href = fileUrl(path, true);
       ul.appendChild(li);
     }
     el("sk-zip").href = "/songkit/zip?path=" + encodeURIComponent(kit);
+    show("sk-bt-play", !!beattrain);
+    shown = base(kit);
     show("sk-done", true);
   }
+
+  // ---- a kit sound cut again by hand: the drum stem around it (found by matching its samples, as the MPC cut it
+  // from there), a start and an end dragged on its wave, POST /songkit/recut writes it again from the stem (peaks at
+  // -1 dB, faded as the kit's sounds). With no stem, the sound itself (its start can then only move later).
+  let editCtx = null, editVoice = null, edit = null, kitStem = "";
+  const stemCache = {path: "", buf: null};
+  const wave = el("sk-wave"), wg = wave.getContext("2d");
+  const decodeFile = async path => {
+    editCtx = editCtx || new (window.AudioContext || window.webkitAudioContext)({sampleRate: 44100});
+    const r = await fetch(fileUrl(path), {cache: "no-store"});
+    if (!r.ok) throw new Error(String(r.status));
+    return editCtx.decodeAudioData(await r.arrayBuffer());
+  };
+  // Where `shot` starts in `stem` (frames), or -1: the stem's samples there are the shot's times one gain.
+  function locate(shot, stem) {
+    const s = shot.getChannelData(0), d = stem.getChannelData(0), n = s.length;
+    const lo = Math.min(30, n >> 2), hi = Math.max(lo + 1, n - Math.min(900, n >> 2));
+    let p = lo;
+    for (let i = lo; i < hi; ++i) if (Math.abs(s[i]) > Math.abs(s[p])) p = i;
+    if (Math.abs(s[p]) < 1e-3) return -1;
+    const checks = [];
+    for (let k = 0; k < 12; ++k) checks.push(lo + Math.floor((hi - lo) * k / 12));
+    for (let o = 0; o + n <= d.length; ++o) {
+      const v = d[o + p];
+      if (Math.abs(v) < 1e-4 || (v > 0) !== (s[p] > 0)) continue;
+      const g = s[p] / v;
+      let ok = true;
+      for (const i of checks) if (Math.abs(s[i] - g * d[o + i]) > 0.003 + 0.02 * Math.abs(s[i])) { ok = false; break; }
+      if (ok) return o;
+    }
+    return -1;
+  }
+  async function openEdit(path, padNumber) {
+    stopEditVoice();
+    show("sk-edit", true);
+    el("sk-edit-word").textContent = T("Recherche du son dans la piste de batterie…");
+    edit = null;
+    drawWave();
+    try {
+      const shot = await decodeFile(path);
+      let source = path, buf = shot, from = 0;
+      if (kitStem) {
+        if (stemCache.path !== kitStem) { stemCache.buf = await decodeFile(kitStem).catch(() => null); stemCache.path = kitStem; }
+        const at = stemCache.buf ? locate(shot, stemCache.buf) : -1;
+        if (at >= 0) { source = kitStem; buf = stemCache.buf; from = at; }
+      }
+      const to = from + shot.length, pad = Math.round(0.6 * 44100);
+      const view0 = Math.max(0, from - pad), view1 = Math.min(buf.length, Math.max(to + pad, view0 + 2 * 44100));
+      edit = {path, padNumber, source, buf, from, to, view0, view1, drag: null};
+      el("sk-edit-word").textContent = T("Pad") + " " + padNumber + " · " + (source === path
+        ? T("Son introuvable dans la piste de batterie : seuls le début et la fin du son lui-même se recadrent.")
+        : T("Glisse le trait vert (début) et le trait rouge (fin), puis Enregistrer."));
+      drawWave();
+    } catch (e) { el("sk-edit-word").textContent = T("Échec") + " : " + (e.message || e); }
+  }
+  function drawWave() {
+    const dpr = window.devicePixelRatio || 1, w = Math.max(1, Math.round(wave.clientWidth * dpr)), h = Math.max(1, Math.round(wave.clientHeight * dpr));
+    if (wave.width !== w || wave.height !== h) { wave.width = w; wave.height = h; }
+    wg.clearRect(0, 0, w, h);
+    if (!edit) return;
+    const {buf, view0, view1, from, to} = edit, l = buf.getChannelData(0), r = buf.numberOfChannels > 1 ? buf.getChannelData(1) : l;
+    const per = (view1 - view0) / w, mid = h / 2, xOf = f => (f - view0) / per;
+    let top = 1e-6;
+    for (let f = view0; f < view1; f += 4) top = Math.max(top, Math.abs(l[f] + r[f]) / 2);
+    for (let x = 0; x < w; ++x) {
+      let lo = 0, hi = 0;
+      const f0 = Math.floor(view0 + x * per), f1 = Math.min(view1, Math.floor(view0 + (x + 1) * per) + 1);
+      for (let f = f0; f < f1; ++f) { const v = (l[f] + r[f]) / 2; if (v < lo) lo = v; if (v > hi) hi = v; }
+      const inside = view0 + x * per >= from && view0 + x * per < to;
+      wg.fillStyle = inside ? "#BFE3FF" : "#4A4A50";
+      wg.fillRect(x, mid - hi / top * mid * 0.92, 1, Math.max(1, (hi - lo) / top * mid * 0.92));
+    }
+    const line = (f, colour) => { wg.fillStyle = colour; wg.fillRect(Math.round(xOf(f)) - Math.round(dpr), 0, Math.round(2 * dpr), h); };
+    line(from, "#46D9B0");
+    line(to, "#FE5550");
+    wg.fillStyle = "#9A9AA0";
+    wg.font = Math.round(11 * dpr) + "px sans-serif";
+    wg.fillText(Math.round((to - from) / 44.1) + " ms", 6 * dpr, 14 * dpr);
+  }
+  const frameAt = ev => {
+    const box = wave.getBoundingClientRect();
+    return Math.round(edit.view0 + (ev.clientX - box.left) / box.width * (edit.view1 - edit.view0));
+  };
+  wave.addEventListener("pointerdown", ev => {
+    if (!edit) return;
+    const f = frameAt(ev);
+    edit.drag = Math.abs(f - edit.from) <= Math.abs(f - edit.to) ? "from" : "to";
+    if (edit.source === edit.path && edit.drag === "from" && f < 0) return;
+    wave.setPointerCapture(ev.pointerId);
+    moveHandle(f);
+  });
+  wave.addEventListener("pointermove", ev => { if (edit && edit.drag) moveHandle(frameAt(ev)); });
+  wave.addEventListener("pointerup", () => { if (edit) edit.drag = null; });
+  window.addEventListener("resize", drawWave);
+  function moveHandle(f) {
+    f = Math.max(edit.view0, Math.min(edit.view1, f));
+    if (edit.drag === "from") edit.from = Math.min(f, edit.to - 64);
+    else edit.to = Math.max(f, edit.from + 64);
+    drawWave();
+  }
+  function stopEditVoice() { if (editVoice) { try { editVoice.stop(); } catch (e) {} editVoice = null; } }
+  el("sk-edit-play").addEventListener("click", () => {
+    if (!edit) return;
+    stop();
+    stopEditVoice();
+    editCtx.resume();
+    const voice = editCtx.createBufferSource();
+    voice.buffer = edit.buf;
+    voice.connect(editCtx.destination);
+    voice.start(0, edit.from / 44100, (edit.to - edit.from) / 44100);
+    editVoice = voice;
+  });
+  el("sk-edit-close").addEventListener("click", () => { stopEditVoice(); edit = null; show("sk-edit", false);
+    el("sk-pads").querySelectorAll(".sk-pad.picked").forEach(p => p.classList.remove("picked")); });
+  el("sk-edit-save").addEventListener("click", async () => {
+    if (!edit) return;
+    const q = "path=" + encodeURIComponent(edit.path) + "&source=" + encodeURIComponent(edit.source)
+      + "&from=" + Math.max(0, edit.from) + "&length=" + (edit.to - Math.max(0, edit.from));
+    const r = await fetch("/songkit/recut?" + q, {method: "POST", headers: {"X-Melodee": "1"}}).catch(() => null);
+    if (!r || !r.ok) {
+      const why = r ? ((await r.json().catch(() => ({}))).error || r.status) : T("le MPC ne répond pas");
+      el("sk-edit-word").textContent = T("Échec") + " : " + why;
+      return;
+    }
+    el("sk-edit-word").textContent = T("Pad") + " " + edit.padNumber + " · " + T("Enregistré. Sur la MPC, recharge la banque pour entendre le nouveau son.");
+    if (edit.source === edit.path) openEdit(edit.path, edit.padNumber); // the sound itself changed: its new wave
+    else play(edit.path);
+  });
 
   // ---- the kits made before: each folder of Song Kits, its pads read back from its file names
   async function list() {
@@ -376,14 +538,27 @@ window.addEventListener("DOMContentLoaded", () => {
     try { const r = await fetch("/list?path=" + encodeURIComponent(KITS), {cache: "no-store"}); if (r.ok) entries = (await r.json()).entries || []; } catch (e) {}
     ul.textContent = "";
     const kits = entries.filter(e => e.dir);
+    let songs = new Set();
+    try { const r = await fetch("/list?path=" + encodeURIComponent("BeatTrain/Songs"), {cache: "no-store"}); if (r.ok) songs = new Set(((await r.json()).entries || []).filter(e => e.dir).map(e => e.name)); } catch (e) {}
     if (!kits.length) { const li = document.createElement("li"); li.className = "aside"; li.textContent = T("Aucun kit pour l'instant."); ul.appendChild(li); return; }
     for (const k of kits) {
       const li = document.createElement("li");
-      li.innerHTML = "<button type='button' class='quiet'></button> <a></a>";
-      li.querySelector("button").textContent = k.name;
-      li.querySelector("button").addEventListener("click", () => open(k.name));
-      li.querySelector("a").textContent = T("zip");
-      li.querySelector("a").href = "/songkit/zip?path=" + encodeURIComponent(KITS + "/" + k.name);
+      li.innerHTML = "<button type='button' class='quiet sk-open'></button> <a class='sk-zip-link'></a> <span class='sk-bt'></span> <button type='button' class='quiet sk-del'></button>";
+      li.querySelector(".sk-open").textContent = k.name;
+      li.querySelector(".sk-open").addEventListener("click", () => open(k.name));
+      li.querySelector(".sk-zip-link").textContent = T("zip");
+      li.querySelector(".sk-zip-link").href = "/songkit/zip?path=" + encodeURIComponent(KITS + "/" + k.name);
+      const bt = li.querySelector(".sk-bt");
+      if (songs.has(k.name)) {
+        bt.innerHTML = "<a href='/beattrain'></a>";
+        bt.querySelector("a").textContent = T("Jouer dans Beat-Train");
+      } else {
+        bt.innerHTML = "<button type='button' class='quiet'></button>";
+        bt.querySelector("button").textContent = T("Créer pour Beat-Train");
+        bt.querySelector("button").addEventListener("click", () => chart(k.name));
+      }
+      li.querySelector(".sk-del").textContent = T("Supprimer");
+      li.querySelector(".sk-del").addEventListener("click", () => remove(k.name));
       ul.appendChild(li);
     }
   }
@@ -405,6 +580,26 @@ window.addEventListener("DOMContentLoaded", () => {
     showKit(name, folder, pads, stems, "");
   }
   el("sk-reload").addEventListener("click", list);
+
+  // ---- a kit made before into Beat-Train (its chart from its drum stem, POST /songkit/beattrain)
+  async function chart(name) {
+    error("");
+    const r = await fetch("/songkit/beattrain?name=" + encodeURIComponent(name), {method: "POST", headers: {"X-Melodee": "1"}}).catch(() => null);
+    if (!r || !r.ok) { const why = r ? ((await r.json().catch(() => ({}))).error || r.status) : T("le MPC ne répond pas"); alert(T("Échec") + " : " + why); return; }
+    watch();
+  }
+
+  // ---- a kit deleted: its sounds, its bank, its stems and its Beat-Train song, once the list of them is confirmed
+  async function remove(name) {
+    let files = [];
+    try { const r = await fetch("/songkit/files?name=" + encodeURIComponent(name), {cache: "no-store"}); if (r.ok) files = (await r.json()).files || []; } catch (e) {}
+    if (!files.length) { alert(T("Rien à supprimer.")); return; }
+    if (!confirm(T("Supprimer définitivement de la carte SD :") + "\n\n" + files.join("\n") + "\n\n" + T("Cette suppression ne peut pas être annulée."))) return;
+    const r = await fetch("/songkit/delete?name=" + encodeURIComponent(name), {method: "POST", headers: {"X-Melodee": "1"}}).catch(() => null);
+    if (!r || !r.ok) { const why = r ? ((await r.json().catch(() => ({}))).error || r.status) : T("le MPC ne répond pas"); alert(T("Échec") + " : " + why); return; }
+    if (shown === name) { stop(); show("sk-done", false); }
+    list();
+  }
 
   list();
   fetch("/songkit/status", {cache: "no-store"}).then(r => r.json()).then(s => { if (s.busy) watch(); }).catch(() => {});

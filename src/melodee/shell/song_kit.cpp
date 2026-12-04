@@ -27,6 +27,7 @@ namespace fs = std::filesystem;
 constexpr unsigned rate = 44100;
 constexpr unsigned overlap = 2 * rate;          // the pieces' crossfade
 constexpr unsigned most_seconds = 600;          // ten minutes
+constexpr const char* song_kit_charter = "Perfect'OS Song to Kit"; // song.ini's charter: a Beat-Train song made here
 constexpr uint64_t headroom = uint64_t(192) << 20;
 
 // 24-bit stereo PCM WAV written as it comes; its sizes are put in at the end.
@@ -148,6 +149,160 @@ std::vector<Candidate*> pick(std::vector<Candidate>& all, HitKind kind, unsigned
     return chosen;
 }
 
+// The drum stem's hits through the song (find_hits_in, 30 s at a time), sorted, with their kind, and its tempo.
+std::string drum_hits(const std::string& path, const std::atomic<bool>& cancelled, SampleData& drums,
+                      std::vector<Candidate>& hits, unsigned& bpm) {
+    if (auto failed = read_wav(path, drums, most_seconds + 10); !failed.empty()) return "The drum stem could not be read";
+    std::vector<unsigned> tempos;
+    const uint32_t window = 30 * rate;
+    for (uint32_t from = 0; from < drums.frames; from += window) {
+        if (cancelled.load()) return "stopped";
+        const uint32_t to = std::min<uint32_t>(drums.frames, from + window);
+        if (to - from < rate) break;
+        std::vector<float> mono(to - from);
+        for (uint32_t n = from; n < to; ++n) mono[n - from] = drums.left[n] + drums.right[n];
+        std::array<Hit, max_hits> found {};
+        BeatGrid beats;
+        AutoRead autos;
+        const unsigned count = find_hits_in(mono, found, beats, &autos);
+        if (beats.found()) tempos.push_back(beats.tempo);
+        for (unsigned k = 0; k < count; ++k) {
+            Candidate c;
+            c.frame = from + found[k].frame;
+            c.strength = found[k].strength;
+            if (k < autos.sounds.size()) c.sound = autos.sounds[k];
+            hits.push_back(c);
+        }
+    }
+    if (hits.empty()) return "No drum hits found in the song";
+    std::sort(hits.begin(), hits.end(), [](const Candidate& a, const Candidate& b) { return a.frame < b.frame; });
+    for (size_t k = 0; k < hits.size(); ++k) {
+        hits[k].gap = k + 1 < hits.size() ? hits[k + 1].frame - hits[k].frame : drums.frames - hits[k].frame;
+        hits[k].kind = kind_of(hits[k].sound);
+        hits[k].score = float(hits[k].strength) + std::min(1000.0f * hits[k].gap / rate, 250.0f) / 5.0f;
+    }
+    if (!tempos.empty()) {
+        std::nth_element(tempos.begin(), tempos.begin() + tempos.size() / 2, tempos.end());
+        bpm = (tempos[tempos.size() / 2] + 5) / 10;
+    }
+    return {};
+}
+
+// Whether a Beat-Train song folder was made here (its song.ini's charter).
+bool made_here(const std::string& folder) {
+    std::ifstream ini(folder + "/song.ini");
+    std::string line;
+    while (std::getline(ini, line)) if (line.find(song_kit_charter) != std::string::npos) return true;
+    return false;
+}
+
+// Where a kit's Beat-Train song goes: BeatTrain/Songs/<name>, its own again if made here, else "<name> 2" ...
+std::string beattrain_folder(const std::string& card_top, const std::string& name) {
+    const std::string songs = card_top + "/BeatTrain/Songs";
+    std::error_code error;
+    for (unsigned n = 1; n < 100; ++n) {
+        const std::string tried = songs + "/" + name + (n > 1 ? " " + std::to_string(n) : std::string());
+        if (!fs::exists(tried, error) || made_here(tried)) return tried;
+    }
+    return {};
+}
+
+// A Beat-Train song (beattrain.js; the open song.ini + notes.mid drum chart format) from the drum stem's hits: the
+// four stems as its audio (drums.wav the part the player mutes), its chart at four levels. Lanes: kick 0, snare 1
+// (red), hat 2 (yellow), perc 3 (blue), cymbal 4 (green); Expert 96.., Hard 84.., Medium 72.., Easy 60..
+std::string write_beattrain(const std::string& folder, const std::string& name, const std::vector<Candidate>& hits,
+                            unsigned bpm, const std::array<std::string, 4>& stem_paths) {
+    struct Note { uint32_t frame; uint8_t lane; uint8_t strength; };
+    std::vector<Note> notes;
+    for (const auto& h : hits) {
+        static const uint8_t lanes[] = {0, 1, 2, 4, 3}; // HitKind: Kick, Snare, Hat, Cymbal, Perc
+        notes.push_back({h.frame, lanes[int(h.kind)], h.strength});
+        if (h.kind == HitKind::Kick && h.sound.high + 10 >= h.sound.low) notes.push_back({h.frame, 2, h.strength}); // a hat over the kick
+    }
+    if (notes.empty()) return "No drum hits";
+    // The levels: Expert every note; Hard leaves out the weakest hats and percs; Medium kick, snare and hats with a
+    // quarter second between notes; Easy kick and snare, 0.4 s apart.
+    std::vector<uint8_t> soft;
+    for (const auto& n : notes) if (n.lane >= 2) soft.push_back(n.strength);
+    uint8_t soft_line = 0;
+    if (!soft.empty()) { std::nth_element(soft.begin(), soft.begin() + soft.size() / 4, soft.end()); soft_line = soft[soft.size() / 4]; }
+    const unsigned tempo = bpm >= 40 && bpm <= 250 ? bpm : 120;
+    auto tick_of = [&](uint32_t frame) { return uint32_t(std::lround(double(frame) / rate * tempo / 60.0 * 480.0)); };
+    struct Event { uint32_t tick; uint8_t on; uint8_t key; };
+    std::vector<Event> events;
+    for (int level = 0; level < 4; ++level) { // Easy, Medium, Hard, Expert
+        const uint8_t base = uint8_t(60 + 12 * level);
+        const double apart = level == 0 ? 0.4 : level == 1 ? 0.25 : 0;
+        uint32_t last = 0;
+        bool any = false;
+        for (const auto& n : notes) {
+            if (level == 2 && n.lane >= 2 && n.strength < soft_line) continue;
+            if (level == 1 && n.lane >= 3) continue;
+            if (level == 0 && n.lane >= 2) continue;
+            if (apart > 0 && any && n.frame != last && double(n.frame - last) / rate < apart) continue;
+            any = true;
+            last = n.frame;
+            const uint32_t t = tick_of(n.frame);
+            events.push_back({t, 1, uint8_t(base + n.lane)});
+            events.push_back({t + 60, 0, uint8_t(base + n.lane)});
+        }
+    }
+    std::sort(events.begin(), events.end(), [](const Event& a, const Event& b) {
+        return a.tick != b.tick ? a.tick < b.tick : a.on < b.on; });
+    auto var = [](std::string& out, uint32_t v) {
+        char bytes[5]; int n = 0;
+        bytes[n++] = char(v & 0x7F);
+        while (v >>= 7) bytes[n++] = char(0x80 | (v & 0x7F));
+        while (n) out += bytes[--n];
+    };
+    auto track = [](const std::string& data) {
+        std::string out = "MTrk";
+        const uint32_t size = uint32_t(data.size());
+        for (int i = 3; i >= 0; --i) out += char(size >> (8 * i));
+        return out + data;
+    };
+    std::string tempo_track;
+    var(tempo_track, 0);
+    const uint32_t us = 60000000u / tempo;
+    tempo_track += std::string("\xFF\x51\x03", 3) + char(us >> 16) + char(us >> 8) + char(us);
+    var(tempo_track, 0);
+    tempo_track += std::string("\xFF\x2F\x00", 3);
+    std::string drums_track;
+    var(drums_track, 0);
+    drums_track += std::string("\xFF\x03", 2) + char(10) + "PART DRUMS";
+    uint32_t at = 0;
+    for (const auto& e : events) {
+        var(drums_track, e.tick - at);
+        at = e.tick;
+        drums_track += char(e.on ? 0x99 : 0x89);
+        drums_track += char(e.key);
+        drums_track += char(e.on ? 100 : 0);
+    }
+    var(drums_track, 0);
+    drums_track += std::string("\xFF\x2F\x00", 3);
+    std::string midi = std::string("MThd\0\0\0\6\0\1\0\2\x01\xE0", 14) + track(tempo_track) + track(drums_track);
+
+    std::error_code error;
+    fs::create_directories(folder, error);
+    if (error) return "Could not write to the SD card";
+    {
+        std::ofstream out(folder + "/notes.mid", std::ios::binary | std::ios::trunc);
+        out.write(midi.data(), std::streamsize(midi.size()));
+        if (!out) return "Could not write to the SD card";
+    }
+    {
+        std::ofstream ini(folder + "/song.ini", std::ios::trunc);
+        ini << "[song]\nname = " << name << "\nartist = \ncharter = " << song_kit_charter << "\ndelay = 0\n";
+        if (!ini) return "Could not write to the SD card";
+    }
+    static const char* const audio[] = {"drums.wav", "bass.wav", "music.wav", "vocals.wav"};
+    for (unsigned s = 0; s < stem_count; ++s) {
+        fs::copy_file(stem_paths[s], folder + "/" + audio[s], fs::copy_options::overwrite_existing, error);
+        if (error) return "Could not copy the stems";
+    }
+    return {};
+}
+
 // A CRC-32 as zip files keep.
 uint32_t crc32_of(const std::vector<char>& bytes) {
     static uint32_t table[256];
@@ -192,6 +347,20 @@ bool SongKit::start_kit(const std::array<std::string, 4>& stems, const std::stri
     return begin(job);
 }
 
+bool SongKit::start_chart(const std::string& card_top, const std::string& name, std::string& why) {
+    if (running.load()) { why = "A song is being made into a kit"; return false; }
+    if (worker.joinable()) worker.join();
+    const std::string samples = samples_folder(card_top);
+    if (samples.empty() || name.empty() || name.find('/') != std::string::npos || name[0] == '.') { why = "No such kit"; return false; }
+    Job job {{}, card_top, name, false, {}, true};
+    std::error_code error;
+    for (unsigned s = 0; s < stem_count; ++s) {
+        job.given[s] = samples + "/Stems/" + name + " " + stem_name(s) + ".wav";
+        if (!fs::is_regular_file(job.given[s], error)) { why = "The kit's stems are not in Samples/Stems"; return false; }
+    }
+    return begin(job);
+}
+
 bool SongKit::begin(const Job& job) {
     cancelled.store(false);
     finished.store(false);
@@ -231,6 +400,19 @@ void SongKit::run(Job job) {
 std::string SongKit::work(const Job& job) {
     const std::string samples = samples_folder(job.card_top);
     if (samples.empty()) return "No SD card";
+    if (job.chart_only) { // a kit made before: its Beat-Train song alone
+        set([&](SongKitStatus& st) { st.phase = "chart"; st.fraction = 0.1f; st.seconds_left = 15; });
+        SampleData drums;
+        std::vector<Candidate> hits;
+        unsigned bpm = 0;
+        if (auto failed = drum_hits(job.given[0], cancelled, drums, hits, bpm); !failed.empty()) return failed;
+        const std::string song = beattrain_folder(job.card_top, job.name);
+        if (song.empty()) return "No free name in BeatTrain/Songs";
+        set([&](SongKitStatus& st) { st.fraction = 0.6f; st.seconds_left = 5; st.bpm = bpm; });
+        if (auto failed = write_beattrain(song, job.name, hits, bpm, job.given); !failed.empty()) return failed;
+        set([&](SongKitStatus& st) { st.beattrain = relative_to(song, job.card_top); });
+        return {};
+    }
     if (!job.given[0].empty()) { // the stems are there (separated on the computer): the kit alone
         std::error_code error;
         const std::string kits_dir = samples + "/Song Kits", banks_dir = samples + "/Banks";
@@ -400,41 +582,9 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     std::error_code error;
     // ---- the kit, from the drum stem's hits
     SampleData drums;
-    if (auto failed = read_wav(stem_paths[0], drums, most_seconds + 10); !failed.empty()) return "The drum stem could not be read";
     std::vector<Candidate> hits;
-    std::vector<unsigned> tempos;
-    const uint32_t window = 30 * rate;
-    for (uint32_t from = 0; from < drums.frames; from += window) {
-        if (cancelled.load()) return "stopped";
-        const uint32_t to = std::min<uint32_t>(drums.frames, from + window);
-        if (to - from < rate) break;
-        std::vector<float> mono(to - from);
-        for (uint32_t n = from; n < to; ++n) mono[n - from] = drums.left[n] + drums.right[n];
-        std::array<Hit, max_hits> found {};
-        BeatGrid beats;
-        AutoRead autos;
-        const unsigned count = find_hits_in(mono, found, beats, &autos);
-        if (beats.found()) tempos.push_back(beats.tempo);
-        for (unsigned k = 0; k < count; ++k) {
-            Candidate c;
-            c.frame = from + found[k].frame;
-            c.strength = found[k].strength;
-            if (k < autos.sounds.size()) c.sound = autos.sounds[k];
-            hits.push_back(c);
-        }
-    }
-    if (hits.empty()) return "No drum hits found in the song";
-    std::sort(hits.begin(), hits.end(), [](const Candidate& a, const Candidate& b) { return a.frame < b.frame; });
-    for (size_t k = 0; k < hits.size(); ++k) {
-        hits[k].gap = k + 1 < hits.size() ? hits[k + 1].frame - hits[k].frame : drums.frames - hits[k].frame;
-        hits[k].kind = kind_of(hits[k].sound);
-        hits[k].score = float(hits[k].strength) + std::min(1000.0f * hits[k].gap / rate, 250.0f) / 5.0f;
-    }
     unsigned bpm = 0;
-    if (!tempos.empty()) {
-        std::nth_element(tempos.begin(), tempos.begin() + tempos.size() / 2, tempos.end());
-        bpm = (tempos[tempos.size() / 2] + 5) / 10;
-    }
+    if (auto failed = drum_hits(stem_paths[0], cancelled, drums, hits, bpm); !failed.empty()) return failed;
 
     // Pads 1-16 (bank A): what goes where, and the word each is named by.
     struct Slot { HitKind kind; const char* word; Candidate* hit = nullptr; };
@@ -548,6 +698,10 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
         if (!file) return "Could not write the bank";
     }
     set([&](SongKitStatus& s) { s.pads = pads_rel; s.bpm = bpm; s.bank = fs::path(bank_path).stem().string(); });
+    // ---- the Beat-Train song (a kit without it is still a kit)
+    const std::string song = beattrain_folder(job.card_top, name);
+    if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths).empty())
+        set([&](SongKitStatus& s) { s.beattrain = relative_to(song, job.card_top); });
     return {};
 }
 
@@ -593,6 +747,70 @@ std::string SongKit::zip_folder(const std::string& folder, const std::string& zi
     zip.write(central.data(), std::streamsize(central.size()));
     zip.write(end.data(), std::streamsize(end.size()));
     return zip ? std::string() : "Could not write the zip";
+}
+
+std::string SongKit::recut(const std::string& source, uint32_t from, uint32_t length, const std::string& target) {
+    if (length < 64 || length > rate * 10) return "A kit sound is 64 frames to 10 s long";
+    SampleData data;
+    if (auto failed = read_wav(source, data, (from + length) / rate + 2); !failed.empty()) return "The source could not be read";
+    if (from >= data.frames) return "Past the source's end";
+    length = std::min<uint32_t>(length, data.frames - from);
+    if (length < 64) return "Too short";
+    std::vector<float> l(data.left.begin() + from, data.left.begin() + from + length);
+    std::vector<float> r(data.right.begin() + from, data.right.begin() + from + length);
+    float peak = 0;
+    for (uint32_t n = 0; n < length; ++n) peak = std::max({peak, std::fabs(l[n]), std::fabs(r[n])});
+    const float gain = peak > 1e-5f ? 0.891f / peak : 1.0f;
+    const uint32_t fade_in = std::min<uint32_t>(22, length / 4), fade_out = std::min<uint32_t>(rate / 50, length / 3);
+    for (uint32_t n = 0; n < length; ++n) {
+        float w = gain;
+        if (n < fade_in) w *= float(n) / fade_in;
+        if (n >= length - fade_out) w *= float(length - n) / fade_out;
+        l[n] *= w; r[n] *= w;
+    }
+    const std::string temp = (fs::path(target).parent_path() / ".songkit-recut.part").string();
+    WavOut shot;
+    if (!shot.open(temp) || !shot.write(l.data(), r.data(), length) || !shot.close()) return "Could not write to the SD card";
+    std::error_code error;
+    fs::rename(temp, target, error);
+    if (error) { fs::remove(temp, error); return "Could not write to the SD card"; }
+    return {};
+}
+
+std::vector<std::string> SongKit::kit_files(const std::string& card_top, const std::string& name) {
+    std::vector<std::string> found;
+    if (name.empty() || name.find('/') != std::string::npos || name.find("..") != std::string::npos || name[0] == '.') return found;
+    const std::string samples = samples_folder(card_top);
+    std::error_code error;
+    const std::string kit = samples + "/Song Kits/" + name;
+    if (fs::is_directory(kit, error)) found.push_back(kit);
+    // "<name>", then " <n> BPM" and/or " <n>" (a second bank of the same name)
+    auto ours = [&](const std::string& stem) {
+        if (stem.rfind(name, 0) != 0) return false;
+        std::string rest = stem.substr(name.size());
+        auto number = [&](std::string& text) {
+            if (text.size() < 2 || text[0] != ' ' || !std::isdigit(static_cast<unsigned char>(text[1]))) return false;
+            size_t n = 1;
+            while (n < text.size() && std::isdigit(static_cast<unsigned char>(text[n]))) ++n;
+            text = text.substr(n);
+            return true;
+        };
+        if (rest.empty()) return true;
+        std::string tried = rest;
+        if (number(tried) && tried.rfind(" BPM", 0) == 0) rest = tried.substr(4);
+        return rest.empty() || (number(rest) && rest.empty());
+    };
+    for (const auto& entry : fs::directory_iterator(samples + "/Banks", error)) {
+        const auto path = entry.path();
+        if (path.extension() == ".mldb" && entry.is_regular_file(error) && ours(path.stem().string())) found.push_back(path.string());
+    }
+    const std::string song = card_top + "/BeatTrain/Songs/" + name;
+    if (fs::is_directory(song, error) && made_here(song)) found.push_back(song);
+    for (unsigned s = 0; s < stem_count; ++s) {
+        const std::string stem = samples + "/Stems/" + name + " " + stem_name(s) + ".wav";
+        if (fs::is_regular_file(stem, error)) found.push_back(stem);
+    }
+    return found;
 }
 
 } // namespace melodee

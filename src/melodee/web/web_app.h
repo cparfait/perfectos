@@ -111,6 +111,9 @@ private:
     Reply song_kit_status();
     Reply song_kit_zip(const Request& request);
     Reply song_kit_from_stems(const Request& request); // POST /songkit/kit?drums=&bass=&music=&vocals=&name=
+    Reply song_kit_chart(const Request& request);  // POST /songkit/beattrain?name=: a kit made before into Beat-Train
+    Reply song_kit_recut(const Request& request);  // POST /songkit/recut?path=SOUND&source=WAV&from=&length=
+    Reply song_kit_files(const Request& request, bool remove); // GET /songkit/files?name=, POST /songkit/delete?name=
     Reply stems_model();                                // GET /stems/model
     melodee::SongKit song_kit;
     std::atomic<int64_t> pads_asked {-100000000}; // microseconds, as at_us

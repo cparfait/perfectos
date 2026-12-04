@@ -28,12 +28,22 @@
     <header><h2 id="sk-done-title"></h2></header>
     <p class="aside" id="sk-done-word"></p>
     <h3 data-t>Banque A : le kit</h3>
-    <p class="aside" data-t>Clique un pad pour l'écouter.</p>
+    <p class="aside" data-t>Clique un pad pour l'écouter et le recadrer.</p>
     <div class="sk-pads" id="sk-pads"></div>
+    <div class="sk-edit" id="sk-edit" hidden>
+      <p class="aside" id="sk-edit-word"></p>
+      <canvas class="sk-wave" id="sk-wave"></canvas>
+      <div class="sk-actions">
+        <button class="quiet" id="sk-edit-play" type="button" data-t>Écouter la découpe</button>
+        <button id="sk-edit-save" type="button" data-t>Enregistrer</button>
+        <button class="quiet" id="sk-edit-close" type="button" data-t>Fermer</button>
+      </div>
+    </div>
     <h3 data-t>Banque B : les stems</h3>
     <ul class="sk-stems" id="sk-stems"></ul>
     <div class="sk-actions">
       <a class="button" id="sk-zip" href="#" data-t>Télécharger le kit (.zip)</a>
+      <a class="button" id="sk-bt-play" href="/beattrain" hidden data-t>Jouer dans Beat-Train</a>
       <button class="quiet" id="sk-again" type="button" data-t>Un autre morceau</button>
     </div>
   </div>

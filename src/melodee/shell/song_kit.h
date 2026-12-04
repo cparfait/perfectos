@@ -35,6 +35,7 @@ struct SongKitStatus {
     std::string kit_folder;     // card-relative: PerfectOS/Samples/Song Kits/<name>
     std::vector<std::string> pads;            // the one shots, card-relative, pad 1 first ("" an empty pad)
     std::array<std::string, 4> stems;         // card-relative
+    std::string beattrain;      // card-relative: BeatTrain/Songs/<name>, the song to play on the Beat-Train page
 };
 
 class SongKit {
@@ -49,6 +50,8 @@ public:
     // The kit and bank alone, from four stems already on the card (DRUMS, BASS, MUSIC, VOCALS): the page separates
     // the song on the computer (stems-engine.js) and sends them.
     bool start_kit(const std::array<std::string, 4>& stems, const std::string& card_top, const std::string& name, std::string& why);
+    // A Beat-Train song for a kit made before (its four stems in Samples/Stems, by the kit's name).
+    bool start_chart(const std::string& card_top, const std::string& name, std::string& why);
     void cancel() { cancelled.store(true); }
     SongKitStatus status() const;
     bool busy() const { return running.load(); }
@@ -56,9 +59,15 @@ public:
 
     // The WAV files in `folder` stored (not compressed) in a zip at `zip_path`. Empty: written; else why not.
     static std::string zip_folder(const std::string& folder, const std::string& zip_path);
+    // A kit sound cut again by hand (the page's editor): `length` frames of `source` (the drum stem, or the sound
+    // itself) from frame `from`, peaks at -1 dB and faded as the kit's sounds, written over `target`. Empty: done.
+    static std::string recut(const std::string& source, uint32_t from, uint32_t length, const std::string& target);
+    // A kit's files, by its name: its sounds' folder (Samples/Song Kits/<name>), its bank files (Samples/Banks,
+    // "<name>", "<name> 91 BPM", "<name> 91 BPM 2"...) and its four stems (Samples/Stems/<name> DRUMS.wav...).
+    static std::vector<std::string> kit_files(const std::string& card_top, const std::string& name);
 
 private:
-    struct Job { std::string source, card_top, name; bool best = false; std::array<std::string, 4> given; };
+    struct Job { std::string source, card_top, name; bool best = false; std::array<std::string, 4> given; bool chart_only = false; };
     bool begin(const Job& job);
     void run(Job job);
     std::string work(const Job& job);

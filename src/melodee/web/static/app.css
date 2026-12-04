@@ -324,5 +324,11 @@ body.nav-hidden .doc, .doc-layout.no-aside .doc { margin: 0 auto; }
 @keyframes sk-hit { from { background: #FF8A3D; color: #111; } }
 .sk-stems, .sk-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
 .sk-stems span { display: inline-block; min-width: 70px; font-weight: 600; }
+.sk-stems button.on { color: var(--bg); background: var(--coral); }
 @media (max-width: 640px) { .sk-row { grid-template-columns: 1fr; } }
 .sk-row select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surf); color: inherit; font: inherit; }
+.sk-pad.picked { outline: 2px solid var(--ice); outline-offset: 1px; }
+.sk-edit { margin: 14px 0 6px; }
+.sk-wave { display: block; width: 100%; height: 160px; background: var(--quiet); border: 1px solid var(--line); border-radius: 10px; cursor: ew-resize; touch-action: none; }
+.sk-list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sk-list .sk-del { color: var(--rec); }

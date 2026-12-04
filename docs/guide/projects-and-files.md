@@ -350,6 +350,20 @@ The page shows the 16 pads: click them to hear each sound. **Download the kit
 (.zip)** gets the kit's sounds onto the computer, and each stem has its own
 download link. Kits made before are listed at the bottom of the page.
 
+**Trim a kit sound.** Click a pad: its wave opens in the drum stem, around the
+hit. Drag the green line (start) and the red line (end), hear it with **Play the
+cut**, then **Save**: the MPC cuts the sound again from the drum stem and
+replaces the file. On the MPC, load the bank again to hear the new sound.
+
+**Beat-Train.** Each kit also makes a song in `BeatTrain/Songs/<name>`: its drum
+chart (4 levels) from the drum stem's hits, and the four stems as its audio.
+**Play in Beat-Train** opens the game's page. For a kit made before, **Make for
+Beat-Train** in the list makes it.
+
+**Delete a kit.** **Delete**, in the list, first shows everything that will leave
+the card (the kit's sounds, its bank, its four stems and its Beat-Train song),
+then deletes it once you confirm. It cannot be undone.
+
 The MPC separates one thing at a time: while STEMS runs on the machine, the
 page waits for it.
 

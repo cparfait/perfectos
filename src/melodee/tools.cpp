@@ -4185,7 +4185,9 @@ std::optional<int> run_tool(int argc, char** argv) {
         std::string why;
         // --song-kit stems:DRUMS,BASS,MUSIC,VOCALS CARD_TOP NAME: the kit alone from stems already made (the page's way)
         bool started = false;
-        if (!std::strncmp(argv[2], "stems:", 6)) {
+        if (!std::strncmp(argv[2], "chart:", 6)) { // --song-kit chart:NAME CARD_TOP: a kit made before into Beat-Train
+            started = kit.start_chart(argv[3], argv[2] + 6, why);
+        } else if (!std::strncmp(argv[2], "stems:", 6)) {
             std::array<std::string, 4> stems;
             std::string list = argv[2] + 6;
             for (auto& stem : stems) { const auto comma = list.find(','); stem = list.substr(0, comma); list = comma == std::string::npos ? "" : list.substr(comma + 1); }
@@ -4205,6 +4207,7 @@ std::optional<int> run_tool(int argc, char** argv) {
         std::printf("bank %s, %u BPM\n", s.bank.c_str(), s.bpm);
         for (size_t n = 0; n < s.pads.size(); ++n) std::printf("pad %zu: %s\n", n + 1, s.pads[n].c_str());
         for (const auto& stem : s.stems) std::printf("stem: %s\n", stem.c_str());
+        if (!s.beattrain.empty()) std::printf("beattrain: %s\n", s.beattrain.c_str());
         return 0;
     }
     if (argc >= 5 && !std::strcmp(argv[1], "--mpc3-export")) return project_export(false, argv[2], argv[3], argv[4], argc - 5, argv + 5); // IN FOLDER NAME [CHANGE...]
