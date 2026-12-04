@@ -42,6 +42,7 @@ struct Facts {
     uint64_t card_free = 0, card_total = 0; // bytes, as About reads them
     bool file_sharing = false;           // the SMB server serves the card (base drivers/file_share.h): offered by name
     bool card_lent = false;              // Perfect'OS: SD card access has the card on a computer (the pages say so)
+    uint16_t mirror_port = 0;            // Screen Mirror's network stream listens there (base drivers/mirror_stream.h)
 };
 
 class WebApp {
@@ -67,6 +68,7 @@ private:
     Reply handle(const Request& request, const Body& body);
     Reply status();
     Reply plugins();
+    Reply mirror(); // /mirror: on to Screen Mirror's own page at its port, or why there is none
     Reply upload_update(const Request& request, const Body& body);
     Reply upload_plugin(const Request& request, const Body& body);
     Reply delete_plugin(const Request& request); // ?file=<name in Melodee/Plugins>, bundle or folder and all
