@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #include "melodee/melodee_app.h"
+#include "surface/led_colours.h"
 #include "melodee/crash_log.h"
 #include "drivers/card_share.h"
 #include "drivers/direct_monitor.h"
@@ -189,6 +190,9 @@ void MelodeeApp::surface(const SurfaceEvent& event) {
     bool pressed = (event.input.kind == SurfaceInput::Kind::Button && event.input.pressed) ||
                    (event.pad >= 0 && (event.midi.status & 0xf0) == 0x90 && event.midi.value > 0);
     if (pressed && !event.syncing) boot_skip.store(true, std::memory_order_relaxed);
+    if (event.pad >= 0 && pressed && !event.syncing) // Perfect'OS: the page's Beat-Train hears the pads (web_app.h)
+        web.pad_hit(event.pad, event.midi.value, event.timestamp_ns ? int64_t(event.timestamp_ns / 1000)
+            : std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
     if (!event.syncing) touched.store(now_ms(), std::memory_order_relaxed); // any control: the screensaver goes, or waits
     shell.surface(event, now_ms());
 }
@@ -290,6 +294,20 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
         if (shifted) send(uint8_t(SurfaceButton::Shift), false);
     }
     shell.lights(lights, now_ms());
+    // Perfect'OS: Beat-Train on the page (web_app.h): the pads show the game's lanes, the bottom row the kick (orange),
+    // each column above a colour (red, yellow, blue, green), brighter while held; a word on the screen as it starts.
+    const bool beat_train = web.pads_playing();
+    if (beat_train) {
+        static const uint32_t lane_colour[5] = {0xFF8A3D, 0xFF4848, 0xFFC145, 0x4FA3FF, 0x5FD97A};
+        const uint32_t held = session().held.load(std::memory_order_relaxed);
+        for (unsigned pad = 0; pad < surface_pad_lights; ++pad) {
+            const uint32_t c = lane_colour[pad < 4 ? 0 : 1 + pad % 4];
+            lights.pad(pad, led_colour::rgb(((c >> 16) & 255) / 255.0f, ((c >> 8) & 255) / 255.0f, (c & 255) / 255.0f,
+                                            held & (1u << pad) ? 1.0f : 0.4f));
+        }
+    }
+    if (beat_train && !beat_train_shown) shell.context().notice("BEAT-TRAIN: play on perfectos.local");
+    beat_train_shown = beat_train;
 }
 
 std::string MelodeeApp::command(const std::string& action, const std::string& argument, Hardware&) {

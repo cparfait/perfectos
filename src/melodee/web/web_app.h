@@ -4,7 +4,9 @@
 #include "melodee/web/mdns.h"
 #include "melodee/web/web_server.h"
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
+#include <deque>
 #include <cstdint>
 #include <mutex>
 #include <string>
@@ -63,6 +65,14 @@ public:
     // to see why the card is not found (shell/card_access.h). The service thread fills it when a page asks.
     bool storage_wanted() { return storage_asked.exchange(false); }
     void put_storage(std::string json) { std::lock_guard<std::mutex> held(screen_lock); storage_json.swap(json); }
+    // Perfect'OS: the pads for the page's Beat-Train (GET /pads?since=N, beattrain.html). The MIDI thread hands each
+    // pad hit over with the time it came in (CLOCK_MONOTONIC, microseconds); kept only while a page asked within 3 s.
+    void pad_hit(int pad, int velocity, int64_t at_us);
+    // A page plays Beat-Train now (it asked for the pads within 1.5 s): the MPC shows the lanes on its pads.
+    bool pads_playing() const {
+        const int64_t now = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        return now - pads_asked.load(std::memory_order_relaxed) < 1500000;
+    }
 
 private:
     Reply handle(const Request& request, const Body& body);
@@ -90,6 +100,13 @@ private:
     std::string screen_png; // under screen_lock
     std::atomic<bool> storage_asked {false};
     std::string storage_json; // under screen_lock
+    struct PadHit { uint64_t seq; int pad, velocity; int64_t at_us; };
+    Reply pads(const Request& request);
+    std::atomic<int64_t> pads_asked {-100000000}; // microseconds, as at_us
+    std::mutex pads_lock;
+    std::condition_variable pads_came;
+    std::deque<PadHit> pad_hits; // under pads_lock, the last 256
+    uint64_t pad_seq = 0;        // under pads_lock
     bool closing = false; // under `lock`
 };
 

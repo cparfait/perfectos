@@ -1,0 +1,53 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Perfect'OS: Beat-Train on the page. The songs from BeatTrain/Songs on the card, played on the computer; the MPC's
+     pads are the drums (GET /pads). beattrain.js does the rest. -->
+<section class="bt" id="bt">
+  <div class="bt-head">
+    <div>
+      <p class="label">Beat-Train</p>
+      <h1 class="bt-title" data-t>Joue la batterie sur tes pads</h1>
+    </div>
+    <div class="bt-link" id="bt-link" data-state="wait"><span class="led"></span><span id="bt-link-word" data-t>Pads : en attente</span></div>
+  </div>
+
+  <div class="bt-setup" id="bt-setup">
+    <div class="panel bt-songs">
+      <header><h2 data-t>Morceaux</h2><button class="quiet" id="bt-reload" type="button" data-t>Actualiser</button></header>
+      <p class="aside" id="bt-songs-note" data-t>Les morceaux viennent du dossier BeatTrain/Songs de la carte.</p>
+      <ul class="bt-list" id="bt-list"></ul>
+    </div>
+    <div class="panel bt-options">
+      <header><h2 data-t>Réglages</h2></header>
+      <label class="bt-row"><span data-t>Difficulté</span>
+        <select id="bt-diff">
+          <option value="3" data-t>Expert</option><option value="2" data-t>Difficile</option>
+          <option value="1" data-t>Moyen</option><option value="0" data-t>Facile</option>
+        </select></label>
+      <label class="bt-row"><span data-t>Vitesse de défilement</span><input id="bt-speed" type="range" min="0.8" max="3" step="0.1" value="1.6"><output id="bt-speed-v"></output></label>
+      <label class="bt-row"><span data-t>Décalage audio</span><input id="bt-offset" type="range" min="-250" max="250" step="5" value="0"><output id="bt-offset-v"></output></label>
+      <label class="bt-row bt-check"><input id="bt-mute" type="checkbox" checked><span data-t>Couper la batterie du morceau (tu la joues)</span></label>
+      <div class="bt-map">
+        <p class="aside" data-t>Les pads : chaque colonne est une couleur, la rangée du bas est la grosse caisse.</p>
+        <div class="bt-pads" id="bt-pads"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bt-stage" id="bt-stage" hidden>
+    <canvas id="bt-canvas" width="720" height="560"></canvas>
+    <div class="bt-hud">
+      <div><span class="label" data-t>Score</span><b id="bt-score">0</b></div>
+      <div><span class="label" data-t>Série</span><b id="bt-combo">0</b></div>
+      <div><span class="label" data-t>Multiplicateur</span><b id="bt-mult">x1</b></div>
+      <div><span class="label" data-t>Précision</span><b id="bt-acc">–</b></div>
+      <button class="quiet" id="bt-stop" type="button" data-t>Arrêter</button>
+    </div>
+  </div>
+
+  <div class="panel bt-result" id="bt-result" hidden>
+    <h2 id="bt-result-title"></h2>
+    <div class="bt-stats" id="bt-stats"></div>
+    <div class="bt-actions"><button id="bt-again" type="button" data-t>Rejouer</button><button class="quiet" id="bt-back" type="button" data-t>Autre morceau</button></div>
+  </div>
+</section>
+<script src="/beattrain.js" defer></script>

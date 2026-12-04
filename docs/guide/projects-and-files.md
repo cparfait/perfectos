@@ -273,6 +273,44 @@ On **Files**, open the folder the kit goes in (for example
 macOS's hidden files (`._…`, `__MACOSX`) are left out. On the MPC, the kit
 then shows in the sample browser.
 
+## Beat-Train on the web page
+
+The web page's **Beat-Train** tab turns the MPC's pads into a rhythm-game
+drum kit. The song plays on the computer, the notes scroll down the screen,
+and you strike them on the pads in time.
+
+1. Connect the MPC to the computer over USB-C with Perfect'OS running, and
+   open **perfectos.local**, **Beat-Train** tab.
+2. Strike a few pads: the pad map lights up and the light says **Pads:
+   connected**.
+3. Pick a song, then **Play**. Three seconds of countdown, then go.
+
+**The pads:** the bottom row (pads 1 to 4) is the kick, an orange bar across
+the screen. The four columns above are the four colours: red (snare),
+yellow, blue and green, left to right.
+
+**Songs** come from the card's `BeatTrain/Songs` folder, one folder a song,
+in the open `song.ini` + `notes.mid` + `.ogg` files format (Clone Hero's).
+The same songs work in the BeatTrain system of the boot menu. The game reads
+the **PART DRUMS** part of `notes.mid`.
+
+**Settings:**
+
+- **Difficulty**: Expert, Hard, Medium or Easy, when the song has them.
+- **Scroll speed**: faster spreads the notes further apart.
+- **Audio offset**: if your hits always land a little early or late, shift
+  them here, in 5 ms steps.
+- **Mute the song's drums**: `drums.ogg` goes quiet and you play the drums.
+
+Each hit is judged **Perfect** (within 45 ms), **Great** (90 ms) or **Good**
+(150 ms). A note that goes by unstruck is a **Miss** and resets the streak.
+Every 10 notes in a row the multiplier goes up, to x4. Each song's best score
+stays in the browser.
+
+The MPC also plays its pads' sounds during the game: load a drum kit to hear
+yourself. Without the MPC the keyboard plays too: Space for the kick, D F J K
+for the colours.
+
 ## Update Perfect'OS
 
 1. Download the new release zip (`PerfectOS-MPC-Sample-<version>.zip`).

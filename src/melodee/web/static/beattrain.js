@@ -1,0 +1,389 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Perfect'OS: Beat-Train on the page (beattrain.html). A drum chart in the open song.ini + notes.mid format (as Clone
+// Hero's) from BeatTrain/Songs on the card, its audio played by this computer, and the MPC's pads as the drums: GET
+// /pads hands over each hit with the MPC's own time (web_app.cpp), so a hit is judged where it was struck, not when
+// its reply came. The lanes: the bottom row of pads is the kick, each column above it a colour (red, yellow, blue,
+// green), as the chart's five drum notes. A keyboard plays too: Space the kick, D F J K the colours.
+"use strict";
+
+const BT_WORDS = {
+  en: {"Joue la batterie sur tes pads": "Play the drums on your pads", "Pads : en attente": "Pads: waiting", "Pads : connectés": "Pads: connected",
+    "Pads : tape un pad pour tester": "Pads: hit a pad to test", "Pads : MPC introuvable": "Pads: MPC not found", "Morceaux": "Songs", "Actualiser": "Refresh",
+    "Les morceaux viennent du dossier BeatTrain/Songs de la carte.": "The songs come from the BeatTrain/Songs folder on the card.",
+    "Réglages": "Settings", "Difficulté": "Difficulty", "Expert": "Expert", "Difficile": "Hard", "Moyen": "Medium", "Facile": "Easy",
+    "Vitesse de défilement": "Scroll speed", "Décalage audio": "Audio offset", "Couper la batterie du morceau (tu la joues)": "Mute the song's drums (you play them)",
+    "Les pads : chaque colonne est une couleur, la rangée du bas est la grosse caisse.": "The pads: each column is a colour, the bottom row is the kick.",
+    "Score": "Score", "Série": "Streak", "Multiplicateur": "Multiplier", "Précision": "Accuracy", "Arrêter": "Stop", "Rejouer": "Play again",
+    "Autre morceau": "Another song", "Jouer": "Play", "Chargement…": "Loading…", "Aucun morceau dans BeatTrain/Songs.": "No song in BeatTrain/Songs.",
+    "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "No SD card in the MPC, or the card is lent to the computer.",
+    "Pas de partition de batterie à ce niveau.": "No drum part at this level.", "Pas de notes.mid dans ce dossier.": "No notes.mid in this folder.",
+    "Pas de son lisible dans ce dossier.": "No playable audio in this folder.", "Meilleur score": "Best score", "Parfait": "Perfect", "Bien": "Great",
+    "Juste": "Good", "Raté": "Miss", "Série max": "Best streak", "Fin du morceau": "End of the song", "Arrêté": "Stopped", "Grosse caisse": "Kick"},
+  de: {"Joue la batterie sur tes pads": "Spiel Schlagzeug auf deinen Pads", "Pads : en attente": "Pads: warten", "Pads : connectés": "Pads: verbunden",
+    "Pads : tape un pad pour tester": "Pads: schlag ein Pad zum Testen", "Pads : MPC introuvable": "Pads: MPC nicht gefunden", "Morceaux": "Songs", "Actualiser": "Aktualisieren",
+    "Les morceaux viennent du dossier BeatTrain/Songs de la carte.": "Die Songs kommen aus dem Ordner BeatTrain/Songs der Karte.",
+    "Réglages": "Einstellungen", "Difficulté": "Schwierigkeit", "Expert": "Experte", "Difficile": "Schwer", "Moyen": "Mittel", "Facile": "Leicht",
+    "Vitesse de défilement": "Scrolltempo", "Décalage audio": "Audioversatz", "Couper la batterie du morceau (tu la joues)": "Schlagzeug des Songs stumm (du spielst es)",
+    "Les pads : chaque colonne est une couleur, la rangée du bas est la grosse caisse.": "Die Pads: jede Spalte eine Farbe, die untere Reihe die Bassdrum.",
+    "Score": "Punkte", "Série": "Serie", "Multiplicateur": "Multiplikator", "Précision": "Genauigkeit", "Arrêter": "Stopp", "Rejouer": "Nochmal",
+    "Autre morceau": "Anderer Song", "Jouer": "Spielen", "Chargement…": "Laden…", "Aucun morceau dans BeatTrain/Songs.": "Kein Song in BeatTrain/Songs.",
+    "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "Keine SD-Karte im MPC, oder sie ist an den Computer verliehen.",
+    "Pas de partition de batterie à ce niveau.": "Keine Schlagzeugspur in dieser Stufe.", "Pas de notes.mid dans ce dossier.": "Keine notes.mid in diesem Ordner.",
+    "Pas de son lisible dans ce dossier.": "Kein abspielbares Audio in diesem Ordner.", "Meilleur score": "Bestwert", "Parfait": "Perfekt", "Bien": "Gut",
+    "Juste": "Knapp", "Raté": "Daneben", "Série max": "Beste Serie", "Fin du morceau": "Songende", "Arrêté": "Gestoppt", "Grosse caisse": "Bassdrum"},
+  it: {"Joue la batterie sur tes pads": "Suona la batteria sui pad", "Pads : en attente": "Pad: in attesa", "Pads : connectés": "Pad: collegati",
+    "Pads : tape un pad pour tester": "Pad: colpisci un pad per provare", "Pads : MPC introuvable": "Pad: MPC non trovato", "Morceaux": "Brani", "Actualiser": "Aggiorna",
+    "Les morceaux viennent du dossier BeatTrain/Songs de la carte.": "I brani vengono dalla cartella BeatTrain/Songs della scheda.",
+    "Réglages": "Impostazioni", "Difficulté": "Difficoltà", "Expert": "Esperto", "Difficile": "Difficile", "Moyen": "Medio", "Facile": "Facile",
+    "Vitesse de défilement": "Velocità di scorrimento", "Décalage audio": "Ritardo audio", "Couper la batterie du morceau (tu la joues)": "Togli la batteria del brano (la suoni tu)",
+    "Les pads : chaque colonne est une couleur, la rangée du bas est la grosse caisse.": "I pad: ogni colonna è un colore, la fila in basso è la cassa.",
+    "Score": "Punti", "Série": "Serie", "Multiplicateur": "Moltiplicatore", "Précision": "Precisione", "Arrêter": "Ferma", "Rejouer": "Rigioca",
+    "Autre morceau": "Altro brano", "Jouer": "Gioca", "Chargement…": "Caricamento…", "Aucun morceau dans BeatTrain/Songs.": "Nessun brano in BeatTrain/Songs.",
+    "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "Nessuna scheda SD nell'MPC, oppure è prestata al computer.",
+    "Pas de partition de batterie à ce niveau.": "Nessuna parte di batteria a questo livello.", "Pas de notes.mid dans ce dossier.": "Nessun notes.mid in questa cartella.",
+    "Pas de son lisible dans ce dossier.": "Nessun audio riproducibile in questa cartella.", "Meilleur score": "Record", "Parfait": "Perfetto", "Bien": "Ottimo",
+    "Juste": "Buono", "Raté": "Mancato", "Série max": "Serie migliore", "Fin du morceau": "Fine del brano", "Arrêté": "Fermato", "Grosse caisse": "Cassa"},
+  es: {"Joue la batterie sur tes pads": "Toca la batería en tus pads", "Pads : en attente": "Pads: esperando", "Pads : connectés": "Pads: conectados",
+    "Pads : tape un pad pour tester": "Pads: toca un pad para probar", "Pads : MPC introuvable": "Pads: MPC no encontrado", "Morceaux": "Canciones", "Actualiser": "Actualizar",
+    "Les morceaux viennent du dossier BeatTrain/Songs de la carte.": "Las canciones vienen de la carpeta BeatTrain/Songs de la tarjeta.",
+    "Réglages": "Ajustes", "Difficulté": "Dificultad", "Expert": "Experto", "Difficile": "Difícil", "Moyen": "Medio", "Facile": "Fácil",
+    "Vitesse de défilement": "Velocidad", "Décalage audio": "Desfase de audio", "Couper la batterie du morceau (tu la joues)": "Silenciar la batería de la canción (la tocas tú)",
+    "Les pads : chaque colonne est une couleur, la rangée du bas est la grosse caisse.": "Los pads: cada columna es un color, la fila de abajo es el bombo.",
+    "Score": "Puntos", "Série": "Racha", "Multiplicateur": "Multiplicador", "Précision": "Precisión", "Arrêter": "Parar", "Rejouer": "Otra vez",
+    "Autre morceau": "Otra canción", "Jouer": "Jugar", "Chargement…": "Cargando…", "Aucun morceau dans BeatTrain/Songs.": "No hay canciones en BeatTrain/Songs.",
+    "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "No hay tarjeta SD en el MPC, o está prestada al ordenador.",
+    "Pas de partition de batterie à ce niveau.": "No hay parte de batería en este nivel.", "Pas de notes.mid dans ce dossier.": "No hay notes.mid en esta carpeta.",
+    "Pas de son lisible dans ce dossier.": "No hay audio reproducible en esta carpeta.", "Meilleur score": "Mejor puntuación", "Parfait": "Perfecto", "Bien": "Genial",
+    "Juste": "Bien", "Raté": "Fallo", "Série max": "Mejor racha", "Fin du morceau": "Fin de la canción", "Arrêté": "Parado", "Grosse caisse": "Bombo"},
+};
+
+window.addEventListener("DOMContentLoaded", () => {
+  const lang = document.documentElement.lang || "fr";
+  const T = s => (BT_WORDS[lang] && s in BT_WORDS[lang]) ? BT_WORDS[lang][s] : s;
+  const el = id => document.getElementById(id);
+  document.querySelectorAll("#bt [data-t]").forEach(n => { n.textContent = T(n.textContent.trim()); });
+
+  const SONGS = "BeatTrain/Songs";
+  const LANES = [ // 0 the kick, then the colours left to right, as the pads' columns
+    {name: "Grosse caisse", colour: "#FF8A3D", key: " "},
+    {name: "Rouge", colour: "#FF4848", key: "d"},
+    {name: "Jaune", colour: "#FFC145", key: "f"},
+    {name: "Bleu", colour: "#4FA3FF", key: "j"},
+    {name: "Vert", colour: "#5FD97A", key: "k"},
+  ];
+  const laneOfPad = pad => pad < 4 ? 0 : 1 + (pad % 4); // pad 0 is pad 1, bottom left
+  const WINDOWS = [[0.045, "Parfait", 300], [0.090, "Bien", 200], [0.150, "Juste", 100]]; // seconds either side
+  const MISS = 0.150;
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem("bt." + k); localStorage.setItem("bt." + k, v); } catch (e) {} return null; };
+
+  // ---- settings
+  const diff = el("bt-diff"), speed = el("bt-speed"), offset = el("bt-offset"), mute = el("bt-mute");
+  for (const [input, key] of [[diff, "diff"], [speed, "speed"], [offset, "offset"]]) { const v = store(key); if (v !== null) input.value = v; }
+  if (store("mute") !== null) mute.checked = store("mute") === "1";
+  const shown = () => { el("bt-speed-v").textContent = (+speed.value).toFixed(1) + "x"; el("bt-offset-v").textContent = (+offset.value > 0 ? "+" : "") + offset.value + " ms"; };
+  for (const [input, key] of [[diff, "diff"], [speed, "speed"], [offset, "offset"]]) input.addEventListener("input", () => { store(key, input.value); shown(); });
+  mute.addEventListener("change", () => { store("mute", mute.checked ? "1" : "0"); if (game) game.setMute(mute.checked); });
+  shown();
+
+  // ---- the pads diagram: lights when a pad is struck, so the pads can be tried before a song
+  const padsBox = el("bt-pads");
+  const padCells = [];
+  for (let row = 3; row >= 0; --row) for (let col = 0; col < 4; ++col) {
+    const pad = row * 4 + col, lane = LANES[laneOfPad(pad)];
+    const cell = document.createElement("span");
+    cell.className = "bt-pad";
+    cell.style.setProperty("--c", lane.colour);
+    cell.textContent = pad + 1;
+    padsBox.appendChild(cell);
+    padCells[pad] = cell;
+  }
+  const flash = pad => { const c = padCells[pad]; if (!c) return; c.classList.remove("hit"); void c.offsetWidth; c.classList.add("hit"); };
+
+  // ---- the MPC's clock: offset (µs) from the reply with the shortest round trip in the last minute
+  let clockSamples = [], clockOffset = null; // mpc_us - page_us
+  const noteClock = (mpcNow, sent, came) => {
+    const rtt = came - sent, at = performance.now();
+    clockSamples.push({rtt, off: mpcNow - (sent + came) / 2 * 1000, at});
+    clockSamples = clockSamples.filter(s => at - s.at < 60000);
+    clockOffset = clockSamples.reduce((a, b) => (b.rtt < a.rtt ? b : a)).off;
+  };
+  const pageMsOf = mpcUs => (mpcUs - clockOffset) / 1000;
+
+  // ---- the pads, polled from the MPC (GET /pads waits up to 150 ms for a hit)
+  let since = 0, polling = true, firstPoll = true, padSeen = false;
+  const linkState = (state, word) => { el("bt-link").dataset.state = state; el("bt-link-word").textContent = T(word); };
+  async function poll() {
+    while (polling) {
+      const sent = performance.now();
+      let data = null;
+      try {
+        const r = await fetch("/pads?since=" + since, {cache: "no-store"});
+        if (r.ok) data = await r.json();
+      } catch (e) {}
+      const came = performance.now();
+      if (!data) { linkState("off", "Pads : MPC introuvable"); await new Promise(f => setTimeout(f, 1000)); continue; }
+      if (!padSeen) linkState("wait", "Pads : tape un pad pour tester");
+      noteClock(data.now, sent, came);
+      if (firstPoll) { firstPoll = false; since = data.next; continue; } // hits from before the page opened are old
+      since = data.next;
+      if (data.hits.length && !padSeen) { padSeen = true; linkState("on", "Pads : connectés"); }
+      for (const [pad, velocity, at] of data.hits) { flash(pad); if (game) game.hit(laneOfPad(pad), pageMsOf(at), velocity); }
+    }
+  }
+  window.perfectosBusy = true; // app.js asks no /status meanwhile: the MPC answers one request at a time
+  poll();
+
+  // ---- the keyboard
+  document.addEventListener("keydown", e => {
+    if (e.repeat || e.target.closest("input, select, textarea")) return;
+    const lane = LANES.findIndex(l => l.key === e.key.toLowerCase());
+    if (lane < 0 || !game) return;
+    e.preventDefault();
+    game.hit(lane, performance.now(), 100);
+  });
+
+  // ---- the card
+  const list = async path => { const r = await fetch("/list?path=" + encodeURIComponent(path), {cache: "no-store"}); if (!r.ok) throw new Error(r.status); return (await r.json()).entries; };
+  const file = path => "/file?path=" + encodeURIComponent(path);
+  const parseIni = text => { const o = {}; for (const line of text.split(/\r?\n/)) { const m = line.match(/^\s*([^=;#\[]+?)\s*=\s*(.*?)\s*$/); if (m) o[m[1].toLowerCase()] = m[2]; } return o; };
+
+  async function loadSongs() {
+    const ul = el("bt-list");
+    ul.innerHTML = "";
+    const note = el("bt-songs-note");
+    note.textContent = T("Chargement…");
+    let folders;
+    try { folders = (await list(SONGS)).filter(e => e.dir); }
+    catch (e) { note.textContent = T(String(e.message) === "409" ? "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur." : "Aucun morceau dans BeatTrain/Songs."); return; }
+    note.textContent = folders.length ? T("Les morceaux viennent du dossier BeatTrain/Songs de la carte.") : T("Aucun morceau dans BeatTrain/Songs.");
+    for (const f of folders) {
+      const path = SONGS + "/" + f.name;
+      const li = document.createElement("li");
+      li.innerHTML = '<div class="bt-song"><b></b><span class="aside"></span></div><button type="button"></button>';
+      li.querySelector("b").textContent = f.name;
+      li.querySelector("button").textContent = T("Jouer");
+      ul.appendChild(li);
+      let ini = {};
+      try { const r = await fetch(file(path + "/song.ini"), {cache: "no-store"}); if (r.ok) ini = parseIni(await r.text()); } catch (e) {}
+      if (ini.name) li.querySelector("b").textContent = ini.name + (ini.artist ? " · " + ini.artist : "");
+      const best = store("best." + path);
+      li.querySelector(".aside").textContent = best ? T("Meilleur score") + " " + (+best).toLocaleString() : (ini.charter || "");
+      li.querySelector("button").addEventListener("click", () => start(path, ini, li.querySelector("b").textContent));
+    }
+  }
+  el("bt-reload").addEventListener("click", loadSongs);
+
+  // ---- a Standard MIDI File: its drum notes (track PART DRUMS) in seconds, the tempo map applied
+  function readMidi(buf) {
+    const d = new DataView(buf);
+    let at = 0;
+    const str = n => { let s = ""; for (let i = 0; i < n; ++i) s += String.fromCharCode(d.getUint8(at + i)); at += n; return s; };
+    const u32 = () => { const v = d.getUint32(at); at += 4; return v; };
+    const u16 = () => { const v = d.getUint16(at); at += 2; return v; };
+    const vlq = () => { let v = 0, b; do { b = d.getUint8(at++); v = (v << 7) | (b & 0x7f); } while (b & 0x80); return v; };
+    if (str(4) !== "MThd") throw new Error("not a MIDI file");
+    const headLen = u32(); u16(); const count = u16(); const division = u16(); at += headLen - 6;
+    if (division & 0x8000) throw new Error("SMPTE time");
+    const tempos = [{tick: 0, us: 500000}], tracks = [];
+    for (let t = 0; t < count && at < d.byteLength; ++t) {
+      if (str(4) !== "MTrk") break;
+      const end = u32() + at;
+      let tick = 0, running = 0, name = "";
+      const notes = [];
+      while (at < end) {
+        tick += vlq();
+        let status = d.getUint8(at);
+        if (status & 0x80) ++at; else status = running;
+        if (status === 0xff) {
+          const type = d.getUint8(at++), len = vlq();
+          if (type === 0x03) name = str(len);
+          else { if (type === 0x51 && len === 3) tempos.push({tick, us: (d.getUint8(at) << 16) | (d.getUint8(at + 1) << 8) | d.getUint8(at + 2)}); at += len; }
+        } else if (status === 0xf0 || status === 0xf7) { at += vlq(); }
+        else {
+          running = status;
+          const kind = status & 0xf0, a = d.getUint8(at++), b = (kind === 0xc0 || kind === 0xd0) ? 0 : d.getUint8(at++);
+          if (kind === 0x90 && b > 0) notes.push({tick, key: a, velocity: b});
+        }
+      }
+      at = end;
+      tracks.push({name, notes});
+    }
+    tempos.sort((a, b) => a.tick - b.tick);
+    const seconds = tick => { // the tempo map, segment by segment
+      let s = 0;
+      for (let i = 0; i < tempos.length; ++i) {
+        const from = tempos[i].tick, to = i + 1 < tempos.length ? Math.min(tempos[i + 1].tick, tick) : tick;
+        if (from >= tick) break;
+        if (to > from) s += (to - from) / division * tempos[i].us / 1e6; // a tempo at the same tick as the next: none
+      }
+      return s;
+    };
+    return {tracks, seconds};
+  }
+  // The five drum notes of a difficulty: Expert 96..100 (95 the second kick), Hard 84.., Medium 72.., Easy 60..
+  function drumChart(midi, level) {
+    const track = midi.tracks.find(t => /PART DRUMS/i.test(t.name)) || midi.tracks.find(t => t.notes.some(n => n.key >= 60 && n.key <= 100));
+    if (!track) return [];
+    const base = [60, 72, 84, 96][level];
+    const out = [];
+    for (const n of track.notes) {
+      let lane = n.key - base;
+      if (level === 3 && n.key === 95) lane = 0;
+      if (lane >= 0 && lane <= 4) out.push({t: midi.seconds(n.tick), lane, judged: false});
+    }
+    return out.sort((a, b) => a.t - b.t);
+  }
+
+  // ---- a game
+  let game = null, audio = null;
+  const canvas = el("bt-canvas"), g = canvas.getContext("2d");
+
+  async function start(path, ini, title) {
+    const entries = await list(path);
+    const mid = entries.find(e => /^notes\.midi?$/i.test(e.name));
+    if (!mid) { alert(T("Pas de notes.mid dans ce dossier.")); return; }
+    const sounds = entries.filter(e => !e.dir && /\.(ogg|opus|mp3|wav)$/i.test(e.name) && !/^preview\./i.test(e.name));
+    if (!sounds.length) { alert(T("Pas de son lisible dans ce dossier.")); return; }
+    el("bt-list").querySelectorAll("button").forEach(b => { b.disabled = true; });
+    try {
+      const midi = readMidi(await (await fetch(file(path + "/" + mid.name))).arrayBuffer());
+      const notes = drumChart(midi, +diff.value);
+      if (!notes.length) { alert(T("Pas de partition de batterie à ce niveau.")); return; }
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)({latencyHint: "interactive"});
+      await audio.resume();
+      const tracks = [];
+      for (const s of sounds) {
+        const buf = await audio.decodeAudioData(await (await fetch(file(path + "/" + s.name))).arrayBuffer());
+        tracks.push({buf, drums: /^drums/i.test(s.name)});
+      }
+      game = window.btGame = new Game(path, title, notes, tracks, (+ini.delay || 0) / 1000);
+    } catch (e) { alert(String(e.message || e)); }
+    finally { el("bt-list").querySelectorAll("button").forEach(b => { b.disabled = false; }); }
+  }
+
+  class Game {
+    constructor(path, title, notes, tracks, delay) {
+      this.path = path; this.title = title; this.notes = notes; this.delay = delay; this.tracks = tracks;
+      this.score = 0; this.combo = 0; this.best = 0; this.counts = {Parfait: 0, Bien: 0, Juste: 0, "Raté": 0};
+      this.judged = 0; this.points = 0; this.pops = []; this.flashes = [0, 0, 0, 0, 0]; this.next = 0;
+      this.length = Math.max(notes[notes.length - 1].t + 2, ...tracks.map(t => t.buf.duration));
+      this.startAt = audio.currentTime + 3; // three seconds to get ready
+      this.sources = []; this.drumGain = audio.createGain(); this.drumGain.connect(audio.destination);
+      this.setMute(mute.checked);
+      for (const t of tracks) {
+        const src = audio.createBufferSource();
+        src.buffer = t.buf;
+        src.connect(t.drums ? this.drumGain : audio.destination);
+        src.start(this.startAt);
+        this.sources.push(src);
+      }
+      el("bt-setup").hidden = true; el("bt-result").hidden = true; el("bt-stage").hidden = false;
+      this.frame = this.frame.bind(this);
+      requestAnimationFrame(this.frame);
+    }
+    setMute(on) { this.drumGain.gain.value = on ? 0 : 1; }
+    // The song's second heard at page time `ms`: the audio clock where the speakers are, then the chart's delay and
+    // the player's own offset.
+    songAt(ms) {
+      let ctx;
+      const ts = audio.getOutputTimestamp ? audio.getOutputTimestamp() : null;
+      if (ts && ts.performanceTime > 0) ctx = ts.contextTime + (ms - ts.performanceTime) / 1000;
+      else ctx = audio.currentTime - (audio.outputLatency || audio.baseLatency || 0) + (ms - performance.now()) / 1000;
+      return ctx - this.startAt - this.delay - (+offset.value) / 1000;
+    }
+    hit(lane, ms, velocity) {
+      if (this.over) return;
+      this.flashes[lane] = performance.now();
+      const t = this.songAt(ms);
+      let best = null;
+      for (let i = this.next; i < this.notes.length; ++i) {
+        const n = this.notes[i];
+        if (n.t - t > MISS) break;
+        if (n.judged || n.lane !== lane) continue;
+        if (Math.abs(n.t - t) <= MISS && (!best || Math.abs(n.t - t) < Math.abs(best.t - t))) best = n;
+      }
+      if (!best) return; // a hit with no note: no points, no penalty
+      const dt = Math.abs(best.t - t);
+      const [, word, pts] = WINDOWS.find(w => dt <= w[0]);
+      best.judged = true;
+      this.combo += 1; this.best = Math.max(this.best, this.combo);
+      this.score += pts * this.mult(); this.counts[word] += 1; this.judged += 1; this.points += pts;
+      this.pops.push({lane, word, at: performance.now(), early: best.t > t});
+    }
+    mult() { return Math.min(4, 1 + Math.floor(this.combo / 10)); }
+    miss(n) {
+      n.judged = true; this.combo = 0; this.counts["Raté"] += 1; this.judged += 1;
+      this.pops.push({lane: n.lane, word: "Raté", at: performance.now()});
+    }
+    frame() {
+      if (this.over) return;
+      const now = performance.now(), t = this.songAt(now);
+      while (this.next < this.notes.length && this.notes[this.next].judged) ++this.next;
+      for (let i = this.next; i < this.notes.length && this.notes[i].t < t - MISS; ++i) if (!this.notes[i].judged) this.miss(this.notes[i]);
+      this.draw(t, now);
+      el("bt-score").textContent = this.score.toLocaleString();
+      el("bt-combo").textContent = this.combo;
+      el("bt-mult").textContent = "x" + this.mult();
+      el("bt-acc").textContent = this.judged ? Math.round(100 * this.points / (300 * this.judged)) + " %" : "–";
+      if (t > this.length) { this.finish(true); return; }
+      requestAnimationFrame(this.frame);
+    }
+    draw(t, now) {
+      const W = canvas.width, H = canvas.height, strike = H - 70, ahead = 2.4 / (+speed.value);
+      const lw = Math.min(110, (W - 80) / 4), x0 = (W - lw * 4) / 2;
+      g.clearRect(0, 0, W, H);
+      g.fillStyle = "#131316"; g.fillRect(x0, 0, lw * 4, H);
+      for (let i = 1; i < 4; ++i) { g.fillStyle = "#2B2B2D"; g.fillRect(x0 + i * lw, 0, 1, H); }
+      // the strike line and the five targets
+      g.fillStyle = LANES[0].colour; g.globalAlpha = now - this.flashes[0] < 120 ? 1 : 0.35; g.fillRect(x0, strike - 3, lw * 4, 6); g.globalAlpha = 1;
+      for (let l = 1; l <= 4; ++l) {
+        const cx = x0 + (l - 0.5) * lw, lit = now - this.flashes[l] < 120;
+        g.strokeStyle = LANES[l].colour; g.lineWidth = 3; g.globalAlpha = lit ? 1 : 0.6;
+        g.beginPath(); g.arc(cx, strike, lw * 0.32, 0, Math.PI * 2); g.stroke();
+        if (lit) { g.fillStyle = LANES[l].colour; g.globalAlpha = 0.35; g.fill(); }
+        g.globalAlpha = 1;
+      }
+      // the notes coming down: kicks as bars across, the colours as discs
+      for (let i = this.next; i < this.notes.length; ++i) {
+        const n = this.notes[i];
+        if (n.t > t + ahead) break;
+        if (n.judged) continue;
+        const y = strike - (n.t - t) / ahead * strike;
+        g.fillStyle = LANES[n.lane].colour;
+        if (n.lane === 0) g.fillRect(x0 + 4, y - 4, lw * 4 - 8, 8);
+        else { g.beginPath(); g.arc(x0 + (n.lane - 0.5) * lw, y, lw * 0.28, 0, Math.PI * 2); g.fill(); }
+      }
+      // the words for the last hits
+      g.textAlign = "center"; g.font = "600 18px Inter, system-ui, sans-serif";
+      this.pops = this.pops.filter(p => now - p.at < 600);
+      for (const p of this.pops) {
+        const age = (now - p.at) / 600, cx = p.lane === 0 ? W / 2 : x0 + (p.lane - 0.5) * lw;
+        g.globalAlpha = 1 - age; g.fillStyle = p.word === "Raté" ? "#FF4848" : "#F2F2F2";
+        g.fillText(T(p.word), cx, strike - 50 - age * 30);
+      }
+      g.globalAlpha = 1;
+      if (t < 0) { g.font = "600 64px Inter, system-ui, sans-serif"; g.fillStyle = "#F2F2F2"; g.fillText(String(Math.ceil(-t)), W / 2, H / 2); }
+    }
+    finish(ended) {
+      this.over = true;
+      for (const s of this.sources) { try { s.stop(); } catch (e) {} }
+      if (ended) { const best = +(store("best." + this.path) || 0); if (this.score > best) store("best." + this.path, this.score); }
+      el("bt-stage").hidden = true; el("bt-result").hidden = false;
+      el("bt-result-title").textContent = this.title + " · " + T(ended ? "Fin du morceau" : "Arrêté");
+      const acc = this.judged ? Math.round(100 * this.points / (300 * this.judged)) + " %" : "–";
+      const rows = [["Score", this.score.toLocaleString()], ["Précision", acc], ["Série max", this.best], ["Parfait", this.counts.Parfait],
+        ["Bien", this.counts.Bien], ["Juste", this.counts.Juste], ["Raté", this.counts["Raté"]]];
+      el("bt-stats").innerHTML = rows.map(([k, v]) => '<div class="card"><span class="label">' + T(k) + '</span><span class="value">' + v + "</span></div>").join("");
+    }
+  }
+  // Rejouer: the same chart and audio, the drums stem kept apart again
+  el("bt-again").addEventListener("click", () => {
+    if (!game) return;
+    const old = game;
+    game = new Game(old.path, old.title, old.notes.map(n => ({...n, judged: false})), old.tracks, old.delay);
+  });
+  el("bt-back").addEventListener("click", () => { game = null; el("bt-result").hidden = true; el("bt-setup").hidden = false; loadSongs(); });
+  el("bt-stop").addEventListener("click", () => { if (game) game.finish(false); });
+
+  loadSongs();
+});

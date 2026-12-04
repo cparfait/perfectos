@@ -329,6 +329,48 @@ Dans l'onglet **Fichiers**, ouvre le dossier où ranger le kit (par exemple
 Les fichiers cachés de macOS (`._…`, `__MACOSX`) sont laissés de côté. Sur le
 MPC, le kit apparaît ensuite dans le navigateur (**SAMPLE SELECT**).
 
+## Beat-Train sur la page web
+
+L'onglet **Beat-Train** de la page web transforme les pads du MPC en
+batterie de jeu de rythme. Le morceau joue sur l'ordinateur, les notes
+défilent à l'écran, et tu les frappes sur les pads au bon moment.
+
+1. Relie le MPC à l'ordinateur en USB-C, Perfect'OS allumé, et ouvre
+   **perfectos.local**, onglet **Beat-Train**.
+2. Frappe quelques pads : le schéma des pads s'allume et le voyant dit
+   **Pads : connectés**.
+3. Choisis un morceau, puis **Jouer**. Trois secondes de décompte, et c'est
+   parti.
+
+**Les pads :** la rangée du bas (pads 1 à 4) est la grosse caisse, une barre
+orange qui traverse l'écran. Les quatre colonnes au-dessus sont les quatre
+couleurs : rouge (caisse claire), jaune, bleu et vert, de gauche à droite.
+
+**Les morceaux** viennent du dossier `BeatTrain/Songs` de la carte, un
+dossier par morceau, au format ouvert `song.ini` + `notes.mid` + fichiers
+`.ogg` (celui de Clone Hero). Les mêmes morceaux marchent dans le système
+BeatTrain du menu de démarrage. Le jeu lit la partie **PART DRUMS** du
+`notes.mid`.
+
+**Réglages :**
+
+- **Difficulté** : Expert, Difficile, Moyen ou Facile, si le morceau les a.
+- **Vitesse de défilement** : plus vite, les notes sont plus espacées.
+- **Décalage audio** : si tes frappes tombent toujours un peu tôt ou tard,
+  décale ici, par pas de 5 ms.
+- **Couper la batterie du morceau** : le fichier `drums.ogg` se tait, c'est
+  toi qui joues la batterie.
+
+Chaque frappe est jugée **Parfait** (à 45 ms près), **Bien** (90 ms) ou
+**Juste** (150 ms). Une note passée sans frappe est **Ratée** et remet la
+série à zéro. Toutes les 10 notes réussies d'affilée, le multiplicateur
+monte, jusqu'à x4. Le meilleur score de chaque morceau reste dans le
+navigateur.
+
+Le MPC joue aussi les sons de ses pads pendant la partie : prends un kit de
+batterie pour t'entendre. Sans MPC, le clavier joue aussi : Espace pour la
+grosse caisse, D F J K pour les couleurs.
+
 ## Mettre à jour Perfect'OS
 
 1. Télécharge le zip de la nouvelle version

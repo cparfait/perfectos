@@ -256,13 +256,13 @@ def to_english(page):
 
 def shell(title, active, main, description=""):
     page = (STATIC / "shell.html").read_text()
-    current = {k: ' aria-current="page"' if k == active else "" for k in ("device", "files", "onboarding", "quickstart", "manual")}
+    current = {k: ' aria-current="page"' if k == active else "" for k in ("device", "files", "onboarding", "quickstart", "manual", "beattrain")}
     if LANG == "fr":
         page = page.replace('<html lang="en">', '<html lang="fr">')
     else:  # the other languages' pages: their tabs, under /<language>; the manual is French and English (docs/)
         for key, word in zip(("device", "files", "onboarding", "quickstart", "manual"), TABS[LANG]):
             page = re.sub(r"(\{\{%s\}\}>)[^<]+(</a>)" % key, lambda m, word=word: m.group(1) + word + m.group(2), page)
-        page = page.replace('href="/"', 'href="/%s"' % LANG).replace('href="/files"', 'href="/%s/files"' % LANG)
+        page = page.replace('href="/"', 'href="/%s"' % LANG).replace('href="/files"', 'href="/%s/files"' % LANG).replace('href="/beattrain"', 'href="/%s/beattrain"' % LANG)
         page = page.replace('href="/docs/', 'href="/en/docs/').replace('href="/en/docs/premiers-pas"', 'href="/en/docs/quickstart"')
         page = page.replace('<html lang="en">', '<html lang="%s">' % LANG)
     return (page.replace("{{title}}", html.escape(title))
@@ -271,6 +271,7 @@ def shell(title, active, main, description=""):
                 .replace("{{onboarding}}", current["onboarding"])
                 .replace("{{quickstart}}", current["quickstart"])
                 .replace("{{manual}}", current["manual"])
+                .replace("{{beattrain}}", current["beattrain"])
                 .replace("{{main}}", main))
 
 
@@ -434,6 +435,9 @@ def main():
     files["/files"] = shell(L["files"] + " · Perfect'OS", "files", (STATIC / "files.html").read_text())
     files["/app.css"] = (STATIC / "app.css").read_text()
     files["/app.js"] = (STATIC / "app.js").read_text()
+    files["/beattrain.js"] = (STATIC / "beattrain.js").read_text(encoding="utf-8")
+    # Perfect'OS: Beat-Train, the MPC's pads as drums (beattrain.html); its words follow <html lang>, a page each language
+    files["/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
 
     qs, parts = build_docs(files, images)
 
@@ -455,6 +459,7 @@ def main():
                              .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                              .replace("{{chapter_count}}", str(len(parts_en))))
         english["/files"] = shell("Files · Perfect'OS", "files", to_english((STATIC / "files.html").read_text()))
+        english["/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
         for path, page in english.items():
             page = page.replace('href="/docs/', 'href="/en/docs/').replace('href="/en/docs/premiers-pas', 'href="/en/docs/quickstart')
             files["/en" + (path if path != "/" else "")] = page
@@ -465,6 +470,7 @@ def main():
                                           .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                                           .replace("{{chapter_count}}", str(len(parts_en))), language))
             files["/" + language + "/files"] = shell("Perfect'OS", "files", from_english(to_english((STATIC / "files.html").read_text()), language))
+            files["/" + language + "/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
 
     # The wordmark at 4 screen pixels to each of its own: shown at 1 CSS pixel to each (34 px high), it lands on whole
     # device pixels at 1x, 2x and 4x, and image-rendering: pixelated keeps every block square at 3x.

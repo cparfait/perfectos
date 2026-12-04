@@ -579,12 +579,12 @@ screen();
 docs();
 status().then(() => { plugins(); files.start(); });
 setInterval(() => {
-  if (sending || asking) return;
+  if (sending || asking || window.perfectosBusy) return; // Perfect'OS: Beat-Train polls the pads instead
   asking = true;
   status().finally(() => { asking = false; });
 }, 1500);
 
-// Perfect'OS: reading room. The ☰ button folds the menus away (the chapter column and the tabs), remembered by the
+// Perfect'OS: reading room. On the guide's pages the ☰ button folds the column on the left away (On this page, the chapters), remembered by the
 // browser; the header slides away while the page scrolls down and comes back on the way up; an empty chapter column
 // takes no room.
 (function () {
@@ -593,6 +593,7 @@ setInterval(() => {
   const layout = document.querySelector(".doc-layout");
   const aside = layout && layout.querySelector("aside");
   if (aside && !aside.textContent.trim()) layout.classList.add("no-aside");
+  if (!aside || !aside.textContent.trim()) return; // only the guide's pages have a column to fold
   const button = document.createElement("button");
   button.type = "button";
   button.className = "navtoggle";

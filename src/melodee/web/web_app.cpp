@@ -10,6 +10,7 @@
 #include <chrono>
 #include <thread>
 #include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <vector>
 
@@ -104,6 +105,42 @@ bool WebApp::take_note(std::string& text) {
     return true;
 }
 
+namespace {
+int64_t monotonic_us() {
+    return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+} // namespace
+
+void WebApp::pad_hit(int pad, int velocity, int64_t at_us) {
+    if (monotonic_us() - pads_asked.load(std::memory_order_relaxed) > 3000000) return; // no page plays: nothing kept
+    {
+        std::lock_guard<std::mutex> held(pads_lock);
+        pad_hits.push_back({++pad_seq, pad, velocity, at_us});
+        while (pad_hits.size() > 256) pad_hits.pop_front();
+    }
+    pads_came.notify_all();
+}
+
+// The hits after `since`, waiting up to 150 ms for one, with the MPC's clock now: the page sets its clock to it (the
+// shortest round trip wins) and places each hit to the millisecond, however late the reply.
+Reply WebApp::pads(const Request& request) {
+    uint64_t since = 0;
+    auto it = request.query.find("since");
+    if (it != request.query.end()) since = std::strtoull(it->second.c_str(), nullptr, 10);
+    pads_asked.store(monotonic_us(), std::memory_order_relaxed);
+    std::unique_lock<std::mutex> held(pads_lock);
+    if (since > pad_seq) since = 0; // Perfect'OS restarted: from the start
+    pads_came.wait_for(held, std::chrono::milliseconds(150), [&] { return pad_seq > since; });
+    std::string out = "{\"now\":" + std::to_string(monotonic_us()) + ",\"next\":" + std::to_string(pad_seq) + ",\"hits\":[";
+    bool first = true;
+    for (const auto& h : pad_hits) {
+        if (h.seq <= since) continue;
+        out += (first ? "[" : ",[") + std::to_string(h.pad) + "," + std::to_string(h.velocity) + "," + std::to_string(h.at_us) + "]";
+        first = false;
+    }
+    return {200, "application/json; charset=utf-8", out + "]}"};
+}
+
 Facts WebApp::current() {
     std::lock_guard<std::mutex> held(lock);
     return facts;
@@ -129,6 +166,7 @@ Reply WebApp::handle(const Request& request, const Body& body) {
         return {200, "image/png", screen_png};
     }
     if (get && request.path == "/mirror") return mirror();
+    if (get && request.path == "/pads") return pads(request); // Perfect'OS: Beat-Train on the page
     if (request.method == "POST" && request.path == "/update") return upload_update(request, body);
     if (request.method == "POST" && request.path == "/plugin") return upload_plugin(request, body);
     if (request.method == "POST" && request.path == "/plugin/delete") return delete_plugin(request);
