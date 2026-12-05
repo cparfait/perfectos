@@ -171,6 +171,27 @@ std::vector<Candidate*> pick(std::vector<Candidate>& all, HitKind kind, unsigned
     return chosen;
 }
 
+// A hit's three bands measured again on the stem itself, as find_hits_in's top out on loud hits (a loud kick and a
+// loud snare both read 255, 255, 255): the power under 150 Hz, from 150 Hz to 2.5 kHz and above, in the 30 ms
+// after the hit (one-pole splits, run from 10 ms before), 4 a dB from -60 dB.
+void measure_bands(const SampleData& drums, uint32_t frame, HitSound& sound) {
+    const float kl = std::exp(-2.0f * 3.14159265f * 150.0f / rate), kh = std::exp(-2.0f * 3.14159265f * 2500.0f / rate);
+    float l = 0, h = 0;
+    double power[3] = {0, 0, 0};
+    const uint32_t from = frame > 441 ? frame - 441 : 0, to = std::min<uint32_t>(drums.frames, frame + 1323);
+    for (uint32_t n = from; n < to; ++n) {
+        const float v = 0.5f * (drums.left[n] + (drums.right.empty() ? drums.left[n] : drums.right[n]));
+        l = (1 - kl) * v + kl * l;
+        h = (1 - kh) * v + kh * h;
+        if (n < frame) continue;
+        power[0] += double(l) * l; power[1] += double(h - l) * (h - l); power[2] += double(v - h) * (v - h);
+    }
+    const double count = std::max<uint32_t>(1, to - std::max(from, frame));
+    uint8_t* bands[3] = {&sound.low, &sound.mid, &sound.high};
+    for (int b = 0; b < 3; ++b)
+        *bands[b] = uint8_t(std::clamp(std::lround(4.0 * (10.0 * std::log10(power[b] / count + 1e-12) + 60.0)), 0L, 255L));
+}
+
 // The drum stem's hits through the song (find_hits_in, 30 s at a time), sorted, with their kind, and its tempo.
 std::string drum_hits(const std::string& path, const std::atomic<bool>& cancelled, SampleData& drums,
                       std::vector<Candidate>& hits, unsigned& bpm) {
@@ -192,9 +213,16 @@ std::string drum_hits(const std::string& path, const std::atomic<bool>& cancelle
             Candidate c;
             c.frame = from + found[k].frame;
             c.strength = found[k].strength;
-            if (k < autos.sounds.size()) c.sound = autos.sounds[k];
+            if (k < autos.sounds.size()) c.sound = autos.sounds[k]; // its ring
+            measure_bands(drums, c.frame, c.sound);
             hits.push_back(c);
         }
+    }
+    { // a "hit" 30 dB under the loudest is the stem's leftovers, no drum
+        auto loudest = [](const Candidate& c) { return std::max({c.sound.low, c.sound.mid, c.sound.high}); };
+        uint8_t top = 0;
+        for (const auto& c : hits) top = std::max(top, loudest(c));
+        hits.erase(std::remove_if(hits.begin(), hits.end(), [&](const Candidate& c) { return loudest(c) + 120 < top; }), hits.end());
     }
     if (hits.empty()) return "No drum hits found in the song";
     std::sort(hits.begin(), hits.end(), [](const Candidate& a, const Candidate& b) { return a.frame < b.frame; });
@@ -202,6 +230,32 @@ std::string drum_hits(const std::string& path, const std::atomic<bool>& cancelle
         hits[k].gap = k + 1 < hits.size() ? hits[k + 1].frame - hits[k].frame : drums.frames - hits[k].frame;
         hits[k].kind = kind_of(hits[k].sound);
         hits[k].score = float(hits[k].strength) + std::min(1000.0f * hits[k].gap / rate, 250.0f) / 5.0f;
+    }
+    // The kicks by the song's own measure as well: a kick with some body (most hip-hop kicks) is under the absolute
+    // rule, its low band little above its mid one, as those bands are measured. So the hits split in two by how far
+    // their low band stands over their mid one (two means); where the low group stands clearly apart (6 or more), is
+    // the louder in its low band and leans low, its snares and percs are kicks.
+    {
+        std::vector<int> tilt;
+        for (const auto& h : hits) tilt.push_back(int(h.sound.low) - int(h.sound.mid));
+        double lo = *std::min_element(tilt.begin(), tilt.end()), hi = *std::max_element(tilt.begin(), tilt.end());
+        for (int round = 0; round < 20 && hi > lo; ++round) {
+            double sum[2] = {0, 0}; unsigned count[2] = {0, 0};
+            for (int t : tilt) { const int side = std::abs(t - hi) < std::abs(t - lo); sum[side] += t; ++count[side]; }
+            if (!count[0] || !count[1]) break;
+            lo = sum[0] / count[0]; hi = sum[1] / count[1];
+        }
+        if (hi - lo >= 6) {
+            const double line = (lo + hi) / 2;
+            double low_in[2] = {0, 0}; unsigned n_in[2] = {0, 0};
+            for (size_t k = 0; k < hits.size(); ++k) { const int side = tilt[k] > line; low_in[side] += hits[k].sound.low; ++n_in[side]; }
+            const bool louder = n_in[0] && n_in[1] && low_in[1] / n_in[1] > low_in[0] / n_in[0];
+            for (size_t k = 0; k < hits.size() && louder; ++k) {
+                auto& h = hits[k];
+                if (tilt[k] > line && tilt[k] >= 0 && h.sound.low >= h.sound.high + 8 && (h.kind == HitKind::Snare || h.kind == HitKind::Perc))
+                    h.kind = HitKind::Kick;
+            }
+        }
     }
     if (!tempos.empty()) {
         std::nth_element(tempos.begin(), tempos.begin() + tempos.size() / 2, tempos.end());
@@ -843,6 +897,23 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths, kit_dir).empty())
         set([&](SongKitStatus& s) { s.beattrain = relative_to(song, job.card_top); });
     return {};
+}
+
+std::string SongKit::hits_text(const std::string& drum_stem) {
+    std::atomic<bool> never {false};
+    SampleData drums;
+    std::vector<Candidate> hits;
+    unsigned bpm = 0;
+    if (auto failed = drum_hits(drum_stem, never, drums, hits, bpm); !failed.empty()) return failed + "\n";
+    static const char* const kinds[] = {"KICK", "SNARE", "HAT", "CYMBAL", "PERC"};
+    std::string out = "bpm " + std::to_string(bpm) + "\n";
+    char line[128];
+    for (const auto& h : hits) {
+        std::snprintf(line, sizeof line, "%7.2f %-6s low %3d mid %3d high %3d ring %3d\n", double(h.frame) / rate, kinds[int(h.kind)],
+                      h.sound.low, h.sound.mid, h.sound.high, h.sound.ring);
+        out += line;
+    }
+    return out;
 }
 
 std::string SongKit::zip_folder(const std::string& folder, const std::string& zip_path) {

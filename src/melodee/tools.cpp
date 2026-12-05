@@ -4210,6 +4210,10 @@ std::optional<int> run_tool(int argc, char** argv) {
         if (!s.beattrain.empty()) std::printf("beattrain: %s\n", s.beattrain.c_str());
         return 0;
     }
+    if (argc == 3 && !std::strcmp(argv[1], "--drum-hits")) { // a drum stem's hits as Song to Kit reads them
+        std::fputs(melodee::SongKit::hits_text(argv[2]).c_str(), stdout);
+        return 0;
+    }
     if (argc == 3 && !std::strcmp(argv[1], "--bank-read")) { // a bank file's banks, pads, files and regions
         std::ifstream in(argv[2], std::ios::binary);
         const std::vector<uint8_t> data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());

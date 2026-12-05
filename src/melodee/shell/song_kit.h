@@ -65,6 +65,8 @@ public:
     // A kit's files, by its name: its sounds' folder (Samples/Song Kits/<name>), its bank files (Samples/Banks,
     // "<name>", "<name> 91 BPM", "<name> 91 BPM 2"...) and its four stems (Samples/Stems/<name> DRUMS.wav...).
     static std::vector<std::string> kit_files(const std::string& card_top, const std::string& name);
+    // A drum stem's hits as the kit reads them, a line each (seconds, kind, low, mid, high, ring), for tuning
+    static std::string hits_text(const std::string& drum_stem);
 
 private:
     struct Job { std::string source, card_top, name; bool best = false; std::array<std::string, 4> given; bool chart_only = false; };
