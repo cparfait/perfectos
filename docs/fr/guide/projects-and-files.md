@@ -368,7 +368,7 @@ BeatTrain du menu de démarrage. Le jeu lit la partie **PART DRUMS** du
 - **Supprimer**, à côté de **Jouer**, efface le dossier du morceau de la
   carte, après confirmation.
 
-Chaque frappe est jugée **Parfait** (à 45 ms près), **Bien** (90 ms) ou
+Chaque frappe est jugée **Perfect** (à 45 ms près), **Bien** (90 ms) ou
 **Juste** (150 ms). Une note passée sans frappe est **Ratée** et remet la
 série à zéro. Toutes les 10 notes réussies d'affilée, le multiplicateur
 monte, jusqu'à x4. Le meilleur score de chaque morceau reste dans le

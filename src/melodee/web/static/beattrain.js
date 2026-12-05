@@ -19,7 +19,7 @@ const BT_WORDS = {
     "Autre morceau": "Another song", "Jouer": "Play", "Chargement…": "Loading…", "Aucun morceau dans BeatTrain/Songs.": "No song in BeatTrain/Songs.",
     "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "No SD card in the MPC, or the card is lent to the computer.",
     "Pas de partition de batterie à ce niveau.": "No drum part at this level.", "Pas de notes.mid dans ce dossier.": "No notes.mid in this folder.",
-    "Pas de son lisible dans ce dossier.": "No playable audio in this folder.", "Meilleur score": "Best score", "Parfait": "Perfect", "Bien": "Great",
+    "Pas de son lisible dans ce dossier.": "No playable audio in this folder.", "Meilleur score": "Best score", "Perfect": "Perfect", "Bien": "Great",
     "Juste": "Good", "Raté": "Miss", "Série max": "Best streak", "Fin du morceau": "End of the song", "Arrêté": "Stopped", "Grosse caisse": "Kick", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "The pads, as in Beat-Train: 1 snare, 2 hi-hat, 3 tom, 4 cymbal, 5 kick, 8 floor tom.", "Sons des pads (dossier sounds du morceau)": "Pad sounds (the song's sounds folder)", "Supprimer": "Delete", "Supprimer ce morceau de la carte ?": "Delete this song from the card?", "Impossible de supprimer :": "Could not delete:"},
   de: {"Joue la batterie sur tes pads": "Spiel Schlagzeug auf deinen Pads", "Pads : en attente": "Pads: warten", "Pads : connectés": "Pads: verbunden",
     "Pads : tape un pad pour tester": "Pads: schlag ein Pad zum Testen", "Pads : MPC introuvable": "Pads: MPC nicht gefunden", "Morceaux": "Songs", "Actualiser": "Aktualisieren",
@@ -31,7 +31,7 @@ const BT_WORDS = {
     "Autre morceau": "Anderer Song", "Jouer": "Spielen", "Chargement…": "Laden…", "Aucun morceau dans BeatTrain/Songs.": "Kein Song in BeatTrain/Songs.",
     "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "Keine SD-Karte im MPC, oder sie ist an den Computer verliehen.",
     "Pas de partition de batterie à ce niveau.": "Keine Schlagzeugspur in dieser Stufe.", "Pas de notes.mid dans ce dossier.": "Keine notes.mid in diesem Ordner.",
-    "Pas de son lisible dans ce dossier.": "Kein abspielbares Audio in diesem Ordner.", "Meilleur score": "Bestwert", "Parfait": "Perfekt", "Bien": "Gut",
+    "Pas de son lisible dans ce dossier.": "Kein abspielbares Audio in diesem Ordner.", "Meilleur score": "Bestwert", "Perfect": "Perfekt", "Bien": "Gut",
     "Juste": "Knapp", "Raté": "Daneben", "Série max": "Beste Serie", "Fin du morceau": "Songende", "Arrêté": "Gestoppt", "Grosse caisse": "Bassdrum", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "Die Pads wie in Beat-Train: 1 Snare, 2 Hi-Hat, 3 Tom, 4 Becken, 5 Bassdrum, 8 Standtom.", "Sons des pads (dossier sounds du morceau)": "Pad-Klänge (Ordner sounds des Songs)", "Supprimer": "Löschen", "Supprimer ce morceau de la carte ?": "Diesen Song von der Karte löschen?", "Impossible de supprimer :": "Löschen fehlgeschlagen:"},
   it: {"Joue la batterie sur tes pads": "Suona la batteria sui pad", "Pads : en attente": "Pad: in attesa", "Pads : connectés": "Pad: collegati",
     "Pads : tape un pad pour tester": "Pad: colpisci un pad per provare", "Pads : MPC introuvable": "Pad: MPC non trovato", "Morceaux": "Brani", "Actualiser": "Aggiorna",
@@ -43,7 +43,7 @@ const BT_WORDS = {
     "Autre morceau": "Altro brano", "Jouer": "Gioca", "Chargement…": "Caricamento…", "Aucun morceau dans BeatTrain/Songs.": "Nessun brano in BeatTrain/Songs.",
     "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "Nessuna scheda SD nell'MPC, oppure è prestata al computer.",
     "Pas de partition de batterie à ce niveau.": "Nessuna parte di batteria a questo livello.", "Pas de notes.mid dans ce dossier.": "Nessun notes.mid in questa cartella.",
-    "Pas de son lisible dans ce dossier.": "Nessun audio riproducibile in questa cartella.", "Meilleur score": "Record", "Parfait": "Perfetto", "Bien": "Ottimo",
+    "Pas de son lisible dans ce dossier.": "Nessun audio riproducibile in questa cartella.", "Meilleur score": "Record", "Perfect": "Perfetto", "Bien": "Ottimo",
     "Juste": "Buono", "Raté": "Mancato", "Série max": "Serie migliore", "Fin du morceau": "Fine del brano", "Arrêté": "Fermato", "Grosse caisse": "Cassa", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "I pad, come in Beat-Train: 1 rullante, 2 charleston, 3 tom, 4 piatto, 5 cassa, 8 timpano.", "Sons des pads (dossier sounds du morceau)": "Suoni dei pad (cartella sounds del brano)", "Supprimer": "Elimina", "Supprimer ce morceau de la carte ?": "Eliminare questo brano dalla scheda?", "Impossible de supprimer :": "Impossibile eliminare:"},
   es: {"Joue la batterie sur tes pads": "Toca la batería en tus pads", "Pads : en attente": "Pads: esperando", "Pads : connectés": "Pads: conectados",
     "Pads : tape un pad pour tester": "Pads: toca un pad para probar", "Pads : MPC introuvable": "Pads: MPC no encontrado", "Morceaux": "Canciones", "Actualiser": "Actualizar",
@@ -55,7 +55,7 @@ const BT_WORDS = {
     "Autre morceau": "Otra canción", "Jouer": "Jugar", "Chargement…": "Cargando…", "Aucun morceau dans BeatTrain/Songs.": "No hay canciones en BeatTrain/Songs.",
     "Pas de carte SD dans le MPC, ou la carte est prêtée à l'ordinateur.": "No hay tarjeta SD en el MPC, o está prestada al ordenador.",
     "Pas de partition de batterie à ce niveau.": "No hay parte de batería en este nivel.", "Pas de notes.mid dans ce dossier.": "No hay notes.mid en esta carpeta.",
-    "Pas de son lisible dans ce dossier.": "No hay audio reproducible en esta carpeta.", "Meilleur score": "Mejor puntuación", "Parfait": "Perfecto", "Bien": "Genial",
+    "Pas de son lisible dans ce dossier.": "No hay audio reproducible en esta carpeta.", "Meilleur score": "Mejor puntuación", "Perfect": "Perfecto", "Bien": "Genial",
     "Juste": "Bien", "Raté": "Fallo", "Série max": "Mejor racha", "Fin du morceau": "Fin de la canción", "Arrêté": "Parado", "Grosse caisse": "Bombo", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "Los pads, como en Beat-Train: 1 caja, 2 charles, 3 tom, 4 platillo, 5 bombo, 8 tom de suelo.", "Sons des pads (dossier sounds du morceau)": "Sonidos de los pads (carpeta sounds de la canción)", "Supprimer": "Eliminar", "Supprimer ce morceau de la carte ?": "¿Eliminar esta canción de la tarjeta?", "Impossible de supprimer :": "No se pudo eliminar:"},
 };
 
@@ -77,7 +77,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const PAD_VOICES = {0: "red", 1: "yellow", 2: "blue", 3: "orange", 4: "kick", 7: "green"};
   const laneOfPad = pad => (pad in PAD_LANES ? PAD_LANES[pad] : -1);
   const VOICES = ["kick", "red", "yellow", "blue", "orange", "green"];
-  const WINDOWS = [[0.045, "Parfait", 300], [0.090, "Bien", 200], [0.150, "Juste", 100]]; // seconds either side
+  const WINDOWS = [[0.045, "Perfect", 300], [0.090, "Bien", 200], [0.150, "Juste", 100]]; // seconds either side
   const MISS = 0.150;
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem("bt." + k); localStorage.setItem("bt." + k, v); } catch (e) {} return null; };
 
@@ -295,7 +295,7 @@ window.addEventListener("DOMContentLoaded", () => {
   class Game {
     constructor(path, title, notes, tracks, delay, hits) {
       this.path = path; this.title = title; this.notes = notes; this.delay = delay; this.tracks = tracks; this.hits = hits || {};
-      this.score = 0; this.combo = 0; this.best = 0; this.counts = {Parfait: 0, Bien: 0, Juste: 0, "Raté": 0};
+      this.score = 0; this.combo = 0; this.best = 0; this.counts = {Perfect: 0, Bien: 0, Juste: 0, "Raté": 0};
       this.judged = 0; this.points = 0; this.pops = []; this.flashes = [0, 0, 0, 0, 0]; this.next = 0;
       this.length = Math.max(notes[notes.length - 1].t + 2, ...tracks.map(t => t.buf.duration));
       this.startAt = audio.currentTime + 3; // three seconds to get ready
@@ -411,7 +411,7 @@ window.addEventListener("DOMContentLoaded", () => {
       el("bt-stage").hidden = true; el("bt-result").hidden = false;
       el("bt-result-title").textContent = this.title + " · " + T(ended ? "Fin du morceau" : "Arrêté");
       const acc = this.judged ? Math.round(100 * this.points / (300 * this.judged)) + " %" : "–";
-      const rows = [["Score", this.score.toLocaleString()], ["Précision", acc], ["Série max", this.best], ["Parfait", this.counts.Parfait],
+      const rows = [["Score", this.score.toLocaleString()], ["Précision", acc], ["Série max", this.best], ["Perfect", this.counts.Perfect],
         ["Bien", this.counts.Bien], ["Juste", this.counts.Juste], ["Raté", this.counts["Raté"]]];
       el("bt-stats").innerHTML = rows.map(([k, v]) => '<div class="card"><span class="label">' + T(k) + '</span><span class="value">' + v + "</span></div>").join("");
     }
