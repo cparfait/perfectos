@@ -118,6 +118,7 @@ struct Candidate {
     HitKind kind = HitKind::Perc;
     float score = 0;
     bool used = false;
+    uint8_t air = 0; // its power over 7 kHz (measure_bands' scale): a hi-hat's, which a kick on its own hardly has
 };
 
 HitKind kind_of(const HitSound& s) {
@@ -174,21 +175,23 @@ std::vector<Candidate*> pick(std::vector<Candidate>& all, HitKind kind, unsigned
 // A hit's three bands measured again on the stem itself, as find_hits_in's top out on loud hits (a loud kick and a
 // loud snare both read 255, 255, 255): the power under 150 Hz, from 150 Hz to 2.5 kHz and above, in the 30 ms
 // after the hit (one-pole splits, run from 10 ms before), 4 a dB from -60 dB.
-void measure_bands(const SampleData& drums, uint32_t frame, HitSound& sound) {
-    const float kl = std::exp(-2.0f * 3.14159265f * 150.0f / rate), kh = std::exp(-2.0f * 3.14159265f * 2500.0f / rate);
-    float l = 0, h = 0;
-    double power[3] = {0, 0, 0};
+void measure_bands(const SampleData& drums, uint32_t frame, HitSound& sound, uint8_t& air) {
+    const float kl = std::exp(-2.0f * 3.14159265f * 150.0f / rate), kh = std::exp(-2.0f * 3.14159265f * 2500.0f / rate),
+                ka = std::exp(-2.0f * 3.14159265f * 7000.0f / rate);
+    float l = 0, h = 0, a = 0;
+    double power[4] = {0, 0, 0, 0};
     const uint32_t from = frame > 441 ? frame - 441 : 0, to = std::min<uint32_t>(drums.frames, frame + 1323);
     for (uint32_t n = from; n < to; ++n) {
         const float v = 0.5f * (drums.left[n] + (drums.right.empty() ? drums.left[n] : drums.right[n]));
         l = (1 - kl) * v + kl * l;
         h = (1 - kh) * v + kh * h;
+        a = (1 - ka) * v + ka * a;
         if (n < frame) continue;
-        power[0] += double(l) * l; power[1] += double(h - l) * (h - l); power[2] += double(v - h) * (v - h);
+        power[0] += double(l) * l; power[1] += double(h - l) * (h - l); power[2] += double(v - h) * (v - h); power[3] += double(v - a) * (v - a);
     }
     const double count = std::max<uint32_t>(1, to - std::max(from, frame));
-    uint8_t* bands[3] = {&sound.low, &sound.mid, &sound.high};
-    for (int b = 0; b < 3; ++b)
+    uint8_t* bands[4] = {&sound.low, &sound.mid, &sound.high, &air};
+    for (int b = 0; b < 4; ++b)
         *bands[b] = uint8_t(std::clamp(std::lround(4.0 * (10.0 * std::log10(power[b] / count + 1e-12) + 60.0)), 0L, 255L));
 }
 
@@ -214,7 +217,7 @@ std::string drum_hits(const std::string& path, const std::atomic<bool>& cancelle
             c.frame = from + found[k].frame;
             c.strength = found[k].strength;
             if (k < autos.sounds.size()) c.sound = autos.sounds[k]; // its ring
-            measure_bands(drums, c.frame, c.sound);
+            measure_bands(drums, c.frame, c.sound, c.air);
             hits.push_back(c);
         }
     }
@@ -292,10 +295,34 @@ std::string write_beattrain(const std::string& folder, const std::string& name, 
                             unsigned bpm, const std::array<std::string, 4>& stem_paths, const std::string& kit_dir) {
     struct Note { uint32_t frame; uint8_t lane; uint8_t strength; };
     std::vector<Note> notes;
+    // A kick or snare struck with a hi-hat is one attack in the stem, so one hit, and the hat's note would be lost:
+    // a kick with nearly a hat's air (over 7 kHz, 6 dB under the hats' median at most) has its hat; a snare (bright
+    // of its own) has one where hats go on either side of it, an eighth away, as a hat played in eighths does.
+    uint8_t hat_air = 0;
+    {
+        std::vector<uint8_t> airs;
+        for (const auto& h : hits) if (h.kind == HitKind::Hat) airs.push_back(h.air);
+        if (airs.size() >= 4) { std::nth_element(airs.begin(), airs.begin() + airs.size() / 2, airs.end()); hat_air = airs[airs.size() / 2]; }
+    }
     for (const auto& h : hits) {
         static const uint8_t lanes[] = {0, 1, 2, 4, 3}; // HitKind: Kick, Snare, Hat, Cymbal, Perc
         notes.push_back({h.frame, lanes[int(h.kind)], h.strength});
-        if (h.kind == HitKind::Kick && h.sound.high + 10 >= h.sound.low) notes.push_back({h.frame, 2, h.strength}); // a hat over the kick
+        if (hat_air && h.kind == HitKind::Kick && h.air + 24 >= hat_air) notes.push_back({h.frame, 2, h.strength});
+    }
+    if (hat_air && bpm >= 40 && bpm <= 250) {
+        const double eighth = 30.0 * rate / bpm;
+        std::vector<uint32_t> hats;
+        for (const auto& n : notes) if (n.lane == 2) hats.push_back(n.frame);
+        std::sort(hats.begin(), hats.end());
+        auto hat_near = [&](double at) {
+            auto it = std::lower_bound(hats.begin(), hats.end(), uint32_t(std::max(0.0, at - eighth * 0.2)));
+            return it != hats.end() && double(*it) <= at + eighth * 0.2;
+        };
+        const size_t count = notes.size();
+        for (size_t k = 0; k < count; ++k)
+            if (notes[k].lane == 1 && hat_near(notes[k].frame - eighth) && hat_near(notes[k].frame + eighth))
+                notes.push_back({notes[k].frame, 2, notes[k].strength});
+        std::sort(notes.begin(), notes.end(), [](const Note& a, const Note& b) { return a.frame < b.frame; });
     }
     if (notes.empty()) return "No drum hits";
     // The levels: Expert every note; Hard leaves out the weakest hats and percs; Medium kick, snare and hats with a

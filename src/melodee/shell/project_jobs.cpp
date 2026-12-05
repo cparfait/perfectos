@@ -127,8 +127,8 @@ void Context::load_kit_banks(bool whole) {
     if (k < 0 && !set) return;
     if (track().engine != EngineKind::Sampler) { notice("Load Kit: kit tracks"); return; }
     if (ui.recording) { notice("Load Kit: not in a take"); return; }
-    unsigned banks = 0, last = 0;
-    for (unsigned b = 0; b < sampler_banks; ++b) if (into[b] >= 0) { ++banks; last = b; }
+    unsigned banks = 0, last = 0, first = sampler_banks;
+    for (unsigned b = 0; b < sampler_banks; ++b) if (into[b] >= 0) { ++banks; last = b; first = std::min(first, b); }
     if (!banks) return;
     std::string what = banks == 1 ? std::string("Bank ") + char('A' + last) + ": " + name : std::to_string(banks) + " banks: " + name;
     if (what.size() > 31) what.resize(31); // the notice holds 31 characters
@@ -144,7 +144,7 @@ void Context::load_kit_banks(bool whole) {
         auto r = import_kit_bank(*from, unsigned(k), unsigned(into[b]), b, next->track, slot_for);
         result.pads += r.pads; result.missing += r.missing;
     }
-    next->track.bank = uint8_t(last); // the pads play the bank loaded last
+    next->track.bank = uint8_t(first); // the pads play the first bank loaded (a kit's drums are in A, its chops after)
     restore_track(*this, ui.track, *next);
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
