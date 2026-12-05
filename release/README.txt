@@ -71,9 +71,13 @@ zip through http://perfectos.local, Update.
 
 A version with four numbers, such as 0.4.1.1, is a small fix between two
 releases. The MPC's updater reads only three numbers, so neither Update
-nor the card offers it: install it by hand. With the MPC switched off,
-copy the "autorun" folder and the "autorun.sh" file over those on the
-card, replacing them. The next three-number release is offered as usual.
+nor the card offers it: install it by hand, with the MPC switched off.
+Without a boot menu, copy the "autorun" folder and the "autorun.sh" file
+over those on the card, replacing them. With SampleBoot, copy only what
+is inside the "autorun" folder into Perfect'OS's folder in
+"autorun/mods/", replacing it; leave the card's own "autorun.sh" and
+SampleBoot's files alone. The next three-number release is offered as
+usual.
 
 
 Back to the stock app
