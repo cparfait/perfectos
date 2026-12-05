@@ -148,6 +148,7 @@ void Context::load_kit_banks(bool whole) {
         auto r = import_kit_bank(*from, unsigned(k), unsigned(into[b]), b, next->track, slot_for);
         result.pads += r.pads; result.missing += r.missing;
     }
+    if (!bank_track_name.empty()) { next->track.set_name(bank_track_name.c_str()); next->track.named = true; bank_track_name.clear(); } // web_load_kit's
     next->track.bank = uint8_t(first); // the pads play the first bank loaded (a kit's drums are in A, its chops after)
     restore_track(*this, ui.track, *next);
     edit.track_after = std::move(next);
@@ -165,6 +166,7 @@ void Context::web_load_kit(const std::string& bank_path, const std::string& name
     dirty = true;
     open(PageId::Stage);
     bank_whole = true;
+    bank_track_name = name; // the kit track named after the kit, not "New Kit"
     load_bank_file(bank_path, name);
     // the tempo its bank's name states ("Le Cercle 91 BPM"), as a kit brings its own
     if (const int tenths = name_tempo_tenths(std::filesystem::path(bank_path).stem().string())) set_tempo(tenths);

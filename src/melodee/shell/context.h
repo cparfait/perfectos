@@ -703,6 +703,7 @@ public:
     std::unique_ptr<BankSet> banks_held;      // the bank file read, while the sheet is open (kit_held is then empty)
     std::string bank_from;                    // the file Load Bank waits for
     bool bank_whole = false;                  // Perfect'OS: and its banks go in whole, no LOAD KIT sheet (web_load_kit)
+    std::string bank_track_name;              // Perfect'OS: and the track takes the kit's name (web_load_kit)
     // Switches the whole app to `project`: the audio thread gets a copy, samples reload.
     // `plugin_states`: what its file kept of each plug-in (none: each opens at its defaults).
     // `prints`: what its file kept of its prints (none: none).

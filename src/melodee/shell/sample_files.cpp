@@ -290,6 +290,7 @@ void Context::files_landed() {
         bank_from.clear();
         const bool whole = bank_whole;
         bank_whole = false;
+        if (!whole) bank_track_name.clear(); // only the web page's load names the track
         auto name = std::filesystem::path(bank_bytes.path).stem().string();
         auto set = std::make_unique<BankSet>();
         if (!bank_bytes.error.empty()) notice("Load Bank: " + bank_bytes.error);
