@@ -285,6 +285,12 @@ and you strike them on the pads in time.
    connected**.
 3. Pick a song, then **Play**. Three seconds of countdown, then go.
 
+**The demo song.** Perfect'OS comes with "Le Cercle" by Cris Tof, ready to
+play: its Beat-Train song, its stems (`PerfectOS/Samples/Stems`) and its kit,
+the **Le Cercle** bank to load with **LOAD KIT** (bank A laid out as
+Beat-Train). They are copied to the card once, at the first start: delete them
+and they stay deleted.
+
 **The pads**, as in the Beat-Train app: pad 1 the snare (red), 2 the hi-hat
 (yellow), 3 the tom (blue), 4 the cymbal (green), 5 the kick (the orange bar
 across the screen), 8 the floor tom (green too). The other pads play no

@@ -299,6 +299,12 @@ Art art_for(const std::string& asked) {
             const auto file = (fs::path(path).parent_path() / pic).lexically_normal();
             if (!pic.empty() && fs::is_regular_file(file, error)) art = {file.string(), {}};
         }
+        // Perfect'OS: a picture of its own beside it, by the same name ("Le Cercle 91 BPM.jpg" for the bank file).
+        for (const char* type : {".jpg", ".png"}) {
+            if (!art.empty()) break;
+            const auto own = fs::path(path).replace_extension(type);
+            if (fs::is_regular_file(own, error)) art = {own.string(), {}};
+        }
         const auto dir = fs::path(path).parent_path();
         if (art.empty() && !dir.empty() && fs::is_directory(dir, error) && !stop_at(dir)) art = folder(dir.string()).art;
     }

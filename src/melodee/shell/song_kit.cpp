@@ -1076,8 +1076,10 @@ std::vector<std::string> SongKit::kit_files(const std::string& card_top, const s
     const std::string song = card_top + "/BeatTrain/Songs/" + name;
     if (fs::is_directory(song, error) && made_here(song)) found.push_back(song);
     for (unsigned s = 0; s < stem_count; ++s) {
-        const std::string stem = samples + "/Stems/" + name + " " + stem_name(s) + ".wav";
-        if (fs::is_regular_file(stem, error)) found.push_back(stem);
+        for (const char* type : {".wav", ".ogg"}) { // .ogg: the demo song's (tools/make_release.py)
+            const std::string stem = samples + "/Stems/" + name + " " + stem_name(s) + type;
+            if (fs::is_regular_file(stem, error)) found.push_back(stem);
+        }
     }
     return found;
 }

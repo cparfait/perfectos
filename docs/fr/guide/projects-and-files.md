@@ -342,6 +342,12 @@ défilent à l'écran, et tu les frappes sur les pads au bon moment.
 3. Choisis un morceau, puis **Jouer**. Trois secondes de décompte, et c'est
    parti.
 
+**Le morceau démo.** Perfect'OS arrive avec « Le Cercle » de Cris Tof, prêt
+à jouer : son morceau Beat-Train, ses stems (`PerfectOS/Samples/Stems`) et
+son kit, la banque **Le Cercle** à charger avec **LOAD KIT** (banque A rangée
+comme Beat-Train). Ils sont copiés une seule fois sur la carte au premier
+démarrage : si tu les supprimes, ils ne reviennent pas.
+
 **Les pads**, comme dans l'appli Beat-Train : pad 1 la caisse claire (rouge),
 2 le charleston (jaune), 3 le tom (bleu), 4 la cymbale (vert), 5 la grosse
 caisse (la barre orange qui traverse l'écran), 8 le tom basse (vert aussi).

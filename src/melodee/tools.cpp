@@ -4214,6 +4214,25 @@ std::optional<int> run_tool(int argc, char** argv) {
         std::fputs(melodee::SongKit::hits_text(argv[2]).c_str(), stdout);
         return 0;
     }
+    if (argc == 3 && !std::strcmp(argv[1], "--bank-stems-ogg")) { // Perfect'OS: a bank file's Stems/*.wav pads as .ogg (the demo kit, tools/make_release.py)
+        std::vector<uint8_t> data;
+        { std::ifstream in(argv[2], std::ios::binary); data.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()); }
+        BankSet set;
+        if (!load_banks(data, set)) { std::fprintf(stderr, "not a bank file\n"); return 1; }
+        unsigned changed = 0;
+        for (auto& entry : set.banks)
+            for (auto& sample : entry.bank.samples) {
+                std::string path = sample.path;
+                const auto size = path.size();
+                if (path.find("/Samples/Stems/") == std::string::npos || size < 4 || path.compare(size - 4, 4, ".wav")) continue;
+                std::memcpy(sample.path + size - 4, ".ogg", 4);
+                ++changed;
+            }
+        const auto out = save_banks(set);
+        std::ofstream(argv[2], std::ios::binary | std::ios::trunc).write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size()));
+        std::printf("%u paths\n", changed);
+        return 0;
+    }
     if (argc == 3 && !std::strcmp(argv[1], "--bank-read")) { // a bank file's banks, pads, files and regions
         std::ifstream in(argv[2], std::ios::binary);
         const std::vector<uint8_t> data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());

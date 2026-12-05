@@ -94,6 +94,12 @@ by `tools/make_lesson_loops.py` (drums, bass and chords drawn in code; the voice
 lessons). They are dedicated to the public domain (CC0 1.0). Perfect'OS copies them into the card's
 `PerfectOS/Samples` at start for the Sampler and Stems courses.
 
+## Demo song
+
+`autorun/perfectos/demo/` holds "Le Cercle" by Cris Tof (2026): its stems, the kit Song to Kit made from it and its
+Beat-Train song. All rights reserved by the author; shared with Perfect'OS with permission and not covered by the
+AGPL (`licenses/demo/README.txt`). Perfect'OS copies it to the card's top once at start.
+
 ## HenrySkillz D.S.B effects
 
 `autorun/perfectos/plugins/HS Effects.clap` is HenrySkillz D.S.B (Drums. Sample. Bass.)'s studio effects

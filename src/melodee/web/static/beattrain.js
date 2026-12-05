@@ -172,7 +172,7 @@ window.addEventListener("DOMContentLoaded", () => {
     for (const f of folders) {
       const path = SONGS + "/" + f.name;
       const li = document.createElement("li");
-      li.innerHTML = '<div class="bt-song"><b></b><span class="aside"></span></div><button class="quiet bt-del" type="button"></button><button class="bt-play" type="button"></button>';
+      li.innerHTML = '<img class="bt-art" alt="" hidden><div class="bt-song"><b></b><span class="aside"></span></div><button class="quiet bt-del" type="button"></button><button class="bt-play" type="button"></button>';
       li.querySelector("b").textContent = f.name;
       li.querySelector(".bt-play").textContent = T("Jouer");
       li.querySelector(".bt-del").textContent = T("Supprimer");
@@ -181,6 +181,10 @@ window.addEventListener("DOMContentLoaded", () => {
       let ini = {};
       try { const r = await fetch(file(path + "/song.ini"), {cache: "no-store"}); if (r.ok) ini = parseIni(await r.text()); } catch (e) {}
       if (ini.name) li.querySelector("b").textContent = ini.name + (ini.artist ? " · " + ini.artist : "");
+      try { // the song's picture, album.jpg or album.png as Clone Hero names it
+        const art = (await list(path)).find(e => !e.dir && /^album\.(jpe?g|png)$/i.test(e.name));
+        if (art) { const img = li.querySelector(".bt-art"); img.src = file(path + "/" + art.name); img.hidden = false; }
+      } catch (e) {}
       const best = store("best." + path);
       li.querySelector(".aside").textContent = best ? T("Meilleur score") + " " + (+best).toLocaleString() : (ini.charter || "");
       li.querySelector(".bt-play").addEventListener("click", () => start(path, ini, li.querySelector("b").textContent));

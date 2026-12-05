@@ -587,8 +587,29 @@ void SampleLibrary::service(Hardware& hardware) {
             pool.post([root, top] {
                 std::error_code e;
                 const auto exe = fs::read_symlink("/proc/self/exe", e);
-                fs::path from = e ? fs::path() : fs::path(release_sd_folder(exe.parent_path()));
-                from = from.empty() ? fs::path(top) / "autorun/perfectos/lessons/loops" : from / "lessons/loops";
+                fs::path shipped = e ? fs::path() : fs::path(release_sd_folder(exe.parent_path()));
+                if (shipped.empty()) shipped = fs::path(top) / "autorun/perfectos";
+                // The demo song (tools/make_release.py: "Le Cercle", its stems, kit and Beat-Train song), laid out as
+                // on a card: copied to the card's top once, so what is deleted from it stays deleted.
+                const fs::path demo = shipped / "demo", copied = fs::path(root).parent_path() / ".demo-copied";
+                if (!top.empty() && fs::is_directory(demo, e) && !fs::exists(copied, e)) {
+                    for (auto it = fs::recursive_directory_iterator(demo, e); !e && it != fs::recursive_directory_iterator(); it.increment(e)) {
+                        if (!it->is_regular_file(e)) continue;
+                        fs::path to = top; // shipped with "_" for spaces (sd-update.sh)
+                        for (const auto& part : it->path().lexically_relative(demo)) {
+                            std::string name = part.string();
+                            std::replace(name.begin(), name.end(), '_', ' ');
+                            to /= name;
+                        }
+                        std::error_code there;
+                        fs::create_directories(to.parent_path(), there);
+                        if (!fs::exists(to, there)) fs::copy_file(it->path(), to, there);
+                    }
+                    e.clear();
+                    fs::create_directories(copied.parent_path(), e);
+                    std::ofstream(copied) << "Le Cercle\n";
+                }
+                const fs::path from = shipped / "lessons/loops";
                 if (!fs::is_directory(from, e)) return;
                 fs::create_directories(root, e);
                 for (const auto& item : fs::directory_iterator(from, e)) {
