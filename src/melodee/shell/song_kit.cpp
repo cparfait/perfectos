@@ -136,17 +136,28 @@ int distance(const HitSound& a, const HitSound& b) {
 
 // The song's main sounds of a kind first, to play its beat again: the sound most of its hits share (the most others
 // within a distance of 10), as its cleanest hit; then the next most common sound unlike those, and so on. What is
-// left over goes by cleanness alone.
+// left over goes by cleanness alone. Kicks and snares are mostly struck with a hi-hat, which would sound on their
+// pads too: they are told apart by their body alone (low and mid bands, ring), and of a sound's hits the one with
+// the least air (over 7 kHz, the hat's) is taken.
 std::vector<Candidate*> pick(std::vector<Candidate>& all, HitKind kind, unsigned count) {
+    const bool body = kind == HitKind::Kick || kind == HitKind::Snare;
+    auto apart = [&](const Candidate* a, const Candidate* b) {
+        return body ? std::abs(a->sound.low - b->sound.low) + std::abs(a->sound.mid - b->sound.mid) + std::abs(a->sound.ring - b->sound.ring) / 2
+                    : distance(a->sound, b->sound);
+    };
+    auto better = [&](const Candidate* a, const Candidate* b) { // a over b
+        if (body && std::abs(int(a->air) - int(b->air)) >= 8) return a->air < b->air; // 2 dB less hat
+        return a->score > b->score;
+    };
     std::vector<Candidate*> of;
     for (auto& c : all) if (c.kind == kind && !c.used) of.push_back(&c);
     std::vector<unsigned> shared(of.size(), 0);
     for (size_t i = 0; i < of.size(); ++i)
         for (size_t j = i + 1; j < of.size(); ++j)
-            if (distance(of[i]->sound, of[j]->sound) <= 10) { ++shared[i]; ++shared[j]; }
+            if (apart(of[i], of[j]) <= 10) { ++shared[i]; ++shared[j]; }
     std::vector<Candidate*> chosen;
     auto unlike_chosen = [&](const Candidate* c) {
-        for (auto* d : chosen) if (distance(c->sound, d->sound) <= 10) return false;
+        for (auto* d : chosen) if (apart(c, d) <= 10) return false;
         return true;
     };
     while (chosen.size() < count) {
@@ -156,7 +167,7 @@ std::vector<Candidate*> pick(std::vector<Candidate>& all, HitKind kind, unsigned
         if (most == of.size() || shared[most] < 2) break; // a sound heard once or twice is no part of the beat
         Candidate* best = nullptr;
         for (auto* c : of)
-            if (!c->used && unlike_chosen(c) && distance(c->sound, of[most]->sound) <= 10 && (!best || c->score > best->score)) best = c;
+            if (!c->used && unlike_chosen(c) && apart(c, of[most]) <= 10 && (!best || better(c, best))) best = c;
         best->used = true;
         chosen.push_back(best);
     }
@@ -304,8 +315,17 @@ std::string write_beattrain(const std::string& folder, const std::string& name, 
         for (const auto& h : hits) if (h.kind == HitKind::Hat) airs.push_back(h.air);
         if (airs.size() >= 4) { std::nth_element(airs.begin(), airs.begin() + airs.size() / 2, airs.end()); hat_air = airs[airs.size() / 2]; }
     }
+    // Snares 6 dB or more under the song's usual snare (its median mid band) are ghost notes, a flam's first stroke or
+    // some other sound read as one: not charted, so the red lane has the backbeat the song has.
+    uint8_t usual_snare = 0;
+    {
+        std::vector<uint8_t> mids;
+        for (const auto& h : hits) if (h.kind == HitKind::Snare) mids.push_back(h.sound.mid);
+        if (mids.size() >= 4) { std::nth_element(mids.begin(), mids.begin() + mids.size() / 2, mids.end()); usual_snare = mids[mids.size() / 2]; }
+    }
     for (const auto& h : hits) {
         static const uint8_t lanes[] = {0, 1, 2, 4, 3}; // HitKind: Kick, Snare, Hat, Cymbal, Perc
+        if (h.kind == HitKind::Snare && h.sound.mid + 24 < usual_snare) continue;
         notes.push_back({h.frame, lanes[int(h.kind)], h.strength});
         if (hat_air && h.kind == HitKind::Kick && h.air + 24 >= hat_air) notes.push_back({h.frame, 2, h.strength});
     }
