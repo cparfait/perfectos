@@ -2,6 +2,8 @@
 
 This guide explains every part of Perfect'OS for the Akai MPC Sample. If you
 have not installed Perfect'OS yet, start with the [quickstart](QUICKSTART.md).
+New to the MPC? Start with the quickstart and the one-page
+[cheat sheet](cheat-sheet.md); this guide is the full reference.
 For the complete control reference, see [MELODEE.md](MELODEE.md).
 
 Perfect'OS is a fork of Melodee 0.12 by Kerem Kilic (Ellic Studio), under
@@ -23,6 +25,8 @@ the AGPL-3.0. Everything Melodee does, Perfect'OS does too.
   [SD card access](guide/projects-and-files.md#sd-card-access)
 - The web page in five languages, with the MPC's screen, kit folders, kit zips
   and expansions: [The web page](guide/projects-and-files.md#the-web-page)
+- Beat-Train, a drum game on the pads, with a demo song:
+  [Beat-Train](guide/beat-train.md)
 - HenrySkillz D.S.B's effects: [HS Effects](guide/plug-ins.md#hs-effects)
 - Updates under a boot menu such as SampleBoot:
   [Updates and boot menus](guide/projects-and-files.md#updates-and-boot-menus)
@@ -140,14 +144,22 @@ the overview.
    - [The web page](guide/projects-and-files.md#the-web-page)
    - [Update Perfect'OS](guide/projects-and-files.md#update-perfectos)
    - [Updates and boot menus](guide/projects-and-files.md#updates-and-boot-menus)
-15. [Settings](guide/settings.md)
+15. [Beat-Train](guide/beat-train.md)
+   - [Play](guide/beat-train.md#play)
+   - [The pads](guide/beat-train.md#the-pads)
+   - [Settings](guide/beat-train.md#settings)
+   - [Scoring](guide/beat-train.md#scoring)
+   - [The demo song](guide/beat-train.md#the-demo-song)
+   - [Make a song](guide/beat-train.md#make-a-song)
+   - [Songs](guide/beat-train.md#songs)
+16. [Settings](guide/settings.md)
    - [Basic and Full](guide/settings.md#basic-and-full)
    - [Language](guide/settings.md#language)
    - [Palette and Font](guide/settings.md#palette-and-font)
    - [Screen Mirror](guide/settings.md#screen-mirror)
-16. [Exit and troubleshooting](guide/exit-and-troubleshooting.md)
+17. [Exit and troubleshooting](guide/exit-and-troubleshooting.md)
    - [Exit](guide/exit-and-troubleshooting.md#exit)
    - [Troubleshooting](guide/exit-and-troubleshooting.md#troubleshooting)
-17. [Shortcut tables](guide/shortcut-tables.md)
+18. [Shortcut tables](guide/shortcut-tables.md)
    - [Buttons](guide/shortcut-tables.md#buttons)
    - [SHIFT + pads](guide/shortcut-tables.md#shift--pads)

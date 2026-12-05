@@ -334,6 +334,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
             if (ui_.settings.usage_log) context_.usage.start(now, (long long)std::time(nullptr), melodee_version(), ui_.settings.full_features);
             if (!ui_.settings.welcomed) { // Perfect'OS's first start: LEARN, on its first course, Bienvenue
                 ui_.settings.welcomed = true;
+                ui_.settings.full_features = false; // Perfect'OS is for beginners: Basic first, Full in Settings when wanted
                 if (!ui_.lesson && !ui_.menu) { ui_.menu = menu_language_view; ui_.menu_row = 0; } // the language, then LEARN
                 store_->save_settings(ui_.settings.text());
             }

@@ -202,7 +202,7 @@ void Context::copy_scene(unsigned from, unsigned to) {
     from %= pattern_count; to %= pattern_count;
     if (from == to) return;
     const std::string a = "SEQ " + std::to_string(from + 1), b = "SEQ " + std::to_string(to + 1);
-    if (ui.recording) { notice("Copy: not in a take"); return; }
+    if (ui.recording) { notice("Stop recording first"); return; }
     Edit edit;
     edit.what = "Copy " + a + " to " + b;
     edit.track = ui.track;

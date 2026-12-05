@@ -7,6 +7,7 @@
 // is on is raised and its shortcut is on the foot line. A pad opens its place.
 #include "melodee/pages/common.h"
 #include "melodee/shell/menu.h"
+#include "melodee/shell/page_help.h"
 #include "melodee/ui/widgets.h"
 
 namespace melodee {
@@ -70,6 +71,24 @@ void draw_menu(Paint& p, const Snapshot& s) {
         card_sheet(p, m);
         return;
     }
+    if (ui.menu == menu_welcome_view) { // Perfect'OS's first start: three ways in, in the lessons' language
+        soft_keys(p, SoftKeys {{"SKIP", "", "OK"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}});
+        CardSheet m;
+        m.chip = "WELCOME"; m.title = "PERFECT'OS";
+        static const char* const ways[language_count][3][2] { // UTF-8
+            {{"Play the demo", "LE CERCLE, KIT ON THE PADS"}, {"First lesson", "THE BASICS, STEP BY STEP"}, {"Make a kit", "ON THE PC: perfectos.local"}},
+            {{"Jouer la démo", "LE CERCLE, KIT SUR LES PADS"}, {"Premier cours", "LES BASES, PAS À PAS"}, {"Faire un kit", "SUR LE PC : perfectos.local"}},
+            {{"Demo spielen", "LE CERCLE, KIT AUF DEN PADS"}, {"Erste Lektion", "DIE GRUNDLAGEN"}, {"Kit machen", "AM PC: perfectos.local"}},
+            {{"Suona la demo", "LE CERCLE, KIT SUI PAD"}, {"Prima lezione", "LE BASI, PASSO PASSO"}, {"Fai un kit", "SUL PC: perfectos.local"}},
+            {{"Toca la demo", "LE CERCLE, KIT EN LOS PADS"}, {"Primera clase", "LO BÁSICO, PASO A PASO"}, {"Haz un kit", "EN EL PC: perfectos.local"}}};
+        static const Icon icons[3] {Icon::Play, Icon::Check, Icon::Pads};
+        const auto& here = ways[ui.settings.language % language_count];
+        for (unsigned n = 0; n < 3; ++n) m.items[n] = card_item(icons[n], juce::String::fromUTF8(here[n][0]), juce::String::fromUTF8(here[n][1]));
+        m.detail = "TURN, THEN PUSH"; m.detail_colour = colour::mid;
+        m.count = 3; m.current = ui.menu_row % 3;
+        card_sheet(p, m);
+        return;
+    }
     if (ui.menu == menu_learn_view) { // LEARN: the lessons as cards, a check on those done
         soft_keys(p, SoftKeys {{"BACK", juce::String(language_names[ui.settings.language % language_count]).toUpperCase(), "START"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}); // B2: the language
         CardSheet m;
@@ -86,7 +105,18 @@ void draw_menu(Paint& p, const Snapshot& s) {
         card_sheet(p, m);
         return;
     }
-    SoftKeys keys {{"BACK", n && !ui.lesson ? "HERE" : "", "GO"}, here ? 1 : 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}};
+    if (ui.menu == menu_help_view && !ui.lesson) { // Perfect'OS: HELP, the page's first four things (shell/page_help.h)
+        soft_keys(p, SoftKeys {{"BACK", n ? "HERE" : "HELP", "GO"}, 1, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}});
+        const auto& help = page_help(ui.page, ui.settings.language % language_count == 1);
+        CardSheet m;
+        m.chip = "HELP"; m.title = juce::String(menu_page_name(ui.page)).isEmpty() ? juce::String("PERFECT'OS") : juce::String(menu_page_name(ui.page));
+        for (unsigned k = 0; k < help_cards; ++k) m.items[k] = card_item(Icon::Check, juce::String::fromUTF8(help[k].name), juce::String::fromUTF8(help[k].line));
+        m.detail = "B2: HERE / HELP"; m.detail_colour = colour::mid;
+        m.count = help_cards; m.current = ui.menu_row % help_cards;
+        card_sheet(p, m);
+        return;
+    }
+    SoftKeys keys {{"BACK", ui.lesson ? "" : here || !n ? "HELP" : "HERE", "GO"}, here ? -1 : 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}}; // B2: HERE, then HELP
     soft_keys(p, keys);
     if (here) {
         CardSheet m;

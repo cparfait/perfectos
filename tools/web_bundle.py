@@ -53,6 +53,11 @@ def page_of(path):
         return "/docs/premiers-pas"
     if rel and rel.startswith("premiers-pas/") and rel.endswith(".md"):
         return "/docs/premiers-pas/" + rel[len("premiers-pas/"):-3]
+    if rel in ("fiche.md", "cheat-sheet.md"):  # Perfect'OS: the one-page sheet, French or English
+        return "/docs/fiche"
+    if rel and rel.startswith("fr/premiers-pas/") and rel.endswith(".md"):  # the English pages' link to the French course
+        stem = rel[len("fr/premiers-pas/"):-3]  # "/./": the English pages keep it French (no /en put before it)
+        return "/./docs/premiers-pas" + ("" if stem == "README" else "/" + stem)
     if rel == "QUICKSTART.md":
         return "/docs/quickstart"
     if rel == "GUIDE.md":
@@ -370,6 +375,15 @@ def build_docs(files, images):
         '<h1>%s</h1>%s</article></div>' % (toc(qs.headings), L["quickstart"], L["quickstart_title"], body))
     images |= qs.images
 
+    # Perfect'OS: the one-page sheet (docs/fr/fiche.md, docs/cheat-sheet.md), to read or print.
+    sheet = MANUAL / ("fiche.md" if (MANUAL / "fiche.md").is_file() else "cheat-sheet.md")
+    if sheet.is_file():
+        sc = Converter(sheet)
+        sheet_body = sc.convert(sheet.read_text(encoding="utf-8"))
+        files["/docs/fiche"] = shell(("Fiche" if LANG == "fr" else "Cheat sheet") + " · Perfect'OS", "quickstart",
+            '<div class="doc-layout"><aside>%s</aside><article class="doc">%s</article></div>' % (toc(sc.headings), sheet_body))
+        images |= sc.images
+
     # The manual: a contents page of chapter cards, then a page per chapter.
     parts = chapters()
     guide = Converter(MANUAL / "GUIDE.md")
@@ -446,6 +460,7 @@ def main():
     files["/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
     # Perfect'OS: Song to Kit, a song made into stems and a drum kit on the MPC (songkit.html)
     files["/songkit.js"] = (STATIC / "songkit.js").read_text(encoding="utf-8")
+    files["/start.js"] = (STATIC / "start.js").read_text(encoding="utf-8")  # Perfect'OS: the home page's Démarrer
     # the stem separator in the page's workers (tools/stems/wasm/build.sh makes stems-engine.js, its WebAssembly inside)
     files["/stems-engine.js"] = (STATIC / "stems-engine.js").read_text(encoding="utf-8")
     files["/stems-worker.js"] = (STATIC / "stems-worker.js").read_text(encoding="utf-8")

@@ -1,6 +1,6 @@
 # Projects and files
 
-Previous: [MIDI and sync](midi-and-sync.md) · [Contents](../GUIDE.md) · Next: [Settings](settings.md)
+Previous: [MIDI and sync](midi-and-sync.md) · [Contents](../GUIDE.md) · Next: [Beat-Train](beat-train.md)
 
 ## The Project page
 
@@ -221,6 +221,14 @@ the new place.
 While Perfect'OS runs, connect the MPC to a computer with USB-C and open
 **http://perfectos.local** (or **http://192.168.155.1**) in a browser. Its
 header shows **Perfect'OS** and the version running while the MPC answers.
+
+**Start**, at the top of the home page, leads to the essentials: three cards
+(Beat-Train, Song → Kit, learning) and the **project open on the MPC**, with
+its name and whether it has unsaved changes. **New project** opens a new one
+(with the factory kit on track 1), **Save** saves the open one, **Open…**
+lists the card's projects. Before leaving a project with changes, the page
+asks: **Save first**, **Go on without saving** or **Cancel**. The
+**One-page sheet** link opens the printable sheet.
 It has these tabs:
 
 - **Device**: the MPC's screen, live (about six pictures a second), the
@@ -273,57 +281,6 @@ On **Files**, open the folder the kit goes in (for example
 macOS's hidden files (`._…`, `__MACOSX`) are left out. On the MPC, the kit
 then shows in the sample browser.
 
-## Beat-Train on the web page
-
-The web page's **Beat-Train** tab turns the MPC's pads into a rhythm-game
-drum kit. The song plays on the computer, the notes scroll down the screen,
-and you strike them on the pads in time.
-
-1. Connect the MPC to the computer over USB-C with Perfect'OS running, and
-   open **perfectos.local**, **Beat-Train** tab.
-2. Strike a few pads: the pad map lights up and the light says **Pads:
-   connected**.
-3. Pick a song, then **Play**. Three seconds of countdown, then go.
-
-**The demo song.** Perfect'OS comes with "Le Cercle" by Cris Tof, ready to
-play: its Beat-Train song, its stems (`PerfectOS/Samples/Stems`) and its kit,
-the **Le Cercle** bank to load with **LOAD KIT** (bank A laid out as
-Beat-Train). They are copied to the card once, at the first start: delete them
-and they stay deleted.
-
-**The pads**, as in the Beat-Train app: pad 1 the snare (red), 2 the hi-hat
-(yellow), 3 the tom (blue), 4 the cymbal (green), 5 the kick (the orange bar
-across the screen), 8 the floor tom (green too). The other pads play no
-note.
-
-**Songs** come from the card's `BeatTrain/Songs` folder, one folder a song,
-in the open `song.ini` + `notes.mid` + `.ogg` files format (Clone Hero's).
-The same songs work in the BeatTrain system of the boot menu. The game reads
-the **PART DRUMS** part of `notes.mid`.
-
-**Settings:**
-
-- **Difficulty**: Expert, Hard, Medium or Easy, when the song has them.
-- **Scroll speed**: faster spreads the notes further apart.
-- **Audio offset**: if your hits always land a little early or late, shift
-  them here, in 5 ms steps.
-- **Mute the song's drums**: `drums.ogg` goes quiet and you play the drums.
-- **Pad sounds**: when the song has a `sounds` folder (one sound a colour:
-  `kick`, `red`, `yellow`, `blue`, `orange`, `green`, as Beat-Train and
-  Trackyard keep them), the computer plays the right sound on each hit.
-- **Delete**, beside **Play**, removes the song's folder from the card once
-  you confirm.
-
-Each hit is judged **Perfect** (within 45 ms), **Great** (90 ms) or **Good**
-(150 ms). A note that goes by unstruck is a **Miss** and resets the streak.
-Every 10 notes in a row the multiplier goes up, to x4. Each song's best score
-stays in the browser.
-
-The MPC also plays its pads' sounds during the game: load the kit's bank (its
-bank A is laid out as Beat-Train), or turn the MPC down to hear only the
-computer. Without the MPC the keyboard plays too: Space for the kick, D F J K
-for the colours.
-
 ## From a song to a kit on the web page
 
 The web page's **Song → Kit** tab makes a song (MP3, WAV, FLAC, Ogg, AIFF
@@ -365,6 +322,13 @@ The page shows the 16 pads: click them to hear each sound. **Download the kit
 (.zip)** gets the kit's sounds onto the computer, and each stem has its own
 download link. Kits made before are listed at the bottom of the page.
 
+**Load on the MPC.** This button, under the pads or in the kit list, opens
+a new project on the MPC with the kit on track 1: all its banks in place (A
+the kit, B the stems, C the kit in the MPC's order, D to F the chops), with no
+browser or LOAD KIT. The project takes the kit's name and its bank's tempo.
+When the project open on the MPC has unsaved changes, the page asks first:
+**Save, then load**, **Load without saving** or **Cancel**.
+
 **Trim a kit sound.** Click a pad: its wave opens in the drum stem, around the
 hit. Drag the green line (start) and the red line (end), hear it with **Play the
 cut**, then **Save**: the MPC cuts the sound again from the drum stem and
@@ -373,7 +337,7 @@ replaces the file. On the MPC, load the bank again to hear the new sound.
 **Beat-Train.** Each kit also makes a song in `BeatTrain/Songs/<name>`: its drum
 chart (4 levels) from the drum stem's hits, the four stems as its audio, and
 a `sounds` folder with the kit's sounds for each pad.
-**Play in Beat-Train** opens the game's page. For a kit made before, **Make for
+**Play in Beat-Train** opens the game's page (see [Beat-Train](beat-train.md)). For a kit made before, **Make for
 Beat-Train** in the list makes it.
 
 **Delete a kit.** **Delete**, in the list, first shows everything that will leave
@@ -420,4 +384,4 @@ An update installs where Perfect'OS runs from: at the card's top
 
 ---
 
-Previous: [MIDI and sync](midi-and-sync.md) · [Contents](../GUIDE.md) · Next: [Settings](settings.md)
+Previous: [MIDI and sync](midi-and-sync.md) · [Contents](../GUIDE.md) · Next: [Beat-Train](beat-train.md)

@@ -117,6 +117,12 @@ sur **GO** sinon. N'importe quel autre bouton ferme le Menu et fait sa
 propre action. En mode Basic (voir [Settings](settings.md)), les pads 8 et
 12 sont vides.
 
+**L'aide de la page.** Dans le Menu, appuie sur **B2** jusqu'à **HELP** :
+quatre cartes disent l'essentiel de la page ouverte (à quoi elle sert, les
+gestes de base). **B2** passe de **HERE** à **HELP** et retour ; enfonce
+l'encodeur pour revenir à la page. L'aide est en français quand les cours
+sont en français, en anglais sinon.
+
 Le pad 10, **Other OS**, sert à passer à un autre système présent sur la
 carte (Beat-Train, l'app d'origine…). Perfect'OS demande confirmation
 (**B3**, **RESTART**), enregistre le projet s'il a des modifications, puis
@@ -153,6 +159,14 @@ Au premier démarrage, Perfect'OS demande la langue des cours : **English**
 LEARN (il affiche la langue en cours), ou Settings, **SCREEN**, **Language**
 (voir [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du
 MPC restent en anglais.
+
+Juste après la langue, l'écran **WELCOME** propose trois entrées, dans la
+langue des cours : **Jouer la démo** (un nouveau projet avec le kit de « Le
+Cercle » sur les pads), **Premier cours** (le cours Bienvenue) ou **Un kit
+depuis un morceau** (rappelle d'ouvrir perfectos.local sur l'ordinateur).
+Tourne l'encodeur, puis enfonce-le ou appuie sur **B3** (**OK**). **B1**
+(**SKIP**) passe. Au premier démarrage, Perfect'OS se met aussi en mode
+**Basic** (voir [Basic et Full](settings.md#basic-et-full)).
 
 | Cours | Ce qu'il t'apprend |
 | --- | --- |

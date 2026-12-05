@@ -54,7 +54,7 @@ Command source_command(const InputConfig& in) {
 
 bool arm_take(Context& c, unsigned kit) {
     auto& t = c.track();
-    if (t.engine != EngineKind::Sampler) { c.notice("Sample Record: kit tracks"); return false; }
+    if (t.engine != EngineKind::Sampler) { c.notice("Record: choose a kit track"); return false; }
     if (c.autosample_track >= 0 && c.autosample_outside) { c.notice("Auto sample under way"); return false; } // it has the input
     const auto& in = c.ui.settings.input;
     unsigned source = in.track % track_count;
@@ -223,7 +223,7 @@ void Context::record_button() {
 
 void Context::audio_recall() {
     auto& t = track();
-    if (t.engine != EngineKind::Sampler) { notice("Audio Recall: kit tracks"); return; }
+    if (t.engine != EngineKind::Sampler) { notice("Recall: choose a kit track"); return; }
     if (!library) return;
     if (host.recall().filled() < host.recall().rate() / 100) { notice("Audio Recall: nothing yet"); return; }
     int kit = next_empty_pad(stock_record() ? sampler_pads - 1 : t.last_pad); // the stock app: the first empty pad from A01

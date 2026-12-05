@@ -21,10 +21,11 @@
       <label class="bt-row"><span data-t>Difficulté</span>
         <select id="bt-diff">
           <option value="3" data-t>Expert</option><option value="2" data-t>Difficile</option>
-          <option value="1" data-t>Moyen</option><option value="0" data-t>Facile</option>
+          <option value="1" data-t>Moyen</option><option value="0" selected data-t>Facile</option>
         </select></label>
       <label class="bt-row"><span data-t>Vitesse de défilement</span><input id="bt-speed" type="range" min="0.8" max="3" step="0.1" value="1.6"><output id="bt-speed-v"></output></label>
       <label class="bt-row"><span data-t>Décalage audio</span><input id="bt-offset" type="range" min="-250" max="250" step="5" value="0"><output id="bt-offset-v"></output></label>
+      <label class="bt-row bt-check"><input id="bt-simple" type="checkbox" checked><span data-t>Débutant : grosse caisse et caisse claire seulement</span></label>
       <label class="bt-row bt-check"><input id="bt-mute" type="checkbox" checked><span data-t>Couper la batterie du morceau (tu la joues)</span></label>
       <label class="bt-row bt-check"><input id="bt-sounds" type="checkbox" checked><span data-t>Sons des pads (dossier sounds du morceau)</span></label>
       <div class="bt-map">
@@ -48,6 +49,7 @@
   <div class="panel bt-result" id="bt-result" hidden>
     <h2 id="bt-result-title"></h2>
     <div class="bt-stats" id="bt-stats"></div>
+    <div class="bt-next" id="bt-next" hidden><p id="bt-next-word"></p><button id="bt-up" type="button"></button></div>
     <div class="bt-actions"><button id="bt-again" type="button" data-t>Rejouer</button><button class="quiet" id="bt-back" type="button" data-t>Autre morceau</button></div>
   </div>
 </section>

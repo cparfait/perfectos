@@ -5,6 +5,9 @@ plug-in instrument. Perfect'OS is a fork of Melodee 0.12 by Kerem Kilic
 (Ellic Studio), under the AGPL-3.0. For every page and control, read the
 [user guide](GUIDE.md).
 
+**New to the MPC?** Install with step 1, then follow this quickstart and keep
+the one-page [cheat sheet](cheat-sheet.md) beside the machine.
+
 1. [Install](#1-install)
 2. [Learn the controls](#2-learn-the-controls)
 3. [Select a track](#3-select-a-track)
@@ -62,6 +65,13 @@ While Perfect'OS runs, connect the MPC to a computer with USB-C and open
 updates, moves files to and from the card, and holds this quickstart and
 the user guide. To update Perfect'OS later, see
 [Update Perfect'OS](guide/projects-and-files.md#update-perfectos).
+
+> **What next?** Perfect'OS is installed. Go on with step 2 below, then read
+> [The basics](guide/basics.md) in the user guide. On the MPC, the voiced
+> lessons (hold the encoder, **B3** **GO**, pad 16 **LEARN**) walk you through
+> each gesture. If you read French, the beginners' course
+> [Premiers pas](fr/premiers-pas/README.md) takes you step by step from your
+> first sounds to a finished song.
 
 ## 2. Learn the controls
 
@@ -308,6 +318,10 @@ When Perfect'OS starts again, it opens the project you had open.
 
 ## Next steps
 
+- [The basics](guide/basics.md): the screen, moving around, held buttons,
+  the Menu, the lessons and undo.
+- [Cheat sheet](cheat-sheet.md): the buttons and the basic gestures on one
+  printable page.
 - [Coming from the stock MPC Sample](guide/coming-from-the-stock-mpc-sample.md):
   what is the same and what is different.
 - [Sequencing](guide/sequencing.md): patterns, sequences, Roll, Step Edit and

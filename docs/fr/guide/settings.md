@@ -1,6 +1,6 @@
 # Réglages
 
-Précédent : [Projets et fichiers](projects-and-files.md) · [Sommaire](../GUIDE.md) · Suivant : [Quitter et dépanner](exit-and-troubleshooting.md)
+Précédent : [Beat-Train](beat-train.md) · [Sommaire](../GUIDE.md) · Suivant : [Quitter et dépanner](exit-and-troubleshooting.md)
 
 **En bref :** la page **SETTINGS** regroupe les réglages de l'appareil :
 sensibilité des pads, comportement du séquenceur, écran, son, MIDI. Un
@@ -137,8 +137,9 @@ propre choix de langue, en haut à droite (voir
 ## Basic et Full
 
 Sur la première page de Settings, **K1** (**FEATURES**) passe de **Basic** à
-**Full**. Perfect'OS démarre en Full et y reste tant que tu ne choisis pas
-Basic.
+**Full**. Une nouvelle installation de Perfect'OS démarre en **Basic**, plus
+simple pour débuter ; passe en Full quand tu veux toutes les pages. Une
+installation d'avant garde son réglage.
 
 **Full** montre toutes les pages. **Basic** montre les pages de l'appli
 d'origine du MPC, plus les pistes, les plug-ins, le mixer et Song. Le
@@ -302,4 +303,4 @@ continuent.
 
 ---
 
-Précédent : [Projets et fichiers](projects-and-files.md) · [Sommaire](../GUIDE.md) · Suivant : [Quitter et dépanner](exit-and-troubleshooting.md)
+Précédent : [Beat-Train](beat-train.md) · [Sommaire](../GUIDE.md) · Suivant : [Quitter et dépanner](exit-and-troubleshooting.md)

@@ -401,7 +401,8 @@ are loaded: the other pads and banks of your kit stay as they are.
    filled bank goes into the bank in view.
 3. To add the kit's bank B as your bank D, turn to **BANK D** and push
    until it reads `from B`.
-4. Turn to **LOAD** and push.
+4. Turn to **LOAD** and push (or press **B3**, **LOAD**, from any card).
+   **B1** (**BACK**) closes the sheet and loads nothing.
 
 The header shows the kit's filled banks and how many pads each has. Turn
 the encoder to move between the cards; push it to press one.

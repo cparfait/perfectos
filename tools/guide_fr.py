@@ -26,7 +26,9 @@ de Perfect'OS sur l'Akai MPC Sample. Chaque chapitre commence par « En bref »,
 pour comprendre en deux phrases à quoi il sert. Les détails pour aller plus
 loin sont dans des encadrés : tu peux les sauter au début et y revenir plus tard.
 
-Pas encore installé ? Commence par le [démarrage rapide](QUICKSTART.md). Un mot
+Pas encore installé ? Commence par le [démarrage rapide](QUICKSTART.md). Tu
+débutes ? Suis d'abord les [Premiers pas](premiers-pas/README.md) et garde la
+[fiche mémo](fiche.md) sous la main : ce guide est la référence complète. Un mot
 inconnu ? Le [glossaire](glossaire.md) l'explique simplement. Sur l'appareil, les
 cours guidés (Menu, **GO**, pad 16 **LEARN**) te font faire chaque geste pas à pas.
 

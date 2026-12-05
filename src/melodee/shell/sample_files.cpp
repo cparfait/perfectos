@@ -179,7 +179,7 @@ void Context::load_layer(const std::string& path, const std::string& name, uint3
     if (asked.instrument()) { notice("Layers take samples"); return; }
     if (!t.pads[kit].used()) { notice("Layer 1 first"); return; }
     int slot = sample_slot(path, name);
-    if (slot < 0) { notice("Samples full"); return; }
+    if (slot < 0) { notice("No room for more samples"); return; }
     Edit edit;
     edit.track = ui.track; edit.pad = int16_t(kit);
     edit.pad_before = pad_state(t, kit);
@@ -206,7 +206,7 @@ void Context::load_file(const std::string& path, const std::string& name, bool n
     int kit = keyed ? 0 : next_empty ? next_empty_pad(t.last_pad) : int(t.last_pad % sampler_pads);
     if (kit < 0) { notice("No empty pad"); return; }
     int slot = sample_slot(path, name);
-    if (slot < 0) { notice("Samples full"); return; }
+    if (slot < 0) { notice("No room for more samples"); return; }
     Edit edit;
     edit.track = ui.track; edit.pad = int16_t(kit);
     edit.pad_before = pad_state(t, unsigned(kit));
@@ -288,6 +288,8 @@ void Context::files_landed() {
     while (library->take_bank(bank_bytes)) { // Load Bank: the file asked for last, onto the bank in view; several banks: LOAD KIT
         if (bank_bytes.path != bank_from) continue;
         bank_from.clear();
+        const bool whole = bank_whole;
+        bank_whole = false;
         auto name = std::filesystem::path(bank_bytes.path).stem().string();
         auto set = std::make_unique<BankSet>();
         if (!bank_bytes.error.empty()) notice("Load Bank: " + bank_bytes.error);
@@ -295,7 +297,7 @@ void Context::files_landed() {
         else {
             for (auto& e : set->banks) samples_on_card_now(e.bank, library->card()); // saved on another card: this one's files
             if (set->banks.size() == 1) load_bank(set->banks[0].bank, name);
-            else load_bank_set(std::move(set), name);
+            else { load_bank_set(std::move(set), name); if (whole) load_kit_banks(true); } // the web page's: no sheet
         }
     }
     stems_landed(); // a sample's four stems together (shell/stems_jobs.cpp)
@@ -473,7 +475,7 @@ bool Context::browse_open(unsigned focus) {
     bool had = false; // already in the project: its slot is kept when the sheet goes down
     for (const auto& ref : project.samples) had |= ref.used() && file.path == ref.path;
     const int slot = sample_slot(file.path, file.name);
-    if (slot < 0) { notice("Samples full"); return false; }
+    if (slot < 0) { notice("No room for more samples"); return false; }
     if (project.samples[size_t(slot)].instrument()) return false;
     ui.browse = BrowseTrim {};
     ui.browse.slot = int16_t(slot); ui.browse.fresh = !had; ui.browse.focus = uint8_t(focus % 2);

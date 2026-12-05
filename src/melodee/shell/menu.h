@@ -24,7 +24,7 @@ namespace melodee {
 class Context;
 
 constexpr uint32_t menu_hold_ms = 300;
-enum MenuView : uint8_t { menu_closed = 0, menu_here_view = 1, menu_go_view = 2, menu_learn_view = 3, menu_language_view = 4 }; // UiState::menu
+enum MenuView : uint8_t { menu_closed = 0, menu_here_view = 1, menu_go_view = 2, menu_learn_view = 3, menu_language_view = 4, menu_welcome_view = 5, menu_help_view = 6 }; // UiState::menu. Perfect'OS: 5, the first start's three ways in (demo, first lesson, a kit from a song); 6, HELP (shell/page_help.h)
 
 // The encoder's push: a tap or a hold.
 struct EncoderHold {

@@ -336,3 +336,21 @@ body.nav-hidden .doc, .doc-layout.no-aside .doc { margin: 0 auto; }
 .sk-list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sk-list .sk-del { color: var(--rec); }
 .sk-zoom { min-width: 44px; font-size: 18px; padding-left: 12px; padding-right: 12px; }
+
+/* Song to Kit: the question before a kit is loaded on the MPC (songkit.js ask()) */
+.sk-ask { border: 0; border-radius: 12px; padding: 18px 20px; max-width: 420px; background: var(--surf); color: inherit; }
+.sk-ask::backdrop { background: rgba(0, 0, 0, 0.5); }
+.sk-ask-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Démarrer, the home page's way in (start.js) */
+.start { margin-bottom: 16px; }
+.start-head { margin: 0 0 4px; }
+.start-cards { margin-top: 8px; }
+.start-card .learn-title { font-size: 1.15em; }
+.start-project { margin-top: 16px; }
+.start-name { font-size: 1.3em; font-weight: 600; margin: 4px 0 10px; overflow-wrap: anywhere; }
+.start-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.start-pick { width: 100%; min-width: 260px; margin: 8px 0; background: var(--bg, #111); color: inherit; border-radius: 8px; }
+/* Beat-Train: the next step after a good game (beattrain.js) */
+.bt-next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 14px; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--mint, #3ddc97) 14%, var(--surf)); }
+.bt-next p { margin: 0; font-weight: 600; }

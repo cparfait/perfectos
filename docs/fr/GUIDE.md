@@ -5,7 +5,9 @@ de Perfect'OS sur l'Akai MPC Sample. Chaque chapitre commence par « En bref »,
 pour comprendre en deux phrases à quoi il sert. Les détails pour aller plus
 loin sont dans des encadrés : tu peux les sauter au début et y revenir plus tard.
 
-Pas encore installé ? Commence par le [démarrage rapide](QUICKSTART.md). Un mot
+Pas encore installé ? Commence par le [démarrage rapide](QUICKSTART.md). Tu
+débutes ? Suis d'abord les [Premiers pas](premiers-pas/README.md) et garde la
+[fiche mémo](fiche.md) sous la main : ce guide est la référence complète. Un mot
 inconnu ? Le [glossaire](glossaire.md) l'explique simplement. Sur l'appareil, les
 cours guidés (Menu, **GO**, pad 16 **LEARN**) te font faire chaque geste pas à pas.
 
@@ -118,10 +120,18 @@ Perfect'OS est un fork de Melodee par Kerem Kiliç (Ellic Studio).
    - [Partage de fichiers](guide/projects-and-files.md#partage-de-fichiers)
    - [Les fichiers sur la carte](guide/projects-and-files.md#les-fichiers-sur-la-carte)
    - [La page web](guide/projects-and-files.md#la-page-web)
-   - [Beat-Train sur la page web](guide/projects-and-files.md#beat-train-sur-la-page-web)
    - [D'un morceau à un kit, sur la page web](guide/projects-and-files.md#dun-morceau-à-un-kit-sur-la-page-web)
    - [Mettre à jour Perfect'OS](guide/projects-and-files.md#mettre-à-jour-perfectos)
-15. [Réglages](guide/settings.md)
+15. [Beat-Train](guide/beat-train.md)
+   - [En bref](guide/beat-train.md#en-bref)
+   - [Jouer](guide/beat-train.md#jouer)
+   - [Les pads](guide/beat-train.md#les-pads)
+   - [Réglages](guide/beat-train.md#réglages)
+   - [Le score](guide/beat-train.md#le-score)
+   - [Le morceau démo](guide/beat-train.md#le-morceau-démo)
+   - [Créer un morceau](guide/beat-train.md#créer-un-morceau)
+   - [Les morceaux](guide/beat-train.md#les-morceaux)
+16. [Réglages](guide/settings.md)
    - [Naviguer dans les réglages](guide/settings.md#naviguer-dans-les-réglages)
    - [Les pages](guide/settings.md#les-pages)
    - [La langue des leçons](guide/settings.md#la-langue-des-leçons)
@@ -130,11 +140,11 @@ Perfect'OS est un fork de Melodee par Kerem Kiliç (Ellic Studio).
    - [Économiseur d'écran](guide/settings.md#économiseur-décran)
    - [Palette et police](guide/settings.md#palette-et-police)
    - [Screen Mirror](guide/settings.md#screen-mirror)
-16. [Quitter et dépanner](guide/exit-and-troubleshooting.md)
+17. [Quitter et dépanner](guide/exit-and-troubleshooting.md)
    - [Quitter](guide/exit-and-troubleshooting.md#quitter)
    - [Passer à un autre système (OTHER OS)](guide/exit-and-troubleshooting.md#passer-à-un-autre-système-other-os)
    - [Dépannage](guide/exit-and-troubleshooting.md#dépannage)
-17. [Tableaux des raccourcis](guide/shortcut-tables.md)
+18. [Tableaux des raccourcis](guide/shortcut-tables.md)
    - [Boutons](guide/shortcut-tables.md#boutons)
    - [SHIFT + pads](guide/shortcut-tables.md#shift--pads)
-18. [Glossaire](guide/glossaire.md)
+19. [Glossaire](guide/glossaire.md)

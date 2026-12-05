@@ -58,7 +58,7 @@ bool erase_slice(Context& c) {
 
 void ask_clear_track(Context& c) {
     const unsigned t = c.ui.track % track_count;
-    if (c.ui.recording) c.notice("Clear track: not in a take");
+    if (c.ui.recording) c.notice("Stop recording first");
     else if (!track_clearable(c.project.tracks[t], c.patterns.at[t])) c.notice("Track " + std::to_string(t + 1) + " is empty");
     else ask(c, UiState::Ask::ClearTrack, int(t));
 }

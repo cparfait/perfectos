@@ -83,7 +83,7 @@ void lesson_start(Context& c, unsigned lesson) {
     auto& ui = c.ui;
     ui.menu = menu_closed;
     if (!c.store) { c.notice("Lessons need the card"); return; }
-    if (ui.recording || ui.rec_armed) { c.notice("Lessons: not in a take"); return; }
+    if (ui.recording || ui.rec_armed) { c.notice("Stop recording first"); return; }
     if (c.import_unsaved) { c.notice("Save the project first: Project, B1"); return; } // an MPC project just opened: no file of its own
     if (!std::filesystem::exists(factory_kit_path)) { c.notice("Lessons need the MPC's factory kits"); return; }
     if (c.host.playing()) c.stop();

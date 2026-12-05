@@ -30,4 +30,5 @@ dans l'ordre, la machine sous les mains.
    ordinateur.
 
 Un mot te bloque ? Le [glossaire](../glossaire.md) l'explique en deux
-phrases.
+phrases. Un geste t'échappe ? La [fiche mémo](../fiche.md) les rassemble sur
+une page à imprimer.

@@ -20,6 +20,15 @@ Back up your card before you install Melodee.
 New to Melodee? Start with the [quickstart](docs/QUICKSTART.md). For every
 page and control, read the [user guide](docs/GUIDE.md).
 
+### Débuter / Getting started
+
+- Install with the [quickstart](docs/QUICKSTART.md)
+  ([français](docs/fr/QUICKSTART.md)).
+- Débutant ? Suis le cours [Premiers pas](docs/fr/premiers-pas/README.md)
+  (en français), module par module.
+- Keep the one-page sheet beside the MPC:
+  [cheat sheet](docs/cheat-sheet.md) / [fiche mémo](docs/fr/fiche.md).
+
 ## Features
 
 - **16 tracks**, one per pad. Hold **PAD BANK** and press a pad to select a
@@ -139,6 +148,8 @@ MPC OS devices that load Open MPC plug-ins; those devices use the
 | Document | What it covers |
 | --- | --- |
 | [Quickstart](docs/QUICKSTART.md) | Install, first start, a first beat, saving |
+| [Premiers pas](docs/fr/premiers-pas/README.md) | A beginners' course in French, from first sounds to a finished song |
+| [Cheat sheet](docs/cheat-sheet.md) ([fiche](docs/fr/fiche.md)) | The buttons and the basic gestures on one printable page |
 | [User guide](docs/GUIDE.md) | Every page and control, and a chapter for users of the stock app |
 | [Reference](docs/MELODEE.md) | The complete control reference, file formats and internals |
 

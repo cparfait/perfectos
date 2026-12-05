@@ -98,6 +98,11 @@ mixer's pages, Sequences, Patterns, Roll, Motion, MOD and Step Edit), and on
 In Basic (see [Settings](settings.md#basic-and-full)), pads 8 and 12 are
 empty.
 
+**The page's help.** In the Menu, press **B2** until **HELP**: four cards
+give the essentials of the open page (what it is for, the basic gestures).
+**B2** goes from **HERE** to **HELP** and back; push the encoder to go back
+to the page. The help is in French when the lessons are, English otherwise.
+
 The Menu's header shows how much of the processor the tracks use (**CPU**),
 and the selected track's share (snowflake: frozen).
 
@@ -185,7 +190,13 @@ screen stays in English.
 
 At first start, Perfect'OS asks for the language: the **LANGUAGE** cards
 show each language in its own words. Turn the encoder to one and push it, or
-press **B3** (**PICK**). **B1** keeps English. LEARN then opens.
+press **B3** (**PICK**). **B1** keeps English. The **WELCOME** cards then
+offer three ways in, in the lessons' language: **Play the demo** (a new
+project with the kit of "Le Cercle" on the pads), **First lesson** (the
+Welcome lesson) or **A kit from a song** (a reminder to open perfectos.local
+on the computer). Turn the encoder, then push it or press **B3** (**OK**).
+**B1** (**SKIP**) skips. At first start Perfect'OS also switches to
+**Basic** (see [Basic and Full](settings.md#basic-and-full)).
 
 To change it later:
 

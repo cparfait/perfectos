@@ -1,0 +1,112 @@
+# Beat-Train
+
+Previous: [Projects and files](projects-and-files.md) · [Contents](../GUIDE.md) · Next: [Settings](settings.md)
+
+Beat-Train is a rhythm game on Perfect'OS's web page. The song plays on the
+computer, the drum notes scroll down the screen, and you strike them on the
+MPC's pads in time. Perfect'OS comes with a demo song, and the **Song → Kit**
+tab makes a Beat-Train song from any song.
+
+## Play
+
+1. Connect the MPC to the computer over USB-C with Perfect'OS running, and
+   open **perfectos.local**, **Beat-Train** tab.
+2. Strike a few pads: the pad map lights up and the light says **Pads:
+   connected**.
+3. Pick a song in the list (with its cover when it has one), then **Play**.
+   Three seconds of countdown, then go.
+4. **Stop** ends the game. At the end, **Play again** starts the same song,
+   **Another song** goes back to the list.
+
+Without the MPC the keyboard plays too: Space for the kick, D F J K for the
+colours.
+
+## The pads
+
+The pads are laid out as in the Beat-Train app:
+
+| Pad | Sound | Colour on screen |
+|---|---|---|
+| 1 | Snare | Red |
+| 2 | Hi-hat | Yellow |
+| 3 | Tom | Blue |
+| 4 | Cymbal | Green |
+| 5 | Kick | Orange bar across the screen |
+| 8 | Floor tom | Green |
+
+The other pads play no note.
+
+The MPC also plays its pads' sounds during the game: load the song's kit
+(**Load on the MPC** on the **Song → Kit** tab, or its bank with LOAD KIT;
+its bank A is laid out as above), or turn the MPC down to hear only the
+computer.
+
+## Settings
+
+- **Difficulty**: Easy (at first), Medium, Hard or Expert, when the song has
+  them.
+- **Beginner: kick and snare only** (on at first): only the notes of pads 5
+  and 1 come down.
+- **Scroll speed**: faster spreads the notes further apart.
+- **Audio offset**: if your hits always land a little early or late, shift
+  them here, in 5 ms steps.
+- **Mute the song's drums**: the drum track (`drums.ogg`) goes quiet and you
+  play the drums.
+- **Pad sounds**: when the song has a `sounds` folder, the computer plays the
+  right sound on each hit (see [Songs](#songs)).
+
+## Scoring
+
+Each hit is judged **Perfect** (within 45 ms), **Great** (90 ms) or **Good**
+(150 ms). A note that goes by unstruck is a **Miss** and resets the streak.
+Every 10 notes in a row the multiplier goes up, to x4. At the end the page
+shows the accuracy and the count of each judgement. Each song's best score
+stays in the browser and shows in the list.
+
+At 80 % accuracy or more at the end of a song, the page offers the next
+step: first **All the pads** (Beginner goes off), then **Next level**. A
+press starts the song again at that level.
+
+## The demo song
+
+Perfect'OS comes with "Le Cercle" by Cris Tof, ready to play:
+
+- its Beat-Train song, with its cover and its pad sounds;
+- its four stems in `PerfectOS/Samples/Stems`;
+- its kit, the **Le Cercle 91 BPM** bank in `PerfectOS/Samples/Banks`, to
+  open with **LOAD KIT** (bank A laid out as Beat-Train, bank B the stems,
+  bank C the kit in the MPC's order). Its cover shows on the MPC too.
+
+They are copied to the card once, at the first start: delete them and they
+stay deleted. The song is Cris Tof's work, all rights reserved, shared with
+Perfect'OS with the author's permission.
+
+## Make a song
+
+The web page's **Song → Kit** tab (see
+[From a song to a kit](projects-and-files.md#from-a-song-to-a-kit-on-the-web-page))
+makes a Beat-Train song for each kit: the drum chart (4 levels) taken from
+the drum track's hits, the four stems as its audio and a `sounds` folder with
+the kit's main sounds. **Play in Beat-Train** opens the game on that song.
+For a kit made before, **Make for Beat-Train** in the kit list makes it.
+
+## Songs
+
+Songs come from the card's `BeatTrain/Songs` folder, one folder a song, in
+Clone Hero's open format:
+
+- `song.ini`: the title, artist and offset;
+- `notes.mid`: the chart, of which the game reads the **PART DRUMS** part;
+- the audio files (`.ogg`, `.opus`, `.mp3` or `.wav`), `drums` for the drums;
+- `album.jpg` or `album.png`: the cover shown in the list;
+- `sounds/`: one sound a colour, `kick`, `red`, `yellow`, `blue`, `orange`,
+  `green`, as Beat-Train and Trackyard keep them.
+
+The same songs work in the BeatTrain system of the boot menu. To add songs,
+copy their folder into `BeatTrain/Songs` (over SD card access or the web
+page), then **Refresh**.
+
+**Delete**, beside **Play**, removes the song's folder from the card once
+you confirm. It cannot be undone.
+
+Previous: [Projects and files](projects-and-files.md) · [Contents](../GUIDE.md) · Next: [Settings](settings.md)

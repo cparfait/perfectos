@@ -199,7 +199,7 @@ void draw_list(Paint& p, const Snapshot& s) {
     keys.toggles = 4; // PREVIEW names a thing that is on or off: its LED, never ON / OFF (the row fills while it sounds)
     keys.lit = s.ui.settings.preview ? 4 : 0;
     if (s.ui.browse.up()) keys.labels[0] = "BACK", keys.tints[1] = colour::dim; // the trim sheet: B1 lowers it, B2 waits
-    if (s.ui.sheet_open) keys = {{"BACK", "", ""}, -1, c, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}}; // LOAD KIT's cards
+    if (s.ui.sheet_open) keys = {{"BACK", "", s.ui.kit_sheet.save ? "OK" : "LOAD"}, -1, c, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}; // LOAD KIT's cards (B3: as Push)
     else if (s.ui.shift) { // Shift + B3 stars the file under the cursor: its LED says whether it is starred
         const SampleFile* at = s.files.empty() ? nullptr : &s.files[std::min<size_t>(s.ui.files_cursor, s.files.size() - 1)];
         keys.labels[2] = at && starrable(*at) ? "STAR" : "";
@@ -513,7 +513,11 @@ void soft_preview(Context& c) {
 
 void soft(Context& c, int key) {
     auto& ui = c.ui;
-    if (ui.sheet_open) { if (key == 0) { c.kit_held.reset(); c.banks_held.reset(); c.back(); } return; } // LOAD KIT's or SAVE BANK's cards: B1 BACK
+    if (ui.sheet_open) { // LOAD KIT's or SAVE BANK's cards: B1 BACK; Perfect'OS: B3 does what Push does (LOAD on LOAD KIT)
+        if (key == 0) { c.kit_held.reset(); c.banks_held.reset(); c.back(); }
+        else if (key == 2) push(c);
+        return;
+    }
     if (!c.library) return;
     if (ui.browse.up() && !(ui.shift && key == 2)) { // the trim sheet: B1 lowers it, B2 waits, B3 PREVIEW (Shift + B3: STAR)
         if (!ui.shift && key == 0) c.browse_close();

@@ -686,6 +686,12 @@ public:
     // which of the track's banks (ui.kit_sheet); LOAD puts those in as one undo, WHOLE KIT loads it as Load Kit.
     bool kit_ask = false;                     // the kit Load Kit waits for opens the sheet
     std::unique_ptr<Project> kit_held;        // the kit read, while the sheet is open
+    // Perfect'OS: the web page's Load on the MPC (POST /songkit/load): the project saved first when `save`, then a
+    // new project named after the kit, its bank file's banks each into its own on track 1.
+    void web_load_kit(const std::string& bank_path, const std::string& name, bool save);
+    // Perfect'OS: the web page's New project (0), Save (1) and Open `path` (2); `save`: the open one saved first
+    void web_project(int what, const std::string& path, bool save);
+    void open_demo(); // Perfect'OS: the demo song's kit ("Le Cercle", tools/make_release.py) in a new project
     void load_kit_banks(bool whole = false);  // LOAD: the banks picked; whole: WHOLE KIT of a bank file (banks_held)
     void kit_sheet_step(unsigned bank);       // a bank's card: the kit's next filled bank into it, then none
     // Kit bank files (shell/project_jobs.cpp, model/project_file.h): Push on one in the Samples browser
@@ -696,6 +702,7 @@ public:
     void load_bank_set(std::unique_ptr<BankSet> set, const std::string& name); // several banks: the LOAD KIT sheet
     std::unique_ptr<BankSet> banks_held;      // the bank file read, while the sheet is open (kit_held is then empty)
     std::string bank_from;                    // the file Load Bank waits for
+    bool bank_whole = false;                  // Perfect'OS: and its banks go in whole, no LOAD KIT sheet (web_load_kit)
     // Switches the whole app to `project`: the audio thread gets a copy, samples reload.
     // `plugin_states`: what its file kept of each plug-in (none: each opens at its defaults).
     // `prints`: what its file kept of its prints (none: none).

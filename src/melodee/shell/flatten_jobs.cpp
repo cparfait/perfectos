@@ -121,7 +121,7 @@ void Context::flatten_pad() {
         path = stock_edit_path(stock_name(ref), "-Flattened");
     } else {
         const std::string root = library->root();
-        if (root.empty()) { notice("No card"); return; }
+        if (root.empty()) { notice("No SD card"); return; }
         // Samples/Flattened/<name> FLAT.wav, a number before FLAT when that is taken.
         const fs::path folder = fs::path(root) / "Flattened";
         const std::string base = flatten_base(ref);

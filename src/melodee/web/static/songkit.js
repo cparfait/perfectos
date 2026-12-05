@@ -57,6 +57,25 @@ const SK_WORDS = {
 
 window.addEventListener("DOMContentLoaded", () => {
   const lang = document.documentElement.lang || "fr";
+  const LOAD_WORDS = { // Load on the MPC (POST /songkit/load)
+    en: {"Charger sur la MPC": "Load on the MPC", "Le projet en cours a des changements non enregistrés :": "The current project has unsaved changes:",
+      "Enregistrer puis charger": "Save, then load", "Charger sans enregistrer": "Load without saving", "Annuler": "Cancel",
+      "Un nouveau projet s'ouvre sur la MPC avec ce kit sur la piste 1.": "A new project opens on the MPC with this kit on track 1.",
+      "Chargé sur la MPC : nouveau projet": "Loaded on the MPC: new project", "sans nom": "untitled"},
+    de: {"Charger sur la MPC": "Auf den MPC laden", "Le projet en cours a des changements non enregistrés :": "Das aktuelle Projekt hat ungespeicherte Änderungen:",
+      "Enregistrer puis charger": "Speichern, dann laden", "Charger sans enregistrer": "Ohne Speichern laden", "Annuler": "Abbrechen",
+      "Un nouveau projet s'ouvre sur la MPC avec ce kit sur la piste 1.": "Ein neues Projekt öffnet sich auf dem MPC, mit diesem Kit auf Spur 1.",
+      "Chargé sur la MPC : nouveau projet": "Auf den MPC geladen: neues Projekt", "sans nom": "ohne Namen"},
+    it: {"Charger sur la MPC": "Carica sul MPC", "Le projet en cours a des changements non enregistrés :": "Il progetto attuale ha modifiche non salvate:",
+      "Enregistrer puis charger": "Salva, poi carica", "Charger sans enregistrer": "Carica senza salvare", "Annuler": "Annulla",
+      "Un nouveau projet s'ouvre sur la MPC avec ce kit sur la piste 1.": "Sul MPC si apre un nuovo progetto con questo kit sulla traccia 1.",
+      "Chargé sur la MPC : nouveau projet": "Caricato sul MPC: nuovo progetto", "sans nom": "senza nome"},
+    es: {"Charger sur la MPC": "Cargar en el MPC", "Le projet en cours a des changements non enregistrés :": "El proyecto actual tiene cambios sin guardar:",
+      "Enregistrer puis charger": "Guardar y cargar", "Charger sans enregistrer": "Cargar sin guardar", "Annuler": "Cancelar",
+      "Un nouveau projet s'ouvre sur la MPC avec ce kit sur la piste 1.": "Se abre un proyecto nuevo en el MPC con este kit en la pista 1.",
+      "Chargé sur la MPC : nouveau projet": "Cargado en el MPC: proyecto nuevo", "sans nom": "sin nombre"},
+  };
+  for (const l in LOAD_WORDS) SK_WORDS[l] = Object.assign(SK_WORDS[l] || {}, LOAD_WORDS[l]);
   const T = s => (SK_WORDS[lang] && s in SK_WORDS[lang]) ? SK_WORDS[lang][s] : s;
   const el = id => document.getElementById(id);
   document.querySelectorAll("#sk [data-t]").forEach(n => { n.textContent = T(n.textContent.trim()); });
@@ -586,7 +605,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!kits.length) { const li = document.createElement("li"); li.className = "aside"; li.textContent = T("Aucun kit pour l'instant."); ul.appendChild(li); return; }
     for (const k of kits) {
       const li = document.createElement("li");
-      li.innerHTML = "<button type='button' class='quiet sk-open'></button> <a class='sk-zip-link'></a> <span class='sk-bt'></span> <button type='button' class='quiet sk-del'></button>";
+      li.innerHTML = "<button type='button' class='quiet sk-open'></button> <a class='sk-zip-link'></a> <span class='sk-bt'></span> <button type='button' class='quiet sk-load'></button> <button type='button' class='quiet sk-del'></button>";
       li.querySelector(".sk-open").textContent = k.name;
       li.querySelector(".sk-open").addEventListener("click", () => open(k.name));
       li.querySelector(".sk-zip-link").textContent = T("zip");
@@ -600,6 +619,8 @@ window.addEventListener("DOMContentLoaded", () => {
         bt.querySelector("button").textContent = T("Créer pour Beat-Train");
         bt.querySelector("button").addEventListener("click", () => chart(k.name));
       }
+      li.querySelector(".sk-load").textContent = T("Charger sur la MPC");
+      li.querySelector(".sk-load").addEventListener("click", () => loadOnMpc(k.name));
       li.querySelector(".sk-del").textContent = T("Supprimer");
       li.querySelector(".sk-del").addEventListener("click", () => remove(k.name));
       ul.appendChild(li);
@@ -618,7 +639,12 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     for (let p = 8; p < 16 && rest.length; ++p) pads[p] = rest.shift();
     for (let p = 0; p < 16 && rest.length; ++p) if (!pads[p]) pads[p] = rest.shift();
-    const stems = ["DRUMS", "BASS", "MUSIC", "VOCALS"].map(s => "PerfectOS/Samples/Stems/" + name + " " + s + ".wav");
+    let onCard = [];
+    try { const r = await fetch("/list?path=" + encodeURIComponent("PerfectOS/Samples/Stems"), {cache: "no-store"}); if (r.ok) onCard = ((await r.json()).entries || []).map(e => e.name); } catch (e) {}
+    const stems = ["DRUMS", "BASS", "MUSIC", "VOCALS"].map(s => { // .ogg: the demo song's
+      const ogg = name + " " + s + ".ogg";
+      return "PerfectOS/Samples/Stems/" + (onCard.includes(ogg) ? ogg : name + " " + s + ".wav");
+    });
     show("sk-start", true);
     showKit(name, folder, pads, stems, "");
   }
@@ -631,6 +657,41 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!r || !r.ok) { const why = r ? ((await r.json().catch(() => ({}))).error || r.status) : T("le MPC ne répond pas"); alert(T("Échec") + " : " + why); return; }
     watch();
   }
+
+  // ---- a kit loaded on the MPC: a new project, the kit's bank on track 1 (POST /songkit/load). The project open on
+  // the MPC is saved first if its owner says so, when it has changes (GET /project).
+  function ask(project) {
+    return new Promise(done => {
+      const d = document.createElement("dialog");
+      d.className = "sk-ask";
+      d.innerHTML = "<p></p><p><b></b></p><div class='sk-ask-row'><button type='button' data-a='save'></button><button type='button' class='quiet' data-a='nosave'></button><button type='button' class='quiet' data-a=''></button></div>";
+      const p = d.querySelectorAll("p");
+      p[0].textContent = T("Le projet en cours a des changements non enregistrés :");
+      p[1].querySelector("b").textContent = project.name || T("sans nom");
+      const b = d.querySelectorAll("button");
+      b[0].textContent = T("Enregistrer puis charger"); b[1].textContent = T("Charger sans enregistrer"); b[2].textContent = T("Annuler");
+      b.forEach(x => x.addEventListener("click", () => { d.close(); d.remove(); done(x.dataset.a); }));
+      d.addEventListener("cancel", () => { d.remove(); done(""); });
+      document.body.appendChild(d);
+      d.showModal();
+    });
+  }
+  async function loadOnMpc(name) {
+    error("");
+    let project = {};
+    try { const r = await fetch("/project", {cache: "no-store"}); if (r.ok) project = await r.json(); } catch (e) {}
+    let save = false;
+    if (project.dirty) {
+      const answer = await ask(project);
+      if (!answer) return;
+      save = answer === "save";
+    } else if (!confirm(T("Un nouveau projet s'ouvre sur la MPC avec ce kit sur la piste 1."))) return;
+    const r = await fetch("/songkit/load?name=" + encodeURIComponent(name) + "&save=" + (save ? 1 : 0), {method: "POST", headers: {"X-Melodee": "1"}}).catch(() => null);
+    if (!r || !r.ok) { const why = r ? ((await r.json().catch(() => ({}))).error || r.status) : T("le MPC ne répond pas"); alert(T("Échec") + " : " + why); return; }
+    el("sk-done-word").textContent = T("Chargé sur la MPC : nouveau projet") + " « " + name + " ».";
+    if (shown !== name) alert(T("Chargé sur la MPC : nouveau projet") + " « " + name + " ».");
+  }
+  el("sk-load").addEventListener("click", () => { if (shown) loadOnMpc(shown); });
 
   // ---- a kit deleted: its sounds, its bank, its stems and its Beat-Train song, once the list of them is confirmed
   async function remove(name) {

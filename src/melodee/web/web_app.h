@@ -10,6 +10,7 @@
 #include <deque>
 #include <cstdint>
 #include <mutex>
+#include <optional>
 #include <string>
 
 // Melodee's web page (docs/MELODEE.md, "Web page"): http://192.168.155.1
@@ -76,7 +77,21 @@ public:
         return now - pads_asked.load(std::memory_order_relaxed) < 1500000;
     }
 
+    // Perfect'OS: a kit loaded from the page (POST /songkit/load) into a new project. The MIDI thread publishes the
+    // project's state (GET /project: the page asks to save first when it has changes) and takes the load to do.
+    // The same way, New project, Save and Open (POST /project/new, /project/save, /project/open?path=).
+    struct KitLoad { enum Kind : uint8_t { Kit, New, Save, Open } kind = Kit; std::string bank, name; bool save = false; };
+    void put_project(const std::string& name, bool dirty, bool saved);
+    bool take_kit_load(KitLoad& out);
+
 private:
+    Reply project_state();                        // GET /project
+    Reply song_kit_load(const Request& request);  // POST /songkit/load?name=&save=0|1
+    Reply project_ask(const Request& request);    // POST /project/new?save=, /project/save, /project/open?path=&save=
+    std::mutex project_lock;
+    std::string project_name;    // under project_lock
+    bool project_dirty = false, project_saved = false; // under project_lock
+    std::optional<KitLoad> kit_load; // under project_lock
     Reply handle(const Request& request, const Body& body);
     Reply status();
     Reply plugins();

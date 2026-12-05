@@ -9,6 +9,7 @@
 #include "melodee/shell/lesson_jobs.h"
 #include "melodee/shell/levels_keys.h"
 #include "melodee/shell/mod_jobs.h"
+#include "melodee/shell/page_help.h"
 #include "melodee/shell/pad_bank.h"
 #include "melodee/shell/project_store.h"
 #include "melodee/shell/roll.h"
@@ -100,7 +101,7 @@ void run(Context& c, MenuJob job) {
     case J::TrackCopy: start_track_pick(ui, false); break;
     case J::TrackClear: { // asked first, as Pad Bank + Erase + pad
         unsigned t = ui.track % track_count;
-        if (ui.recording) c.notice("Clear track: not in a take");
+        if (ui.recording) c.notice("Stop recording first");
         else if (!track_clearable(c.project.tracks[t], c.patterns.at[t])) c.notice("Track " + std::to_string(t + 1) + " is empty");
         else ask(c, UiState::Ask::ClearTrack, int(t));
         break;
@@ -142,7 +143,18 @@ bool menu_button(Context& c, SurfaceButton b) {
         if (b == B::TopRight || b == B::WheelPush || b == B::TopLeft) {
             if (b != B::TopLeft) ui.settings.language = uint8_t(ui.menu_row % language_count);
             if (c.store) c.store->save_settings(ui.settings.text());
-            ui.menu = menu_learn_view; ui.menu_row = 0;
+            ui.menu = menu_welcome_view; ui.menu_row = 0;
+        }
+        return b != B::Play && b != B::Stop && b != B::Shift;
+    }
+    if (ui.menu == menu_welcome_view) { // Perfect'OS: the first start's ways in. B1 SKIP; B3 or Push takes the card in hand
+        if (b == B::TopLeft) ui.menu = menu_closed;
+        else if (b == B::TopRight || b == B::WheelPush) {
+            const unsigned way = ui.menu_row % 3;
+            ui.menu = menu_closed;
+            if (way == 0) c.open_demo();
+            else if (way == 1) lesson_start(c, lesson_of_row(0));
+            else c.notice("perfectos.local: Song to Kit");
         }
         return b != B::Play && b != B::Stop && b != B::Shift;
     }
@@ -163,10 +175,14 @@ bool menu_button(Context& c, SurfaceButton b) {
     }
     switch (b) {
     case B::TopLeft: ui.menu = menu_closed; return true;                               // BACK
-    case B::TopMiddle: if (here_count(c)) ui.menu = menu_here_view; return true;       // HERE, when the page lists something
+    case B::TopMiddle: // Perfect'OS: HERE, when the page lists something, and HELP (shell/page_help.h), in turn
+        ui.menu = ui.menu == menu_go_view && here_count(c) ? menu_here_view : ui.menu == menu_help_view && here_count(c) ? menu_here_view : menu_help_view;
+        if (ui.menu == menu_help_view && ui.menu_row >= help_cards) ui.menu_row = 0;
+        return true;
     case B::TopRight: ui.menu = menu_go_view; return true;                             // GO
     case B::WheelPush:
         if (ui.menu == menu_go_view) { c.usage.menu_go(c.now, ui.menu_tile); go(c, ui.menu_tile); return true; }
+        if (ui.menu == menu_help_view) { ui.menu = menu_closed; return true; } // HELP: read, then back to the page
         {
             std::array<MenuItem, menu_here_max> items {};
             unsigned n = menu_here(c.project, ui, items);
@@ -183,6 +199,8 @@ void menu_wheel(Context& c, int delta) {
     auto& ui = c.ui;
     if (ui.menu == menu_learn_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % lesson_shown) + delta, 0, int(lesson_shown) - 1)); return; }
     if (ui.menu == menu_language_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % language_count) + delta, 0, int(language_count) - 1)); return; }
+    if (ui.menu == menu_welcome_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % 3) + delta, 0, 2)); return; }
+    if (ui.menu == menu_help_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % help_cards) + delta, 0, int(help_cards) - 1)); return; }
     if (ui.menu == menu_go_view) { ui.menu_tile = uint8_t(menu_tile_turn(ui, ui.menu_tile, delta)); return; }
     unsigned n = here_count(c);
     if (n) ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % n) + delta, 0, int(n) - 1));

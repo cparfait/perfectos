@@ -1,6 +1,6 @@
 # Settings
 
-Previous: [Projects and files](projects-and-files.md) · [Contents](../GUIDE.md) · Next: [Exit and troubleshooting](exit-and-troubleshooting.md)
+Previous: [Beat-Train](beat-train.md) · [Contents](../GUIDE.md) · Next: [Exit and troubleshooting](exit-and-troubleshooting.md)
 
 Press **SHIFT** + **Pad 8**. Turn the encoder to a page and push it (or
 press **B3**, **OPEN**) to open it. **B1** goes back.
@@ -54,8 +54,9 @@ choices made outside Settings are kept there too:
 ## Basic and Full
 
 On the first Settings page, **K1** (**FEATURES**) switches between **Basic**
-and **Full**. Perfect'OS starts on Full and stays there until Basic is
-picked.
+and **Full**. A new install of Perfect'OS starts on **Basic**, simpler to
+begin with; switch to Full when you want every page. An earlier install
+keeps its setting.
 
 **Full** shows every page. **Basic** shows the stock app's pages plus
 tracks, plug-ins, the mixer and Song. Nothing is deleted or changed by the
@@ -206,4 +207,4 @@ resolution: USB audio and MIDI go on.
 
 ---
 
-Previous: [Projects and files](projects-and-files.md) · [Contents](../GUIDE.md) · Next: [Exit and troubleshooting](exit-and-troubleshooting.md)
+Previous: [Beat-Train](beat-train.md) · [Contents](../GUIDE.md) · Next: [Exit and troubleshooting](exit-and-troubleshooting.md)

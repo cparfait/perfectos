@@ -8,6 +8,7 @@
 // so does a bank file of several banks.
 #include <cctype>
 #include <cstdlib>
+#include "melodee/model/card_folders.h"
 #include "melodee/shell/app_profile.h"
 #include "melodee/shell/ask.h"
 #include "melodee/shell/card_access.h"
@@ -48,7 +49,7 @@ void Context::start_new_project(bool kit) {
 namespace {
 // Perfect'OS: a kit loaded brings its tempo, so its demo plays at the speed it was made for: the BPM its name states
 // ("Boom Bap 90", "Trap 140 BPM": a number from 60 to 200, the last one), else the tempo its project was saved at.
-int kit_tempo_tenths(const Project& from, const std::string& name) {
+int name_tempo_tenths(const std::string& name) {
     int found = 0;
     for (size_t i = 0; i < name.size();) {
         if (!std::isdigit(static_cast<unsigned char>(name[i]))) { ++i; continue; }
@@ -59,7 +60,10 @@ int kit_tempo_tenths(const Project& from, const std::string& name) {
         if (n >= 60 && n <= 200) found = n * 10;
         i = j;
     }
-    if (found) return found;
+    return found;
+}
+int kit_tempo_tenths(const Project& from, const std::string& name) {
+    if (const int found = name_tempo_tenths(name)) return found;
     const int saved = from.seq_tempo ? from.pattern_tempo[0] : from.tempo;
     return saved >= 300 && saved <= 3000 ? saved : 0;
 }
@@ -83,7 +87,7 @@ void Context::load_kit_file(const std::string& path, const std::string& name, bo
 void Context::load_kit(const Project& from, const std::string& name) {
     int k = kit_track(from);
     if (k < 0) { notice("No kit in " + name); return; }
-    if (ui.recording) { notice("Load Kit: not in a take"); return; }
+    if (ui.recording) { notice("Stop recording first"); return; }
     if (kit_ask && track().engine == EngineKind::Sampler) { // the LOAD KIT sheet: its filled banks, the bank in view gets the first
         kit_ask = false;
         kit_held = std::make_unique<Project>(from);
@@ -108,7 +112,7 @@ void Context::load_kit(const Project& from, const std::string& name) {
     restore_track(*this, ui.track, *next);
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
-    notice(result.missing ? what + ": " + std::to_string(result.missing) + " pads without a slot" : what);
+    notice(result.missing ? what + ": " + std::to_string(result.missing) + " pads empty" : what);
     follow_kit_tempo(*this, from, name); // its demo at its own speed
     if (ui.page == PageId::Project) open(PageId::Stage); // the kit's sound (Sample held shows its pads)
 }
@@ -125,8 +129,8 @@ void Context::load_kit_banks(bool whole) {
     const std::string name = ui.kit_sheet.name;
     int k = from ? kit_track(*from) : -1;
     if (k < 0 && !set) return;
-    if (track().engine != EngineKind::Sampler) { notice("Load Kit: kit tracks"); return; }
-    if (ui.recording) { notice("Load Kit: not in a take"); return; }
+    if (track().engine != EngineKind::Sampler) { notice("Choose a kit track first"); return; }
+    if (ui.recording) { notice("Stop recording first"); return; }
     unsigned banks = 0, last = 0, first = sampler_banks;
     for (unsigned b = 0; b < sampler_banks; ++b) if (into[b] >= 0) { ++banks; last = b; first = std::min(first, b); }
     if (!banks) return;
@@ -149,8 +153,39 @@ void Context::load_kit_banks(bool whole) {
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
     dirty = true;
-    notice(result.missing ? std::to_string(result.missing) + " pads had no slot" : what);
+    notice(result.missing ? std::to_string(result.missing) + " pads empty: no room left" : what);
     if (from) follow_kit_tempo(*this, *from, name); // its demo at its own speed (a bank file has no project)
+}
+
+void Context::web_load_kit(const std::string& bank_path, const std::string& name, bool save) {
+    if (ui.recording) { notice("Stop recording first"); return; }
+    if (save && dirty) save_project();
+    new_project(true); // an empty kit on track 1, for the bank on its way
+    std::snprintf(project.name, sizeof(project.name), "%s", name.c_str());
+    dirty = true;
+    open(PageId::Stage);
+    bank_whole = true;
+    load_bank_file(bank_path, name);
+    // the tempo its bank's name states ("Le Cercle 91 BPM"), as a kit brings its own
+    if (const int tenths = name_tempo_tenths(std::filesystem::path(bank_path).stem().string())) set_tempo(tenths);
+}
+
+void Context::web_project(int what, const std::string& path, bool save) {
+    if (ui.recording) { notice("Stop recording first"); return; }
+    if (what == 1) { save_project(); notice("Saved: " + std::string(project.name)); return; }
+    if (save && dirty) save_project();
+    dirty = false; // not saved when asked so: left as it is on the card
+    if (what == 0) { start_new_project(true); return; } // the factory kit on track 1, where there is one
+    if (store && !path.empty()) { store->load(path); notice("Opening " + std::filesystem::path(path).stem().string()); }
+}
+
+void Context::open_demo() {
+    const std::string top = library ? library->card() : std::string();
+    const std::string bank = top.empty() ? std::string() : samples_folder(top) + "/Banks/Le Cercle 91 BPM.mldb";
+    std::error_code error;
+    if (bank.empty() || !std::filesystem::is_regular_file(bank, error)) { notice("No demo on the card"); return; }
+    web_load_kit(bank, "Le Cercle", dirty && !project_path.empty());
+    notice("Demo: play pads 1 to 8");
 }
 
 // A bank's card on the LOAD KIT sheet: the kit's next filled bank into it, after the last one none.
@@ -166,7 +201,7 @@ void Context::kit_sheet_step(unsigned bank) {
 // thread, then into the bank in view of the selected kit (files_landed()).
 void Context::load_bank_file(const std::string& path, const std::string& name) {
     if (!library) return;
-    if (track().engine != EngineKind::Sampler) { notice("Load Bank: kit tracks"); return; }
+    if (track().engine != EngineKind::Sampler) { notice("Choose a kit track first"); return; }
     bank_from = path;
     library->read_bank(path);
     notice("Loading " + name);
@@ -175,8 +210,8 @@ void Context::load_bank_file(const std::string& path, const std::string& name) {
 // A bank file of several banks (Save Bank's SAVE with banks picked): the LOAD KIT sheet, each of its banks going into
 // the bank it was saved from, as WHOLE KIT would put them.
 void Context::load_bank_set(std::unique_ptr<BankSet> set, const std::string& name) {
-    if (track().engine != EngineKind::Sampler) { notice("Load Bank: kit tracks"); return; }
-    if (ui.recording) { notice("Load Bank: not in a take"); return; }
+    if (track().engine != EngineKind::Sampler) { notice("Choose a kit track first"); return; }
+    if (ui.recording) { notice("Stop recording first"); return; }
     kit_held.reset();
     auto& sheet = ui.kit_sheet;
     sheet = UiState::KitSheet {};
@@ -190,8 +225,8 @@ void Context::load_bank_set(std::unique_ptr<BankSet> set, const std::string& nam
 
 void Context::load_bank(const BankFile& bank, const std::string& name) {
     auto& t = track();
-    if (t.engine != EngineKind::Sampler) { notice("Load Bank: kit tracks"); return; }
-    if (ui.recording) { notice("Load Bank: not in a take"); return; }
+    if (t.engine != EngineKind::Sampler) { notice("Choose a kit track first"); return; }
+    if (ui.recording) { notice("Stop recording first"); return; }
     unsigned into = t.bank % sampler_banks;
     std::string bank_name = std::string("Bank ") + char('A' + into), what = "Load " + bank_name; // the notice holds 31 characters
     Edit edit = begin_edit(what.c_str(), ui.track, -1, false);
@@ -203,7 +238,7 @@ void Context::load_bank(const BankFile& bank, const std::string& name) {
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
     dirty = true;
-    notice(result.missing ? bank_name + ": " + std::to_string(result.missing) + " pads had no slot" : bank_name + ": " + name);
+    notice(result.missing ? bank_name + ": " + std::to_string(result.missing) + " pads empty: no room left" : bank_name + ": " + name);
 }
 
 // SD card access (parity phase 10b): the service thread lends the card; the

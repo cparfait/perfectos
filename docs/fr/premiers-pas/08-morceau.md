@@ -230,8 +230,8 @@ MPC. Pour continuer, choisis ce qui te fait envie dans le
 - [Tableaux des raccourcis](../guide/shortcut-tables.md) : tous les gestes
   sur une page.
 
-Garde le [glossaire](../glossaire.md) sous la main, refais les leçons de
-l'appareil quand tu veux (Menu → **GO** → pad 16 **LEARN**), et surtout :
-fais de la musique. Félicitations !
+Garde le [glossaire](../glossaire.md) et la [fiche mémo](../fiche.md) sous
+la main, refais les leçons de l'appareil quand tu veux (Menu → **GO** → pad
+16 **LEARN**), et surtout : fais de la musique. Félicitations !
 
 [← Précédent](07-mixer.md) · [Sommaire](README.md)

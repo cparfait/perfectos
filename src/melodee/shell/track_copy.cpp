@@ -39,7 +39,7 @@ void restore_track(Context& c, unsigned t, const TrackState& state) {
 void copy_track(Context& c, unsigned from, unsigned to) {
     from %= track_count; to %= track_count;
     if (from == to) return;
-    if (c.ui.recording) { c.notice("Copy track: not in a take"); return; }
+    if (c.ui.recording) { c.notice("Stop recording first"); return; }
     std::string what = "Copy track " + std::to_string(from + 1) + " to " + std::to_string(to + 1);
     Edit edit = c.begin_edit(what.c_str(), to, -1, false);
     edit.track_before = std::make_unique<TrackState>(track_state(c, to));
@@ -135,7 +135,7 @@ void move_track(Context& c, unsigned from, unsigned to) {
 void clear_track(Context& c, unsigned t) {
     t %= track_count;
     std::string name = "Track " + std::to_string(t + 1);
-    if (c.ui.recording) { c.notice("Clear track: not in a take"); return; }
+    if (c.ui.recording) { c.notice("Stop recording first"); return; }
     if (!track_clearable(c.project.tracks[t], c.patterns.at[t])) { c.notice(name + " is empty"); return; }
     std::string what = "Clear track " + std::to_string(t + 1);
     Edit edit = c.begin_edit(what.c_str(), t, -1, false);

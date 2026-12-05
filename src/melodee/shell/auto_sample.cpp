@@ -98,7 +98,7 @@ void Context::autosample(unsigned track, const AutoSampleSettings& settings, boo
         if (host_recording()) { notice("A take is under way"); return; }
     }
     const std::string root = library ? library->root() : std::string();
-    if (root.empty()) { notice("No card"); return; }
+    if (root.empty()) { notice("No SD card"); return; }
     // Samples/Keygroups/<name>/, a number after the name when one is there already.
     const fs::path top = fs::path(root) / "Keygroups";
     const std::string base = autosample_name(t);
@@ -289,7 +289,7 @@ void Context::autosample_landed(const AutoSampleResult& r) {
     edit.track_before = std::make_unique<TrackState>(track_state(*this, t));
     load_sound(t, EngineKind::Keygroup, 0);
     int slot = sample_slot(r.program, r.name.substr(0, sizeof(SampleRef::name) - 1));
-    if (slot < 0) { restore_track(*this, t, *edit.track_before); notice("Samples full"); return; }
+    if (slot < 0) { restore_track(*this, t, *edit.track_before); notice("No room for more samples"); return; }
     TrackState after = track_state(*this, t);
     Track& made = after.track;
     made.set_name(r.name.c_str());

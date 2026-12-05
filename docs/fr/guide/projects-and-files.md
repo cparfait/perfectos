@@ -1,6 +1,6 @@
 # Projets et fichiers
 
-Précédent : [MIDI et synchronisation](midi-and-sync.md) · [Sommaire](../GUIDE.md) · Suivant : [Réglages](settings.md)
+Précédent : [MIDI et synchronisation](midi-and-sync.md) · [Sommaire](../GUIDE.md) · Suivant : [Beat-Train](beat-train.md)
 
 **En bref :** un projet, c'est tout ton travail (séquences, sons et réglages)
 rangé dans un fichier sur la carte SD, la petite carte mémoire glissée dans
@@ -269,6 +269,15 @@ Pendant que Perfect'OS tourne, relie le MPC à un ordinateur en USB-C et
 ouvre **http://perfectos.local** (ou **http://192.168.155.1**) dans un
 navigateur.
 
+**Démarrer**, en haut de la page d'accueil, mène à l'essentiel : trois
+cartes (Beat-Train, Morceau → Kit, Premiers pas) et le **projet ouvert sur la
+MPC**, avec son nom et s'il a des changements non enregistrés. **Nouveau
+projet** en ouvre un neuf (avec le kit d'usine sur la piste 1),
+**Enregistrer** sauvegarde celui en cours, **Ouvrir…** liste les projets de
+la carte. Avant de quitter un projet qui a des changements, la page demande :
+**Enregistrer d'abord**, **Continuer sans enregistrer** ou **Annuler**. Le
+lien **Fiche d'une page** ouvre le mémo à imprimer.
+
 La page parle cinq langues : **FR**, **EN**, **DE**, **IT** et **ES**, en
 haut à droite. Clique sur une langue pour changer : le navigateur s'en
 souvient pour la prochaine fois. Le manuel n'existe qu'en français et en
@@ -329,62 +338,6 @@ Dans l'onglet **Fichiers**, ouvre le dossier où ranger le kit (par exemple
 Les fichiers cachés de macOS (`._…`, `__MACOSX`) sont laissés de côté. Sur le
 MPC, le kit apparaît ensuite dans le navigateur (**SAMPLE SELECT**).
 
-## Beat-Train sur la page web
-
-L'onglet **Beat-Train** de la page web transforme les pads du MPC en
-batterie de jeu de rythme. Le morceau joue sur l'ordinateur, les notes
-défilent à l'écran, et tu les frappes sur les pads au bon moment.
-
-1. Relie le MPC à l'ordinateur en USB-C, Perfect'OS allumé, et ouvre
-   **perfectos.local**, onglet **Beat-Train**.
-2. Frappe quelques pads : le schéma des pads s'allume et le voyant dit
-   **Pads : connectés**.
-3. Choisis un morceau, puis **Jouer**. Trois secondes de décompte, et c'est
-   parti.
-
-**Le morceau démo.** Perfect'OS arrive avec « Le Cercle » de Cris Tof, prêt
-à jouer : son morceau Beat-Train, ses stems (`PerfectOS/Samples/Stems`) et
-son kit, la banque **Le Cercle** à charger avec **LOAD KIT** (banque A rangée
-comme Beat-Train). Ils sont copiés une seule fois sur la carte au premier
-démarrage : si tu les supprimes, ils ne reviennent pas.
-
-**Les pads**, comme dans l'appli Beat-Train : pad 1 la caisse claire (rouge),
-2 le charleston (jaune), 3 le tom (bleu), 4 la cymbale (vert), 5 la grosse
-caisse (la barre orange qui traverse l'écran), 8 le tom basse (vert aussi).
-Les autres pads ne jouent pas de note.
-
-**Les morceaux** viennent du dossier `BeatTrain/Songs` de la carte, un
-dossier par morceau, au format ouvert `song.ini` + `notes.mid` + fichiers
-`.ogg` (celui de Clone Hero). Les mêmes morceaux marchent dans le système
-BeatTrain du menu de démarrage. Le jeu lit la partie **PART DRUMS** du
-`notes.mid`.
-
-**Réglages :**
-
-- **Difficulté** : Expert, Difficile, Moyen ou Facile, si le morceau les a.
-- **Vitesse de défilement** : plus vite, les notes sont plus espacées.
-- **Décalage audio** : si tes frappes tombent toujours un peu tôt ou tard,
-  décale ici, par pas de 5 ms.
-- **Couper la batterie du morceau** : le fichier `drums.ogg` se tait, c'est
-  toi qui joues la batterie.
-- **Sons des pads** : quand le morceau a un dossier `sounds` (un son par
-  couleur : `kick`, `red`, `yellow`, `blue`, `orange`, `green`, comme ceux
-  de Beat-Train et de Trackyard), l'ordinateur joue le bon son à chaque
-  frappe.
-- **Supprimer**, à côté de **Jouer**, efface le dossier du morceau de la
-  carte, après confirmation.
-
-Chaque frappe est jugée **Perfect** (à 45 ms près), **Bien** (90 ms) ou
-**Juste** (150 ms). Une note passée sans frappe est **Ratée** et remet la
-série à zéro. Toutes les 10 notes réussies d'affilée, le multiplicateur
-monte, jusqu'à x4. Le meilleur score de chaque morceau reste dans le
-navigateur.
-
-Le MPC joue aussi les sons de ses pads pendant la partie : charge la banque
-du kit (sa banque A est rangée comme Beat-Train), ou baisse le volume du MPC
-pour n'entendre que l'ordinateur. Sans MPC, le clavier joue aussi : Espace pour la
-grosse caisse, D F J K pour les couleurs.
-
 ## D'un morceau à un kit, sur la page web
 
 L'onglet **Morceau → Kit** de la page web fait d'un morceau (MP3, WAV,
@@ -432,6 +385,14 @@ La page montre les 16 pads : clique-les pour écouter chaque son. **Télécharge
 le kit (.zip)** récupère les sons du kit sur l'ordinateur, et chaque stem a son
 lien de téléchargement. Les kits déjà créés sont listés en bas de la page.
 
+**Charger sur la MPC.** Ce bouton, sous les pads ou dans la liste des kits,
+ouvre sur la MPC un nouveau projet avec le kit sur la piste 1 : toutes ses
+banques à leur place (A le kit, B les stems, C le kit façon MPC, D à F les
+chops), sans passer par le navigateur ni LOAD KIT. Le projet prend le nom du
+kit et le tempo de sa banque. Si le projet ouvert sur la MPC a des changements
+non enregistrés, la page demande d'abord : **Enregistrer puis charger**,
+**Charger sans enregistrer** ou **Annuler**.
+
 **Recadrer un son du kit.** Clique un pad : sa forme d'onde s'ouvre dans la
 piste de batterie, autour du coup. Glisse le trait vert (début) et le trait
 rouge (fin), écoute avec **Écouter la découpe**, puis **Enregistrer** : la MPC
@@ -441,7 +402,7 @@ recharge la banque pour entendre le nouveau son.
 **Beat-Train.** Chaque kit crée aussi un morceau dans `BeatTrain/Songs/<nom>` :
 sa partition de batterie (4 niveaux) tirée des coups de la piste de batterie,
 les quatre stems comme son, et un dossier `sounds` avec les sons du kit pour
-chaque pad. **Jouer dans Beat-Train** ouvre la page du jeu. Pour
+chaque pad. **Jouer dans Beat-Train** ouvre la page du jeu (voir [Beat-Train](beat-train.md)). Pour
 un kit créé avant, **Créer pour Beat-Train** dans la liste le fabrique.
 
 **Supprimer un kit.** **Supprimer**, dans la liste, montre d'abord tout ce qui
@@ -500,4 +461,4 @@ menu reste en place et les autres systèmes aussi.
 
 ---
 
-Précédent : [MIDI et synchronisation](midi-and-sync.md) · [Sommaire](../GUIDE.md) · Suivant : [Réglages](settings.md)
+Précédent : [MIDI et synchronisation](midi-and-sync.md) · [Sommaire](../GUIDE.md) · Suivant : [Beat-Train](beat-train.md)

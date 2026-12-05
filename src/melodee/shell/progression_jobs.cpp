@@ -151,7 +151,7 @@ void prog_save(Context& c, unsigned pad, unsigned index) {
     const auto shown = prog_pad_name(t, index); // as the pad names it, in the key K2 KEY moved it to
     const std::string chord = shown.bass.empty() ? shown.chord : shown.chord + "/" + shown.bass;
     if (!folder.empty() && write_progression(folder + "/" + t.prog.file + ".progression", t.prog)) c.notice("Pad " + std::to_string(pad + 1) + ": " + chord);
-    else c.notice("Not saved: no card");
+    else c.notice("Not saved: no SD card");
     c.prog_paths.clear(); // listed again on the next wheel turn, with this one
 }
 
@@ -206,7 +206,7 @@ bool prog_store_pad(Context& c, unsigned pad) {
     static_assert(sizeof(t.prog.name) == sizeof(t.prog.file), "name and file the same size");
     if (!t.prog.name[0]) std::memcpy(t.prog.name, t.prog.file, sizeof(t.prog.name));
     if (!folder.empty() && write_progression(folder + "/" + t.prog.file + ".progression", t.prog)) c.notice("Pad " + std::to_string(pad + 1) + ": " + t.prog.chords[index].name);
-    else c.notice("Not saved: no card");
+    else c.notice("Not saved: no SD card");
     c.prog_paths.clear(); // listed again on the next wheel turn, with this one
     return true;
 }

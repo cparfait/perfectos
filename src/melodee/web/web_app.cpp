@@ -178,6 +178,9 @@ Reply WebApp::handle(const Request& request, const Body& body) {
     if (get && request.path == "/songkit/files") return song_kit_files(request, false);
     if (request.method == "POST" && request.path == "/songkit/beattrain") return song_kit_chart(request);
     if (request.method == "POST" && request.path == "/songkit/delete") return song_kit_files(request, true);
+    if (request.method == "POST" && request.path == "/songkit/load") return song_kit_load(request);
+    if (get && request.path == "/project") return project_state();
+    if (request.method == "POST" && request.path.rfind("/project/", 0) == 0) return project_ask(request);
     if (get && request.path == "/stems/model") return stems_model();
     if (request.method == "POST" && request.path == "/songkit/stop") { song_kit.cancel(); return song_kit_status(); }
     if (request.method == "POST" && request.path == "/update") return upload_update(request, body);
@@ -486,6 +489,68 @@ Reply WebApp::song_kit_chart(const Request& request) {
     std::string why;
     if (!song_kit.start_chart(f.card, query_of(request, "name"), why)) return fail(409, why);
     return song_kit_status();
+}
+
+void WebApp::put_project(const std::string& name, bool dirty, bool saved) {
+    std::lock_guard<std::mutex> held(project_lock);
+    project_name = name; project_dirty = dirty; project_saved = saved;
+}
+
+bool WebApp::take_kit_load(KitLoad& out) {
+    std::lock_guard<std::mutex> held(project_lock);
+    if (!kit_load) return false;
+    out = std::move(*kit_load);
+    kit_load.reset();
+    return true;
+}
+
+Reply WebApp::project_state() {
+    std::lock_guard<std::mutex> held(project_lock);
+    return {200, "application/json; charset=utf-8", "{\"name\":" + json_text(project_name) + ",\"dirty\":" + (project_dirty ? "true" : "false") +
+            ",\"saved\":" + (project_saved ? "true" : "false") + ",\"loading\":" + (kit_load ? "true" : "false") + "}"};
+}
+
+// The kit's bank file (Samples/Banks/<name> <tempo> BPM.mldb, the newest of its name) into a new project on the MPC.
+Reply WebApp::song_kit_load(const Request& request) {
+    Facts f = current();
+    if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
+    const std::string name = query_of(request, "name");
+    std::string bank;
+    fs::file_time_type newest {};
+    std::error_code error;
+    for (const auto& file : melodee::SongKit::kit_files(f.card, name))
+        if (fs::path(file).extension() == ".mldb") {
+            const auto when = fs::last_write_time(file, error);
+            if (bank.empty() || (!error && when > newest)) { bank = file; newest = when; }
+        }
+    if (bank.empty()) return fail(404, "This kit has no bank on the card");
+    {
+        std::lock_guard<std::mutex> held(project_lock);
+        kit_load = KitLoad {KitLoad::Kit, bank, name, query_of(request, "save") == "1"};
+    }
+    return {200, "application/json; charset=utf-8", "{\"bank\":" + json_text(fs::path(bank).stem().string()) + "}"};
+}
+
+Reply WebApp::project_ask(const Request& request) {
+    Facts f = current();
+    if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
+    KitLoad ask;
+    ask.save = query_of(request, "save") == "1";
+    if (request.path == "/project/new") ask.kind = KitLoad::New;
+    else if (request.path == "/project/save") ask.kind = KitLoad::Save;
+    else if (request.path == "/project/open") {
+        fs::path file;
+        std::string why;
+        if (!card_place(f.card, query_of(request, "path"), file, why)) return fail(404, why);
+        std::error_code error;
+        if (file.extension() != ".mldp" || !fs::is_regular_file(file, error)) return fail(404, "Not a Perfect'OS project");
+        ask.kind = KitLoad::Open;
+        ask.bank = file.string();
+        ask.name = file.stem().string();
+    } else return fail(404, "Not found");
+    std::lock_guard<std::mutex> held(project_lock);
+    kit_load = std::move(ask);
+    return {200, "application/json; charset=utf-8", "{\"asked\":true}"};
 }
 
 Reply WebApp::song_kit_files(const Request& request, bool remove) {

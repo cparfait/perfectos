@@ -59,6 +59,19 @@ const BT_WORDS = {
     "Juste": "Bien", "Raté": "Fallo", "Série max": "Mejor racha", "Fin du morceau": "Fin de la canción", "Arrêté": "Parado", "Grosse caisse": "Bombo", "Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "Los pads, como en Beat-Train: 1 caja, 2 charles, 3 tom, 4 platillo, 5 bombo, 8 tom de suelo.", "Sons des pads (dossier sounds du morceau)": "Sonidos de los pads (carpeta sounds de la canción)", "Supprimer": "Eliminar", "Supprimer ce morceau de la carte ?": "¿Eliminar esta canción de la tarjeta?", "Impossible de supprimer :": "No se pudo eliminar:"},
 };
 
+// Perfect'OS: for beginners, kick and snare alone, and the next level offered at 80 %.
+const BT_STEP_WORDS = {
+  en: {"Débutant : grosse caisse et caisse claire seulement": "Beginner: kick and snare only", "Bravo ! Ajoute maintenant les autres pads.": "Well done! Now add the other pads.",
+    "Bravo ! Essaie le niveau au-dessus.": "Well done! Try the next level up.", "Tous les pads": "All the pads", "Niveau suivant": "Next level"},
+  de: {"Débutant : grosse caisse et caisse claire seulement": "Anfänger: nur Bassdrum und Snare", "Bravo ! Ajoute maintenant les autres pads.": "Super! Nimm jetzt die anderen Pads dazu.",
+    "Bravo ! Essaie le niveau au-dessus.": "Super! Probier die nächste Stufe.", "Tous les pads": "Alle Pads", "Niveau suivant": "Nächste Stufe"},
+  it: {"Débutant : grosse caisse et caisse claire seulement": "Principiante: solo cassa e rullante", "Bravo ! Ajoute maintenant les autres pads.": "Bravo! Ora aggiungi gli altri pad.",
+    "Bravo ! Essaie le niveau au-dessus.": "Bravo! Prova il livello successivo.", "Tous les pads": "Tutti i pad", "Niveau suivant": "Livello successivo"},
+  es: {"Débutant : grosse caisse et caisse claire seulement": "Principiante: solo bombo y caja", "Bravo ! Ajoute maintenant les autres pads.": "¡Bien! Ahora añade los otros pads.",
+    "Bravo ! Essaie le niveau au-dessus.": "¡Bien! Prueba el nivel siguiente.", "Tous les pads": "Todos los pads", "Niveau suivant": "Nivel siguiente"},
+};
+for (const l in BT_STEP_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_STEP_WORDS[l]);
+
 window.addEventListener("DOMContentLoaded", () => {
   const lang = document.documentElement.lang || "fr";
   const T = s => (BT_WORDS[lang] && s in BT_WORDS[lang]) ? BT_WORDS[lang][s] : s;
@@ -82,7 +95,10 @@ window.addEventListener("DOMContentLoaded", () => {
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem("bt." + k); localStorage.setItem("bt." + k, v); } catch (e) {} return null; };
 
   // ---- settings
-  const diff = el("bt-diff"), speed = el("bt-speed"), offset = el("bt-offset"), mute = el("bt-mute"), padSounds = el("bt-sounds");
+  const diff = el("bt-diff"), speed = el("bt-speed"), offset = el("bt-offset"), mute = el("bt-mute"), padSounds = el("bt-sounds"), simple = el("bt-simple");
+  if (store("simple") !== null) simple.checked = store("simple") === "1";
+  simple.addEventListener("change", () => store("simple", simple.checked ? "1" : "0"));
+  let last = null; // the song played last, for the next level's button
   for (const [input, key] of [[diff, "diff"], [speed, "speed"], [offset, "offset"]]) { const v = store(key); if (v !== null) input.value = v; }
   if (store("mute") !== null) mute.checked = store("mute") === "1";
   if (store("sounds") !== null) padSounds.checked = store("sounds") === "1";
@@ -273,7 +289,8 @@ window.addEventListener("DOMContentLoaded", () => {
     el("bt-list").querySelectorAll("button").forEach(b => { b.disabled = true; });
     try {
       const midi = readMidi(await (await fetch(file(path + "/" + mid.name))).arrayBuffer());
-      const notes = drumChart(midi, +diff.value);
+      const notes = drumChart(midi, +diff.value).filter(n => !simple.checked || n.lane <= 1); // Beginner: the kick and the snare
+      last = {path, ini, title};
       if (!notes.length) { alert(T("Pas de partition de batterie à ce niveau.")); return; }
       audio = audio || new (window.AudioContext || window.webkitAudioContext)({latencyHint: "interactive"});
       await audio.resume();
@@ -418,6 +435,13 @@ window.addEventListener("DOMContentLoaded", () => {
       const rows = [["Score", this.score.toLocaleString()], ["Précision", acc], ["Série max", this.best], ["Perfect", this.counts.Perfect],
         ["Bien", this.counts.Bien], ["Juste", this.counts.Juste], ["Raté", this.counts["Raté"]]];
       el("bt-stats").innerHTML = rows.map(([k, v]) => '<div class="card"><span class="label">' + T(k) + '</span><span class="value">' + v + "</span></div>").join("");
+      // 80 % and up at the end: the next step, the other pads first, then the level above
+      const good = ended && this.judged && 100 * this.points / (300 * this.judged) >= 80;
+      const step = !good ? "" : simple.checked ? "pads" : +diff.value < 3 ? "level" : "";
+      el("bt-next").hidden = !step;
+      el("bt-next-word").textContent = step === "pads" ? T("Bravo ! Ajoute maintenant les autres pads.") : T("Bravo ! Essaie le niveau au-dessus.");
+      el("bt-up").textContent = step === "pads" ? T("Tous les pads") : T("Niveau suivant");
+      el("bt-up").dataset.step = step;
     }
   }
   // Rejouer: the same chart and audio, the drums stem kept apart again
@@ -425,6 +449,12 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!game) return;
     const old = game;
     game = new Game(old.path, old.title, old.notes.map(n => ({...n, judged: false})), old.tracks, old.delay, old.hits);
+  });
+  el("bt-up").addEventListener("click", () => {
+    if (el("bt-up").dataset.step === "pads") { simple.checked = false; store("simple", "0"); }
+    else { diff.value = String(Math.min(3, +diff.value + 1)); store("diff", diff.value); }
+    el("bt-result").hidden = true;
+    if (last) start(last.path, last.ini, last.title);
   });
   el("bt-back").addEventListener("click", () => { game = null; el("bt-result").hidden = true; el("bt-setup").hidden = false; loadSongs(); });
   el("bt-stop").addEventListener("click", () => { if (game) game.finish(false); });

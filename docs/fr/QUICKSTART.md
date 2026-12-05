@@ -6,6 +6,10 @@ dans l'ordre : chacune prend quelques minutes. Les mots techniques sont
 expliqués au fil du texte et dans le [glossaire](glossaire.md). Pour chaque
 page et chaque commande en détail, lis le [guide de l'utilisateur](GUIDE.md).
 
+**Tu débutes ?** Installe Perfect'OS avec l'étape 1, puis suis le cours
+[Premiers pas](premiers-pas/README.md) : il t'apprend chaque geste pas à pas.
+Garde la [fiche mémo](fiche.md) à côté de la machine.
+
 Perfect'OS est un fork (une version dérivée) de Melodee, créé par Kerem Kiliç
 (Ellic Studio).
 
@@ -81,6 +85,11 @@ plug-ins et des mises à jour, transfère des fichiers vers la carte et depuis
 elle, et contient ce démarrage rapide et le guide de l'utilisateur. Pour
 mettre Perfect'OS à jour plus tard, voir
 [Projets et fichiers](guide/projects-and-files.md).
+
+> **Et maintenant ?** Perfect'OS est installé. Si tu débutes, passe aux
+> [Premiers pas](premiers-pas/README.md) : neuf modules courts, de
+> « Bienvenue » à « Faire un morceau ». Si tu connais déjà un MPC, continue
+> ce démarrage rapide à l'étape 2.
 
 ## 2. Découvrir les commandes
 
@@ -366,6 +375,10 @@ Quand Perfect'OS redémarre, il rouvre le projet que tu avais ouvert.
 
 ## Pour la suite
 
+- [Premiers pas](premiers-pas/README.md) : le cours pour débutants, module
+  par module, la machine sous les mains.
+- [Fiche mémo](fiche.md) : les boutons et les gestes de base sur une page à
+  imprimer.
 - [Si tu viens du MPC Sample d'origine](guide/coming-from-the-stock-mpc-sample.md) :
   ce qui est pareil et ce qui change.
 - [Séquencement](guide/sequencing.md) : patterns, séquences, Roll, Step Edit

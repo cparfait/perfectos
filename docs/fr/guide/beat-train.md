@@ -1,0 +1,118 @@
+# Beat-Train
+
+Précédent : [Projets et fichiers](projects-and-files.md) · [Sommaire](../GUIDE.md) · Suivant : [Réglages](settings.md)
+
+## En bref
+
+Beat-Train est un jeu de rythme sur la page web de Perfect'OS. Le morceau
+joue sur l'ordinateur, les notes de batterie défilent à l'écran, et tu les
+frappes sur les pads du MPC au bon moment. Perfect'OS arrive avec un morceau
+démo, et l'onglet **Morceau → Kit** fabrique un morceau Beat-Train à partir
+de n'importe quel morceau.
+
+## Jouer
+
+1. Relie le MPC à l'ordinateur en USB-C, Perfect'OS allumé, et ouvre
+   **perfectos.local**, onglet **Beat-Train**.
+2. Frappe quelques pads : le schéma des pads s'allume et le voyant dit
+   **Pads : connectés**.
+3. Choisis un morceau dans la liste (avec sa pochette quand il en a une),
+   puis **Jouer**. Trois secondes de décompte, et c'est parti.
+4. **Arrêter** termine la partie. À la fin, **Rejouer** relance le même
+   morceau, **Autre morceau** revient à la liste.
+
+Sans MPC, le clavier joue aussi : Espace pour la grosse caisse, D F J K pour
+les couleurs.
+
+## Les pads
+
+Les pads sont rangés comme dans l'appli Beat-Train :
+
+| Pad | Son | Couleur à l'écran |
+|---|---|---|
+| 1 | Caisse claire | Rouge |
+| 2 | Charleston | Jaune |
+| 3 | Tom | Bleu |
+| 4 | Cymbale | Vert |
+| 5 | Grosse caisse | Barre orange qui traverse l'écran |
+| 8 | Tom basse | Vert |
+
+Les autres pads ne jouent pas de note.
+
+Le MPC joue aussi les sons de ses pads pendant la partie : charge le kit du
+morceau (**Charger sur la MPC** dans l'onglet **Morceau → Kit**, ou sa banque
+avec LOAD KIT ; sa banque A est rangée comme ci-dessus), ou baisse le
+volume du MPC pour n'entendre que l'ordinateur.
+
+## Réglages
+
+- **Difficulté** : Facile (au départ), Moyen, Difficile ou Expert, si le
+  morceau les a.
+- **Débutant : grosse caisse et caisse claire seulement** (coché au départ) :
+  seules les notes des pads 5 et 1 tombent.
+- **Vitesse de défilement** : plus vite, les notes sont plus espacées.
+- **Décalage audio** : si tes frappes tombent toujours un peu tôt ou tard,
+  décale ici, par pas de 5 ms.
+- **Couper la batterie du morceau** : la piste de batterie (`drums.ogg`) se
+  tait, c'est toi qui joues la batterie.
+- **Sons des pads** : quand le morceau a un dossier `sounds`, l'ordinateur
+  joue le bon son à chaque frappe (voir [Les morceaux](#les-morceaux)).
+
+## Le score
+
+Chaque frappe est jugée **Perfect** (à 45 ms près), **Bien** (90 ms) ou
+**Juste** (150 ms). Une note passée sans frappe est **Ratée** et remet la
+série à zéro. Toutes les 10 notes réussies d'affilée, le multiplicateur
+monte, jusqu'à x4. À la fin, la page montre la précision et le nombre de
+chaque jugement. Le meilleur score de chaque morceau reste dans le
+navigateur et s'affiche dans la liste.
+
+À 80 % de précision ou plus à la fin d'un morceau, la page propose l'étape
+suivante : d'abord **Tous les pads** (le mode Débutant s'éteint), puis
+**Niveau suivant**. Un appui relance le morceau à ce niveau.
+
+## Le morceau démo
+
+Perfect'OS arrive avec « Le Cercle » de Cris Tof, prêt à jouer :
+
+- son morceau Beat-Train, avec sa pochette et les sons de ses pads ;
+- ses quatre stems dans `PerfectOS/Samples/Stems` ;
+- son kit, la banque **Le Cercle 91 BPM** dans `PerfectOS/Samples/Banks`, à
+  ouvrir avec **LOAD KIT** (banque A rangée comme Beat-Train, banque B les
+  stems, banque C le kit façon MPC). Sa pochette s'affiche aussi sur le MPC.
+
+Ils sont copiés une seule fois sur la carte, au premier démarrage : si tu les
+supprimes, ils ne reviennent pas. Ce morceau est l'œuvre de Cris Tof, tous
+droits réservés, partagé avec Perfect'OS avec son accord.
+
+## Créer un morceau
+
+L'onglet **Morceau → Kit** de la page web (voir
+[D'un morceau à un kit](projects-and-files.md#dun-morceau-à-un-kit-sur-la-page-web))
+crée un morceau Beat-Train pour chaque kit : la partition de batterie (4
+niveaux) tirée des coups de la piste de batterie, les quatre stems comme son
+et un dossier `sounds` avec les sons principaux du kit. **Jouer dans
+Beat-Train** ouvre la page du jeu sur ce morceau. Pour un kit créé avant,
+**Créer pour Beat-Train** dans la liste des kits le fabrique.
+
+## Les morceaux
+
+Les morceaux viennent du dossier `BeatTrain/Songs` de la carte, un dossier
+par morceau, au format ouvert de Clone Hero :
+
+- `song.ini` : le titre, l'artiste, le décalage ;
+- `notes.mid` : la partition, dont le jeu lit la partie **PART DRUMS** ;
+- les fichiers son (`.ogg`, `.opus`, `.mp3` ou `.wav`), dont `drums` pour la
+  batterie ;
+- `album.jpg` ou `album.png` : la pochette montrée dans la liste ;
+- `sounds/` : un son par couleur, `kick`, `red`, `yellow`, `blue`, `orange`,
+  `green`, comme ceux de Beat-Train et de Trackyard.
+
+Les mêmes morceaux marchent dans le système BeatTrain du menu de démarrage.
+Pour en ajouter, copie leur dossier dans `BeatTrain/Songs` (par l'accès à la
+carte SD ou la page web), puis **Actualiser**.
+
+**Supprimer**, à côté de **Jouer**, efface le dossier du morceau de la
+carte, après confirmation. On ne peut pas l'annuler.
+
+Précédent : [Projets et fichiers](projects-and-files.md) · [Sommaire](../GUIDE.md) · Suivant : [Réglages](settings.md)

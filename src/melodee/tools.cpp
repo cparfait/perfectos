@@ -1276,6 +1276,35 @@ const Preview previews[] {
     {"stageemptyaudio", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Audio); }}, // freeze plan F3
     {"askotheros", [](Shell&, Snapshot& s) { s.ui.ask = UiState::Ask::OtherOs; s.ui.ask_pick = 2; }}, // Perfect'OS: MENU GO pad 10
     {"menulanguage", [](Shell&, Snapshot& s) { s.ui.menu = menu_language_view; s.ui.menu_row = 1; }}, // Perfect'OS: the first start
+    {"helpstagefr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Stage; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helpstageen", [](Shell&, Snapshot& s) { s.ui.page = PageId::Stage; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helpsamplesfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Samples; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helpsamplesen", [](Shell&, Snapshot& s) { s.ui.page = PageId::Samples; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helprecordfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Record; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helprecorden", [](Shell&, Snapshot& s) { s.ui.page = PageId::Record; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helpchopfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Chop; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helpchopen", [](Shell&, Snapshot& s) { s.ui.page = PageId::Chop; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helpscenesfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Scenes; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helpscenesen", [](Shell&, Snapshot& s) { s.ui.page = PageId::Scenes; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helppatternsfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Patterns; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helppatternsen", [](Shell&, Snapshot& s) { s.ui.page = PageId::Patterns; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helpmixerfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Mixer; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helpmixeren", [](Shell&, Snapshot& s) { s.ui.page = PageId::Mixer; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helpsongfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Song; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helpsongen", [](Shell&, Snapshot& s) { s.ui.page = PageId::Song; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helpprojectfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Project; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helpprojecten", [](Shell&, Snapshot& s) { s.ui.page = PageId::Project; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helpsettingspagefr", [](Shell&, Snapshot& s) { s.ui.page = PageId::SettingsPage; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helpsettingspageen", [](Shell&, Snapshot& s) { s.ui.page = PageId::SettingsPage; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"helptempofr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Tempo; s.ui.menu = menu_help_view; s.ui.settings.language = 1; }},
+    {"helptempoen", [](Shell&, Snapshot& s) { s.ui.page = PageId::Tempo; s.ui.menu = menu_help_view; s.ui.settings.language = 0; }},
+    {"welcomeen", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 0; }},
+    {"welcomefr", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 1; }},
+    {"welcomede", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 2; }},
+    {"welcomeit", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 3; }},
+    {"welcomees", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 4; }},
+    {"menuwelcomefr", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // Perfect'OS: after the language
+    {"menuhelpfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Stage; s.ui.menu = menu_help_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // HELP on Stage
     {"menulearnfr", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }},
     {"stageemptylearn", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Learn); }}, // Perfect'OS: LEARN
     {"stageemptysynth", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Plugin); }},

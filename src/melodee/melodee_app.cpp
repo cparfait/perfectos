@@ -229,6 +229,20 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
         context.mixdown(stems_name.data());
         context.ui.export_kind = kind;
     }
+    { // Perfect'OS: the web page's Load on the MPC (web_app.h), and the project's state it asks about first
+        auto& context = shell.context();
+        melodee::web::WebApp::KitLoad load;
+        if (web.take_kit_load(load)) {
+            using K = melodee::web::WebApp::KitLoad;
+            if (load.kind == K::Kit) context.web_load_kit(load.bank, load.name, load.save);
+            else context.web_project(load.kind == K::New ? 0 : load.kind == K::Save ? 1 : 2, load.bank, load.save);
+        }
+        static int64_t told = 0;
+        if (now_ms() - told >= 500) {
+            told = now_ms();
+            web.put_project(context.project.name, context.dirty, !context.project_path.empty());
+        }
+    }
     Remote remote;
     while (presses.pop(remote)) {
         touched.store(now_ms(), std::memory_order_relaxed); // a remote press, as a hand's

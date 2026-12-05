@@ -503,7 +503,8 @@ de ton kit restent tels quels.
    banque remplie du kit va dans la banque affichée.
 3. Pour ajouter la banque B du kit comme ta banque D, tourne jusqu'à
    **BANK D** et appuie jusqu'à ce qu'elle affiche `from B`.
-4. Tourne jusqu'à **LOAD** et appuie.
+4. Tourne jusqu'à **LOAD** et appuie (ou appuie sur **B3**, **LOAD**, de
+   n'importe quelle carte). **B1** (**BACK**) ferme la fiche sans rien charger.
 
 L'en-tête montre les banques remplies du kit et combien de pads chacune
 contient. Tourne l'encodeur pour passer d'une carte à l'autre ; appuie dessus
