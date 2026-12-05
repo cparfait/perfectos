@@ -375,8 +375,8 @@ monte, jusqu'à x4. Le meilleur score de chaque morceau reste dans le
 navigateur.
 
 Le MPC joue aussi les sons de ses pads pendant la partie : charge la banque
-du kit et passe en **PAD BANK C**, rangée comme Beat-Train, ou baisse le
-volume du MPC pour n'entendre que l'ordinateur. Sans MPC, le clavier joue aussi : Espace pour la
+du kit (sa banque A est rangée comme Beat-Train), ou baisse le volume du MPC
+pour n'entendre que l'ordinateur. Sans MPC, le clavier joue aussi : Espace pour la
 grosse caisse, D F J K pour les couleurs.
 
 ## D'un morceau à un kit, sur la page web
@@ -407,13 +407,14 @@ pendant ce temps.
 - Les quatre stems dans `Samples/Stems` : `<nom> DRUMS`, `BASS`, `MUSIC`
   et `VOCALS`.
 - Les sons du kit dans `Samples/Song Kits/<nom>` : les coups de la piste de
-  batterie, triés par leur son. Pads 1-2 grosses caisses, 3-4 et 8 caisses
-  claires, 5-6 charleston fermé, 7 charleston ouvert ou cymbale (les trois
-  charlestons se coupent entre eux), 9 à 16 les autres percussions.
+  batterie, triés par leur son : pour chaque type, d'abord le son qui revient
+  le plus dans le morceau.
 - Une banque dans `Samples/Banks`, nommée `<nom> <tempo> BPM` : la banque A
-  est le kit, la banque B les quatre stems sur les pads 1 à 4, la banque C
-  les sons du kit sur les pads de Beat-Train (1 caisse claire, 2 charleston,
-  3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse), les
+  est le kit rangé comme Beat-Train (1 caisse claire, 2 charleston, 3 tom,
+  4 cymbale, 5 grosse caisse, 6 deuxième caisse claire, 7 charleston ouvert,
+  8 tom basse, 9 à 16 d'autres variantes), la banque B les quatre stems sur
+  les pads 1 à 4, la banque C le même kit rangé façon MPC (1-2 grosses
+  caisses, 3-4 et 8 caisses claires, 5-6 charleston fermé, 7 ouvert), les
   banques D, E et F 16 chops de la basse, de la musique et des voix, mesure
   par mesure sur le tempo (une piste presque muette n'a pas de banque).
   Ouvre-la depuis le navigateur de samples, dossier **Banks**, comme une

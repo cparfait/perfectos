@@ -313,9 +313,9 @@ Each hit is judged **Perfect** (within 45 ms), **Great** (90 ms) or **Good**
 Every 10 notes in a row the multiplier goes up, to x4. Each song's best score
 stays in the browser.
 
-The MPC also plays its pads' sounds during the game: load the kit's bank and
-go to **PAD BANK C**, laid out as Beat-Train, or turn the MPC down to hear
-only the computer. Without the MPC the keyboard plays too: Space for the kick, D F J K
+The MPC also plays its pads' sounds during the game: load the kit's bank (its
+bank A is laid out as Beat-Train), or turn the MPC down to hear only the
+computer. Without the MPC the keyboard plays too: Space for the kick, D F J K
 for the colours.
 
 ## From a song to a kit on the web page
@@ -344,13 +344,12 @@ separates it itself: about a minute per minute of song, three times that with
 - The four stems in `Samples/Stems`: `<name> DRUMS`, `BASS`, `MUSIC` and
   `VOCALS`.
 - The kit's sounds in `Samples/Song Kits/<name>`: the drum stem's hits,
-  sorted by their sound. Pads 1-2 kicks, 3-4 and 8 snares, 5-6 closed hats,
-  7 an open hat or cymbal (the three hats cut each other), 9-16 the other
-  hits.
-- A bank in `Samples/Banks`, named `<name> <tempo> BPM`: bank A is the kit,
-  bank B the four stems on pads 1-4, bank C the kit's sounds on
-  Beat-Train's pads (1 snare, 2 hi-hat, 3 tom, 4 cymbal, 5 kick, 8 floor
-  tom), banks D, E and F 16 chops of the bass, the music and the
+  sorted by their sound: for each kind, first the sound the song uses most.
+- A bank in `Samples/Banks`, named `<name> <tempo> BPM`: bank A is the kit
+  laid out as Beat-Train (1 snare, 2 hi-hat, 3 tom, 4 cymbal, 5 kick, 6 a
+  second snare, 7 open hat, 8 floor tom, 9-16 more variants), bank B the
+  four stems on pads 1-4, bank C the same kit in the MPC's order (1-2 kicks,
+  3-4 and 8 snares, 5-6 closed hats, 7 open hat), banks D, E and F 16 chops of the bass, the music and the
   vocals, bar by bar on the tempo (a near silent stem gets no bank). Open it
   from the sample browser's **Banks** folder like a bank you saved: the LOAD
   KIT sheet puts each bank in its place (A to F). The tempo in its name sets the
