@@ -69,6 +69,12 @@ Melodee's updates, and Melodee does not take Perfect'OS's. To update,
 install the new version by hand, as described under Install, or send its
 zip through http://perfectos.local, Update.
 
+A version with four numbers, such as 0.4.1.1, is a small fix between two
+releases. The MPC's updater reads only three numbers, so neither Update
+nor the card offers it: install it by hand. With the MPC switched off,
+copy the "autorun" folder and the "autorun.sh" file over those on the
+card, replacing them. The next three-number release is offered as usual.
+
 
 Back to the stock app
 ---------------------

@@ -46,7 +46,9 @@ LIST = f"{PACKAGE}/RELEASE.sha256"
 # Firmware 1.4's autorun, at the card's top. Out of the signed list: the update installer of releases before it
 # (base/install/sd-update.sh) refuses a listed path outside autorun/, and an update never needs it.
 TOP = "autorun.sh"
-VERSION = re.compile(r"v\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?")
+# A fourth number (v0.4.1.1) is a fix between two releases. The MPC's updater (sd_update) reads only three:
+# such a release is copied to the card by hand, never offered as an update.
+VERSION = re.compile(r"v\d+\.\d+\.\d+(\.\d+)?(-[0-9A-Za-z.]+)?")
 # Nothing personal or private may ship: home or temp paths, keys, tokens.
 FORBIDDEN = (re.compile(rb"/Use" rb"rs/|/ho" rb"me/[a-z]|/private/tmp/|/var/folders/"),
              re.compile(rb"PRIVATE KEY|PuTTY-User-Key"),
@@ -171,7 +173,7 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     # the version's numbers. The firmware ignores them; RELEASE.sha256 lists them like every other file.
     drawn = ROOT / "build/sampleboot"
     drawn.mkdir(parents=True, exist_ok=True)
-    numbers = re.match(r"v?(\d+\.\d+\.\d+)", version)
+    numbers = re.match(r"v?(\d+\.\d+\.\d+(?:\.\d+)?)", version)
     subprocess.run([sys.executable, str(ROOT / "release/sampleboot/make_branding.py"),
                     numbers.group(1) if numbers else "0.0.0"], cwd=drawn, check=True, stdout=subprocess.DEVNULL)
     for name in ("sampleboot.png", "sampleboot.txt"):
@@ -312,7 +314,7 @@ def main():
     parser.add_argument("--allow-dirty", action="store_true", help="package uncommitted changes (not for sending)")
     arguments = parser.parse_args()
     if not VERSION.fullmatch(arguments.version):
-        raise SystemExit("Version must look like v0.1.0 or v0.1.0-alpha.1")
+        raise SystemExit("Version must look like v0.1.0, v0.1.0.1 or v0.1.0-alpha.1")
     if git("status", "--porcelain") and not arguments.allow_dirty:
         raise SystemExit("Commit first: a release names the commit its source is at")
     commit = git("rev-parse", "--short=12", "HEAD")
