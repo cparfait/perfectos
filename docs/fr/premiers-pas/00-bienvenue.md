@@ -82,7 +82,8 @@ quelques vérifications.
    **http://perfectos.local** dans un navigateur pendant que Perfect'OS
    tourne.
    Tu dois voir : la page de Perfect'OS, avec ses onglets **Appareil**,
-   **Fichiers**, **Premiers pas**, **Démarrage** et **Manuel**, et l'écran du
+   **Fichiers**, **Premiers pas**, **Manuel**, **Beat-Train** et
+   **Morceau → Kit**, et l'écran du
    MPC en direct. Tu pourras y lire ce cours à côté de la machine. Les
    boutons **FR**, **EN**, **DE**, **IT** et **ES**, en haut à droite,
    changent la langue de la page.

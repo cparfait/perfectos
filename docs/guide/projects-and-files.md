@@ -255,9 +255,9 @@ It has these tabs:
   The `autorun` folder is not shown. Whole kit folders, kit zips and MPC
   expansions go up in one go (see
   [Send a kit from the web page](#send-a-kit-from-the-web-page)).
-- **First steps**, **Quickstart** and **Manual**: step-by-step pages (in
-  French; in the other languages this tab opens the quickstart), the
-  quickstart and this guide. They work without an internet connection.
+- **First steps** and **Manual**: step-by-step pages (in French; in the
+  other languages this tab opens the quickstart) and this guide, with a
+  search. They work without an internet connection.
 
 The page speaks French, English, German, Italian and Spanish. Pick one with
 **FR**, **EN**, **DE**, **IT** or **ES** at the top right; the browser

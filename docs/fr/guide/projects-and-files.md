@@ -315,9 +315,9 @@ La page a cinq onglets :
   demande confirmation avant de supprimer. Un envoi ne remplace jamais un
   fichier du même nom. Le dossier `autorun` n'est pas affiché. Pour envoyer
   un kit entier, voir juste après.
-- **Premiers pas**, **Démarrage** (Quickstart) et **Manuel** (Manual) : le
-  parcours pas à pas, le guide de démarrage rapide et ce guide. Ils marchent
-  sans connexion internet.
+- **Premiers pas** et **Manuel** (Manual) : le parcours pas à pas (avec le
+  démarrage rapide) et ce guide, avec une recherche. Ils marchent sans
+  connexion internet.
 
 Les envois attendent tant que la carte est prêtée à l'ordinateur avec SD
 card access. Quand Perfect'OS s'arrête, la page web d'origine du MPC

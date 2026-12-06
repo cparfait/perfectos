@@ -197,7 +197,7 @@ button.quiet:hover { color: var(--text); filter: none; border-color: var(--dim);
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; }
 .pager a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--text); font-weight: 500; }
 .pager a:hover { border-color: var(--coral); background: var(--panel); }
-.pager .label { color: var(--mid); font-size: 11px; }
+.pager .label { color: var(--mid); font-size: 13px; text-transform: none; letter-spacing: 0; }
 .pager .next { grid-column: 2; text-align: right; }
 
 /* The manual's contents: a card for each chapter. */
@@ -372,3 +372,95 @@ body.nav-hidden .doc, .doc-layout.no-aside .doc { margin: 0 auto; }
 .ds-head { font-size: 17px; font-weight: 500; color: var(--text); }
 .ds-text { font-size: 14px; color: var(--sec); line-height: 1.45; }
 .ds-results mark { background: color-mix(in srgb, var(--logo) 35%, transparent); color: var(--text); border-radius: 3px; padding: 0 1px; }
+
+/* Perfect'OS: reading the docs. Atkinson Hyperlegible Next for the text (made to be read easily), Rubik for the
+   headings, as on the MPC. The MPC's track colours carry a meaning: red the gestures to do, mint what to check
+   ("Tu dois voir"), amber what to do when it does not work, lilac going further. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url(/font/atkinson.ttf) format("truetype"); font-weight: 200 800; font-display: swap; }
+.doc { --read: #DCDCE1; max-width: 68ch; font-family: "Atkinson Hyperlegible Next", Rubik, system-ui, sans-serif; font-size: 18px; line-height: 1.7; color: var(--read); }
+.doc h1, .doc h2, .doc h3, .doc .kicker { font-family: Rubik, system-ui, sans-serif; }
+.doc h1 { font-size: 42px; line-height: 1.1; letter-spacing: -.02em; margin: 6px 0 18px; text-wrap: balance; }
+.doc h1 + p { font-size: 19px; color: var(--sec); }
+.doc h2 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 16px; padding: 0; border: 0; text-wrap: balance; }
+.doc h3 { font-size: 20px; margin: 32px 0 8px; }
+.doc .kicker { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; color: var(--mid); }
+.doc p, .doc ul, .doc ol { margin: 0 0 18px; }
+.doc li { margin: 6px 0; }
+.doc strong { color: var(--text); font-weight: 700; }
+.doc a:focus-visible, .toc a:focus-visible, .chapter-list a:focus-visible, .pager a:focus-visible, .cpad:focus-visible {
+  outline: 2px solid var(--logo); outline-offset: 2px; border-radius: 6px; }
+.doc .part { margin: 0 0 56px; scroll-margin-top: 76px; }
+.doc > h2, .doc .part > h2 { scroll-margin-top: 80px; }
+.doc th { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; color: var(--sec); }
+.toc .label, .chapters-menu summary { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; color: var(--sec); }
+
+/* The MPC's own buttons, as printed on it: a rubber key, pressed in at the bottom. */
+.doc strong.key { font-family: Rubik, system-ui, sans-serif; font-size: .7em; font-weight: 600; letter-spacing: .05em; line-height: 1.55;
+  padding: .05em .55em; border-radius: 6px; background: #26262B; border: 1px solid #3A3A41; border-bottom: 3px solid #08080A;
+  color: #F5F5F7; vertical-align: .12em; }
+
+/* What you will learn: the module's promise, a short list in a panel. */
+.part-learn { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px 8px; }
+.part-learn h2 { font-size: 19px; color: var(--sec); }
+.part-learn ul { list-style: none; padding: 0; }
+.part-learn li { position: relative; padding-left: 26px; }
+.part-learn li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 10px; height: 10px; border-radius: 3px; background: var(--logo); }
+/* Before you start: the prerequisites, quieter. */
+.part-before { font-size: 16px; color: var(--sec); }
+.part-before h2 { font-size: 19px; }
+
+/* Your turn: the steps, each on a pad with its number; under it, what to check. */
+.part-do > ol { list-style: none; padding: 0; counter-reset: step; }
+.part-do > ol > li { counter-increment: step; position: relative; padding: 0 0 0 58px; margin: 0 0 26px; min-height: 40px; }
+.part-do > ol > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; font: 600 17px/1 Rubik, system-ui, sans-serif; color: #fff;
+  background: color-mix(in srgb, var(--logo) 82%, #000); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .35); }
+.part-do > ol > li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 48px; bottom: -20px; width: 2px; background: var(--line); }
+.expect { display: block; margin: 10px 0 2px; padding: 10px 14px; border-left: 3px solid var(--mint); border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--mint) 9%, transparent); font-size: 16px; line-height: 1.6; color: var(--read); }
+.expect-label { font-weight: 700; color: var(--mint); }
+.expect-label::after { content: " :"; }
+html[lang=en] .expect-label::after { content: ":"; }
+
+/* It does not work: amber, beside the text. */
+.part-help { border-left: 3px solid var(--amber); padding: 4px 0 2px 22px; }
+.part-help h2 { color: var(--amber); }
+/* Recap: what you can do now. */
+.part-recap ul { list-style: none; padding: 0; }
+.part-recap li { position: relative; padding-left: 28px; }
+.part-recap li::before { content: "✓"; position: absolute; left: 2px; top: 0; color: var(--mint); font-weight: 700; }
+/* The challenge: something to try alone. */
+.part-challenge { border: 1.5px dashed color-mix(in srgb, var(--lilac) 60%, transparent); border-radius: 18px; padding: 22px 26px 6px; }
+.part-challenge h2 { color: var(--lilac); }
+
+/* Notes beside the text; "Pour aller plus loin" in lilac, smaller: it can wait. */
+.note { margin: 0 0 22px; padding: 14px 18px 2px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); font-size: 16px; line-height: 1.6; }
+.note-deeper { border: 0; border-left: 3px solid var(--lilac); border-radius: 0 14px 14px 0; background: color-mix(in srgb, var(--lilac) 7%, transparent); }
+.note-deeper > p:first-child > strong:first-child { color: var(--lilac); }
+.note p { margin-bottom: 12px; }
+
+/* The MPC's screens: in a bezel, at twice their pixels, kept sharp. */
+.doc figure:has(img[src*="/screens/"]) { width: fit-content; max-width: 100%; margin: 26px 0 30px; }
+.doc img[src*="/screens/"] { width: 640px; max-width: 100%; image-rendering: pixelated; border-radius: 8px; border: 0;
+  padding: 12px; background: #050506; box-shadow: 0 0 0 1px #2E2E33, 0 18px 40px -18px rgba(0, 0, 0, .8); box-sizing: content-box; }
+.doc li img[src*="/screens/"] { margin: 14px 0 6px; width: 480px; }
+.doc figcaption { font-size: 14px; color: var(--mid); text-align: center; margin-top: 12px; }
+
+/* Premiers pas: the course's modules as a row of pads, this one lit. */
+.course-pads { display: flex; align-items: center; gap: 6px; margin: 0 0 22px; flex-wrap: wrap; }
+.cpad { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; text-decoration: none;
+  font: 600 12px/1 Rubik, system-ui, sans-serif; color: var(--mid); background: var(--surf); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .4); }
+.cpad:hover { color: var(--text); background: var(--raised); }
+.cpad.done { color: var(--text); background: color-mix(in srgb, var(--logo) 28%, var(--surf)); }
+.cpad.here { color: #fff; background: var(--logo); box-shadow: 0 0 14px color-mix(in srgb, var(--logo) 55%, transparent), inset 0 -2px 0 rgba(0, 0, 0, .3); }
+.cpad-word { margin-left: 10px; font: 500 14px/1 Rubik, system-ui, sans-serif; color: var(--mid); }
+
+@media (max-width: 860px) {
+  .doc { font-size: 17px; }
+  .doc h1 { font-size: 32px; }
+  .part-learn, .part-challenge { padding: 18px 18px 4px; }
+  .part-do > ol > li { padding-left: 50px; }
+  .part-do > ol > li::before { width: 34px; height: 34px; font-size: 15px; }
+  .part-do > ol > li:not(:last-child)::after { left: 16px; top: 42px; }
+  .doc img[src*="/screens/"] { padding: 8px; }
+}

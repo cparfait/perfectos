@@ -49,6 +49,9 @@ const std::map<std::string, File>& files() {
         }
         out["/font/rubik.ttf"] = File {reinterpret_cast<const char*>(melodee_rubik_start),
                                        size_t(melodee_rubik_end - melodee_rubik_start), "font/ttf"};
+        // Perfect'OS: the docs' reading face (app.css), Atkinson Hyperlegible Next, the one the screen also offers.
+        out["/font/atkinson.ttf"] = File {reinterpret_cast<const char*>(melodee_atkinson_start),
+                                          size_t(melodee_atkinson_end - melodee_atkinson_start), "font/ttf"};
         return out;
     }();
     return all;

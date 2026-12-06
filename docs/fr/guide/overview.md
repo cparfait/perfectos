@@ -94,7 +94,7 @@ Autour du projet :
   langues. Ses onglets sont **Appareil** (la version, l'écran du MPC en
   direct, les mises à jour et les zips de plug-ins), **Fichiers** (les
   fichiers de la carte, et l'envoi de kits entiers et d'extensions MPC),
-  **Premiers pas**, **Démarrage** et **Manuel** (ce guide). Voir
+  **Premiers pas** (avec le démarrage rapide) et **Manuel** (ce guide). Voir
   [La page web](projects-and-files.md#la-page-web).
 - **Les mises à jour** : un zip de version copié sur la carte, ou envoyé
   depuis la page web, met Perfect'OS à jour, même installé sous un menu de

@@ -71,7 +71,7 @@ unzips it into `PerfectOS/Plugins` and the header shows **Plug-in installed**.
 An open plug-in picker lists it at once.
 To remove one, press the delete button on its row under **Installed**.
 The same page updates Perfect'OS: drop the release zip on **Update**, press
-**Send**, then press **INSTALL** on the MPC. Its **Quickstart** and
+**Send**, then press **INSTALL** on the MPC. Its **First steps** and
 **Manual** tabs hold this guide.
 
 A new build of a plug-in a track uses takes over by itself. Copy it over the

@@ -9,6 +9,11 @@ l'appareil (Menu → **GO** → pad 16 **LEARN**) et le
 [manuel](../GUIDE.md), qui reste la référence complète. Fais les modules
 dans l'ordre, la machine sous les mains.
 
+**Pas encore installé ?** Commence par
+[installer Perfect'OS](../QUICKSTART.md#1-installer) : quelques minutes.
+**Tu connais déjà les MPC ?** Le [démarrage rapide](../QUICKSTART.md) fait
+le tour en une seule page, du zip à un beat enregistré.
+
 0. [Bienvenue](00-bienvenue.md) : ce qu'est un MPC, ce que Perfect'OS
    ajoute et comment suivre le cours.
 1. [Faire connaissance avec la machine](01-la-machine.md) : le rôle de

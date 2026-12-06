@@ -118,8 +118,8 @@ sous **Installés** (Installed).
 
 La même page met Perfect'OS à jour : dépose le zip de la version sur
 **Mise à jour** (Update), clique sur **Envoyer** (Send), puis appuie sur
-**INSTALL** sur le MPC. Ses onglets **Démarrage** (Quickstart) et **Manuel**
-(Manual) contiennent ce guide.
+**INSTALL** sur le MPC. Ses onglets **Premiers pas** et **Manuel**
+(Manual) contiennent le cours et ce guide.
 
 > **Pour aller plus loin :** une nouvelle version d'un plug-in utilisé par une
 > piste se met en place toute seule. Copie-la par-dessus l'ancien fichier sur

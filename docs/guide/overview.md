@@ -56,7 +56,7 @@ Around the project:
 - **The web page**: connect the MPC to a computer with USB-C and open
   **http://perfectos.local** while Perfect'OS runs. Its tabs are **Device**
   (the MPC's screen live, updates and plug-in zips), **Files** (the card's
-  files, kits and expansions), **First steps**, **Quickstart** and
+  files, kits and expansions), **First steps** (the quickstart) and
   **Manual** (this guide). The page speaks five languages (see
   [The web page](projects-and-files.md#the-web-page)).
 - **Updates**: a release zip copied to the card, or sent from the web page,

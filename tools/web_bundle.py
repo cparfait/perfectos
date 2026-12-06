@@ -178,6 +178,14 @@ class Converter:
                 out.append("<hr>")
                 i += 1
                 continue
+            if line.startswith(">"):  # Perfect'OS: a quote is a note beside the text ("Pour aller plus loin")
+                quote = []
+                while i < len(lines) and lines[i].startswith(">"):
+                    quote.append(re.sub(r"^> ?", "", lines[i]))
+                    i += 1
+                kind = "deeper" if re.match(r"\*\*(Pour aller plus loin|Going further|What next)", quote[0]) else "plain"
+                out.append('<div class="note note-%s" role="note">%s</div>' % (kind, self.convert("\n".join(quote))))
+                continue
             if line.startswith("|") and i + 1 < len(lines) and re.match(r"^\|?\s*:?-+", lines[i + 1]):
                 rows = []
                 while i < len(lines) and lines[i].startswith("|"):
@@ -206,7 +214,7 @@ class Converter:
                 out.append(self.lists(items))
                 continue
             para = []
-            while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,6} |\||-{3,}\s*$)", lines[i]) and not item.match(lines[i]):
+            while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,6} |\||-{3,}\s*$|>)", lines[i]) and not item.match(lines[i]):
                 para.append(lines[i].strip())
                 i += 1
             body = self.inline(" ".join(para))
@@ -418,12 +426,42 @@ def search_page():
         '<script src="/docsearch.js" defer></script>' % (L["manual"], words[2], words[0], words[0]))
 
 
+# Perfect'OS: the course's parts (docs/fr/premiers-pas), each drawn as what it is: what you will learn, the steps to
+# do with what to check after each, what to do when it does not work, the recap, the challenge, going further.
+PARTS = {"ce que tu vas apprendre": "learn", "avant de commencer": "before", "comprendre": "understand",
+         "à toi de jouer": "do", "ça ne marche pas ?": "help", "récapitulatif": "recap", "petit défi": "challenge",
+         "pour aller plus loin": "more", "what you will learn": "learn", "before you start": "before",
+         "your turn": "do", "if it does not work": "help", "recap": "recap", "going further": "more"}
+EXPECT = re.compile(r"\s*(Tu dois (?:voir|entendre|sentir|lire)|You should (?:see|hear))\s*:\s*(.*?)(?=<figure|<img|</li>|</p>|<ol|<ul)", re.S)
+
+
+def didactic(body):
+    """A section for each h2, of its part's kind; "Tu dois voir : ..." set apart, what to check after a step."""
+    pieces = re.split(r'(?=<h2 id=")', body)
+    out = [pieces[0]]
+    for piece in pieces[1:]:
+        title = plain(re.match(r'<h2 id="[^"]*">(.*?)</h2>', piece, re.S).group(1)).replace(chr(160), " ").lower()
+        kind = PARTS.get(title)
+        out.append('<section class="part%s">%s</section>' % (" part-" + kind if kind else "", piece))
+    return EXPECT.sub(lambda m: '<span class="expect"><span class="expect-label">%s</span> %s</span>' % (m.group(1), m.group(2)), "".join(out))
+
+
+def course_pads(n, count, stems):
+    """Premiers pas's modules as a row of pads: this one lit, those before it done."""
+    pads = "".join('<a class="cpad%s" href="/docs/premiers-pas/%s" title="Module %d"%s>%d</a>' % (
+        " here" if k == n else " done" if k < n else "", stems[k], k, ' aria-current="step"' if k == n else "", k)
+        for k in range(count))
+    return ('<nav class="course-pads" aria-label="Module %d sur %d">%s<span class="cpad-word">Module %d sur %d</span></nav>'
+            % (n, count - 1, pads, n, count - 1))
+
+
 def build_docs(files, images):
     # Quickstart: one page, its sections at the side.
     qs = Converter(MANUAL / "QUICKSTART.md")
     body = qs.convert((MANUAL / "QUICKSTART.md").read_text(encoding="utf-8"))
     body = re.sub(r"^<h1[^>]*>.*?</h1>\n<p>.*?</p>\n<ol>.*?</ol>", "", body, count=1, flags=re.S)  # its own contents list
-    files["/docs/quickstart"] = shell(L["quickstart"] + " · Perfect'OS", "quickstart",
+    body = didactic(body)
+    files["/docs/quickstart"] = shell(L["quickstart"] + " · Perfect'OS", "onboarding",  # under Premiers pas's tab
         '<div class="doc-layout"><aside>%s</aside><article class="doc"><p class="kicker">%s</p>'
         '<h1>%s</h1>%s</article></div>' % (toc(qs.headings), L["quickstart"], L["quickstart_title"], body))
     images |= qs.images
@@ -433,7 +471,7 @@ def build_docs(files, images):
     if sheet.is_file():
         sc = Converter(sheet)
         sheet_body = sc.convert(sheet.read_text(encoding="utf-8"))
-        files["/docs/fiche"] = shell(("Fiche" if LANG == "fr" else "Cheat sheet") + " · Perfect'OS", "quickstart",
+        files["/docs/fiche"] = shell(("Fiche" if LANG == "fr" else "Cheat sheet") + " · Perfect'OS", "onboarding",
             '<div class="doc-layout"><aside>%s</aside><article class="doc">%s</article></div>' % (toc(sc.headings), sheet_body))
         images |= sc.images
 
@@ -455,7 +493,7 @@ def build_docs(files, images):
             source = MANUAL / (s + ".md")
         conv = Converter(source)
         body = conv.convert(nav_lines_out(source.read_text(encoding="utf-8")))
-        body = re.sub(r"^<h1[^>]*>.*?</h1>", "", body, count=1, flags=re.S)
+        body = didactic(re.sub(r"^<h1[^>]*>.*?</h1>", "", body, count=1, flags=re.S))
         images |= conv.images
         side = "".join(
             '<li%s><a href="/docs/manual/%s"><span class="num">%02d</span>%s</a>%s</li>' % (
@@ -484,7 +522,7 @@ def build_docs(files, images):
             '<div class="doc-layout"><aside></aside><article class="doc"><p class="kicker">Premiers pas</p>%s</article></div>' % body)
         for n, path in enumerate(modules):
             conv = Converter(path)
-            body = conv.convert(nav_lines_out(path.read_text(encoding="utf-8")))
+            body = didactic(conv.convert(nav_lines_out(path.read_text(encoding="utf-8"))))
             images |= conv.images
             title = next((t for lvl, t, a in conv.headings if lvl == 1), path.stem)
             pager = '<nav class="pager">'
@@ -494,8 +532,8 @@ def build_docs(files, images):
                 pager += '<a class="next" href="/docs/premiers-pas/%s"><span class="label">%s</span>Module %d</a>' % (modules[n + 1].stem, L["next"], n + 1)
             pager += "</nav>"
             files["/docs/premiers-pas/" + path.stem] = shell(re.sub(r"<[^>]+>", "", title) + " · Perfect'OS", "onboarding",
-                '<div class="doc-layout"><aside>%s</aside><article class="doc"><p class="kicker">Premiers pas · module %d sur %d</p>%s%s</article></div>'
-                % (toc(conv.headings), n, len(modules) - 1, body, pager))
+                '<div class="doc-layout"><aside>%s</aside><article class="doc">%s%s%s</article></div>'
+                % (toc(conv.headings), course_pads(n, len(modules), [m.stem for m in modules]), body, pager))
 
     for path in list(files):
         if path.startswith("/docs/"):
