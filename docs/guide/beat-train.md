@@ -16,7 +16,9 @@ tab makes a Beat-Train song from any song.
 3. Pick a song in the list (with its cover when it has one), then **Play**.
    The page asks which pads you play on (see [The pads](#the-pads)): pick,
    three seconds of countdown, then go.
-4. **Stop** ends the game. At the end, **Play again** starts the same song,
+4. **STOP** on the MPC (or **Pause** on the page) pauses the game: the music
+   and the notes stop. **STOP** or **PLAY** carries on.
+5. **Stop** ends the game. At the end, **Play again** starts the same song,
    **Another song** goes back to the list.
 
 Without the MPC the keyboard plays too: Space for the kick, D F J K for the
@@ -36,9 +38,12 @@ layout** setting keeps it for next time:
 | 5 | Tom | Kick |
 | 8 | Floor tom | Floor tom |
 
-On screen the kick is an orange bar across the screen, the snare a red disc,
-the hi-hat yellow, the tom blue, the cymbal and floor tom green. The other
-pads play no note.
+The screen follows the layout you chose: its columns are in the pads'
+order, each target with its pad's number under it. With **Kick on pad 1**
+the kick is the first column (orange), then the snare (red), the hi-hat
+(yellow), the cymbal and floor tom (green, pads 4 and 8) and the tom (blue,
+pad 5). With **As in Beat-Train** the kick is an orange bar across the
+screen. The other pads play no note.
 
 The MPC also plays its pads' sounds during the game: load the song's kit
 (**Load on the MPC** on the **Song → Kit** tab, or its bank with LOAD KIT).

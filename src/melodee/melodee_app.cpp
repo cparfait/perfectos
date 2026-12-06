@@ -193,6 +193,10 @@ void MelodeeApp::surface(const SurfaceEvent& event) {
     if (event.pad >= 0 && pressed && !event.syncing) // Perfect'OS: the page's Beat-Train hears the pads (web_app.h)
         web.pad_hit(event.pad, event.midi.value, event.timestamp_ns ? int64_t(event.timestamp_ns / 1000)
             : std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
+    if (!event.syncing && event.input.kind == SurfaceInput::Kind::Button && event.input.pressed && // and STOP, PLAY: pause, resume
+        (event.input.index == uint8_t(SurfaceButton::Stop) || event.input.index == uint8_t(SurfaceButton::Play)))
+        web.pad_hit(event.input.index == uint8_t(SurfaceButton::Stop) ? melodee::web::WebApp::stop_button : melodee::web::WebApp::play_button, 0,
+            std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
     if (!event.syncing) touched.store(now_ms(), std::memory_order_relaxed); // any control: the screensaver goes, or waits
     shell.surface(event, now_ms());
 }

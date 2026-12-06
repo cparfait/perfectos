@@ -71,6 +71,7 @@ public:
     // Perfect'OS: the pads for the page's Beat-Train (GET /pads?since=N, beattrain.html). The MIDI thread hands each
     // pad hit over with the time it came in (CLOCK_MONOTONIC, microseconds); kept only while a page asked within 3 s.
     void pad_hit(int pad, int velocity, int64_t at_us);
+    static constexpr int stop_button = 100, play_button = 101; // the MPC's STOP and PLAY, handed over as pads: pause, resume
     // A page plays Beat-Train now (it asked for the pads within 1.5 s): the MPC shows the lanes on its pads.
     bool pads_playing() const {
         const int64_t now = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();

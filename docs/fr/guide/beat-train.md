@@ -20,7 +20,9 @@ de n'importe quel morceau.
    puis **Jouer**. La page demande sur quels pads tu joues (voir
    [Les pads](#les-pads)) : choisis, trois secondes de décompte, et c'est
    parti.
-4. **Arrêter** termine la partie. À la fin, **Rejouer** relance le même
+4. **STOP** sur le MPC (ou **Pause** sur la page) met la partie en pause :
+   la musique et les notes s'arrêtent. **STOP** ou **PLAY** la reprend.
+5. **Arrêter** termine la partie. À la fin, **Rejouer** relance le même
    morceau, **Autre morceau** revient à la liste.
 
 Sans MPC, le clavier joue aussi : Espace pour la grosse caisse, D F J K pour
@@ -40,9 +42,13 @@ réglage **Disposition des pads** la garde pour la fois suivante :
 | 5 | Tom | Grosse caisse |
 | 8 | Tom basse | Tom basse |
 
-À l'écran, la grosse caisse est une barre orange qui traverse l'écran, la
-caisse claire un rond rouge, le charleston jaune, le tom bleu, la cymbale et
-le tom basse verts. Les autres pads ne jouent pas de note.
+L'écran suit la disposition choisie : ses colonnes sont dans l'ordre des
+pads, le numéro du pad sous chaque cible. Avec **Kick sur le pad 1**, la
+grosse caisse est la première colonne (orange), puis la caisse claire
+(rouge), le charleston (jaune), la cymbale et le tom basse (vert, pads 4 et
+8) et le tom (bleu, pad 5). Avec **Comme Beat-Train**, la grosse caisse est
+une barre orange qui traverse l'écran. Les autres pads ne jouent pas de
+note.
 
 Le MPC joue aussi les sons de ses pads pendant la partie : charge le kit du
 morceau (**Charger sur la MPC** dans l'onglet **Morceau → Kit**, ou sa banque

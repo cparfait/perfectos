@@ -93,6 +93,13 @@ const BT_LAYOUT_WORDS = {
     "1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "1 caja, 2 charles, 3 tom, 4 platillo, 5 bombo, 8 tom de pie.", "Annuler": "Cancelar"},
 };
 for (const l in BT_LAYOUT_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_LAYOUT_WORDS[l]);
+const BT_PAUSE_WORDS = {
+  en: {"Pause": "Pause", "Reprendre": "Resume", "STOP ou PLAY du MPC pour reprendre": "The MPC's STOP or PLAY to resume"},
+  de: {"Pause": "Pause", "Reprendre": "Weiter", "STOP ou PLAY du MPC pour reprendre": "STOP oder PLAY am MPC zum Weiterspielen"},
+  it: {"Pause": "Pausa", "Reprendre": "Riprendi", "STOP ou PLAY du MPC pour reprendre": "STOP o PLAY dell'MPC per riprendere"},
+  es: {"Pause": "Pausa", "Reprendre": "Reanudar", "STOP ou PLAY du MPC pour reprendre": "STOP o PLAY del MPC para reanudar"},
+};
+for (const l in BT_PAUSE_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_PAUSE_WORDS[l]);
 
 window.addEventListener("DOMContentLoaded", () => {
   const lang = document.documentElement.lang || "fr";
@@ -117,6 +124,12 @@ window.addEventListener("DOMContentLoaded", () => {
       lanes: {0: 1, 1: 2, 2: 3, 3: 4, 4: 0, 7: 4}, voices: {0: "red", 1: "yellow", 2: "blue", 3: "orange", 4: "kick", 7: "green"}},
   };
   let layout = store("layout") === "bt" ? "bt" : "mpc";
+  // The screen's columns, left to right, as the pads: each column's lane and the pads it is struck on. Beat-Train's
+  // layout draws the kick as a bar across the four.
+  const COLUMNS = {
+    mpc: {lanes: [0, 1, 2, 4, 3], pads: ["1", "2", "3", "4 · 8", "5"]},
+    bt: {lanes: [1, 2, 3, 4], pads: ["1", "2", "3", "4 · 8"], bar: "5"},
+  };
   const laneOfPad = pad => (pad in LAYOUTS[layout].lanes ? LAYOUTS[layout].lanes[pad] : -1);
   const VOICES = ["kick", "red", "yellow", "blue", "orange", "green"];
   const WINDOWS = [[0.045, "Perfect", 300], [0.090, "Bien", 200], [0.150, "Juste", 100]]; // seconds either side
@@ -187,6 +200,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // ---- the pads, polled from the MPC (GET /pads waits up to 150 ms for a hit)
   let since = 0, polling = true, firstPoll = true, padSeen = false;
+  const STOP_BUTTON = 100, PLAY_BUTTON = 101; // the MPC's STOP and PLAY, among the pads (web_app.h): pause, resume
   const linkState = (state, word) => { el("bt-link").dataset.state = state; el("bt-link-word").textContent = T(word); };
   async function poll() {
     while (polling) {
@@ -204,6 +218,7 @@ window.addEventListener("DOMContentLoaded", () => {
       since = data.next;
       if (data.hits.length && !padSeen) { padSeen = true; linkState("on", "Pads : connectés"); }
       for (const [pad, velocity, at] of data.hits) {
+        if (pad === STOP_BUTTON || pad === PLAY_BUTTON) { if (game) game.pause(pad === STOP_BUTTON ? !game.paused : false); continue; }
         flash(pad);
         if (!game || laneOfPad(pad) < 0) continue;
         game.sound(LAYOUTS[layout].voices[pad], velocity);
@@ -388,6 +403,13 @@ window.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(this.frame);
     }
     setMute(on) { this.drumGain.gain.value = on ? 0 : 1; }
+    // Paused: the song's audio stops where it is (the audio clock with it), the notes wait; again to go on.
+    pause(on) {
+      if (this.over || on === !!this.paused) return;
+      if (on) { this.pausedAt = this.songAt(performance.now()); this.paused = true; audio.suspend(); }
+      else { this.paused = false; audio.resume(); }
+      el("bt-pause").textContent = T(on ? "Reprendre" : "Pause");
+    }
     // A pad's sound from the song's sounds/ folder, as loud as it was struck; orange and green stand in for each other
     sound(voice, velocity) {
       if (!padSounds.checked || this.over || !voice) return;
@@ -407,7 +429,7 @@ window.addEventListener("DOMContentLoaded", () => {
       return ctx - this.startAt - this.delay - (+offset.value) / 1000;
     }
     hit(lane, ms, velocity) {
-      if (this.over) return;
+      if (this.over || this.paused) return;
       this.flashes[lane] = performance.now();
       const t = this.songAt(ms);
       let best = null;
@@ -432,7 +454,9 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     frame() {
       if (this.over) return;
-      const now = performance.now(), t = this.songAt(now);
+      const now = performance.now();
+      if (this.paused) { this.draw(this.pausedAt, now); requestAnimationFrame(this.frame); return; }
+      const t = this.songAt(now);
       while (this.next < this.notes.length && this.notes[this.next].judged) ++this.next;
       for (let i = this.next; i < this.notes.length && this.notes[i].t < t - MISS; ++i) if (!this.notes[i].judged) this.miss(this.notes[i]);
       this.draw(t, now);
@@ -444,20 +468,28 @@ window.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(this.frame);
     }
     draw(t, now) {
-      const W = canvas.width, H = canvas.height, strike = H - 70, ahead = 2.4 / (+speed.value);
-      const lw = Math.min(110, (W - 80) / 4), x0 = (W - lw * 4) / 2;
+      const W = canvas.width, H = canvas.height, strike = H - 84, ahead = 2.4 / (+speed.value);
+      const cols = COLUMNS[layout], count = cols.lanes.length, bar = cols.bar !== undefined;
+      const lw = Math.min(110, (W - 80) / count), x0 = (W - lw * count) / 2;
+      const column = lane => cols.lanes.indexOf(lane); // -1: the kick's bar
+      const xOf = lane => x0 + (column(lane) + 0.5) * lw;
       g.clearRect(0, 0, W, H);
-      g.fillStyle = "#131316"; g.fillRect(x0, 0, lw * 4, H);
-      for (let i = 1; i < 4; ++i) { g.fillStyle = "#2B2B2D"; g.fillRect(x0 + i * lw, 0, 1, H); }
-      // the strike line and the five targets
-      g.fillStyle = LANES[0].colour; g.globalAlpha = now - this.flashes[0] < 120 ? 1 : 0.35; g.fillRect(x0, strike - 3, lw * 4, 6); g.globalAlpha = 1;
-      for (let l = 1; l <= 4; ++l) {
-        const cx = x0 + (l - 0.5) * lw, lit = now - this.flashes[l] < 120;
+      g.fillStyle = "#131316"; g.fillRect(x0, 0, lw * count, H);
+      for (let i = 1; i < count; ++i) { g.fillStyle = "#2B2B2D"; g.fillRect(x0 + i * lw, 0, 1, H); }
+      // the strike line and the targets, each with its pads' numbers under it
+      g.textAlign = "center"; g.font = "600 14px Inter, system-ui, sans-serif";
+      if (bar) {
+        g.fillStyle = LANES[0].colour; g.globalAlpha = now - this.flashes[0] < 120 ? 1 : 0.35; g.fillRect(x0, strike - 3, lw * count, 6); g.globalAlpha = 1;
+        g.fillStyle = LANES[0].colour; g.fillText(T("Pad") + " " + cols.bar, x0 + lw * count + 30, strike + 5);
+      } else { g.fillStyle = "#2B2B2D"; g.fillRect(x0, strike - 1, lw * count, 2); }
+      cols.lanes.forEach((l, i) => {
+        const cx = x0 + (i + 0.5) * lw, lit = now - this.flashes[l] < 120;
         g.strokeStyle = LANES[l].colour; g.lineWidth = 3; g.globalAlpha = lit ? 1 : 0.6;
         g.beginPath(); g.arc(cx, strike, lw * 0.32, 0, Math.PI * 2); g.stroke();
         if (lit) { g.fillStyle = LANES[l].colour; g.globalAlpha = 0.35; g.fill(); }
         g.globalAlpha = 1;
-      }
+        g.fillStyle = "#989898"; g.fillText(cols.pads[i], cx, strike + lw * 0.32 + 22);
+      });
       // the notes coming down: kicks as bars across, the colours as discs
       for (let i = this.next; i < this.notes.length; ++i) {
         const n = this.notes[i];
@@ -465,18 +497,23 @@ window.addEventListener("DOMContentLoaded", () => {
         if (n.judged) continue;
         const y = strike - (n.t - t) / ahead * strike;
         g.fillStyle = LANES[n.lane].colour;
-        if (n.lane === 0) g.fillRect(x0 + 4, y - 4, lw * 4 - 8, 8);
-        else { g.beginPath(); g.arc(x0 + (n.lane - 0.5) * lw, y, lw * 0.28, 0, Math.PI * 2); g.fill(); }
+        if (column(n.lane) < 0) g.fillRect(x0 + 4, y - 4, lw * count - 8, 8);
+        else { g.beginPath(); g.arc(xOf(n.lane), y, lw * 0.28, 0, Math.PI * 2); g.fill(); }
       }
       // the words for the last hits
-      g.textAlign = "center"; g.font = "600 18px Inter, system-ui, sans-serif";
+      g.font = "600 18px Inter, system-ui, sans-serif";
       this.pops = this.pops.filter(p => now - p.at < 600);
       for (const p of this.pops) {
-        const age = (now - p.at) / 600, cx = p.lane === 0 ? W / 2 : x0 + (p.lane - 0.5) * lw;
+        const age = (now - p.at) / 600, cx = column(p.lane) < 0 ? W / 2 : xOf(p.lane);
         g.globalAlpha = 1 - age; g.fillStyle = p.word === "Raté" ? "#FF4848" : "#F2F2F2";
         g.fillText(T(p.word), cx, strike - 50 - age * 30);
       }
       g.globalAlpha = 1;
+      if (this.paused) {
+        g.fillStyle = "rgba(16, 16, 18, .72)"; g.fillRect(0, 0, W, H); g.fillStyle = "#F2F2F2";
+        g.font = "600 48px Inter, system-ui, sans-serif"; g.fillText(T("Pause"), W / 2, H / 2);
+        g.font = "500 16px Inter, system-ui, sans-serif"; g.fillStyle = "#C5C5C5"; g.fillText(T("STOP ou PLAY du MPC pour reprendre"), W / 2, H / 2 + 36);
+      }
       if (t < 0) { g.font = "600 64px Inter, system-ui, sans-serif"; g.fillStyle = "#F2F2F2"; g.fillText(String(Math.ceil(-t)), W / 2, H / 2); }
     }
     finish(ended) {
@@ -511,7 +548,8 @@ window.addEventListener("DOMContentLoaded", () => {
     if (last) start(last.path, last.ini, last.title);
   });
   el("bt-back").addEventListener("click", () => { game = null; el("bt-result").hidden = true; el("bt-setup").hidden = false; loadSongs(); });
-  el("bt-stop").addEventListener("click", () => { if (game) game.finish(false); });
+  el("bt-stop").addEventListener("click", () => { if (game) { if (game.paused) game.pause(false); game.finish(false); } });
+  el("bt-pause").addEventListener("click", () => { if (game) game.pause(!game.paused); });
 
   loadSongs();
 });
