@@ -6,6 +6,7 @@
 #include "melodee/engine/sample_data.h"
 #include "melodee/model/card_folders.h"
 #include "melodee/model/project_file.h"
+#include "melodee/shell/cover_art.h"
 #include "melodee/shell/sample_decode.h"
 #include "melodee/shell/sample_library.h"
 #include "melodee/shell/stems.h"
@@ -330,9 +331,27 @@ std::string write_beattrain(const std::string& folder, const std::string& name, 
         for (const auto& h : hits) if (h.kind == HitKind::Snare) mids.push_back(h.sound.mid);
         if (mids.size() >= 4) { std::nth_element(mids.begin(), mids.begin() + mids.size() / 2, mids.end()); usual_snare = mids[mids.size() / 2]; }
     }
+    // Perfect'OS: a softer snare on a beat (the beats as the usual snares fall, within 8 % of one) is the backbeat
+    // played softer or another snare, not a ghost note: it stays.
+    double beat_phase = -1;
+    const double beat = bpm >= 40 && bpm <= 250 ? 60.0 * rate / bpm : 0;
+    if (beat > 0) {
+        double c = 0, s = 0;
+        for (const auto& h : hits)
+            if (h.kind == HitKind::Snare && h.sound.mid + 24 >= usual_snare) {
+                const double a = 2 * 3.14159265358979 * std::fmod(double(h.frame), beat) / beat;
+                c += std::cos(a); s += std::sin(a);
+            }
+        if (c != 0 || s != 0) beat_phase = std::fmod(std::atan2(s, c) / (2 * 3.14159265358979) + 1.0, 1.0) * beat;
+    }
+    auto on_beat = [&](uint32_t frame) {
+        if (beat_phase < 0) return false;
+        const double off = std::fmod(double(frame) - beat_phase + 64 * beat, beat);
+        return std::min(off, beat - off) < 0.08 * beat;
+    };
     for (const auto& h : hits) {
         static const uint8_t lanes[] = {0, 1, 2, 4, 3}; // HitKind: Kick, Snare, Hat, Cymbal, Perc
-        if (h.kind == HitKind::Snare && h.sound.mid + 24 < usual_snare) continue;
+        if (h.kind == HitKind::Snare && h.sound.mid + 24 < usual_snare && !on_beat(h.frame)) continue;
         notes.push_back({h.frame, lanes[int(h.kind)], h.strength});
         if (hat_air && h.kind == HitKind::Kick && h.air + 24 >= hat_air) notes.push_back({h.frame, 2, h.strength});
     }
@@ -352,6 +371,19 @@ std::string write_beattrain(const std::string& folder, const std::string& name, 
         std::sort(notes.begin(), notes.end(), [](const Note& a, const Note& b) { return a.frame < b.frame; });
     }
     if (notes.empty()) return "No drum hits";
+    { // Perfect'OS: two notes of a lane closer than a pad is struck twice (0.7 of a sixteenth, 80 ms at least): one hit
+      // read twice, or a run nobody plays; the first stays
+        const double apart = std::max(0.08, bpm >= 40 && bpm <= 250 ? 0.7 * 15.0 / bpm : 0.0) * rate;
+        std::array<double, 5> last;
+        last.fill(-1e18);
+        std::vector<Note> kept;
+        for (const auto& n : notes) {
+            if (double(n.frame) - last[n.lane] < apart) continue;
+            last[n.lane] = double(n.frame);
+            kept.push_back(n);
+        }
+        notes.swap(kept);
+    }
     // The levels: Expert every note; Hard leaves out the weakest hats and percs; Medium kick, snare and hats with a
     // quarter second between notes; Easy kick and snare, 0.4 s apart.
     std::vector<uint8_t> soft;
@@ -1001,8 +1033,10 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     set([&](SongKitStatus& s) { s.pads = pads_rel; s.bpm = bpm; s.bank = fs::path(bank_path).stem().string(); });
     // ---- the Beat-Train song (a kit without it is still a kit)
     const std::string song = beattrain_folder(job.card_top, name);
-    if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths, kit_dir, voices[0].path.empty() && voices[1].path.empty() ? nullptr : &voices).empty())
+    if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths, kit_dir, voices[0].path.empty() && voices[1].path.empty() ? nullptr : &voices).empty()) {
+        write_cover(job.source, song); // Perfect'OS: the song file's cover as the song's vignette, when it has one
         set([&](SongKitStatus& s) { s.beattrain = relative_to(song, job.card_top); });
+    }
     return {};
 }
 

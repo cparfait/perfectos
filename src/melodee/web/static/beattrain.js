@@ -372,7 +372,8 @@ window.addEventListener("DOMContentLoaded", () => {
       }
       return s;
     };
-    return {tracks, seconds};
+    const firstTempo = tempos.filter(t => t.tick === 0).pop().us; // the song's tempo at its start (unstack())
+    return {tracks, seconds, firstTempo};
   }
   // The five drum notes of a difficulty: Expert 96..100 (95 the second kick), Hard 84.., Medium 72.., Easy 60..
   function drumChart(midi, level) {
@@ -386,6 +387,20 @@ window.addEventListener("DOMContentLoaded", () => {
       if (lane >= 0 && lane <= 4) out.push({t: midi.seconds(n.tick), lane, judged: false});
     }
     return out.sort((a, b) => a.t - b.t);
+  }
+
+  // Two notes of a lane closer than a pad can be struck twice (under 0.7 of a sixteenth at the song's first tempo,
+  // 80 ms at least): one hit read twice, or a run nobody plays; the first stays. In place.
+  function unstack(notes, midi) {
+    const bpm = 60e6 / (midi.firstTempo || 500000), apart = Math.max(0.08, 0.7 * 15 / bpm);
+    const last = {};
+    let kept = 0;
+    for (const n of notes) {
+      if (last[n.lane] !== undefined && n.t - last[n.lane] < apart) continue;
+      last[n.lane] = n.t;
+      notes[kept++] = n;
+    }
+    notes.length = kept;
   }
 
   // ---- a game
@@ -404,6 +419,7 @@ window.addEventListener("DOMContentLoaded", () => {
       const midi = readMidi(await (await fetch(file(path + "/" + mid.name))).arrayBuffer());
       const notes = drumChart(midi, +diff.value).filter(n => !simple.checked || n.lane <= 1); // Beginner: the kick and the snare
       if (layout === "mpc") for (const n of notes) if (n.lane === 3) n.lane = 4; // kick on pad 1: four columns, the toms with the cymbals
+      unstack(notes, midi);
       last = {path, ini, title};
       if (!notes.length) { alert(T("Pas de partition de batterie à ce niveau.")); return; }
       audio = audio || new (window.AudioContext || window.webkitAudioContext)({latencyHint: "interactive"});

@@ -119,7 +119,8 @@ par morceau, au format ouvert de Clone Hero :
   batterie ;
 - `album.jpg` ou `album.png` : la pochette montrée dans la liste. Le bouton
   **Vignette** d'un morceau en met une depuis l'ordinateur : l'image est
-  recadrée en carré et enregistrée comme `album.jpg` ;
+  recadrée en carré et enregistrée comme `album.jpg`. **Morceau → Kit** reprend
+  d'office la pochette rangée dans le fichier du morceau (MP3, FLAC, Ogg, WAV) ;
 - `sounds/` : un son par couleur, `kick`, `red`, `yellow`, `blue`, `orange`,
   `green`, comme ceux de Beat-Train et de Trackyard.
 

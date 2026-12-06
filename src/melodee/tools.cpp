@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #include "melodee/shell/song_kit.h"
+#include "melodee/shell/cover_art.h"
 #include "melodee/tools.h"
 #include "melodee/plugin/clap_instance.h"
 #include "melodee/shell/app_profile.h"
@@ -4237,6 +4238,13 @@ std::optional<int> run_tool(int argc, char** argv) {
         for (size_t n = 0; n < s.pads.size(); ++n) std::printf("pad %zu: %s\n", n + 1, s.pads[n].c_str());
         for (const auto& stem : s.stems) std::printf("stem: %s\n", stem.c_str());
         if (!s.beattrain.empty()) std::printf("beattrain: %s\n", s.beattrain.c_str());
+        return 0;
+    }
+    if (argc == 4 && !std::strcmp(argv[1], "--cover")) { // Perfect'OS: SOUND FOLDER, a sound file's cover as FOLDER/album.jpg or .png
+        std::string ext;
+        const auto bytes = melodee::embedded_cover(argv[2], ext);
+        if (bytes.empty() || !melodee::write_cover(argv[2], argv[3])) { std::printf("no cover\n"); return 1; }
+        std::printf("album.%s %zu bytes\n", ext.c_str(), bytes.size());
         return 0;
     }
     if (argc == 3 && !std::strcmp(argv[1], "--drum-hits")) { // a drum stem's hits as Song to Kit reads them

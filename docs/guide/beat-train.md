@@ -111,7 +111,8 @@ Clone Hero's open format:
 - the audio files (`.ogg`, `.opus`, `.mp3` or `.wav`), `drums` for the drums;
 - `album.jpg` or `album.png`: the cover shown in the list. A song's
   **Cover** button sets one from the computer: the picture is cut square and
-  saved as `album.jpg`;
+  saved as `album.jpg`. **Song to Kit** takes the cover kept in the song's
+  file (MP3, FLAC, Ogg, WAV) by itself;
 - `sounds/`: one sound a colour, `kick`, `red`, `yellow`, `blue`, `orange`,
   `green`, as Beat-Train and Trackyard keep them.
 
