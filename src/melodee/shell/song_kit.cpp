@@ -303,8 +303,14 @@ std::string beattrain_folder(const std::string& card_top, const std::string& nam
 // (red), hat 2 (yellow), perc 3 (blue, a tom: marked 111 as pro drums do), cymbal 4 (green, a cymbal: the orange
 // pad); Expert 96.., Hard 84.., Medium 72.., Easy 60.. And its pad sounds, as Beat-Train and Trackyard keep them:
 // sounds/kick, red, yellow, blue, orange and green.wav, 16-bit, the kit's own one shots from `kit_dir`.
+// Perfect'OS: a pad sound for the Beat-Train page, one of sounds/kick, red, yellow, orange, blue and green: a one shot
+// of the kit and its pad's gain (hundredths of a dB), so the page plays it as loud as the MPC does.
+struct BeatTrainVoice { std::string path; int gain = 0; };
+using BeatTrainVoices = std::array<BeatTrainVoice, 6>; // kick, red, yellow, orange, blue, green
+
 std::string write_beattrain(const std::string& folder, const std::string& name, const std::vector<Candidate>& hits,
-                            unsigned bpm, const std::array<std::string, 4>& stem_paths, const std::string& kit_dir) {
+                            unsigned bpm, const std::array<std::string, 4>& stem_paths, const std::string& kit_dir,
+                            const BeatTrainVoices* chosen = nullptr) {
     struct Note { uint32_t frame; uint8_t lane; uint8_t strength; };
     std::vector<Note> notes;
     // A kick or snare struck with a hi-hat is one attack in the stem, so one hit, and the hat's note would be lost:
@@ -433,18 +439,30 @@ std::string write_beattrain(const std::string& folder, const std::string& name, 
         {"blue", {"PERC 1", "SNARE 2", "SNARE 3"}}, {"orange", {"CYMBAL 1", "OPEN HAT 1", "HAT 2"}}, {"green", {"PERC 2", "PERC 1", ""}},
     };
     fs::remove_all(folder + "/sounds", error);
+    auto write_voice = [&](const char* voice, const std::string& shot, int gain) -> int { // 1 written, 0 not there, -1 failed
+        SampleData data;
+        if (shot.empty() || !fs::exists(shot, error) || !read_wav(shot, data, 10).empty() || data.frames == 0) return 0;
+        const float g = std::pow(10.0f, float(gain) / 2000.0f);
+        std::vector<float> left = data.left, right = data.right.empty() ? data.left : data.right;
+        for (auto& v : left) v *= g;
+        for (auto& v : right) v *= g;
+        fs::create_directories(folder + "/sounds", error);
+        WavOut out(16);
+        if (!out.open(folder + "/sounds/" + voice + ".wav") || !out.write(left.data(), right.data(), data.frames) || !out.close()) return -1;
+        return 1;
+    };
+    static const char* const chosen_names[] = {"kick", "red", "yellow", "orange", "blue", "green"};
+    if (chosen) { // the MPC's own pads (bank A): the page sounds as the MPC
+        for (unsigned v = 0; v < 6; ++v)
+            if (write_voice(chosen_names[v], (*chosen)[v].path, (*chosen)[v].gain) < 0) return "Could not write to the SD card";
+        return {};
+    }
     for (const auto& [voice, words] : voices) {
         for (const char* word : words) {
-            const std::string shot = kit_dir + "/" + name + " " + word + ".wav";
-            if (!*word || !fs::exists(shot, error)) continue;
-            SampleData data;
-            if (!read_wav(shot, data, 10).empty() || data.frames == 0) continue;
-            fs::create_directories(folder + "/sounds", error);
-            WavOut out(16);
-            const std::vector<float>& right = data.right.empty() ? data.left : data.right;
-            if (!out.open(folder + "/sounds/" + voice + ".wav") || !out.write(data.left.data(), right.data(), data.frames) || !out.close())
-                return "Could not write to the SD card";
-            break;
+            if (!*word) continue;
+            const int done = write_voice(voice, kit_dir + "/" + name + " " + word + ".wav", 0);
+            if (done < 0) return "Could not write to the SD card";
+            if (done) break;
         }
     }
     return {};
@@ -863,6 +881,8 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
         sound = PadSound {};
         sound.sample = uint16_t(pad);
         sound.play = PadPlay::OneShot;
+        // Perfect'OS: as loud as it is in the song (the file is at -1 dB, the pad's gain takes that back), not at full level
+        sound.gain = int16_t(std::clamp(std::lround(-2000.0 * std::log10(double(gain))), -2000L, 0L)); // a bank file keeps -20 dB at most
         if (slot.kind == HitKind::Hat || slot.kind == HitKind::Cymbal) sound.group = 1; // the open hat stops when a closed one hits
     }
     for (unsigned s = 0; s < stem_count; ++s) { // bank B: the four stems
@@ -884,6 +904,7 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     // song's MPC layout; bank G the same sounds as Beat-Train lays them (kick 5), its other layout (beattrain.js); bank
     // C keeps the kit in the order it was sorted (kicks on 1 and 2 ...).
     std::optional<BankFile> beattrain_bank;
+    BeatTrainVoices voices {}; // the Beat-Train page's pad sounds: bank A's pads 1, 2, 3, 4, 5 and 8
     {
         std::array<int, 16> from {};
         BankFile mpc = drum_layout(kit, words, false, from);
@@ -896,6 +917,13 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
             std::vector<std::string> shown(16);
             for (unsigned pad = 0; pad < 16; ++pad) if (from[pad] >= 0) shown[pad] = pads_rel[unsigned(from[pad])];
             pads_rel = shown; // the page shows bank A
+            static const unsigned voice_pads[] = {0, 1, 2, 3, 4, 7};
+            for (unsigned v = 0; v < 6; ++v) {
+                const int pad = from[voice_pads[v]];
+                if (pad < 0) continue;
+                voices[v].path = kit.samples[kit.pads[unsigned(pad)].sample].path;
+                voices[v].gain = kit.pads[unsigned(pad)].gain;
+            }
         }
     }
     // ---- banks D, E, F: 16 chops of the bass, music and vocals stems, each pad a part of the stem's file (its start
@@ -973,7 +1001,7 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     set([&](SongKitStatus& s) { s.pads = pads_rel; s.bpm = bpm; s.bank = fs::path(bank_path).stem().string(); });
     // ---- the Beat-Train song (a kit without it is still a kit)
     const std::string song = beattrain_folder(job.card_top, name);
-    if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths, kit_dir).empty())
+    if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths, kit_dir, voices[0].path.empty() && voices[1].path.empty() ? nullptr : &voices).empty())
         set([&](SongKitStatus& s) { s.beattrain = relative_to(song, job.card_top); });
     return {};
 }

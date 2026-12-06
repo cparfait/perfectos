@@ -4262,6 +4262,25 @@ std::optional<int> run_tool(int argc, char** argv) {
         std::printf("%u paths\n", changed);
         return 0;
     }
+    if (argc == 6 && !std::strcmp(argv[1], "--bank-swap")) { // Perfect'OS: FILE BANK PAD PAD, two pads of a bank file's bank traded (A-H, 1-16)
+        std::vector<uint8_t> data;
+        { std::ifstream in(argv[2], std::ios::binary); data.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()); }
+        BankSet set;
+        if (!load_banks(data, set)) { std::fprintf(stderr, "not a bank file\n"); return 1; }
+        const int bank = std::toupper(static_cast<unsigned char>(argv[3][0])) - 'A', a = std::atoi(argv[4]) - 1, b = std::atoi(argv[5]) - 1;
+        if (a < 0 || b < 0 || a >= int(bank_pads) || b >= int(bank_pads)) { std::fprintf(stderr, "pads are 1-16\n"); return 1; }
+        for (auto& entry : set.banks) {
+            if (entry.from != bank) continue;
+            std::swap(entry.bank.pads[unsigned(a)], entry.bank.pads[unsigned(b)]);
+            std::swap(entry.bank.chains[unsigned(a)], entry.bank.chains[unsigned(b)]);
+            const auto out = save_banks(set);
+            std::ofstream(argv[2], std::ios::binary | std::ios::trunc).write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size()));
+            std::printf("swapped\n");
+            return 0;
+        }
+        std::fprintf(stderr, "no such bank\n");
+        return 1;
+    }
     if (argc == 3 && !std::strcmp(argv[1], "--bank-relayout")) { // Perfect'OS: an older Song to Kit bank, bank A kick on 1 (the demo kit)
         const auto error = melodee::SongKit::relayout(argv[2]);
         std::printf("%s\n", error.empty() ? "laid out" : error.c_str());
