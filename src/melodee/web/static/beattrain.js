@@ -127,9 +127,12 @@ window.addEventListener("DOMContentLoaded", () => {
   // The screen's columns, left to right, as the pads: each column's lane and the pads it is struck on. Beat-Train's
   // layout draws the kick as a bar across the four.
   const COLUMNS = {
-    mpc: {lanes: [0, 1, 2, 4, 3], pads: ["1", "2", "3", "4 · 8", "5"]},
+    mpc: {lanes: [0, 1, 2, 4, 3], pads: ["1", "2", "3", "4 · 8", "5"], colours: ["#FF4848", "#FFC145", "#4FA3FF", "#5FD97A", "#9D8CFF"]},
     bt: {lanes: [1, 2, 3, 4], pads: ["1", "2", "3", "4 · 8"], bar: "5"},
   };
+  // A lane's colour in the layout: with the kick on pad 1, the columns keep their colours (red, yellow, blue, green)
+  // and what is struck there changes.
+  const colourOf = lane => { const c = COLUMNS[layout]; return c.colours ? c.colours[c.lanes.indexOf(lane)] : LANES[lane].colour; };
   const laneOfPad = pad => (pad in LAYOUTS[layout].lanes ? LAYOUTS[layout].lanes[pad] : -1);
   const VOICES = ["kick", "red", "yellow", "blue", "orange", "green"];
   const WINDOWS = [[0.045, "Perfect", 300], [0.090, "Bien", 200], [0.150, "Juste", 100]]; // seconds either side
@@ -156,10 +159,10 @@ window.addEventListener("DOMContentLoaded", () => {
   function drawPads() {
     padsBox.textContent = "";
     for (let row = 3; row >= 0; --row) for (let col = 0; col < 4; ++col) {
-      const pad = row * 4 + col, lane = LANES[laneOfPad(pad)];
+      const pad = row * 4 + col, lane = LANES[laneOfPad(pad)], colour = lane && colourOf(laneOfPad(pad));
       const cell = document.createElement("span");
       cell.className = "bt-pad" + (lane ? "" : " off");
-      if (lane) cell.style.setProperty("--c", lane.colour);
+      if (lane) cell.style.setProperty("--c", colour);
       cell.textContent = pad + 1;
       padsBox.appendChild(cell);
       padCells[pad] = cell;
@@ -484,9 +487,9 @@ window.addEventListener("DOMContentLoaded", () => {
       } else { g.fillStyle = "#2B2B2D"; g.fillRect(x0, strike - 1, lw * count, 2); }
       cols.lanes.forEach((l, i) => {
         const cx = x0 + (i + 0.5) * lw, lit = now - this.flashes[l] < 120;
-        g.strokeStyle = LANES[l].colour; g.lineWidth = 3; g.globalAlpha = lit ? 1 : 0.6;
+        g.strokeStyle = colourOf(l); g.lineWidth = 3; g.globalAlpha = lit ? 1 : 0.6;
         g.beginPath(); g.arc(cx, strike, lw * 0.32, 0, Math.PI * 2); g.stroke();
-        if (lit) { g.fillStyle = LANES[l].colour; g.globalAlpha = 0.35; g.fill(); }
+        if (lit) { g.fillStyle = colourOf(l); g.globalAlpha = 0.35; g.fill(); }
         g.globalAlpha = 1;
         g.fillStyle = "#989898"; g.fillText(cols.pads[i], cx, strike + lw * 0.32 + 22);
       });
@@ -496,7 +499,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (n.t > t + ahead) break;
         if (n.judged) continue;
         const y = strike - (n.t - t) / ahead * strike;
-        g.fillStyle = LANES[n.lane].colour;
+        g.fillStyle = colourOf(n.lane);
         if (column(n.lane) < 0) g.fillRect(x0 + 4, y - 4, lw * count - 8, 8);
         else { g.beginPath(); g.arc(xOf(n.lane), y, lw * 0.28, 0, Math.PI * 2); g.fill(); }
       }

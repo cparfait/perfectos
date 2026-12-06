@@ -40,8 +40,8 @@ layout** setting keeps it for next time:
 
 The screen follows the layout you chose: its columns are in the pads'
 order, each target with its pad's number under it. With **Kick on pad 1**
-the kick is the first column (orange), then the snare (red), the hi-hat
-(yellow), the cymbal and floor tom (green, pads 4 and 8) and the tom (blue,
+the kick is the first column (red), then the snare (yellow), the hi-hat
+(blue), the cymbal and floor tom (green, pads 4 and 8) and the tom (purple,
 pad 5). With **As in Beat-Train** the kick is an orange bar across the
 screen. The other pads play no note.
 
