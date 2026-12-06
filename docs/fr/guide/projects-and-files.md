@@ -107,6 +107,19 @@ modifications.
 Pendant le chargement d'un projet, une fiche Loading montre la progression.
 Le son baisse en fondu puis revient.
 
+### Supprimer un projet
+
+1. Ouvre la liste des projets : **SHIFT** + **Pad 16**, puis **B2**
+   (**OPEN**).
+2. Tourne l'encodeur jusqu'au projet.
+3. Appuie sur **ERASE** : sa fiche s'ouvre sur Delete.
+4. Appuie encore sur **ERASE** pour le supprimer.
+
+La suppression est définitive : l'annulation (undo) ne ramène pas un
+projet. Depuis l'ordinateur, c'est aussi possible sur la page web : onglet
+**Fichiers**, dossier `PerfectOS/Projects`, puis supprime le fichier
+`.mldp` du projet.
+
 ## Nommer
 
 La fiche Name s'ouvre quand tu enregistres ou renommes un projet, un sample,

@@ -13,6 +13,7 @@ own; links to other files go to the repository on GitHub.
 Usage: web_bundle.py OUT.bin
 """
 import html
+import json
 import re
 import struct
 import sys
@@ -34,7 +35,8 @@ LANG = "fr" if FRENCH else "en"
 STATIC = ROOT / "src/melodee/web/static"
 REPO = "https://github.com/keremimo/melodee-sample/blob/main/"
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
-         ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml"}
+         ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml",
+         ".json": "application/json; charset=utf-8"}
 
 
 def slug(text):
@@ -365,6 +367,57 @@ def logo(scale_to):
     return write_png(len(cut[0]) * scale_to, len(cut) * scale_to, big, plte, trns), (len(cut[0]), len(cut))
 
 
+# Perfect'OS: search in the docs. A field at the top of each doc page's side and on the manual's contents page sends
+# to /docs/search, where docsearch.js looks the words up in /docs/search.json: a line per section of every doc page.
+SEARCH_WORDS = {"fr": ("Rechercher dans la doc", "Recherche", "Chercher dans la doc"),
+                "en": ("Search the docs", "Search", "Search the docs")}
+
+
+def search_form():
+    placeholder = SEARCH_WORDS[LANG][0]
+    return ('<form class="docsearch" action="/docs/search" role="search"><input type="search" name="q" '
+            'placeholder="%s…" aria-label="%s" autocomplete="off"></form>' % (placeholder, placeholder))
+
+
+def plain(fragment):
+    text = html.unescape(re.sub(r"<[^>]+>", " ", fragment))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def search_index(pages):
+    """[url, page title, section heading, section text] for every section (h2, h3) of the doc pages."""
+    entries = []
+    for path, page in sorted(pages.items()):
+        if not path.startswith("/docs/") or path == "/docs/search":
+            continue
+        title = plain(re.search(r"<title>(.*?)</title>", page, re.S).group(1)).replace(" · Perfect'OS", "")
+        found = re.search(r'<article class="doc">(.*?)</article>', page, re.S) or re.search(r'<div class="manual-index">(.*)</div>', page, re.S)
+        if not found:
+            continue
+        body = re.sub(r'<nav class="pager">.*?</nav>', "", found.group(1), flags=re.S)
+        pieces = re.split(r'(<h[23] id="[^"]+">.*?</h[23]>)', body, flags=re.S)
+        heading, anchor = "", ""
+        for piece in pieces:
+            m = re.match(r'<h[23] id="([^"]+)">(.*?)</h[23]>', piece, re.S)
+            if m:
+                anchor, heading = m.group(1), plain(m.group(2))
+                continue
+            text = plain(piece)
+            if text or heading:
+                entries.append([path + ("#" + anchor if anchor else ""), title, heading, text])
+    return json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
+
+
+def search_page():
+    words = SEARCH_WORDS[LANG]
+    return shell(words[1] + " · Perfect'OS", "manual",
+        '<div class="docsearch-page"><p class="kicker">%s</p><h1>%s</h1>'
+        '<form class="docsearch" action="/docs/search" role="search"><input type="search" name="q" id="ds-q" '
+        'placeholder="%s…" aria-label="%s" autocomplete="off" autofocus></form>'
+        '<p class="aside" id="ds-count"></p><ol class="ds-results" id="ds-results"></ol></div>'
+        '<script src="/docsearch.js" defer></script>' % (L["manual"], words[2], words[0], words[0]))
+
+
 def build_docs(files, images):
     # Quickstart: one page, its sections at the side.
     qs = Converter(MANUAL / "QUICKSTART.md")
@@ -444,6 +497,12 @@ def build_docs(files, images):
                 '<div class="doc-layout"><aside>%s</aside><article class="doc"><p class="kicker">Premiers pas · module %d sur %d</p>%s%s</article></div>'
                 % (toc(conv.headings), n, len(modules) - 1, body, pager))
 
+    for path in list(files):
+        if path.startswith("/docs/"):
+            files[path] = files[path].replace('<div class="doc-layout"><aside>', '<div class="doc-layout"><aside>' + search_form(), 1)
+    files["/docs/manual"] = files["/docs/manual"].replace('<div class="lead">', search_form() + '<div class="lead">', 1)
+    files["/docs/search"] = search_page()
+    files["/docs/search.json"] = search_index(files)
     return qs, parts
 
 
@@ -461,6 +520,7 @@ def main():
     # Perfect'OS: Song to Kit, a song made into stems and a drum kit on the MPC (songkit.html)
     files["/songkit.js"] = (STATIC / "songkit.js").read_text(encoding="utf-8")
     files["/start.js"] = (STATIC / "start.js").read_text(encoding="utf-8")  # Perfect'OS: the home page's Démarrer
+    files["/docsearch.js"] = (STATIC / "docsearch.js").read_text(encoding="utf-8")  # Perfect'OS: search in the docs
     # the stem separator in the page's workers (tools/stems/wasm/build.sh makes stems-engine.js, its WebAssembly inside)
     files["/stems-engine.js"] = (STATIC / "stems-engine.js").read_text(encoding="utf-8")
     files["/stems-worker.js"] = (STATIC / "stems-worker.js").read_text(encoding="utf-8")
@@ -490,6 +550,9 @@ def main():
         english["/songkit"] = shell("Song → Kit · Perfect'OS", "songkit", (STATIC / "songkit.html").read_text(encoding="utf-8"))
         for path, page in english.items():
             page = page.replace('href="/docs/', 'href="/en/docs/').replace('href="/en/docs/premiers-pas', 'href="/en/docs/quickstart')
+            page = page.replace('action="/docs/search"', 'action="/en/docs/search"')
+            if path == "/docs/search.json":  # its links, the English pages'
+                page = page.replace('"/docs/', '"/en/docs/')
             files["/en" + (path if path != "/" else "")] = page
         # German, Italian, Spanish: the device and files pages in their words, the manual the English one.
         for language in ("de", "it", "es"):

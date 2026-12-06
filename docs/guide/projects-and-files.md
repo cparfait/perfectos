@@ -86,6 +86,17 @@ In the list:
 While a project loads, a Loading sheet shows its progress. The audio fades
 out and back in.
 
+### Delete a project
+
+1. Open the project list: **SHIFT** + **Pad 16**, then **B2** (**OPEN**).
+2. Turn the encoder to the project.
+3. Press **ERASE**: its sheet opens on Delete.
+4. Press **ERASE** again to delete it.
+
+Deleting is for good: undo does not bring a project back. From the
+computer, the web page does it too: the **Files** tab, the
+`PerfectOS/Projects` folder, then delete the project's `.mldp` file.
+
 ## Naming
 
 The Name sheet opens when you save or rename a project, sample, sound, bank,
