@@ -80,6 +80,14 @@ SampleBoot's files alone. The next three-number release is offered as
 usual.
 
 
+The page on your computer
+-------------------------
+Perfect'OS's web page is at http://perfectos.local while the MPC is
+plugged in over USB. To have the computer open it by itself each time:
+autorun/perfectos/computer/ in this zip holds installers for Windows and
+Mac, and a README.txt that says how to run them.
+
+
 Back to the stock app
 ---------------------
 - Press Power briefly. On the Exit screen, press B3 (MPC APP): Perfect'OS

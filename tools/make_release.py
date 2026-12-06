@@ -214,6 +214,11 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
         files[where + ogg.name] = ogg.read_bytes()
     if any(name.startswith(f"{PACKAGE}/lessons/") for name in files):
         files[f"{PACKAGE}/licenses/voice/README.txt"] = (ROOT / "courses/VOICE.txt").read_bytes()
+    # For the computer, not the MPC (release/computer/README.txt): installers that open the sampler's page when it
+    # is plugged in over USB, on Windows and on a Mac. Inside the package, as the zip is only the autorun folder.
+    for path in sorted((ROOT / "release/computer").rglob("*")):
+        if path.is_file():
+            files[f"{PACKAGE}/computer/{path.relative_to(ROOT / 'release/computer').as_posix()}"] = path.read_bytes()
     assert all(name.startswith("autorun/") or name == TOP for name in files), "the zip is the autorun folder and its top autorun.sh"
     # sd-update.sh (path_ok) refuses a release with any other character in a path: no update would install.
     odd = [name for name in files if re.search(r"[^A-Za-z0-9._+/-]", name)]
@@ -290,7 +295,7 @@ def write_zip(files, output, timestamp):
         for name in sorted(files):
             info = zipfile.ZipInfo(name, date)
             info.compress_type = zipfile.ZIP_DEFLATED
-            mode = 0o755 if name.endswith(".sh") or name.endswith("/sample-base") else 0o644
+            mode = 0o755 if name.endswith((".sh", ".command")) or name.endswith("/sample-base") else 0o644
             info.external_attr = (0o100000 | mode) << 16
             info.create_system = 3
             archive.writestr(info, files[name])

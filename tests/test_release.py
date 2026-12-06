@@ -63,6 +63,10 @@ class ReleaseTests(unittest.TestCase):
         # Firmware 1.4 runs only an autorun.sh at the card's top: it runs the folder's.
         self.assertEqual(files["autorun.sh"], (ROOT / "base/install/top-autorun.sh").read_bytes())
         self.assertIn("autorun/perfectos/licenses/LICENSE-AGPL-3.0.txt", files)
+        # The computer's installers (release/computer): Windows and Mac, beside the README that says how.
+        for name in ("README.txt", "windows/Install.cmd", "windows/open-perfectos.ps1", "mac/Install.command", "mac/open-perfectos.sh"):
+            self.assertIn(f"autorun/perfectos/computer/{name}", files)
+        self.assertNotIn(b"\r\n", files["autorun/perfectos/computer/mac/open-perfectos.sh"])
         self.assertIn(b"section 7", files["autorun/perfectos/licenses/NOTICE.txt"])
         self.assertIn(b"MIT License", files["autorun/perfectos/licenses/ellic-core-LICENSE.txt"])
 

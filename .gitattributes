@@ -1,0 +1,3 @@
+# Perfect'OS: the computer's installers keep their platform's line ends
+release/computer/windows/* text eol=crlf
+release/computer/mac/* text eol=lf
