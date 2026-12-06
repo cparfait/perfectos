@@ -72,6 +72,28 @@ const BT_STEP_WORDS = {
 };
 for (const l in BT_STEP_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_STEP_WORDS[l]);
 
+// Perfect'OS: two ways to lay the drums on the pads, asked when a song starts: the MPC's habit (kick on 1, the kit's
+// bank A) or Beat-Train's own (kick on 5, the kit's bank G).
+const BT_LAYOUT_WORDS = {
+  en: {"Disposition des pads": "Pad layout", "Kick sur le pad 1 (banque A)": "Kick on pad 1 (bank A)", "Comme Beat-Train : kick sur le pad 5 (banque G)": "As in Beat-Train: kick on pad 5 (bank G)",
+    "Sur quels pads joues-tu ?": "Which pads do you play on?", "Les deux dispositions sont dans le kit du morceau : charge la banque qui va avec.": "Both layouts are in the song's kit: load the bank that goes with it.",
+    "1 grosse caisse, 2 caisse claire, 3 charleston, 4 cymbale, 5 tom, 8 tom basse.": "1 kick, 2 snare, 3 hi-hat, 4 cymbal, 5 tom, 8 floor tom.",
+    "1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "1 snare, 2 hi-hat, 3 tom, 4 cymbal, 5 kick, 8 floor tom.", "Annuler": "Cancel"},
+  de: {"Disposition des pads": "Pad-Belegung", "Kick sur le pad 1 (banque A)": "Bassdrum auf Pad 1 (Bank A)", "Comme Beat-Train : kick sur le pad 5 (banque G)": "Wie in Beat-Train: Bassdrum auf Pad 5 (Bank G)",
+    "Sur quels pads joues-tu ?": "Auf welchen Pads spielst du?", "Les deux dispositions sont dans le kit du morceau : charge la banque qui va avec.": "Beide Belegungen sind im Kit des Songs: lade die passende Bank.",
+    "1 grosse caisse, 2 caisse claire, 3 charleston, 4 cymbale, 5 tom, 8 tom basse.": "1 Bassdrum, 2 Snare, 3 Hi-Hat, 4 Becken, 5 Tom, 8 Standtom.",
+    "1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "1 Snare, 2 Hi-Hat, 3 Tom, 4 Becken, 5 Bassdrum, 8 Standtom.", "Annuler": "Abbrechen"},
+  it: {"Disposition des pads": "Disposizione dei pad", "Kick sur le pad 1 (banque A)": "Cassa sul pad 1 (banco A)", "Comme Beat-Train : kick sur le pad 5 (banque G)": "Come in Beat-Train: cassa sul pad 5 (banco G)",
+    "Sur quels pads joues-tu ?": "Su quali pad suoni?", "Les deux dispositions sont dans le kit du morceau : charge la banque qui va avec.": "Le due disposizioni sono nel kit del brano: carica il banco giusto.",
+    "1 grosse caisse, 2 caisse claire, 3 charleston, 4 cymbale, 5 tom, 8 tom basse.": "1 cassa, 2 rullante, 3 charleston, 4 piatto, 5 tom, 8 timpano.",
+    "1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "1 rullante, 2 charleston, 3 tom, 4 piatto, 5 cassa, 8 timpano.", "Annuler": "Annulla"},
+  es: {"Disposition des pads": "Disposición de los pads", "Kick sur le pad 1 (banque A)": "Bombo en el pad 1 (banco A)", "Comme Beat-Train : kick sur le pad 5 (banque G)": "Como en Beat-Train: bombo en el pad 5 (banco G)",
+    "Sur quels pads joues-tu ?": "¿En qué pads tocas?", "Les deux dispositions sont dans le kit du morceau : charge la banque qui va avec.": "Las dos disposiciones están en el kit de la canción: carga el banco que corresponde.",
+    "1 grosse caisse, 2 caisse claire, 3 charleston, 4 cymbale, 5 tom, 8 tom basse.": "1 bombo, 2 caja, 3 charles, 4 platillo, 5 tom, 8 tom de pie.",
+    "1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.": "1 caja, 2 charles, 3 tom, 4 platillo, 5 bombo, 8 tom de pie.", "Annuler": "Cancelar"},
+};
+for (const l in BT_LAYOUT_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_LAYOUT_WORDS[l]);
+
 window.addEventListener("DOMContentLoaded", () => {
   const lang = document.documentElement.lang || "fr";
   const T = s => (BT_WORDS[lang] && s in BT_WORDS[lang]) ? BT_WORDS[lang][s] : s;
@@ -86,13 +108,20 @@ window.addEventListener("DOMContentLoaded", () => {
     {name: "Bleu", colour: "#4FA3FF", key: "j"},
     {name: "Vert", colour: "#5FD97A", key: "k"},
   ];
-  const PAD_LANES = {0: 1, 1: 2, 2: 3, 3: 4, 4: 0, 7: 4}; // pad 0 is pad 1, bottom left; the others play nothing
-  const PAD_VOICES = {0: "red", 1: "yellow", 2: "blue", 3: "orange", 4: "kick", 7: "green"};
-  const laneOfPad = pad => (pad in PAD_LANES ? PAD_LANES[pad] : -1);
+  // Each layout: pad (0 is pad 1, bottom left) -> lane and sound; the other pads play nothing. Lanes: 0 kick, 1 snare
+  // (red), 2 hi-hat (yellow), 3 tom (blue), 4 cymbal and floor tom (green).
+  const LAYOUTS = {
+    mpc: {name: "Kick sur le pad 1 (banque A)", legend: "1 grosse caisse, 2 caisse claire, 3 charleston, 4 cymbale, 5 tom, 8 tom basse.",
+      lanes: {0: 0, 1: 1, 2: 2, 3: 4, 4: 3, 7: 4}, voices: {0: "kick", 1: "red", 2: "yellow", 3: "orange", 4: "blue", 7: "green"}},
+    bt: {name: "Comme Beat-Train : kick sur le pad 5 (banque G)", legend: "1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.",
+      lanes: {0: 1, 1: 2, 2: 3, 3: 4, 4: 0, 7: 4}, voices: {0: "red", 1: "yellow", 2: "blue", 3: "orange", 4: "kick", 7: "green"}},
+  };
+  let layout = store("layout") === "bt" ? "bt" : "mpc";
+  const laneOfPad = pad => (pad in LAYOUTS[layout].lanes ? LAYOUTS[layout].lanes[pad] : -1);
   const VOICES = ["kick", "red", "yellow", "blue", "orange", "green"];
   const WINDOWS = [[0.045, "Perfect", 300], [0.090, "Bien", 200], [0.150, "Juste", 100]]; // seconds either side
   const MISS = 0.150;
-  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem("bt." + k); localStorage.setItem("bt." + k, v); } catch (e) {} return null; };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem("bt." + k); localStorage.setItem("bt." + k, v); } catch (e) {} return null; }
 
   // ---- settings
   const diff = el("bt-diff"), speed = el("bt-speed"), offset = el("bt-offset"), mute = el("bt-mute"), padSounds = el("bt-sounds"), simple = el("bt-simple");
@@ -109,16 +138,40 @@ window.addEventListener("DOMContentLoaded", () => {
   shown();
 
   // ---- the pads diagram: lights when a pad is struck, so the pads can be tried before a song
-  const padsBox = el("bt-pads");
+  const padsBox = el("bt-pads"), layoutSelect = el("bt-layout");
   const padCells = [];
-  for (let row = 3; row >= 0; --row) for (let col = 0; col < 4; ++col) {
-    const pad = row * 4 + col, lane = LANES[laneOfPad(pad)];
-    const cell = document.createElement("span");
-    cell.className = "bt-pad" + (lane ? "" : " off");
-    if (lane) cell.style.setProperty("--c", lane.colour);
-    cell.textContent = pad + 1;
-    padsBox.appendChild(cell);
-    padCells[pad] = cell;
+  function drawPads() {
+    padsBox.textContent = "";
+    for (let row = 3; row >= 0; --row) for (let col = 0; col < 4; ++col) {
+      const pad = row * 4 + col, lane = LANES[laneOfPad(pad)];
+      const cell = document.createElement("span");
+      cell.className = "bt-pad" + (lane ? "" : " off");
+      if (lane) cell.style.setProperty("--c", lane.colour);
+      cell.textContent = pad + 1;
+      padsBox.appendChild(cell);
+      padCells[pad] = cell;
+    }
+    el("bt-map-word").textContent = T(LAYOUTS[layout].legend);
+    layoutSelect.value = layout;
+  }
+  const setLayout = which => { layout = which === "bt" ? "bt" : "mpc"; store("layout", layout); drawPads(); };
+  for (const [key, l] of Object.entries(LAYOUTS)) layoutSelect.add(new Option(T(l.name), key));
+  layoutSelect.addEventListener("change", () => setLayout(layoutSelect.value));
+  drawPads();
+  // Asked as a song starts: which pads the drums are on. Resolves true to play, false when cancelled.
+  function askLayout() {
+    const box = el("bt-ask");
+    if (!box.showModal) return Promise.resolve(true);
+    const buttons = box.querySelectorAll("[data-layout]");
+    buttons.forEach(b => { b.textContent = T(LAYOUTS[b.dataset.layout].name); b.classList.toggle("quiet", b.dataset.layout !== layout); });
+    return new Promise(done => {
+      const finish = ok => { box.close(); done(ok); };
+      buttons.forEach(b => { b.onclick = () => { setLayout(b.dataset.layout); finish(true); }; });
+      el("bt-ask-cancel").onclick = () => finish(false);
+      box.oncancel = e => { e.preventDefault(); finish(false); };
+      box.showModal();
+      box.querySelector('[data-layout="' + layout + '"]').focus();
+    });
   }
   const flash = pad => { const c = padCells[pad]; if (!c) return; c.classList.remove("hit"); void c.offsetWidth; c.classList.add("hit"); };
 
@@ -153,7 +206,7 @@ window.addEventListener("DOMContentLoaded", () => {
       for (const [pad, velocity, at] of data.hits) {
         flash(pad);
         if (!game || laneOfPad(pad) < 0) continue;
-        game.sound(PAD_VOICES[pad], velocity);
+        game.sound(LAYOUTS[layout].voices[pad], velocity);
         game.hit(laneOfPad(pad), pageMsOf(at), velocity);
       }
     }
@@ -284,6 +337,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const entries = await list(path);
     const mid = entries.find(e => /^notes\.midi?$/i.test(e.name));
     if (!mid) { alert(T("Pas de notes.mid dans ce dossier.")); return; }
+    if (!(await askLayout())) return;
     const sounds = entries.filter(e => !e.dir && /\.(ogg|opus|mp3|wav)$/i.test(e.name) && !/^preview\./i.test(e.name));
     if (!sounds.length) { alert(T("Pas de son lisible dans ce dossier.")); return; }
     el("bt-list").querySelectorAll("button").forEach(b => { b.disabled = true; });

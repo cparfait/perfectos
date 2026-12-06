@@ -14,7 +14,8 @@ tab makes a Beat-Train song from any song.
 2. Strike a few pads: the pad map lights up and the light says **Pads:
    connected**.
 3. Pick a song in the list (with its cover when it has one), then **Play**.
-   Three seconds of countdown, then go.
+   The page asks which pads you play on (see [The pads](#the-pads)): pick,
+   three seconds of countdown, then go.
 4. **Stop** ends the game. At the end, **Play again** starts the same song,
    **Another song** goes back to the list.
 
@@ -23,30 +24,34 @@ colours.
 
 ## The pads
 
-The pads are laid out as in the Beat-Train app:
+Two layouts to choose from. The page asks at each **Play**, and the **Pad
+layout** setting keeps it for next time:
 
-| Pad | Sound | Colour on screen |
+| Pad | **Kick on pad 1** (at first) | **As in Beat-Train** |
 |---|---|---|
-| 1 | Snare | Red |
-| 2 | Hi-hat | Yellow |
-| 3 | Tom | Blue |
-| 4 | Cymbal | Green |
-| 5 | Kick | Orange bar across the screen |
-| 8 | Floor tom | Green |
+| 1 | Kick | Snare |
+| 2 | Snare | Hi-hat |
+| 3 | Hi-hat | Tom |
+| 4 | Cymbal | Cymbal |
+| 5 | Tom | Kick |
+| 8 | Floor tom | Floor tom |
 
-The other pads play no note.
+On screen the kick is an orange bar across the screen, the snare a red disc,
+the hi-hat yellow, the tom blue, the cymbal and floor tom green. The other
+pads play no note.
 
 The MPC also plays its pads' sounds during the game: load the song's kit
-(**Load on the MPC** on the **Song → Kit** tab, or its bank with LOAD KIT;
-its bank A is laid out as above), or turn the MPC down to hear only the
-computer.
+(**Load on the MPC** on the **Song → Kit** tab, or its bank with LOAD KIT).
+Its **bank A** has the kick on pad 1, its **bank G** is laid out as
+Beat-Train: pick the one that goes with your layout (**PAD BANK**). Or turn
+the MPC down to hear only the computer.
 
 ## Settings
 
 - **Difficulty**: Easy (at first), Medium, Hard or Expert, when the song has
   them.
-- **Beginner: kick and snare only** (on at first): only the notes of pads 5
-  and 1 come down.
+- **Beginner: kick and snare only** (on at first): only the kick's and the
+  snare's notes come down.
 - **Scroll speed**: faster spreads the notes further apart.
 - **Audio offset**: if your hits always land a little early or late, shift
   them here, in 5 ms steps.
@@ -74,8 +79,9 @@ Perfect'OS comes with "Le Cercle" by Cris Tof, ready to play:
 - its Beat-Train song, with its cover and its pad sounds;
 - its four stems in `PerfectOS/Samples/Stems`;
 - its kit, the **Le Cercle 91 BPM** bank in `PerfectOS/Samples/Banks`, to
-  open with **LOAD KIT** (bank A laid out as Beat-Train, bank B the stems,
-  bank C the kit in the MPC's order). Its cover shows on the MPC too.
+  open with **LOAD KIT** (bank A kick on pad 1, bank B the stems, bank C the
+  kit as sorted, banks D to F chops, bank G laid out as Beat-Train). Its
+  cover shows on the MPC too.
 
 They are copied to the card once, at the first start: delete them and they
 stay deleted. The song is Cris Tof's work, all rights reserved, shared with

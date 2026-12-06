@@ -320,13 +320,15 @@ separates it itself: about a minute per minute of song, three times that with
 - The kit's sounds in `Samples/Song Kits/<name>`: the drum stem's hits,
   sorted by their sound: for each kind, first the sound the song uses most.
 - A bank in `Samples/Banks`, named `<name> <tempo> BPM`: bank A is the kit
-  laid out as Beat-Train (1 snare, 2 hi-hat, 3 tom, 4 cymbal, 5 kick, 6 a
+  with the kick on pad 1 (1 kick, 2 snare, 3 hi-hat, 4 cymbal, 5 tom, 6 a
   second snare, 7 open hat, 8 floor tom, 9-16 more variants), bank B the
-  four stems on pads 1-4, bank C the same kit in the MPC's order (1-2 kicks,
-  3-4 and 8 snares, 5-6 closed hats, 7 open hat), banks D, E and F 16 chops of the bass, the music and the
+  four stems on pads 1-4, bank C the same kit as sorted (1-2 kicks, 3-4 and
+  8 snares, 5-6 closed hats, 7 open hat), bank G the kit laid out as
+  Beat-Train (1 snare, 2 hi-hat, 3 tom, 4 cymbal, 5 kick, 8 floor tom),
+  banks D, E and F 16 chops of the bass, the music and the
   vocals, bar by bar on the tempo (a near silent stem gets no bank). Open it
   from the sample browser's **Banks** folder like a bank you saved: the LOAD
-  KIT sheet puts each bank in its place (A to F). The tempo in its name sets the
+  KIT sheet puts each bank in its place (A to G). The tempo in its name sets the
   project's.
 
 The page shows the 16 pads: click them to hear each sound. **Download the kit

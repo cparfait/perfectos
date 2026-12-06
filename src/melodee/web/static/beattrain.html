@@ -25,11 +25,12 @@
         </select></label>
       <label class="bt-row"><span data-t>Vitesse de défilement</span><input id="bt-speed" type="range" min="0.8" max="3" step="0.1" value="1.6"><output id="bt-speed-v"></output></label>
       <label class="bt-row"><span data-t>Décalage audio</span><input id="bt-offset" type="range" min="-250" max="250" step="5" value="0"><output id="bt-offset-v"></output></label>
+      <label class="bt-row"><span data-t>Disposition des pads</span><select id="bt-layout"></select></label>
       <label class="bt-row bt-check"><input id="bt-simple" type="checkbox" checked><span data-t>Débutant : grosse caisse et caisse claire seulement</span></label>
       <label class="bt-row bt-check"><input id="bt-mute" type="checkbox" checked><span data-t>Couper la batterie du morceau (tu la joues)</span></label>
       <label class="bt-row bt-check"><input id="bt-sounds" type="checkbox" checked><span data-t>Sons des pads (dossier sounds du morceau)</span></label>
       <div class="bt-map">
-        <p class="aside" data-t>Les pads, comme dans Beat-Train : 1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.</p>
+        <p class="aside" id="bt-map-word"></p>
         <div class="bt-pads" id="bt-pads"></div>
       </div>
     </div>
@@ -52,5 +53,11 @@
     <div class="bt-next" id="bt-next" hidden><p id="bt-next-word"></p><button id="bt-up" type="button"></button></div>
     <div class="bt-actions"><button id="bt-again" type="button" data-t>Rejouer</button><button class="quiet" id="bt-back" type="button" data-t>Autre morceau</button></div>
   </div>
+  <dialog class="bt-ask" id="bt-ask">
+    <h2 data-t>Sur quels pads joues-tu ?</h2>
+    <p class="aside" data-t>Les deux dispositions sont dans le kit du morceau : charge la banque qui va avec.</p>
+    <div class="bt-ask-choices"><button type="button" data-layout="mpc"></button><button type="button" data-layout="bt"></button></div>
+    <button class="quiet" id="bt-ask-cancel" type="button" data-t>Annuler</button>
+  </dialog>
 </section>
 <script src="/beattrain.js" defer></script>

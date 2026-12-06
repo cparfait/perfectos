@@ -474,3 +474,10 @@ html[lang=en] .expect-label::after { content: ":"; }
 body.nav-hidden .aside-unfold { display: block; }
 .aside-fold:focus-visible, .aside-unfold:focus-visible { outline: 2px solid var(--logo); outline-offset: 2px; }
 @media (max-width: 860px) { .aside-unfold { top: auto; bottom: 18px; transform: none; writing-mode: horizontal-tb; padding: 10px 12px; } }
+
+/* Perfect'OS: Beat-Train asks which pads the drums are on as a song starts (beattrain.js). */
+.bt-ask { max-width: 440px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); }
+.bt-ask::backdrop { background: rgba(0, 0, 0, .6); }
+.bt-ask h2 { margin: 0 0 6px; font-size: 18px; }
+.bt-ask-choices { display: grid; gap: 8px; margin: 16px 0 10px; }
+.bt-ask-choices button { text-align: left; }

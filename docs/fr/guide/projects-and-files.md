@@ -382,16 +382,17 @@ pendant ce temps.
   batterie, triés par leur son : pour chaque type, d'abord le son qui revient
   le plus dans le morceau.
 - Une banque dans `Samples/Banks`, nommée `<nom> <tempo> BPM` : la banque A
-  est le kit rangé comme Beat-Train (1 caisse claire, 2 charleston, 3 tom,
-  4 cymbale, 5 grosse caisse, 6 deuxième caisse claire, 7 charleston ouvert,
-  8 tom basse, 9 à 16 d'autres variantes), la banque B les quatre stems sur
-  les pads 1 à 4, la banque C le même kit rangé façon MPC (1-2 grosses
-  caisses, 3-4 et 8 caisses claires, 5-6 charleston fermé, 7 ouvert), les
-  banques D, E et F 16 chops de la basse, de la musique et des voix, mesure
+  est le kit avec la grosse caisse sur le pad 1 (1 grosse caisse, 2 caisse
+  claire, 3 charleston, 4 cymbale, 5 tom, 6 deuxième caisse claire,
+  7 charleston ouvert, 8 tom basse, 9 à 16 d'autres variantes), la banque B
+  les quatre stems sur les pads 1 à 4, la banque C le même kit trié (1-2
+  grosses caisses, 3-4 et 8 caisses claires, 5-6 charleston fermé, 7 ouvert),
+  la banque G le kit rangé comme Beat-Train (1 caisse claire, 2 charleston,
+  3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse), les banques D, E et F 16 chops de la basse, de la musique et des voix, mesure
   par mesure sur le tempo (une piste presque muette n'a pas de banque).
   Ouvre-la depuis le navigateur de samples, dossier **Banks**, comme une
   banque que tu as sauvegardée : la fiche LOAD KIT met chaque banque à sa
-  place (A à F).
+  place (A à G).
   Le tempo de son nom règle celui du projet.
 
 La page montre les 16 pads : clique-les pour écouter chaque son. **Télécharger

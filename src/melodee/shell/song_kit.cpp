@@ -20,6 +20,7 @@
 #include <fstream>
 #include <iterator>
 #include <map>
+#include <optional>
 
 namespace melodee {
 namespace {
@@ -465,6 +466,51 @@ uint32_t crc32_of(const std::vector<char>& bytes) {
     for (char b : bytes) crc = table[(crc ^ uint8_t(b)) & 0xFF] ^ (crc >> 8);
     return crc ^ 0xFFFFFFFFu;
 }
+// Perfect'OS: a kit's sounds laid out on the pads for a drummer. `words` names each pad of `kit` (KICK, SNARE, HAT,
+// OPEN HAT, CYMBAL, PERC). The MPC layout: 1 kick, 2 snare, 3 hi-hat, 4 cymbal, 5 tom, 6 a second snare (a clap),
+// 7 open hat, 8 floor tom; Beat-Train's (beattrain = true, as the Beat-Train app): 1 snare, 2 hi-hat, 3 tom,
+// 4 cymbal, 5 kick, 6 and 7 as above, 8 floor tom. Pads 9-16: more of each. `from` gets each pad's pad in `kit`, or -1.
+BankFile drum_layout(const BankFile& kit, const std::array<std::string, 16>& words, bool beattrain, std::array<int, 16>& from) {
+    auto of = [&](std::initializer_list<const char*> kinds) {
+        std::vector<unsigned> found;
+        for (const char* kind : kinds)
+            for (unsigned pad = 0; pad < 16; ++pad) if (words[pad] == kind) found.push_back(pad);
+        return found;
+    };
+    const std::vector<unsigned> kicks = of({"KICK"}), snares = of({"SNARE"}), hats = of({"HAT", "OPEN HAT"}),
+                                percs = of({"PERC", "SNARE"}), cymbals = of({"CYMBAL", "OPEN HAT", "PERC"}),
+                                open = of({"OPEN HAT", "HAT"});
+    BankFile out;
+    copy_text(out.name, sizeof out.name, beattrain ? "BEAT-TRAIN" : "KIT");
+    from.fill(-1);
+    unsigned refs = 0;
+    std::array<bool, 16> taken {};
+    auto place = [&](unsigned to, const std::vector<unsigned>& sounds) { // a sound not on a pad yet first
+        if (sounds.empty()) return;
+        unsigned pad = 16;
+        for (unsigned candidate : sounds) if (pad == 16 && !taken[candidate]) pad = candidate;
+        if (pad == 16 && to >= 8) // pads 9-16: any sound of the kit not on a pad yet rather than one twice
+            for (unsigned other = 0; other < 16 && pad == 16; ++other) if (!words[other].empty() && !taken[other]) pad = other;
+        if (pad == 16) pad = sounds[0];
+        taken[pad] = true;
+        from[to] = int(pad);
+        out.samples[refs] = kit.samples[kit.pads[pad].sample];
+        out.pads[to] = kit.pads[pad];
+        out.pads[to].sample = uint16_t(refs++);
+    };
+    if (beattrain) {
+        place(4, kicks); place(0, snares); place(1, hats); place(3, cymbals); // the beat's main sounds
+        place(2, percs); place(7, percs);
+        place(5, snares); place(6, open); place(12, kicks); place(9, hats);
+        place(8, snares); place(10, percs); place(11, cymbals); place(13, kicks); place(14, hats); place(15, percs);
+    } else {
+        place(0, kicks); place(1, snares); place(2, hats); place(3, cymbals); // the beat's main sounds
+        place(4, percs); place(7, percs);
+        place(5, snares); place(6, open); place(8, kicks); place(10, hats);
+        place(9, snares); place(11, percs); place(15, cymbals); place(12, kicks); place(14, hats); place(13, percs);
+    }
+    return out;
+}
 } // namespace
 
 SongKit::~SongKit() {
@@ -834,50 +880,24 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     bank_set.banks.push_back({0, kit});
     bank_set.banks.push_back({1, stems_bank});
 
-    // ---- bank A: the kit's sounds on Beat-Train's own pads (beattrain.js, as the Beat-Train app): pads 1-4 snare
-    // (red), hat (yellow), tom (blue), cymbal (orange); pad 5 the kick, 8 the floor tom (green); 6 and 7, which the
-    // game leaves free, a second snare (a clap) and an open hat; 9-16 more of each. So the MPC's pads sound as the
-    // game's notes with the bank just loaded; bank C keeps the kit in the MPC's order (kicks on 1 and 2 ...).
+    // ---- bank A: the kit laid out as MPC players are used to (kick 1, snare 2, hi-hat 3: drum_layout), the Beat-Train
+    // song's MPC layout; bank G the same sounds as Beat-Train lays them (kick 5), its other layout (beattrain.js); bank
+    // C keeps the kit in the order it was sorted (kicks on 1 and 2 ...).
+    std::optional<BankFile> beattrain_bank;
     {
-        auto of = [&](std::initializer_list<const char*> kinds) {
-            std::vector<unsigned> found;
-            for (const char* kind : kinds)
-                for (unsigned pad = 0; pad < 16; ++pad) if (words[pad] == kind) found.push_back(pad);
-            return found;
-        };
-        const std::vector<unsigned> kicks = of({"KICK"}), snares = of({"SNARE"}), hats = of({"HAT", "OPEN HAT"}),
-                                    percs = of({"PERC", "SNARE"}), cymbals = of({"CYMBAL", "OPEN HAT", "PERC"});
-        BankFile lanes;
-        copy_text(lanes.name, sizeof lanes.name, "KIT");
-        std::vector<std::string> lanes_rel(16);
-        unsigned refs = 0;
-        std::array<bool, 16> taken {};
-        auto place = [&](unsigned to, const std::vector<unsigned>& from, unsigned nth) { // a sound not on a pad yet first
-            if (from.empty()) return;
-            unsigned pad = 16;
-            for (size_t i = 0; i < from.size() && pad == 16; ++i)
-                if (!taken[from[(nth + i) % from.size()]]) pad = from[(nth + i) % from.size()];
-            if (pad == 16 && to >= 8) // pads 9-16: any sound of the kit not on a pad yet rather than one twice
-                for (unsigned other = 0; other < 16 && pad == 16; ++other) if (!words[other].empty() && !taken[other]) pad = other;
-            if (pad == 16) pad = from[nth % from.size()];
-            taken[pad] = true;
-            lanes_rel[to] = pads_rel[pad];
-            lanes.samples[refs] = kit.samples[pad];
-            lanes.pads[to] = kit.pads[pad];
-            lanes.pads[to].sample = uint16_t(refs++);
-        };
-        place(4, kicks, 0); place(0, snares, 0); place(1, hats, 0); place(3, cymbals, 0); // the beat's main sounds
-        place(2, percs, 0); place(7, percs, 0);
-        place(5, snares, 0); place(6, of({"OPEN HAT", "HAT"}), 0); place(12, kicks, 0); place(9, hats, 0);
-        place(8, snares, 0); place(10, percs, 0); place(11, cymbals, 0); place(13, kicks, 0); place(14, hats, 0); place(15, percs, 0);
-        if (refs) {
+        std::array<int, 16> from {};
+        BankFile mpc = drum_layout(kit, words, false, from);
+        if (from[0] >= 0 || from[1] >= 0) {
+            std::array<int, 16> bt_from {};
+            beattrain_bank = drum_layout(kit, words, true, bt_from);
             copy_text(kit.name, sizeof kit.name, "MPC ORDER");
-            bank_set.banks[0].bank = lanes;
+            bank_set.banks[0].bank = mpc;
             bank_set.banks.push_back({2, kit});
-            pads_rel = lanes_rel; // the page shows bank A
+            std::vector<std::string> shown(16);
+            for (unsigned pad = 0; pad < 16; ++pad) if (from[pad] >= 0) shown[pad] = pads_rel[unsigned(from[pad])];
+            pads_rel = shown; // the page shows bank A
         }
     }
-
     // ---- banks D, E, F: 16 chops of the bass, music and vocals stems, each pad a part of the stem's file (its start
     // and end): bars on the drums' grid (the first kick on a bar's start), else half bars or beats where the song is
     // short, the silent ones left out, the rest spread over the song in its order. A silent stem has no bank.
@@ -937,6 +957,7 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
             bank_set.banks.push_back({into++, chops});
         }
     }
+    if (beattrain_bank) bank_set.banks.push_back({6, *beattrain_bank});
     std::string bank_path;
     for (unsigned n = 1; n < 1000 && bank_path.empty(); ++n) {
         const std::string tried = banks_dir + "/" + bank_name + (n > 1 ? " " + std::to_string(n) : std::string()) + ".mldb";
@@ -955,6 +976,36 @@ std::string SongKit::make_kit(const Job& job, const std::string& name, const std
     if (!song.empty() && write_beattrain(song, name, hits, bpm, stem_paths, kit_dir).empty())
         set([&](SongKitStatus& s) { s.beattrain = relative_to(song, job.card_top); });
     return {};
+}
+
+// A Song to Kit bank file made before the MPC layout (bank A Beat-Train's): bank A laid out the MPC's way, Beat-Train's
+// as bank G, from bank C (the kit as sorted, its pads named KICK 1, SNARE 2 ...). The demo kit (tools/make_release.py).
+std::string SongKit::relayout(const std::string& bank_path) {
+    std::vector<uint8_t> data;
+    { std::ifstream in(bank_path, std::ios::binary); data.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()); }
+    BankSet set;
+    if (!load_banks(data, set)) return "not a bank file";
+    auto bank = [&](uint8_t letter) -> BankSet::Entry* { for (auto& e : set.banks) if (e.from == letter) return &e; return nullptr; };
+    BankSet::Entry* sorted = bank(2);
+    if (!sorted || !bank(0)) return "no bank C to lay out";
+    std::array<std::string, 16> words;
+    for (unsigned pad = 0; pad < 16; ++pad) {
+        const auto& sound = sorted->bank.pads[pad];
+        if (sound.sample == no_sample) continue;
+        std::string name = sorted->bank.samples[sound.sample].name;
+        const auto space = name.rfind(' ');
+        if (space != std::string::npos && space + 1 < name.size() && std::isdigit(static_cast<unsigned char>(name[space + 1]))) name.resize(space);
+        words[pad] = name;
+    }
+    std::array<int, 16> from {};
+    bank(0)->bank = drum_layout(sorted->bank, words, false, from);
+    BankFile beattrain = drum_layout(sorted->bank, words, true, from);
+    if (BankSet::Entry* g = bank(6)) g->bank = beattrain;
+    else set.banks.push_back({6, beattrain});
+    const auto out = save_banks(set);
+    std::ofstream file(bank_path, std::ios::binary | std::ios::trunc);
+    file.write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size()));
+    return file ? std::string() : "could not write the bank";
 }
 
 std::string SongKit::hits_text(const std::string& drum_stem) {

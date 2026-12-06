@@ -4262,6 +4262,11 @@ std::optional<int> run_tool(int argc, char** argv) {
         std::printf("%u paths\n", changed);
         return 0;
     }
+    if (argc == 3 && !std::strcmp(argv[1], "--bank-relayout")) { // Perfect'OS: an older Song to Kit bank, bank A kick on 1 (the demo kit)
+        const auto error = melodee::SongKit::relayout(argv[2]);
+        std::printf("%s\n", error.empty() ? "laid out" : error.c_str());
+        return error.empty() ? 0 : 1;
+    }
     if (argc == 3 && !std::strcmp(argv[1], "--bank-read")) { // a bank file's banks, pads, files and regions
         std::ifstream in(argv[2], std::ios::binary);
         const std::vector<uint8_t> data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());

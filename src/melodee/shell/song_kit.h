@@ -67,6 +67,8 @@ public:
     static std::vector<std::string> kit_files(const std::string& card_top, const std::string& name);
     // A drum stem's hits as the kit reads them, a line each (seconds, kind, low, mid, high, ring), for tuning
     static std::string hits_text(const std::string& drum_stem);
+    // Perfect'OS: an older kit's bank file with bank A laid out the MPC's way and Beat-Train's as bank G ("" or why not).
+    static std::string relayout(const std::string& bank_path);
 
 private:
     struct Job { std::string source, card_top, name; bool best = false; std::array<std::string, 4> given; bool chart_only = false; };

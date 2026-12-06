@@ -17,7 +17,9 @@ de n'importe quel morceau.
 2. Frappe quelques pads : le schéma des pads s'allume et le voyant dit
    **Pads : connectés**.
 3. Choisis un morceau dans la liste (avec sa pochette quand il en a une),
-   puis **Jouer**. Trois secondes de décompte, et c'est parti.
+   puis **Jouer**. La page demande sur quels pads tu joues (voir
+   [Les pads](#les-pads)) : choisis, trois secondes de décompte, et c'est
+   parti.
 4. **Arrêter** termine la partie. À la fin, **Rejouer** relance le même
    morceau, **Autre morceau** revient à la liste.
 
@@ -26,30 +28,34 @@ les couleurs.
 
 ## Les pads
 
-Les pads sont rangés comme dans l'appli Beat-Train :
+Deux dispositions au choix. La page la demande à chaque **Jouer**, et le
+réglage **Disposition des pads** la garde pour la fois suivante :
 
-| Pad | Son | Couleur à l'écran |
+| Pad | **Kick sur le pad 1** (au départ) | **Comme Beat-Train** |
 |---|---|---|
-| 1 | Caisse claire | Rouge |
-| 2 | Charleston | Jaune |
-| 3 | Tom | Bleu |
-| 4 | Cymbale | Vert |
-| 5 | Grosse caisse | Barre orange qui traverse l'écran |
-| 8 | Tom basse | Vert |
+| 1 | Grosse caisse | Caisse claire |
+| 2 | Caisse claire | Charleston |
+| 3 | Charleston | Tom |
+| 4 | Cymbale | Cymbale |
+| 5 | Tom | Grosse caisse |
+| 8 | Tom basse | Tom basse |
 
-Les autres pads ne jouent pas de note.
+À l'écran, la grosse caisse est une barre orange qui traverse l'écran, la
+caisse claire un rond rouge, le charleston jaune, le tom bleu, la cymbale et
+le tom basse verts. Les autres pads ne jouent pas de note.
 
 Le MPC joue aussi les sons de ses pads pendant la partie : charge le kit du
 morceau (**Charger sur la MPC** dans l'onglet **Morceau → Kit**, ou sa banque
-avec LOAD KIT ; sa banque A est rangée comme ci-dessus), ou baisse le
-volume du MPC pour n'entendre que l'ordinateur.
+avec LOAD KIT). Sa **banque A** est rangée kick sur le pad 1, sa **banque G**
+comme Beat-Train : choisis celle qui va avec ta disposition (**PAD BANK**).
+Ou baisse le volume du MPC pour n'entendre que l'ordinateur.
 
 ## Réglages
 
 - **Difficulté** : Facile (au départ), Moyen, Difficile ou Expert, si le
   morceau les a.
 - **Débutant : grosse caisse et caisse claire seulement** (coché au départ) :
-  seules les notes des pads 5 et 1 tombent.
+  seules les notes de la grosse caisse et de la caisse claire tombent.
 - **Vitesse de défilement** : plus vite, les notes sont plus espacées.
 - **Décalage audio** : si tes frappes tombent toujours un peu tôt ou tard,
   décale ici, par pas de 5 ms.
@@ -78,8 +84,9 @@ Perfect'OS arrive avec « Le Cercle » de Cris Tof, prêt à jouer :
 - son morceau Beat-Train, avec sa pochette et les sons de ses pads ;
 - ses quatre stems dans `PerfectOS/Samples/Stems` ;
 - son kit, la banque **Le Cercle 91 BPM** dans `PerfectOS/Samples/Banks`, à
-  ouvrir avec **LOAD KIT** (banque A rangée comme Beat-Train, banque B les
-  stems, banque C le kit façon MPC). Sa pochette s'affiche aussi sur le MPC.
+  ouvrir avec **LOAD KIT** (banque A kick sur le pad 1, banque B les stems,
+  banque C le kit trié, banques D à F des chops, banque G rangée comme
+  Beat-Train). Sa pochette s'affiche aussi sur le MPC.
 
 Ils sont copiés une seule fois sur la carte, au premier démarrage : si tu les
 supprimes, ils ne reviennent pas. Ce morceau est l'œuvre de Cris Tof, tous
