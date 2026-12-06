@@ -464,3 +464,13 @@ html[lang=en] .expect-label::after { content: ":"; }
   .part-do > ol > li:not(:last-child)::after { left: 16px; top: 42px; }
   .doc img[src*="/screens/"] { padding: 8px; }
 }
+
+/* Perfect'OS: folding the docs' column, from the column itself and back from the page's left edge (app.js). */
+.aside-fold { display: block; margin: 0 0 14px; padding: 6px 0; border: 0; background: none; color: var(--mid); font: 500 13px/1.2 Rubik, system-ui, sans-serif; cursor: pointer; }
+.aside-fold:hover { color: var(--text); }
+.aside-unfold { display: none; position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 9; padding: 14px 8px; border: 1px solid var(--line); border-left: 0;
+  border-radius: 0 10px 10px 0; background: var(--panel); color: var(--sec); font: 600 13px/1 Rubik, system-ui, sans-serif; writing-mode: vertical-rl; cursor: pointer; }
+.aside-unfold:hover { color: var(--text); border-color: var(--dim); }
+body.nav-hidden .aside-unfold { display: block; }
+.aside-fold:focus-visible, .aside-unfold:focus-visible { outline: 2px solid var(--logo); outline-offset: 2px; }
+@media (max-width: 860px) { .aside-unfold { top: auto; bottom: 18px; transform: none; writing-mode: horizontal-tb; padding: 10px 12px; } }

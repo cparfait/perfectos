@@ -606,6 +606,22 @@ setInterval(() => {
   };
   button.addEventListener("click", () => set(!document.body.classList.contains("nav-hidden")));
   top.insertBefore(button, top.firstChild);
+  // The same switch where it is looked for: "Masquer le menu" at the column's top, and while it is folded a "Menu" tab
+  // on the page's left edge to bring it back.
+  const english = document.documentElement.lang !== "fr";
+  const fold = document.createElement("button");
+  fold.type = "button";
+  fold.className = "aside-fold";
+  fold.textContent = english ? "‹ Hide the menu" : "‹ Masquer le menu";
+  fold.addEventListener("click", () => set(true));
+  aside.insertBefore(fold, aside.firstChild);
+  const unfold = document.createElement("button");
+  unfold.type = "button";
+  unfold.className = "aside-unfold";
+  unfold.textContent = "Menu ›";
+  unfold.title = english ? "Show the menu" : "Afficher le menu";
+  unfold.addEventListener("click", () => set(false));
+  document.body.appendChild(unfold);
   let saved = null;
   try { saved = localStorage.getItem("navHidden"); } catch (e) {}
   set(saved === "1");
