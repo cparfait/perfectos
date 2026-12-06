@@ -172,6 +172,7 @@ void Controller::run_midi(Session& session) {
             output.refresh();
             output.wake = Clock::time_point::max();
             app.midi_output(output, now);
+            if (output.synced) { output.synced = false; lights.update(send_surface, 48); } // SYNC OUT goes first
             if (now >= lights_due) {
                 app.lights(lights, now);
                 lights.update(send_surface, 48);

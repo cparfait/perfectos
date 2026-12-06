@@ -21,10 +21,11 @@
 //   right. Five LEDs each, green, green, green, yellow, red from the bottom;
 //   the value is a mask, bit 0 the bottom LED (2 lit only the second, 3 the
 //   bottom two). Stock also clears CC 85 and 86; nothing showed for them.
-// SYNC OUT (the CV clock jack): channel-16 CC 0 and CC 1, both 127 to run it and both 0 to stop. Stock 1.4.0.8 sends
-//   them as its transport starts and stops with CV/Sync Out on, and nothing at all with it off; it never touches the
-//   SoC's CV_SEL, CVCLK_RST, CV_CLK_IN or CV_CLK_OUT lines (all four stay still while it plays), sends no MIDI clock
-//   to the surface and nothing for CV/Sync Base or Division: the surface drives the jack (docs/HARDWARE.md).
+// SYNC OUT (the CV clock jack): channel-16 CC 0 and CC 1, both 127 for high and both 0 for low; CC 1 drives the
+//   tip about 5 ms later, the ring stays at 0. Stock 1.3.0.12 with CV/Sync Out on clocks the jack with them: high at
+//   Play, then low and high again each beat, half a beat each, low at Stop (every change reached the tip). Stock
+//   1.4.0.8 only sends them at Play and Stop, a run gate. Neither touches the SoC's CV_SEL, CVCLK_RST, CV_CLK_IN or
+//   CV_CLK_OUT lines (docs/HARDWARE.md).
 struct Rgb { uint8_t r = 0, g = 0, b = 0; };
 constexpr unsigned surface_pad_lights = 16, surface_fader_light = 16, surface_rgb_lights = 17;
 constexpr unsigned surface_bank_lights = 8;
@@ -116,7 +117,7 @@ public:
         if (!button_light_supported(button, light)) return false;
         buttons[size_t(button)].store(uint8_t(light), std::memory_order_relaxed); return true;
     }
-    // SYNC OUT running (the CV clock on its jack) or stopped.
+    // SYNC OUT's level: the surface's channel-16 CC 0 and CC 1 drive the jack's tip.
     void sync_out(bool on) { sync.store(on ? 1 : 0, std::memory_order_relaxed); }
     void all_off() {
         for (unsigned n = 0; n < surface_rgb_lights; ++n) rgb(n, {});
@@ -142,6 +143,13 @@ public:
     // call. Returns the number of messages sent.
     template <class Send> unsigned update(Send&& send, unsigned limit) {
         unsigned count = 0;
+        // SYNC OUT first: its pulses are timed (MidiOutput::sync), the lights can wait for the next call.
+        const uint8_t on = sync.load(std::memory_order_relaxed); // both CCs or, next time, both again
+        if (on != unset_light && on != sent_sync) {
+            if (count + 2 > limit) return count;
+            for (uint8_t cc : surface_sync_ccs) { if (!send(surface_sync_packet(cc, on))) return count; ++count; }
+            sent_sync = on;
+        }
         auto changed = [&](auto& wanted, auto& sent, auto unset, auto packet) {
             auto value = wanted.load(std::memory_order_relaxed);
             if (value == unset || value == sent) return true;
@@ -157,12 +165,6 @@ public:
         for (unsigned n = 0; n < surface_rgb_lights; ++n)
             if (!changed(colours[n], sent_colours[n], unset_rgb, [&](uint32_t value) {
                 return surface_rgb_packet(n, {uint8_t(value >> 16), uint8_t(value >> 8), uint8_t(value)}); })) return count;
-        const uint8_t on = sync.load(std::memory_order_relaxed); // both CCs or, next time, both again
-        if (on != unset_light && on != sent_sync) {
-            if (count + 2 > limit) return count;
-            for (uint8_t cc : surface_sync_ccs) { if (!send(surface_sync_packet(cc, on))) return count; ++count; }
-            sent_sync = on;
-        }
         return count;
     }
 private:
