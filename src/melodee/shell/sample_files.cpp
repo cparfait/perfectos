@@ -32,6 +32,7 @@
 #include "melodee/shell/history.h"
 #include "melodee/shell/project_store.h"
 #include "melodee/shell/stems_find.h"
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <filesystem>
@@ -547,7 +548,15 @@ uint8_t Context::stock_preview_level() const {
 
 void Context::browser_tick() {
     if (!library) return;
-    if (!boot_sound_tried) { // Perfect'OS: the release's boot sound, once at start, played as a course's voice is (below)
+    // Perfect'OS: the release's boot sound, played as a course's voice is (below), once the project the app opens with
+    // is in (its loads would cut it: a track's engine set again stops what it plays): a second and a half without a
+    // load waiting, two seconds after start at the soonest; past a minute and a half, not at all.
+    static const auto boot_started = std::chrono::steady_clock::now();
+    static auto loads_idle_since = boot_started;
+    const auto boot_now = std::chrono::steady_clock::now();
+    if (library->loads_waiting() > 0) loads_idle_since = boot_now;
+    if (!boot_sound_tried && boot_now - boot_started > std::chrono::seconds(90)) boot_sound_tried = true;
+    if (!boot_sound_tried && boot_now - boot_started >= std::chrono::seconds(2) && boot_now - loads_idle_since >= std::chrono::milliseconds(1500)) {
         boot_sound_tried = true;
         std::error_code error;
         const auto exe = std::filesystem::read_symlink("/proc/self/exe", error);
