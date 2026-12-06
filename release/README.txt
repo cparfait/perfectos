@@ -83,9 +83,9 @@ usual.
 The page on your computer
 -------------------------
 Perfect'OS's web page is at http://perfectos.local while the MPC is
-plugged in over USB. To have the computer open it by itself each time:
-autorun/perfectos/computer/ in this zip holds installers for Windows and
-Mac, and a README.txt that says how to run them.
+plugged in over USB. Or double-click PerfectOS.html, in this zip's
+autorun/perfectos folder: it opens the page, on Windows and on a Mac.
+Copy it to your desktop to have it at hand.
 
 
 Back to the stock app
