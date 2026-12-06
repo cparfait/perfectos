@@ -43,10 +43,10 @@ réglage **Disposition des pads** la garde pour la fois suivante :
 | 8 | Tom basse | Tom basse |
 
 L'écran suit la disposition choisie : ses colonnes sont dans l'ordre des
-pads, le numéro du pad sous chaque cible. Avec **Kick sur le pad 1**, la
-grosse caisse est la première colonne (rouge), puis la caisse claire
-(jaune), le charleston (bleu), la cymbale et le tom basse (vert, pads 4 et
-8) et le tom (violet, pad 5). Avec **Comme Beat-Train**, la grosse caisse est
+pads, le numéro du pad sous chaque cible. Avec **Kick sur le pad 1**,
+l'écran a quatre colonnes, comme les pads 1 à 4 : la grosse caisse (rouge),
+la caisse claire (jaune), le charleston (bleu), puis la cymbale et les toms
+(vert, pads 4, 5 et 8). Avec **Comme Beat-Train**, la grosse caisse est
 une barre orange qui traverse l'écran. Les autres pads ne jouent pas de
 note.
 

@@ -126,7 +126,7 @@ window.addEventListener("DOMContentLoaded", () => {
   // (red), 2 hi-hat (yellow), 3 tom (blue), 4 cymbal and floor tom (green).
   const LAYOUTS = {
     mpc: {name: "Kick sur le pad 1 (banque A)", legend: "1 grosse caisse, 2 caisse claire, 3 charleston, 4 cymbale, 5 tom, 8 tom basse.",
-      lanes: {0: 0, 1: 1, 2: 2, 3: 4, 4: 3, 7: 4}, voices: {0: "kick", 1: "red", 2: "yellow", 3: "orange", 4: "blue", 7: "green"}},
+      lanes: {0: 0, 1: 1, 2: 2, 3: 4, 4: 4, 7: 4}, voices: {0: "kick", 1: "red", 2: "yellow", 3: "orange", 4: "blue", 7: "green"}},
     bt: {name: "Comme Beat-Train : kick sur le pad 5 (banque G)", legend: "1 caisse claire, 2 charleston, 3 tom, 4 cymbale, 5 grosse caisse, 8 tom basse.",
       lanes: {0: 1, 1: 2, 2: 3, 3: 4, 4: 0, 7: 4}, voices: {0: "red", 1: "yellow", 2: "blue", 3: "orange", 4: "kick", 7: "green"}},
   };
@@ -134,7 +134,7 @@ window.addEventListener("DOMContentLoaded", () => {
   // The screen's columns, left to right, as the pads: each column's lane and the pads it is struck on. Beat-Train's
   // layout draws the kick as a bar across the four.
   const COLUMNS = {
-    mpc: {lanes: [0, 1, 2, 4, 3], pads: ["1", "2", "3", "4 · 8", "5"], colours: ["#FF4848", "#FFC145", "#4FA3FF", "#5FD97A", "#9D8CFF"]},
+    mpc: {lanes: [0, 1, 2, 4], pads: ["1", "2", "3", "4 · 5 · 8"], colours: ["#FF4848", "#FFC145", "#4FA3FF", "#5FD97A"]}, // the tom goes with the cymbal
     bt: {lanes: [1, 2, 3, 4], pads: ["1", "2", "3", "4 · 8"], bar: "5"},
   };
   // A lane's colour in the layout: with the kick on pad 1, the columns keep their colours (red, yellow, blue, green)
@@ -403,6 +403,7 @@ window.addEventListener("DOMContentLoaded", () => {
     try {
       const midi = readMidi(await (await fetch(file(path + "/" + mid.name))).arrayBuffer());
       const notes = drumChart(midi, +diff.value).filter(n => !simple.checked || n.lane <= 1); // Beginner: the kick and the snare
+      if (layout === "mpc") for (const n of notes) if (n.lane === 3) n.lane = 4; // kick on pad 1: four columns, the toms with the cymbals
       last = {path, ini, title};
       if (!notes.length) { alert(T("Pas de partition de batterie à ce niveau.")); return; }
       audio = audio || new (window.AudioContext || window.webkitAudioContext)({latencyHint: "interactive"});
