@@ -64,7 +64,9 @@ void BootAnimation::compose(uint32_t at) {
     if (composed == int64_t(at)) return;
     composed = at;
     float wipe = smooth(float(int(at) - int(black_ms)) / float(wipe_ms));
-    float edge = float(logo_left - feather) + wipe * float(logo_right - logo_left + feather);
+    // From the logo's left edge to a feather past its right one, so the last columns end fully drawn (Perfect'OS:
+    // stopping at the right edge left the feather over the wordmark's S).
+    float edge = float(logo_left) + wipe * float(logo_right - logo_left + feather);
     float shown = smooth(float(int(at) - int(black_ms + wipe_ms + logo_hold_ms)) / float(backdrop_ms));
     float column[320];
     for (int x = 0; x < 320; ++x) column[x] = std::clamp((edge - float(x)) / float(feather), 0.0f, 1.0f);
