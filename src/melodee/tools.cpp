@@ -51,11 +51,14 @@
 #include "melodee/ui/boot.h"
 #include "melodee/ui/shades.h"
 #include "melodee/ui/tokens.h"
+#include "drivers/audio.h"
 #include "drivers/usb_audio.h"
+#include "melodee/shell/sample_decode.h"
 #include "runtime/screen.h"
 #include "runtime/util.h"
 #include "melodee/plugin/screen_ids.h"
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -4238,6 +4241,57 @@ std::optional<int> run_tool(int argc, char** argv) {
         for (size_t n = 0; n < s.pads.size(); ++n) std::printf("pad %zu: %s\n", n + 1, s.pads[n].c_str());
         for (const auto& stem : s.stems) std::printf("stem: %s\n", stem.c_str());
         if (!s.beattrain.empty()) std::printf("beattrain: %s\n", s.beattrain.c_str());
+        return 0;
+    }
+    if (argc == 3 && !std::strcmp(argv[1], "--play")) { // Perfect'OS: SOUND, heard once on the codec's output (the boot sound: autorun.sh)
+        // The file at its own rate where the codec takes it (44.1, 48 or 96 kHz), else made 44.1 kHz; a second of
+        // silence first, as the board's output mute opens a second after the codec starts (drivers/audio.cpp).
+        melodee::SampleData data;
+        if (const auto failed = melodee::read_audio(argv[2], data, 30, nullptr); !failed.empty() || !data.frames) {
+            std::fprintf(stderr, "cannot read %s: %s\n", argv[2], failed.c_str());
+            return 1;
+        }
+        unsigned rate = data.rate;
+        std::vector<float> left = data.left, right = data.right.empty() ? data.left : data.right;
+        if (std::find(audio_rates.begin(), audio_rates.end(), rate) == audio_rates.end()) {
+            const double step = double(rate) / 44100.0;
+            const size_t count = size_t(double(left.size()) / step);
+            std::vector<float> l(count), rr(count);
+            for (size_t i = 0; i < count; ++i) {
+                const double at = double(i) * step;
+                const size_t k = std::min(size_t(at), left.size() - 1), k1 = std::min(k + 1, left.size() - 1);
+                const float f = float(at - double(k));
+                l[i] = left[k] + (left[k1] - left[k]) * f;
+                rr[i] = right[k] + (right[k1] - right[k]) * f;
+            }
+            left.swap(l); right.swap(rr); rate = 44100;
+        }
+        struct Playing { std::vector<float> left, right; size_t at = 0, lead = 0, tail = 0; std::atomic<bool> running {true}; } p;
+        p.lead = rate; // the second of silence
+        p.tail = size_t(audio_frames) * (audio_max_periods + 2); // what is queued plays out before the device closes
+        p.left = std::move(left); p.right = std::move(right);
+        std::thread([] { std::this_thread::sleep_for(std::chrono::seconds(40)); std::_Exit(2); }).detach(); // never stuck
+        try {
+            AudioFormat format; format.rate = rate;
+            AudioDevice device("hw:I2S,0", "off", format);
+            std::atomic<bool> failed {false};
+            AudioStats stats;
+            device.run(p.running, failed, stats, [](void* context, const AudioBlock&, AudioBlock& out) {
+                auto& q = *static_cast<Playing*>(context);
+                for (unsigned f = 0; f < audio_frames; ++f) {
+                    float l = 0, r = 0;
+                    if (q.lead) --q.lead;
+                    else if (q.at < q.left.size()) { l = q.left[q.at]; r = q.right[q.at]; ++q.at; }
+                    else if (q.tail) --q.tail;
+                    else q.running.store(false);
+                    out[f * 2] = int32_t(std::clamp(l, -1.0f, 1.0f) * 2147483520.0f);
+                    out[f * 2 + 1] = int32_t(std::clamp(r, -1.0f, 1.0f) * 2147483520.0f);
+                }
+            }, &p);
+        } catch (const std::exception& error) {
+            std::fprintf(stderr, "no audio: %s\n", error.what());
+            return 1;
+        }
         return 0;
     }
     if (argc == 4 && !std::strcmp(argv[1], "--cover")) { // Perfect'OS: SOUND FOLDER, a sound file's cover as FOLDER/album.jpg or .png

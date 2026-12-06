@@ -31,8 +31,6 @@
 #include "melodee/shell/browse_trim.h"
 #include "melodee/shell/history.h"
 #include "melodee/shell/project_store.h"
-#include "melodee/shell/stems_find.h"
-#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <filesystem>
@@ -548,24 +546,6 @@ uint8_t Context::stock_preview_level() const {
 
 void Context::browser_tick() {
     if (!library) return;
-    // Perfect'OS: the release's boot sound, played as a course's voice is (below), once the project the app opens with
-    // is in (its loads would cut it: a track's engine set again stops what it plays): a second and a half without a
-    // load waiting, two seconds after start at the soonest; past a minute and a half, not at all.
-    static const auto boot_started = std::chrono::steady_clock::now();
-    static auto loads_idle_since = boot_started;
-    const auto boot_now = std::chrono::steady_clock::now();
-    if (library->loads_waiting() > 0) loads_idle_since = boot_now;
-    if (!boot_sound_tried && boot_now - boot_started > std::chrono::seconds(90)) boot_sound_tried = true;
-    if (!boot_sound_tried && boot_now - boot_started >= std::chrono::seconds(2) && boot_now - loads_idle_since >= std::chrono::milliseconds(1500)) {
-        boot_sound_tried = true;
-        std::error_code error;
-        const auto exe = std::filesystem::read_symlink("/proc/self/exe", error);
-        const std::string sd = error ? std::string() : release_sd_folder(exe.parent_path());
-        if (!sd.empty() && lesson_voice.empty() && std::filesystem::is_regular_file(sd + "/boot.wav", error)) {
-            lesson_voice = sd + "/boot.wav";
-            library->preview(lesson_voice);
-        }
-    }
     bool here = ui.page == PageId::Samples && track().sampled(); // a kit's browser or a keygroup's
     auto folder = library->folder();
     if (folder != files_folder_seen) { // a new folder: the cursor on the one it came out of, else the top

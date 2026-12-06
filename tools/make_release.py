@@ -70,6 +70,13 @@ def autorun_script(version):
             f"# Perfect'OS {version} for the MPC Sample (based on Melodee): starts it from autorun/perfectos\n"
             "# once the stock app is up. Delete this autorun folder to uninstall.\n"
             'D=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\n'
+            "# The boot sound, when Perfect'OS is asked for (SampleBoot's menu, which has let the audio go): the card\n"
+            "# runs nothing, so the program plays it from RAM, before the app takes the audio (sample-base --play).\n"
+            'if [ -n "${SAMPLE_BASE_ASKED:-}" ] && [ -f "$D/perfectos/boot.wav" ] && ! pidof sample-base >/dev/null 2>&1 &&\n'
+            '    ! systemctl is-active --quiet ac50.service 2>/dev/null; then\n'
+            '    P=/run/perfectos-boot-sound; mkdir -p "$P" && cp "$D/perfectos/sample-base" "$P/play" && chmod 700 "$P/play" &&\n'
+            '        "$P/play" --play "$D/perfectos/boot.wav" > /run/perfectos-boot-sound.log 2>&1; rm -rf "$P"\n'
+            'fi\n'
             f'/bin/sh "$D/perfectos/sd-boot.sh" "$D/perfectos" > {SETUP_LOG} 2>&1 || true\n')
 
 

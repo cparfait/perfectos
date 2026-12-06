@@ -674,7 +674,6 @@ public:
     unsigned lesson_stems_mark = 0;
     std::string lesson_voice;
     int lesson_voice_track = -1;
-    bool boot_sound_tried = false; // Perfect'OS: the boot sound (perfectos/boot.wav) heard once, as a course's voice is
     uint32_t reboot_at = 0; // OTHER OS asked (shell/ask.cpp): when; the MPC restarts a moment later (shell/lights.cpp)
     uint32_t lesson_replay_at = 0; // the encoder turned left: when the voice last started again
     // Perfect'OS: Settings' Sequences and Launch as they were before a lesson (the courses teach sequences that launch
