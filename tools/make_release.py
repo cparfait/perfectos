@@ -197,6 +197,8 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
             files[f"{PACKAGE}/demo/{relative.replace(' ', '_')}"] = path.read_bytes() # copied back with spaces
     if any(name.startswith(f"{PACKAGE}/demo/") for name in files):
         files[f"{PACKAGE}/licenses/demo/README.txt"] = (ROOT / "release/demo/README.txt").read_bytes()
+    # Perfect'OS: the boot sound, heard once as the app starts (shell/sample_files.cpp, Context::browser_tick)
+    files[f"{PACKAGE}/boot.wav"] = (ROOT / "release/boot.wav").read_bytes()
     # The courses' voice (courses/make_voice.py), where shell/lesson_jobs.cpp looks for it. None made: silent lessons.
     voice = ROOT / "build/voice"
     # build/voice/<language>/<course>/NN.wav, shipped as Ogg Vorbis (a tenth of the size; the MPC reads Ogg) where
