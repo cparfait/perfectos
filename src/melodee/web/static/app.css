@@ -285,8 +285,11 @@ body.nav-hidden .doc, .doc-layout.no-aside .doc { margin: 0 auto; }
 .bt-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surf); border-radius: 10px; padding: 10px 12px; }
 .bt-art { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; flex: none; }
 .bt-song { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.bt-list .bt-del { color: var(--mid); }
+.bt-list .bt-del, .bt-list .bt-cover { color: var(--mid); }
 .bt-song b { font-weight: 600; overflow-wrap: anywhere; }
+.bt-list li { flex-wrap: wrap; } /* Perfect'OS: the title keeps its room, the buttons go under when it is narrow */
+.bt-song { flex: 1 1 160px; }
+.bt-list .bt-del, .bt-list .bt-cover { padding-left: 10px; padding-right: 10px; }
 .bt-row { display: grid; grid-template-columns: 1fr 1.3fr auto; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 14px; color: var(--sec); }
 .bt-row output { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; color: var(--mid); }
 .bt-row select { grid-column: 2 / 4; background: var(--surf); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }

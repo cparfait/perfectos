@@ -100,6 +100,13 @@ const BT_PAUSE_WORDS = {
   es: {"Pause": "Pausa", "Reprendre": "Reanudar", "STOP ou PLAY du MPC pour reprendre": "STOP o PLAY del MPC para reanudar"},
 };
 for (const l in BT_PAUSE_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_PAUSE_WORDS[l]);
+const BT_COVER_WORDS = {
+  en: {"Vignette": "Cover", "Impossible d'enregistrer la vignette :": "Could not save the cover:", "Pas une image lisible.": "Not a readable picture."},
+  de: {"Vignette": "Cover", "Impossible d'enregistrer la vignette :": "Cover konnte nicht gespeichert werden:", "Pas une image lisible.": "Kein lesbares Bild."},
+  it: {"Vignette": "Copertina", "Impossible d'enregistrer la vignette :": "Impossibile salvare la copertina:", "Pas une image lisible.": "Non è un'immagine leggibile."},
+  es: {"Vignette": "Portada", "Impossible d'enregistrer la vignette :": "No se pudo guardar la portada:", "Pas une image lisible.": "No es una imagen legible."},
+};
+for (const l in BT_COVER_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_COVER_WORDS[l]);
 
 window.addEventListener("DOMContentLoaded", () => {
   const lang = document.documentElement.lang || "fr";
@@ -259,11 +266,13 @@ window.addEventListener("DOMContentLoaded", () => {
     for (const f of folders) {
       const path = SONGS + "/" + f.name;
       const li = document.createElement("li");
-      li.innerHTML = '<img class="bt-art" alt="" hidden><div class="bt-song"><b></b><span class="aside"></span></div><button class="quiet bt-del" type="button"></button><button class="bt-play" type="button"></button>';
+      li.innerHTML = '<img class="bt-art" alt="" hidden><div class="bt-song"><b></b><span class="aside"></span></div><button class="quiet bt-cover" type="button"></button><button class="quiet bt-del" type="button"></button><button class="bt-play" type="button"></button>';
       li.querySelector("b").textContent = f.name;
       li.querySelector(".bt-play").textContent = T("Jouer");
       li.querySelector(".bt-del").textContent = T("Supprimer");
       li.querySelector(".bt-del").addEventListener("click", () => removeSong(path, f.name));
+      li.querySelector(".bt-cover").textContent = T("Vignette");
+      li.querySelector(".bt-cover").addEventListener("click", () => setCover(path, li.querySelector(".bt-art")));
       ul.appendChild(li);
       let ini = {};
       try { const r = await fetch(file(path + "/song.ini"), {cache: "no-store"}); if (r.ok) ini = parseIni(await r.text()); } catch (e) {}
@@ -285,6 +294,38 @@ window.addEventListener("DOMContentLoaded", () => {
     loadSongs();
   }
   el("bt-reload").addEventListener("click", loadSongs);
+
+  // Vignette: a picture from the computer as the song's album.jpg (as Clone Hero names it), cut square from its
+  // middle and made 512 pixels a side; the song's album.jpg or album.png before it goes.
+  function setCover(path, img) {
+    const input = document.createElement("input");
+    input.type = "file"; input.accept = "image/*";
+    input.addEventListener("change", async () => {
+      const picked = input.files[0];
+      if (!picked) return;
+      let jpeg;
+      try {
+        const bitmap = await createImageBitmap(picked);
+        const side = Math.min(bitmap.width, bitmap.height), size = 512;
+        const c = document.createElement("canvas");
+        c.width = c.height = size;
+        c.getContext("2d").drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size);
+        jpeg = await new Promise(done => c.toBlob(done, "image/jpeg", 0.88));
+        if (!jpeg) throw new Error();
+      } catch (e) { alert(T("Pas une image lisible.")); return; }
+      try {
+        for (const e of await list(path))
+          if (!e.dir && /^album\.(jpe?g|png)$/i.test(e.name))
+            await fetch("/delete?path=" + encodeURIComponent(path + "/" + e.name), {method: "POST", headers: {"X-Melodee": "1"}});
+        const r = await fetch("/upload?path=" + encodeURIComponent(path) + "&name=album.jpg",
+          {method: "POST", headers: {"X-Melodee": "1", "Content-Type": "application/octet-stream"}, body: jpeg});
+        if (!r.ok) { let why = r.status; try { why = (await r.json()).error || why; } catch (e) {} throw new Error(why); }
+        img.src = file(path + "/album.jpg") + "&t=" + Date.now();
+        img.hidden = false;
+      } catch (e) { alert(T("Impossible d'enregistrer la vignette :") + " " + (e.message || e)); }
+    });
+    input.click();
+  }
 
   // ---- a Standard MIDI File: its drum notes (track PART DRUMS) in seconds, the tempo map applied
   function readMidi(buf) {

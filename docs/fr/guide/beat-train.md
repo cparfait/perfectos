@@ -117,7 +117,9 @@ par morceau, au format ouvert de Clone Hero :
 - `notes.mid` : la partition, dont le jeu lit la partie **PART DRUMS** ;
 - les fichiers son (`.ogg`, `.opus`, `.mp3` ou `.wav`), dont `drums` pour la
   batterie ;
-- `album.jpg` ou `album.png` : la pochette montrée dans la liste ;
+- `album.jpg` ou `album.png` : la pochette montrée dans la liste. Le bouton
+  **Vignette** d'un morceau en met une depuis l'ordinateur : l'image est
+  recadrée en carré et enregistrée comme `album.jpg` ;
 - `sounds/` : un son par couleur, `kick`, `red`, `yellow`, `blue`, `orange`,
   `green`, comme ceux de Beat-Train et de Trackyard.
 
