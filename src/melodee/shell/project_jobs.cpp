@@ -114,7 +114,7 @@ void Context::load_kit(const Project& from, const std::string& name) {
     edits.push(std::move(edit));
     notice(result.missing ? what + ": " + std::to_string(result.missing) + " pads empty" : what);
     follow_kit_tempo(*this, from, name); // its demo at its own speed
-    if (ui.page == PageId::Project) open(PageId::Stage); // the kit's sound (Sample held shows its pads)
+    if (ui.page == PageId::Project || ui.page == PageId::Samples) open(PageId::Stage); // the kit's sound (Sample held shows its pads)
 }
 
 // LOAD on the LOAD KIT sheet: each bank of the track given one of the kit's gets that bank's filled pads, as one undo;
@@ -156,6 +156,7 @@ void Context::load_kit_banks(bool whole) {
     dirty = true;
     notice(result.missing ? std::to_string(result.missing) + " pads empty: no room left" : what);
     if (from) follow_kit_tempo(*this, *from, name); // its demo at its own speed (a bank file has no project)
+    if (ui.page == PageId::Samples) open(PageId::Stage); // Perfect'OS: loaded from the browser, the Sample page (Stage) to play it
 }
 
 void Context::web_load_kit(const std::string& bank_path, const std::string& name, bool save) {
@@ -241,6 +242,7 @@ void Context::load_bank(const BankFile& bank, const std::string& name) {
     edits.push(std::move(edit));
     dirty = true;
     notice(result.missing ? bank_name + ": " + std::to_string(result.missing) + " pads empty: no room left" : bank_name + ": " + name);
+    if (ui.page == PageId::Samples) open(PageId::Stage); // Perfect'OS: loaded from the browser, the Sample page (Stage) to play it
 }
 
 // SD card access (parity phase 10b): the service thread lends the card; the
