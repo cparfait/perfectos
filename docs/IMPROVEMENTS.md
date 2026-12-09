@@ -6,13 +6,20 @@ pas encore poussé.
 
 ## Fait dans cette passe
 
+- **Melodee 0.13.2 fusionné** dans `perfectos` (branche `melodee-0.13.2`) :
+  78 commits amont, `base` et `sdk` avancés, `core` fusionné sur sa branche.
+  Les docs EN viennent de l'amont ; le guide FR est à jour (SYSTEM, USB host,
+  signature par pattern, saisie pas à pas par pad, copies des samples, slice
+  fade, accordeur keygroup, CV/sync out).
+- **Outils à jour** : JUCE 9.0.7 (était 9.0.5), CLAP 1.2.11 (était 1.2.9),
+  image de build reconstruite sur les paquets Debian 12 courants.
 - **Sauvegarde** : `tools/backup.sh` + bundles vérifiés dans `backups/`
   (dépôt principal, `core`, `base`, `sdk`).
 - **Remotes et sous-modules** : `tools/prepare_fork.sh <compte>` explique et
   prépare le push ; `docs/FORK.md` documente la manœuvre.
 - **Tags** : `v0.4.1` → `v0.4.1.12` posés sur les commits réellement livrés
   (lus dans `VERSION` de chaque zip). `git describe` donne enfin la version du
-  fork, donc la page About.
+ fork, donc la page SYSTEM.
 - **Changelog du fork** : `CHANGELOG-PERFECTOS.md`, livré dans le zip à côté
   de `CHANGELOG.md` (Melodee) — exigence du NOTICE, section 7(c).
 - **README** : réécrit pour Perfect'OS (installation, mises à jour, écarts avec

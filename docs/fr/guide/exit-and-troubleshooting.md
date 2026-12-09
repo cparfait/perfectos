@@ -92,7 +92,7 @@ les pages où ils l'ont été. Joins-le quand tu signales le problème.
 Basic. Appuie sur **SHIFT** + **Pad 8** et tourne **K1** (**FEATURES**)
 jusqu'à **Full** (voir [Basic et Full](settings.md)).
 
-**Craquements ou coupures du son.** Ouvre Settings, page **ABOUT**. Elle
+**Craquements ou coupures du son.** Ouvre Settings, page **SYSTEM**. Elle
 montre la charge du processeur par cœur, les coupures audio (dropouts) et
 les problèmes de lecture de la carte, chacun en ambre avec un compteur dès
 qu'il se produit. Choisis un buffer audio plus grand dans **AUDIO**, ou
@@ -103,7 +103,7 @@ Menu montre le CPU et la charge de la piste sélectionnée).
 > processeur calcule d'avance. Plus il est grand, moins il y a de coupures,
 > mais plus la réponse des pads est retardée.
 
-![About avec des coupures et des problèmes de lecture de la carte](../../images/screens/abouttrouble.png)
+![SYSTEM avec des coupures et des problèmes de lecture de la carte](../../images/screens/abouttrouble.png)
 
 **Un plug-in ne se charge pas.** Le sélecteur affiche la raison, par
 exemple « Windows and Mac builds only ». Perfect'OS ne fait tourner que les
@@ -132,7 +132,7 @@ Les chargements suivants sont rapides. Les samples WAV n'ont pas besoin
 d'être décodés.
 
 Quand tu signales un problème, dis ce que tu as pressé, ce que tu as vu, et
-la version (appuie sur **B3** sur la page **ABOUT**).
+la version (appuie sur **B3** sur la page **SYSTEM**).
 
 ---
 

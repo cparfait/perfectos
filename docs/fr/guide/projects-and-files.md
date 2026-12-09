@@ -147,7 +147,8 @@ projets du disque interne du MPC, avec les démos et les kits d'usine.
 
 Leur fiche propose Load et Load kit. Load ouvre une copie. Le projet
 d'origine n'est pas modifié. **SAVE AS** sur la page Project crée un projet
-Perfect'OS (`.mldp`) qui joue les samples là où ils sont.
+Perfect'OS (`.mldp`) avec ses propres copies des samples (voir
+[Les samples d'un projet](#les-samples-dun-projet)).
 
 - Chaque piste Drum devient une piste de kit. Chaque séquence devient le
   pattern du même numéro, avec son tempo. Le nom d'une séquence devient son
@@ -164,6 +165,10 @@ Perfect'OS (`.mldp`) qui joue les samples là où ils sont.
 - Les projets MPC 3 s'ouvrent de la même façon. Leurs pistes Keygroup
   deviennent des pistes keygroup, et leurs pistes Audio deviennent des
   pistes audio (voir [Pistes audio](audio-tracks.md)).
+- Un projet MPC en mode Clip Matrix ouvre chaque rangée Clip Matrix comme une
+  séquence, avec son nom et ses clips : les clips audio deviennent des prises
+  sur une piste audio, les clips drum et keygroup des patterns, chacun à sa
+  longueur. Les pistes sur des plug-ins AIR sont toujours laissées de côté.
 - Repris : zones des pads (regions), accordage (tune), volume, panoramique,
   type de lecture (play type), mono, mute group, enveloppe, boucle, Warp,
   filtre, et les pads à plusieurs couches (layers).
@@ -177,14 +182,33 @@ Perfect'OS (`.mldp`) qui joue les samples là où ils sont.
 > morceau avec des étapes, c'est le premier qui s'ouvre. Le message affiché
 > après le chargement indique quand quelque chose a été laissé de côté.
 
+## Les samples d'un projet
+
+Un projet garde ses propres copies des samples qu'il joue, comme l'appli
+d'origine. Chaque enregistrement copie les samples du projet dans un dossier
+`<nom> Samples` à côté de son fichier `.mldp`, et le projet joue ces copies :
+déplacer, renommer ou supprimer un pack de samples ne casse donc plus le
+projet. Renommer, déplacer ou dupliquer un projet emmène ce dossier avec lui.
+
+Les instruments (`.sfz`, `.xpm`, `.sf2`) restent où ils sont : un projet les
+lit sur la carte et ne les copie pas.
+
+Un projet fait avec une version précédente, dont les samples ont bougé,
+retrouve ses samples sur la carte par leur nom à l'ouverture, puis prend ses
+copies à son prochain enregistrement. Cela prend un moment la première fois,
+le temps des copies.
+
+> **Pour aller plus loin :** les copies prennent de la place sur la carte.
+> Le dossier `<nom> Samples` d'un projet peut être copié sur un ordinateur
+> avec le projet ; c'est ce dossier qui rend le projet complet à lui seul.
+
 ## Une nouvelle carte
 
-Un projet joue ses samples là où ils sont sur la carte. Il n'en garde aucune
-copie. Pour passer à une nouvelle carte, copie les dossiers de l'ancienne
-carte vers la nouvelle avec les mêmes noms, par exemple `PerfectOS/Projects`,
-`PerfectOS/Samples` et `PerfectOS/Plugins`. Les projets et les fichiers de
-banques retrouvent alors leurs samples et leurs plug-ins au même endroit sur
-la nouvelle carte.
+Un projet garde ses samples dans son dossier `<nom> Samples` : pour passer à
+une nouvelle carte, copie les dossiers de l'ancienne carte vers la nouvelle
+avec les mêmes noms, par exemple `PerfectOS/Projects`, `PerfectOS/Samples` et
+`PerfectOS/Plugins`. Les projets retrouvent alors leurs copies, leurs
+samples et leurs plug-ins au même endroit sur la nouvelle carte.
 
 ## Accès à la carte SD
 

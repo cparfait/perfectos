@@ -130,6 +130,11 @@ sans jouer en direct.
 **Piano roll** : la vue où les notes sont des barres : la hauteur en vertical,
 le temps en horizontal, la longueur de la barre est la durée.
 
+**Signature rythmique** (time signature) : combien de temps compte une mesure
+(4/4, 3/4, 6/8...). Chaque pattern peut avoir la sienne, avec un tempo par
+pattern : **SHIFT** + **K2** sur Patterns (voir
+[Signature rythmique d'un pattern](guide/sequencing.md#signature-rythmique-dun-pattern)).
+
 **Overdub** : enregistrer par-dessus ce qui existe déjà, sans l'effacer.
 
 **Boucle** (loop) : un passage qui se répète sans fin. Une séquence tourne en
@@ -179,7 +184,22 @@ message s'adresse.
 **Horloge** (clock, synchronisation) : un signal MIDI qui garde plusieurs machines
 au même tempo, l'une menant les autres.
 
+**USB host** : le port USB-C du MPC peut accueillir un clavier MIDI, une
+surface de contrôle ou un appareil audio USB (Settings, page **SYSTEM**,
+**USB HOST**). Le port ne fournit pas de courant : utilise un hub alimenté ou
+un appareil qui a sa propre alimentation. Tant qu'il est activé, l'audio USB,
+le MIDI USB et l'accès aux fichiers d'un ordinateur sont coupés.
+
 ## La carte et les systèmes
+
+**SYSTEM** : la page de Settings qui montre l'état du MPC (charge du
+processeur, coupures audio, place sur la carte, charge des plug-ins) et qui
+règle l'**USB HOST** et les appareils USB. **B3** affiche la version.
+
+**Copie des samples** : à chaque enregistrement, un projet copie les samples
+qu'il joue dans un dossier `<nom> Samples` à côté de son fichier, et joue ces
+copies : déplacer, renommer ou supprimer un pack de samples ne casse donc
+plus le projet (voir [Les samples d'un projet](guide/projects-and-files.md#les-samples-dun-projet)).
 
 **SD card access** (carte prêtée) : la carte du MPC apparaît comme un disque sur
 l'ordinateur branché en USB-C. Éjecte-la sur l'ordinateur et elle revient toute

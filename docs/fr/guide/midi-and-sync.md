@@ -69,7 +69,7 @@ sort.
 | Remote record CC | Off ou un CC : un appui fait ce que fait **SEQ RECORD** |
 | Remote preset CC | Off ou un CC : un bouton rotatif qui fait défiler les presets de la piste sélectionnée. Voir [Exemple 6](#exemple-6--faire-défiler-les-presets-avec-un-bouton-rotatif). |
 | Remote preset knob | Comment ce bouton envoie ses valeurs : Absolute, Binary offset, 2's complement, Signed bit ou Signed bit 2 |
-| CV/sync out | On ou off : des impulsions d'horloge sur la sortie sync. **CV/sync base** (1–8) et **CV/sync division** (1–24) règlent combien il y en a par noire. |
+| CV/sync out | On ou off : des impulsions d'horloge sur la sortie sync pendant la lecture, et la sortie reste basse à **STOP**. **CV/sync base** (1–8) × **CV/sync division** (1–24) donnent le nombre d'impulsions par noire ; chaque impulsion reste haute la moitié de sa durée. À cadence élevée, le panneau du MPC peut laisser passer des impulsions. |
 | Parameter, Knob FX and Fader takeover | Comme dans Settings, **KNOBS** : Pickup, Scaled ou Instant |
 | MIDI panic | Push : arrête toutes les notes, sur tous les canaux et tous les ports |
 | Reset factory settings | Push, puis **B3** pour réinitialiser ou **B1** pour garder. Tes sons favoris (étoilés) et le choix Basic ou Full sont conservés. |

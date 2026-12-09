@@ -1,9 +1,9 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Perfect'OS contributors
-# Point this repository, and the submodule that needs it, at a fork's own
-# repositories, and add the `fork` remote. Nothing is pushed: the script
-# prints what to push. See docs/FORK.md.
+# Point this repository, and the submodules that carry the fork's own commits,
+# at a fork's own repositories, and add the `fork` remote. Nothing is pushed:
+# the script prints what to push. See docs/FORK.md.
 #
 #     tools/prepare_fork.sh <account>                      # github.com/<account>
 #     tools/prepare_fork.sh <account> --mirror-submodules   # also base/ and sdk/
@@ -51,14 +51,14 @@ URL="https://$HOST/$OWNER"
 
 # Absolute URLs: a relative one (../sample-base.git) resolves against the
 # cloner's origin and breaks a third party's `git clone --recurse-submodules`.
-# core/ carries the fork's own commits, so it moves to the fork; base/ and sdk/
-# stay on the upstream unless --mirror-submodules says the fork builds them too.
+# core/ carries the fork's own commits (Melodee 0.13.2's merge), and base/ its
+# pinned JUCE 9.0.7, so both move to the fork. The SDK stays on the upstream
+# unless --mirror-submodules says the fork builds it too.
 git config -f .gitmodules submodule.core.url "$URL/ellic-core.git"
+git config -f .gitmodules submodule.base.url "$URL/sample-base.git"
 if [ "$MIRROR" -eq 1 ]; then
-    git config -f .gitmodules submodule.base.url "$URL/sample-base.git"
     git config -f .gitmodules submodule.sdk/sample-plugin-sdk.url "$URL/sample-plugin-sdk.git"
 else
-    git config -f .gitmodules submodule.base.url "https://github.com/keremimo/sample-base.git"
     git config -f .gitmodules submodule.sdk/sample-plugin-sdk.url "https://github.com/keremimo/sample-plugin-sdk.git"
 fi
 
@@ -73,15 +73,14 @@ remote() {
 
 remote . "$URL/perfectos.git"
 remote core "$URL/ellic-core.git"
+remote base "$URL/sample-base.git"
 if [ "$MIRROR" -eq 1 ]; then
-    remote base "$URL/sample-base.git"
     remote sdk/sample-plugin-sdk "$URL/sample-plugin-sdk.git"
 fi
 
 PUSH_EXTRA=
 if [ "$MIRROR" -eq 1 ]; then
-    PUSH_EXTRA="
-    git -C base push -u fork main
+PUSH_EXTRA="
     git -C sdk/sample-plugin-sdk push -u fork main"
 fi
 
@@ -93,7 +92,9 @@ Nothing was pushed. Commit the URLs, then push:
     git commit -m "build(fork): absolute submodule URLs and the fork remote"
     git push -u fork perfectos
     git push fork --tags
-    git -C core push -u fork perfectos$PUSH_EXTRA
+    git -C core push -u fork perfectos
+    git -C base push -u fork perfectos
+$PUSH_EXTRA
 
 Check it the way another person would:
 

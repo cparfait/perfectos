@@ -36,14 +36,16 @@ reste des lignes de ce côté.
 
 | Page | Réglages |
 | --- | --- |
-| **PADS** | Réponse des pads (soft, medium, hard, full level), pression des pads, Repeat velocity (Strike : chaque répétition aussi forte que la frappe du pad ; Pressure : aussi forte que la pression sur le pad tenu), lumière des pads (couleurs des pistes, blanc, éteint), **Pad fade** (vitesse à laquelle la lumière d'un pad s'éteint après la fin de son son : 60, 100, 150 ou 250 ms), **Tap Tempo light** (clignote sur le temps pendant la lecture, on ou off) |
+| **PADS** | Réponse des pads (soft, medium, hard, full level), pression des pads, Repeat velocity (Strike : chaque répétition aussi forte que la frappe du pad ; Pressure : aussi forte que la pression sur le pad tenu), lumière des pads (couleurs des pistes, blanc, éteint), **Pad fade** (vitesse à laquelle la lumière d'un pad s'éteint après la fin de son son : 60, 100, 150 ou 250 ms), **Slice fade** (durée du fondu d'entrée et de sortie là où une slice ou un sample coupé est coupé : 2 ms, comme avant, 5, 10 ou 20 ms ; allonge-la si les coupes claquent encore dans les basses ou le bruit ; voir [Chop](kits-and-sampling.md#chop)), **Tap Tempo light** (clignote sur le temps pendant la lecture, on ou off) |
 | **SEQ** | **Sequences** (**Off**, par défaut : patterns seulement, pas de page Sequences ; **On** : les séquences, voir [Séquençage](sequencing.md#séquences) ; une leçon le met sur **On** le temps de la leçon), **Rec quantize** (on ou off, comme **SHIFT** + **Pad 10** : les notes enregistrées se calent sur le **Q** du pattern), **Follow** (Step Edit et Roll pendant que le pattern joue : Off, Page ou Step ; voir [Séquençage](sequencing.md)), **Note preview** (on ou off : une note que tu écris ou déplaces sur Step Edit ou Roll sans la jouer est entendue une fois ; voir [Séquençage](sequencing.md)), **Mute** (**Audio** : une piste ou un pad coupé se tait tout de suite ; **Notes** : il ne joue plus de nouvelles notes et ce qu'il joue se termine naturellement ; voir [Les bases](basics.md)), **Mute quantize** (on ou off : pendant qu'un pattern joue, les mutes et les solos attendent le pas suivant de son **Q** ; voir [Les bases](basics.md)), **Launch** (**Pattern end**, par défaut : un pattern ou une séquence que tu lances pendant la lecture démarre quand celui qui joue se termine, comme sur l'app d'origine ; **Next bar** : à la mesure suivante ; une leçon le met sur **Next bar** le temps de la leçon ; voir [Séquençage](sequencing.md#quand-un-lancement-démarre)), **Seq + pad** (**Patterns** : **SEQ** + pad lance un pattern, **SEQ** + **SHIFT** + pad une séquence ; **Sequences** : l'inverse ; voir [Séquençage](sequencing.md)), ce que copie Double Seq, la longueur et la grille de Capture, **Autosave** (On, ou Off : le projet n'est enregistré que quand tu l'enregistres toi-même ; voir [Projets et fichiers](projects-and-files.md)) |
 | **KNOBS** | Reprise (takeover) des boutons, des boutons Knob FX et du fader : Pickup, Scaled ou Instant. **Fader lock** (on ou off : le fader commande le volume du dernier pad sur toutes les pages sauf le mixer ; voir [Mixer et effets](mixer-and-effects.md#fader)) |
 | **SCREEN** | **Language** (langue des leçons : English, Français, Deutsch, Italiano ou Español ; un appui sur l'encodeur passe à la suivante ; voir [La langue des leçons](#la-langue-des-leçons)), **Palette** et **Font** (voir plus bas), **Brightness** (20 à 100 %), **Screensaver** (Off, 1, 2, 5, 10 ou 30 min ; voir plus bas), **Screensaver art** (Logo ou Cover), **Expansions** (l'ordre des expansions dans le navigateur : Track type, Name ou Maker ; voir [Kits et sampling](kits-and-sampling.md#expansions-et-pochettes)), barre de position en haut ou en bas, **Plug-in screens** (l'écran propre d'un plug-in et les illustrations des fichiers de pages, on ou off), Screen mirror (on ou off), sa résolution et sa fréquence d'images : l'écran du MPC sur un ordinateur, comme caméra USB ou par le réseau (voir plus bas) |
 | **AUDIO** | Sample rate et audio buffer, **USB volume**, **USB out**, **USB-C in**, **Direct level**, **File sharing**, et sous les lignes **DSP** et **PDC** : voir le détail juste après ce tableau |
 | **SAMPLING** | **Recall length** (25 s, 1, 2 ou 4 min : jusqu'où remonte Audio Recall ; voir [Kits et sampling](kits-and-sampling.md#audio-recall-et-resample)), les autres réglages d'Audio Recall, quand une prise Free s'arrête toute seule, et le niveau considéré comme du silence (**Silence below**) |
 | **MIDI** | MIDI Config (voir [MIDI et synchronisation](midi-and-sync.md)) |
-| **ABOUT** | L'état du MPC : charge du processeur, décrochages audio, place sur la carte, charge des plug-ins. **B3** affiche la version, le site de Perfect'OS (**WEB** : perfectos.cparfait.ovh) et ce sur quoi Perfect'OS est construit. |
+| **SYSTEM** | L'état du MPC : charge du processeur, décrochages audio, place sur la carte, charge des plug-ins. **USB HOST**, **DEVICES** et **USB DEVICE** : le port USB-C en hôte, pour un clavier MIDI ou un appareil audio USB (voir [USB host et appareils USB](#usb-host-et-appareils-usb)). **B3** affiche la version, le site de Perfect'OS (**WEB** : perfectos.cparfait.ovh), ce sur quoi Perfect'OS est construit et sa licence (AGPL-3.0). |
+
+![SLICE FADE sur PADS](../../images/screens/settingsslicefade.png)
 
 > **Pour aller plus loin :** la reprise (takeover) décide comment un bouton
 > reprend la main sur une valeur quand sa position ne correspond pas à la
@@ -91,6 +93,31 @@ reste des lignes de ce côté.
 Les réglages sont les mêmes pour tous les projets. Changer la fréquence
 d'échantillonnage arrête la lecture environ une seconde, le temps que l'audio
 redémarre.
+
+### USB host et appareils USB
+
+**USB HOST** fait du port USB-C un hôte USB, pour un clavier MIDI, une
+surface de contrôle ou un appareil audio USB. **−** / **+** le mettent sur
+On ou Off ; il est **Off** à chaque démarrage. Le port ne fournit pas de
+courant : utilise un hub alimenté, ou un appareil qui a sa propre
+alimentation. Tant qu'il est **On**, l'audio USB, le MIDI USB et l'accès aux
+fichiers d'un ordinateur sont coupés.
+
+Un appareil qui fait audio et MIDI à la fois (une M-VAVE FM-1, par exemple)
+marche dans les deux sens : son MIDI est un port **USB** dans MIDI Config
+(voir [MIDI et synchronisation](midi-and-sync.md)), et la source **USB**
+d'Input Config enregistre son audio, sous le nom de l'appareil.
+
+**DEVICES** affiche le nom du premier appareil et combien d'autres suivent ;
+un appui sur l'encodeur ouvre **USB DEVICE** : les vumètres d'entrée et de
+sortie de l'appareil, **K1** (**OUT TO**) pour envoyer le mix principal sur
+les **Jacks**, sur l'appareil ou sur les **Both** (les deux), **K2**
+(**OUT LEVEL**) de −24 à +6 dB après **MAIN VOLUME**, et **K3** (**IN GAIN**)
+de −24 à +24 dB sur ce que l'appareil envoie. **−** / **+** règlent la carte
+que tu viens de tourner ; la molette passe à un autre appareil quand il y en
+a deux ou plus. Chaque appareil garde ses réglages sous son nom.
+
+![SYSTEM : USB HOST et USB DEVICE](../../images/screens/usbdevice.png)
 
 ### Où sont gardés les réglages
 

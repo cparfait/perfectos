@@ -12,7 +12,7 @@ Perfect'OS changes nothing on the MPC itself, only files on the microSD
 card. If it fails to start, or crashes, the stock MPC app comes back. Back
 up the card before you install it.
 
-Perfect'OS is Melodee 0.12.0 with its own name, boot art, boot sound, page,
+Perfect'OS is Melodee 0.13.2 with its own name, boot art, boot sound, page,
 lessons, Song to Kit and Beat-Train. What each version changed is in
 CHANGELOG-PERFECTOS.md, beside this file; what Melodee changed is Melodee's,
 in CHANGELOG.md.
@@ -106,7 +106,7 @@ Back to the stock app
 
 Reporting problems
 ------------------
-Say what you pressed, what you saw and the version (Settings, ABOUT,
+Say what you pressed, what you saw and the version (Settings, SYSTEM,
 press B3 for the credits, or the line below). After a crash, add the
 report written to the card's "PerfectOS/Crashes" folder. If Perfect'OS did
 not start at all, check that the firmware is 1.3.0.12, 1.4.0.7 or 1.4.0.8

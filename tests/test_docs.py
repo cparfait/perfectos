@@ -23,6 +23,7 @@ DOCS = ROOT / "docs"
 # docs/fr/guide/ and the glossary beside it. Its structure is checked below.
 GENERATED_INDEX = DOCS / "fr/GUIDE.md"
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+HEADING = re.compile(r"^#{1,6}\s+(.*)$", re.MULTILINE)
 SCHEME = ("http://", "https://", "mailto:", "#", "/")
 # The docs link into the submodules (base/docs/APPS.md, sdk/melodee-screen):
 # a checkout without `git submodule update --init` cannot check those, so they
@@ -43,6 +44,23 @@ def link_targets(text):
         else:
             target = target.split(" ")[0]
         yield unquote(target)
+
+
+def anchor(text):
+    """A heading's anchor, as GitHub and the web page make it (tools/web_bundle.py, slug())."""
+    text = re.sub(r"<[^>]+>", "", text).strip().lower()
+    text = re.sub(r"[^\w\- ]", "", text)
+    return text.replace(" ", "-")
+
+
+def anchors(path):
+    seen, found = {}, set()
+    for title in HEADING.findall(path.read_text(encoding="utf-8")):
+        base = anchor(title)
+        n = seen.get(base, 0)
+        seen[base] = n + 1
+        found.add(base if n == 0 else f"{base}-{n}")
+    return found
 
 
 def submodule_checked_out(name):
@@ -70,6 +88,24 @@ class DocsTests(unittest.TestCase):
                     continue
                 missing.append(f"{path.relative_to(ROOT)} -> {target}")
         self.assertEqual([], missing, "relative links that lead nowhere")
+
+    def test_anchors_resolve(self):
+        cache, missing = {}, []
+        for path in markdown_files():
+            for target in link_targets(path.read_text(encoding="utf-8")):
+                if not target or target.startswith(SCHEME) or "#" not in target:
+                    continue
+                page, fragment = target.split("#", 1)
+                if not fragment:
+                    continue
+                page_path = (path.parent / page) if page else path
+                if not page_path.is_file():
+                    continue  # the link test reports a missing page
+                if page_path not in cache:
+                    cache[page_path] = anchors(page_path)
+                if fragment not in cache[page_path]:
+                    missing.append(f"{path.relative_to(ROOT)} -> {target}")
+        self.assertEqual([], missing, "anchors that no heading answers")
 
     def test_the_guide_has_the_same_chapters_in_both_languages(self):
         english = {path.name for path in (DOCS / "guide").glob("*.md")}

@@ -142,6 +142,10 @@ elle est fausse, en vert à moins de 3 cents). Appuie sur **SHIFT** + **B1**
 (**TUNE**) pour régler **K2** de façon que cette note soit juste ; l'annulation
 (**SHIFT** + **−**) revient en arrière. Un sample sans note unique (une
 batterie, une phrase, un accord) affiche **No note**, et **TUNE** ne fait rien.
+Sur une piste keygroup qui ne joue qu'un sample, **TUNE** montre aussi
+l'accordeur, et **SHIFT** + **B1** (**TUNE**) l'accorde comme un pad de kit.
+
+![TUNE : l'accordeur lit A, 18 cents trop bas](../../images/screens/tunenote.png)
 
 ### PLAY
 

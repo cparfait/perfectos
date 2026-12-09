@@ -115,6 +115,7 @@ Perfect'OS est un fork de Melodee par Kerem Kiliç (Ellic Studio).
    - [La page Project](guide/projects-and-files.md#la-page-project)
    - [Nommer](guide/projects-and-files.md#nommer)
    - [Projets MPC Sample](guide/projects-and-files.md#projets-mpc-sample)
+   - [Les samples d'un projet](guide/projects-and-files.md#les-samples-dun-projet)
    - [Une nouvelle carte](guide/projects-and-files.md#une-nouvelle-carte)
    - [Accès à la carte SD](guide/projects-and-files.md#accès-à-la-carte-sd)
    - [Partage de fichiers](guide/projects-and-files.md#partage-de-fichiers)

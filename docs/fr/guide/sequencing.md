@@ -168,7 +168,7 @@ place. Les pads s'allument comme les cases.
 | **PAD BANK** | Banque de patterns A à H. Les LED de banque l'indiquent. |
 | **−** / **+** | Sélectionne la piste précédente / suivante. |
 | **K1** | Longueur du pattern : Free, de 1 à 16 mesures une mesure à la fois, puis 24, 32, 48, 64, 96 et 128 mesures. **Free** est proposé pour un pattern vide : la première prise fixe la longueur (voir [Longueur libre](#longueur-libre)). Avec **SHIFT** : la longueur en doubles croches, de 1 à 64 (jusqu'à quatre mesures en 4/4). La carte affiche une longueur qui n'est pas un nombre entier de mesures en doubles croches : **7/16**. Les notes au-delà d'une longueur plus courte sont gardées et rejouent quand le pattern redevient plus long. |
-| **K2** | Grille (Q) : de 1/4 à 1/64, avec les triolets. Avec **SHIFT** : la signature rythmique (time signature). |
+| **K2** | Grille (Q) : de 1/4 à 1/64, avec les triolets. Avec **SHIFT** : la signature rythmique du pattern (time signature, voir [Signature rythmique d'un pattern](#signature-rythmique-dun-pattern)). |
 | **K3** | Swing (de 50 à 75 %). Avec **SHIFT** : la vitesse de la piste, de ×1/64 à ×4 (voir [Pistes](tracks.md), « Track speed »). Le niveau du métronome est sur la page [Tempo](#tempo). |
 | **SHIFT** + **LOOP** | Le sens de lecture de la piste : **FWD**, **REV** ou **RND** à tour de rôle (voir [Pistes](tracks.md), « Track direction »). |
 | **SHIFT** + **B1** | **SEQUENCE** : le tempo et le nom de la séquence en main. |
@@ -484,7 +484,12 @@ Mode PLAY (saisie pas à pas) :
   (**BACKSPACE**) recule et retire ce pas.
 - L'encodeur déplace le curseur dans toutes les mesures.
 - **K1** longueur, **K2** vélocité (Played garde la force de ta frappe),
-  **K3** probabilité de ce qu'écrit un pad.
+  **K3** probabilité : la valeur avec laquelle un pad écrit. Dès qu'un pad a
+  écrit son pas, ces trois cartes règlent **ce pas-là** : sa longueur, sa
+  vélocité et sa chance, propres à ce pad. Un piano à 100 % et une voix à
+  50 % peuvent partager le même pas. Le pad suivant repart des valeurs de
+  saisie ; déplacer le curseur avec l'encodeur, **REST** ou **BACKSPACE** les
+  ramène sur les cartes.
 - **ERASE** + pad efface tous les événements de ce pad (demande
   confirmation). **ERASE** seul supprime la note au curseur.
 
@@ -907,6 +912,18 @@ pour la fermer.
 
 Chaque changement de tempo est une étape d'annulation : un tour de **K1** ou
 de l'encodeur, ou un appui sur **B1**, **B3**, **−** / **+** ou **TAP TEMPO**.
+
+### Signature rythmique d'un pattern
+
+Avec un tempo par pattern (pousse l'encodeur sur la page Tempo), **SHIFT** +
+**K2** sur Patterns donne au pattern sélectionné sa propre signature
+rythmique (4/4, 3/4, 6/8...). Elle vaut pour ce numéro de pattern sur toutes
+les pistes. Le pattern lancé en dernier fixe les temps et les mesures du
+métronome. Un pattern que tu n'as jamais réglé joue dans la signature du
+projet, et la page Song compte dans celle du projet. Les projets MPC Sample
+ouvrent et enregistrent la signature de chaque séquence.
+
+![SHIFT sur Patterns : P2 STEPS et la signature du P2](../../images/screens/patternssteps.png)
 
 Charger un kit change aussi le tempo : le projet prend le tempo du kit (voir
 [Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).

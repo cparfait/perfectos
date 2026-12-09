@@ -12,6 +12,32 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12` today.
 
 ## Unreleased
 
+- **Melodee 0.13.2**: the whole of Melodee's 0.13 line, merged. In use, the
+  changes you will notice are:
+  - **SYSTEM** is the new name of the **ABOUT** page; **USB HOST** makes the
+    USB-C port a host for MIDI and audio devices, and **USB DEVICE** sets a
+    device's out, level and input gain (Settings > **SYSTEM**).
+  - **A time signature for each pattern**: **SHIFT** + **K2** on Patterns,
+    with a tempo per pattern.
+  - **Step entry keeps each pad's own values**: **K1**-**K3** set that pad's
+    length, velocity and chance on its step.
+  - **A project keeps its own copies of its samples**, in `<name> Samples`
+    beside it, as the stock app does.
+  - **Slice fade** (Settings > **PADS**): 2, 5, 10 or 20 ms where a slice or
+    a trimmed sample is cut.
+  - **Plug-ins can light the pads** (Sample Plugin SDK 0.2.0).
+  - **CV/sync out clocks the SYNC OUT jack** again, as stock 1.3.0.12 does.
+  - Melodee 0.13.2's fixes, among them instrument notes no longer cutting out
+    in busy projects, Trim's knobs on samples up to 6 hours, big folders
+    listing their programs past 4000 files, CLAP parameter names after a
+    preset, and expanded `.xpn` files reinstalled only where they changed.
+- **JUCE 9.0.7** (from 9.0.5) and **CLAP 1.2.11** (from 1.2.9), pinned and
+  verified at build time.
+- **The build image rebuilt** from the current Debian 12 packages.
+- **Both guides up to date**: the English guide is Melodee's 0.13.2 one, and
+  the French guide gains the SYSTEM page, USB host and devices, the time
+  signature of a pattern, step entry per pad, a project's sample copies,
+  slice fade, the tuner on a keygroup and the CV/sync clock.
 - **A README of its own**: Perfect'OS's installation, updates, plug-ins,
   requirements and credits, instead of Melodee's.
 - **Both changelogs in the zip**: Perfect'OS's changes and Melodee's, each

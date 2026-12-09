@@ -313,6 +313,11 @@ désigne.
   **PANEL** vient en premier : la piste s'ouvre sur la page du plug-in, presets
   compris, quand tu choisis le plug-in et quand tu reviens sur la piste. Sur
   sa page, l'encodeur, sa pression et **−** / **+** appartiennent au plug-in.
+- Un plug-in peut allumer les 16 pads de ses propres couleurs pendant que sa
+  piste est sélectionnée, par exemple pour montrer quels pads portent un
+  sample ; son écran sait aussi quelle banque de pads est affichée. Les
+  éclairages de Perfect'OS (**MUTE** maintenu, Pad FX, les pads de **SHIFT**)
+  restent les mêmes.
 
 > **Pour aller plus loin :** une page qui a sa propre liste (une chaîne
 > d'effets à l'intérieur du plug-in) peut aussi recevoir des appuis sur

@@ -10,25 +10,28 @@ dépôt, comment le mettre à l'abri, comment cloner, et comment suivre Melodee.
   est en retard de 157 commits sur l'amont et ne sert plus.
 - `origin` pointe sur `keremimo/melodee-sample`, **l'amont** : on ne pousse
   rien dessus.
-- **71 commits de `perfectos` (avant les commits de documentation de cette
-  passe) et 3 commits de `core/perfectos` ne sont sur aucun dépôt distant.**
-  Ils n'existent que sur ce disque.
-- `base/` et `sdk/sample-plugin-sdk` sont propres, à `origin/main`.
+- **Rien du fork n'est sur un dépôt distant** : les commits de `perfectos`
+  (dont la fusion de Melodee 0.13.2), ceux de `core/perfectos` et le commit
+  JUCE 9.0.7 de `base/perfectos` n'existent que sur ce disque.
+- `sdk/sample-plugin-sdk` est à `origin/main`, sans commit du fork.
 - Les releases `v0.4.1` → `v0.4.1.12` sont dans `dist/` et sont **taguées**
   localement (à pousser avec le reste).
 
 ## 1. Mettre le fork sur un dépôt distant (une fois)
 
-Créer deux dépôts **vides** chez l'hébergeur (GitHub, GitLab…) :
+Créer trois dépôts **vides** chez l'hébergeur (GitHub, GitLab…) :
 
 1. `perfectos` — ce dépôt.
-2. `ellic-core` — le sous-module `core/`, qui contient 3 commits locales.
+2. `ellic-core` — le sous-module `core/`, qui porte la fusion de Melodee
+   0.13.2 dans sa branche `perfectos`.
+3. `sample-base` — le sous-module `base/`, qui porte JUCE 9.0.7 épinglé
+   (branche `perfectos`). Le SDK, lui, reste sur l'amont.
 
 Puis, depuis la racine :
 
 ```sh
 tools/prepare_fork.sh <compte>            # https://github.com/<compte>
-tools/prepare_fork.sh <compte> --mirror-submodules   # aussi base/ et sdk/
+tools/prepare_fork.sh <compte> --mirror-submodules   # aussi le SDK
 ```
 
 `base/` et `sdk/` pointent déjà sur l'amont par une URL absolue, donc un clone
@@ -77,10 +80,9 @@ d'un push manqué. Les deux, ensemble.
 ```sh
 git fetch origin
 git merge origin/main          # jamais de rebase : les commits du fork restent
-# base/ suit l'amont : avancer son pointeur seulement si c'est voulu
+# base/ et core/ portent des commits du fork : fusionner l'amont dans leur branche
 git -C base fetch origin
-git -C base checkout origin/main
-# core/ porte les commits du fork : fusionner l'amont dans sa branche
+git -C base merge origin/main
 git -C core fetch origin
 git -C core merge origin/main
 git add base core && git commit -m "build: move the submodules to the upstream commits"
@@ -104,7 +106,7 @@ changement utile à Melodee se propose aussi à l'amont.
 # 1. notes : ajouter la version en tête de CHANGELOG-PERFECTOS.md (le fichier part dans le zip)
 # 2. build + signature
 ./release.sh v0.4.2
-# 3. tag : git describe le reprend sur la page About
+# 3. tag : git describe le reprend sur la page SYSTEM
 git tag -a v0.4.2 -m "Perfect'OS 0.4.2"
 # 4. sauvegarde + push
 tools/backup.sh
