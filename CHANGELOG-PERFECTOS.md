@@ -10,6 +10,17 @@ The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
 and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12` today.
 
+## Unreleased
+
+- **A README of its own**: Perfect'OS's installation, updates, plug-ins,
+  requirements and credits, instead of Melodee's.
+- **Both changelogs in the zip**: Perfect'OS's changes and Melodee's, each
+  named as its own (NOTICE, section 7(c)).
+- **The page's messages name Perfect'OS**: a release, an update and an upload
+  no longer talk about a "Melodee release".
+- **The release README tells the truth**: no more "early version (0.1.0)", and
+  Screen Mirror on firmware 1.4 is described as the network stream it is.
+
 ## 0.4.1.12 (2026-12-07)
 
 - **A boot sound.** Perfect'OS plays its own sound as it starts, also when a
