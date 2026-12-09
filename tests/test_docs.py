@@ -6,6 +6,7 @@ release says what the app does."""
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +24,10 @@ DOCS = ROOT / "docs"
 GENERATED_INDEX = DOCS / "fr/GUIDE.md"
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 SCHEME = ("http://", "https://", "mailto:", "#", "/")
+# The docs link into the submodules (base/docs/APPS.md, sdk/melodee-screen):
+# a checkout without `git submodule update --init` cannot check those, so they
+# are skipped rather than reported as broken.
+SUBMODULES = ("base", "core", "sdk")
 
 
 def markdown_files():
@@ -40,6 +45,17 @@ def link_targets(text):
         yield unquote(target)
 
 
+def submodule_checked_out(name):
+    path = ROOT / name
+    return path.is_dir() and any(path.iterdir())
+
+
+def submodule_link(path, target):
+    relative = os.path.normpath(os.path.join(str(path.parent.relative_to(ROOT)), target))
+    first = relative.split(os.sep)[0]
+    return first in SUBMODULES and not submodule_checked_out(first)
+
+
 class DocsTests(unittest.TestCase):
     def test_relative_links_resolve(self):
         missing = []
@@ -50,8 +66,9 @@ class DocsTests(unittest.TestCase):
                 target = target.split("#")[0]
                 if not target:
                     continue
-                if not (path.parent / target).exists():
-                    missing.append(f"{path.relative_to(ROOT)} -> {target}")
+                if (path.parent / target).exists() or submodule_link(path, target):
+                    continue
+                missing.append(f"{path.relative_to(ROOT)} -> {target}")
         self.assertEqual([], missing, "relative links that lead nowhere")
 
     def test_the_guide_has_the_same_chapters_in_both_languages(self):
