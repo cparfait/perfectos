@@ -5,10 +5,12 @@
 #include "melodee/shell/xpj_upgrade.h"
 #include "melodee/engine/sampler.h"
 #include "melodee/engine/stock_knob_fx.h"
+#include "melodee/shell/stock_vst2.h"
 #include "melodee/model/scales.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <filesystem>
 
 namespace melodee {
@@ -434,8 +436,8 @@ bool add_sequence(Value& data, unsigned p, uint32_t length, const Project& after
     Value s = parsed(sequence_template);
     Value* v = s.find("value");
     const double pulses = double(length) * mpc_ticks;
-    const unsigned bar = std::max(1u, after.bar_ticks() * mpc_ticks);
-    const TimeSignature ts = after.time_signature();
+    const unsigned bar = std::max(1u, after.bar_ticks(p) * mpc_ticks); // its pattern's own signature (issue 93)
+    const TimeSignature ts = after.time_signature(p);
     put(s.find("key"), p);
     char name[24];
     std::snprintf(name, sizeof(name), "Sequence %02u", p + 1);
@@ -581,12 +583,12 @@ void save_into_mpc_project(xpj::Document& document, MpcProjectMap& map, const Pr
                            const Project& after, const PatternBank& after_patterns, MpcSave& report,
                            const std::function<uint32_t(const std::string&)>& frames,
                            const std::function<std::string(const std::string&)>& sample_name, double new_sequence_bpm,
-                           const std::function<double(const std::string&)>& seconds) {
+                           const std::function<double(const std::string&)>& seconds,
+                           const std::array<std::vector<uint8_t>, max_plugins>* plugin_states) {
     Value* data = document.root.find("data");
     Value* tracks = data ? data->find("tracks") : nullptr;
     Value* sequences = data ? data->find("sequences") : nullptr;
     if (!tracks || !tracks->is_array()) return;
-    const uint32_t bar_pulses = after.bar_ticks() * mpc_ticks;
     std::vector<std::string> replaced; // sample files layers named before a WAV file was put on their pads
     std::array<bool, pattern_count> tempos_done {}; // a sequence's tempo changes written (by its first kit track's pattern)
 
@@ -683,7 +685,7 @@ void save_into_mpc_project(xpj::Document& document, MpcProjectMap& map, const Pr
             }
             if (pa.length != pb.length) {
                 const double old_pulses = double(pb.length) * mpc_ticks, pulses = double(pa.length) * mpc_ticks;
-                const double bars = std::max(1.0, std::round(pulses / std::max(1u, bar_pulses)));
+                const double bars = std::max(1.0, std::round(pulses / std::max(1u, after.bar_ticks(p) * mpc_ticks)));
                 Value* end = sequence->find("loopEndPulses");
                 if (end && end->number() == old_pulses) put(end, pulses);
                 Value* end_bar = sequence->find("loopEndBar");
@@ -731,9 +733,12 @@ void save_into_mpc_project(xpj::Document& document, MpcProjectMap& map, const Pr
     for (const auto& file : replaced)
         if (!in_use(*data, file)) unlist(*data, file);
 
-    // The time signature, every sequence's and every clip's (the stock app's is the project's; the lengths moved above).
-    if (after.signature != before.signature && sequences) {
-        const TimeSignature ts = after.time_signature();
+    // The time signature, each sequence's and its clips' that changed: its pattern number's own under BPM per pattern
+    // (issue 93), else the project's (the lengths moved above).
+    bool signatures_moved = false;
+    for (unsigned p = 0; p < pattern_count; ++p) signatures_moved |= after.signature_index(p) != before.signature_index(p);
+    if (signatures_moved && sequences) {
+        TimeSignature ts = after.time_signature();
         auto signature = [&](Value* list) {
             if (!list || list->items.empty()) return;
             put(list->items[0].find("beatsPerBar"), ts.beats);
@@ -742,6 +747,11 @@ void save_into_mpc_project(xpj::Document& document, MpcProjectMap& map, const Pr
         for (auto& entry : sequences->items) {
             Value* v = entry.find("value");
             if (!v) continue;
+            if (const Value* key = entry.find("key"); key && key->number() >= 0 && key->number() < pattern_count) {
+                const unsigned p = unsigned(key->number());
+                if (after.signature_index(p) == before.signature_index(p)) continue;
+                ts = after.time_signature(p);
+            }
             signature(at(v, {"timeSignatureTrack", "timeSignatures"}));
             if (Value* maps = v->find("trackClipMaps"); maps && !maps->items.empty())
                 for (auto& c : maps->items[0].items)
@@ -820,21 +830,48 @@ void save_into_mpc_project(xpj::Document& document, MpcProjectMap& map, const Pr
 
     // Knob FX (the stock app's insert on the drum track's submix): the effect picked, its values and Bypass. The stock app
     // writes the effect into the input's insert, the submix's and the Submix 1 track's alike, Bypass into the last two.
+    // A card VST2 effect (phase 9) is the plug-in's description as the stock app writes it from its plugin.json and the
+    // plug-in's state (JUCE's fxb, from `plugin_states`); an effect of the 28 sets the description's format back.
     if (after.stock_knob.on && !(after.stock_knob == before.stock_knob)) {
         const auto& k = after.stock_knob;
         const auto& fx = stock_knob_fx(k.fx);
+        const auto& vsts = stock_vst2_list();
+        const StockVst2* vst = k.vst2() && k.fx - stock_knob_fx_count < vsts.size() ? &vsts[k.fx - stock_knob_fx_count] : nullptr;
+        const std::vector<uint8_t>* fxb = vst && plugin_states ? &(*plugin_states)[k.plugin] : nullptr;
+        if (fxb && (fxb->size() < 12 || std::memcmp(fxb->data(), "CcnK", 4) != 0)) fxb = nullptr; // not JUCE's fxb
         auto write = [&](Value* effect, bool enable) {
             Value* plugin = at(effect, {"plugin"});
             Value* description = at(plugin, {"description"});
             Value* state = at(plugin, {"state"});
             if (!description || !state || !state->is_string()) { ++report.left_out; return; }
+            auto put = [&](const char* key, const std::string& text) { if (Value* v = description->find(key)) v->set_string(text); };
+            auto put_number = [&](const char* key, int64_t n) { if (Value* v = description->find(key)) v->set_integer(n); };
+            if (k.vst2()) {
+                if (!vst || !fxb) { ++report.left_out; return; } // its plug-in not on the card, or its state not known
+                for (const char* key : {"name", "descriptiveName"}) put(key, vst->name);
+                put("pluginFormatName", "VST");
+                put("manufacturerName", vst->maker);
+                put("fileOrIdentifier", vst->path);
+                put_number("uid", vst->uid);
+                put_number("numInputChannels", vst->inputs);
+                put_number("numOutputChannels", vst->outputs);
+                state->set_string(state_base64_encode(*fxb));
+                if (enable) put_flag(effect->find("enable"), !k.bypass);
+                ++report.effects;
+                return;
+            }
             const Value* named = description->find("name");
-            const bool same = named && named->is_string() && stock_knob_fx_index(named->text, state->text) == int(k.fx);
+            const Value* format = description->find("pluginFormatName");
+            const bool same = named && named->is_string() && (!format || !format->is_string() || format->text != "VST")
+                              && stock_knob_fx_index(named->text, state->text) == int(k.fx);
             if (!same) {
-                for (const char* key : {"name", "descriptiveName"}) if (Value* v = description->find(key)) v->set_string(fx.plugin);
-                if (Value* v = description->find("manufacturerName")) v->set_string(fx.maker);
-                if (Value* v = description->find("fileOrIdentifier")) v->set_string(fx.identifier);
-                if (Value* v = description->find("uid")) v->set_integer(fx.uid);
+                for (const char* key : {"name", "descriptiveName"}) put(key, fx.plugin);
+                put("pluginFormatName", "MPC");
+                put("manufacturerName", fx.maker);
+                put("fileOrIdentifier", fx.identifier);
+                put_number("uid", fx.uid);
+                put_number("numInputChannels", 2);
+                put_number("numOutputChannels", 2);
             }
             std::string written = write_stock_knob_state(k.fx, same ? state->text : std::string(fx.state), k.values);
             if (written.empty()) { ++report.left_out; return; }

@@ -184,6 +184,11 @@ struct Command {
         // Issue 27, Settings > SEQ > Mute: value 1 Notes, a muted track or kit pad starts no new notes and what it
         // plays rings on (a MIDI track sends no All Notes Off); 0 Audio, a mute silences it at once.
         MuteMode,
+        // Issue 82, Settings > PADS > Slice fade: value = the ms a one shot's region edges inside its file fade over.
+        SliceFade,
+        // Issue 93: index = a pattern, value = its own time signature under BPM per pattern (time_signatures index + 1;
+        // 0 none, the project's).
+        PatternSignature,
         // The mixer (docs/MIXER_PLAN.md): track = a strip number (model/project.h; tracks 0-15 so far), index =
         // StripPart (model/strip.h), value: one value of that channel's strip.
         StripValue,

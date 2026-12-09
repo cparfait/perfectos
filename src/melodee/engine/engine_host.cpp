@@ -280,6 +280,9 @@ void EngineHost::stock_knob_run(unsigned frames) {
             stock_knob_tail = stock_knob_tail > frames ? stock_knob_tail - frames : 0;
         }
     }
+    // A card VST2 effect (phase 9): the rack's plug-in for its entry, every block, as the stock app runs it.
+    if (stock_knob.on && !stock_knob.bypass && stock_knob.vst2())
+        if (PluginRunner* plugin = runner_of(stock_knob.plugin)) plugin->render(io.l, io.r, frames);
     for (unsigned f = 0; f < frames; ++f) stock_knob_filter.process(io.l[f], io.r[f]);
 }
 
@@ -339,7 +342,8 @@ void EngineHost::load_state(const Project& project, bool keep_loops) {
     song = project.song;
     global_tempo = project.tempo; swing = project.swing;
     seq_tempo = project.seq_tempo; pattern_tempo = project.pattern_tempo;
-    bar = project.bar_ticks(); beat = project.beat_ticks();
+    base_bar = bar = project.bar_ticks(); base_beat = beat = project.beat_ticks(); bar_origin = 0;
+    pattern_signature = project.pattern_signature;
     for (unsigned t = 0; t < track_count; ++t) load_track(t, project.tracks[t]);
     for (unsigned t = 0; t < track_count; ++t) slots[t].sampler.set_keyed_root(keyed_root(project, project.tracks[t]));
     for (unsigned l = 0; l < loop_tracks; ++l) { // the Looper's tracks
@@ -375,7 +379,22 @@ void EngineHost::set_audio_format(double frames_a_second, uint64_t latency_frame
     format_serial.fetch_add(1, std::memory_order_release);
 }
 
+// Issue 93: under BPM per pattern the lead pattern's own time signature, else the project's; the Song counts in the
+// project's. Its bars count from here (the lead pattern's launch, on a bar line of the one before).
+void EngineHost::follow_signature() {
+    unsigned b = base_bar, q = base_beat;
+    const unsigned own = pattern_signature[lead % pattern_count];
+    if (seq_tempo && own && !song_mode) {
+        const auto sig = time_signatures[(own - 1) % time_signature_count];
+        b = bar_ticks_of(sig); q = ticks_per_quarter * 4 / sig.unit;
+    }
+    if (b == bar && q == beat) return;
+    bar_origin = tick_now; // playing: the launch's tick, a bar line of the signature before; stopped: where Play starts
+    bar = std::max(b, 1u); beat = std::max(q, 1u);
+}
+
 void EngineHost::follow_tempo() {
+    follow_signature();
     unsigned own = pattern_tempo[lead % pattern_count];
     // MIDI clock in leads; then the song's tempo lane while the song plays (roadmap P5); then BPM per pattern.
     uint16_t now = uint16_t(ext_on && ext_tempo ? ext_tempo : song_mode && lane_tempo ? lane_tempo : !song_mode && pattern_lane ? pattern_lane
@@ -1298,6 +1317,7 @@ void EngineHost::apply(const Command& c) {
         arp_ticks = 0; until_arp = 0; // the repeats line up with the bar, so their swing falls with the sequencer's
         arp_origin = tick_now;         // and Seq Record writes each where it fell (roadmap P1)
         song_mode = c.value == 1; song_bar_now = c.index;
+        bar_origin = 0; follow_signature(); // issue 93: the bars in play (the lead pattern's, the Song's)
         count_left = c.track == 1 ? bar : 0;
         count_beat.store(count_left ? 1 : 0, std::memory_order_relaxed);
         count_rest.store(count_left, std::memory_order_relaxed);
@@ -1338,6 +1358,7 @@ void EngineHost::apply(const Command& c) {
         count_left = 0; count_beat.store(0, std::memory_order_relaxed); count_rest.store(0, std::memory_order_relaxed);
         drop_punches(); // the song's, and the patterns' (pad-fx C)
         song_mode = false;
+        follow_signature(); // issue 93: out of the Song, the lead pattern's again
         in_song.store(false, std::memory_order_relaxed);
         if (scene_tempo) { global_tempo = scene_tempo; scene_tempo = 0; } // roadmap P5: a scene's, still waiting for its bar: with its patterns, below
         scene_mutes_now(); // and its mutes
@@ -1376,7 +1397,12 @@ void EngineHost::apply(const Command& c) {
         follow_tempo();
         break;
     case Type::Signature:
-        beat = std::max<unsigned>(c.index, 1); bar = std::max<unsigned>(uint16_t(c.value), beat);
+        base_beat = std::max<unsigned>(c.index, 1); base_bar = std::max<unsigned>(uint16_t(c.value), base_beat);
+        follow_signature();
+        break;
+    case Type::PatternSignature: // issue 93
+        pattern_signature[c.index % pattern_count] = uint8_t(std::clamp<int>(c.value, 0, int(time_signature_count)));
+        follow_signature();
         break;
     case Type::Locate:
         if (!running || song_mode) break;
@@ -1411,6 +1437,7 @@ void EngineHost::apply(const Command& c) {
                 if (s.sampler.pad_muted(pad)) s.sampler.set_pad_mute(pad, true);
         midi_silenced();
         break;
+    case Type::SliceFade: SamplerEngine::set_slice_fade(unsigned(std::max<int>(1, c.value))); break;
     case Type::TrackSpeed: speeds_now[c.track % track_count].store(uint8_t(std::clamp<int>(c.value, 0, int(speed_count) - 1)), std::memory_order_relaxed); break;
     case Type::TrackDirection: directions_now[c.track % track_count].store(uint8_t(direction_of(unsigned(std::max<int>(0, c.value)))), std::memory_order_relaxed); break;
     case Type::AudioRegions: // freeze plan F3
@@ -2446,6 +2473,7 @@ void EngineHost::bar_start() {
     // The end of the song; played from past the loop's end (issue 60), the loop never comes round: it ends too.
     if ((rendering || !song.looping() || song_bar_now > song.loop_end) && !song_recording && song_bar_now >= std::max(song.length(), 1u)) {
         running = false;
+        bar_now.store(song_bar_now, std::memory_order_relaxed); // the song's end: the playhead stays on its last bar line
         if (rendering && stock_song_tail) render_out.tail_for(uint32_t(uint64_t(stock_song_tail) * render_out.rate() / uint32_t(dsp::model_rate)), block_at);
         else if (rendering) render_out.tail(); // on until the mix falls silent
         for (auto& s : slots) { for (auto& off : s.offs) if (off.key >= 0) { engine_note_off(s, off.key); off.key = -1; } s.held = {}; }
@@ -3455,14 +3483,14 @@ void EngineHost::tick() {
     // The metronome: every beat while playing, higher on the bar.
     if (click && tick_now % beat == 0) {
         click_env = 1; click_phase = 0; click_wait = pdc.total; // as late as what it counts (roadmap P4)
-        click_step = (tick_now % bar == 0 ? 1568.0f : 1046.0f) / dsp::sample_rate();
-        click_accent = tick_now % bar == 0 ? 1.0f : 0.6f; click_pulse = stock_click ? unsigned(std::lround(dsp::sample_rate() / 1000.0)) : 0;
+        click_step = (bar_phase() == 0 ? 1568.0f : 1046.0f) / dsp::sample_rate();
+        click_accent = bar_phase() == 0 ? 1.0f : 0.6f; click_pulse = stock_click ? unsigned(std::lround(dsp::sample_rate() / 1000.0)) : 0;
         if (stock_click) click_wait += block_at; // on its tick's frame, not the block's first
         click_fall = std::pow(0.9985f, dsp::model_rate / dsp::sample_rate());
     }
     // A pattern render ends after its ticks, on the frame.
     if (!bounce_song && render_out.running() && tick_now >= bounce_ticks) render_out.finish(block_at);
-    if (tick_now % bar == 0) { freeze_at_bar(); bar_start(); } // freeze plan F2b: a frozen track switches on a bar line
+    if (bar_phase() == 0) { freeze_at_bar(); bar_start(); } // freeze plan F2b: a frozen track switches on a bar line
     if (!running) return;
     // Issue 40: mutes and solos pressed while playing with Rec quantize on, on their step, before this tick's notes. A
     // transport that jumped back (a loop, a locate) more than a step before it: now.
@@ -3594,7 +3622,7 @@ void EngineHost::play_ahead(unsigned t, Slot& slot, bool seq) {
         slot.ahead_start = slot.start; slot.ahead_pattern = slot.pattern; slot.ahead_next = tick_now;
     }
     slot.ahead_bar = slot.ahead_bar != UINT32_MAX && slot.ahead_bar <= tick_now ? UINT32_MAX : slot.ahead_bar;
-    const uint32_t next_bar = (tick_now / bar + 1) * bar;
+    const uint32_t next_bar = tick_now - bar_phase() + bar;
     uint32_t last = tick_now + lead;
     // A launch, an off or a scene's mute waiting for a later bar line (Launch at the end): the pattern plays on past this one.
     const bool launches = slot.queued != 255 && launch_due(t, next_bar);
@@ -3654,9 +3682,11 @@ void EngineHost::knob_command(const Command& c) {
     case 1: knob.set_param(c.pattern, c.value); knob_in.set_param(c.pattern, c.value); break;
     case 2: knob_heard = c.value & 1; knob_rec = (c.value & 2) != 0; break;
     case 3: knob_tracks = uint16_t(c.position); break;
-    case 5: // the stock app's Knob FX insert (use_stock_pads()): its effect, `position` 1 on, 2 bypassed; its values reset
+    case 5: // the stock app's Knob FX insert (use_stock_pads()): its effect, `position` 1 on, 2 bypassed, bits 8-15 a
+            // card VST2 effect's plug-in entry (phase 9); its values reset
         stock_knob.on = c.position & 1; stock_knob.bypass = (c.position & 2) != 0;
-        if (c.value >= 0 && unsigned(c.value) < stock_knob_fx_count && stock_knob.fx != unsigned(c.value)) {
+        stock_knob.plugin = uint8_t(c.position >> 8);
+        if (c.value >= 0 && c.value < 256 && stock_knob.fx != unsigned(c.value)) {
             stock_knob.fx = uint8_t(c.value);
             stock_knob.values = stock_knob_defaults(stock_knob.fx);
         }
