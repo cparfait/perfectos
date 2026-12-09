@@ -150,6 +150,9 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     files["autorun/autorun.check"] = device.autorun_check(manifest, script).encode()
     # Beside the files sd-worker.sh checks, so the zip unpacks to the one autorun folder.
     files[f"{PACKAGE}/README.txt"] = readme(version, commit)
+    # What Perfect'OS changed, and Melodee's own list (NOTICE, section 7(c): each one's changes are its own).
+    files[f"{PACKAGE}/CHANGELOG-PERFECTOS.md"] = (ROOT / "CHANGELOG-PERFECTOS.md").read_bytes()
+    files[f"{PACKAGE}/CHANGELOG.md"] = (ROOT / "CHANGELOG.md").read_bytes()
     licenses = f"{PACKAGE}/licenses"
     files[f"{licenses}/LICENSE-AGPL-3.0.txt"] = (ROOT / "LICENSE").read_bytes()
     files[f"{licenses}/NOTICE.txt"] = (ROOT / "NOTICE").read_bytes() # the additional terms under section 7

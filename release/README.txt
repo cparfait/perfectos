@@ -12,8 +12,10 @@ Perfect'OS changes nothing on the MPC itself, only files on the microSD
 card. If it fails to start, or crashes, the stock MPC app comes back. Back
 up the card before you install it.
 
-This is an early version (0.1.0): it is Melodee with Perfect'OS's name and
-art. Perfect'OS's own features come in the next versions.
+Perfect'OS is Melodee 0.12.0 with its own name, boot art, boot sound, page,
+lessons, Song to Kit and Beat-Train. What each version changed is in
+CHANGELOG-PERFECTOS.md, beside this file; what Melodee changed is Melodee's,
+in CHANGELOG.md.
 
 
 Requirements
@@ -41,13 +43,17 @@ With a boot menu such as SampleBoot: copy only the "autorun" folder into
 SampleBoot's "autorun/mods/" and give it a name. The menu shows
 Perfect'OS's image and name.
 
-On firmware 1.4, Screen Mirror is not available and Perfect'OS runs at
-44.1 kHz only.
+On firmware 1.4, Screen Mirror is a network stream rather than a USB camera:
+open http://perfectos.local/mirror, or give OBS
+http://perfectos.local:8090/stream.mjpg. Perfect'OS runs at 44.1 kHz only on
+that firmware.
 
-A new install starts on Basic, with one of the MPC's factory kits on
-track 1. For every page, press SHIFT + Pad 8 (Settings) and turn K1
-(FEATURES) to Full. Hold the encoder for the Menu; its GO page (B3) has
-LEARN on pad 16, four short lessons.
+A new install starts on Basic, for beginners. On the first start Perfect'OS
+asks for the lessons' language, then offers three ways in: play the demo,
+the first lesson, or make a kit on the web page. Settings (SHIFT + Pad 8)
+has K1 FEATURES: Full shows every page, Basic keeps the stock app's pages
+plus tracks, plug-ins, the mixer and Song. LEARN, the nine short courses,
+is on the Menu's GO page (B3), pad 16.
 
 Projects are saved on the card in PerfectOS/Projects. Put samples in
 PerfectOS/Samples. Perfect'OS keeps everything it writes in the "PerfectOS"
