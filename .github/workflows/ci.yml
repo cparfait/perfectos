@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Perfect'OS contributors
+#
+# What runs on every push and pull request: the docs and the release text,
+# then the tests that need only a host compiler. The full build (Docker,
+# linux/arm64 through QEMU, self-test, monkey test, previews) runs on demand
+# and once a week: it takes far longer than a push deserves.
+#
+# The jobs need the submodules: `git submodule update --init` must work for a
+# fresh clone (absolute URLs, docs/FORK.md), and `core/` must carry the fork's
+# commits on the fork's own ellic-core repository.
+name: CI
+
+on:
+  push:
+    branches: [perfectos]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays, 04:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Docs and release text
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Docs, links, generated files, release README
+        run: python3 -m unittest discover -s tests -p 'test_docs.py' -v
+      - name: Python syntax of tools and tests
+        run: python3 -m compileall -q tools tests
+
+  host:
+    name: Host tests (compiler, no device)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ make
+      - name: Shell syntax of the build and release scripts
+        run: |
+          sh -n build.sh release.sh tools/backup.sh tools/prepare_fork.sh
+      - name: Layer layout (src on base/core, no shadowing)
+        run: python3 -m unittest discover -s tests -p 'test_layout.py' -v
+      - name: Web server (host build)
+        run: python3 -m unittest discover -s tests -p 'test_web_server.py' -v
+
+  build:
+    name: Full build, tests, self-test, monkey, previews
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: docker/setup-qemu-action@v3
+      - name: Cache the fetched dependencies (JUCE, fonts)
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/deps
+          key: deps-${{ runner.os }}-${{ hashFiles('tools/dependencies.py', 'base/tools/dependencies.py', 'src/melodee/dependencies.py') }}
+      - name: ./build.sh
+        run: ./build.sh
+      - name: Keep the previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-previews
+          path: build/melodee-preview
+          if-no-files-found: ignore
