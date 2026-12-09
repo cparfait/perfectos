@@ -1,0 +1,98 @@
+# Changelog — Perfect'OS
+
+Perfect'OS is a fork of **Melodee by Kerem Kiliç (Ellic Studio)** for the Akai
+MPC Sample. This file lists what Perfect'OS changed. What Melodee changed is
+listed in [CHANGELOG.md](CHANGELOG.md), and those changes are Melodee's, not
+Perfect'OS's (NOTICE, section 7(c)).
+
+Each version is signed and shipped as `PerfectOS-MPC-Sample-<version>.zip`.
+The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
+fix, described in the release README. Versions follow Melodee's up to the fork
+and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12` today.
+
+## 0.4.1.12 (2026-12-07)
+
+- **A boot sound.** Perfect'OS plays its own sound as it starts, also when a
+  boot menu such as SampleBoot starts it, and the sound is not cut by the
+  opening project's loads.
+
+## 0.4.1.11 (2026-12-06)
+
+- **The boot sound plays whole.** It waited for the opening project's samples,
+  so the project's loads no longer cut it.
+
+## 0.4.1.10 (2026-12-06)
+
+- **A boot sound.** First version with a sound at start.
+
+## 0.4.1.9 (2026-12-06)
+
+- **Beat-Train: the cover comes from the song file**, stacked notes are gone
+  and softer snares keep their sound.
+
+## 0.4.1.8 (2026-12-06)
+
+- **Song to Kit: the kit's sounds sit at their level in the song**, and the
+  page shows them as the MPC does.
+
+## 0.4.1.7 (2026-12-06)
+
+- **Beat-Train: kick on pad 1 is four columns**, with no bar drawn.
+- **A kit or bank loaded from the browser opens the Sample page.**
+
+## 0.4.1.6 (2026-12-06)
+
+- **Beat-Train: a Cover button** gives a song its picture.
+
+## 0.4.1.5 (2026-12-06)
+
+- **Beat-Train: kick on pad 1 keeps the columns' colours.**
+
+## 0.4.1.4 (2026-12-06)
+
+- **Beat-Train: the screen follows the pads' order**, and STOP pauses.
+
+## 0.4.1.3 (2026-12-06)
+
+- **Beat-Train: kick on pad 1 by default**, and Beat-Train's layout as bank G.
+
+## 0.4.1.2 (2026-12-06)
+
+- **The docs are made for beginners**: a Premiers pas tab, the guide's screens
+  drawn by Perfect'OS, search in the docs and a switch to fold the left column.
+- **`PerfectOS.html`** in the zip opens the page when the MPC is plugged in,
+  on Windows and macOS.
+- **Four-number fixes** can be installed by hand with SampleBoot, and the
+  release explains how.
+- **The boot wipe** ends with the wordmark's S fully drawn.
+
+## 0.4.1.1 (2026-12-05)
+
+- **The release packer accepts a fourth version number**, for a fix between
+  two three-number releases.
+
+## 0.4.1 (2026-12-05)
+
+First public release. It is Melodee 0.12.0 with Perfect'OS's name, art and
+tools:
+
+- **Perfect'OS's name and boot art**, its card folder (`PerfectOS`) and its
+  address, `perfectos.local`; the stock app still starts on MPC APP.
+- **Its web page**, served by the MPC over USB-C: the MPC's screen live,
+  updates and plug-in zips, the card's files, and the guide.
+- **Lessons on the device** in five languages, with a voice, and the
+  Premiers pas course in French, on the page and on the MPC.
+- **Song to Kit and Beat-Train** on the page: separate a song's stems into
+  drums, bass, music and vocals, build a kit from them, and play the song's
+  chart on the MPC's pads.
+- **The demo song** "Le Cercle" by Cris Tof, with its kit, stems and
+  Beat-Train song.
+- **HS Effects**, a free effect plug-in by HenrySkillz D.S.B, shipped with the
+  release.
+- **MPC kits with their cover** in the browser, expansions installable from
+  the page, and the card coming back by itself after an eject.
+- **Female voices** beside the male ones, and lessons in five languages.
+- **OTHER OS** on the GO menu for a boot menu, and Learn on new tracks.
+- Fixes carried from Melodee 0.12.0 and the fork's own: card access after
+  re-plug, spaces in the zip's paths so updates install, the kit loaded from
+  the page naming its track, and the GO menu's OTHER OS on pad 10.
