@@ -61,6 +61,8 @@ jobs:
           sh -n build.sh release.sh tools/backup.sh tools/prepare_fork.sh
       - name: Layer layout (src on base/core, no shadowing)
         run: python3 -m unittest discover -s tests -p 'test_layout.py' -v
+      - name: Docs and release text (with the submodules, every link is checked)
+        run: python3 -m unittest discover -s tests -p 'test_docs.py' -v
       - name: Web server (host build)
         run: python3 -m unittest discover -s tests -p 'test_web_server.py' -v
 
