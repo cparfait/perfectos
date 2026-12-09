@@ -23,7 +23,7 @@ class LayoutTests(unittest.TestCase):
 
     def test_includes_name_an_allowed_folder_and_exist(self):
         for path in sources():
-            for name in INCLUDE.findall(path.read_text()):
+            for name in INCLUDE.findall(path.read_text(encoding="utf-8")):
                 with self.subTest(file=str(path.relative_to(ROOT)), include=name):
                     self.assertIn("/", name, "include the folder too, e.g. \"runtime/app.h\"")
                     self.assertIn(name.split("/")[0], ALLOWED)
