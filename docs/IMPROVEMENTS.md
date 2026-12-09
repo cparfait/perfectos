@@ -30,9 +30,10 @@ pas encore poussé.
 
 ## P0 — à finir à la main
 
-1. **Pousser les 71 + 3 commits.** Tant que `tools/prepare_fork.sh` n'a pas
-   tourné et que le push n'est pas fait, le fork n'existe que sur un disque.
-   Voir `docs/FORK.md`, sections 1 et 2.
+1. **Pousser les commits du fork** (71 avant cette passe) **et les 3 de
+   `core`.** Tant que `tools/prepare_fork.sh` n'a pas tourné et que le push
+   n'est pas fait, le fork n'existe que sur un disque. Voir `docs/FORK.md`,
+   sections 1 et 2.
 2. **Vérifier un clone neuf** avec `--recurse-submodules`. C'est le seul test
    qui prouve que les URLs absolues et le commit de `core` sont atteignables.
 3. **Décider du sort des 3 commits de `core`.** Les garder sur

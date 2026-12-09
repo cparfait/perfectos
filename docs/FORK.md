@@ -10,8 +10,9 @@ dépôt, comment le mettre à l'abri, comment cloner, et comment suivre Melodee.
   est en retard de 157 commits sur l'amont et ne sert plus.
 - `origin` pointe sur `keremimo/melodee-sample`, **l'amont** : on ne pousse
   rien dessus.
-- **71 commits de `perfectos` et 3 commits de `core/perfectos` ne sont sur
-  aucun dépôt distant.** Ils n'existent que sur ce disque.
+- **71 commits de `perfectos` (avant les commits de documentation de cette
+  passe) et 3 commits de `core/perfectos` ne sont sur aucun dépôt distant.**
+  Ils n'existent que sur ce disque.
 - `base/` et `sdk/sample-plugin-sdk` sont propres, à `origin/main`.
 - Les releases `v0.4.1` → `v0.4.1.12` sont dans `dist/` et sont **taguées**
   localement (à pousser avec le reste).
