@@ -76,7 +76,7 @@ bool WebApp::start(std::string& error) {
     auto serve = [this](const Request& request, const Body& body) { return handle(request, body); };
     if (!server.start(port, serve, error) && !server.start(spare_port, serve, error)) return false;
     std::string name_error; // without the name the page still opens at the address
-    if (!mdns.start(name_error)) std::fprintf(stderr, "melodee: %s not answered: %s\n", mdns_name, name_error.c_str());
+    if (!mdns.start(name_error)) std::fprintf(stderr, "perfectos: %s not answered: %s\n", mdns_name, name_error.c_str());
     return true;
 }
 
@@ -240,12 +240,12 @@ Reply WebApp::upload_update(const Request& request, const Body& body) {
     if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC, or it is mounted on a computer"); // card-lent: the page words it
     if (update_running(f.phase)) return fail(409, "An update is installing");
     auto name = request.query.count("name") ? safe_name(request.query.at("name"), ".zip") : std::string();
-    if (name.empty()) return fail(400, "Choose the Melodee release .zip");
+    if (name.empty()) return fail(400, "Choose the Perfect'OS release .zip");
     if (request.length == 0) return fail(400, "The file is empty");
-    if (request.length > update_limit) return fail(413, "Too big for a Melodee release");
+    if (request.length > update_limit) return fail(413, "Too big for a Perfect'OS release");
     const fs::path card = f.card;
     if (!room_for(card, request.length)) return fail(507, "The SD card is full");
-    const fs::path temp = card / ".melodee-upload.part";
+    const fs::path temp = card / ".perfectos-upload.part";
     if (!receive(body, request.length, temp)) return fail(400, "The upload stopped before the end");
     const fs::path zip = card / name; // the same release sent again takes the place of the copy already there
     std::error_code error;
@@ -262,7 +262,7 @@ Reply WebApp::upload_update(const Request& request, const Body& body) {
         return {200, "application/json; charset=utf-8", "{\"offered\":" + json_text(after.offer_version) + "}"};
     fs::remove(zip, error);
     if (!checked) return fail(500, "The MPC did not check the card");
-    return fail(400, "Not a newer signed Melodee release (this MPC runs " + after.version + ")");
+    return fail(400, "Not a newer signed Perfect'OS release (this MPC runs " + after.version + ")");
 }
 
 Reply WebApp::upload_plugin(const Request& request, const Body& body) {
@@ -276,7 +276,7 @@ Reply WebApp::upload_plugin(const Request& request, const Body& body) {
     std::error_code error;
     fs::create_directories(folder, error);
     if (!room_for(folder, request.length)) return fail(507, "The SD card is full");
-    const fs::path temp = folder / ".melodee-upload.part"; // hidden: the picker and unzip_plugins() pass it by
+    const fs::path temp = folder / ".perfectos-upload.part"; // hidden: the picker and unzip_plugins() pass it by
     if (!receive(body, request.length, temp)) return fail(400, "The upload stopped before the end");
     const fs::path zip = free_path(folder, name);
     fs::rename(temp, zip, error);
@@ -304,7 +304,7 @@ Reply WebApp::delete_plugin(const Request& request) {
     if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC, or it is mounted on a computer"); // card-lent: the page words it
     auto file = request.query.count("file") ? safe_name(request.query.at("file"), "") : std::string();
     if (file.empty()) return fail(400, "No such plug-in");
-    const fs::path place = fs::path(plugin_folder(f.card)) / file; // one entry straight in Melodee/Plugins, no further
+    const fs::path place = fs::path(plugin_folder(f.card)) / file; // one entry straight in PerfectOS/Plugins, no further
     std::error_code error;
     if (!fs::exists(fs::symlink_status(place, error))) return fail(404, "No such plug-in");
     fs::remove_all(place, error);
@@ -362,7 +362,7 @@ Reply WebApp::upload_file(const Request& request, const Body& body) {
     std::error_code error;
     if (!fs::is_directory(folder, error)) return fail(404, "Not a folder");
     if (!room_for(folder, request.length)) return fail(507, "The SD card is full");
-    const fs::path temp = folder / ".melodee-upload.part";
+    const fs::path temp = folder / ".perfectos-upload.part";
     if (!receive(body, request.length, temp)) return fail(400, "The upload stopped before the end");
     const fs::path to = free_path(folder, name);
     fs::rename(temp, to, error);
@@ -393,7 +393,7 @@ Reply WebApp::delete_entry(const Request& request) {
     fs::path place;
     std::string why;
     if (!card_place(f.card, rel, place, why)) return fail(f.card.empty() ? 409 : 404, why);
-    if (rel.empty() || !card_writable(rel) || rel == "PerfectOS") return fail(403, "This one stays"); // Melodee's own folder too
+    if (rel.empty() || !card_writable(rel) || rel == "PerfectOS") return fail(403, "This one stays"); // Perfect'OS's own folder too
     std::error_code error;
     if (!fs::exists(place, error)) return fail(404, "Not found");
     fs::remove_all(place, error);

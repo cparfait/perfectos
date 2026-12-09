@@ -18,7 +18,7 @@
 // user guide come from the bundle (web/web_bundle.h). The device page shows
 // the version running, the card and the plug-ins, and takes two kinds of zip:
 //
-// - A Melodee release zip. It goes to the card's top folder, as a card
+// - A Perfect'OS release zip. It goes to the card's top folder, as a card
 //   update does, and the card is checked again at once: when it is a newer
 //   signed release, the MPC asks INSTALL / LATER as for a zip copied there
 //   (shell/update.h). Nothing installs without INSTALL pressed on the MPC.

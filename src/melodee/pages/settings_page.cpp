@@ -72,7 +72,7 @@ void trouble(Paint& p, float right, float cy, unsigned count);
 // Screen Mirror, under SCREEN's rows while it is on: how it goes (the runtime's state). Amber when it waits on the card or failed, and
 // IN USE (a lock) while a change made in the rows waits for the computer to close the camera (never unplugged under
 // an app showing it); the size offered only when a JPEG size fell back to 640 x 480 (no JPEG encoder), else the row
-// above says it. Over the network (firmware 1.4, no webcam) it names the page instead: melodee.local/mirror.
+// above says it. Over the network (firmware 1.4, no webcam) it names the page instead: perfectos.local/mirror.
 void mirror_line(Paint& p, const Snapshot& s, float x, float y, float w) {
     float cy = y + list_row_h / 2, right = x + w - 9;
     auto state = MirrorState(s.mirror_state);

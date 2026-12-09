@@ -161,7 +161,7 @@ struct Settings {
     // screen times a whole number (0 320 x 240, 1 640 x 480, 2 1280 x 720, 3 1280 x 960), 30 or 60 fps. Off until
     // asked for: on or off, another size or rate rebinds the USB gadget (about a second without USB audio and MIDI).
     // Firmware 1.4 has no webcam: the same rows serve an MJPEG stream over the USB-C network instead
-    // (base drivers/mirror_stream.h), shown at melodee.local/mirror (web/web_app.h); no rebind.
+    // (base drivers/mirror_stream.h), shown at perfectos.local/mirror (web/web_app.h); no rebind.
     bool mirror = false;
     // File sharing: the card as a network drive (SMB) for the computer on USB-C, at smb://perfectos.local, while it is
     // the MPC's (base drivers/file_share.h). On unless turned off; off closes the computer's connection.
