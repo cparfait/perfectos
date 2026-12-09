@@ -2414,13 +2414,17 @@ while following.
   it, B1 back: on the open one Save, Save as new, Rename, Duplicate, Move to folder, New folder here,
   Open at start, Delete (asks again); on another Load and **Load kit (no
   patterns)** (its first kit onto the selected track, one undo) first.
-  Settings and About are Shift + Pad 8's.
+  Settings and System are Shift + Pad 8's.
   **Autosave Off** (Settings > SEQ, issue 18; `Settings::autosave`, On by
   default, `autosave=` in the settings file): no background save. B1 reads
   **SAVE** (to the project's file; SAVE AS while it has none, SAVE AS NEW on
   its sheet), Shift + B1 **SAVE AS** (issue 63); the open project's sheet gains **REVERT** (TO SAVED, second
   card) while it has a file and changes: pressed twice, the file is opened
-  again. NEW asks with "Its changes are lost" and saves nothing; LOAD of
+  again. A save copies the samples the project plays into `<name> Samples`
+  beside the `.mldp` (issue 90), and the project plays those copies; Rename,
+  Move and Duplicate take the folder along, and an older project whose
+  samples moved takes its copies at its next save. NEW asks with "Its changes
+  are lost" and saves nothing; LOAD of
   another project says CHANGES LOST and asks once more; Exit's POWER OFF
   and MPC APP leave without saving (DISCARDS under them). An update's
   install still saves first.
@@ -2451,8 +2455,9 @@ while following.
   sit under `PerfectOS/Projects`; the row **MPC Sample** at the top opens the
   stock app's own `MPC-Sample/Projects`. Their sheet has Load and Load kit
   only, and the `.xpj` and its `_[ProjectData]` folder are only read: Load
-  opens a copy, unsaved, and Save makes a `.mldp` that plays the samples
-  from where they are. Each Drum track becomes a kit track and each
+  opens a copy, unsaved, and Save makes a `.mldp` with its own copies of the
+  samples (a `<name> Samples` folder beside it, as for any project). Each Drum
+  track becomes a kit track and each
   sequence that numbered pattern, with its tempo. Carried over: pad regions,
   tune, volume, pan, play type, mono, mute group, envelope, loop, Warp, and
   the filter types stock's Sample Mode offers. A pad of more than one layer
@@ -2480,7 +2485,9 @@ while following.
   through its values (its card), −/+ step it, B1 back to the doors; Sample
   rate, Audio buffer and Screen Mirror's rows wait until K1 has rested half a
   second, shown in amber till then, so the device reopens once). **PADS**: pad response (soft,
-  medium, hard, full level), pad pressure on / off, Double Seq. **LIGHTS**:
+  medium, hard, full level), pad pressure on / off, Double Seq, Slice fade (2, 5, 10, 20 ms;
+  2 by default: the fade where a slice or a trimmed sample is cut, longer for cuts that
+  click in bass or noise). **LIGHTS**:
   Pad lights, Pad fade (60, 100, 150, 250 ms; 100 by default: how fast a
   pad's flare fades after its sound stops or it is let go), Tap Tempo light
   (On, Off: its flash on the beat while playing).
@@ -2543,12 +2550,12 @@ while following.
   mixdowns and loops are recorded and saved at it (Sampler, Looper). Plug-ins are loaded
   again at the new rate, Monitor hears the source at it, and effects keep
   their timing at it (Effects). Kept in `PerfectOS/settings` with the project to open at
-  start. **MIDI**: MIDI Config's page. **ABOUT**: how the machine is
+  start. **MIDI**: MIDI Config's page. **SYSTEM**: how the machine is
   doing, the page to open when something crackles: RENDER (each core's load
   as a meter, the audio blocks' share of their time), AUDIO (rate and
   buffer; its dropouts in amber, a check while there are none), CARD (room
   on it, and the times it could not stream a sample in time), PLUG-INS (how
-  many, what they cost); green, amber from 60 %, red from 85 %. B3 ABOUT
+  many, what they cost); green, amber from 60 %, red from 85 %. B3 SYSTEM
   again: engines, effects, limits, versions, licence.
 - **Name sheet** (Save, Rename, markers, sounds, samples): pads type like
   phone keys, each pad showing both its letters with the one a tap gives
@@ -3044,6 +3051,20 @@ and Melodee's:
   the computer is locked to the MPC's clock, the pitch it is asked to send
   at, the ring's target and lowest fill, underruns (base/docs/HARDWARE.md,
   Input recording showcase).
+- `melodee-usb-host [status|on|off]`: the USB-C port's role, as Settings'
+  SYSTEM page USB HOST row (shell/usb_host.h). `on` and `off` only ask:
+  the service thread switches the port and the row follows its answer.
+  While the port is a host, SSH over USB-C is gone; `off` brings it back.
+  A USB audio device on the port (snd-usb-audio, base's
+  `find_usb_host_pcm()`) is Input Config's USB source while the port is a
+  host (InputRoute starts USB-C in on "host" instead of "auto"), and plays
+  the USB mix (MelodeeApp's `host_out`, base's UsbAudioOutput on "host").
+  Its MIDI ports come in as any USB MIDI device's. The USB DEVICE page
+  (SYSTEM, DEVICES, Push; PageId::UsbDevice) picks the card (base
+  `list_usb_host_cards()`, opened as "host:<id>") and sets Settings'
+  UsbDevOut / UsbDevLevel / UsbDevGain, kept per card name as `usb_device=`
+  lines: OUT TO routes the main mix (after MAIN VOLUME, at OUT LEVEL) to the
+  jacks, the device or both; IN GAIN scales InputRoute's host block.
 - `melodee-midi [usb] HEX...`: one message into the input path, as if from
   the External (or USB) port. `melodee-midi panic`: MIDI Config's MIDI
   Panic.

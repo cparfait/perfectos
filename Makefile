@@ -93,7 +93,9 @@ build/obj/melodee/shell/mpc3_export.o: CXXFLAGS += $(CORE_ASFLAGS)
 # expansion's MP3 previews. Melodee's alone, so the base stays as it is.
 FORMATS := $(JUCE)/juce_audio_formats
 FORMAT_FLAGS := -DJUCE_USE_MP3AUDIOFORMAT=1 -DJUCE_USE_WINDOWS_MEDIA_FORMAT=0 -DJUCE_USE_OPUS=0
-FORMAT_OBJECTS := build/obj/juce_audio_formats.o build/obj/juce_audio_formats_flac_1.o build/obj/juce_audio_formats_flac_2.o build/obj/juce_audio_formats_ogg.o
+# JUCE 9.0.7 splits the Ogg container (juce_audio_formats_ogg.c) from Vorbis
+# (juce_audio_formats_vorbis.c); 9.0.5 had both in the Ogg unity file.
+FORMAT_OBJECTS := build/obj/juce_audio_formats.o build/obj/juce_audio_formats_flac_1.o build/obj/juce_audio_formats_flac_2.o build/obj/juce_audio_formats_ogg.o build/obj/juce_audio_formats_vorbis.o
 OBJECTS += $(FORMAT_OBJECTS)
 $(TARGET): $(FORMAT_OBJECTS)
 build/obj/juce_audio_formats.o: $(FORMATS)/juce_audio_formats.cpp

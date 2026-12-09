@@ -99,7 +99,10 @@ The tuner under the waveform shows the note a hit of the pad plays and how
 many cents it is off that note (amber off, green within 3 cents). Press
 **SHIFT** + **B1** (**TUNE**) to set **K2** so that note is in tune;
 Undo (**SHIFT** + **−**) takes it back. A sample with no single note (a drum, a phrase, a
-chord) shows **No note**, and **TUNE** does nothing.
+chord) shows **No note**, and **TUNE** does nothing. A keygroup track of one
+sample shows the tuner too; a multisampled instrument does not.
+
+![TUNE: the tuner reads A, 18 cents flat](../images/screens/tunenote.png)
 
 **PLAY**: **K1** Mono or Poly, **K2** mute group, **K3** start offset.
 **SHIFT** + **K2**: Pad Link. **SHIFT** + **K3**: loop crossfade. New pads
@@ -116,7 +119,9 @@ colours on every kit page.
 ![COLOUR](../images/screens/stagekitcolour.png)
 
 **FOLLOW**: the kit follows the project tempo. **K1** on or off, **K2** the
-mode (Beats, Tones or Tape), **K3** how pitch follows.
+mode (Beats, Tones or Tape), **K3** how pitch follows. Only the kit's loops
+follow, samples with a steady beat; drum hits, even long ones such as a
+cymbal, keep their speed. To fit a pad with no steady beat, set its Warp.
 
 ![FOLLOW](../images/screens/stagekitfollow.png)
 
@@ -275,6 +280,10 @@ An instrument streams from the card. One made of WAV files opens at once:
 its files are played as they are. FLAC, Ogg, AIFF and SoundFont samples are
 decoded into `PerfectOS/Cache` on the card the first time, which can take a
 while for a large library. After that the instrument opens at once.
+
+Up to 256 instrument notes, on all tracks together, read from the card at
+once. Past that, a new note takes the place of the oldest note already
+released, which fades out.
 
 On an instrument pad, Stage's **TRIM** page shows **ZONES**: the
 instrument's key and velocity zones over a keyboard. The key you play
@@ -460,7 +469,7 @@ to go back to **TRIM**. Chop does not work on a sampled instrument.
 | **ERASE** + pad | Take a slice out: it joins the one before (pad 1's joins the one after), and the pads after it move down one. **ERASE** on its own takes out the selected slice. |
 | **ERASE** + **CHOP** | Take every cut out. |
 
-Every cut lands on a zero crossing, so slices do not click.
+Every cut lands on a zero crossing, and each slice fades in and out over 2 ms, so slices do not click. If a cut in bass or noise still clicks, set a longer fade in Settings > PADS > **Slice fade**.
 
 A slice's pad plays it with the chopped pad's tuning and Warp, as it plays
 once it is on a pad. A Manual take plays the sample at its own speed.

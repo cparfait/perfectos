@@ -57,6 +57,11 @@ inline unsigned own_patterns(const Project& project, const UiState& ui, int& fir
     return count;
 }
 
+// A chain of sequences: whether the sequence ending on tick `end` is in its last bar, so the next is launched for the
+// bar line. `ticks` is EngineHost::ticks(), the ticks played: the tick it names is still to come. At `end - bar` the
+// bar line has not been played, and a launch for the next bar would take that one, a bar early.
+inline bool sequence_chain_due(uint32_t ticks, uint32_t end, uint32_t bar) { return ticks + bar > end; }
+
 // Sequence n launched: which tracks it can move (a used track it keeps a pattern or off for).
 inline bool sequence_takes(const Track& track) { return track.used(); }
 // The length an empty kept pattern of sequence n takes when the sequence is launched: the selected track's kept
@@ -74,6 +79,27 @@ inline uint32_t sequence_length(const Project& project, const PatternBank& patte
             longest = std::max(longest, patterns.at[t][unsigned(target)].length);
     }
     return longest ? longest : fallback;
+}
+
+// The sequence the tracks now play, after follow actions moved their patterns (issue 132): one keeping a pattern or
+// off for at least one used track, where each used track it keeps one for is on it (`stopped`: a follow action's STOP,
+// a bit a track). The one in hand when it still fits, else the first after it that does, going round; -1 none.
+inline int sequence_playing(const Project& project, uint32_t stopped) {
+    auto fits = [&](unsigned n) {
+        bool any = false;
+        for (unsigned t = 0; t < track_count; ++t) {
+            if (!project.tracks[t].used()) continue;
+            const int target = scene_target(project.tracks[t], n);
+            if (target == scene_plays_on) continue;
+            if (target != scene_now(project, t, stopped)) return false;
+            any = true;
+        }
+        return any;
+    };
+    const unsigned hand = project.scene % pattern_count;
+    for (unsigned k = 0; k < pattern_count; ++k)
+        if (fits((hand + k) % pattern_count)) return int((hand + k) % pattern_count);
+    return -1;
 }
 
 } // namespace melodee

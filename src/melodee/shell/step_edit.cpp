@@ -199,7 +199,7 @@ void erase_event(Context& c) {
 bool grow_to_step(Context& c, unsigned step) {
     auto& ui = c.ui;
     auto& p = c.pattern();
-    uint32_t length = spare_length(c.project, p, step);
+    uint32_t length = spare_length(c.project, p, step, c.track().pattern);
     if (!length) return false;
     c.stop_growing(ui.track, c.track().pattern); // a Free take's growing ends with a length set by hand
     p.length = length;
@@ -209,7 +209,7 @@ bool grow_to_step(Context& c, unsigned step) {
     ui.spare_step = -1;
     ui.step_cursor = int16_t(std::min(step, 0x7fffu));
     ui.steps_bar = uint8_t(std::min(step / bar_steps, 255u));
-    unsigned bars = pattern_bars(c.project, p);
+    unsigned bars = pattern_bars(c.project, p, c.track().pattern);
     c.notice("P" + std::to_string(c.track().pattern % pattern_count + 1) + ": " + std::to_string(bars) + (bars == 1 ? " bar" : " bars"));
     return true;
 }
@@ -220,7 +220,7 @@ unsigned caret_of(const Pattern& p, const UiState& ui) { return edit_caret(ui, p
 // else round the pattern either way.
 void caret_to(Context& c, int step) {
     const auto& p = c.pattern();
-    int steps = int(p.steps()), end = int(spare_end(c.project, p));
+    int steps = int(p.steps()), end = int(spare_end(c.project, p, c.track().pattern));
     auto& ui = c.ui;
     ui.spare_step = -1;
     ui.step_event = 0;
@@ -254,6 +254,7 @@ void entry_write(Context& c, int key, const Level& level, uint8_t velocity) {
     e.length = note_ticks(std::min<uint32_t>(uint32_t(ui.entry_length) * q, p.length));
     e.chance = ui.entry_chance;
     p.add(e); // a note of the same key already there is replaced
+    ui.entry_note = {int32_t(e.tick), uint8_t(ui.track), uint8_t(c.track().pattern), e.key}; // the NOTE cards' now
     c.sync_pattern(ui.track, c.track().pattern);
     ui.entry_wrote = true;
 }
@@ -347,9 +348,13 @@ void midi_entry(Context& c, int key, int pitch, uint8_t velocity, bool down) {
     entry_write(c, key, level, velocity);
 }
 
-void entry_rest(Context& c) { caret_to(c, int(caret_of(c.pattern(), c.ui)) + 1); }
+void entry_rest(Context& c) {
+    c.ui.entry_note = {}; // the caret moved by hand: the cards are the Entry values again
+    caret_to(c, int(caret_of(c.pattern(), c.ui)) + 1);
+}
 
 void entry_back(Context& c) {
+    c.ui.entry_note = {};
     auto& p = c.pattern();
     int step = int(caret_of(p, c.ui)) - 1;
     caret_to(c, step);
@@ -367,7 +372,10 @@ void entry_back(Context& c) {
     c.notice(what);
 }
 
-void entry_move(Context& c, int way) { caret_to(c, int(caret_of(c.pattern(), c.ui)) + way); }
+void entry_move(Context& c, int way) {
+    c.ui.entry_note = {};
+    caret_to(c, int(caret_of(c.pattern(), c.ui)) + way);
+}
 
 void set_event_nudge(Context& c, int offset) {
     auto& pattern = c.pattern();

@@ -7,7 +7,9 @@
 #include "runtime/inventory.h"
 #include "runtime/options.h"
 #include "runtime/run_app.h"
+#include "melodee/engine/stock_spring_ir.h"
 #include "melodee/melodee_app.h"
+#include "melodee/shell/app_profile.h"
 #include "melodee/tools.h"
 #include <sys/stat.h>
 #include <exception>
@@ -17,6 +19,10 @@
 
 int main(int argc, char** argv) {
     umask(0077);
+    // Spring Reverb's spring, read from the stock app on this MPC (no Akai data ships with Melodee).
+    if (!melodee::stock::load_spring_ir())
+        std::cerr << "melodee: no stock app 1.4.0.8 at " << melodee::stock::stock_app_path
+                  << ": Spring Reverb runs without its spring\n";
     try {
         if (auto code = melodee::run_tool(argc, argv)) return *code;
         auto options = parse_options(argc, argv, "perfectos");
@@ -25,6 +31,9 @@ int main(int argc, char** argv) {
             // Perfect'OS's release names itself perfectos; "melodee" still runs it, for the base's device.py.
             if (options.app != "perfectos" && options.app != "melodee")
                 throw std::runtime_error("This build runs only Perfect'OS, not " + options.app);
+            // Perfect'OS's own releases: autorun/perfectos, its --app name and its key (shell/update.h).
+            melodee::app_profile().update_package = "perfectos";
+            melodee::app_profile().update_app = "perfectos";
             auto app = std::make_unique<MelodeeApp>(); // Large: keep it off the stack.
             return run_app(*app, options);
         }

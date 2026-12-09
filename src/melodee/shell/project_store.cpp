@@ -11,11 +11,13 @@
 #include "melodee/shell/mpc_program.h"
 #include "melodee/shell/mpc_project.h"
 #include "melodee/shell/mpc_project_save.h"
+#include "melodee/shell/mpc_wav_slices.h"
 #include "melodee/shell/app_profile.h"
 #include "melodee/shell/xpj_document.h"
 #include "melodee/engine/sample_data.h"
 #include "melodee/shell/settings.h"
 #include "melodee/shell/stock_settings.h"
+#include "melodee/shell/stock_vst2.h"
 #include "melodee/shell/live_export.h"
 #include "melodee/shell/mpc3_export.h"
 #include "melodee/ui/shades.h"
@@ -300,6 +302,8 @@ struct ProjectStore::StockOpen {
 ProjectStore::ProjectStore() = default;
 ProjectStore::~ProjectStore() {
     if (exporter.joinable()) exporter.join();
+    relink_stop.store(true);
+    if (relinker.joinable()) relinker.join();
     std::string* n;
     while (notes.pop(n)) delete n;
     Request* r;
@@ -313,6 +317,14 @@ void ProjectStore::list(const std::string& f) { push(new Request {Request::Kind:
 void ProjectStore::save(const std::string& path, std::vector<uint8_t> bytes, const std::string& from) {
     push(new Request {Request::Kind::Save, path, std::move(bytes), from});
 }
+void ProjectStore::save_collected(const std::string& path, std::vector<uint8_t> bytes, std::vector<uint8_t> linked, std::vector<CollectedSample> collect,
+                                  std::vector<std::pair<std::string, SampleChop>> chops, const std::string& from) {
+    auto* r = new Request {Request::Kind::Save, path, std::move(bytes), from};
+    r->linked = std::move(linked);
+    r->collect = std::move(collect);
+    r->chops = std::move(chops);
+    push(r);
+}
 void ProjectStore::load(const std::string& path) {
     load_count.fetch_add(1, std::memory_order_release); // before the request: the app sees it no later than service() does
     push(new Request {Request::Kind::Load, path, {}});
@@ -322,6 +334,32 @@ void ProjectStore::export_mpc3(const std::string& path, std::vector<uint8_t> byt
 }
 void ProjectStore::export_live(const std::string& path, std::vector<uint8_t> bytes, const std::string& name) {
     push(new Request {Request::Kind::ExportLive, name, std::move(bytes), path});
+}
+void ProjectStore::relink(const std::string& project, std::vector<std::string> missing) {
+    auto* r = new Request {Request::Kind::Relink, project, {}};
+    r->missing = std::move(missing);
+    push(r);
+}
+std::unique_ptr<ProjectStore::Relinked> ProjectStore::take_relinked() {
+    std::lock_guard<std::mutex> guard(relink_lock);
+    return std::move(relinked);
+}
+// Issue 90: the card walked on a thread of its own (a card of many files takes a while); one still walking for an
+// earlier project ends first.
+void ProjectStore::start_relink(Request& r) {
+    relink_stop.store(true);
+    if (relinker.joinable()) relinker.join();
+    relink_stop.store(false);
+    if (root.empty() || r.missing.empty()) return;
+    relinker = std::thread([this, top = card_of(root), project = r.path, missing = std::move(r.missing)] {
+        auto answer = std::make_unique<Relinked>();
+        answer->project = project;
+        answer->missing = unsigned(missing.size());
+        answer->found = find_moved_samples(top, missing, &relink_stop);
+        if (relink_stop.load()) return;
+        std::lock_guard<std::mutex> guard(relink_lock);
+        relinked = std::move(answer);
+    });
 }
 std::unique_ptr<std::string> ProjectStore::take_note() {
     std::string* n = nullptr;
@@ -451,7 +489,9 @@ void ProjectStore::scan_sounds() {
 
 std::unique_ptr<LoadedProject> ProjectStore::take_loaded() {
     LoadedProject* l = nullptr;
-    return loaded.pop(l) ? std::unique_ptr<LoadedProject>(l) : nullptr;
+    if (!loaded.pop(l)) return nullptr;
+    start_waiting.store(false, std::memory_order_release);
+    return std::unique_ptr<LoadedProject>(l);
 }
 
 void ProjectStore::view(View& out) const { std::lock_guard<std::mutex> guard(lock); out = known; }
@@ -520,6 +560,7 @@ void ProjectStore::service(Hardware& hardware) {
         std::string found = projects_root(storage);
         const StorageSpace* card = first_card(storage);
         uint64_t free_bytes = card ? card->free_bytes : 0;
+        if (card && stock_knob_fx()) stock_vst2_scan(card->path); // the card's VST2 effects, before a project names one
         if (found != root) {
             root = found;
             own = own_root(storage);
@@ -544,6 +585,7 @@ void ProjectStore::service(Hardware& hardware) {
             scan_sounds();
             scan();
             const auto& resume = !start.empty() && fs::exists(start, error) ? start : last;
+            bool handed = false; // a start project waits in `loaded` for take_loaded()
             if (!started && app_profile().stock_projects && !fs::exists(temp_file, error)) copy_factory_temp(); // none: the stock app's own
             if (!started && app_profile().stock_projects && fs::exists(temp_file, error)) { // the stock app's temp project, as it opens it
                 std::string link;
@@ -554,16 +596,17 @@ void ProjectStore::service(Hardware& hardware) {
                 if (!in || !fs::exists(link, error)) link.clear(); // no file of its own (yet, or any more)
                 auto* l = new LoadedProject {link, {}, read_file(temp_file), false, {}, {}, card_of(root)};
                 if (!l->bytes.empty()) load_stock(*l, temp_file);
-                if (l->bytes.empty() || !loaded.push(l)) delete l;
+                if (l->bytes.empty() || !(handed = loaded.push(l))) delete l;
             } else if (!started && !resume.empty() && fs::exists(resume, error)) {
                 auto* l = new LoadedProject {resume, {}, read_file(resume), false, {}, {}, card_of(root)};
                 if (!l->bytes.empty() && stock_project_path(resume)) load_stock(*l); // an .xpj as itself (app_profile.h)
-                if (l->bytes.empty() || !loaded.push(l)) delete l;
+                if (l->bytes.empty() || !(handed = loaded.push(l))) delete l;
             } else if (!started && app_profile().stock_projects && app_profile().blank_project) { // nothing to reopen: the MPC's blank
                 auto* l = new LoadedProject {{}, {}, app_profile().blank_project(), false, {}, {}, card_of(root)};
                 if (!l->bytes.empty()) load_stock(*l, {}, true);
-                if (l->bytes.empty() || !loaded.push(l)) delete l;
+                if (l->bytes.empty() || !(handed = loaded.push(l))) delete l;
             }
+            if (!started && !handed) start_waiting.store(false, std::memory_order_release); // nothing to open at start
             started = true;
         }
         std::lock_guard<std::mutex> guard(lock);
@@ -578,10 +621,11 @@ void ProjectStore::service(Hardware& hardware) {
 }
 
 // A project's loops (docs/LOOPER.md) sit beside it in "<name> Loops", its prints (freeze plan F2a, model/print.h)
-// in "<name> Prints" and its audio tracks' takes (freeze plan F3, model/audio_track.h) in "<name> Audio"; those
+// in "<name> Prints", its audio tracks' takes (freeze plan F3, model/audio_track.h) in "<name> Audio" and its samples
+// (issue 90, shell/project_samples.h) in "<name> Samples"; those
 // folders belong to the project, are not listed, and go wherever the project goes.
 namespace {
-constexpr const char* project_folders[] {" Loops", " Prints", " Audio"};
+constexpr const char* project_folders[] {" Loops", " Prints", " Audio", " Samples"}; // and its samples (issue 90)
 fs::path folder_of(const fs::path& project, const char* tail) { return project.parent_path() / (project.stem().string() + tail); }
 bool is_loops_folder(const fs::path& dir, const char* extension) {
     auto name = dir.filename().string();
@@ -654,6 +698,7 @@ void carry_loops(const fs::path& from, const fs::path& to, bool copy) {
         auto source = folder_of(from, tail);
         if (!fs::is_directory(source, error)) continue;
         auto target = folder_of(to, tail);
+        if (!std::strcmp(tail, " Samples") && fs::exists(target, error) && !samples_folder_made(target.string())) continue; // made by hand: left alone
         fs::remove_all(target, error);
         if (copy) fs::copy(source, target, fs::copy_options::recursive, error);
         else fs::rename(source, target, error);
@@ -717,7 +762,9 @@ void ProjectStore::load_stock(LoadedProject& l, const std::string& read_from, bo
     if (stock_sequencer()) stock_sequence_defaults(*project, *patterns, open->map); // a sequence not made yet, as the stock app shows it
     if (source != l.path) // read from the temp project: named after the project it stands for, untitled when none
         std::snprintf(project->name, sizeof(project->name), "%s", fs::path(l.path).stem().string().c_str());
-    l.bytes = save_project(*project, *patterns);
+    std::array<std::vector<uint8_t>, max_plugins> states; // a card VST2 effect's state, for its plug-in to open with
+    for (auto& [entry, state] : report.plugin_states) if (entry < max_plugins) states[entry] = std::move(state);
+    l.bytes = save_project(*project, *patterns, &states);
     open->baseline = l.bytes;
     l.empty_pads = stock_empty_pads(open->map);
     l.stock = true;
@@ -750,6 +797,53 @@ std::string ProjectStore::stock_sample_name(const std::string& path) {
     return name;
 }
 
+// Issue 90: each sample copied into the project's folder, unless its copy there is as new as it; a chop written this
+// save into its copy once made. With every copy made, a file there no slot names is taken out, as the stock app's
+// Save leaves its data folder (a file still being written, a .part, stays).
+bool ProjectStore::collect_samples(const Request& r) {
+    const fs::path folder(project_samples_folder(r.path));
+    std::error_code error;
+    const bool made = !fs::exists(folder, error);
+    fs::create_directories(folder, error);
+    if (error) { publish_message("Could not copy the samples"); return false; }
+    if (made) std::ofstream(folder / samples_folder_mark); // Melodee's own: files no slot names may go
+    unsigned failed = 0;
+    for (const auto& c : r.collect) {
+        if (c.from == c.to) continue;
+        std::error_code e;
+        const bool there = fs::exists(c.to, e);
+        if (there) { // its copy is as new as it: stays
+            std::error_code a, b;
+            const auto source = fs::last_write_time(c.from, a), copy = fs::last_write_time(c.to, b);
+            if (!a && !b && source <= copy) continue;
+        }
+        if (!fs::exists(c.from, e)) { if (!there) ++failed; continue; } // gone: an older copy still plays
+        const auto part = c.to + ".part";
+        if (!copy_sample(c.from, part)) { fs::remove(part, e); ++failed; continue; }
+        fs::rename(part, c.to, e);
+        if (e) { fs::remove(part, e); ++failed; continue; }
+        for (const auto& [to, chop] : r.chops)
+            if (to == c.to) write_mpc_slices(to, chop);
+    }
+    for (const auto& [to, chop] : r.chops) { // a chop changed on a sample whose copy stayed: into the copy too
+        bool copied = false;
+        for (const auto& c : r.collect) copied |= c.to == to && c.from != c.to;
+        if (!copied) write_mpc_slices(to, chop);
+    }
+    if (failed) { publish_message(std::to_string(failed) + (failed == 1 ? " sample" : " samples") + " not copied"); return false; }
+    if (!samples_folder_made(folder.string())) return true; // a folder of that name made by hand: nothing taken out
+    std::vector<fs::path> going;
+    for (const auto& entry : fs::directory_iterator(folder, error)) {
+        std::error_code e;
+        if (!entry.is_regular_file(e) || entry.path().extension() == ".part" || entry.path().filename() == samples_folder_mark) continue;
+        bool kept = false;
+        for (const auto& c : r.collect) kept |= fs::path(c.to) == entry.path();
+        if (!kept) going.push_back(entry.path());
+    }
+    for (const auto& path : going) { std::error_code e; fs::remove(path, e); }
+    return true;
+}
+
 // SAVE on the MPC project open as itself: what changed since it was read (or last saved) written into its text,
 // beside it, then put in place, and its data folder as the stock app leaves it after a Save: exactly the samples the
 // project lists, each as "<name>.wav" (a file no sample is listed for goes). False (and a message) when it could not be.
@@ -764,7 +858,8 @@ bool ProjectStore::save_stock(const Request& r) {
     auto before_patterns = std::make_unique<PatternBank>();
     auto after = std::make_unique<Project>();
     auto after_patterns = std::make_unique<PatternBank>();
-    if (!load_project(stock_open->baseline, *before, *before_patterns).empty() || !load_project(r.bytes, *after, *after_patterns).empty()) {
+    std::array<std::vector<uint8_t>, max_plugins> states; // the plug-ins' states now (a card VST2 effect's for its insert)
+    if (!load_project(stock_open->baseline, *before, *before_patterns).empty() || !load_project(r.bytes, *after, *after_patterns, nullptr, &states).empty()) {
         publish_message("Could not save");
         return false;
     }
@@ -776,7 +871,7 @@ bool ProjectStore::save_stock(const Request& r) {
         return reader.open(path, 6 * 3600).empty() ? reader.frames() : 0u;
     };
     save_into_mpc_project(document, map, *before, *before_patterns, *after, *after_patterns, report, frames,
-                          [this](const std::string& path) { return stock_sample_name(path); }, stock_new_sequence_bpm(), wav_seconds);
+                          [this](const std::string& path) { return stock_sample_name(path); }, stock_new_sequence_bpm(), wav_seconds, &states);
     if (!fs::is_directory(data, error) && fs::create_directories(data, error)) fs::permissions(data, fs::perms(0755), error);
     error.clear();
     // Every sample the project lists, in its data folder under the name the list gives it: a WAV file put on a pad
@@ -866,10 +961,13 @@ void ProjectStore::run(Request& r) {
         }
         // Write beside it, then put it in place, so a pulled card never leaves half a project.
         fs::create_directories(fs::path(r.path).parent_path(), error);
+        // Issue 90: its samples copied in first; one that cannot be: the project names the files where they are.
+        const bool collected = r.collect.empty() || collect_samples(r);
+        const auto& bytes = collected || r.linked.empty() ? r.bytes : r.linked;
         auto temporary = r.path + ".new";
         {
             std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
-            file.write(reinterpret_cast<const char*>(r.bytes.data()), std::streamsize(r.bytes.size()));
+            file.write(reinterpret_cast<const char*>(bytes.data()), std::streamsize(bytes.size()));
             if (!file) { publish_message("Could not save"); fs::remove(temporary, error); return; }
         }
         fs::rename(temporary, r.path, error);
@@ -895,7 +993,8 @@ void ProjectStore::run(Request& r) {
             auto before_patterns = std::make_unique<PatternBank>();
             auto after = std::make_unique<Project>();
             auto after_patterns = std::make_unique<PatternBank>();
-            if (!load_project(stock_open->baseline, *before, *before_patterns).empty() || !load_project(r.bytes, *after, *after_patterns).empty())
+            std::array<std::vector<uint8_t>, max_plugins> states;
+            if (!load_project(stock_open->baseline, *before, *before_patterns).empty() || !load_project(r.bytes, *after, *after_patterns, nullptr, &states).empty())
                 return;
             xpj::Document document = stock_open->document; // the project's own text and map stay for SAVE
             MpcProjectMap map = stock_open->map;
@@ -903,7 +1002,7 @@ void ProjectStore::run(Request& r) {
             save_into_mpc_project(document, map, *before, *before_patterns, *after, *after_patterns, report, [](const std::string& path) {
                 WavReader reader;
                 return reader.open(path, 6 * 3600).empty() ? reader.frames() : 0u;
-            }, [this](const std::string& path) { return stock_sample_name(path); }, stock_new_sequence_bpm(), wav_seconds);
+            }, [this](const std::string& path) { return stock_sample_name(path); }, stock_new_sequence_bpm(), wav_seconds, &states);
             write_temp(document, {}, report.copy);
         }();
         saved.fetch_add(1, std::memory_order_release); // written or not: an exit or an update waiting on it goes on
@@ -911,6 +1010,9 @@ void ProjectStore::run(Request& r) {
     }
     case Request::Kind::ExportMpc3: case Request::Kind::ExportLive:
         start_export(r);
+        return;
+    case Request::Kind::Relink:
+        start_relink(r);
         return;
     case Request::Kind::Load: {
         auto* l = new LoadedProject {r.path, {}, read_file(r.path), false, {}, {}, card_of(root)};
@@ -940,7 +1042,8 @@ void ProjectStore::run(Request& r) {
     }
     case Request::Kind::Remove:
         fs::remove(r.path, error);
-        for (const char* tail : project_folders) fs::remove_all(folder_of(r.path, tail), error);
+        for (const char* tail : project_folders) // a samples folder only when Melodee made it (shell/project_samples.h)
+            if (std::strcmp(tail, " Samples") || samples_folder_made(folder_of(r.path, tail).string())) fs::remove_all(folder_of(r.path, tail), error);
         break;
     case Request::Kind::NewFolder: {
         auto dir = write_dir(root, folder);

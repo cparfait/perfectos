@@ -70,8 +70,9 @@ Chains, VARY's result, a new take, a capture, an undo and a clip opened on
 Song start at the next bar. While the song plays, Seq Record writes a launch
 where it starts (see [Song](song.md)).
 
-Press **SEQ** to open the sequence pages. **B1**–**B3** are **SEQUENCES**,
-**ROLL** and **MOTION**. **SEQ** opens the page last open on the selected
+Press **SEQ** to open the sequence pages. **B1**–**B3** are **SEQUENCES**
+(**PATTERNS** with Settings > SEQ > **Sequences** Off), **ROLL** and
+**MOTION**. **SEQ** opens the page last open on the selected
 track (Sequences until you open another). On one of these pages, **SEQ**
 goes to Sequences. **SHIFT** + **SEQ** opens Step Edit (see
 [The pattern editors](#the-pattern-editors)).
@@ -129,7 +130,7 @@ Push the encoder to put every track back. The pads light as the cells.
 | **PAD BANK** | Pattern bank A–H. The bank LEDs show it. |
 | **−** / **+** | Select the previous / next track. |
 | **K1** | Pattern length: Free, 1 to 16 bars one bar at a time, then 24, 32, 48, 64, 96 and 128 bars. **Free** is there for an empty pattern: the first take sets the length (see [Free length](#free-length)). **SHIFT**: the length in 16th notes, 1 to 64 (up to four bars of 4/4). The card shows a length that is not whole bars as 16ths: **7/16**. Notes past a shorter length are kept and play again when the pattern is longer. |
-| **K2** | Grid (Q): 1/4 to 1/64, with triplets. **SHIFT**: time signature. |
+| **K2** | Grid (Q): 1/4 to 1/64, with triplets. **SHIFT**: time signature: the project's, or with a tempo for each pattern the selected pattern's own (see [Tempo](#tempo)). |
 | **K3** | Swing (50–75 %). **SHIFT**: the track's speed, ×1/64 to ×4 (see [Track speed](tracks.md#track-speed)). The metronome level is on [Tempo](#tempo). |
 | **SHIFT** + **LOOP** | The track's direction: **FWD**, **REV** or **RND** in turn (see [Track direction](tracks.md#track-direction)). |
 | **SHIFT** + **B1** | **SEQUENCE**: the tempo and name of the sequence in hand. |
@@ -389,6 +390,10 @@ PLAY mode (step entry):
 - The encoder moves the caret through every bar.
 - **K1** length, **K2** velocity (Played uses your velocity), **K3** chance
   of what a pad writes.
+- After a pad writes, **K1**-**K3** set that pad's note on its step, its own
+  length, velocity and chance: a piano at 100 % and a voice at 50 % can share
+  a step. The next pad starts from the values above again. Moving the caret
+  with the encoder, **REST** or **BACKSPACE** brings those values back.
 - **ERASE** + pad erases all of that pad's events (asks first). **ERASE**
   pressed alone deletes the note at the caret.
 
@@ -430,15 +435,15 @@ In both modes:
   Press it again to untie.
 - **SHIFT** + **B3** (**INSERT**) puts an empty step at the caret and moves
   the rest later. The last step's notes fall off the end.
-- Otherwise **SHIFT** + **K1**–**K3** set the pattern length, Q and time
-  signature.
+- Otherwise **SHIFT** + **K1**–**K3** set the pattern length in sixteenths
+  (the **STEPS** card, up to 64), Q and time signature.
 - **−** / **+** change the octave (on a kit, the bank).
 - Encoder push, **SEQ** or **SHIFT** + **SEQ** go back to Sequences,
   Patterns, Roll or Motion, whichever was open last on the track.
 
 ![SHIFT held on Step Edit](../images/screens/stepeditshift.png)
 
-**A step's own sound**
+### A step's own sound
 
 On a kit or keygroup track, **B1** on Step Edit has a fourth card set,
 **SOUND**. It sets what the caret's step plays, or the held step in STEPS
@@ -567,7 +572,8 @@ is one undo step.
 
 **B3** has three pages: **MOTION**, **MOD** and **MACRO**. Press **B3** again
 to step through them. The dots under the key show which one is open. **B1**
-and **B2** stay **SEQUENCES** and **ROLL** on all three.
+and **B2** stay **SEQUENCES** (**PATTERNS** with Sequences Off) and **ROLL**
+on all three.
 
 - **MOD**: eight modulators. Each is an LFO (synced or free) or an
   envelope follower of a track or bus. It moves up to four parameters
@@ -765,6 +771,14 @@ and keep it open. Hold **TAP TEMPO** again there to close it.
 - The encoder changes the tempo by 0.1 BPM, **−** / **+** by 1 BPM.
 - Push the encoder to switch between one tempo for the project and a tempo
   for each pattern.
+- With a tempo for each pattern, each pattern can also have its own time
+  signature: **SHIFT** + **K2** on Patterns sets it for the selected pattern
+  number on every track (the card reads **P3 TIME SIG**). The pattern
+  launched last sets the metronome's beats and bars. A pattern you never set
+  plays in the project's time signature, and the Song counts its bars in the
+  project's.
+
+![SHIFT on Patterns: P2 STEPS and P2's own TIME SIG](../images/screens/patternssteps.png)
 
 Each tempo change is one undo step: a turn of **K1** or the encoder, or a
 press of **B1**, **B3**, **−** / **+** or **TAP TEMPO**.

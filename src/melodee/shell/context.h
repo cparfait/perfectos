@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #pragma once
+#include "melodee/shell/project_samples.h"
 #include "melodee/engine/command.h"
 #include "melodee/model/sound_file.h"
 #include "melodee/engine/effect_info.h"
@@ -22,6 +23,7 @@
 #include "melodee/shell/undo_scope.h"
 #include "melodee/shell/ui_state.h"
 #include "melodee/shell/usage_log.h"
+#include "melodee/shell/usb_host.h"
 #include <array>
 #include <atomic>
 #include <bitset>
@@ -150,6 +152,7 @@ public:
     void flex_pad(unsigned pad);                            // Flex Beat: pad 1 Empty, 2-16 its effects
     void set_flex(unsigned what, int value);                // as Command::FlexBeat's index: 1 mode, 2 mix, 3 quantize
     void change_setting(unsigned row, int way);             // one step along a Settings row, kept on the card
+    void apply_usb_port();                                  // the USB HOST row changed: ask the service thread to switch (shell/usb_host.h)
     void set_look(unsigned row, unsigned value);            // Settings' Palette or Font row to one value, kept on the card
     void set_setting(unsigned row, unsigned value);         // K1 on a Settings row: its value as a list (a row that reopens the audio
                                                             // device or the camera waits for the knob to rest, record_tick)
@@ -215,6 +218,7 @@ public:
     void normalize();         // Shift + B2 on Trim: the region's loudest point to 0 dB, one undo
     void keep_chop();         // Chop's slices as its sample's chop, written into the WAV when changed: before its region changes or a save
     void write_chops();       // every chop changed since, into its sample's WAV file (shell/mpc_wav_slices.h), off this thread
+    std::vector<std::pair<unsigned, SampleChop>> chops_due; // the slots and chops write_chops() last sent (issue 90: into the project's copies too)
     std::string chop_file(const std::string& path) const; // the file a sample's chop goes into ("": none yet)
     unsigned free_unused_samples(); // roadmap P3, as the project is saved: slots nothing uses any more freed; how many
     bool restore_chop();      // the sample's chop (its WAV's slices, or changed here), whatever the pad's region; false: none
@@ -437,6 +441,12 @@ public:
     void push_plugin_preset();                // PRESETS' Push: into the folder under the cursor, or load the preset
     void back_plugin_presets();               // PRESETS' B1: out of the folder in view, else back where it came from
     void plugins_tick(uint32_t now);
+    // Purist's Knob FX on a card VST2 effect (phase 9; knob_fx.cpp): the card's list read once, the plug-in's values
+    // read into Project::stock_knob once it opens, each knob's value text.
+    void stock_vst_tick();
+    // The insert's plug-in entry set to its VST2 effect's library (`fresh`: opened again at its defaults even if it was).
+    void stock_vst_plugin(bool fresh);
+    uint32_t stock_vst_synced = 0; // the plug-in's generation whose values were read
     int plugin_in_focus() const; // the entry the page in view shows, -1 none
     bool plugin_screen_input(ScreenKey key, int value); // an input handed to the plug-in screen in view (shell/screen_view.h); false: none
     bool plugin_screen_key(ScreenKey key); // MUTE or ERASE tapped: to the plug-in's own page when it takes the key; false: Melodee's job
@@ -653,6 +663,7 @@ public:
     // loaded onto one starts from them, as in the stock app. Null: Melodee's new pad (PadSound {}).
     std::shared_ptr<const StockEmptyPads> stock_empty;
     PadSound empty_pad(unsigned track, unsigned pad) const;
+    std::string load_asked;    // stock_projects: the project the "Load project" question opens (UiState::Ask::LoadProject)
     bool save_internal = true; // stock_projects: the Save sheet's last place, Internal after a start, as the stock app's
     bool save_sample_internal = true; // stock_record: Save Sample's last place, Internal after a start
     bool mixdown_internal = true;     // stock_song: the song's mixdown's last place, Internal after a start
@@ -733,6 +744,9 @@ public:
     std::bitset<sample_slots> loading_instruments; // the project's sample slots that hold an instrument, a bit each (switch_to)
     uint32_t loading_moved = 0;       // when something last came in (ms)
     unsigned samples_to_load = sample_slots; // next sample slot to (re)load after a switch
+    // Issue 90: the files found on the card for samples the project opened without, named in their place and read;
+    // marked to save, so the next save copies them in. `asked`: how many were looked for.
+    void relink_samples(const std::vector<RelinkedSample>& found, unsigned asked);
     std::vector<uint16_t> slots_waiting;     // slots sample_slot() named while the library's queue was full: asked for again each pass
     // Roadmap P4 (docs/MIDI_TRACKS.md M4-M5): SysEx files read for MIDI tracks, waiting for MidiIo to send them; the
     // input each MIDI track was last told it plays, and when (sent again a second on, a track reload forgets it).
@@ -947,6 +961,7 @@ public:
     void send_click();
     void send_repeat_velocity();
     void send_mute_kind(); // Settings > SEQ > Mute (issue 27): Audio or Notes, to the audio thread
+    void send_slice_fade(); // issue 82: Settings' Slice fade to the samplers
     // Capture (Shift + Seq Record; round 2, capture C; roadmap P5): the last bars every track played (the phrase, or as
     // many bars as Settings keeps), each track's into its next empty pattern, which then plays; one undo. Nothing
     // played, or no pattern empty: a notice, and nothing changes.
@@ -1000,7 +1015,24 @@ public:
     void midi_panic();
     unsigned midi_panics = 0;
 
+    // Settings' SYSTEM page, USB HOST row (shell/usb_host.h): "OK on|off|otg" or "ERR ..." for `melodee-usb-host status`.
+    std::string usb_host_status();
+    // The port's own switch: any thread asks with want(), the service thread carries it out with service().
+    UsbHost& usb_port() { return usb_host; }
+    // MIDI thread, under the shell's lock: how the last switch went; the row shows the role the port has now.
+    void usb_host_answer(UsbHost::Answer answer);
+    // The USB DEVICE page: the USB audio devices' names (MelodeeApp hands them over on the MIDI thread), the one in
+    // hand by index (its cards: Settings::use_usb_device), and which one the service thread opens (any thread).
+    void usb_cards(const std::vector<std::string>& names);
+    void set_usb_card(unsigned at);
+    const std::vector<std::string>& usb_card_list() const { return usb_card_names; }
+    unsigned usb_card_in_use() const { return usb_card_wanted.load(std::memory_order_relaxed); }
+    // Returns the product names for connected non-host, non-hub devices
+    std::vector<std::string> usb_connected_devices() { return usb_host.connected_devices(); }
 private:
+    UsbHost usb_host;
+    std::vector<std::string> usb_card_names;
+    std::atomic<uint8_t> usb_card_wanted {0};
     void double_notes();
     void scale_notes(bool slower);
     unsigned held_pads() const { unsigned n = 0; for (auto& pad : pad_keys) n += pad[0] >= 0; return n; }

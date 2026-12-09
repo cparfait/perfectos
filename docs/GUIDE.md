@@ -6,7 +6,7 @@ New to the MPC? Start with the quickstart and the one-page
 [cheat sheet](cheat-sheet.md); this guide is the full reference.
 For the complete control reference, see [MELODEE.md](MELODEE.md).
 
-Perfect'OS is a fork of Melodee 0.12 by Kerem Kilic (Ellic Studio), under
+Perfect'OS is a fork of Melodee 0.13.2 by Kerem Kilic (Ellic Studio), under
 the AGPL-3.0. Everything Melodee does, Perfect'OS does too.
 
 ## What Perfect'OS adds

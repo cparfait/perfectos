@@ -3,6 +3,7 @@
 #pragma once
 #include "melodee/model/sound_file.h"
 #include "melodee/shell/mpc_project_save.h"
+#include "melodee/shell/project_samples.h"
 #include "melodee/shell/xpj_document.h"
 #include "melodee/shell/xpj_upgrade.h"
 #include "surface/midi.h"
@@ -86,6 +87,11 @@ public:
     void list(const std::string& folder);   // relative to the root; "" is the root
     // `from`: the file it was saved as before (Save As, freeze plan F2d): its Prints folder copied beside the new one.
     void save(const std::string& path, std::vector<uint8_t> bytes, const std::string& from = "");
+    // Issue 90: a save that copies the samples in `collect` into the project's own folder (shell/project_samples.h)
+    // first, `bytes` naming the copies. A copy that cannot be made: `linked` (the project naming the files where they
+    // are) is written instead. `chops`: slices to write into a copy once made (Chop's, written this save).
+    void save_collected(const std::string& path, std::vector<uint8_t> bytes, std::vector<uint8_t> linked, std::vector<CollectedSample> collect,
+                        std::vector<std::pair<std::string, SampleChop>> chops, const std::string& from = "");
     void load(const std::string& path);
     void new_stock(); // stock_projects: the MPC's blank project, unsaved (shell/app_profile.h)
     // stock_projects: the open project as it is now (save_project's bytes) into the stock app's temp project
@@ -113,6 +119,16 @@ public:
     void export_mpc3(const std::string& path, std::vector<uint8_t> bytes, const std::string& name);
     void export_live(const std::string& path, std::vector<uint8_t> bytes, const std::string& name);
     std::unique_ptr<std::string> take_note(); // MIDI thread: an export's outcome, if one is waiting
+    // Issue 90: the sample files `missing` of the project `project` opened looked for on the card by name, on a thread
+    // of its own (shell/project_samples.h find_moved_samples); a newer ask ends one still looking. What it found
+    // comes back through take_relinked().
+    struct Relinked {
+        std::string project;
+        std::vector<RelinkedSample> found;
+        unsigned missing = 0; // asked for in all
+    };
+    void relink(const std::string& project, std::vector<std::string> missing);
+    std::unique_ptr<Relinked> take_relinked(); // MIDI thread
     bool exporting() const { return export_busy.load(std::memory_order_acquire); }
     // A project path in the folder in view for a typed name: the name itself,
     // or with " 2", " 3"... when a project has it already.
@@ -125,6 +141,9 @@ public:
     // with them taken out of it, as the stock app does (core drop_mpc_samples); ABORT leaves the project open as it is.
     void settle_missing(bool resolve);
     std::unique_ptr<LoadedProject> take_loaded(); // a loaded project, if one is waiting
+    // Any thread: the project opened at start not handed over by take_loaded() yet (false too once the store found
+    // none to open). An app without the boot animation draws no page meanwhile (shell/ui_state.h starting).
+    bool start_waits() const { return start_waiting.load(std::memory_order_acquire); }
     // A free name in the folder in view: "Project 3", or "<base> copy".
     std::string free_path(const std::string& base) const;
 
@@ -162,12 +181,21 @@ public:
 
 private:
     struct Request {
-        enum class Kind : uint8_t { List, Save, Load, Duplicate, Remove, NewFolder, OpenAtStart, Opened, Settings, Rename, SaveSound, Move, ExportMpc3, Usage, ExportLive, NewStock, SaveTemp, Settle } kind;
+        enum class Kind : uint8_t { List, Save, Load, Duplicate, Remove, NewFolder, OpenAtStart, Opened, Settings, Rename, SaveSound, Move, ExportMpc3, Usage, ExportLive, NewStock, SaveTemp, Settle, Relink } kind;
         std::string path;
         std::vector<uint8_t> bytes;
         std::string from = {}; // Save: the project's file before (Save As), whose prints come along; ExportMpc3, ExportLive: its file
         uint32_t serial = 0;   // SaveTemp: the opening the bytes were made from; Settle: 1 RESOLVE, 0 ABORT
+        // Save (issue 90): the samples copied in first, the project naming the files where they are if they cannot
+        // be, and slices for the copies (ProjectStore::save_collected).
+        std::vector<CollectedSample> collect = {};
+        std::vector<uint8_t> linked = {};
+        std::vector<std::pair<std::string, SampleChop>> chops = {};
+        std::vector<std::string> missing = {}; // Relink: the files looked for
     };
+    // Issue 90: the copies a save's project names made in its folder, the files no slot names taken out; false (and
+    // nothing taken out) when a copy could not be made.
+    bool collect_samples(const Request& r);
     void push(Request* request);
     void run(Request& request);
     void scan();
@@ -200,6 +228,11 @@ private:
     MidiQueue<4, std::string*> notes;           // the export thread produces
     std::thread exporter;                       // service thread starts and joins it
     std::atomic<bool> export_busy {false};
+    std::thread relinker;                       // service thread starts and joins it (issue 90)
+    std::atomic<bool> relink_stop {false};
+    std::mutex relink_lock;
+    std::unique_ptr<Relinked> relinked;         // the relinker's answer, under relink_lock
+    void start_relink(Request& request);        // service thread
     void start_export(Request& request);        // service thread
     std::string root, folder, start, settings;  // service thread
     std::string own;                            // service thread: own_root()
@@ -208,6 +241,7 @@ private:
     void write_settings(std::error_code& error);
     void scan_sounds();
     bool started = false;
+    std::atomic<bool> start_waiting {true};
     unsigned ticks = 0;
     // Service thread: what scan() read out of each project file, by its path, kept while the file's time and size
     // stand, so a scan does not parse every project of the folder again.

@@ -20,6 +20,7 @@
 #include "melodee/model/slice_hits.h"
 #include "melodee/shell/autosave.h"
 #include "melodee/shell/card_paths.h"
+#include "melodee/shell/project_samples.h"
 #include "melodee/shell/sampler_map.h"
 #include "melodee/shell/ask.h"
 #include "melodee/shell/bindings.h"
@@ -159,8 +160,8 @@ bool Shell::light_show_pass(SurfaceLights& lights, uint32_t now) {
     ShowClock clock;
     clock.now = now;
     clock.playing = host.playing();
-    clock.bar_beats = std::max(1u, unsigned(project_->time_signature().beats));
-    if (clock.playing) clock.beats = double(host.ticks()) / std::max(1u, project_->beat_ticks());
+    clock.bar_beats = std::max(1u, unsigned(project_->time_signature(ui_.lead_pattern).beats));
+    if (clock.playing) clock.beats = double(host.ticks()) / std::max(1u, project_->beat_ticks(ui_.lead_pattern));
     else clock.beats = double(now) * tempo_now.load(std::memory_order_relaxed) / 600000.0; // tenths of a BPM
     clock.meters = meter_reads.at(now, false, [&](unsigned side) { return host.out_level(side); });
     clock.level = {host.out_level(0), host.out_level(1)};
@@ -269,6 +270,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
             } else if (loaded->error.empty() && load_project(loaded->bytes, *project, *bank, &version, &plugin_states, &prints).empty()) {
                 for (auto& t : project->tracks) upgrade_params(t.engine, version, t.params); // older files: pad expression at its defaults
                 samples_on_card_now(*project, loaded->card); // saved on another card: its files at the same place on this one
+                if (!loaded->imported) samples_in_project_now(*project, loaded->path); // issue 90: from its own folder, moved with it
                 if (!context_.kit_from.empty() && context_.kit_from == loaded->path) // Load Kit: only its kit, onto the selected track
                     context_.load_kit(*project, std::filesystem::path(loaded->path).stem().string());
                 else if (loaded->imported) { // not saved yet: the .xpj stays as it is (its takes wait beside the projects)
@@ -287,11 +289,16 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
                     read_jams(loaded->bytes, context_.jams); // jam capture: its jams (a JAMS section)
                     context_.publish_jams();
                     if (loaded->stock && !loaded->note.empty()) context_.notice(loaded->note); // an MPC project's missing samples
+                    if (!loaded->stock) // issue 90: samples moved before it kept copies, looked for on the card
+                        if (auto missing = missing_samples(context_.project); !missing.empty()) store_->relink(loaded->path, std::move(missing));
                 }
             } else if (!loaded->note.empty()) context_.notice(loaded->note);
             if (context_.kit_from == loaded->path && loaded->missing.empty()) context_.kit_from.clear(); // asked: kept for RESOLVE
         }
         if (auto note = store_->take_note()) context_.notice(*note); // an MPC 3 or Live Set export's outcome
+        if (auto relinked = store_->take_relinked(); relinked && relinked->project == context_.project_path) context_.relink_samples(relinked->found, relinked->missing);
+        if (!start_seen) start_seen = now ? now : 1;
+        if (ui_.starting && (!store_->start_waits() || now - start_seen >= start_most_ms)) ui_.starting = false;
         if (leave_after_save >= 0 && int(store_->saves()) >= leave_after_save && !(library_ && library_->loops_busy())) { // loop files too
             if (!off_after_save) leave.store(true);
             else if (!ui_.exit_saved) { ui_.exit_saved = true; off_saved_at = now; } // the sheet says it is saved, then off
@@ -321,7 +328,10 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         ProjectStore::View v;
         store_->view(v);
         context_.user_sounds = std::move(v.sounds);
-        if (!v.moved_from.empty() && v.moved_from == context_.project_path) context_.project_path = v.moved_to; // the open project followed its file
+        if (!v.moved_from.empty() && v.moved_from == context_.project_path) { // the open project followed its file
+            context_.project_path = v.moved_to;
+            samples_follow_project(context_.project, v.moved_from, v.moved_to); // issue 90: and its samples folder
+        }
     }
     ui_.user_sound_count = uint16_t(context_.user_sound_count(project_->tracks[ui_.track].engine));
     // Melodee's settings, once the card's file has been read.
@@ -330,7 +340,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         ProjectStore::View v;
         store_->view(v);
         if (v.settings_read) {
-            ui_.settings.read(v.settings); settings_loaded = true; context_.send_click(); context_.send_repeat_velocity(); context_.send_mute_kind();
+            ui_.settings.read(v.settings); settings_loaded = true; context_.send_click(); context_.send_repeat_velocity(); context_.send_mute_kind(); context_.send_slice_fade();
             if (ui_.settings.usage_log) context_.usage.start(now, (long long)std::time(nullptr), melodee_version(), ui_.settings.full_features);
             if (!ui_.settings.welcomed) { // Perfect'OS's first start: LEARN, on its first course, Bienvenue
                 ui_.settings.welcomed = true;
@@ -470,7 +480,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
             }
             sheet_now.store(ui_.sheet_open ? 1 : 0, std::memory_order_relaxed);
         }
-        auto sig = project_->time_signature();
+        auto sig = project_->time_signature(t.pattern);
         signature_now.store(sig.beats * 100u + sig.unit, std::memory_order_relaxed);
         pad_sample.store(pad.sample, std::memory_order_relaxed);
         { // phase 4: the last pad's Sample Mode switches, gain, link and filter; 16 Levels' type
@@ -719,7 +729,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
     if (ui.rec_armed || (ui.recording && host.count_in())) set(B::SeqRecord, (now / 250) % 2 ? L::Bright : L::Dim);
     else on(B::SeqRecord, ui.recording);
     // Tap Tempo flashes on the beat while playing.
-    unsigned beat = project.beat_ticks();
+    unsigned beat = project.beat_ticks(ui.lead_pattern); // the beats in play (issue 93)
     on(B::TapTempo, ui.settings.tap_light && playing && ticks % beat < beat / 3); // Settings > LIGHTS > Tap Tempo light
     on(B::Mute, ui.mute_mode());           // bright while mute mode is on, latched or held
     on(B::PadBank, tracks_on_pads(ui) || ui.page == PageId::Mixer); // held, a track copy under way, or the mixer: the pads pick tracks

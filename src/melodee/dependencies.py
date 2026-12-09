@@ -52,8 +52,8 @@ def fetch(url, path, digest, what):
     path.write_bytes(data)
 
 
-CLAP_TAG = "1.2.9"
-CLAP_REVISION = "cd94482ba5941ae410809b6fbaed3bc851044270"  # free-audio/clap 1.2.9
+CLAP_TAG = "1.2.11"
+CLAP_REVISION = "e0657772aac32bb40ab383d9bc2e342ee77aab6a"  # free-audio/clap 1.2.11
 
 
 def prepare_clap(root):

@@ -229,6 +229,8 @@ in the source for where HS Effects comes from.
 Some plug-ins draw their own page on the MPC Sample. Perfect'OS keeps **B1**–**B3**
 and draws nothing over the plug-in's knobs: the plug-in shows where a pot sits
 until it reaches its value. **K1**–**K3** turn the three parameters it names.
+With Knob FX on, **K1**–**K3** stay the plug-in's on its full page and are
+Knob FX's again once you leave it.
 
 - **On a plug-in track**: on Stage, **B1** goes **PANEL** (its page),
   **PRESETS**, **EDIT** (Perfect'OS's pages of its parameters). **PANEL** comes
@@ -238,7 +240,9 @@ until it reaches its value. **K1**–**K3** turn the three parameters it names.
   its own (an effect chain inside the plug-in) can take **MUTE** and
   **ERASE** taps too: **MUTE** switches the lit item off or on, **ERASE**
   removes it, and **ERASE** lights while it can. Held with pads, **MUTE**
-  still mutes tracks.
+  still mutes tracks. A plug-in can also light the pads itself, for example
+to show which pads hold a sample; Perfect'OS's own pad jobs (**MUTE** held,
+  Pad FX, the **SHIFT** pads) still light as usual.
 
 ![PANEL: a plug-in's own page](../images/screens/stagepluginpanel.png)
 
