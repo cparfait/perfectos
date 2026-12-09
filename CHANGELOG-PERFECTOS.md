@@ -10,7 +10,7 @@ The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
 and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12` today.
 
-## Unreleased
+## 0.4.2 (2026-12-09)
 
 - **Melodee 0.13.2**: the whole of Melodee's 0.13 line, merged. In use, the
   changes you will notice are:
