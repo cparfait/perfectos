@@ -197,8 +197,8 @@ the card at every boot.
 ### Publish a release
 
 ```sh
-./release.sh v0.4.2        # build, sign, dist/PerfectOS-MPC-Sample-v0.4.2.zip
-git tag -a v0.4.2 -m "Perfect'OS 0.4.2"
+./release.sh v0.4.3        # build, sign, dist/PerfectOS-MPC-Sample-v0.4.3.zip
+git tag -a v0.4.3 -m "Perfect'OS 0.4.3"
 ```
 
 Add the version's notes to [CHANGELOG-PERFECTOS.md](CHANGELOG-PERFECTOS.md)

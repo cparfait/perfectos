@@ -8,7 +8,7 @@ Perfect'OS's (NOTICE, section 7(c)).
 Each version is signed and shipped as `PerfectOS-MPC-Sample-<version>.zip`.
 The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
-and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12` today.
+and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`.
 
 ## 0.4.2 (2026-12-09)
 

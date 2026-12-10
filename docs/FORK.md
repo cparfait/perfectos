@@ -14,8 +14,9 @@ dépôt, comment le mettre à l'abri, comment cloner, et comment suivre Melodee.
   (dont la fusion de Melodee 0.13.2), ceux de `core/perfectos` et le commit
   JUCE 9.0.7 de `base/perfectos` n'existent que sur ce disque.
 - `sdk/sample-plugin-sdk` est à `origin/main`, sans commit du fork.
-- Les releases `v0.4.1` → `v0.4.1.12` sont dans `dist/` et sont **taguées**
-  localement (à pousser avec le reste).
+- Les releases `v0.4.1` → `v0.4.1.12` sont dans `dist/` et sont **taguées** ;
+  `v0.4.2` (Melodee 0.13.2) est taguée aussi, son zip reste à produire avec
+  `./release.sh v0.4.2`. Tous ces tags sont locaux (à pousser avec le reste).
 
 ## 1. Mettre le fork sur un dépôt distant (une fois)
 
@@ -105,7 +106,7 @@ changement utile à Melodee se propose aussi à l'amont.
 ```sh
 # 1. notes : ajouter la version en tête de CHANGELOG-PERFECTOS.md (le fichier part dans le zip)
 # 2. build + signature
-./release.sh v0.4.2
+./release.sh v0.4.3
 # 3. tag : git describe le reprend sur la page SYSTEM
 git tag -a v0.4.2 -m "Perfect'OS 0.4.2"
 # 4. sauvegarde + push
