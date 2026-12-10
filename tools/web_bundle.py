@@ -549,9 +549,9 @@ def main():
     out_path = Path(sys.argv[1])
     files, images = {}, set()
 
-    files["/files"] = shell(L["files"] + " · Perfect'OS", "files", (STATIC / "files.html").read_text())
-    files["/app.css"] = (STATIC / "app.css").read_text()
-    files["/app.js"] = (STATIC / "app.js").read_text()
+    files["/files"] = shell(L["files"] + " · Perfect'OS", "files", (STATIC / "files.html").read_text(encoding="utf-8"))
+    files["/app.css"] = (STATIC / "app.css").read_text(encoding="utf-8")
+    files["/app.js"] = (STATIC / "app.js").read_text(encoding="utf-8")
     files["/beattrain.js"] = (STATIC / "beattrain.js").read_text(encoding="utf-8")
     # Perfect'OS: Beat-Train, the MPC's pads as drums (beattrain.html); its words follow <html lang>, a page each language
     files["/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
@@ -569,7 +569,7 @@ def main():
     # The device page, with the docs' contents on its Learn cards.
     steps = "".join("<li>%s</li>" % re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", t)) for lvl, t, a in qs.headings if lvl == 2 and re.match(r"\d+\.", t))
     names = "".join("<li>%s</li>" % html.escape(t) for _, t, _ in parts)
-    files["/"] = shell("Perfect'OS", "device", (STATIC / "device.html").read_text()
+    files["/"] = shell("Perfect'OS", "device", (STATIC / "device.html").read_text(encoding="utf-8")
                        .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                        .replace("{{chapter_count}}", str(len(parts))))
 
@@ -580,10 +580,10 @@ def main():
         qs_en, parts_en = build_docs(english, images)
         steps = "".join("<li>%s</li>" % re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", t)) for lvl, t, a in qs_en.headings if lvl == 2 and re.match(r"\d+\.", t))
         names = "".join("<li>%s</li>" % html.escape(t) for _, t, _ in parts_en)
-        english["/"] = shell("Perfect'OS", "device", to_english((STATIC / "device.html").read_text())
+        english["/"] = shell("Perfect'OS", "device", to_english((STATIC / "device.html").read_text(encoding="utf-8"))
                              .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                              .replace("{{chapter_count}}", str(len(parts_en))))
-        english["/files"] = shell("Files · Perfect'OS", "files", to_english((STATIC / "files.html").read_text()))
+        english["/files"] = shell("Files · Perfect'OS", "files", to_english((STATIC / "files.html").read_text(encoding="utf-8")))
         english["/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
         english["/songkit"] = shell("Song → Kit · Perfect'OS", "songkit", (STATIC / "songkit.html").read_text(encoding="utf-8"))
         for path, page in english.items():
@@ -595,10 +595,10 @@ def main():
         # German, Italian, Spanish: the device and files pages in their words, the manual the English one.
         for language in ("de", "it", "es"):
             LANG = language
-            files["/" + language] = shell("Perfect'OS", "device", from_english(to_english((STATIC / "device.html").read_text())
+            files["/" + language] = shell("Perfect'OS", "device", from_english(to_english((STATIC / "device.html").read_text(encoding="utf-8"))
                                           .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                                           .replace("{{chapter_count}}", str(len(parts_en))), language))
-            files["/" + language + "/files"] = shell("Perfect'OS", "files", from_english(to_english((STATIC / "files.html").read_text()), language))
+            files["/" + language + "/files"] = shell("Perfect'OS", "files", from_english(to_english((STATIC / "files.html").read_text(encoding="utf-8")), language))
             files["/" + language + "/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
             files["/" + language + "/songkit"] = shell(SONGKIT_TAB[language] + " · Perfect'OS", "songkit", (STATIC / "songkit.html").read_text(encoding="utf-8"))
 
