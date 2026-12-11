@@ -8,7 +8,53 @@ Perfect'OS's (NOTICE, section 7(c)).
 Each version is signed and shipped as `PerfectOS-MPC-Sample-<version>.zip`.
 The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
-and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`.
+and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`.
+
+## 0.4.3 (2026-12-11)
+
+- **Melodee 0.14.2**: Melodee's 0.14 line, merged. In use, the changes you
+  will notice are:
+  - **Messages are a symbol and up to three words**, on one line, and a job
+    that runs (a print, Stems, a kit loading) shows as a grey pill in the
+    header until it ends.
+  - **Erases that undo brings back no longer ask**: a cleared pattern or
+    track, erased notes, a removed effect, a replaced plug-in. **SHIFT** +
+    **−** brings them back. Perfect'OS still asks before a loss undo can't
+    bring back (a file deleted, unsaved changes, Looper audio, settings).
+  - **The browser**: **PREVIEW** on **B2**, the card or the factory sounds
+    on **B3**; in the trim view **K1** is **START** and **K2** **END**.
+  - **Record is the input page**: **SHIFT** + **SAMPLE** opens it, the inputs
+    drawn as sockets; **B2** is **INPUT FX**.
+  - **Chop's TO PADS in one press** (hold **B3** for its sheet); **Save
+    Sample** names itself; **LOAD KIT** on an empty kit loads it whole.
+  - **A kit's FX on Stage** (**B3**: MIX, SENDS, FX, FILTER, FILT ENV); the
+    kit filter is **SHIFT** on **FILTER**.
+  - **Time Correct**: **K1** strength, **K2** grid; one swing per pattern,
+    heard at any strength.
+  - **Patterns are named A1 to H16** everywhere; with **SEQ** held each pad
+    launches its pattern, and a held pad makes a chain.
+  - **Roll**: hold pads then **SHIFT** to select their notes, **SHIFT** +
+    **K1** (**NUDGE**) moves every marked note, a double **SHIFT** tap is
+    **SELECT**.
+  - **Autosave** is on the Project page (**SHIFT** + **B2**), and **B1**
+    saves at once; File sharing and Reset are on Settings > **SYSTEM**.
+  - **Audio tracks**: an empty pattern grows as you record; the Looper's
+    **COMMIT** puts a loop into an audio track.
+  - Melodee 0.14's fixes, among them a cleared track losing its mute, Stems
+    missing buses fed by pads, and a removed plug-in effect coming back in
+    the saved project.
+- **The courses follow the new controls**, in the five languages: the
+  browser's keys, Time Correct's knobs, Record as the input page, TO PADS in
+  one press, the chain's **+** reached with **Plus**, and a pattern copied
+  with **SEQ** + **SHIFT** + **ERASE**. These steps have their new voice in
+  every language.
+- **Perfect'OS's own messages** (Beat-Train, Song to Kit, the demo, a kit's
+  tempo, Auto Sample to pads) take the new short form, and three of
+  Melodee's own that ran to four words are shortened (*No room*, *SELECT:
+  Push marks*, a full Roll mark's *(max)*).
+- **Both guides up to date**: the English guide is Melodee's 0.14.2 one with
+  Perfect'OS's names, the French guide and its first steps follow it, and
+  the screenshots are drawn again by this build.
 
 ## 0.4.2 (2026-12-09)
 
