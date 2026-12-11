@@ -68,8 +68,8 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Dreh den Drehregler, um durch die Liste zu blättern. Wenn deine Karte leer ist, drück B2, um zu den Werks-Sounds zu wechseln. Wenn du auf einem Percussion-Ordner bist, drück den Drehregler, um ihn zu öffnen.",
-          "plus": "B1 geht einen Ordner nach oben. B3 spielt jede Datei, wenn du darüber gehst."
+          "voix": "Dreh den Drehregler, um durch die Liste zu blättern. Wenn deine Karte leer ist, drück B3, um zu den Werks-Sounds zu wechseln. Wenn du auf einem Percussion-Ordner bist, drück den Drehregler, um ihn zu öffnen.",
+          "plus": "B1 geht einen Ordner nach oben. B2 spielt jede Datei, wenn du darüber gehst."
         },
         {
           "geste": "SHIFT + PAD",
@@ -170,7 +170,7 @@
             1,
             2
           ],
-          "voix": "Kopieren wir das Drum-Pattern für den Refrain. Halte Seq, halte Pad 1 und drück Pad 2. Lass alles los. Dann halte Seq und drück Pad 2: die Kopie beginnt zu spielen. Dann drück den Drehregler.",
+          "voix": "Wir kopieren das Drum-Pattern für den Refrain. Halte Seq, drück Shift plus Erase, dann Pad 1 und Pad 2. Lass alles los. Dann halte Seq und drück Pad 2: die Kopie ist gestartet. Drück danach den Drehregler.",
           "plus": "Mit gehaltenem Seq enthält ein schwach leuchtendes Pad Noten, und ein hell leuchtendes Pad ist das Pattern, das spielt. Patterns werden von den Sequenzen geteilt: an einer Kopie zu arbeiten schützt die Strophe."
         },
         {

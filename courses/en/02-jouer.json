@@ -115,12 +115,12 @@
           ]
         },
         {
-          "geste": "B2 THEN B3",
+          "geste": "B3 THEN B2",
           "controle": {
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Press B2, the middle button above the screen, until you see Internal, the MPC's factory sounds. Then press B3, Preview: each file will play when you land on it. Then push the encoder to go on."
+          "voix": "Press B3, the right button above the screen, until you see Internal, the MPC's factory sounds. Then press B2, Preview: each file will play when you land on it. Then push the encoder to go on."
         },
         {
           "geste": "OPEN A FOLDER",

@@ -35,7 +35,7 @@
             "page": "Samples"
           },
           "voix": "Premi Sample Select. Si apre il browser dei file, e l'intestazione mostra il pad che riceverà il file.",
-          "plus": "B2 passa dalla scheda SD ai suoni di fabbrica dell'MPC. B3 attiva l'anteprima: ogni file suona quando ci arrivi sopra.",
+          "plus": "B3 passa dalla scheda SD ai suoni di fabbrica dell'MPC. B2 attiva l'anteprima: ogni file suona quando ci arrivi sopra.",
           "termes": [
             "sample"
           ]
@@ -192,7 +192,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Premi B3 finché l'intestazione indica il tuo pad, per esempio PAD B01. È la catena propria del pad, con quattro slot. Poi gira la manopola fino al più e premila.",
+          "voix": "Premi B3 finché l'intestazione indica il tuo pad, per esempio PAD B01. È la catena propria del pad, con quattro slot. Poi vai sul più con il tasto più, e premi la manopola.",
           "plus": "B3 passa da una catena all'altra: la traccia, un bus, il master, poi l'ultimo pad che hai colpito."
         },
         {

@@ -41,7 +41,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "B3, Preview, spielt jede Datei, sobald du auf ihr landest. B2 wechselt zwischen deiner Karte und den Werks-Sounds. Dreh den Drehregler zum Blättern, und B1 geht einen Ordner nach oben. Drück den Drehregler, um weiterzumachen.",
+          "voix": "B2, Preview, spielt jede Datei, sobald du auf ihr landest. B3 wechselt zwischen deiner Karte und den Werks-Sounds. Dreh den Drehregler zum Blättern, und B1 geht einen Ordner nach oben. Drück den Drehregler, um weiterzumachen.",
           "plus": "Der Fader stellt die Lautstärke der Vorschau ein. Deine eigenen Dateien legst du am besten auf der Karte in PerfectOS, Samples ab."
         },
         {
@@ -123,12 +123,12 @@
           ]
         },
         {
-          "geste": "PRESS B2",
+          "geste": "PUSH TO GO ON",
           "controle": {
-            "type": "Button",
-            "id": "TopMiddle"
+            "type": "Etat",
+            "quoi": "explication"
           },
-          "voix": "Drück B2, Input, die mittlere Taste über dem Display. Die Seite Input Config öffnet sich: sie wählt, woher der Sound kommt."
+          "voix": "Die Seite Record zeigt auch die Eingänge. Vor einer Aufnahme zeichnet sie sie als Buchsen, und die, die du hörst, leuchtet. B2, Input FX, würde den Eingang durch Knob FX schicken: lass das vorerst. Drück den Drehregler, um weiterzumachen."
         },
         {
           "geste": "TURN K1",
@@ -140,12 +140,12 @@
           "plus": "Shift plus K3 stellt die Verstärkung ein. B1, Monitor, legt fest, wie du den Eingang hörst: Off, Auto oder On."
         },
         {
-          "geste": "SHIFT + PUSH",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Halte Shift und drück den Drehregler, um eine Seite zurückzugehen, zu Record."
+          "voix": "K3 stellt die Schwelle ein: die Aufnahme wartet, bis der Sound diesen Pegel überschreitet. Halte Shift und dreh K3, um die Verstärkung des Eingangs einzustellen, wenn der Sound zu leise ist. Drück den Drehregler, um weiterzumachen."
         },
         {
           "geste": "TURN K2",
@@ -162,7 +162,7 @@
             "id": 13
           },
           "voix": "Schlag auf Pad 14, um die Aufnahme auf diesem Pad zu starten, dann mach deinen Sound: klatsch in die Hände, klopf auf einen Tisch oder sag tschack. Die Aufnahme beginnt, wenn der Sound über die Schwelle geht.",
-          "plus": "Nichts startet? Senk K3 auf Record, oder erhöh die Verstärkung auf Input Config. Das Mikrofon und die hinteren Eingänge können nicht gleichzeitig benutzt werden."
+          "plus": "Nichts startet? Senk K3 auf Record, oder erhöh die Verstärkung mit Shift plus K3. Das Mikrofon und die hinteren Eingänge können nicht gleichzeitig benutzt werden."
         },
         {
           "geste": "PRESS STOP",
@@ -248,15 +248,15 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Drück B3, To Pads, die rechte Taste über dem Display. Ein Fenster zeigt die Anzahl der Slices und das erste leere Pad, auf das sie kommen."
+          "voix": "Drück B3, To Pads, die rechte Taste über dem Display. Die Slices kommen sofort auf die leeren Pads, und die Seite Stage öffnet sich. Oben steht, wohin sie gegangen sind und wie viele es sind."
         },
         {
-          "geste": "CHOOSE POLY",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Dreh den Drehregler auf Poly, damit sich die Slices überlappen können, dann drück den Drehregler. Die Slices landen auf den leeren Pads, und die Seite Stage öffnet sich.",
+          "voix": "Am Anfang sind die Slices auf Poly: sie können sich überlappen. Für etwas anderes, Mono, Kit oder eine andere Bank, halte B3 auf der Seite Chop: das Fenster To Pads öffnet sich. Shift plus Minus macht rückgängig. Drück den Drehregler, um weiterzumachen.",
           "plus": "Mono spielt immer nur einen Slice gleichzeitig. Kit gruppiert ähnliche Sounds. Wenn die Karte Pattern leuchtet, schreibt es auch ein Pattern, das die ursprüngliche Schleife spielt."
         }
       ]

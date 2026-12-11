@@ -41,7 +41,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "B3, Preview, fait écouter chaque fichier quand tu passes dessus. B2 passe de ta carte aux sons d'usine. Tourne la molette pour parcourir, B1 remonte d'un dossier. Appuie sur la molette pour continuer.",
+          "voix": "B2, Preview, fait écouter chaque fichier quand tu passes dessus. B3 passe de ta carte aux sons d'usine. Tourne la molette pour parcourir, B1 remonte d'un dossier. Appuie sur la molette pour continuer.",
           "plus": "Le fader règle le niveau d'écoute. Tes propres fichiers se rangent de préférence dans PerfectOS, Samples, sur la carte."
         },
         {
@@ -123,12 +123,12 @@
           ]
         },
         {
-          "geste": "PRESS B2",
+          "geste": "PUSH TO GO ON",
           "controle": {
-            "type": "Button",
-            "id": "TopMiddle"
+            "type": "Etat",
+            "quoi": "explication"
           },
-          "voix": "Appuie sur B2, Input, la touche du milieu au-dessus de l'écran. La page Input Config s'ouvre : elle choisit d'où vient le son."
+          "voix": "La page Record montre aussi les entrées. Avant une prise, elle les dessine comme des prises jack, et celle que tu écoutes s'allume. B2, Input FX, ferait passer l'entrée dans les effets de Knob FX : n'y touche pas pour l'instant. Appuie sur la molette pour continuer."
         },
         {
           "geste": "TURN K1",
@@ -140,12 +140,12 @@
           "plus": "Shift plus K3 règle le gain. B1, Monitor, règle l'écoute de l'entrée : Off, Auto ou On."
         },
         {
-          "geste": "SHIFT + PUSH",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Maintiens Shift et appuie sur la molette pour revenir d'une page en arrière, sur Record."
+          "voix": "K3 règle le seuil : la prise attend que le son dépasse ce niveau pour commencer. Maintiens Shift et tourne K3 pour régler le gain de l'entrée si le son est trop faible. Appuie sur la molette pour continuer."
         },
         {
           "geste": "TURN K2",
@@ -162,7 +162,7 @@
             "id": 13
           },
           "voix": "Frappe le pad 14 pour lancer la prise sur ce pad, puis fais ton son : claque des mains, tape sur une table, ou dis tchak. L'enregistrement démarre quand le son dépasse le seuil.",
-          "plus": "Rien ne démarre ? Baisse K3 sur Record, ou monte le gain sur Input Config. Le micro et les entrées arrière ne servent pas en même temps."
+          "plus": "Rien ne démarre ? Baisse K3 sur Record, ou monte le gain avec Shift plus K3. Le micro et les entrées arrière ne servent pas en même temps."
         },
         {
           "geste": "PRESS STOP",
@@ -248,15 +248,15 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Appuie sur B3, To Pads, la touche de droite au-dessus de l'écran. Une fenêtre indique le nombre de tranches et le premier pad vide où elles iront."
+          "voix": "Appuie sur B3, To Pads, la touche de droite au-dessus de l'écran. Les tranches se posent tout de suite sur les pads vides, et la page Stage s'ouvre. L'en-tête dit où elles sont allées et combien il y en a."
         },
         {
-          "geste": "CHOOSE POLY",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Tourne la molette jusqu'à Poly, pour que les tranches puissent se superposer, puis enfonce la molette. Les tranches se posent sur les pads vides et la page Stage s'ouvre.",
+          "voix": "Au départ, les tranches sont en Poly : elles peuvent se superposer. Pour choisir autre chose, Mono, Kit ou une autre banque, maintiens B3 sur la page Chop : la fenêtre To Pads s'ouvre. Shift plus moins annule. Appuie sur la molette pour continuer.",
           "plus": "Mono joue une tranche à la fois, Kit regroupe les sons qui se ressemblent. La carte Pattern allumée écrit aussi un pattern qui rejoue la boucle d'origine."
         }
       ]

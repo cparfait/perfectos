@@ -35,7 +35,7 @@
             "page": "Samples"
           },
           "voix": "Press Sample Select. The file browser opens, and the header shows the pad that will receive the file.",
-          "plus": "B2 switches from the SD card to the MPC's factory sounds. B3 turns on preview: each file plays as you move onto it.",
+          "plus": "B3 switches from the SD card to the MPC's factory sounds. B2 turns on preview: each file plays as you move onto it.",
           "termes": [
             "sample"
           ]
@@ -192,7 +192,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Press B3 until the header names your pad, for example PAD B01. This is the pad's own chain, with four slots. Then turn the encoder to the plus and push it.",
+          "voix": "Press B3 until the header names your pad, for example PAD B01. This is the pad's own chain, with four slots. Then move to the plus with the plus button, and push the encoder.",
           "plus": "B3 steps from one chain to the next: the track, a bus, the master, then the last pad you hit."
         },
         {

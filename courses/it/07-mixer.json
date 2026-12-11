@@ -233,7 +233,7 @@
             16
           ],
           "voix": "Tutto il mix si riunisce nel master, l'uscita finale. Premi Pad Bank, colpisci il pad 16, poi premi B3. Questo è il compressore del master, che rende il livello più uniforme. Premi la manopola per attivarlo.",
-          "plus": "K3 regola la quantità di compressione, K1 l'attacco e K2 il rilascio. Le spie a destra dello schermo: il rosso vuol dire che sei vicino alla saturazione.",
+          "plus": "K1 regola la quantità di compressione, K2 il rapporto e K3 la velocità. Le spie a destra dello schermo: il rosso vuol dire che sei vicino alla saturazione.",
           "termes": [
             "master"
           ]

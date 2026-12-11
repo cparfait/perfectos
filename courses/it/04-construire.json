@@ -68,8 +68,8 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Gira la manopola per sfogliare la lista. Se la tua scheda è vuota, premi B2 per passare ai suoni di fabbrica. Quando sei su una cartella di percussioni, premi la manopola per aprirla.",
-          "plus": "B1 risale di una cartella. B3 suona ogni file quando ci passi sopra."
+          "voix": "Gira la manopola per sfogliare la lista. Se la tua scheda è vuota, premi B3 per passare ai suoni di fabbrica. Quando sei su una cartella di percussioni, premi la manopola per aprirla.",
+          "plus": "B1 risale di una cartella. B2 suona ogni file quando ci passi sopra."
         },
         {
           "geste": "SHIFT + PAD",
@@ -170,7 +170,7 @@
             1,
             2
           ],
-          "voix": "Copiamo il pattern di batteria per il ritornello. Tieni premuto Seq, tieni premuto il pad 1 e premi il pad 2. Lascia tutto. Poi tieni premuto Seq e premi il pad 2: la copia inizia a suonare. Poi premi la manopola.",
+          "voix": "Copiamo il pattern di batteria per il ritornello. Tieni premuto Seq, premi Shift più Erase, poi il pad 1 e il pad 2. Lascia tutto. Poi tieni premuto Seq e premi il pad 2: la copia parte. Poi premi la manopola.",
           "plus": "Con Seq premuto, un pad poco illuminato contiene note, e un pad acceso forte è il pattern che sta suonando. I pattern sono condivisi tra le sequenze: lavorare su una copia protegge la strofa."
         },
         {

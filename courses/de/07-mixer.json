@@ -233,7 +233,7 @@
             16
           ],
           "voix": "Der ganze Mix kommt am Master zusammen, dem Endausgang. Drück Pad Bank, schlag auf Pad 16, dann drück B3. Das ist der Master-Kompressor, der den Pegel gleichmäßiger macht. Drück den Drehregler, um ihn einzuschalten.",
-          "plus": "K3 stellt die Stärke der Kompression ein, K1 den Attack und K2 den Release. Die Lichter rechts auf dem Display: Rot heißt, du bist nah am Übersteuern.",
+          "plus": "K1 stellt die Stärke der Kompression ein, K2 die Ratio und K3 das Tempo. Die Lichter rechts auf dem Display: Rot heißt, du bist nah am Übersteuern.",
           "termes": [
             "master"
           ]

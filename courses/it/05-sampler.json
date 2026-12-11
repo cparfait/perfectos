@@ -41,7 +41,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "B3, Preview, suona ogni file quando ci arrivi sopra. B2 passa dalla tua scheda ai suoni di fabbrica. Gira la manopola per sfogliare, e B1 risale di una cartella. Premi la manopola per continuare.",
+          "voix": "B2, Preview, suona ogni file quando ci arrivi sopra. B3 passa dalla tua scheda ai suoni di fabbrica. Gira la manopola per sfogliare, e B1 risale di una cartella. Premi la manopola per continuare.",
           "plus": "Il fader regola il volume dell'anteprima. I tuoi file è meglio tenerli in PerfectOS, Samples, sulla scheda."
         },
         {
@@ -123,12 +123,12 @@
           ]
         },
         {
-          "geste": "PRESS B2",
+          "geste": "PUSH TO GO ON",
           "controle": {
-            "type": "Button",
-            "id": "TopMiddle"
+            "type": "Etat",
+            "quoi": "explication"
           },
-          "voix": "Premi B2, Input, il tasto centrale sopra lo schermo. Si apre la pagina Input Config: sceglie da dove arriva il suono."
+          "voix": "La pagina Record mostra anche gli ingressi. Prima di una ripresa li disegna come prese, e quella che ascolti si illumina. B2, Input FX, farebbe passare l'ingresso negli effetti di Knob FX: per ora lascialo stare. Premi la manopola per continuare."
         },
         {
           "geste": "TURN K1",
@@ -140,12 +140,12 @@
           "plus": "Shift più K3 regola il guadagno. B1, Monitor, regola come senti l'ingresso: Off, Auto o On."
         },
         {
-          "geste": "SHIFT + PUSH",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Tieni premuto Shift e premi la manopola per tornare indietro di una pagina, a Record."
+          "voix": "K3 regola la soglia: la ripresa aspetta che il suono superi questo livello per cominciare. Tieni premuto Shift e gira K3 per regolare il guadagno dell'ingresso se il suono è troppo debole. Premi la manopola per continuare."
         },
         {
           "geste": "TURN K2",
@@ -162,7 +162,7 @@
             "id": 13
           },
           "voix": "Colpisci il pad 14 per avviare la ripresa su questo pad, poi fai il tuo suono: batti le mani, tamburella su un tavolo, o di' ciak. La registrazione parte quando il suono supera la soglia.",
-          "plus": "Non parte niente? Abbassa K3 su Record, o alza il guadagno su Input Config. Il microfono e gli ingressi posteriori non si possono usare contemporaneamente."
+          "plus": "Non parte niente? Abbassa K3 su Record, o alza il guadagno con Shift più K3. Il microfono e gli ingressi posteriori non si possono usare contemporaneamente."
         },
         {
           "geste": "PRESS STOP",
@@ -248,15 +248,15 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Premi B3, To Pads, il tasto di destra sopra lo schermo. Una finestra mostra il numero di fette, e il primo pad vuoto dove andranno."
+          "voix": "Premi B3, To Pads, il tasto di destra sopra lo schermo. Le fette vanno subito sui pad vuoti, e si apre la pagina Stage. L'intestazione dice dove sono andate e quante sono."
         },
         {
-          "geste": "CHOOSE POLY",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Gira la manopola fino a Poly, così le fette si possono sovrapporre, poi premi la manopola. Le fette finiscono sui pad vuoti, e si apre la pagina Stage.",
+          "voix": "All'inizio le fette sono in Poly: si possono sovrapporre. Per scegliere altro, Mono, Kit o un altro banco, tieni premuto B3 sulla pagina Chop: si apre la finestra To Pads. Shift più meno annulla. Premi la manopola per continuare.",
           "plus": "Mono suona una fetta alla volta. Kit raggruppa i suoni simili. Quando il riquadro Pattern è acceso, scrive anche un pattern che suona il loop originale."
         }
       ]

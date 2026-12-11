@@ -233,7 +233,7 @@
             16
           ],
           "voix": "Toda la mezcla se junta en el máster, la salida final. Pulsa Pad Bank, toca el pad 16, y luego pulsa B3. Es el compresor del máster, que iguala el nivel. Pulsa la rueda para activarlo.",
-          "plus": "K3 ajusta la cantidad de compresión, K1 el ataque y K2 el release. Las luces a la derecha de la pantalla: el rojo significa que estás cerca de saturar.",
+          "plus": "K1 ajusta la cantidad de compresión, K2 el ratio y K3 la velocidad. Las luces a la derecha de la pantalla: el rojo significa que estás cerca de saturar.",
           "termes": [
             "master"
           ]

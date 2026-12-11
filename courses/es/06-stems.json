@@ -35,7 +35,7 @@
             "page": "Samples"
           },
           "voix": "Pulsa Sample Select. Se abre el explorador de archivos, y la cabecera indica el pad que recibirá el archivo.",
-          "plus": "B2 cambia de la tarjeta SD a los sonidos de fábrica de la MPC. B3 activa la escucha previa: cada archivo suena al pasar por él.",
+          "plus": "B3 cambia de la tarjeta SD a los sonidos de fábrica de la MPC. B2 activa la escucha previa: cada archivo suena al pasar por él.",
           "termes": [
             "sample"
           ]
@@ -192,7 +192,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Pulsa B3 hasta que la cabecera muestre el nombre de tu pad, por ejemplo PAD B01. Es la cadena propia del pad, con cuatro huecos. Luego gira la rueda hasta el más, y púlsala.",
+          "voix": "Pulsa B3 hasta que la cabecera muestre el nombre de tu pad, por ejemplo PAD B01. Es la cadena propia del pad, con cuatro huecos. Luego ve al más con el botón más, y pulsa la rueda.",
           "plus": "B3 pasa de una cadena a la siguiente: la pista, un bus, el máster y luego el último pad que has tocado."
         },
         {

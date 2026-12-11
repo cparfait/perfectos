@@ -115,12 +115,12 @@
           ]
         },
         {
-          "geste": "B2 THEN B3",
+          "geste": "B3 THEN B2",
           "controle": {
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Drück B2, die mittlere Taste über dem Display, bis du Internal siehst, die Werks-Sounds der MPC. Dann drück B3, Preview: jede Datei spielt, sobald du auf ihr landest. Dann drück den Drehregler, um weiterzumachen."
+          "voix": "Drück B3, die rechte Taste über dem Display, bis du Internal siehst, die Werks-Sounds der MPC. Dann drück B2, Preview: jede Datei spielt, sobald du auf ihr landest. Dann drück den Drehregler, um weiterzumachen."
         },
         {
           "geste": "OPEN A FOLDER",

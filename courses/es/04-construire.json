@@ -68,8 +68,8 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Gira la rueda para recorrer la lista. Si tu tarjeta está vacía, pulsa B2 para pasar a los sonidos de fábrica. Cuando estés en una carpeta de percusión, pulsa la rueda para abrirla.",
-          "plus": "B1 sube una carpeta. B3 hace sonar cada archivo al pasar por él."
+          "voix": "Gira la rueda para recorrer la lista. Si tu tarjeta está vacía, pulsa B3 para pasar a los sonidos de fábrica. Cuando estés en una carpeta de percusión, pulsa la rueda para abrirla.",
+          "plus": "B1 sube una carpeta. B2 hace sonar cada archivo al pasar por él."
         },
         {
           "geste": "SHIFT + PAD",
@@ -170,7 +170,7 @@
             1,
             2
           ],
-          "voix": "Vamos a copiar el patrón de batería para el estribillo. Mantén Seq, mantén el pad 1 y pulsa el pad 2. Suéltalo todo. Luego mantén Seq y pulsa el pad 2: la copia empieza a sonar. Después pulsa la rueda.",
+          "voix": "Copiamos el patrón de batería para el estribillo. Mantén Seq, pulsa Shift y Erase, y luego el pad 1 y el pad 2. Suelta todo. Luego mantén Seq y pulsa el pad 2: la copia arranca. Después pulsa la rueda.",
           "plus": "Con Seq mantenido, un pad poco iluminado contiene notas, y un pad brillante es el patrón que suena. Los patrones se comparten entre secuencias: trabajar sobre una copia protege la estrofa."
         },
         {

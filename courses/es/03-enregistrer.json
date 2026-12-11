@@ -152,7 +152,7 @@
             3
           ],
           "voix": "¿Sobra un golpe de charles? Durante la reproducción, mantén Erase y el pad 3 justo cuando pasen los golpes que quieres quitar. Los de antes y los de después se quedan. Luego pulsa Stop, y pulsa la rueda para continuar.",
-          "plus": "Para borrar todas las notas de un pad: tócalo, y luego Erase y Seq Record. B3 confirma, B1 cancela. Shift y menos deshace la última acción."
+          "plus": "Para borrar todas las notas de un pad: tócalo, y luego Erase y Seq Record. Es inmediato, y Shift y menos las recupera."
         }
       ]
     },
@@ -182,7 +182,7 @@
             "id": 13,
             "avec": "Shift"
           },
-          "voix": "Time Correct corrige el ritmo de un patrón ya grabado. Mantén Shift y toca el pad 14. Se abre la página Time Correct: K1 ajusta la rejilla, K2 la intensidad, K3 el swing."
+          "voix": "Time Correct corrige el ritmo de un patrón ya grabado. Mantén Shift y toca el pad 14. Se abre la página Time Correct: K1 ajusta la intensidad, K2 la rejilla, K3 el swing."
         },
         {
           "geste": "PRESS PLAY",
@@ -193,12 +193,12 @@
           "voix": "Pulsa Play para oír el bucle mientras ajustas."
         },
         {
-          "geste": "TURN K2",
+          "geste": "TURN K1",
           "controle": {
             "type": "Knob",
-            "id": 1
+            "id": 0
           },
-          "voix": "Gira K2 hacia el cien por cien. Con esta intensidad, las notas caen justo en la rejilla. Todavía no se ha movido nada: Time Correct solo cambia cómo suena el patrón.",
+          "voix": "Gira K1, la intensidad, hacia el cien por cien. Con esta intensidad, las notas caen justo en la rejilla. Todavía no se ha movido nada: Time Correct solo cambia cómo suena el patrón.",
           "plus": "Con menos intensidad, las notas conservan parte de tu forma de tocar. Shift y K1, y Shift y K2, añaden humanize."
         },
         {

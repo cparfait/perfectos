@@ -233,7 +233,7 @@
             16
           ],
           "voix": "The whole mix comes together at the master, the final output. Press Pad Bank, hit pad 16, then press B3. This is the master compressor, which makes the level more even. Push the encoder to turn it on.",
-          "plus": "K3 sets the amount of compression, K1 the attack and K2 the release. The lights on the right of the screen: red means you are close to clipping.",
+          "plus": "K1 sets the amount of compression, K2 the ratio and K3 the speed. The lights on the right of the screen: red means you are close to clipping.",
           "termes": [
             "master"
           ]

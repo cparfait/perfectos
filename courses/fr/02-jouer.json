@@ -115,12 +115,12 @@
           ]
         },
         {
-          "geste": "B2 THEN B3",
+          "geste": "B3 THEN B2",
           "controle": {
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Appuie sur B2, la touche du milieu au-dessus de l'écran, jusqu'à voir Internal, les sons d'usine du MPC. Puis appuie sur B3, Preview : chaque fichier jouera quand tu arrives dessus. Ensuite, appuie sur la molette pour continuer."
+          "voix": "Appuie sur B3, la touche de droite au-dessus de l'écran, jusqu'à voir Internal, les sons d'usine du MPC. Puis appuie sur B2, Preview : chaque fichier jouera quand tu arrives dessus. Ensuite, appuie sur la molette pour continuer."
         },
         {
           "geste": "OPEN A FOLDER",

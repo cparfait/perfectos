@@ -68,8 +68,8 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Tourne la molette pour parcourir la liste. Si ta carte est vide, appuie sur B2 pour passer aux sons d'usine. Quand tu es sur un dossier de percussions, enfonce la molette pour l'ouvrir.",
-          "plus": "B1 remonte d'un dossier. B3 fait écouter chaque fichier quand tu passes dessus."
+          "voix": "Tourne la molette pour parcourir la liste. Si ta carte est vide, appuie sur B3 pour passer aux sons d'usine. Quand tu es sur un dossier de percussions, enfonce la molette pour l'ouvrir.",
+          "plus": "B1 remonte d'un dossier. B2 fait écouter chaque fichier quand tu passes dessus."
         },
         {
           "geste": "SHIFT + PAD",
@@ -170,7 +170,7 @@
             1,
             2
           ],
-          "voix": "On copie le pattern de batterie pour le refrain. Maintiens Seq, maintiens le pad 1 et appuie sur le pad 2. Relâche tout. Puis maintiens Seq et appuie sur le pad 2 : la copie est lancée. Appuie ensuite sur la molette.",
+          "voix": "On copie le pattern de batterie pour le refrain. Maintiens Seq, appuie sur Shift plus Erase, puis sur le pad 1 et sur le pad 2. Relâche tout. Puis maintiens Seq et appuie sur le pad 2 : la copie est lancée. Appuie ensuite sur la molette.",
           "plus": "Seq maintenu, un pad faiblement allumé contient des notes, un pad vif est le pattern qui joue. Les patterns sont partagés entre séquences : travailler sur une copie protège le couplet."
         },
         {

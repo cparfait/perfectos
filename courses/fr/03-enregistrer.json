@@ -152,7 +152,7 @@
             3
           ],
           "voix": "Un coup de charley en trop ? Pendant la lecture, maintiens Erase et le pad 3 au moment où passent les coups à retirer. Ceux d'avant et d'après restent. Puis appuie sur Stop, et sur la molette pour continuer.",
-          "plus": "Pour effacer toutes les notes d'un pad : frappe-le, puis Erase plus Seq Record. B3 confirme, B1 annule. Shift plus Moins annule la dernière action."
+          "plus": "Pour effacer toutes les notes d'un pad : frappe-le, puis Erase plus Seq Record. C'est immédiat, et Shift plus Moins les ramène."
         }
       ]
     },
@@ -182,7 +182,7 @@
             "id": 13,
             "avec": "Shift"
           },
-          "voix": "Time Correct recale un pattern déjà enregistré. Maintiens Shift et frappe le pad 14. La page Time Correct s'ouvre : K1 règle la grille, K2 la force, K3 le swing."
+          "voix": "Time Correct recale un pattern déjà enregistré. Maintiens Shift et frappe le pad 14. La page Time Correct s'ouvre : K1 règle la force, K2 la grille, K3 le swing."
         },
         {
           "geste": "PRESS PLAY",
@@ -193,12 +193,12 @@
           "voix": "Appuie sur Play pour entendre la boucle pendant les réglages."
         },
         {
-          "geste": "TURN K2",
+          "geste": "TURN K1",
           "controle": {
             "type": "Knob",
-            "id": 1
+            "id": 0
           },
-          "voix": "Tourne K2 vers 100 pour cent. À cette force, les notes tombent pile sur la grille. Rien n'est encore déplacé : Time Correct change seulement la façon dont le pattern joue.",
+          "voix": "Tourne K1, la force, vers 100 pour cent. À cette force, les notes tombent pile sur la grille. Rien n'est encore déplacé : Time Correct change seulement la façon dont le pattern joue.",
           "plus": "Plus bas, les notes gardent une partie de ton jeu. Shift plus K1 et Shift plus K2 ajoutent de l'humanize."
         },
         {

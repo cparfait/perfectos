@@ -152,7 +152,7 @@
             3
           ],
           "voix": "One hi-hat hit too many? During playback, hold Erase and pad 3 just as the hits you want to remove go by. The ones before and after stay. Then press Stop, and push the encoder to go on.",
-          "plus": "To erase all the notes of a pad: hit it, then Erase plus Seq Record. B3 confirms, B1 cancels. Shift plus Minus undoes the last action."
+          "plus": "To erase all the notes of a pad: hit it, then Erase plus Seq Record. It happens at once, and Shift plus Minus brings them back."
         }
       ]
     },
@@ -182,7 +182,7 @@
             "id": 13,
             "avec": "Shift"
           },
-          "voix": "Time Correct fixes the timing of a pattern you already recorded. Hold Shift and hit pad 14. The Time Correct page opens: K1 sets the grid, K2 the strength, K3 the swing."
+          "voix": "Time Correct fixes the timing of a pattern you already recorded. Hold Shift and hit pad 14. The Time Correct page opens: K1 sets the strength, K2 the grid, K3 the swing."
         },
         {
           "geste": "PRESS PLAY",
@@ -193,12 +193,12 @@
           "voix": "Press Play to hear the loop while you adjust."
         },
         {
-          "geste": "TURN K2",
+          "geste": "TURN K1",
           "controle": {
             "type": "Knob",
-            "id": 1
+            "id": 0
           },
-          "voix": "Turn K2 toward 100 percent. At this strength, the notes land exactly on the grid. Nothing has moved yet: Time Correct only changes how the pattern plays.",
+          "voix": "Turn K1, the strength, toward 100 percent. At this strength, the notes land exactly on the grid. Nothing has moved yet: Time Correct only changes how the pattern plays.",
           "plus": "Lower down, the notes keep some of your feel. Shift plus K1 and Shift plus K2 add humanize."
         },
         {

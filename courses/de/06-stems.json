@@ -35,7 +35,7 @@
             "page": "Samples"
           },
           "voix": "Drück Sample Select. Der Datei-Browser öffnet sich, und oben steht das Pad, das die Datei bekommt.",
-          "plus": "B2 wechselt von der SD-Karte zu den Werks-Sounds der MPC. B3 schaltet die Vorschau ein: jede Datei spielt, wenn du auf sie gehst.",
+          "plus": "B3 wechselt von der SD-Karte zu den Werks-Sounds der MPC. B2 schaltet die Vorschau ein: jede Datei spielt, wenn du auf sie gehst.",
           "termes": [
             "sample"
           ]
@@ -192,7 +192,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Drück B3, bis oben dein Pad steht, zum Beispiel PAD B01. Das ist die eigene Kette des Pads, mit vier Plätzen. Dann dreh den Drehregler zum Plus und drück ihn.",
+          "voix": "Drück B3, bis oben dein Pad steht, zum Beispiel PAD B01. Das ist die eigene Kette des Pads, mit vier Plätzen. Dann geh mit der Plus-Taste zum Plus und drück den Drehregler.",
           "plus": "B3 geht von einer Kette zur nächsten: die Spur, ein Bus, der Master, dann das letzte Pad, das du gespielt hast."
         },
         {

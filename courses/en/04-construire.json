@@ -68,8 +68,8 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Turn the encoder to browse the list. If your card is empty, press B2 to switch to the factory sounds. When you're on a percussion folder, push the encoder to open it.",
-          "plus": "B1 goes up one folder. B3 plays each file as you pass over it."
+          "voix": "Turn the encoder to browse the list. If your card is empty, press B3 to switch to the factory sounds. When you're on a percussion folder, push the encoder to open it.",
+          "plus": "B1 goes up one folder. B2 plays each file as you pass over it."
         },
         {
           "geste": "SHIFT + PAD",
@@ -170,7 +170,7 @@
             1,
             2
           ],
-          "voix": "Let's copy the drum pattern for the chorus. Hold Seq, hold pad 1 and press pad 2. Let go of everything. Then hold Seq and press pad 2: the copy starts playing. Then push the encoder.",
+          "voix": "Let's copy the drum pattern for the chorus. Hold Seq, press Shift plus Erase, then pad 1 and pad 2. Let go of everything. Then hold Seq and press pad 2: the copy is launched. Then push the encoder.",
           "plus": "With Seq held, a dimly lit pad contains notes, and a bright pad is the pattern that's playing. Patterns are shared between sequences: working on a copy protects the verse."
         },
         {

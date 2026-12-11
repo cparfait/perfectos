@@ -115,12 +115,12 @@
           ]
         },
         {
-          "geste": "B2 THEN B3",
+          "geste": "B3 THEN B2",
           "controle": {
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Premi B2, il tasto centrale sopra lo schermo, finché vedi Internal, i suoni di fabbrica dell'MPC. Poi premi B3, Preview: ogni file suonerà quando ci arrivi sopra. Poi premi la manopola per continuare."
+          "voix": "Premi B3, il tasto di destra sopra lo schermo, finché vedi Internal, i suoni di fabbrica dell'MPC. Poi premi B2, Preview: ogni file suonerà quando ci arrivi sopra. Poi premi la manopola per continuare."
         },
         {
           "geste": "OPEN A FOLDER",

@@ -115,12 +115,12 @@
           ]
         },
         {
-          "geste": "B2 THEN B3",
+          "geste": "B3 THEN B2",
           "controle": {
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Pulsa B2, el botón del medio encima de la pantalla, hasta ver Internal, los sonidos de fábrica de la MPC. Luego pulsa B3, Preview: cada archivo sonará al llegar a él. Después pulsa la rueda para continuar."
+          "voix": "Pulsa B3, el botón de la derecha encima de la pantalla, hasta ver Internal, los sonidos de fábrica de la MPC. Luego pulsa B2, Preview: cada archivo sonará al llegar a él. Después pulsa la rueda para continuar."
         },
         {
           "geste": "OPEN A FOLDER",

@@ -233,7 +233,7 @@
             16
           ],
           "voix": "Tout le mix se rejoint au master, la sortie finale. Appuie sur Pad Bank, frappe le pad 16, puis appuie sur B3 : c'est le compresseur du master, qui rend le niveau plus régulier. Appuie sur la molette pour l'activer.",
-          "plus": "K3 règle la quantité de compression, K1 l'attaque et K2 le relâchement. Les voyants à droite de l'écran : le rouge veut dire que tu frôles la saturation.",
+          "plus": "K1 règle la quantité de compression, K2 le ratio et K3 la vitesse. Les voyants à droite de l'écran : le rouge veut dire que tu frôles la saturation.",
           "termes": [
             "master"
           ]

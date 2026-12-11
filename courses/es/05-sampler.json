@@ -41,7 +41,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "B3, Preview, hace sonar cada archivo al llegar a él. B2 cambia entre tu tarjeta y los sonidos de fábrica. Gira la rueda para recorrer la lista, y B1 sube una carpeta. Pulsa la rueda para continuar.",
+          "voix": "B2, Preview, hace sonar cada archivo al llegar a él. B3 cambia entre tu tarjeta y los sonidos de fábrica. Gira la rueda para recorrer la lista, y B1 sube una carpeta. Pulsa la rueda para continuar.",
           "plus": "El fader ajusta el volumen de la escucha previa. Lo mejor es guardar tus propios archivos en PerfectOS, Samples, en la tarjeta."
         },
         {
@@ -123,12 +123,12 @@
           ]
         },
         {
-          "geste": "PRESS B2",
+          "geste": "PUSH TO GO ON",
           "controle": {
-            "type": "Button",
-            "id": "TopMiddle"
+            "type": "Etat",
+            "quoi": "explication"
           },
-          "voix": "Pulsa B2, Input, el botón del medio encima de la pantalla. Se abre la página Input Config: elige de dónde viene el sonido."
+          "voix": "La página Record también muestra las entradas. Antes de una toma las dibuja como conectores, y la que escuchas se ilumina. B2, Input FX, pasaría la entrada por los efectos de Knob FX: de momento no lo toques. Pulsa la rueda para continuar."
         },
         {
           "geste": "TURN K1",
@@ -140,12 +140,12 @@
           "plus": "Shift y K3 ajustan la ganancia. B1, Monitor, ajusta cómo oyes la entrada: Off, Auto u On."
         },
         {
-          "geste": "SHIFT + PUSH",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Mantén Shift y pulsa la rueda para volver una página atrás, a Record."
+          "voix": "K3 ajusta el umbral: la toma espera a que el sonido supere ese nivel para empezar. Mantén Shift y gira K3 para ajustar la ganancia de la entrada si el sonido es demasiado débil. Pulsa la rueda para continuar."
         },
         {
           "geste": "TURN K2",
@@ -162,7 +162,7 @@
             "id": 13
           },
           "voix": "Toca el pad 14 para empezar la toma en este pad, y luego haz tu sonido: da una palmada, golpea una mesa o di chac. La grabación empieza cuando el sonido supera el umbral.",
-          "plus": "¿No empieza nada? Baja K3 en Record, o sube la ganancia en Input Config. El micro y las entradas traseras no se pueden usar a la vez."
+          "plus": "¿No empieza nada? Baja K3 en Record, o sube la ganancia con Shift y K3. El micro y las entradas traseras no se pueden usar a la vez."
         },
         {
           "geste": "PRESS STOP",
@@ -248,15 +248,15 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Pulsa B3, To Pads, el botón de la derecha encima de la pantalla. Una ventana muestra el número de slices, y el primer pad vacío al que irán."
+          "voix": "Pulsa B3, To Pads, el botón de la derecha encima de la pantalla. Los slices van enseguida a los pads vacíos, y se abre la página Stage. La cabecera dice adónde han ido y cuántos son."
         },
         {
-          "geste": "CHOOSE POLY",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Gira la rueda hasta Poly, para que los slices puedan solaparse, y luego pulsa la rueda. Los slices van a los pads vacíos, y se abre la página Stage.",
+          "voix": "Al principio los slices están en Poly: pueden solaparse. Para elegir otra cosa, Mono, Kit u otro banco, mantén B3 en la página Chop: se abre la ventana To Pads. Shift más menos deshace. Pulsa la rueda para continuar.",
           "plus": "Mono toca un slice cada vez. Kit agrupa los sonidos parecidos. Cuando el recuadro Pattern está iluminado, también escribe un patrón que toca el bucle original."
         }
       ]

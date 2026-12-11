@@ -152,7 +152,7 @@
             3
           ],
           "voix": "Ein Hi-Hat-Schlag zu viel? Halte während der Wiedergabe Erase und Pad 3, genau wenn die Schläge vorbeikommen, die du entfernen willst. Die davor und danach bleiben. Dann drück Stop, und drück den Drehregler, um weiterzumachen.",
-          "plus": "Um alle Noten eines Pads zu löschen: schlag darauf, dann Erase plus Seq Record. B3 bestätigt, B1 bricht ab. Shift plus Minus macht die letzte Aktion rückgängig."
+          "plus": "Um alle Noten eines Pads zu löschen: schlag darauf, dann Erase plus Seq Record. Das geht sofort, und Shift plus Minus holt sie zurück."
         }
       ]
     },
@@ -182,7 +182,7 @@
             "id": 13,
             "avec": "Shift"
           },
-          "voix": "Time Correct korrigiert das Timing eines Patterns, das du schon aufgenommen hast. Halte Shift und schlag auf Pad 14. Die Seite Time Correct öffnet sich: K1 stellt das Raster ein, K2 die Stärke, K3 den Swing."
+          "voix": "Time Correct korrigiert das Timing eines Patterns, das du schon aufgenommen hast. Halte Shift und schlag auf Pad 14. Die Seite Time Correct öffnet sich: K1 stellt die Stärke ein, K2 das Raster, K3 den Swing."
         },
         {
           "geste": "PRESS PLAY",
@@ -193,12 +193,12 @@
           "voix": "Drück Play, um die Schleife beim Einstellen zu hören."
         },
         {
-          "geste": "TURN K2",
+          "geste": "TURN K1",
           "controle": {
             "type": "Knob",
-            "id": 1
+            "id": 0
           },
-          "voix": "Dreh K2 in Richtung 100 Prozent. Bei dieser Stärke landen die Noten genau auf dem Raster. Noch hat sich nichts verschoben: Time Correct ändert nur, wie das Pattern spielt.",
+          "voix": "Dreh K1, die Stärke, in Richtung 100 Prozent. Bei dieser Stärke landen die Noten genau auf dem Raster. Noch hat sich nichts verschoben: Time Correct ändert nur, wie das Pattern spielt.",
           "plus": "Weiter unten behalten die Noten etwas von deinem Gefühl. Shift plus K1 und Shift plus K2 fügen Humanize hinzu."
         },
         {

@@ -41,7 +41,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "B3, Preview, plays each file as you land on it. B2 switches between your card and the factory sounds. Turn the encoder to browse, and B1 goes up a folder. Push the encoder to go on.",
+          "voix": "B2, Preview, plays each file as you land on it. B3 switches between your card and the factory sounds. Turn the encoder to browse, and B1 goes up a folder. Push the encoder to go on.",
           "plus": "The fader sets the preview level. Your own files are best kept in PerfectOS, Samples, on the card."
         },
         {
@@ -123,12 +123,12 @@
           ]
         },
         {
-          "geste": "PRESS B2",
+          "geste": "PUSH TO GO ON",
           "controle": {
-            "type": "Button",
-            "id": "TopMiddle"
+            "type": "Etat",
+            "quoi": "explication"
           },
-          "voix": "Press B2, Input, the middle button above the screen. The Input Config page opens: it chooses where the sound comes from."
+          "voix": "The Record page shows the inputs too. Before a take it draws them as sockets, and the one you listen to glows. B2, Input FX, would run the input through Knob FX: leave it for now. Push the encoder to go on."
         },
         {
           "geste": "TURN K1",
@@ -140,12 +140,12 @@
           "plus": "Shift plus K3 sets the gain. B1, Monitor, sets how you hear the input: Off, Auto or On."
         },
         {
-          "geste": "SHIFT + PUSH",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Hold Shift and push the encoder to go back one page, to Record."
+          "voix": "K3 sets the threshold: the take waits for the sound to pass this level before it starts. Hold Shift and turn K3 to set the input's gain if the sound is too quiet. Push the encoder to go on."
         },
         {
           "geste": "TURN K2",
@@ -162,7 +162,7 @@
             "id": 13
           },
           "voix": "Hit pad 14 to start the take on this pad, then make your sound: clap your hands, tap on a table, or say chak. Recording starts when the sound goes over the threshold.",
-          "plus": "Nothing starts? Lower K3 on Record, or raise the gain on Input Config. The mic and the rear inputs can't be used at the same time."
+          "plus": "Nothing starts? Lower K3 on Record, or raise the gain with Shift plus K3. The mic and the rear inputs can't be used at the same time."
         },
         {
           "geste": "PRESS STOP",
@@ -248,15 +248,15 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Press B3, To Pads, the right button above the screen. A window shows the number of slices, and the first empty pad where they will go."
+          "voix": "Press B3, To Pads, the right button above the screen. The slices go onto the empty pads at once, and the Stage page opens. The header says where they went and how many there are."
         },
         {
-          "geste": "CHOOSE POLY",
+          "geste": "PUSH TO GO ON",
           "controle": {
             "type": "Etat",
-            "quoi": "libre"
+            "quoi": "explication"
           },
-          "voix": "Turn the encoder to Poly, so the slices can overlap, then push the encoder. The slices land on the empty pads, and the Stage page opens.",
+          "voix": "At first the slices are Poly: they can overlap. To choose something else, Mono, Kit or another bank, hold B3 on the Chop page: the To Pads window opens. Shift plus minus undoes. Push the encoder to go on.",
           "plus": "Mono plays one slice at a time. Kit groups sounds that are alike. When the Pattern card is lit, it also writes a pattern that plays the original loop."
         }
       ]
