@@ -181,7 +181,7 @@ def problems():
         text = path.read_text()
         for line, name, args in calls(text):
             where = f"{path.relative_to(ROOT)}:{line}"
-            if len(args) < 2 or not re.match(r"(ui::)?Icon::\w+|\w*glyph\w*\b", args[0]):
+            if len(args) < 2 or not re.match(r"(melodee::)?(ui::)?Icon::\w+|\w*glyph\w*\b", args[0]):
                 out.append(f"{where}: {name} without a glyph first: {' '.join(args)[:90]}")
                 continue
             if name == "undo_notice" and len(args) > 2 and "NoticeUndo" in args[2]:
