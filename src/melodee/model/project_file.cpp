@@ -249,6 +249,9 @@ std::vector<uint8_t> save_project(const Project& project, const PatternBank& pat
     at = w.begin("KGVR"); // saved with keygroup tracks: an instrument on a kit pad is one on purpose (no migration)
     w.u8(1);
     w.end(at);
+    at = w.begin("SWVR"); // saved since a pattern's swing plays at any strength (model/pattern.h Feel::swing): no migration
+    w.u8(1);
+    w.end(at);
     for (unsigned t = 0; t < track_count; ++t) {
         const auto& tr = project.tracks[t];
         at = w.begin("TRAK");
@@ -1077,7 +1080,10 @@ std::vector<uint8_t> save_project(const Project& project, const PatternBank& pat
     }
     for (unsigned e = 0; e < max_plugins; ++e) { // the plug-ins: the entry, its path, its state as it saved itself
         const auto& ref = project.plugins[e];
-        if (!ref.used()) continue;
+        // Only one something plays, or the one the Knob FX insert keeps for a VST2: a removed effect's entry (kept
+        // while the project is open, for undo) is not written, and does not come back with the file.
+        const bool kept = plugin_used_by(project, e) || (project.stock_knob.on && project.stock_knob.plugin == e);
+        if (!ref.used() || !kept) continue;
         at = w.begin("PLUG");
         size_t length = std::strlen(ref.path);
         w.u8(e); w.u16(unsigned(length));
@@ -1155,6 +1161,7 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
     auto ticks = [&](uint64_t v) { return (v * ticks_per_quarter + file_ticks / 2) / file_ticks; };
     auto signed_ticks = [&](int64_t v) { return int64_t(std::llround(double(v) * ticks_per_quarter / file_ticks)); };
     bool keygroups_known = false; // KGVR: saved since keygroup tracks
+    bool swing_known = false;     // SWVR: saved since a pattern's swing plays at any strength
     bool links_known = false;     // SEQL: saved since sequence links
     bool mutes_known = false;     // SEQL version 2: saved since scenes keep mutes
     std::array<std::bitset<pattern_count>, track_count> played_on; // KEPT: patterns whose punches may reach past their end
@@ -1210,6 +1217,8 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
             file_ticks = std::max(1u, r.u16());
         } else if (name == "KGVR") {
             keygroups_known = r.u8() >= 1;
+        } else if (name == "SWVR") {
+            swing_known = r.u8() >= 1;
         } else if (name == "KITX") {
             unsigned t = r.u8();
             if (t >= track_count) continue;
@@ -2203,6 +2212,13 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
     // From before sequence links: each scene with notes, a name, tempo or colour plays its column, as it did.
     if (!links_known) keep_columns(*project, *patterns);
     if (!mutes_known) mutes_from_mix(*project); // from before scenes kept mutes: each keeps the mute as saved
+    // From before a pattern's swing played at any strength: it was heard only with Time Correct's strength, scaled by it.
+    // The swing scaled the same way, so each pattern sounds as it did (to half a percent of swing). Not with a feel grid
+    // (sample-purist's RT Swing), which still plays it with the strength.
+    if (!swing_known && !feel_grid())
+        for (auto& track : patterns->at)
+            for (auto& pattern : track)
+                if (auto& f = pattern.feel; f.swing > 50) f.swing = uint8_t(50 + (unsigned(f.swing - 50) * f.strength + 50) / 100);
     for (unsigned t = 0; t < track_count; ++t) // freeze plan F3: takes only on audio tracks' patterns
         if (project->tracks[t].engine != EngineKind::Audio) for (auto& p : patterns->at[t]) p.audio = AudioRegion {};
     target = *project;

@@ -6407,6 +6407,18 @@ void plugins() {
         CHECK(std::string(copy->plugins[5].preset) == "Leads/Acid Line" && copy->plugins[7].preset[0] == 0);
         copy->tracks[2].engine = EngineKind::Midi; // the entry stays in the table but nothing plays it
         CHECK(!plugin_used_by(*copy, 5));
+        // Saved again, an entry nothing plays is left out (a removed plug-in effect, a track turned to MIDI: its
+        // entry stays for undo while the project is open, not in the file). The Knob FX insert's entry stays.
+        copy->master.slots[0] = {};
+        copy->stock_knob.on = true; copy->stock_knob.fx = 9; copy->stock_knob.plugin = 7; // an LP Filter now: kept for a VST2 later
+        copy->buses[0].fx.slots[0] = {};
+        auto again = save_project(*copy, *copy_bank, &read);
+        auto third = std::make_unique<Project>();
+        auto third_bank = std::make_unique<PatternBank>();
+        std::array<std::vector<uint8_t>, max_plugins> read_again;
+        CHECK(load_project(again, *third, *third_bank, nullptr, &read_again).empty());
+        CHECK(!third->plugins[5].used() && !third->plugins[9].used() && read_again[5].empty());
+        CHECK(std::string(third->plugins[7].path) == "/media/card/Plugins/lsp-plugins.vst3" && third->stock_knob.plugin == 7);
     }
     // The host: a PLUGIN track with no plug-in yet is silent; once offered, notes reach it and it is heard; a
     // plug-in effect on the track's chain works on what the track plays; a new offer hands the old one back.
@@ -8971,6 +8983,60 @@ void audio_track_playback() {
     for (unsigned b = 0; b < 20 && !host->take_done_audio(back); ++b) host->render(o.data(), 128, 1);
     CHECK(back == pack);
     delete back;
+}
+
+// D13-B: an audio track's take on a Free pattern. It begins at the pattern's top while the pattern is a bar; the shell
+// grows the pattern ahead of it (no pass ends it), then closes it at the end of the bar playing: the take ends where
+// the pattern comes round there. Closed at a bar line already passed (a late press), it ends at once.
+void audio_track_free_take() {
+    const unsigned rate = unsigned(std::lround(dsp::sample_rate()));
+    const unsigned bar_frames = rate * 2; // 4/4 at 120 BPM
+    const uint32_t bar = 4 * ticks_per_quarter;
+    std::vector<int32_t> o(256);
+    auto resize = [&](EngineHost& host, uint32_t length) {
+        Command c {Command::Type::PatternData, 0, 0};
+        c.data = new Pattern;
+        c.data->length = length;
+        c.data->free = false;
+        CHECK(host.send(c));
+    };
+    auto blocks = [&](EngineHost& host, unsigned frames) { for (unsigned b = 0; b < frames / 128; ++b) host.render(o.data(), 128, 1); };
+    for (bool late : {false, true}) {
+        auto project = std::make_unique<Project>();
+        auto bank = std::make_unique<PatternBank>();
+        project->tracks[0].engine = EngineKind::Audio;
+        bank->at[0][0].length = bar;
+        auto host = std::make_unique<EngineHost>();
+        host->load(*project, *bank);
+        host->send({Command::Type::AudioRecord, 0, 0, 0, 0});
+        host->send({Command::Type::Play});
+        blocks(*host, bar_frames / 4); // a quarter into bar 1: begun at the top
+        CHECK(host->audio_take().running() && host->audio_take_pattern() == 0);
+        resize(*host, 2 * bar); // grown ahead of it
+        blocks(*host, bar_frames);
+        resize(*host, 3 * bar);
+        blocks(*host, bar_frames);
+        resize(*host, 4 * bar);
+        CHECK(host->audio_take().running()); // in bar 3: no pass has ended it
+        if (!late) {
+            blocks(*host, bar_frames / 2); // past the middle of bar 3: it ends at the end of bar 3
+            resize(*host, 3 * bar);
+            blocks(*host, bar_frames / 8);
+            CHECK(host->audio_take().running());
+            blocks(*host, bar_frames / 4);
+            CHECK(!host->audio_take().running() && host->audio_take_track() < 0);
+            const auto taken = host->audio_take().taken();
+            CHECK(taken + 128 >= 3 * bar_frames && taken <= 3 * bar_frames + 1);
+        } else {
+            blocks(*host, bar_frames - bar_frames / 4 + bar_frames / 32); // just past bar 4's line: closed at bar 3's end
+            resize(*host, 3 * bar);
+            host->render(o.data(), 128, 1);
+            CHECK(!host->audio_take().running() && host->audio_take_track() < 0);
+            const auto taken = host->audio_take().taken();
+            CHECK(taken > 3 * bar_frames && taken < 3 * bar_frames + bar_frames / 16); // the bit past the line stays in it
+        }
+        host->audio_take().release();
+    }
 }
 
 void freeze_f2b() {
@@ -13475,6 +13541,7 @@ static void* run_tests(void*) {
     prints_f2a();
     freeze_f2b();
     audio_track_playback();
+    audio_track_free_take();
     audio_warp();
     exports_p4();
     modulators_p4();
