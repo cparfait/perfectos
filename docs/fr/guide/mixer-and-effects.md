@@ -112,7 +112,7 @@ strips, **K1**–**K3** règlent toujours le bloc allumé.
 | --- | --- | --- |
 | **B1** | **SENDS** : les quatre envois, avec le premier effet de chaque bus. | Envoi A, B, C. **SHIFT** : panoramique, sortie, envoi D. |
 | **B1** à nouveau | **FX** : la chaîne d'effets du canal. | Les valeurs de l'effet allumé. **SHIFT** : sa deuxième rangée. |
-| **B2** | **EQ** : les neuf bandes sous forme de courbe. **B2** à nouveau : les trois bandes suivantes. | Les trois bandes en main. |
+| **B2** | **EQ** : les neuf bandes sous forme de courbe. **B2** à nouveau : les trois bandes suivantes. | Les trois bandes en main. **SHIFT** : trim, largeur (width). |
 | **B3** | **COMP** : la courbe du compresseur et sa réduction de gain. | Quantité, ratio, vitesse. **SHIFT** : key, mix, gain. |
 
 Les points sous chaque touche montrent quelle page de son bloc est affichée.
@@ -133,7 +133,7 @@ Le bloc que tu choisis reste quand tu choisis un autre canal.
 | Fader | Le niveau du canal sélectionné. |
 | **PAD BANK** | Les pistes, ou bien les submixes, bus, entrée et master (voir [Submixes, bus, entrée et master](#submixes-bus-entrée-et-master)). |
 | **MUTE** | Comme imprimé. Maintenu ou verrouillé : un pad coupe son canal, **SHIFT** + pad le met en solo. **SHIFT** + **MUTE** : tout réactiver. Sur FX, un appui coupe ou réactive l'effet allumé. |
-| **ERASE** + pad | Vide cette piste (demande confirmation). |
+| **ERASE** + pad | Vide cette piste (une annulation). |
 | **ERASE** | Sur FX : retire l'effet allumé. **SHIFT** + **ERASE** le copie. |
 | **SHIFT** + **KNOB FX** | La page d'effets complète du canal sélectionné. **B1** (**MIXER**) revient au mixer. |
 
@@ -191,6 +191,11 @@ octave : 63, 125, 250 et 500 Hz, et 1, 2, 4, 8 et 16 kHz, chacune à ±12 dB.
 | **B2** à nouveau, ou **+** | 4, 8, 16 kHz (**EQ HIGH**) |
 
 ![EQ](../../images/screens/mixereq.png)
+
+**SHIFT** + **K1** règle le trim du canal (le niveau avant l'EQ) et **SHIFT**
++ **K2** sa largeur stéréo (width). Sur l'entrée et le master, **SHIFT** +
+**K1** ne fait rien : le trim de l'entrée est le **K1** d'**INPUT**, celui du
+master est son fader.
 
 La courbe montre les neuf bandes ; les trois en main sont ombrées et tracées
 dans les couleurs des potentiomètres. Derrière la courbe, en gris, tu vois ce
@@ -349,8 +354,8 @@ La page affiche le submix sous le nom du pad, dans la couleur du submix.
 - Mettre le submix en solo laisse le kit audible.
 - **STEMS** écrit le pad dans le WAV du submix, pas dans celui du kit. Un
   export **MPC 3** l'envoie vers le même submix dans MPC 3. Un **LIVE SET** le
-  joue dans le kit et affiche *mixer settings left out* (réglages du mixer
-  laissés de côté).
+  joue dans le kit et affiche **MIXER LEFT OUT** (réglages du mixer laissés
+  de côté).
 - Un kit dont des pads vont vers des submixes ne peut pas être figé : remets-les
   d'abord sur **KIT**.
 
@@ -366,7 +371,10 @@ Sur la page FX, **B1** (**MIXER**) revient au mixer sur ce canal. **B3**
 (**FX**) passe à la chaîne suivante : celle de la piste, celle d'un bus (le
 dernier affiché), celle du master et, sur un kit, la chaîne propre du dernier
 pad (quatre emplacements). L'en-tête nomme la chaîne affichée, et les points
-sous **FX** montrent où tu es.
+sous **FX** montrent où tu es. La chaîne d'un pad de kit est aussi sur le
+Stage du kit : appuie sur **SAMPLE**, puis sur **B3** jusqu'à **FX** (voir
+[Kits et sampling](kits-and-sampling.md)). Le **FX** du Stage d'une piste
+synthé ou keygroup montre la chaîne de la piste.
 
 ![La chaîne d'effets d'une piste](../../images/screens/rack.png)
 
@@ -374,19 +382,30 @@ sous **FX** montrent où tu es.
 
 ![La chaîne d'effets d'un pad](../../images/screens/padfx.png)
 
-- Tourne l'encodeur pour sélectionner un emplacement.
+- **−** / **+** sélectionnent l'effet d'avant ou d'après, et le **+**, comme
+  sur le FX du mixer et le **FX** de Stage : le même plan à chaque entrée
+  dans une chaîne.
+- Tourne l'encodeur pour parcourir les rangées de l'effet sélectionné : sa
+  deuxième rangée et, sur un Compressor ou un Gate, **KEY**. Sur un effet
+  plug-in, il fait défiler les rangées du plug-in.
 - Appuie sur l'encodeur sur le **+** pour ouvrir le choix d'effet. Choisis une
   famille, puis un effet.
 - Appuie sur l'encodeur sur un effet pour ouvrir sa fiche : changer, presets,
   bypass (contourner), déplacer et retirer, sous forme de cartes, avec bypass
-  présélectionné. Tourne l'encodeur pour en choisir une et appuie dessus.
+  présélectionné. La lumière après **BYPASS** (et **TRANSPORT**) est allumée
+  quand il est actif. Tourne l'encodeur pour en choisir une et appuie dessus.
   **B1** la ferme. La fiche d'un effet plug-in a aussi **TRANSPORT** : le
   plug-in entend-il ou non **PLAY** et **STOP** (voir
   [Effets plug-in](plug-ins.md)).
+- Tape sur **MUTE** pour couper ou remettre l'effet sélectionné (maintenu,
+  il coupe comme partout).
 - **ERASE** seul retire l'effet sélectionné. **SHIFT** + **ERASE** le copie,
   placé juste après lui.
-- **K1**–**K3** règlent les valeurs de l'effet. **−** / **+** montrent sa
-  deuxième rangée.
+- **K1**–**K3** règlent les valeurs de l'effet ; **SHIFT** + **K1**–**K3** sa
+  deuxième rangée. Sur un Compressor, les potards suivent le COMP du mixer :
+  **K1** **THRESH**, **K2** **RATIO** (affiché **4:1**), **K3** **ATTACK** ;
+  la deuxième rangée **K1** **RELEASE**, **K2** **MIX**, **K3** **MAKEUP**.
+  Le **TYPE** du Filter est LPF2, BPF2 ou HPF2, comme le filtre d'un pad.
 
 ![Le choix d'effet](../../images/screens/fxpick.png)
 
@@ -446,6 +465,9 @@ ce que tu appuies à nouveau sur **KNOB FX**.
 
 - Tourne l'encodeur ou appuie sur **−** / **+** pour choisir l'effet : les 28
   du MPC, puis les 15 de Perfect'OS. Appuie sur l'encodeur pour le charger.
+  Les effets portent les noms que leur donne le choix d'effet (**Room**, pas
+  Reverb Small) ; un filtre ajoute son type (**Filter LPF2**). Avec les
+  commandes de l'app d'origine activées, Knob FX garde les noms du MPC.
 - **B1** (**A**) et **B2** (**B**) gardent deux réglages des potentiomètres.
   Le fader fait passer l'effet de A à B.
 - Appuie sur des pads pour faire passer des pads de kit (sur un kit) ou des
@@ -472,7 +494,7 @@ pattern : une ligne par punch, là où il sonne.
 - **B3** (**KEEP**) enregistre dans le pattern les punches du dernier passage.
   Ils sont rejoués avec lui et s'arrêtent là où le pattern finit. **ERASE** +
   pad retire les punches gardés d'un pad. **ERASE** + **B3** les retire tous
-  (demande confirmation). Les punches gardés sur une piste la suivent quand tu
+  (une annulation). Les punches gardés sur une piste la suivent quand tu
   déplaces la piste (voir [Sélectionner une piste](tracks.md)).
 - **SHIFT** + **B3** (**QUANTIZE**) active ou coupe la quantification. Activée
   (par défaut), un punch pressé pendant que la séquence joue démarre sur la
@@ -497,7 +519,8 @@ Appuie sur **SHIFT** + **Pad 5** pour le compresseur du master. C'est aussi le
 
 - **K1** attaque, **K2** relâchement, **K3** quantité. **SHIFT** + **K3** In
   Boost.
-- **B1** Sidechain, **B2** Color, **B3** Bypass.
+- **B1** Sidechain, **B2** Color, **B3** On (allumé tant que le compresseur
+  agit).
 - Avec Sidechain actif, les pads sélectionnent la piste qui déclenche le
   compresseur. Sur un kit, appuie sur l'encodeur pour sélectionner un seul pad
   (par exemple la grosse caisse).
@@ -526,7 +549,7 @@ valeur que suit le fader, son nom et le fader. Appuie à nouveau sur **SHIFT** +
 - **K1**–**K3** sont les valeurs favorites de la piste. Tournes-en une et le
   fader la prend. N'importe quel potentiomètre de n'importe quelle page fait
   de même tant que le fader n'est pas épinglé.
-- **B1** (**LOCK**) verrouille le fader sur le volume du dernier pad que tu
+- **B1** (**LOCK**) verrouille le fader sur le niveau du dernier pad que tu
   as joué, sur toutes les pages sauf le mixer, où il commande toujours le
   niveau du canal sélectionné. Les potards et les cibles du fader ne le
   changent pas. Sur une piste sans pads, il commande le niveau de la piste.
@@ -535,8 +558,8 @@ valeur que suit le fader, son nom et le fader. Appuie à nouveau sur **SHIFT** +
 - **B2** (**PIN**) garde le fader sur sa cible actuelle.
 - **B3** (**FADER**) active ou coupe le fader.
 - Tourne l'encodeur pour choisir une cible du fader. La cible que tu choisis
-  est épinglée : **B2** la libère. Sur une piste de kit : Pad Volume, Pad Pan,
-  Pad Tune, Pad Attack, Pad Decay, Pad Cutoff, Kit Volume. Sur toutes les
+  est épinglée : **B2** la libère. Sur une piste de kit : Pad Level, Pad Pan,
+  Pad Tune, Pad Attack, Pad Decay, Pad Cutoff, Kit Level. Sur toutes les
   pistes : Mod Wheel, Track Level, Track Pan, Send A, Send B, Send C, Send D.
   Sur une piste plug-in, keygroup ou MIDI : Pitch Bend, après Mod Wheel.
 

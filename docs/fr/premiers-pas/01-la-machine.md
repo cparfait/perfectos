@@ -75,7 +75,8 @@ dans le [glossaire](../glossaire.md).
    ![Le Menu : GO](../../images/screens/menugo.png)
 
 5. **Appuie sur le pad 14 (PROJECT).**
-   Tu dois voir : la page Project, avec **SAVE AS**, **OPEN** et **NEW**.
+   Tu dois voir : la page Project, avec **SAVE** (**SAVE AS** tant que le
+   projet n'a pas de fichier), **OPEN** et **NEW**.
 
    ![La page Project](../../images/screens/project.png)
 

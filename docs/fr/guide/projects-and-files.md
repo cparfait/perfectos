@@ -18,8 +18,10 @@ Appuie sur **SHIFT** + **Pad 16**.
 
 ![Project](../../images/screens/project.png)
 
-- **B1** (**SAVE AS**) : enregistre le projet sous un nouveau nom. L'ancien
-  fichier reste tel qu'il était.
+- **B1** (**SAVE**) : enregistre tout de suite le projet dans son fichier.
+  Un projet qui n'a pas encore de fichier affiche **SAVE AS**. **SHIFT** +
+  **B1** (**SAVE AS**) l'enregistre sous un nouveau nom ; l'ancien fichier
+  reste tel qu'il était.
 - **B2** (**OPEN**) : la liste des projets.
 - **B3** (**NEW**) : commence un nouveau projet (Perfect'OS demande
   d'abord). La question indique si le projet ouvert est d'abord enregistré
@@ -44,24 +46,30 @@ son propre fichier la première fois : **Project 1**, **Project 2**, etc.
   et l'enregistrement suit.
 - Un projet MPC que tu ouvres n'est pas enregistré en arrière-plan. Appuie
   sur **B1** (**SAVE AS**) pour lui donner son propre fichier.
+- **B1** (**SAVE**) enregistre tout de suite, sans attendre l'enregistrement
+  en arrière-plan.
+- Dans le MENU (**GO**), la tuile **PROJECT** a un bord et un point orange
+  tant que le projet a des modifications non enregistrées.
 - L'écran Exit enregistre avant d'éteindre ou de quitter.
+- **NEW** et **LOAD** d'un autre projet enregistrent d'abord le projet
+  ouvert (**SAVES FIRST**). Un projet pas encore enregistré affiche
+  **CHANGES LOST**, et **LOAD** demande d'abord.
 - Les annulations (undo) et rétablissements (redo) ne sont pas enregistrés
   avec le projet.
-- Pour garder un état antérieur, appuie sur **B1** (**SAVE AS**) avant de
-  continuer.
+- Pour garder un état antérieur, appuie sur **SHIFT** + **B1** (**SAVE AS**)
+  avant de continuer.
 
-Pour n'enregistrer que quand tu le décides, désactive **Autosave** dans
-[Réglages](settings.md) (**SEQ**). Alors :
+Pour n'enregistrer que quand tu le décides, désactive **Autosave** : sur la
+page Project, appuie sur **SHIFT** + **B2** (**AUTOSAVE**). Il s'active ou se
+désactive, et le reste pour tous les projets. Alors :
 
-- **B1** affiche **SAVE** et écrit le projet dans son fichier. Un projet qui
-  n'a pas encore de fichier garde **SAVE AS**.
-- **SHIFT** + **B1** (**SAVE AS**) l'enregistre sous un nouveau nom.
+- **B1** (**SAVE**) est le seul moyen d'écrire le projet dans son fichier.
 - Pour revenir au dernier état enregistré, ouvre la liste, appuie sur le
-  projet ouvert et choisis **REVERT** (**TO SAVED**). Appuie encore pour
-  confirmer.
+  projet ouvert et choisis **REVERT** (**TO SAVED**). Perfect'OS demande
+  d'abord : **B3** (**REVERT**) revient en arrière, **B1** annule.
 - **NEW**, **LOAD** d'un autre projet et l'écran Exit n'enregistrent pas.
   Tant que le projet a des modifications, ils affichent **DISCARDS**
-  (**LOAD** : **CHANGES LOST**), et **LOAD** redemande une fois.
+  (**LOAD** : **CHANGES LOST**), et **LOAD** demande d'abord.
 
 L'en-tête affiche **UNSAVED** en orange tant que le projet a des
 modifications.
@@ -86,16 +94,18 @@ modifications.
   proposent Load et Load kit.
 - Push sur l'encodeur ou **B3** sur un projet ouvre sa fiche (sheet). Ses
   actions sont des cartes. Le projet ouvert propose Save, Save as new,
-  Rename, Duplicate, Move to folder, New folder here, Open at start et
+  Rename, Duplicate, Move to folder, New folder here, Open at start (une
+  lumière après le mot est allumée quand il s'ouvre au démarrage) et
   Delete. Un autre projet propose d'abord Load et **Load kit** (sans les
   patterns), qui charge son premier kit sur la piste sélectionnée. Le
   tempo du projet prend alors celui du kit (voir
   [Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).
 - Save (ou Load) est déjà choisi quand la fiche s'ouvre. Tourne l'encodeur
   pour choisir une autre carte et appuie dessus. **B1** ferme la fiche.
-  Delete affiche **PRESS AGAIN** : appuie une fois de plus pour supprimer.
-- **ERASE** sur un projet ouvre sa fiche sur Delete. Appuie encore sur
-  **ERASE** pour le supprimer. **SHIFT** + **ERASE** le duplique.
+  Delete demande d'abord : **B3** (**DELETE**) supprime le fichier, **B1**
+  annule. L'annulation (undo) ne peut pas le ramener.
+- **ERASE** sur un projet demande de le supprimer, comme Delete. **SHIFT** +
+  **ERASE** le duplique.
 
 > **Pour aller plus loin :** la liste s'ouvre sur le projet ouvert la
 > première fois, puis là où tu l'as laissée. Un projet pas encore enregistré
@@ -103,6 +113,8 @@ modifications.
 > propre dossier et sa propre ligne.
 
 ![La fiche d'un projet](../../images/screens/filesheetscroll.png)
+
+![Delete demande d'abord](../../images/screens/askdelete.png)
 
 Pendant le chargement d'un projet, une fiche Loading montre la progression.
 Le son baisse en fondu puis revient.
@@ -259,7 +271,7 @@ réseau. Perfect'OS continue de fonctionner et garde la carte.
 5. Éjecte **SD Card** sur l'ordinateur quand tu as fini.
 
 Le partage de fichiers reste activé jusqu'à ce que tu le désactives dans
-**SETTINGS** > **AUDIO** > **File sharing**. Tant que l'ordinateur a
+**SETTINGS** > **SYSTEM** > **FILE SHARING**. Tant que l'ordinateur a
 **SD Card** ouvert, l'accès à la carte SD (SD card access) ne démarre pas ;
 éjecte d'abord le disque sur l'ordinateur. Le partage de fichiers demande le
 firmware MPC 1.3.0.12 ; avec le firmware 1.4, il ne démarre pas.

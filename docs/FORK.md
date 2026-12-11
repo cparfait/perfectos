@@ -3,20 +3,25 @@
 Ce document est pour la personne qui maintient le fork. Il dit où en est le
 dépôt, comment le mettre à l'abri, comment cloner, et comment suivre Melodee.
 
-## État au 2026-12-09
+## État au 2026-12-11
 
 - `perfectos-src` est un **worktree lié** : le dépôt principal est
   `../melodee-sample/.git`. La branche de travail est `perfectos` ; `main` y
-  est en retard de 157 commits sur l'amont et ne sert plus.
+  est en retard sur l'amont et ne sert plus.
 - `origin` pointe sur `keremimo/melodee-sample`, **l'amont** : on ne pousse
   rien dessus.
 - **Rien du fork n'est sur un dépôt distant** : les commits de `perfectos`
-  (dont la fusion de Melodee 0.13.2), ceux de `core/perfectos` et le commit
-  JUCE 9.0.7 de `base/perfectos` n'existent que sur ce disque.
+  (dont les fusions de Melodee 0.13.2 et 0.14.2), ceux de `core/perfectos` et
+  le commit JUCE 9.0.7 de `base/perfectos` n'existent que sur ce disque.
 - `sdk/sample-plugin-sdk` est à `origin/main`, sans commit du fork.
-- Les releases `v0.4.1` → `v0.4.1.12` sont dans `dist/` et sont **taguées** ;
-  `v0.4.2` (Melodee 0.13.2) est taguée aussi, son zip reste à produire avec
-  `./release.sh v0.4.2`. Tous ces tags sont locaux (à pousser avec le reste).
+- Les releases `v0.4.1` → `v0.4.2` sont taguées (tags locaux, à pousser avec
+  le reste) ; `v0.4.3` porte Melodee 0.14.2.
+- Sous Windows, `./build.sh` monte `$PWD` dans Docker : depuis Git Bash ce
+  chemin (avec une espace) arrive vide dans le conteneur (« no makefile
+  found »). Lancer l'étape `docker run` à la main avec
+  `MSYS_NO_PATHCONV=1` et `-v "$(pwd -W):/work"`.
+- Un fichier committé en CRLF fait de toute fusion de l'amont un conflit sur
+  le fichier entier : `git ls-files --eol | grep i/crlf` doit rester vide.
 
 ## 1. Mettre le fork sur un dépôt distant (une fois)
 
@@ -24,7 +29,7 @@ Créer trois dépôts **vides** chez l'hébergeur (GitHub, GitLab…) :
 
 1. `perfectos` — ce dépôt.
 2. `ellic-core` — le sous-module `core/`, qui porte la fusion de Melodee
-   0.13.2 dans sa branche `perfectos`.
+   0.14.2 dans sa branche `perfectos`.
 3. `sample-base` — le sous-module `base/`, qui porte JUCE 9.0.7 épinglé
    (branche `perfectos`). Le SDK, lui, reste sur l'amont.
 
@@ -108,7 +113,7 @@ changement utile à Melodee se propose aussi à l'amont.
 # 2. build + signature
 ./release.sh v0.4.3
 # 3. tag : git describe le reprend sur la page SYSTEM
-git tag -a v0.4.2 -m "Perfect'OS 0.4.2"
+git tag -a v0.4.3 -m "Perfect'OS 0.4.3"
 # 4. sauvegarde + push
 tools/backup.sh
 git push fork perfectos && git push fork --tags

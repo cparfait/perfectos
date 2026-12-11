@@ -36,10 +36,9 @@ D'autres mots (piste, séquence, pattern…) sont expliqués dans le
 ## La page MIDI Config
 
 Appuie sur **SHIFT** + **Pad 8**, puis ouvre **MIDI**. Tourne l'encodeur
-jusqu'à une ligne. **K1** la règle : sa carte affiche le nom de la ligne et
-sa valeur. **−** / **+** la font avancer d'une valeur à la fois. **MIDI
-panic** et **Reset factory settings** se déclenchent avec **Push** (appui
-sur l'encodeur). **Push** sur une ligne Remote CC lance l'apprentissage
+jusqu'à une ligne. **K1** la règle : sa carte (**VALUE**) affiche la valeur
+de la ligne. **−** / **+** la font avancer d'une valeur à la fois. **MIDI
+panic** se déclenche avec **Push** (appui sur l'encodeur). **Push** sur une ligne Remote CC lance l'apprentissage
 (learn) : bouge une commande sur ton contrôleur, et la ligne prend son CC,
 tandis que **Remote channel** prend son canal. **B1** revient en arrière.
 En haut de l'écran, **IN** et **OUT** s'allument quand du MIDI entre ou
@@ -63,16 +62,17 @@ sort.
 | Send program change | On ou off. On : quand tu choisis un preset sur une piste de plug-in, il sort en program change. Voir [Envoyer des program changes](#envoyer-des-program-changes). |
 | Remote channel | Off ou 1–16 : le canal des Remote CC |
 | Remote track CC | Sélectionne une piste. La valeur 0 est la piste 1. CC 102 par défaut. |
-| Remote pattern CC | Lance un pattern sur la piste sélectionnée. La valeur 0 est A01. CC 103 par défaut. |
+| Remote pattern CC | Lance un pattern sur la piste sélectionnée. La valeur 0 est A1. CC 103 par défaut. |
 | Remote sequence CC | Lance une séquence. La valeur 0 est la première séquence. CC 104 par défaut. |
 | Remote play CC | Off ou un CC : un appui lance la lecture, et l'arrête pendant la lecture. Voir [Exemple 7](#exemple-7--démarrer-et-arrêter-avec-une-pédale). |
 | Remote record CC | Off ou un CC : un appui fait ce que fait **SEQ RECORD** |
 | Remote preset CC | Off ou un CC : un bouton rotatif qui fait défiler les presets de la piste sélectionnée. Voir [Exemple 6](#exemple-6--faire-défiler-les-presets-avec-un-bouton-rotatif). |
 | Remote preset knob | Comment ce bouton envoie ses valeurs : Absolute, Binary offset, 2's complement, Signed bit ou Signed bit 2 |
 | CV/sync out | On ou off : des impulsions d'horloge sur la sortie sync pendant la lecture, et la sortie reste basse à **STOP**. **CV/sync base** (1–8) × **CV/sync division** (1–24) donnent le nombre d'impulsions par noire ; chaque impulsion reste haute la moitié de sa durée. À cadence élevée, le panneau du MPC peut laisser passer des impulsions. |
-| Parameter, Knob FX and Fader takeover | Comme dans Settings, **KNOBS** : Pickup, Scaled ou Instant |
 | MIDI panic | Push : arrête toutes les notes, sur tous les canaux et tous les ports |
-| Reset factory settings | Push, puis **B3** pour réinitialiser ou **B1** pour garder. Tes sons favoris (étoilés) et le choix Basic ou Full sont conservés. |
+
+Les lignes de reprise (takeover) sont dans Settings, **KNOBS**, et **Reset
+factory settings** dans Settings, **SYSTEM**.
 
 ## Ce que Perfect'OS reçoit et envoie
 
@@ -109,7 +109,7 @@ sort.
 - **Horloge MIDI en entrée** (MIDI clock in) : Start, Continue, Stop, Song
   Position et tempo. L'en-tête affiche **EXT CLOCK**. Tant que l'horloge
   arrive, c'est elle qui fixe le tempo : si tu tournes le tempo ou tapes
-  **TAP TEMPO**, l'écran affiche **Tempo locked to MIDI sync**. Règle
+  **TAP TEMPO**, l'écran affiche un cadenas et **MIDI SYNC**. Règle
   **MIDI sync in** sur **Off** pour régler le tempo sur le MPC.
 
 > **Pour aller plus loin :** Continue reprend la lecture à partir de la Song
@@ -241,7 +241,7 @@ selon la version de MIDI Control Center.
 | Commande du MiniLab 3 | Règle-la pour envoyer | Dans Perfect'OS |
 | --- | --- | --- |
 | Fader 1 | CC 102, canal 16, plage 0–15 | Sélectionne les pistes 1–16 |
-| Pads 1–8, banque A | CC 103, canal 16, valeurs 0–7 | Lance les patterns A01–A08 sur la piste sélectionnée |
+| Pads 1–8, banque A | CC 103, canal 16, valeurs 0–7 | Lance les patterns A1–A8 sur la piste sélectionnée |
 | Pads 1–8, banque B | CC 104, canal 16, valeurs 0–7 | Lance les séquences 1–8 |
 
 1. Dans Perfect'OS, règle **Remote channel** sur **16**. **Remote track

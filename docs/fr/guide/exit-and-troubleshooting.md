@@ -30,10 +30,10 @@ est choisi à l'ouverture de l'écran. L'en-tête affiche **UNSAVED** tant que
 le projet a des modifications non enregistrées, et **SAVED** une fois
 qu'elles sont gardées.
 
-> **Pour aller plus loin :** avec **Autosave** désactivé dans Settings,
-> **POWER OFF** et **MPC APP** n'enregistrent pas : ils affichent
-> **DISCARDS** (« abandonne les changements ») tant que le projet a des
-> modifications.
+> **Pour aller plus loin :** avec **Autosave** désactivé (page Project,
+> **SHIFT** + **B2**), **POWER OFF** et **MPC APP** n'enregistrent pas : ils
+> affichent **DISCARDS** (« abandonne les changements ») tant que le projet a
+> des modifications.
 
 Au prochain démarrage, Perfect'OS ouvre le projet réglé pour s'ouvrir au
 démarrage ou, à défaut, le dernier projet que tu as ouvert ou enregistré.

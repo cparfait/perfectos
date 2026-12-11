@@ -117,8 +117,8 @@ s'agissait d'un sample tout neuf.
 
    ![La chaîne d'effets d'un pad](../../images/screens/padfx.png)
 
-10. **Tourne l'encodeur jusqu'au +, appuie dessus, choisis une famille puis
-    un effet** (par exemple **Dirt**, puis **Drive**).
+10. **Va sur le + avec la touche +, appuie sur l'encodeur, choisis une
+    famille puis un effet** (par exemple **Dirt**, puis **Drive**).
     Tu dois entendre : en frappant le pad, son son transformé. Règle l'effet
     avec **K1**–**K3** jusqu'à ce qu'il te plaise.
 
@@ -153,8 +153,9 @@ s'agissait d'un sample tout neuf.
   Stems ne fonctionne pas non plus sur un instrument échantillonné
   (keygroup).
 - **Un message parle de mémoire.** **BEST** demande plus de mémoire. Quand un
-  long sample ne tient pas, le message indique s'il tiendrait avec **BEST**
-  éteint : appuie sur **B2** pour l'éteindre, puis relance.
+  long sample ne tient pas, le message affiche **MEMORY FULL**, ou **BEST
+  OFF FITS** s'il tiendrait avec **BEST** éteint : appuie alors sur **B2**
+  pour l'éteindre, puis relance.
 - **Tu ne trouves pas les stems.** Ils vont sur les quatre pads vides **qui
   suivent** le pad de la boucle, parfois dans la banque suivante. Regarde
   les numéros dans la fenêtre **STEMS** et change de banque avec **−** /

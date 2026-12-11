@@ -51,7 +51,7 @@ inventer un rythme qui n'existait pas.
 
    ![Le navigateur de samples](../../images/screens/samples.png)
 
-2. **Appuie sur B3 (PREVIEW), puis sur B2 pour passer de la carte (CARD) aux
+2. **Appuie sur B2 (PREVIEW), puis sur B3 pour passer de la carte (CARD) aux
    sons d'usine (INTERNAL) si ta carte est vide.**
    Tu dois entendre : chaque fichier jouer quand tu arrives dessus. Le fader
    règle le niveau d'écoute.
@@ -83,19 +83,20 @@ inventer un rythme qui n'existait pas.
 
    ![Record](../../images/screens/record.png)
 
-8. **Appuie sur B2 (INPUT) pour ouvrir Input Config. Tourne K1 jusqu'à Mic
-   (ou Rear, si une source est branchée derrière). Règle le gain avec SHIFT
-   + K3.**
-   Tu dois voir : la source choisie sur la carte de **K1**. **B1**
+8. **Tourne K1 jusqu'à Mic (ou Rear, si une source est branchée derrière).
+   Règle le gain avec SHIFT + K3.**
+   Tu dois voir : avant une prise, la page Record dessine les entrées comme
+   des prises jack ; celle que tu écoutes s'allume. **B2** (**INPUT FX**)
+   ferait passer l'entrée dans les effets de Knob FX : n'y touche pas pour
+   l'instant. **B1**
    (**MONITOR**) règle l'écoute de l'entrée : Off, Auto ou On. Avec le
    micro, branche un casque : quand tu choisis Mic pendant que le
    haut-parleur joue, Monitor passe sur Off, et pendant l'écoute du micro le
    haut-parleur se tait. Avec un casque branché, Monitor reste comme il est.
 
-   ![Input Config](../../images/screens/inputconfig.png)
+   ![Record avant une prise : les entrées](../../images/screens/inputconfig.png)
 
-9. **Reviens sur Record (SHIFT + appui sur l'encodeur revient d'une page en
-   arrière). Mets K2 sur Free. Tape un pad vide, puis fais ton son : claque
+9. **Mets K2 sur Free. Tape un pad vide, puis fais ton son : claque
    des mains, tape sur une table, dis « tchak ».**
    Tu dois voir : l'enregistrement démarrer quand le son dépasse le seuil.
    Pour démarrer tout de suite, appuie de nouveau sur l'encodeur.
@@ -131,20 +132,22 @@ inventer un rythme qui n'existait pas.
     ![Corriger une coupe](../../images/screens/chopfine.png)
 
 15. **Appuie sur B3 (TO PADS).**
-    Tu dois voir : une fenêtre qui indique le nombre de tranches et le
-    premier pad vide où elles iront (par exemple **from A05**).
+    Tu dois voir : les tranches posées tout de suite sur les pads vides, puis
+    Stage s'ouvrir. L'en-tête dit où elles sont allées et combien il y en a
+    (par exemple **B01 · 12 POLY**). **SHIFT** + **−** annule.
 
-16. **Tourne l'encodeur jusqu'à POLY, et vérifie la carte PATTERN.**
-    Tu dois voir : **POLY** choisi (les tranches peuvent se superposer).
-    **MONO** joue une tranche à la fois ; **KIT** regroupe les sons qui se
-    ressemblent sur un même pad. Quand la carte **PATTERN** est allumée, TO
-    PADS écrit aussi un pattern qui rejoue la boucle d'origine (enfonce
-    l'encodeur sur la carte pour l'allumer ou l'éteindre).
+16. **Lis sans rien toucher : au départ, les tranches sont en POLY.**
+    **POLY** : les tranches peuvent se superposer. **MONO** joue une tranche
+    à la fois ; **KIT** regroupe les sons qui se ressemblent sur un même pad.
+    Pour choisir autre chose (ou une autre banque), maintiens **B3** sur la
+    page Chop au lieu d'appuyer : la fenêtre **TO PADS** s'ouvre. Quand sa
+    carte **PATTERN** est allumée, TO PADS écrit aussi un pattern qui rejoue
+    la boucle d'origine.
 
-17. **Va sur POLY et enfonce l'encodeur.**
-    Tu dois voir : les tranches posées sur les pads vides, puis Stage
-    s'ouvrir. Si **PATTERN** était allumé, appuie sur **PLAY** : tu entends
-    ta boucle, rejouée par les pads.
+17. **Frappe les pads de tes tranches.**
+    Tu dois entendre : chaque tranche sur son pad. Si **PATTERN** était
+    allumé, appuie sur **PLAY** : tu entends ta boucle, rejouée par les
+    pads.
 
 18. **Lance un pattern vide : maintiens SEQ et appuie sur un pad de pattern
     éteint.**
@@ -162,13 +165,13 @@ inventer un rythme qui n'existait pas.
   le dernier pad frappé, indiqué dans l'en-tête. Annule (**SHIFT** + **−**),
   frappe le bon pad et recharge. **SHIFT** + pad charge sur le prochain pad
   vide.
-- **Je ne trouve pas mes fichiers.** Vérifie le lecteur avec **B2**
+- **Je ne trouve pas mes fichiers.** Vérifie le lecteur avec **B3**
   (**CARD** ou **INTERNAL**). Pour copier des sons depuis un ordinateur sans
   retirer la carte, branche le MPC en USB-C et ouvre
   **http://perfectos.local**, onglet **Fichiers**.
 - **L'enregistrement ne démarre pas.** Le son ne dépasse pas le seuil :
-  baisse **K3** sur Record, monte le gain (**SHIFT** + **K3** sur Input
-  Config), ou appuie de nouveau sur l'encodeur pour démarrer tout de suite.
+  baisse **K3** sur Record, monte le gain (**SHIFT** + **K3** sur
+  Record), ou appuie de nouveau sur l'encodeur pour démarrer tout de suite.
   Si la source Mic affiche **IN USE**, les entrées arrière sont déjà
   utilisées (par une piste MIDI ou le Looper) : le micro et les entrées
   arrière ne servent pas en même temps.
@@ -181,10 +184,10 @@ inventer un rythme qui n'existait pas.
 - **SAMPLE SELECT** ouvre le navigateur ; l'encodeur charge le fichier sur
   le dernier pad frappé.
 - Sur **TRIM** (**SAMPLE**), **K1** règle le début et **K2** la fin.
-- **SAMPLE RECORD** ouvre Record ; **B2** (**INPUT**) choisit la source ; un
-  pad lance la prise.
+- **SAMPLE RECORD** ouvre Record ; **K1** choisit la source ; un pad lance
+  la prise.
 - **CHOP** découpe : **K3** le type, **SHIFT** + **K3** le seuil, **B3**
-  (**TO PADS**) pose les tranches.
+  (**TO PADS**) pose les tranches (maintenu : la fenêtre pour choisir).
 - Les tranches posées se jouent et s'enregistrent comme n'importe quels pads.
 
 ## Petit défi

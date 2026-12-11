@@ -95,9 +95,9 @@ net.
    garde rien ; la lancer ne change aucun pattern. Elle est maintenant la
    **séquence en main** : la prochaine modification sera pour elle.
 
-8. **Sélectionne la piste 1 (PAD BANK + pad 1). Maintiens SEQ, maintiens le
-   pad 1 et appuie sur le pad 2. Relâche, puis maintiens de nouveau SEQ et
-   appuie sur le pad 2.**
+8. **Sélectionne la piste 1 (PAD BANK + pad 1). Maintiens SEQ, appuie sur
+   SHIFT + ERASE, puis sur le pad 1 et sur le pad 2. Relâche, puis maintiens
+   de nouveau SEQ et appuie sur le pad 2.**
    Tu dois voir : tant que **SEQ** est maintenu, le pad 2 faiblement allumé
    après la copie (un pattern qui contient des notes), puis vif une fois
    lancé (le pattern qui joue). La séquence 2 garde ce pattern 2, et garde
@@ -157,8 +157,8 @@ net.
   **B2** (**CAPTURE**) sur Sequences.
 - **J'ai modifié le refrain et le couplet a changé aussi.** Les deux
   séquences gardaient le même pattern : les patterns sont partagés. Annule
-  (**SHIFT** + **−**), copie le pattern (pad maintenu + autre pad, avec
-  **SEQ** maintenu) et lance la copie.
+  (**SHIFT** + **−**), copie le pattern (**SEQ** maintenu, **SHIFT** +
+  **ERASE**, puis le pattern et sa destination) et lance la copie.
 - **MUTE coupe des pads au lieu des pistes.** Tu es sur une page de kit.
   Ouvre le mixer (**PAD FX** + **KNOB FX**) : là, les pads coupent des
   pistes.

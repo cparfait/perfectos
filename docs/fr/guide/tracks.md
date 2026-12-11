@@ -30,8 +30,7 @@ touche est maintenue, sur n'importe quelle page.
   piste, puis sur un pad, pour copier la piste à cet endroit.
 - Pendant un déplacement ou une copie, l'écran montre les pistes. **B1**
   (**BACK**) revient d'une étape.
-- Appuie sur **ERASE** + pad pour vider cette piste (demande confirmation
-  d'abord).
+- Appuie sur **ERASE** + pad pour vider cette piste (une annulation).
 - Tourne l'encodeur ou appuie sur **−** / **+** pour changer la banque du
   kit.
 
@@ -141,9 +140,9 @@ milieu. **B1** (**BACK**) revient aux types.
 
 Tant que la piste n'est pas créée, les autres boutons attendent. **PLAY**,
 **STOP** et **TAP TEMPO** marchent toujours, et **PAD BANK** + pad choisit
-une autre piste. Pour aller sur Project ou Settings, maintiens l'encodeur
-pour ouvrir le [Menu](basics.md), appuie sur **B3** (**GO**), puis sur le
-pad 14 (Project) ou le pad 15 (Settings).
+une autre piste. **SHIFT** + **Pad 16** ouvre Project et **SHIFT** +
+**Pad 8** ouvre Settings, comme imprimé sur la machine. Le
+[Menu](basics.md#le-menu) y mène aussi.
 
 Sur l'écran des types, **B1** (**CANCEL**) choisit la piste non vide la
 plus proche. Quand toutes les pistes sont vides, **B1** n'a pas de
@@ -177,9 +176,10 @@ jouent toujours le son en direct.
 
 ![Le panneau PRINT](../../images/screens/print.png)
 
-À côté des pads, le panneau indique combien de patterns sont allumés,
-l'espace que les prints prendront sur la carte, et le CPU que le gel fait
-gagner. Pendant la fabrication des prints, **B1** (**CANCEL**) les annule.
+À côté des pads, deux barres montrent la carte et le CPU. **CARD** : la
+place utilisée sur la carte, avec la part que prennent les prints en couleur
+glace et leur taille en Mo. **CPU** : la charge de la piste, avec la part
+que le gel fait gagner en couleur glace et combien (**−22 %**). Pendant la fabrication des prints, **B1** (**CANCEL**) les annule.
 La piste joue en direct jusqu'à ce que les prints soient prêts, puis
 bascule sur un début de mesure.
 

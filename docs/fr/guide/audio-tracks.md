@@ -57,12 +57,19 @@ entends le micro, pour éviter le larsen. L'en-tête affiche alors
 
 ## Enregistrer
 
-1. Sélectionne le pattern dans lequel enregistrer. Sa longueur est celle de la
-   prise : règle-la sur **Patterns** (**K1**).
+1. Sélectionne le pattern dans lequel enregistrer. Un pattern vide est
+   **Free** (longueur libre) : la prise fixe sa longueur (voir
+   [Longueur libre](#longueur-libre)). Un pattern dont la longueur est réglée
+   sur **Patterns** (**K1**), ou qui a déjà une prise, enregistre un passage
+   de cette longueur. **INPUT** dit lequel : **RECORDS A1 BAR BY BAR** ou
+   **RECORDS A1 ONCE**.
 2. Appuie sur **SEQ RECORD**. La pastille du pattern devient rouge : la piste
-   est armée (prête à enregistrer).
-3. Appuie sur **PLAY**. Après le décompte (s'il est activé), un passage du
-   pattern est enregistré depuis son début. À la fin du passage,
+   est armée (prête à enregistrer). Elle affiche **FREE** pour un pattern
+   vide, et **REPLACES** quand le pattern a déjà une prise. Sur les autres
+   pages, l'en-tête affiche en rouge **FREE**, **1 PASS** ou **REPLACES
+   TAKE**.
+3. Appuie sur **PLAY**. Après le décompte (s'il est activé), la prise démarre
+   au début du pattern. Pour un seul passage : à la fin du passage,
    l'enregistrement s'arrête, **SEQ RECORD** s'éteint et le pattern continue
    avec sa nouvelle prise.
 
@@ -79,6 +86,40 @@ entends le micro, pour éviter le larsen. L'en-tête affiche alors
 - Enregistrer dans un pattern qui a déjà une prise la remplace. Appuie sur
   **SHIFT** + **−** (Undo, annuler) pour retrouver l'ancienne prise.
 
+### Longueur libre
+
+Un pattern audio vide s'allonge pendant que tu enregistres, comme un pattern
+de notes (voir [Longueur libre](sequencing.md#longueur-libre)).
+
+1. Sélectionne un pattern vide et appuie sur **SEQ RECORD**, puis sur
+   **PLAY**. La prise démarre au début du pattern, et le pattern s'allonge
+   d'une mesure à la fois. Le cadre montre les mesures déjà enregistrées et
+   **BAR 3**.
+2. Appuie de nouveau sur **SEQ RECORD**, ou sur **STOP**. Le pattern se
+   termine à la fin de la mesure en cours, et la prise avec lui. Un message
+   donne la longueur : **A1 · 3 BARS**.
+
+![Une prise Free](../../images/screens/stageaudiofree.png)
+
+- Si tu appuies pendant la première croche d'une mesure, le pattern se
+  termine sur la barre de mesure que tu viens de passer. La prise joue
+  jusqu'à cette barre ; ce qui a été enregistré après reste dans le fichier,
+  et **END** sur **CLIP** le fait revenir.
+- Quand d'autres pistes jouent des patterns qui contiennent des notes, le
+  pattern prend la longueur du plus long d'entre eux, et enregistre un
+  passage de cette longueur.
+- Une prise où rien n'a été enregistré laisse le pattern en Free. Une seule
+  annulation retire la prise et remet le pattern en Free.
+
+### Enregistrer une boucle du Looper
+
+**COMMIT** sur la feuille du Looper met la boucle dans le pattern en main de
+la piste audio sélectionnée, comme prise ; la feuille le nomme :
+**TO 13 · A1**. Le pattern prend la longueur de la boucle en mesures
+entières, et la boucle continue de jouer. Une boucle ne peut pas être
+transférée (commit) pendant qu'elle enregistre ou fait un overdub. **SHIFT**
++ **−** (Undo) remet le pattern comme il était. Voir [Looper](looper.md).
+
 ## Modifier la prise
 
 **B1** (**CLIP**) modifie la prise du pattern en cours. La prise joue toujours
@@ -89,14 +130,17 @@ de l'enregistrement elle joue. Tourne l'encodeur pour des pas fins.
 
 | Page | K1 | K2 | K3 |
 | --- | --- | --- | --- |
-| **CLIP** | **LEVEL** (−60 à +12 dB) | **START** | **END** |
+| **CLIP** | **START** | **END** | **LEVEL** (−60 à +12 dB) |
 | **FADES** (**B1** une deuxième fois) | **FADE IN** | **FADE OUT** | **REVERSE** |
 | **WARP** (**B1** une troisième fois) | **WARP** : Off, Stretch ou Repitch | **BPM** | **SEMI** (**SHIFT** : **FINE**) |
 
 **FADE IN** et **FADE OUT** sont les fondus d'entrée et de sortie ;
 **REVERSE** joue la prise à l'envers.
 
-**B3** ouvre **FX**, comme sur les autres pistes. Le niveau, le panoramique et
+**B3** ouvre **FX**, comme sur les autres pistes : **−** / **+** passent
+d'un effet à l'autre, un appui sur l'encodeur en modifie un, **MUTE** le
+coupe ou le remet et **ERASE** le retire (voir
+[Pistes d'instrument et MIDI](instrument-and-midi-tracks.md)). Le niveau, le panoramique et
 les envois de la piste sont sur le [mixer](mixer-and-effects.md).
 
 ## Patterns et Song

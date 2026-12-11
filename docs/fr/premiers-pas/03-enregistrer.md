@@ -109,8 +109,8 @@ dans un tableau.
     Tu dois entendre : les coups de ce pad disparaître pendant que tu tiens
     les deux. Ceux qui passent avant ou après restent. Pour effacer
     **toutes** les notes d'un pad d'un coup : frappe ce pad, puis appuie sur
-    **ERASE** + **SEQ RECORD**. Perfect'OS demande d'abord ; **B3**
-    confirme, **B1** annule.
+    **ERASE** + **SEQ RECORD**. C'est immédiat, et **SHIFT** + **−** les
+    ramène.
 
 11. **Écoute ton timing. Si un coup traîne, appuie sur SHIFT + Pad 10.**
     C'est **Rec Quantize**. Il est activé au départ : tes notes se calent
@@ -121,22 +121,22 @@ dans un tableau.
 
 12. **Pour recaler un pattern déjà enregistré, appuie sur SHIFT + Pad 14 :
     c'est Time Correct.**
-    Tu dois voir : la page **Time Correct**. **K1** règle la grille, **K2**
-    la force (à 100 %, les notes tombent pile sur la grille), **K3** le
+    Tu dois voir : la page **Time Correct**. **K1** règle la force (à
+    100 %, les notes tombent pile sur la grille), **K2** la grille, **K3** le
     swing.
 
     ![Time Correct](../../images/screens/timecorrect.png)
 
-13. **Tourne K2 vers 100 %, puis appuie plusieurs fois sur B3 (QUANTIZE)
+13. **Tourne K1 (la force) vers 100 %, puis appuie plusieurs fois sur B3 (QUANTIZE)
     pendant la lecture.**
     Tu dois entendre : la différence entre ton jeu d'origine et le jeu
     recalé. Rien n'est encore déplacé : Time Correct change seulement la
     façon dont le pattern joue.
 
 14. **Tourne K3 (swing) vers 60 %.**
-    Tu dois entendre : le rythme se mettre à balancer. Le swing a besoin
-    d'un peu de force : à 0 % de force, sa carte est grisée. À 50 %, c'est
-    droit ; au-delà, ça balance.
+    Tu dois entendre : le rythme se mettre à balancer. Le swing joue quelle
+    que soit la force. À 50 %, c'est droit ; au-delà, ça balance. C'est le
+    même swing que **K3** sur Patterns.
 
 15. **Appuie sur B1 (APPLY), puis sur SHIFT + Pad 14 pour fermer.**
     Tu dois entendre : le même son qu'avant. Les notes sont maintenant

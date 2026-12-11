@@ -19,7 +19,7 @@ machine. For every detail, read the [user guide](GUIDE.md).
 
 | Button | Press | With **SHIFT** |
 | --- | --- | --- |
-| **SAMPLE** | Stage, the sound pages. Held: the Pads page. | Input Config |
+| **SAMPLE** | Stage, the sound pages. Held: the Pads page. | Record, with the inputs |
 | **SAMPLE SELECT** | Sample browser; again, closes it. | Save Sample |
 | **SEQ** | Sequences, Patterns, Roll. Held: the pads launch patterns. | Step Edit |
 | **PAD BANK** | Tap: next bank. Held + pad: select a track. | Previous bank |
@@ -42,7 +42,7 @@ machine. For every detail, read the [user guide](GUIDE.md).
 | Play the pads | Hit harder for louder. Pad 1 is bottom left. Short **PAD BANK**: next bank. |
 | Record a pattern | **SEQ RECORD** (armed), **PLAY**, play the pads. Each pass adds on. **SEQ RECORD** stops, then **STOP**. |
 | Load a kit | **SAMPLE SELECT**, push the encoder on a kit (pads icon), **LOAD KIT**: **WHOLE KIT**. **SAMPLE SELECT** closes. |
-| Save the project | By itself, 3 s after your last move while nothing plays. To name it: **SHIFT** + **Pad 16**, **B1** (**SAVE AS**), type the name on the pads, **B3** (**SAVE**). |
+| Save the project | By itself, 3 s after your last move while nothing plays. At once: **SHIFT** + **Pad 16**, **B1** (**SAVE**). To name it: **SHIFT** + **B1** (**SAVE AS**; **B1** on a project never saved), type the name on the pads, **B3** (**SAVE**). |
 | Undo | **SHIFT** + **−** (redo: **SHIFT** + **+**). Hold **SHIFT** + **−**: the undo list. |
 
 ## Learn on the machine

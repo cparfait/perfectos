@@ -125,7 +125,7 @@ La même page met Perfect'OS à jour : dépose le zip de la version sur
 > piste se met en place toute seule. Copie-la par-dessus l'ancien fichier sur
 > la carte (depuis cette page, via l'accès à la carte, ou autrement). Un
 > instant après la fin de la copie, Perfect'OS la rouvre, avec le son qu'elle
-> avait. L'en-tête affiche **Reloaded** et le nom du plug-in. La piste est
+> avait. L'en-tête affiche le nom du plug-in et **RELOADED**. La piste est
 > muette pendant l'ouverture. Perfect'OS ne surveille que le fichier du
 > plug-in lui-même (la bibliothèque d'un bundle), pas les dossiers à côté :
 > si tu modifies ceux-ci, choisis à nouveau le plug-in avec **SAMPLE SELECT**.
@@ -190,10 +190,9 @@ est ouvert (voir [L'écran propre d'un plug-in](#lécran-propre-dun-plug-in)).
 - Maintiens **SHIFT** sur **PRESETS**, **PANEL** ou **EDIT** pour les touches
   propres au plug-in. **SHIFT** + **B1** (**PLUG-INS**) ouvre le sélecteur,
   comme **SAMPLE SELECT**. **SHIFT** + **B2** (**PRESETS**) ouvre les presets
-  du plug-in, s'il en a. Choisir un autre plug-in dans le sélecteur demande
-  d'abord « Replace Surge XT? » (remplacer Surge XT ?). Le son et les réglages
-  de l'ancien plug-in disparaissent ; **SHIFT** + **−** (annuler) le ramène
-  avec ses réglages. La même question s'affiche sur un emplacement d'effet.
+  du plug-in, s'il en a. Choisir un autre plug-in dans le sélecteur
+  remplace tout de suite celui en place, sur une piste ou sur un emplacement
+  d'effet. **SHIFT** + **−** (annuler) ramène l'ancien avec ses réglages.
 - Chaque plug-in entend le Play et le Stop de Perfect'OS, le tempo et la
   position dans le morceau. Son propre séquenceur ne joue donc que pendant que
   Perfect'OS joue. **SHIFT** + **B3** (**TRANSPORT**) règle si le plug-in
@@ -219,7 +218,9 @@ est ouvert (voir [L'écran propre d'un plug-in](#lécran-propre-dun-plug-in)).
 La page reste ouverte : tu peux essayer chaque preset à la suite. **K1**–**K3**
 règlent toujours les trois paramètres affichés sur **EDIT**. **B1** revient en
 arrière. Appuie sur l'encodeur sur la page **PRESETS** de Stage, ou sur
-**SHIFT** + **B2**, pour ouvrir la même liste.
+**SHIFT** + **B2**, pour ouvrir la même liste. Chaque chargement de preset
+est une étape d'annulation : **SHIFT** + **−** (annuler) ramène le son
+d'avant, retouches à la main comprises, une fois le plug-in rouvert.
 
 ![Presets d'un plug-in](../../images/screens/pluginpresets.png)
 

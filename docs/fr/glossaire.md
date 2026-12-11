@@ -25,8 +25,9 @@ pistes ensemble. On en enchaîne plusieurs pour faire un morceau. Dans
 Perfect'OS, les séquences sont désactivées par défaut : active-les dans
 Settings > **SEQ** > **Sequences**.
 
-**Pattern** : les notes d'une piste pour une séquence. Une piste peut avoir
-plusieurs patterns et passer de l'un à l'autre.
+**Pattern** : les notes d'une piste, que le sampleur rejoue en boucle. Une
+piste peut avoir plusieurs patterns et passer de l'un à l'autre. Un pattern
+est nommé par sa banque et son pad, de **A1** à **H16**.
 
 **Mesure** et **temps** : une mesure dure le plus souvent 4 temps. Le tempo
 (BPM) dit combien de temps par minute.
@@ -42,7 +43,8 @@ la grille la plus proche (croche, double croche...). Ça rend le jeu net ; trop,
 ça le rend raide.
 
 **Swing** : décale un coup sur deux de la grille pour donner du groove. 50 %
-est droit, au-delà ça balance.
+est droit, au-delà ça balance. Chaque pattern a son swing (**K3** sur
+Patterns) ; la page Tempo en ajoute un pour toutes les pistes.
 
 **Mute group** (groupe de coupure, ou « choke ») : des pads qui se coupent
 entre eux. Le cas classique : le charley fermé coupe le charley ouvert, comme

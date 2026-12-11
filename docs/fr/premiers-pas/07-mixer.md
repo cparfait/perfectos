@@ -125,7 +125,8 @@ te donnent des effets de performance sous les doigts.
 11. **Appuie sur PAD BANK, puis sur le pad 16.** Appuie sur **B3**, puis
     **appuie sur l'encodeur**.
     Tu dois voir : le master sélectionné et son compresseur activé. Le
-    compresseur rend le niveau plus régulier ; **K3** règle sa quantité.
+    compresseur rend le niveau plus régulier ; **K1** règle sa quantité,
+    **K2** le ratio et **K3** la vitesse.
     Regarde les voyants à droite de l'écran : le rouge veut dire que tu es
     tout près de la saturation. Si ça arrive souvent, baisse les pistes les
     plus fortes.

@@ -19,14 +19,14 @@ sur la machine. Pour tout le détail : le [guide](GUIDE.md).
 
 | Bouton | Appui | Avec **SHIFT** |
 | --- | --- | --- |
-| **SAMPLE** | Stage, les pages de son. Tenu : la page Pads. | Input Config |
+| **SAMPLE** | Stage, les pages de son. Tenu : la page Pads. | Input Config (Record, avec les entrées) |
 | **SAMPLE SELECT** | Navigateur de samples ; une 2e fois, le ferme. | Save Sample |
 | **SEQ** | Sequences, Patterns, Roll. Tenu : les pads lancent les patterns. | Step Edit |
 | **PAD BANK** | Tap : banque suivante. Tenu + pad : choisit une piste. | Banque précédente |
 | **SEQ RECORD** | Arme ou arrête l'enregistrement. | Recall |
 | **PLAY** / **STOP** | Lecture depuis le début / stop. | Continue / coupe toutes les notes |
 | **TAP TEMPO** | Tap tempo. Tenu : la page Tempo. | Métronome Off, On, Rec |
-| **ERASE** | Tenu + pad : l'efface. | Copier |
+| **ERASE** | Tenu + pad : l'efface (**SHIFT** + **−** le ramène). | Copier |
 | **MUTE** | Mode Mute. Tap : reste actif ; tenu : le temps du maintien. | Réactive tout |
 | **16 LEVELS** | 16 Levels activé ou désactivé. | Type de 16 Levels |
 | **NOTE REPEAT** | Tap : reste actif ; tenu : le temps du maintien. | Arpège en notes (Roll) |
@@ -41,8 +41,8 @@ sur la machine. Pour tout le détail : le [guide](GUIDE.md).
 | --- | --- |
 | Jouer les pads | Frappe : plus fort, plus de volume. Pad 1 en bas à gauche. **PAD BANK** bref : banque suivante. |
 | Enregistrer un pattern | **SEQ RECORD** (armé), **PLAY**, joue sur les pads. Chaque tour s'ajoute. **SEQ RECORD** arrête, **STOP**. |
-| Charger un kit | **SAMPLE SELECT**, encodeur sur un kit (icône de pads), **LOAD KIT** : **WHOLE KIT**. **SAMPLE SELECT** ferme. |
-| Enregistrer le projet | Tout seul, 3 s après ton dernier geste à l'arrêt. Un nom : **SHIFT** + **Pad 16**, **B1** (**SAVE AS**), tape le nom avec les pads, **B3** (**SAVE**). |
+| Charger un kit | **SAMPLE SELECT**, encodeur sur un kit (icône de pads), **LOAD KIT** : **WHOLE KIT** (sur un kit vide, il se charge tout de suite). **SAMPLE SELECT** ferme. |
+| Enregistrer le projet | Tout seul, 3 s après ton dernier geste à l'arrêt. Un nom : **SHIFT** + **Pad 16**, **SHIFT** + **B1** (**SAVE AS**), tape le nom avec les pads, **B3** (**SAVE**). |
 | Annuler | **SHIFT** + **−** (rétablir : **SHIFT** + **+**). Tenir **SHIFT** + **−** : la liste. |
 
 ## Apprendre sur la machine

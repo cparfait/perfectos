@@ -92,8 +92,8 @@ quand un lancement démarre :
 Un lancement démarre toujours au début d'une mesure. Quand la longueur d'un
 pattern n'est pas un nombre entier de mesures, le lancement démarre au
 premier début de mesure après la fin du pattern. Pendant qu'un lancement
-attend, sa case ou son pad clignote et le message dit quand il démarre
-(**next bar**, ou **in 3 bars**). Appuie sur un autre pad pour changer ce
+attend, sa case ou son pad clignote, la barre de position est ambre et le
+message porte une horloge. Appuie sur un autre pad pour changer ce
 qui vient ensuite. À l'arrêt, un lancement démarre tout de suite.
 
 Les chaînes, le résultat de VARY, une nouvelle prise, une capture, une
@@ -105,9 +105,11 @@ Pendant une leçon, Perfect'OS met **Launch** sur **Next bar**, puis le remet
 comme avant à la fin.
 
 Appuie sur **SEQ** pour ouvrir les pages de séquence. **B1** à **B3** sont
-**SEQUENCES**, **ROLL** et **MOTION**. **SEQ** ouvre la dernière de ces pages
-ouverte sur la piste sélectionnée (Sequences, tant que tu n'en as pas ouvert
-une autre). Sur l'une de ces pages, **SEQ** va à Sequences. **SHIFT** +
+**SEQUENCES** (**PATTERNS** avec Settings > SEQ > **Sequences** sur Off),
+**ROLL** et **MOTION**. **SEQ** ouvre la dernière de ces pages
+ouverte sur la piste sélectionnée (Sequences, ou Patterns avec **Sequences**
+désactivé, tant que tu n'en as pas ouvert une autre). Sur l'une de ces pages,
+**SEQ** va à Sequences (à Patterns avec **Sequences** désactivé). **SHIFT** +
 **SEQ** ouvre Step Edit (voir [Les éditeurs de pattern](#les-éditeurs-de-pattern)).
 
 **Sequences** affiche les 16 séquences de la banque, disposées comme les pads :
@@ -138,8 +140,9 @@ sa vitesse (**×2**) à droite.
 
 Chaque case affiche :
 
-- Le numéro du pattern. ▶ quand il joue. **NEXT** et un anneau qui clignote
-  quand il est en attente (voir [Quand un lancement démarre](#quand-un-lancement-démarre)).
+- Le nom du pattern : sa banque et son pad, de **A1** à **H16**. Toutes les
+  pages et tous les messages nomment un pattern ainsi. ▶ quand il joue. Une
+  horloge et un anneau qui clignote quand il est en attente (voir [Quand un lancement démarre](#quand-un-lancement-démarre)).
 - Une teinte quand le pattern contient des notes.
 - Une flèche quand le pattern a une follow action.
 - Les séquences qui gardent le pattern : **S1 S2**, ou **S1 +2** s'il y en a
@@ -157,9 +160,9 @@ place. Les pads s'allument comme les cases.
 | Commande | Action |
 | --- | --- |
 | Pad | Lance le pattern de la piste sélectionnée (voir [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout de suite si la lecture est arrêtée). |
-| Maintenir un pad + pad | Copie le pattern. |
-| **ERASE** + pad | Vide le pattern : ses notes et son Motion (demande confirmation). |
-| **ERASE** seul | Vide de la même façon le pattern de la piste sélectionnée (demande confirmation). |
+| Maintenir un pad + pad | Copie le pattern. Appuie sur **PAD BANK** entre les deux pour copier vers une autre banque. |
+| **ERASE** + pad | Vide le pattern : ses notes et son Motion (une annulation). |
+| **ERASE** seul | Vide de la même façon le pattern de la piste sélectionnée. |
 | **SHIFT** + **ERASE** | Copie un pattern : appuie sur le pattern, puis sur sa destination (sur cette piste ou une autre). |
 | **SHIFT** + pad | Les fonctions **SHIFT** imprimées sous les pads. |
 | Encodeur | Sélectionne la piste précédente / suivante. |
@@ -169,9 +172,9 @@ place. Les pads s'allument comme les cases.
 | **−** / **+** | Sélectionne la piste précédente / suivante. |
 | **K1** | Longueur du pattern : Free, de 1 à 16 mesures une mesure à la fois, puis 24, 32, 48, 64, 96 et 128 mesures. **Free** est proposé pour un pattern vide : la première prise fixe la longueur (voir [Longueur libre](#longueur-libre)). Avec **SHIFT** : la longueur en doubles croches, de 1 à 64 (jusqu'à quatre mesures en 4/4). La carte affiche une longueur qui n'est pas un nombre entier de mesures en doubles croches : **7/16**. Les notes au-delà d'une longueur plus courte sont gardées et rejouent quand le pattern redevient plus long. |
 | **K2** | Grille (Q) : de 1/4 à 1/64, avec les triolets. Avec **SHIFT** : la signature rythmique du pattern (time signature, voir [Signature rythmique d'un pattern](#signature-rythmique-dun-pattern)). |
-| **K3** | Swing (de 50 à 75 %). Avec **SHIFT** : la vitesse de la piste, de ×1/64 à ×4 (voir [Pistes](tracks.md), « Track speed »). Le niveau du métronome est sur la page [Tempo](#tempo). |
+| **K3** | Swing du pattern de la piste sélectionnée (de 50 à 75 %, 50 % est droit) : chaque note la plus proche d'un pas sur deux de la grille joue d'autant plus tard. Le **K3** de Time Correct règle le même swing. Le swing de toutes les pistes est sur la page [Tempo](#tempo). Avec **SHIFT** : la vitesse de la piste, de ×1/64 à ×4 (voir [Pistes](tracks.md), « Track speed »). Le niveau du métronome est sur la page [Tempo](#tempo). |
 | **SHIFT** + **LOOP** | Le sens de lecture de la piste : **FWD**, **REV** ou **RND** à tour de rôle (voir [Pistes](tracks.md), « Track direction »). |
-| **SHIFT** + **B1** | **SEQUENCE** : le tempo et le nom de la séquence en main. |
+| **SHIFT** + **B1** | **SEQUENCE** : le tempo et le nom de la séquence en main. Pas avec **Sequences** désactivé. |
 | **SHIFT** + **B2** | **FOLLOW** : la follow action du pattern sélectionné. |
 | **SHIFT** + **B3** | **VARY** : la feuille de variations. |
 
@@ -182,7 +185,8 @@ place. Les pads s'allument comme les cases.
 > rythmique** dit combien de temps compte une mesure (4/4, 3/4...).
 
 Appuyer de nouveau sur **SHIFT** + **B1** ou **B2** ramène aux cartes du
-pattern. **B1** va à Sequences.
+pattern. **B1** va à Sequences (avec **Sequences** désactivé, **B1** reste
+sur Patterns).
 
 **SHIFT** + **PLAY** reprend là où la lecture s'est arrêtée : à l'endroit où
 la piste sélectionnée en était dans son pattern, y compris sur une piste qui
@@ -198,7 +202,9 @@ VARY crée une variante du pattern sélectionné, sans toucher à l'original.
   chargé), Humanised (moins mécanique), Reversed (à l'envers), Octave up
   (une octave plus haut) ou Octave down (une octave plus bas). Octave up et
   Octave down ne sont pas proposés sur un kit.
-- **K1** règle la dose de Thinner, Busier et Humanised.
+  Le titre de la feuille nomme le pattern où va le résultat (**Into A3**).
+- **K1** règle la dose de Thinner, Busier et Humanised. Sa carte reste
+  visible sous la feuille.
 - Pousse l'encodeur ou appuie sur **B3** (**DO IT**) pour écrire le résultat
   dans le prochain pattern vide. Il joue à partir de la mesure suivante.
   **B1** (**BACK**) ferme la feuille.
@@ -214,44 +220,52 @@ de la piste sélectionnée, comme sur Patterns :
   [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout de suite si la lecture est arrêtée). Les autres
   pistes continuent de jouer. Un pattern vide démarre avec la longueur de
   celui qui joue. La séquence en main le garde.
-- Appuie sur d'autres pads pendant le même maintien pour faire une
-  **chaîne** de patterns (jusqu'à huit). Une chaîne, c'est une file
-  d'attente : chacun joue une fois, puis le suivant.
+- Chaque pad sur lequel tu appuies lance son pattern : c'est le dernier
+  appuyé qui joue.
+- Pour faire une **chaîne** de patterns (jusqu'à huit), maintiens le premier
+  pad et appuie sur les autres dans l'ordre. Une chaîne, c'est une file
+  d'attente : chacun joue une fois, puis le suivant. Un pad sur lequel tu
+  appuies plus tard lance son pattern et met fin à la chaîne.
 - **SHIFT** + pad lance cette **séquence** sur toutes les pistes, comme sur
   Sequences. Tant que **SHIFT** est maintenu, les pads et la feuille
-  affichent les séquences. **SHIFT** + d'autres pads pendant le même maintien
-  font une chaîne de séquences. Chaque séquence joue aussi longtemps que le
-  pattern de la piste sélectionnée qu'elle contient, puis la suivante démarre.
-- Maintiens un pad et appuie sur un autre pour copier le pattern. Maintiens
-  un pad, change de banque et appuie sur un pad pour copier d'une banque à
-  l'autre.
-- **ERASE** + pad vide les notes et le Motion du pattern (demande
-  confirmation). **SHIFT** + **ERASE** copie un pattern : appuie sur le
+  affichent les séquences. Maintiens le pad de la première séquence et
+  appuie sur d'autres pour une chaîne de séquences. Chaque séquence joue
+  aussi longtemps que le pattern de la piste sélectionnée qu'elle contient,
+  puis la suivante démarre.
+- Pour copier un pattern, utilise **SHIFT** + **ERASE** (plus bas), ou
+  maintiens un pad et appuie sur un autre sur Patterns, sans maintenir
+  **SEQ**.
+- **ERASE** + pad vide les notes et le Motion du pattern (une annulation).
+  **SHIFT** + **ERASE** copie un pattern : appuie sur le
   pattern, puis sur sa destination.
 - **−** / **+** lancent le pattern précédent / suivant.
 - Pour lancer les séquences avec **SEQ** + pad et les patterns avec **SEQ** +
   **SHIFT** + pad, règle **Seq + pad** sur **Sequences** dans
-  [Réglages](settings.md) > **SEQ**. La copie d'un pattern se fait alors avec
+  [Réglages](settings.md) > **SEQ**. Une chaîne de patterns se fait alors avec
   **SEQ** + **SHIFT** + pad maintenu + pad.
-- **STOP** éteint la piste sélectionnée dans la séquence en main, là où un
-  lancement démarrerait. Appuie de nouveau pour rallumer la piste.
+- **STOP** éteint la piste sélectionnée là où un lancement démarrerait (avec
+  **Sequences** actif, dans la séquence en main). Appuie de nouveau pour
+  rallumer la piste.
 - **K1** à **K3** règlent la longueur, la grille et le swing du pattern de la
   piste sélectionnée. L'encodeur règle le tempo. Pousse-le pour passer des
   BPM entiers aux dixièmes, et inversement.
-- **B1** à **B3** ouvrent Sequences, Roll et Motion.
+- **B1** à **B3** ouvrent Sequences (Patterns avec **Sequences** désactivé),
+  Roll et Motion.
 - **PAD BANK** fait défiler les banques A à H (avec **SHIFT** : en arrière).
 - **SEQ RECORD** démarre une nouvelle prise dans le prochain pattern vide de
-  la piste.
+  la piste. Pendant la lecture, l'enregistrement démarre tout de suite et la
+  prise commence à la mesure suivante. Les notes jouées avant cette mesure
+  atterrissent dans la dernière mesure de la prise.
 - **SAMPLE RECORD** gèle ou dégèle des patterns. Voir [Pistes](tracks.md),
   « Freeze a track ».
 
 Au bout de 0,3 seconde, la feuille affiche les patterns de la piste
-sélectionnée : ce qui joue maintenant (**NOW**), ce qui joue ensuite
-(**NEXT**) et le tempo. Avec une chaîne, **AFTER** montre ce qui suit, et un
-petit numéro sur un pad montre sa place dans la chaîne. Avec **SHIFT**
-maintenu, la feuille affiche les séquences, et **OWN** signale une piste qui
-n'est pas sur le pattern que la séquence en main garde pour elle. **NOW**
-affiche **OFF** pour une piste éteinte.
+sélectionnée et le tempo. Le pattern qui joue est allumé, celui qui joue
+ensuite clignote, et avec une chaîne un petit numéro sur un pad montre sa
+place dans la chaîne. Avec **SHIFT** maintenu, la feuille affiche les
+séquences, et **OWN** signale une piste qui n'est pas sur le pattern que la
+séquence en main garde pour elle. **NOW** **OFF** signale une piste éteinte
+dans la séquence en main.
 
 ![SEQ maintenu : la feuille](../../images/screens/seqchain.png)
 
@@ -287,14 +301,17 @@ pads de slices enregistrent aussi (voir [Kits et sampling](kits-and-sampling.md)
 - **SHIFT** + **Pad 10** : **Rec Quantize** activé ou non, comme sur le MPC
   d'origine. La quantification recale les notes que tu joues sur la grille la
   plus proche. Les notes tombent sur le Q du pattern (**K2** sur Patterns).
-  L'en-tête de Patterns affiche un aimant avec **ON** ou **OFF**. Les mutes
+  Tant que l'enregistrement est armé, l'en-tête l'affiche en rouge : un
+  aimant et **Q 1/16** (le Q du pattern), ou **Q OFF**. L'en-tête de
+  Patterns affiche aussi un aimant avec **ON** ou **OFF** s'il y a la place.
+  Les mutes
   et solos ont leur propre réglage, **Mute quantize** (voir
   [Les bases](basics.md), « Mute and solo »).
 - Maintiens **PLAY** pendant la lecture : Fill. Les notes qui ont la
   condition FILL jouent (les conditions sont expliquées avec les cartes
   **TRIG** de Step Edit).
 - **ERASE** + **SEQ RECORD** sur un kit : efface toutes les notes du pad
-  sélectionné (demande confirmation).
+  sélectionné (une annulation).
 
 ### Longueur libre
 
@@ -303,7 +320,7 @@ avant d'enregistrer. La carte **K1** affiche **Free**.
 
 1. Sélectionne un pattern vide. **K1** affiche **Free**.
 2. Appuie sur **SEQ RECORD** et joue. Le pattern s'allonge d'une mesure à la
-   fois. La carte affiche **P1 FREE** et le nombre de mesures déjà jouées.
+   fois. La carte affiche **A1 FREE** et le nombre de mesures déjà jouées.
 3. Appuie de nouveau sur **SEQ RECORD**, ou sur **STOP**. Le pattern se
    termine à la fin de la mesure en cours, et boucle à partir de là.
 
@@ -328,7 +345,7 @@ avant d'enregistrer. La carte **K1** affiche **Free**.
 que tu joues, que tu enregistres ou non. Recall place la dernière phrase
 jouée dans des patterns : chaque piste qui a joué va dans le pattern qu'elle
 joue s'il est vide, sinon dans son prochain pattern vide, et ces patterns se
-mettent à jouer. Dans un nouveau projet, une impro atterrit dans P1. C'est une
+mettent à jouer. Dans un nouveau projet, une impro atterrit dans A1. C'est une
 seule étape d'annulation. Dans les [Réglages](settings.md) (**SEQ**),
 **Capture bars** règle combien de mesures Recall reprend et **Capture
 quantize** comment il place les notes.
@@ -349,9 +366,11 @@ page.
 - **Motion** montre les mouvements de boutons enregistrés dans le pattern.
 
 L'en-tête de Roll, Motion et Step Edit nomme le pattern qu'ils modifient
-(**P20**). Il est orange (ambre) quand la piste joue un autre pattern. Les
-cartes qui appartiennent à un pattern le nomment aussi : **P20 LENGTH**,
-**P20 Q**.
+(**B4**). Quand la piste joue un autre pattern (un lancement attend la fin
+du pattern), il est orange (ambre), et à côté s'affichent ▶ et le pattern
+que tu entends : **B4** **▶A1**. Sur une piste éteinte, la pastille n'a pas
+de partie ▶ et n'est dessinée qu'en contour. Les cartes qui appartiennent à
+un pattern le nomment aussi : **B4 LENGTH**, **B4 Q**.
 
 Un clavier MIDI qui joue la piste écrit des notes sur Roll et Step Edit, comme
 les pads.
@@ -375,9 +394,10 @@ Roll est un piano roll. Sur un kit, chaque ligne est un pad.
   verrouiller des lignes de Motion sur cette note. Maintiens aussi **ERASE**
   et tourne un bouton pour effacer le verrou de ce bouton. La note reste.
 - **ERASE** seul supprime la note sous le curseur. **ERASE** + pad supprime
-  toutes les notes de la hauteur de ce pad (demande confirmation).
+  toutes les notes de la hauteur de ce pad (une annulation).
 - Pousse l'encodeur pour la feuille de note : accent, slide (glissé), tie
-  (liaison) et suppression, sous forme de cartes. Tourne l'encodeur pour en
+  (liaison) et suppression, sous forme de cartes. Une lumière après le mot
+  d'une carte est allumée quand la note l'a. Tourne l'encodeur pour en
   choisir une et pousse-le. **B1** la ferme.
 - Appuie de nouveau sur **ROLL** pour les cartes **TRIG** de la note : **K1**
   ratchet, **K2** rampe, **K3** condition de déclenchement, comme sur Step
@@ -387,8 +407,15 @@ Roll est un piano roll. Sur un kit, chaque ligne est un pad.
   sample quand il en a une.
 
 **Notes marquées** : maintiens **SHIFT** et tourne l'encodeur pour marquer des
-notes une par une. L'en-tête indique combien (**4 SEL**). Relâche **SHIFT**,
-et les commandes agissent sur toutes les notes marquées :
+notes une par une. L'en-tête indique combien (**4 SEL**). Pour marquer toutes
+les notes d'un pad, maintiens le pad, puis appuie sur **SHIFT** : toutes ses
+notes du pattern sont marquées, en plus des notes déjà marquées. Maintiens
+d'autres pads pour marquer les leurs aussi. Le même geste les démarque. Un
+pad appuyé sur une place vide n'écrit pas de note si tu appuies sur
+**SHIFT** pendant que tu le tiens. Sur un pad découpé (chop) dont la note
+sous le curseur joue une slice, le premier **SHIFT** marque les notes de
+cette slice, le deuxième toutes les notes du pad, le troisième aucune.
+Relâche **SHIFT**, et les commandes agissent sur toutes les notes marquées :
 
 ![Notes marquées sur Roll](../../images/screens/rollmarks.png)
 
@@ -396,6 +423,11 @@ et les commandes agissent sur toutes les notes marquées :
   ligne.
 - **−** / **+** les déplacent d'une octave.
 - **K1** et **K3** règlent leur longueur et leur probabilité.
+- **SHIFT** + **K1** (**NUDGE**) les avance ou les retarde toutes du même
+  nombre de ticks, hors de la grille. La carte montre l'écart entre la note
+  sous le curseur (ou la première note marquée) et sa ligne de grille. Si
+  une note sortait du pattern ou tombait sur une autre note de sa ligne, rien
+  ne bouge.
 - **K2** déplace leurs vélocités ensemble : 60, 85 et 100 montées de 10
   deviennent 70, 95 et 110. La carte affiche la plus basse et la plus haute
   (**60-100**). Ça s'arrête quand la plus haute atteint 127 ou la plus basse 1.
@@ -410,6 +442,13 @@ et les commandes agissent sur toutes les notes marquées :
 - **SHIFT** + **ERASE** les copie. Déplace le curseur et pousse l'encodeur
   pour les coller là.
 - Tape brièvement sur **SHIFT** pour effacer les marques.
+
+**SELECT** : pour marquer des notes qui ne se suivent pas, tape deux fois
+vite sur **SHIFT**. L'en-tête affiche **SELECT**, et les marques que tu avais
+restent. L'encodeur et **−** / **+** déplacent le curseur sans bouger les
+notes marquées ; pousse l'encodeur pour marquer la note sous le curseur, ou
+pour la démarquer. Tape une fois sur **SHIFT** pour quitter **SELECT** : les
+notes marquées prennent alors les commandes comme plus haut.
 
 > **Pour aller plus loin :** un **ratchet** rejoue une note plusieurs fois,
 > très vite, dans la durée d'un seul pas (un roulement). La **probabilité**
@@ -474,7 +513,9 @@ pas et le pas suivant. L'en-tête affiche **STEP** et **BAR**.
 ![Step Edit](../../images/screens/stepedit.png)
 
 Les pads ont deux modes. **SHIFT** + **B1** (**PADS**) passe de l'un à
-l'autre. La LED de **PADS** est allumée en mode **STEPS**.
+l'autre. La LED de **PADS** est allumée en mode **STEPS**. Chaque piste
+garde son mode : Step Edit s'ouvre dans le mode où tu l'as laissé sur la
+piste sélectionnée. Charger un projet remet toutes les pistes en mode PLAY.
 
 Mode PLAY (saisie pas à pas) :
 
@@ -490,8 +531,7 @@ Mode PLAY (saisie pas à pas) :
   50 % peuvent partager le même pas. Le pad suivant repart des valeurs de
   saisie ; déplacer le curseur avec l'encodeur, **REST** ou **BACKSPACE** les
   ramène sur les cartes.
-- **ERASE** + pad efface tous les événements de ce pad (demande
-  confirmation). **ERASE** seul supprime la note au curseur.
+- **ERASE** + pad efface tous les événements de ce pad (une annulation). **ERASE** seul supprime la note au curseur.
 
 Mode STEPS :
 
@@ -760,8 +800,10 @@ tu l'appliques.
 
 ![Time Correct](../../images/screens/timecorrect.png)
 
-- **K1** grille, **K2** force (strength), **K3** swing. Le swing a besoin
-  d'un peu de force : à 0 % de force, la carte du swing est grisée.
+- **K1** force (strength), **K2** grille (**Q**, sur **K2** comme sur
+  Patterns), **K3** le swing du pattern, le même swing que **K3** sur
+  Patterns. La force rapproche les notes de la grille ; le swing joue quelle
+  que soit la force.
 - **SHIFT** + **K1** humanize, **SHIFT** + **K2** humanize de vélocité,
   **SHIFT** + **K3** dose de groove. Humanize ajoute de petits écarts au
   hasard pour un jeu moins mécanique.
@@ -845,7 +887,8 @@ au suivant, rejouer, s'arrêter...).
 
 ### Page Sequences
 
-**SEQ** ouvre **Sequences**. Sur Patterns, appuie sur **B1**.
+Avec **Sequences** actif, **SEQ** ouvre **Sequences**. Sur Patterns, appuie
+sur **B1**.
 
 - Les pads sont les 16 séquences de la banque, disposées comme les pads.
   Appuie sur un pad pour lancer sa séquence (voir
@@ -860,8 +903,8 @@ au suivant, rejouer, s'arrêter...).
   pattern que garde la séquence est copié dans le prochain pattern libre de la
   piste (vide, gardé par aucune autre séquence et absent de la song), pour
   que les deux séquences se modifient séparément. Une piste sans pattern libre
-  garde le même pattern dans les deux : le message indique combien (**2
-  shared**). Une seule annulation. Appuie sur **ERASE** pour abandonner.
+  garde le même pattern dans les deux : le message indique combien (**2 PATTERNS
+  SHARED**). Une seule annulation. Appuie sur **ERASE** pour abandonner.
 - La séquence lancée en dernier est la séquence en main. L'encodeur règle son
   tempo (sous 30, c'est **None**). **SHIFT** + encodeur règle sa couleur : sa
   case et son pad s'allument de cette couleur. Pousse l'encodeur pour la
@@ -901,9 +944,12 @@ pour la fermer.
 
 ![Tempo](../../images/screens/tempo.png)
 
-- **K1** tempo, **K2** swing, **K3** niveau du métronome (click). **SHIFT** +
-  **K1** et **SHIFT** + **K2** règlent la tonique (root) et la gamme (scale)
-  du projet.
+- **K1** tempo, **K2** swing de toutes les pistes, **K3** niveau du
+  métronome (click). Ce swing s'ajoute au swing propre de chaque pattern
+  (**K3** sur Patterns).
+- L'en-tête affiche la tonalité du projet (tonique et gamme). Règle-la sur
+  [Keys](instrument-and-midi-tracks.md#keys) (**K1**, **K2**) ou avec
+  [16 Levels](kits-and-sampling.md#16-levels) de type Scale (**K2**, **K3**).
 - **B1** divise le tempo par deux, **B3** le double. **B2** (**CLICK**) règle
   le métronome sur Off, On ou Rec.
 - L'encodeur change le tempo de 0,1 BPM, **−** / **+** de 1 BPM.
@@ -917,13 +963,13 @@ de l'encodeur, ou un appui sur **B1**, **B3**, **−** / **+** ou **TAP TEMPO**.
 
 Avec un tempo par pattern (pousse l'encodeur sur la page Tempo), **SHIFT** +
 **K2** sur Patterns donne au pattern sélectionné sa propre signature
-rythmique (4/4, 3/4, 6/8...). Elle vaut pour ce numéro de pattern sur toutes
-les pistes. Le pattern lancé en dernier fixe les temps et les mesures du
+rythmique (4/4, 3/4, 6/8...). Elle vaut pour ce pattern sur toutes les
+pistes (la carte affiche **A3 TIME SIG**). Le pattern lancé en dernier fixe les temps et les mesures du
 métronome. Un pattern que tu n'as jamais réglé joue dans la signature du
 projet, et la page Song compte dans celle du projet. Les projets MPC Sample
 ouvrent et enregistrent la signature de chaque séquence.
 
-![SHIFT sur Patterns : P2 STEPS et la signature du P2](../../images/screens/patternssteps.png)
+![SHIFT sur Patterns : A2 STEPS et la signature propre de A2](../../images/screens/patternssteps.png)
 
 Charger un kit change aussi le tempo : le projet prend le tempo du kit (voir
 [Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).

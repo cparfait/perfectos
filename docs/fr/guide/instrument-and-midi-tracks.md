@@ -80,7 +80,8 @@ l'autre. **K1** mode (Up, Down, Up-down, Random, Order), **K2** vitesse (1/4 à
 1/64T), **K3** octaves (1–4). **SHIFT** + **K1** gate (durée des notes),
 **SHIFT** + **K2** active ou coupe l'arpégiateur, **SHIFT** + **K3** hold
 (maintien). L'arpégiateur est distinct de **NOTE REPEAT** : Note Repeat joue
-ensemble, à chaque pas, tous les pads tenus.
+ensemble, à chaque pas, tous les pads tenus. La lumière de la touche de la
+page est allumée tant que l'arpégiateur est actif.
 
 ![ARP](../../images/screens/stagearp.png)
 
@@ -88,14 +89,20 @@ ensemble, à chaque pas, tous les pads tenus.
 Dia 7, Sus2, Sus4, Power, Dia 9), **K2** voicing, c'est-à-dire la façon de
 répartir les notes (Close, Open, Drop 2, Spread), **K3** renversement.
 **SHIFT** + **K1** active ou coupe les accords. **SHIFT** + **K3** hold
-(maintien).
+(maintien). La lumière de la touche de la page est allumée tant que les
+accords sont actifs.
 
 ![CHORD](../../images/screens/stagechord.png)
 
-**FX** : la chaîne d'effets de la piste. Les cartes modifient l'emplacement
-sélectionné. Appuie sur l'encodeur pour l'emplacement suivant. Après le
-dernier effet vient le **+** : appuie dessus pour ouvrir le sélecteur
-d'effets et en ajouter un à la fin.
+**FX** : la chaîne d'effets de la piste. **K1**–**K3** règlent l'effet
+affiché ; maintiens **SHIFT** pour sa deuxième rangée. **−** / **+** passent
+à l'effet d'avant ou d'après, et au **+**. Un appui sur l'encodeur sur un
+effet l'ouvre sur la page de chaîne de la piste (toutes ses rangées, et
+l'écran propre d'un plug-in) ; **SAMPLE** ramène à Stage. Un appui sur le
+**+** ouvre le sélecteur d'effets : une fois l'effet ajouté, ou avec **B1**
+(**BACK**), tu reviens sur Stage. Tape sur **MUTE** pour couper ou remettre
+l'effet et sur **ERASE** pour le retirer ; **SHIFT** + **ERASE** le copie.
+Ce sont les touches FX du mixer (voir [FX](mixer-and-effects.md#fx)).
 
 ## Pistes keygroup
 
@@ -108,7 +115,7 @@ plug-in.
 
 Pour en créer une : sélectionne une piste vide, tourne jusqu'à **Keygroup** et
 appuie sur l'encodeur. Choisis l'instrument ou le sample dans le navigateur.
-**SAMPLE SELECT** sur la piste rouvre le navigateur pour le changer. **B3**
+**SAMPLE SELECT** sur la piste rouvre le navigateur pour le changer. **B2**
 (**PREVIEW**) joue chaque sample, programme ou instrument quand tu passes
 dessus, comme sur un kit. Le fader règle le niveau de pré-écoute. Perfect'OS
 garde ces deux réglages au redémarrage.
@@ -121,7 +128,10 @@ garde ces deux réglages au redémarrage.
 
 ![ZONES sur une piste keygroup](../../images/screens/keygroupzones.png)
 
-**TUNE** décale toutes les notes.
+**TUNE** décale toutes les notes. **AMP ENV** et **FILT ENV** ont la rangée
+**SHIFT** d'un pad de kit : **SHIFT** + **K1** le sustain (maintien),
+**SHIFT** + **K2** le decay compté depuis le début ou depuis la fin,
+**SHIFT** + **K3** le release (le decay en mode Note On).
 
 Le fader démarre sur le volume du son et peut servir de pitch bend (variation
 de hauteur). La molette de pitch et la pédale de sustain d'un clavier MIDI le
@@ -308,7 +318,7 @@ chaque note joue pendant son maintien et son relâchement.
 2. Sélectionne la piste MIDI et joue les pads pour vérifier que l'instrument
    répond.
 3. Appuie sur **SHIFT** + **Pad 11** (Resample).
-4. Sur la rangée **SOUND**, règle **INPUT** (**K1**) sur l'entrée où est
+4. Sur la rangée **SOUND**, règle **SOURCE** (**K1**) sur l'entrée où est
    branché l'instrument : Rear, Rear L, Rear R, Mic ou USB. Elle démarre sur
    Rear.
 5. Joue un pad et regarde le vu-mètre **IN**. Ambre signifie proche de la
@@ -325,12 +335,12 @@ l'entrée. Chaque sample commence là où son son commence.
 
 - Ne joue pas de l'instrument pendant l'échantillonnage. Appuyer sur **PLAY**
   l'arrête.
-- **INPUT** est l'entrée audio propre de la piste (la page **AUDIO** dans
+- **SOURCE** est l'entrée audio propre de la piste (la page **AUDIO** dans
   Edit ; voir [Entendre l'instrument dans la piste](#entendre-linstrument-dans-la-piste)) :
   tu entends donc l'instrument à travers la piste. La source d'Input Config
   n'est pas utilisée et ne change pas ; son gain s'applique.
-- **No sound at the input** (aucun son à l'entrée) : vérifie les câbles, le
-  canal MIDI et **INPUT**.
+- **No sound at the input** (aucun son à l'entrée ; **NO SOURCE** quand
+  aucune n'est réglée) : vérifie les câbles, le canal MIDI et **SOURCE**.
 - **The input is not quiet** (l'entrée n'est pas silencieuse) : quelque chose
   sonne ou ronfle sur l'entrée avant la première note.
 - **G#3 clips** (la touche est nommée) : l'instrument a atteint la pleine
@@ -355,8 +365,9 @@ fondamentale, **K2** la gamme et **K3** la disposition des pads.
 ![Keys](../../images/screens/keys.png)
 
 - **K1** : fondamentale. **K2** : gamme. **K3** : disposition (Scale,
-  Chromatic, Chords, 16 Levels, Drums ou Prog). Drums dispose les pads comme
-  ceux d'un kit ; voir [Plug-ins](plug-ins.md#plug-ins-de-boîte-à-rythmes).
+  Chromatic, Chords, 16 Levels, Drums ou Prog). Chromatic joue tous les
+  demi-tons à partir de la fondamentale : il n'a donc pas de **K2**. Drums
+  dispose les pads comme ceux d'un kit, avec **K3** seul ; voir [Plug-ins](plug-ins.md#plug-ins-de-boîte-à-rythmes).
   Prog joue des progressions d'accords ; voir
   [Progressions d'accords](#progressions-daccords).
 - **−** / **+** : octave.
@@ -453,7 +464,9 @@ sortent.
 
 **PROGRAM** : bank MSB, bank LSB et numéro de programme (les numéros qui
 choisissent un son dans la mémoire de l'instrument). Perfect'OS les envoie
-quand ils changent et au chargement de la piste. **Off** n'envoie rien.
+quand ils changent et au chargement de la piste. **Off** n'envoie rien. Le
+dessin montre les 128 programmes, seize par rangée, avec celui envoyé
+allumé ; les cartes donnent les numéros.
 
 **EDIT** (**B3**) : toutes les pages de la piste MIDI (voir
 [Pages Edit sur une piste MIDI](#pages-edit-sur-une-piste-midi)). Appuie sur
@@ -463,7 +476,9 @@ quand ils changent et au chargement de la piste. **Off** n'envoie rien.
 message MIDI qui fait bouger un réglage de l'instrument, comme un bouton à
 distance. **SHIFT** + bouton règle ce que le bouton envoie : un numéro de CC,
 un CC 14 bits, du pitch bend, de la pression de canal ou un NRPN. Les
-mouvements de boutons s'enregistrent en Motion.
+mouvements de boutons s'enregistrent en Motion. Chaque contrôleur affiche son
+nom General MIDI au-dessus d'une barre de son niveau ; les cartes donnent les
+numéros.
 
 ![CC](../../images/screens/stagemidicc.png)
 
@@ -488,7 +503,7 @@ rangées de cartes, tourne l'encodeur pour changer de rangée.
 | **SLOTS 1**–**8** | Trois boutons par page, 24 en tout. Deuxième rangée : ce que chacun envoie (CC, CC 14 bits, pitch bend, pression de canal ou NRPN). | | |
 | **PADS** | **LAYOUT**, comme dans Keys | **NOTE** : en Drums, la note du dernier pad joué, avec son nom de batterie General MIDI | |
 | **EXPRESS** | **BEND** | **PRESSURE** : comment la pression des pads est envoyée (Poly, Channel ou Off) | |
-| **AUDIO** | **INPUT** | **MONITOR** | **LEVEL** |
+| **AUDIO** | **SOURCE** | **MONITOR** | **LEVEL** |
 | **SYSEX** | **FILE** : un fichier `.syx` dans `PerfectOS/SysEx` sur la carte | **ON LOAD** : l'envoyer au chargement du projet | Appuie sur l'encodeur pour l'envoyer tout de suite |
 
 Les trois premiers slots sont les boutons de la page **CC** dans Stage.
@@ -508,12 +523,13 @@ de la piste, comme le son de n'importe quelle autre piste.
 2. Sélectionne la piste MIDI et appuie sur **B3** (**EDIT**) dans Stage.
 3. Appuie sur **B2** (**MAP**), tourne jusqu'à **Audio** et appuie sur
    l'encodeur.
-4. Tourne **K1** (**INPUT**) jusqu'à l'entrée où est branché l'instrument.
+4. Tourne **K1** (**SOURCE**) jusqu'à l'entrée où est branché l'instrument,
+   comme la **SOURCE** de Record et d'une piste audio.
 5. Joue les pads. L'instrument joue à travers la piste.
 
 | Commande | Action |
 | --- | --- |
-| **K1** (**INPUT**) | None, Rear L, Rear R, Rear, Mic ou USB. |
+| **K1** (**SOURCE**) | None, Rear L, Rear R, Rear, Mic ou USB. |
 | **K2** (**MONITOR**) | On : l'entrée joue à travers la piste. Off : la piste est muette. |
 | **K3** (**LEVEL**) | Le niveau de l'entrée dans la piste. |
 

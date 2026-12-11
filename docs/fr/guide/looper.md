@@ -83,13 +83,18 @@ grille jusqu'à ce que tu relâches.
 
 **B3** (**MORE**) ouvre la feuille de la boucle. **B1** (**BACK**) la ferme.
 **B2** (**COMMIT**) place la boucle sur le prochain pad vide du kit
-sélectionné. **B3** lance ou arrête la boucle à la mesure ou au temps suivant,
+sélectionné (**TO B01**). Sur une piste audio, il met la boucle dans le
+pattern en main, comme prise (**TO 13 · A1**) : le pattern prend la longueur
+de la boucle en mesures entières, et une annulation le remet comme avant. Le
+projet doit avoir été enregistré une fois (**SAVE FIRST**). **B3** lance ou arrête la boucle à la mesure ou au temps suivant,
 selon la quantification ; appuie de nouveau pour annuler. Avec **SHIFT**
-maintenu : **CLEAR** (vider), **+ NOTE** (fait le commit, ajoute une note à la
+maintenu : **CLEAR** (vider), **+ NOTE** (kits seulement : fait le commit, ajoute une note à la
 mesure 1 aussi longue que la boucle, et arrête la boucle) et **STOP** /
 **PLAY** tout de suite.
 
 ![La feuille de la boucle](../../images/screens/loopersheet.png)
+
+![COMMIT sur une piste audio](../../images/screens/loopersheetaudio.png)
 
 **B2** (**MIX**) affiche L1 à L4 comme des tranches de mixer : **K1** niveau,
 **K2** panoramique, **K3** envoi (send), **SHIFT** + **K3** le bus. **SHIFT**

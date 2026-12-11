@@ -73,8 +73,8 @@ escalier de volume sous tes doigts.
 
    ![Le navigateur de samples](../../images/screens/samples.png)
 
-7. **Appuie sur B2** jusqu'à voir les sons d'usine du MPC (**INTERNAL**),
-   puis **appuie sur B3 (PREVIEW)**.
+7. **Appuie sur B3** jusqu'à voir les sons d'usine du MPC (**INTERNAL**),
+   puis **appuie sur B2 (PREVIEW)**.
    Tu dois voir : la liste des sons internes. Avec **PREVIEW** allumé, chaque
    fichier joue quand tu arrives dessus.
 
@@ -158,7 +158,7 @@ escalier de volume sous tes doigts.
 - La vélocité (1 à 127) règle la force de chaque coup.
 - **PAD BANK** (appui bref) : banque suivante ; **SHIFT** + **PAD BANK** : la
   précédente.
-- **SAMPLE SELECT**, **B2** (**INTERNAL**) : les sons d'usine ; un kit MPC
+- **SAMPLE SELECT**, **B3** (**INTERNAL**) : les sons d'usine ; un kit MPC
   s'ouvre dans **LOAD KIT**.
 - **16 LEVELS** étale un pad sur 16 pads ; **TUNE** et **MIX** sur Stage
   règlent la hauteur et le volume d'un pad.

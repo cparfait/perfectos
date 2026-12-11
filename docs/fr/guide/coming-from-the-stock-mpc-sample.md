@@ -51,8 +51,8 @@ plug-ins, le mixer et Song (voir [Basic et Full](settings.md)).
 - **SEQ RECORD** et **PLAY** enregistrent un pattern (les notes d'une piste
   pour une séquence). **ERASE** + pad efface un pad ou ses notes, comme sur
   l'app d'origine. **ERASE** + **SEQ RECORD** efface les notes du pad
-  sélectionné, et demande d'abord confirmation avec les mots de l'app
-  d'origine.
+  sélectionné tout de suite ; l'app d'origine demande d'abord. **SHIFT** +
+  **−** les ramène.
 - **SHIFT** + **Pad 12** ouvre Song. **SHIFT** + **Pad 16** ouvre Project.
 - Appuie deux fois sur **STOP** pour arrêter toutes les notes : le second
   appui, à l'arrêt, envoie un « all notes off ».

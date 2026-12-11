@@ -31,6 +31,17 @@ démarrer). La **barre de position** (place bar), sous les touches de
 fonction, montre où en est la lecture : verte pendant la lecture, rouge
 pendant l'enregistrement, ambre quand elle attend le début d'une mesure.
 
+Après un appui, une pastille blanche dans l'en-tête dit un instant ce qui
+s'est passé : un pictogramme et un à trois mots. Une coche est un résultat
+(**B01 · 3 CUTS**), un anneau barré un appui qui ne fait rien ici
+(**SEQUENCES OFF**). Une limite montre le pictogramme de ce qu'elle concerne
+(des ciseaux et **128 MAX**). Une poubelle avec **SHIFT** **−** à côté nomme
+ce qu'un effacement a enlevé ; **SHIFT** + **−** le ramène. Une tâche en
+cours (un print, un rendu, Stems, un fichier en cours d'écriture) a une
+pastille grise avec un anneau dans l'en-tête jusqu'à la fin : **PRINTING
+T3**, **STEMS 2/4**. Ce guide explique pourquoi un appui ne fait rien, et où
+le changer.
+
 Quand les pads ne jouent pas la piste sélectionnée, la première pastille de
 l'en-tête dit ce qu'ils font : **TRACKS**, **PATTERNS**, **SEQUENCES**,
 **STEPS**, **PAD FX**, **LOOPS**, **LEVELS** ou **CHORDS**. Le bouton de
@@ -69,8 +80,8 @@ touche maintenue passent aussi devant celles de Knob FX.
 
 | Maintiens | Les pads choisissent | K1–K3 règlent |
 | --- | --- | --- |
-| **SAMPLE** | Un pad du kit, sans le jouer | Sa hauteur, son volume et son panoramique |
-| **SEQ** | Une séquence, sur toutes les pistes. Sur Patterns : un pattern de la piste sélectionnée | La longueur et le Q du pattern de la piste sélectionnée, et le swing du projet |
+| **SAMPLE** | Un pad du kit, sans le jouer | Sa hauteur, son niveau et son panoramique |
+| **SEQ** | Un pattern de la piste sélectionnée (**SHIFT** + pad, avec **Sequences** actif : une séquence, sur toutes les pistes) | La longueur, le Q et le swing du pattern de la piste sélectionnée |
 | **PAD BANK** | Une piste | Son niveau, son panoramique et son envoi vers le bus A |
 
 Rappel : le Q est le pas de quantification, la grille sur laquelle les
@@ -230,23 +241,23 @@ Les gestes d'effacement avec **ERASE** :
   les notes de ce pad au passage de la tête de lecture. Les notes hors du
   temps de maintien restent. Le tout compte pour une seule annulation.
 - **ERASE** + pad sur une piste keygroup, plug-in ou MIDI : efface les notes
-  de cette touche (demande confirmation d'abord).
+  de cette touche. Une annulation.
 - **ERASE** + **CHOP** sur Chop : enlève toutes les coupes, pour que la
   région redevienne une seule slice (tranche). Une annulation.
 - **ERASE** + **SEQ RECORD** sur un kit : efface toutes les notes du pad
-  sélectionné dans le pattern (demande confirmation d'abord). Avec 16 Levels
+  sélectionné dans le pattern. Une annulation. Avec 16 Levels
   actif, c'est le pad de 16 Levels : tous les niveaux sont effacés.
 - **ERASE** + potard : remet la valeur à son réglage par défaut.
-- **ERASE** + fader : vide la ligne Motion du fader (demande confirmation
-  d'abord).
+- **ERASE** + fader : vide la ligne Motion du fader. Une annulation.
 
 > **Pour aller plus loin :** combler un trou décale les pads sur deux
 > banques. Dans la banque A, le pad 1 de B vient sur A16 et les pads de B
 > descendent d'une place, ce qui laisse B16 vide. La banque C ne bouge pas,
 > et un trou dans la banque H ne tire jamais de pad depuis A. Pour enlever
 > un pad et combler le trou, appuie deux fois sur **ERASE** + ce pad : le
-> premier appui affiche `Deleted A05 · again closes gap`, le second indique
-> quels pads ont bougé, par exemple `A06-B01 moved down one`.
+> premier appui affiche une poubelle et `A05`, le second une flèche et les
+> pads qui ont bougé, par exemple `A06-B01 down one`. Chaque appui est une
+> annulation.
 
 **ERASE** pressé seul efface ce que la page a sélectionné :
 
@@ -255,14 +266,14 @@ Les gestes d'effacement avec **ERASE** :
 | Roll | La note sélectionnée, ou les notes marquées |
 | Step Edit | L'événement sélectionné. En mode STEPS : le pas sous le curseur |
 | Sequences | Le nom et le tempo de la séquence sélectionnée |
-| Patterns | Le pattern (demande confirmation d'abord). Sur les cartes **SEQUENCE** : le nom et le tempo de la séquence |
-| Tracks | La piste (demande confirmation d'abord) |
+| Patterns | Le pattern. Sur les cartes **SEQUENCE** : le nom et le tempo de la séquence |
+| Tracks | La piste |
 | Looper | La boucle sélectionnée (demande confirmation d'abord) |
 | Chaînes d'effets | L'effet sélectionné |
 | Chop | La slice sélectionnée : elle se fond dans celle d'avant (la slice 1 se fond dans la suivante) |
 | Layers | La couche (layer) sélectionnée |
 | Mod | La cible sélectionnée |
-| Project | Le projet sélectionné : appuie deux fois |
+| Project | Le projet sélectionné (demande confirmation d'abord) |
 | Song | Le clip sous le curseur |
 | Navigateur de samples, sélecteur de plug-ins | Le fichier ou le dossier sous le curseur, supprimé de la carte (demande confirmation d'abord) |
 
@@ -283,12 +294,19 @@ puis sur la destination. Appuie sur **ERASE** pour arrêter.
 | Chaînes d'effets | L'effet sélectionné, placé juste après lui-même |
 | Chop | La slice sélectionnée, sur le prochain pad vide |
 
-Quand une action supprime quelque chose, Perfect'OS demande d'abord. La
-question dit ce qui sera perdu et si l'annulation pourra le récupérer.
-**B1** annule, **B3** confirme. Tu peux aussi tourner l'encodeur pour
-choisir et l'enfoncer.
+Perfect'OS ne demande d'abord que devant une perte que l'annulation ne peut
+pas récupérer : un fichier supprimé de la carte, les changements non
+enregistrés d'un projet, l'audio du Looper, les réglages. La question dit ce
+qui sera perdu. **B1** annule, **B3** confirme. Tu peux aussi tourner
+l'encodeur pour choisir et l'enfoncer.
 
-![Une question avant une perte](../../images/screens/seqclear.png)
+Tout le reste se fait tout de suite : un pattern ou une piste vidés, des
+notes ou une ligne Motion effacées, un pad de kit vidé, un effet retiré, un
+plug-in remplacé, un nouveau découpage (rechop). L'en-tête nomme ce qui est
+parti, avec les touches d'annulation à côté pendant 3 secondes. **SHIFT** +
+**−** le ramène, les plug-ins avec leurs réglages.
+
+![Effacé tout de suite, avec les touches d'annulation](../../images/screens/seqclear.png)
 
 ## Mute et solo
 

@@ -103,14 +103,16 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
 
    ![Project](../../images/screens/project.png)
 
-9. **Appuie sur B1** (**SAVE AS**) et **tape un nom avec les pads**.
+9. **Appuie sur SHIFT + B1** (**SAVE AS**) et **tape un nom avec les
+   pads**.
    Les pads tapent comme les touches d'un téléphone : chaque pad affiche la
    lettre qu'il tapera ensuite. Le pad 14 tape une espace, le pad 15 passe
    aux chiffres, le pad 16 efface. **B2** passe des majuscules aux
    minuscules. Puis **appuie sur B3** (**SAVE**).
    Tu dois voir : **SAVED**. Ton projet est dans `PerfectOS/Projects` sur la
-   carte. Si l'option **Autosave** est désactivée dans les réglages, **B1**
-   affiche **SAVE** : appuie dessus chaque fois que tu veux enregistrer.
+   carte. Ensuite, **B1** (**SAVE**) l'enregistre tout de suite dans son
+   fichier. **SHIFT** + **B2** (**AUTOSAVE**) coupe ou remet
+   l'enregistrement automatique.
 
    ![Nommer un projet](../../images/screens/nameproject.png)
 
@@ -188,7 +190,8 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
 
 - Joue tes séquences de **PLAY** à **STOP** : Song les reprend avec
   **SHIFT** + **B1** (**JAMS**) puis **B3** (**TAKE**).
-- **SHIFT** + **Pad 16**, **B1** (**SAVE AS**) donne un nom à ton projet,
+- **SHIFT** + **Pad 16**, **SHIFT** + **B1** (**SAVE AS**) donne un nom à
+  ton projet,
   rangé dans `PerfectOS/Projects`.
 - Sur Song, **B1** (**EXPORT**), **MIXDOWN**, **B2** écrit un WAV dans
   `PerfectOS/Mixdowns`. **STEMS** écrit un WAV par piste : ce n'est pas la

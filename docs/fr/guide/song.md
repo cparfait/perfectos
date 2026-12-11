@@ -40,12 +40,12 @@ le temps du curseur, et la boucle.
 | **K1** | Zoom (4–64 mesures). |
 | **K2** / **K3** | Le pattern et la longueur (1–128 mesures) du prochain clip, ou ceux du clip sous le curseur. **K2** parcourt les patterns de la piste qui contiennent des notes, plus le prochain vide (A1, A2 … H16). |
 | **PAD BANK** | Montre les 16 pistes à la fois, ou de nouveau les lignes de la piste sélectionnée. Avec toutes les pistes affichées, copier, coller et effacer une plage de boucle agissent sur toutes les pistes. |
-| **B3** | Place un clip du pattern et de la longueur réglés sur **K2** et **K3**. Sur un clip : le duplique juste après lui. |
+| **B3** | Place un clip du pattern et de la longueur réglés sur **K2** et **K3**, au curseur. Le curseur va à la fin du clip, là où ira le suivant. Sur un clip : le duplique juste après lui, le curseur sur la copie. |
 | **B2** | Coupe (mute) ou réactive le clip. |
 | **SHIFT** + **B2** (**MOTION**) | Ouvre le pattern du clip sur la page Motion. |
 | **SHIFT** + **B3** (**OWN PATTERN**) | Donne au clip sa propre copie du pattern. |
 | **SHIFT** + **B1** (**JAMS**) | Les jams que tu as jouées hors de Song, à placer après la fin du morceau (voir [Capture des jams](#capture-des-jams)). |
-| Appui sur l'encodeur | Ouvre les notes du clip : Roll, ou Step Edit sur un kit. Sur un temps vide, place un clip. Après une copie de mesures : les colle au curseur. |
+| Appui sur l'encodeur | Ouvre les notes du clip : Roll, ou Step Edit sur un kit. Sur un temps vide, place un clip, comme **B3**. Après une copie de mesures : les colle au curseur. |
 | **CHOP** | Coupe le clip en deux au curseur. |
 | **ERASE** | Supprime le clip. Avec une plage de boucle : retire ses mesures (voir [Sections](#sections)). |
 | **SHIFT** + **ERASE** | Copie le clip, placé juste après lui. Avec une plage de boucle : copie ses mesures. |
@@ -240,7 +240,8 @@ Kick.wav` est le pad A01 de la piste 3, nommé d'après son sample.
 
 > **Pour aller plus loin :** quand il y a plus de stems qu'une seule lecture du
 > morceau ne peut en écrire sur la carte, **STEMS** rejoue le morceau pour le
-> reste des pads. Le message dit quel passage tourne (*Stems: pass 2 of 3*).
+> reste des pads. La pastille de tâche de l'en-tête dit quel passage tourne
+> (**STEMS 2/3**).
 > Chaque lecture a exactement les mêmes coups.
 
 ### Projet MPC 3
@@ -274,8 +275,8 @@ logiciel MPC 3 l'ouvrent.
 - Les effets, les envois, les strips du mixer (trim, EQ, compresseur,
   largeur), le nom d'un submix, les bus coupés, les changements de tempo du
   morceau et les samples qui ne sont pas des fichiers WAV sont laissés de
-  côté. Le message après l'export dit ce qui l'a été (*mixer settings left
-  out* pour le mixer).
+  côté. Le message après l'export dit ce qui l'a été (**MIXER LEFT
+  OUT** pour le mixer).
 
 ### Live Set Ableton
 
@@ -311,7 +312,7 @@ récent.
 - Les effets, la Motion, les filtres de pad, les envois de pad, les strips du
   mixer, les submixes et les bus coupés sont laissés de côté : une piste
   envoyée vers un submix joue vers le master. Le message après l'export dit
-  *mixer settings left out* quand le mixer avait l'un d'eux.
+  **MIXER LEFT OUT** quand le mixer avait l'un d'eux.
 
 ---
 
