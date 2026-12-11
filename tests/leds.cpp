@@ -31,6 +31,10 @@ int main() {
                         SurfaceButton::SampleRecord, SurfaceButton::SeqRecord})
         assert(button_light_supported(button, ButtonLight::Bright) && !button_light_supported(button, ButtonLight::RedDim));
     assert(button_light_supported(SurfaceButton::TapTempo, ButtonLight::RedDim));
+    // 6, stock's red for an open Shift page, on white/red buttons only; 5 is no light.
+    assert(button_light_supported(SurfaceButton::Seq, ButtonLight::RedFull) && !button_light_supported(SurfaceButton::Stop, ButtonLight::RedFull));
+    assert(!button_light_supported(SurfaceButton::Seq, ButtonLight(5)));
+    assert(bytes(surface_cc_packet(surface_buttons[size_t(SurfaceButton::Seq)].number, uint8_t(ButtonLight::RedFull))) == std::vector<uint8_t>({0xb0,7,6}));
 
     SurfaceLights lights;
     std::vector<std::vector<uint8_t>> wire;
@@ -86,4 +90,21 @@ int main() {
     assert(fresh.update(send, 64) == 3 && wire.size() == 3);
     assert(wire[0] == std::vector<uint8_t>({0xb0, 82, 0}) && wire[1] == std::vector<uint8_t>({0xb0, 84, 0}) &&
            wire[2] == bytes(surface_rgb_packet(4, {})));
+
+    // SYNC OUT: channel-16 CC 0 and CC 1 together, 127 running and 0 stopped, never one without the other; release
+    // stops it only when the application ran it.
+    SurfaceLights sync;
+    wire.clear();
+    sync.sync_out(true);
+    assert(sync.update(send, 1) == 0 && wire.empty());
+    assert(sync.update(send, 64) == 2);
+    assert(wire[0] == std::vector<uint8_t>({0xbf, 0, 127}) && wire[1] == std::vector<uint8_t>({0xbf, 1, 127}));
+    assert(sync.update(send, 64) == 0);
+    wire.clear();
+    sync.release();
+    assert(sync.update(send, 64) == 2);
+    assert(wire[0] == std::vector<uint8_t>({0xbf, 0, 0}) && wire[1] == std::vector<uint8_t>({0xbf, 1, 0}));
+    SurfaceLights quiet;
+    quiet.release();
+    assert(quiet.update(send, 64) == 0);
 }
