@@ -242,7 +242,7 @@ int key_of_word(const std::string& word) {
 void Context::autosample_pads(const AutoSampleResult& r) {
     namespace fs = std::filesystem;
     const int target = first_empty_track();
-    if (target < 0) { notice(ui::Icon::Ban, "No empty track"); // the program stays in Keygroups/<name>/ return; }
+    if (target < 0) { notice(ui::Icon::Ban, "No empty track"); return; } // the program stays in Keygroups/<name>/
     // The WAV files beside the program: "<name>-<key>-V<velocity>.wav"; the loudest layer of each key.
     std::map<int, std::pair<int, fs::path>> keys; // key: (velocity, file)
     std::error_code e;

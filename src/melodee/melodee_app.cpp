@@ -3,6 +3,7 @@
 #include "melodee/melodee_app.h"
 #include "surface/led_colours.h"
 #include "melodee/crash_log.h"
+#include "melodee/ui/icon.h"
 #include "drivers/card_share.h"
 #include "drivers/direct_monitor.h"
 #include "drivers/mixer.h"
@@ -351,7 +352,7 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
                                             held & (1u << pad) ? 1.0f : 0.4f));
         }
     }
-    if (beat_train && !beat_train_shown) shell.context().notice(ui::Icon::Laptop, "Beat-Train \xc2\xb7 perfectos.local"); // played from the web page
+    if (beat_train && !beat_train_shown) shell.context().notice(melodee::ui::Icon::Laptop, "Beat-Train \xc2\xb7 perfectos.local"); // played from the web page
     beat_train_shown = beat_train;
 }
 

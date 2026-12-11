@@ -75,8 +75,9 @@ void follow_kit_tempo(Context& c, const Project& from, const std::string& name) 
 }
 } // namespace
 
-// The header's job pill shows the load while it runs (Context::job_tick); the name gives the kit its tempo (Perfect'OS).
-void Context::load_kit_file(const std::string& path, const std::string& name, bool ask) {
+// The name is not used: load_kit() names the kit by its file and gives it its tempo (Perfect'OS). The header's job
+// pill shows the load while it runs (Context::job_tick).
+void Context::load_kit_file(const std::string& path, const std::string&, bool ask) {
     if (!store) return;
     kit_from = path;
     kit_ask = ask;
