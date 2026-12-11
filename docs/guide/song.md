@@ -17,12 +17,12 @@ cursor's bar and time, and the loop.
 | **K1** | Zoom (4–64 bars). |
 | **K2** / **K3** | The next clip's pattern and length (1–128 bars), or those of the clip under the cursor. **K2** steps through the track's patterns that hold notes and the next empty one (A1, A2 … H16). |
 | **PAD BANK** | Show all 16 tracks at once, or the selected track's lanes again. With all tracks shown, copy, paste and erase of a loop range work on every track. |
-| **B3** | Place a clip of the pattern and length on **K2** and **K3**. On a clip: duplicate it after itself. |
+| **B3** | Place a clip of the pattern and length on **K2** and **K3** at the cursor. The cursor moves to the clip's end, where the next one goes. On a clip: duplicate it after itself, the cursor on the copy. |
 | **B2** | Mute or unmute the clip. |
 | **SHIFT** + **B2** (**MOTION**) | Open the clip's pattern on the Motion page. |
 | **SHIFT** + **B3** (**OWN PATTERN**) | Make the clip's pattern its own copy. |
 | **SHIFT** + **B1** (**JAMS**) | The jams you played outside Song, to put after the end of the song (see [Jam capture](#jam-capture)). |
-| Encoder push | Open the clip's notes: Roll, or Step Edit on a kit. On empty time, place a clip. After a copy of bars: paste them at the cursor. |
+| Encoder push | Open the clip's notes: Roll, or Step Edit on a kit. On empty time, place a clip, as **B3** does. After a copy of bars: paste them at the cursor. |
 | **CHOP** | Split the clip at the cursor. |
 | **ERASE** | Delete the clip. With a loop range: take its bars out (see [Sections](#sections)). |
 | **SHIFT** + **ERASE** | Copy the clip, placed after itself. With a loop range: copy its bars. |
@@ -193,8 +193,8 @@ is pad A01 of track 3, named after its sample.
 - A pad that stays silent in the song gets no WAV. A frozen kit's pads are
   not split.
 - When there are more stems than one play of the song can write to the card,
-  **STEMS** plays the song again for the rest of the pads. The message says
-  which pass runs (*Stems: pass 2 of 3*). Each play has the same hits.
+  **STEMS** plays the song again for the rest of the pads. The header's job
+  pill says which pass runs (**STEMS 2/3**). Each play has the same hits.
 
 ### MPC 3 project
 
@@ -223,7 +223,7 @@ folder with the samples. MPC One, Live, Key, X and the MPC 3 software open it.
 - Effects, sends, the mixer's strips (trim, EQ, compressor, width), a
   submix's name, muted buses, the song's tempo changes and samples that are
   not WAV files are left out. The message after the export says what was
-  (*mixer settings left out* for the mixer).
+  (**MIXER LEFT OUT** for the mixer).
 
 ### Ableton Live Set
 
@@ -254,7 +254,7 @@ to a computer and open the `.als` in Ableton Live 12.1 or later.
   send to become return tracks.
 - Effects, Motion, pad filters, pad sends, the mixer's strips, the
   submixes and muted buses are left out: a track sent to a submix plays to
-  the master. The message after the export says *mixer settings left out*
+  the master. The message after the export says **MIXER LEFT OUT**
   when the mixer had any of them.
 
 ---

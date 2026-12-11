@@ -31,17 +31,17 @@ void Context::ask_new_project() {
 }
 
 void Context::start_new_project(bool kit) {
-    if (dirty && !project_path.empty() && !saves_by_hand(ui.settings.autosave, project_path)) save_project(); // Autosave Off: left as it was saved
+    if (saves_before_leaving(ui.settings.autosave, dirty, project_path)) save_project(); // Autosave Off: left as it was saved
     if (app_profile().stock_projects && app_profile().blank_project && store) { // the MPC's blank project, unsaved (app_profile.h)
         store->new_stock();
-        notice("New project");
+        notice(ui::Icon::Check, "New project");
         return;
     }
     // KIT: the MPC's factory kit on track 1 (shell/lesson.h), onto an empty kit while it loads. Not there (another
     // firmware): no tracks, as NEW.
     const bool factory = kit && store && std::filesystem::exists(factory_kit_path);
     new_project(factory);
-    notice("New project");
+    notice(ui::Icon::Check, "New project");
     if (factory) { open(PageId::Stage); load_kit_file(factory_kit_path, factory_kit_name); return; }
     offer_new_track(*this); // no tracks: the track types on track 1 at once
 }
@@ -71,23 +71,32 @@ void follow_kit_tempo(Context& c, const Project& from, const std::string& name) 
     const int tenths = kit_tempo_tenths(from, name);
     if (!tenths || tenths == int(c.tempo_now()) || c.ui.tempo_locked) return;
     c.set_tempo(tenths);
-    c.notice("Tempo " + std::to_string(tenths / 10) + " BPM, as the kit");
+    c.notice(ui::Icon::Metro, std::to_string(tenths / 10) + " BPM"); // as the kit
 }
 } // namespace
 
+// The header's job pill shows the load while it runs (Context::job_tick); the name gives the kit its tempo (Perfect'OS).
 void Context::load_kit_file(const std::string& path, const std::string& name, bool ask) {
     if (!store) return;
     kit_from = path;
     kit_ask = ask;
     kit_held.reset();
     store->load(path); // lands in load_kit() instead of switching (shell/lights.cpp)
-    notice("Loading kit from " + name);
 }
+
+namespace {
+// A kit with no pad filled: LOAD KIT has nothing there to replace, so it skips its sheet (D10-B).
+bool kit_empty(const Track& t) {
+    for (auto n : kit_bank_pads(t)) if (n) return false;
+    return true;
+}
+} // namespace
 
 void Context::load_kit(const Project& from, const std::string& name) {
     int k = kit_track(from);
-    if (k < 0) { notice("No kit in " + name); return; }
-    if (ui.recording) { notice("Stop recording first"); return; }
+    if (k < 0) { notice(ui::Icon::Ban, "No kit \xc2\xb7 " + notice_name(name)); return; }
+    if (ui.recording) { notice(ui::Icon::Ban, "Not in take"); return; }
+    if (kit_ask && track().engine == EngineKind::Sampler && kit_empty(track())) kit_ask = false; // an empty kit: as WHOLE KIT
     if (kit_ask && track().engine == EngineKind::Sampler) { // the LOAD KIT sheet: its filled banks, the bank in view gets the first
         kit_ask = false;
         kit_held = std::make_unique<Project>(from);
@@ -103,7 +112,7 @@ void Context::load_kit(const Project& from, const std::string& name) {
         return;
     }
     kit_ask = false;
-    std::string what = "Load kit " + name;
+    std::string what = "Load kit " + notice_name(name); // the History's row and Undo's notice: the name one word
     Edit edit = begin_edit(what.c_str(), ui.track, -1, false);
     edit.motion_before.reset(); // the kit brings no motion
     edit.track_before = std::make_unique<TrackState>(track_state(*this, ui.track));
@@ -112,8 +121,9 @@ void Context::load_kit(const Project& from, const std::string& name) {
     restore_track(*this, ui.track, *next);
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
-    notice(result.missing ? what + ": " + std::to_string(result.missing) + " pads empty" : what);
-    follow_kit_tempo(*this, from, name); // its demo at its own speed
+    if (result.missing) notice(ui::Icon::Wav, std::to_string(result.missing) + " pads skipped"); // no sample slot for them
+    else notice(ui::Icon::Folder, notice_name(name));
+    follow_kit_tempo(*this, from, name); // its demo at its own speed (Perfect'OS)
     if (ui.page == PageId::Project || ui.page == PageId::Samples) open(PageId::Stage); // the kit's sound (Sample held shows its pads)
 }
 
@@ -129,13 +139,13 @@ void Context::load_kit_banks(bool whole) {
     const std::string name = ui.kit_sheet.name;
     int k = from ? kit_track(*from) : -1;
     if (k < 0 && !set) return;
-    if (track().engine != EngineKind::Sampler) { notice("Choose a kit track first"); return; }
-    if (ui.recording) { notice("Stop recording first"); return; }
+    if (track().engine != EngineKind::Sampler) { notice(ui::Icon::Ban, "Kit tracks only"); return; }
+    if (ui.recording) { notice(ui::Icon::Ban, "Not in take"); return; }
     unsigned banks = 0, last = 0, first = sampler_banks;
     for (unsigned b = 0; b < sampler_banks; ++b) if (into[b] >= 0) { ++banks; last = b; first = std::min(first, b); }
     if (!banks) return;
-    std::string what = banks == 1 ? std::string("Bank ") + char('A' + last) + ": " + name : std::to_string(banks) + " banks: " + name;
-    if (what.size() > 31) what.resize(31); // the notice holds 31 characters
+    const std::string loaded = banks == 1 ? std::string("Bank ") + char('A' + last) : std::to_string(banks) + " banks";
+    const std::string what = "Load " + loaded; // the History's row and Undo's notice, as Load Bank names its own
     Edit edit = begin_edit(what.c_str(), ui.track, -1, false);
     edit.motion_before.reset(); // a kit brings no motion
     edit.track_before = std::make_unique<TrackState>(track_state(*this, ui.track));
@@ -154,13 +164,14 @@ void Context::load_kit_banks(bool whole) {
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
     dirty = true;
-    notice(result.missing ? std::to_string(result.missing) + " pads empty: no room left" : what);
+    if (result.missing) notice(ui::Icon::Wav, std::to_string(result.missing) + " pads skipped"); // no sample slot for them
+    else notice(ui::Icon::Folder, loaded + " \xc2\xb7 " + notice_name(name));
     if (from) follow_kit_tempo(*this, *from, name); // its demo at its own speed (a bank file has no project)
     if (ui.page == PageId::Samples) open(PageId::Stage); // Perfect'OS: loaded from the browser, the Sample page (Stage) to play it
 }
 
 void Context::web_load_kit(const std::string& bank_path, const std::string& name, bool save) {
-    if (ui.recording) { notice("Stop recording first"); return; }
+    if (ui.recording) { notice(ui::Icon::Ban, "Not in take"); return; }
     if (save && dirty) save_project();
     new_project(true); // an empty kit on track 1, for the bank on its way
     std::snprintf(project.name, sizeof(project.name), "%s", name.c_str());
@@ -174,21 +185,21 @@ void Context::web_load_kit(const std::string& bank_path, const std::string& name
 }
 
 void Context::web_project(int what, const std::string& path, bool save) {
-    if (ui.recording) { notice("Stop recording first"); return; }
-    if (what == 1) { save_project(); notice("Saved: " + std::string(project.name)); return; }
+    if (ui.recording) { notice(ui::Icon::Ban, "Not in take"); return; }
+    if (what == 1) { save_project(); notice(ui::Icon::Save, notice_name(project.name)); return; }
     if (save && dirty) save_project();
     dirty = false; // not saved when asked so: left as it is on the card
     if (what == 0) { start_new_project(true); return; } // the factory kit on track 1, where there is one
-    if (store && !path.empty()) { store->load(path); notice("Opening " + std::filesystem::path(path).stem().string()); }
+    if (store && !path.empty()) { store->load(path); notice(ui::Icon::Folder, notice_name(std::filesystem::path(path).stem().string())); }
 }
 
 void Context::open_demo() {
     const std::string top = library ? library->card() : std::string();
     const std::string bank = top.empty() ? std::string() : samples_folder(top) + "/Banks/Le Cercle 91 BPM.mldb";
     std::error_code error;
-    if (bank.empty() || !std::filesystem::is_regular_file(bank, error)) { notice("No demo on the card"); return; }
+    if (bank.empty() || !std::filesystem::is_regular_file(bank, error)) { notice(ui::Icon::Card, "No demo"); return; }
     web_load_kit(bank, "Le Cercle", dirty && !project_path.empty());
-    notice("Demo: play pads 1 to 8");
+    notice(ui::Icon::Pads, "Play pads 1-8");
 }
 
 // A bank's card on the LOAD KIT sheet: the kit's next filled bank into it, after the last one none.
@@ -202,19 +213,20 @@ void Context::kit_sheet_step(unsigned bank) {
 
 // A kit bank file (Push on one in the Samples browser): read on the service
 // thread, then into the bank in view of the selected kit (files_landed()).
-void Context::load_bank_file(const std::string& path, const std::string& name) {
+// The name is not used: files_landed() names the bank by its file. The header's job pill shows the read while it runs
+// (Context::job_tick).
+void Context::load_bank_file(const std::string& path, const std::string&) {
     if (!library) return;
-    if (track().engine != EngineKind::Sampler) { notice("Choose a kit track first"); return; }
+    if (track().engine != EngineKind::Sampler) { notice(ui::Icon::Ban, "Kit tracks only"); return; }
     bank_from = path;
     library->read_bank(path);
-    notice("Loading " + name);
 }
 
 // A bank file of several banks (Save Bank's SAVE with banks picked): the LOAD KIT sheet, each of its banks going into
-// the bank it was saved from, as WHOLE KIT would put them.
+// the bank it was saved from, as WHOLE KIT would put them. On an empty kit no sheet: loaded so at once (D10-B).
 void Context::load_bank_set(std::unique_ptr<BankSet> set, const std::string& name) {
-    if (track().engine != EngineKind::Sampler) { notice("Choose a kit track first"); return; }
-    if (ui.recording) { notice("Stop recording first"); return; }
+    if (track().engine != EngineKind::Sampler) { notice(ui::Icon::Ban, "Kit tracks only"); return; }
+    if (ui.recording) { notice(ui::Icon::Ban, "Not in take"); return; }
     kit_held.reset();
     auto& sheet = ui.kit_sheet;
     sheet = UiState::KitSheet {};
@@ -222,16 +234,17 @@ void Context::load_bank_set(std::unique_ptr<BankSet> set, const std::string& nam
     sheet.pads = bank_set_pads(*set);
     for (unsigned b = 0; b < sampler_banks; ++b) if (sheet.pads[b]) sheet.into[b] = int8_t(b);
     banks_held = std::move(set);
+    if (kit_empty(track())) { load_kit_banks(true); return; }
     ui.sheet_open = true;
     ui.sheet_row = 0; // LOAD
 }
 
 void Context::load_bank(const BankFile& bank, const std::string& name) {
     auto& t = track();
-    if (t.engine != EngineKind::Sampler) { notice("Choose a kit track first"); return; }
-    if (ui.recording) { notice("Stop recording first"); return; }
+    if (t.engine != EngineKind::Sampler) { notice(ui::Icon::Ban, "Kit tracks only"); return; }
+    if (ui.recording) { notice(ui::Icon::Ban, "Not in take"); return; }
     unsigned into = t.bank % sampler_banks;
-    std::string bank_name = std::string("Bank ") + char('A' + into), what = "Load " + bank_name; // the notice holds 31 characters
+    std::string bank_name = std::string("Bank ") + char('A' + into), what = "Load " + bank_name; // the History's row and Undo's notice
     Edit edit = begin_edit(what.c_str(), ui.track, -1, false);
     edit.motion_before.reset(); // a bank brings no motion
     edit.track_before = std::make_unique<TrackState>(track_state(*this, ui.track));
@@ -241,7 +254,8 @@ void Context::load_bank(const BankFile& bank, const std::string& name) {
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
     dirty = true;
-    notice(result.missing ? bank_name + ": " + std::to_string(result.missing) + " pads empty: no room left" : bank_name + ": " + name);
+    if (result.missing) notice(ui::Icon::Wav, std::to_string(result.missing) + " pads skipped"); // no sample slot for them
+    else notice(ui::Icon::Folder, bank_name + " \xc2\xb7 " + notice_name(name));
     if (ui.page == PageId::Samples) open(PageId::Stage); // Perfect'OS: loaded from the browser, the Sample page (Stage) to play it
 }
 

@@ -10,8 +10,9 @@ and on an empty track's types.
 
 ![Project](../images/screens/project.png)
 
-- **B1** (**SAVE AS**): save the project under a new name. The old file
-  stays as it was.
+- **B1** (**SAVE**): save the project to its file now. A project with no
+  file yet reads **SAVE AS**. **SHIFT** + **B1** (**SAVE AS**) saves it
+  under a new name; the old file stays as it was.
 - **B2** (**OPEN**): the list of projects.
 - **B3** (**NEW**): start a new project (asks first). The question says
   whether the open project is saved first or its changes are lost.
@@ -32,21 +33,28 @@ own the first time: **Project 1**, **Project 2** and so on.
 - While the sequencer plays, nothing is saved. Stop, and the save follows.
 - An MPC project you open is not saved in the background. Press **B1**
   (**SAVE AS**) to give it a file of its own.
+- **B1** (**SAVE**) saves at once, without waiting for the background save.
+- With MENU open (**GO**), the **PROJECT** tile has an amber edge and dot
+  while the project has unsaved changes.
 - The Exit screen saves before it powers off or leaves.
+- **NEW** and **LOAD** of another project save the open project first
+  (**SAVES FIRST**). A project not saved yet says **CHANGES LOST**, and
+  **LOAD** asks first.
 - Undo and redo are not saved with the project.
-- To keep an earlier state, press **B1** (**SAVE AS**) before you go on.
+- To keep an earlier state, press **SHIFT** + **B1** (**SAVE AS**) before
+  you go on.
 
-To save only when you choose, turn **Autosave** off in
-[Settings](settings.md) (**SEQ**). Then:
+To save only when you choose, turn **Autosave** off: on the Project page,
+press **SHIFT** + **B2** (**AUTOSAVE**). It turns on or off and stays so
+for every project. Then:
 
-- **B1** reads **SAVE** and writes the project to its file. A project
-  with no file yet still gets **SAVE AS**.
-- **SHIFT** + **B1** (**SAVE AS**) saves it under a new name.
+- **B1** (**SAVE**) is the only way the project gets to its file.
 - To go back to what was last saved, open the list, push the open project
-  and pick **REVERT** (**TO SAVED**). Push it again to confirm.
+  and pick **REVERT** (**TO SAVED**). It asks first: **B3** (**REVERT**)
+  goes back, **B1** cancels.
 - **NEW**, **LOAD** of another project and the Exit screen don't save.
   While the project has changes they say **DISCARDS** (**LOAD**: **CHANGES
-  LOST**), and **LOAD** asks once more.
+  LOST**), and **LOAD** asks first.
 
 The header shows **UNSAVED** in amber while the project has changes.
 
@@ -72,16 +80,20 @@ In the list:
   drive keeps its own folder and row.
 - Push the encoder or press **B3** on a project to open its sheet. Its jobs
   are cards. The open project has Save, Save as new, Rename, Duplicate,
-  Move to folder, New folder here, Open at start and Delete. Another
+  Move to folder, New folder here, Open at start (a light after the word
+  is lit while it opens at start) and Delete. Another
   project has Load and **Load kit** (no patterns) first, which loads its
   first kit onto the selected track.
 - Save (or Load) is picked when the sheet opens. Turn the encoder to pick
-  another card and push it. **B1** closes the sheet. Delete says **PRESS
-  AGAIN**: push once more to delete.
-- **ERASE** on a project opens its sheet on Delete. Press **ERASE** again
-  to delete it. **SHIFT** + **ERASE** duplicates it.
+  another card and push it. **B1** closes the sheet. Delete asks first:
+  **B3** (**DELETE**) deletes the file, **B1** cancels. Undo can't bring
+  it back.
+- **ERASE** on a project asks to delete it, as Delete does. **SHIFT** +
+  **ERASE** duplicates it.
 
 ![A project's sheet](../images/screens/filesheetscroll.png)
+
+![Delete asks first](../images/screens/askdelete.png)
 
 While a project loads, a Loading sheet shows its progress. The audio fades
 out and back in.
@@ -228,8 +240,8 @@ as a network drive. Perfect'OS keeps working and keeps the card.
 4. Open **SD Card**. Copy your files.
 5. Eject **SD Card** on the computer when you are done.
 
-File sharing is on until you turn it off in **SETTINGS** > **AUDIO** >
-**File sharing**. While the computer has **SD Card** open, SD card access
+File sharing is on until you turn it off in **SETTINGS** > **SYSTEM** >
+**FILE SHARING**. While the computer has **SD Card** open, SD card access
 does not start; eject it on the computer first. File sharing needs MPC
 firmware 1.3.0.12; on firmware 1.4 it does not start.
 

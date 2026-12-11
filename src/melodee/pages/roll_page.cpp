@@ -96,6 +96,7 @@ void draw(Paint& p, const Snapshot& s) {
             }
         } else h.left.push_back(pill("BAR " + juce::String(cursor * q / bar + 1) + " / " + juce::String((pattern.length + bar - 1) / bar)));
     }
+    if (ui.roll_select) h.left.push_back(pill("SELECT", c)); // a double Shift tap: Push marks notes
     if (marks) { // how many are marked; grey while Shift still marks
         unsigned n = unsigned(roll_marked_events(pattern, ui).size());
         if (n) h.left.push_back(ui.roll_marking ? pill(juce::String(n) + " SEL") : pill(juce::String(n) + " SEL", c));
@@ -254,10 +255,9 @@ void draw(Paint& p, const Snapshot& s) {
         m.title = juce::String(lane >= 0 ? note_name(roll_row(*focused, lane) + named_by) : key_label(track, focused->key)) + juce::String::fromUTF8(" \xc2\xb7 ") +
                   (focused->slice ? juce::String(int(focused->slice)) + juce::String::fromUTF8(" \xc2\xb7 ") : juce::String()) + where(s, focused->tick);
         auto flag = [&](uint8_t f) { return bool(focused->flags & f); };
-        auto state = [&](uint8_t f) { return juce::String(flag(f) ? "ON" : "OFF"); };
-        m.items[RowAccent] = card_item(Icon::Accent, "ACCENT", state(step_accent), flag(step_accent));
-        m.items[RowSlide] = card_item(Icon::Slide, "SLIDE", state(step_slide), flag(step_slide));
-        m.items[RowTie] = card_item(Icon::Tie, "TIE TO NEXT", state(step_tie), flag(step_tie));
+        m.items[RowAccent] = card_toggle(Icon::Accent, "ACCENT", flag(step_accent));
+        m.items[RowSlide] = card_toggle(Icon::Slide, "SLIDE", flag(step_slide));
+        m.items[RowTie] = card_toggle(Icon::Tie, "TIE TO NEXT", flag(step_tie));
         m.items[RowDelete] = card_item(Icon::Trash, "DELETE NOTE", "", false, true);
         m.count = sheet_rows; m.current = ui.sheet_row % sheet_rows;
         card_sheet(p, m);
@@ -273,6 +273,7 @@ void pad(Context& c, unsigned pad, uint8_t velocity, bool down) {
     }
     c.play_pad(pad, velocity, down);
     if (!down && c.ui.held_note == int(pad)) c.ui.held_note = -1; // its cards back from the locks
+    if (c.ui.roll_pad_wrote == int(pad)) c.ui.roll_pad_wrote = -1; // a new press, or let go: its note stays
     if (!down || !c.track().used()) return;
     if (c.ui.sheet_open) c.ui.sheet_open = false; // a pad leaves the sheet and writes as ever
     if (c.ui.recording && c.host.playing()) return; // played in live by Seq Record
@@ -284,7 +285,16 @@ void pad(Context& c, unsigned pad, uint8_t velocity, bool down) {
         roll_write(c, lane, uint8_t(level.velocity ? level.velocity : velocity), level.semitones, level.cutoff);
     } else {
         int v = t.layout == PadLayout::Levels ? level_velocity(pad) : velocity;
+        const size_t before = c.pattern().events.size();
         roll_write(c, pad_key(c.project, t, pad), uint8_t(v));
+        if (c.pattern().events.size() > before) { // written: Shift while it is held takes it back (issue 110)
+            int at = roll_focus(c.pattern(), c.ui, lane);
+            if (at >= 0) {
+                const auto& e = c.pattern().events[size_t(at)];
+                c.ui.roll_pad_wrote = int8_t(pad);
+                c.ui.roll_wrote = {e.tick, e.key, e.pitch};
+            }
+        }
     }
     if (roll_focus(c.pattern(), c.ui, lane) >= 0) c.ui.held_note = int8_t(pad); // held on its note: the pots lock it (roadmap P1)
 }
@@ -311,8 +321,9 @@ void do_row(Context& c) {
 
 void push(Context& c) {
     if (c.ui.sheet_open) { do_row(c); return; }
+    if (roll_pick(c)) return;  // SELECT: Push marks or unmarks the note in focus
     if (roll_paste(c)) return; // Shift + Erase copied the marked notes: here they go
-    if (roll_focus(c.pattern(), c.ui, roll_lane(c.track())) < 0) { c.notice("No note here"); return; }
+    if (roll_focus(c.pattern(), c.ui, roll_lane(c.track())) < 0) { c.notice(ui::Icon::Ban, "No note here"); return; }
     c.ui.sheet_open = true;
     c.ui.sheet_row = RowAccent; // the likely job lit
 }
@@ -328,7 +339,7 @@ void soft(Context& c, int key) {
 
 void pitch(Context& c, int way) {
     if (c.ui.sheet_open) { wheel(c, way); return; }
-    if (roll_marks_octave(c, way)) return; // the marked notes an octave
+    if (!c.ui.roll_select && roll_marks_octave(c, way)) return; // the marked notes an octave (SELECT: −/+ walk)
     roll_pitch(c.pattern(), c.ui, way, roll_lane(c.track()));
 }
 } // namespace

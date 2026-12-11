@@ -17,6 +17,7 @@
 #include "melodee/shell/capture_ring.h"
 #include "melodee/shell/history.h"
 #include "melodee/shell/note_preview.h"
+#include "melodee/shell/notice.h"
 #include "melodee/shell/page_stack.h"
 #include "melodee/shell/progression_tree.h"
 #include "melodee/shell/song_range.h"
@@ -85,10 +86,11 @@ public:
     int take_track = -1, take_pattern = -1;
     bool in_take(unsigned t, unsigned p) const { return take_edit && take_track == int(t) && take_pattern == int(p); } // Seq Record on this pattern
     // Free length (shell/free_length.h): the take growing its pattern a bar at a time (track -1: none); whether the
-    // audio thread counts it from its own bar yet, where it was last seen, and whether it reached 128 bars.
-    struct FreeTake { int track = -1, pattern = -1; bool rebased = false, full = false; uint32_t seen = 0; };
+    // audio thread counts it from its own bar yet, where it was last seen, whether it reached 128 bars, and whether it
+    // is an audio track's take (D13-B: it grows once the take has begun at the pattern's top).
+    struct FreeTake { int track = -1, pattern = -1; bool rebased = false, full = false, audio = false; uint32_t seen = 0; };
     FreeTake free_take;
-    void start_free(unsigned t, unsigned p, bool song); // a take on an empty Free pattern begins
+    void start_free(unsigned t, unsigned p, bool song, bool audio = false); // a take on an empty Free pattern begins
     void end_free();                                    // and ends: the pattern's length, as played
     void free_tick();                                   // often: it grows; K1's card
     void set_free();                                    // K1 below 1 bar: Free again
@@ -142,7 +144,7 @@ public:
     void sync_live();                                       // the newest four engaged punches into the live slots
     // pad-fx C (round 2): the punches heard as spans (ui.spans), each from where it starts (its grid line, quantized) to where it
     // let go, its depth the deepest its pad's pressure gave; B3 KEEP lays the last pass's into the selected
-    // track's pattern, where they fell (one undo), and Erase + KEEP, once B3 says so, takes the kept ones out.
+    // track's pattern, where they fell (one undo), and Erase + KEEP takes the kept ones out.
     void open_span(int kind, uint8_t depth);
     void close_span(int kind);
     void keep_punches();
@@ -165,7 +167,7 @@ public:
     void rename_project(const std::string& path, const std::string& name); // Rename on the file sheet
     void name_marker(unsigned bar);                         // Shift + Push on a marker
     void save_sound();                                      // Shift + Sample Select away from Sounds, synth tracks
-    void save_sample();                                     // Shift + Sample Select on a kit: the Name sheet for Save Sample
+    void save_sample();                                     // Shift + Sample Select on a kit: Save Sample, named after the pad's sample
     // Shift + Sample Select on Samples: the SAVE BANK sheet (which of the kit's filled banks go in one bank file), or
     // with one bank filled its Name sheet at once. save_bank_pick(): a bank's card, picked or not; save_bank_name():
     // SAVE (the banks picked) or WHOLE KIT (every filled bank), then the Name sheet.
@@ -222,6 +224,14 @@ public:
     std::string chop_file(const std::string& path) const; // the file a sample's chop goes into ("": none yet)
     unsigned free_unused_samples(); // roadmap P3, as the project is saved: slots nothing uses any more freed; how many
     bool restore_chop();      // the sample's chop (its WAV's slices, or changed here), whatever the pad's region; false: none
+    // Chop's B1 CANCEL (D14-A): the chop as Chop opened with it (chop_visit, taken as open() brings Chop up) put back,
+    // and its sample's chop as the WAV held it then: written back when this visit wrote it (a save on Chop). A chop
+    // Chop made on opening (`fresh`, the file had none) is then left out of the next save (chop_dropped). The undo
+    // step is the press's (the Chop scope). True when the slices changed.
+    struct ChopVisit { bool open = false, fresh = false; ChopState ui {}; SampleChop kept {}; };
+    ChopVisit chop_visit;
+    uint16_t chop_dropped = no_sample; // keep_chop writes no chop of Chop's for this sample (CANCEL on a fresh chop)
+    bool chop_cancel();
     void layer_load();        // Shift + B1 on Layers (roadmap P3): Samples, its Push onto the layer in hand
     void layer_clear();       // Shift + B2 on Layers: the layer in hand (2-4) taken off the pad
     void load_layer(const std::string& path, const std::string& name, uint32_t start = 0, uint32_t end = 0); // Push on Samples opened by layer_load()
@@ -241,7 +251,12 @@ public:
     // The mixer's channel in hand's effect chain page (Shift + Knob FX there; Push on its FX block's plus with
     // `picker`: the picker open on the chain's free slot). The input's: Input Config, it has no chain.
     void open_mixer_chain(bool picker);
-    // The effect picker closed (an effect added, a plug-in picked or backed out of): from the mixer's plus, the mixer.
+    // Push on Stage's FX ((b) step 6): the effect in hand on its FX page (a kit's last pad's on PadFx); on the plus
+    // (`picker`) the picker on that chain, which comes back to Stage.
+    void open_stage_chain(bool picker);
+    void door_picker(unsigned chain, UiState::PickerDoor door); // the picker on chain's plus, opened through `door`
+    // The effect picker closed (an effect added, a plug-in picked or backed out of): back through the door it came
+    // from (the mixer, Stage); a chain page's own stays.
     void picker_done();
     // Steps
     void set_step(unsigned track, unsigned step, const Step& value);
@@ -250,7 +265,7 @@ public:
     void free_retired();           // pattern copies the audio thread is done with
     // Motion: a pot move while recording and playing (`lane` as in
     // bindings.h: a parameter, or a kit pad's value on one pad); Erase + pot
-    // on Motion, once B3 says so (one undo).
+    // on Motion (one undo).
     void record_motion(int lane, int value, uint32_t snap = 0); // snap: on the next multiple of that many ticks (issue 40)
     void record_pressure(unsigned t, int key, int value);  // a held key's pressure on track `t`, as its PRESSURE lane
     void record_pad_motion(PadParam which, int value);
@@ -287,6 +302,11 @@ public:
     void commit_edit(Edit&& edit);                                    // as it is after; kept if anything changed
     void apply_edit(const Edit& edit, bool after);
     void swap_plugin(Edit& edit, bool after); // a plug-in replaced, undone or done again (shell/plugin_jobs.cpp)
+    // Plug-ins the newest edit let go of, their states kept in it before sync() lets them go (shell/plugin_jobs.cpp);
+    // undone, each opens again with its state, and done again, its state is taken once more.
+    void keep_let_go();
+    void restore_let_go(Edit& edit, bool after);
+    unsigned let_go_pushes = 0; // History::pushes when keep_let_go() last looked
     void restore_song(const Song& value);
     void restore_motion(const TrackMotion& value); // a track's patterns' motion as it was (an effect moved or removed)
     TrackMotion track_motion(unsigned track) const;
@@ -314,7 +334,16 @@ public:
     void restore_master(const MasterState& value);
     void restore_chain(unsigned chain, const Chain& value);
     void restore_chop(const ChopState& value);
-    void notice(const std::string& text);                    // a word over the header for a moment
+    // A notice over the header for a moment (shell/notice.h, N9-A): a glyph and one to three words, a name in
+    // notice_name() counted as one. `stock`: the stock app's words, put up in their place under the stock profile
+    // (stock_notices(): the app's pages show them as the stock app's pop-ups).
+    void notice(ui::Icon glyph, const std::string& words);
+    void notice(ui::Icon glyph, const std::string& words, const std::string& stock);
+    // What an erase or change took, for 3 s with the undo keys beside it (D1-A; draw_notice).
+    void undo_notice(ui::Icon glyph, const std::string& words, UiState::NoticeUndo kind = UiState::NoticeUndo::Erased);
+    // The header's job pill (shell/job_pill.cpp), each tick after the jobs' own ticks: the job that runs, from the
+    // state that is set while it runs, so it is on from its start to its end, whichever way it ends.
+    void job_tick();
     void delete_pad(unsigned kit);                           // Erase + pad on a kit, stopped: the pad empty
     void close_pad_gap(unsigned kit);                        // Erase + an empty pad, stopped: the pads after it down one, through its bank and the next
     void erase_pad_notes(unsigned kit);                      // recording, stopped: its notes out of the pattern, one edit
@@ -348,11 +377,16 @@ public:
     // one playing ends (Pattern end, the stock app's) or on the next bar. hand_launch(): which, for one track's
     // pattern or a sequence. launch_tick(): the tick a launch sent now takes over on, as the audio thread works it out
     // (EngineHost::launch_tick()) from where the tracks are (stopped, now); song_launch_bar(): the bar Seq Record
-    // writes it on while the song plays; launch_wait(): for a notice (", next bar", ", in 3 bars"; stopped, none).
+    // writes it on while the song plays. A notice of a launch that waits has the clock (N9-A).
     LaunchAt hand_launch(bool sequence) const;
     uint32_t launch_tick(LaunchAt at, unsigned track) const;
+    // The tick each track's last launch sent while playing (not on Song) takes over on; Seq Record places a hit made
+    // before it in the launched pattern, before its top (launch_waits(), shell/launch_place.h).
+    std::array<uint32_t, track_count> launch_from {};
+    // The selected track's launch still waits at tick `ticks`: `position` is the launched pattern's place for a hit
+    // then (below 0: its last bars). False when none waits.
+    bool launch_waits(uint32_t ticks, int& position) const;
     unsigned song_launch_bar(LaunchAt at, unsigned track) const;
-    std::string launch_wait(LaunchAt at, unsigned track) const;
     // Sequence links (model/scene_links.h, shell/scene_jobs.cpp): a pattern picked by hand, launched and kept in the
     // sequence in hand (not while the song plays); true when that sequence kept nothing before. Without `at`, as
     // Launch says; an edit's pick (an undo, a new take, a capture) is NextBar. pick_off(): the track off by hand (on
@@ -485,6 +519,20 @@ public:
     // (and a notice) when it cannot be. end_audio(): it ends now and is kept, or (not begun) is let go.
     bool record_audio(unsigned track);
     void end_audio(bool keep);
+    // D13-B, a take on an empty Free pattern of an audio track (start_free() with `audio`): the pattern as it was, so a
+    // take that brings nothing leaves it Free and Undo takes back the take and its length together (until the take is
+    // put in). close_audio_free(): Seq Record off while it grows: its pattern ends at the end of the bar playing, or
+    // in a bar's first eighth at that bar line, and the audio thread ends the take there; false when it has not begun.
+    std::unique_ptr<Edit> audio_free_edit;
+    bool close_audio_free();
+    // D13-A, COMMIT on the Looper's sheet with an audio track in hand: the loop's frames asked of the library's thread,
+    // then written as a take for the pattern that was in hand (one step Undo takes back; the pattern as long as the
+    // loop's bars). Track -1: none on its way. commit_loop_take(): false (and a notice) when it cannot be.
+    struct LoopTake { int track = -1; uint8_t pattern = 0, loop = 0; uint16_t tempo = 0; uint32_t ticks = 0; };
+    LoopTake loop_take;
+    bool commit_loop_take(unsigned loop);
+    void loop_take_tick();                           // its frames handed to the audio tracks' thread once copied
+    void land_loop_take(const AudioTakeDone& take); // and its file, whole, into the pattern
     // Seq Record on an audio track's lane with the song playing (shell/song_take.h): the take in a clip of its own, made
     // where it starts, in the track's first empty pattern no clip plays. The clip and the pattern go into the history as
     // Seq Record ends (one step: Undo takes back the clip and the take), the take into that step once its file is whole.
@@ -663,7 +711,7 @@ public:
     // loaded onto one starts from them, as in the stock app. Null: Melodee's new pad (PadSound {}).
     std::shared_ptr<const StockEmptyPads> stock_empty;
     PadSound empty_pad(unsigned track, unsigned pad) const;
-    std::string load_asked;    // stock_projects: the project the "Load project" question opens (UiState::Ask::LoadProject)
+    std::string load_asked;    // the project a question opens, reverts to or deletes (UiState::Ask::LoadProject, LoadLoses, RevertProject, DeleteProject)
     bool save_internal = true; // stock_projects: the Save sheet's last place, Internal after a start, as the stock app's
     bool save_sample_internal = true; // stock_record: Save Sample's last place, Internal after a start
     bool mixdown_internal = true;     // stock_song: the song's mixdown's last place, Internal after a start
@@ -792,7 +840,9 @@ public:
     void trim_moved(const FrameView& was); // a Trim or Chop handle moved: the view zoomed in keeps it in sight
     void chop_moved(const FrameView& was);
     bool exact_cut = false;                // the wheel's cut is where it goes (not pulled back by zero_cut)
-    unsigned chop_to_pads(SlicePlay play, bool pattern, unsigned bank = 0); // the slices onto pads, from the first free one from `bank` on, as `play` lays them; `pattern`: a pattern of them too; the pads laid
+    // The slices onto pads, from the first free one from `bank` on, as `play` lays them; `pattern`: a pattern of them
+    // too; the pads laid. `tapped`: B3's tap, no sheet seen (D10-C): the notice names what was laid, with the undo keys.
+    unsigned chop_to_pads(SlicePlay play, bool pattern, unsigned bank = 0, bool tapped = false);
     void follow_tempos(); // Follow on: each pad's own tempo, from its length as whole bars
     bool host_recording() const;                                       // a take is armed, cued or running
     // Input Config and Sample Record (parity phase 6, shell/sample_record.cpp).
@@ -859,7 +909,7 @@ public:
     void trim_sample();                                  // Shift + Pad 13: the last pad's region as a file of its own, one undo
     void extract_slice();                                // Chop, Shift + B1: the slice as a file, onto the next empty pad
     void stock_extract();                                // the stock app's (stock_sample_mode; shell/flatten_jobs.cpp)
-    void save_sample_as(const std::string& name);        // Save Sample's Name sheet, Done: the region as Samples/<name>.wav
+    void save_sample_as(const std::string& name);        // Save Sample (the stock app's Name sheet, Done): the region as Samples/<name>.wav
     // The browser's Push, Shift + pad; `start`, `end` (frames, end 0 the file's end): the trim sheet's, onto the pad.
     void load_file(const std::string& path, const std::string& name, bool next_empty, uint32_t start = 0, uint32_t end = 0);
     void files_landed();                                 // the library changed: made files onto their pads
@@ -874,12 +924,13 @@ public:
     std::string files_folder_seen;
     unsigned previews_seen = 0;
     int previewing = -1; // the track a preview plays on, -1 none
-    // Samples' trim sheet (shell/browse_trim.h, UiState::browse): K2 / K3 on an audio file read it into a slot and raise
+    // Samples' trim sheet (shell/browse_trim.h, UiState::browse): K2 (or Shift + K1 / K2) on an audio file read it into a slot and raise
     // the sheet (`focus` the handle turned); B1, a move to another file or leaving the page lower it, the slot freed
     // when nothing plays it; Erase alone puts both ends back. browse_tick: the kept part heard once a moved end is still,
     // and the sheet down once its file is no longer under the cursor.
     bool browse_open(unsigned focus);
     void browse_close();
+    bool browse_pad(unsigned pad, uint8_t velocity); // the sheet up: a kit pad selects it and plays the kept part (issue 150)
     void browse_erase(int handle); // -1 both
     void browse_tick(uint32_t ms);
     std::string browse_path; // the file the sheet trims
@@ -1001,7 +1052,7 @@ public:
     struct LandingPad { uint8_t track = 0; uint8_t pad = 0; uint16_t slot = 0; };
     std::vector<LandingPad> landing_pads;
     void land_instruments();
-    bool refuse_instrument(const char* job);                 // true, and says so, when the last pad holds one
+    bool refuse_instrument();                                // true, and says so, when the last pad holds one
     // Stage's ZONES (round 3 "instrument C"): a press of kit pad `kit` of the selected track, `semitones` from its
     // note, at `velocity`: when the pad holds an instrument, the zone it reaches is the zone in hand.
     void follow_zone(unsigned kit, int semitones, int velocity);

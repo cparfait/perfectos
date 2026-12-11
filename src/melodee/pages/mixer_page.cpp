@@ -110,12 +110,14 @@ Channel channel_of(const Snapshot& s, unsigned n) {
 // The knobs' shades on the channel's colour (pages/common.h channel_shade).
 juce::Colour shade(const Channel& ch, unsigned knob) { return channel_shade(ch.n, knob); }
 
-// A neighbour: its number on its colour, its stereo meter and where its level sits.
+// A neighbour: its number on its colour (one the screen's edge crosses shows none: never a cut number), its stereo
+// meter and where its level sits.
 void strip(Paint& p, const Snapshot& s, const Channel& ch, float x) {
     p.fill(x, top, strip_w, bottom - top, colour::panel, 3);
     p.fill(x, top, strip_w, 2, ch.used ? ch.colour : colour::line, 1);
     auto style = plain(ch.used ? ch.colour : colour::dim, type::body, Weight::Bold);
-    p.text(ch.number, x, top + 2, strip_w, head_h - 2, p.fit(ch.number, style, strip_w - 2, type::floor), juce::Justification::centred);
+    if (x >= 0 && x + strip_w <= zone::width)
+        p.text(ch.number, x, top + 2, strip_w, head_h - 2, p.fit(ch.number, style, strip_w - 2, type::floor), juce::Justification::centred);
     if (!ch.used) return;
     const auto& m = s.strips[ch.n];
     const float my = top + head_h + 4, mh = bottom - my - 4;
@@ -587,15 +589,9 @@ void nudge(Context& c, int way) {
     const unsigned n = mixer_strip(c.ui);
     switch (mixer_block_of(c.ui, channel_kind(n))) {
     case block_eq: c.ui.mixer_eq_group = uint8_t(std::clamp(int(c.ui.mixer_eq_group % 3) + way, 0, 2)); break;
-    case block_fx: {
-        const int chain = channel_chain(n);
-        if (chain < 0) break;
-        const auto& fx = c.project.chain(unsigned(chain));
-        const unsigned at = UiState::cursor_of(unsigned(chain)), last = std::min<unsigned>(fx.count(), fx.size - 1);
-        c.ui.fx_cursor[at] = uint8_t(std::clamp(int(std::min<unsigned>(c.ui.fx_cursor[at], last)) + way, 0, int(last)));
-        c.ui.fx_row[at] = 0;
+    case block_fx: // the effect before or after, as on every door to a chain (shell/bindings.h fx_door_step)
+        if (const int chain = channel_chain(n); chain >= 0) fx_door_step(c.ui, c.project.chain(unsigned(chain)), unsigned(chain), way);
         break;
-    }
     default: c.ui.mixer_row = way > 0 ? 1 : 0; break;
     }
 }

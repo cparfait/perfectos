@@ -21,16 +21,17 @@ select it without playing it.
 | --- | --- |
 | **B1** | **TRIM**, **LAYERS**, **TUNE**, **AMP ENV** |
 | **B2** | **PLAY**, **COLOUR**, **FOLLOW**, **CLOUD** |
-| **B3** | **MIX**, **SENDS**, **FILTER**, **FILT ENV**, **KIT FILT** |
+| **B3** | **MIX**, **SENDS**, **FX**, **FILTER**, **FILT ENV** |
 
 Every track uses the keys the same way: **B1** for the sound's source, **B2**
 for how it plays, **B3** for where it goes. Press the lit key again to go to
 its next page. Each track remembers its last page. Press **SAMPLE** on
 Stage to go back to **TRIM**. Press **−** / **+** to change the bank.
 
-In Basic, a kit pad has the stock app's seven pages: **TRIM**, **TUNE** and
-**AMP ENV** on **B1**, **PLAY** on **B2**, and **MIX**, **FILTER** and
-**FILT ENV** on **B3**. The other pages are in Full (see
+In Basic, a kit pad has the stock app's seven pages and its effects:
+**TRIM**, **TUNE** and **AMP ENV** on **B1**, **PLAY** on **B2**, and
+**MIX**, **FX**, **FILTER** and **FILT ENV** on **B3**. The other pages,
+and the kit filter on **FILTER**, are in Full (see
 [Basic and Full](settings.md#basic-and-full)).
 
 **TRIM**
@@ -72,24 +73,40 @@ has no **LAYERS** page (see [Sampled instruments](#sampled-instruments)).
 - **SHIFT** + **B1** (**LOAD**): load a sample onto the layer. **SHIFT** +
   **B2** (**CLEAR**): remove the layer.
 
-**MIX**: **K1** volume, **K2** kit volume, **K3** pan.
+**MIX**: **K1** level (**LEVEL**), **K2** the kit's level (**KIT LEVEL**),
+**K3** pan.
 
 **AMP ENV**: **K1** attack, **K2** decay (release in Note On mode), **K3**
 velocity sensitivity. At 100 %, a hit at velocity 64 plays 6 dB below a
 full hit, and softer hits quieter still. **SHIFT** + **K2** sets whether
 decay starts from the start or the end. From the start, a one shot fades
-to silence over its decay; sustain is for Note On mode.
+to silence over its decay; sustain is for Note On mode. **SHIFT** + **K1**
+sets the sustain, **SHIFT** + **K3** the release (the decay in Note On
+mode).
 
 **SENDS**: the last pad's own sends. **K1** sets the pad's send to the bus
 shown, **K2** selects bus A–D, **K3** the bus return. The kit track's own
 sends are on the [mixer](mixer-and-effects.md#sends). A pad's send is taken
 after its
-Pad FX, volume and pan, and follows the kit's level, pan and mute. The pads
+Pad FX, level and pan, and follows the kit's level, pan and mute. The pads
 light as bright as their send to the bus shown; pads that send nothing stay
 dark. With Seq Record on, turning a pad's send writes a lane of that pad.
 See [Pad sends](mixer-and-effects.md#pad-sends) for an example.
 
 ![SENDS on a kit](../images/screens/stagekitsends.png)
+
+**FX**: the last pad's own effects (four slots), played before the track's
+chain. **K1**–**K3** set the effect in view; hold **SHIFT** for its second
+row. **−** / **+** move to the effect before or after it and to the **+**. Push the
+encoder on an effect to edit it on the pad's chain page (every row, and a
+plug-in's own screen); **SAMPLE** comes back to Stage. Push it on the **+**
+to open the effect picker: once you add an effect, or press **B1**
+(**BACK**), you come back to Stage. Tap **MUTE** to turn the effect off or
+on and **ERASE** to remove it; **SHIFT** + **ERASE** copies it. These are
+the mixer's FX keys (see [FX](mixer-and-effects.md#fx)). The pad's chain page in
+[Effect chains](mixer-and-effects.md#effect-chains) shows the same chain.
+
+![FX on a kit: the pad's own chain](../images/screens/stagekitfx.png)
 
 **TUNE**: **K1** semitones, **K2** fine tune in cents (−90 to +90), **K3**
 Warp (Off, 50–200 %, or Seq to fit the sample to the tempo). **SHIFT** +
@@ -107,7 +124,10 @@ sample shows the tuner too; a multisampled instrument does not.
 **PLAY**: **K1** Mono or Poly, **K2** mute group, **K3** start offset.
 **SHIFT** + **K2**: Pad Link. **SHIFT** + **K3**: loop crossfade. New pads
 are Mono: a new hit stops the pad's last one, also in 16 Levels. Set Poly
-to play chords. An instrument loaded on an empty pad is Poly.
+to play chords. An instrument loaded on an empty pad is Poly. Under the
+waveform three panels show the settings: **VOICES** one head for Mono, four
+for Poly; **MUTE GROUP** the bank's pads, the group's pads lit and this pad
+white; **OFFSET** a ruler of a sixteenth note with the start offset marked.
 
 **COLOUR**: the bank's pads, each in its colour; the last pad you hit has
 a ring. **K1** or the encoder changes that pad's colour: **Track** (the
@@ -122,30 +142,39 @@ colours on every kit page.
 mode (Beats, Tones or Tape), **K3** how pitch follows. Only the kit's loops
 follow, samples with a steady beat; drum hits, even long ones such as a
 cymbal, keep their speed. To fit a pad with no steady beat, set its Warp.
+The light on **B2** is lit while the kit follows.
 
 ![FOLLOW](../images/screens/stagekitfollow.png)
 
 **CLOUD**: the selected pad plays as a grain cloud. Each pad has its own
 Cloud settings. **K1** position,
 **K2** grain size, **K3** density. **SHIFT** + **K1** scan, **SHIFT** +
-**K2** spread, **SHIFT** + **K3** Cloud on or off.
+**K2** spread, **SHIFT** + **K3** Cloud on or off. The light on **B2** is
+lit while the pad plays as a cloud.
 
 ![CLOUD](../images/screens/stagekitcloud.png)
 
-**FILTER**: **K1** cutoff, **K2** resonance, **K3** type (Off, Classic,
-LPF2, LPF4, HPF2, HPF4, BPF2, BPF4).
+**FILTER**: the pad's filter. **K1** cutoff, **K2** resonance, **K3** type
+(Off, Classic, LPF2, LPF4, HPF2, HPF4, BPF2, BPF4). Hold **SHIFT** for the
+kit filter, one filter after every pad of the kit: **SHIFT** + **K1**
+cutoff, **SHIFT** + **K2** resonance, **SHIFT** + **K3** type (LPF2, BPF2,
+HPF2). The header shows **KIT** while you hold **SHIFT**. The band under the
+waveform draws both filters: the one the knobs set as a solid line, the
+other dashed. The kit filter is in Full.
 
-**FILT ENV**: **K1** attack, **K2** decay, **K3** depth.
+![FILTER: the pad's filter, the kit filter dashed](../images/screens/stagekitfilter.png)
 
-**KIT FILT**: one filter after every pad of the kit: cutoff, resonance and
-type.
+**FILT ENV**: **K1** attack, **K2** decay (release in Note On mode), **K3**
+depth. **SHIFT** + **K1** sustain, **SHIFT** + **K2** decay from the start
+or the end, **SHIFT** + **K3** the release (the decay in Note On mode).
 
 ## The Pads page
 
 Hold **SAMPLE** on a kit to see **Pads**: the bank in view, each pad with
 its own waveform. While you hold it, press a pad to select it without
-playing it, and turn **K1** pitch, **K2** volume, **K3** pan of the last pad.
-**B1**–**B3** open Stage's pages. On **Step Edit** and **Roll** the editor stays
+playing it, and turn **K1** pitch, **K2** level, **K3** pan of the last pad.
+Hold **SHIFT** to see the project's key in the header. **B1**–**B3** open
+Stage's pages. On **Step Edit** and **Roll** the editor stays
 in view and the header names the held pad.
 
 ![Pads](../images/screens/pads.png)
@@ -166,26 +195,29 @@ own folder.
 | --- | --- |
 | Encoder, **−** / **+** | Move through the list. |
 | **K1** (**JUMP**) | Jump through the list. |
+| **K2** (**END**) | On a sample: open the trim view (see below). |
 | Encoder push | Open a folder, or load the file onto the last pad you hit. The pad keeps its settings. |
 | **B1** | Go back out of a folder. At the top, **CANCEL** closes the browser. |
-| **B2** | Switch between the card (**CARD**) and the MPC's factory samples (**INTERNAL**). The key names the other drive. Each drive keeps its folder and row. The internal drive is read only. |
-| **B3** | **PREVIEW**: play each file when you move to it. Perfect'OS keeps this setting when you restart. |
+| **B2** | **PREVIEW**: play each file when you move to it, as **B2** on Chop. Perfect'OS keeps this setting when you restart. |
+| **B3** | Switch between the card (**CARD**) and the MPC's factory samples (**INTERNAL**). The key names the other drive. Each drive keeps its folder and row. The internal drive is read only. |
 | Fader | The preview level. It changes the file playing now too. Perfect'OS keeps the level when you restart. |
 | **SHIFT** + **B3** | **STAR**: star the file under the cursor, or take its star off. The key's light shows whether it is starred. |
-| **SHIFT** + pad 1-15 | Load the file onto the next empty pad (**SHIFT** + Pad 16 still opens Project). |
+| **SHIFT** + pad 1-15 | Load the file onto the next empty pad. While **SHIFT** is held, that pad pulses (**SHIFT** + Pad 16 still opens Project). |
 | **ERASE** | Delete the file or folder under the cursor from the card. Perfect'OS asks first: **B3 DELETE**, **B1 CANCEL**. In **STARRED** or **RECENT**: take the file off that list. The file stays on the card. |
 
 ### Trim a sample before loading it
 
-**K2** and **K3** set the start and end of the sample under the cursor
-before it goes onto a pad. Turn either knob to open the trim view over the
-list. It shows the whole sample and, below it, a closer view round the point
-you turned last. The file on the card is not changed: the pad gets the start
-and end.
+The trim view sets the start and end of the sample under the cursor before
+it goes onto a pad. Turn **K2** (**END**) on a sample to open it over the
+list. There **K1** is **START** and **K2** **END**, as on Trim, and **K3**
+jumps to another file. It shows the whole sample and, below it, a closer view
+round the point you turned last. The file on the card is not changed: the pad
+gets the start and end.
 
 ![Trimming in the browser](../images/screens/samples-trim.png)
 
-1. Move to a sample and turn **K2** (**START**) or **K3** (**END**).
+1. Move to a sample and turn **K2** (**END**). Then **K1** (**START**) moves
+   the start.
 2. Turn the encoder to move that point in finer steps.
 3. Press the encoder to load the sample onto the last pad you hit, with its
    start and end set. **SHIFT** + pad 1-15 loads it onto the next empty pad.
@@ -193,16 +225,23 @@ and end.
 With **PREVIEW** on, the part you keep plays once each time you stop moving
 **START**. Each time you stop moving **END**, its last second plays.
 
+While the trim view is open, a pad plays the part you keep, not its own
+sound, and becomes the pad the encoder push loads onto. Opened from Layers'
+**LOAD**, the sample goes onto the layer in hand of that pad. With
+**SEQ RECORD**, 16 Levels, Note Repeat or the arp on, pads play as always.
+
 | Control | Action |
 | --- | --- |
-| **K2** / **K3** | Start and end. The first turn opens the trim view. |
-| **SHIFT** + **K2** / **K3** | Zoom in on the start or the end, as on Trim. |
+| **K1** / **K2** | Start and end. In the list **K2** opens the trim view. |
+| **SHIFT** + **K1** / **K2** | Zoom in on the start or the end, as on Trim. Either opens the trim view. |
+| **K3** (**JUMP**) | Move to another file. The trim view closes. |
 | Encoder | Move the point you turned last, in finer steps. |
 | Encoder push | Load the trimmed sample onto the last pad you hit. |
+| Pad | Play the part you keep. The pad becomes the one the encoder push loads onto. |
 | **SHIFT** + pad 1-15 | Load the trimmed sample onto the next empty pad. |
-| **−** / **+**, **K1** | Move to another file. The trim view closes. |
+| **−** / **+** | Move to another file. The trim view closes. |
 | **B1** | Close the trim view without loading. |
-| **ERASE** | Set the start and end back to the whole sample. **ERASE** + **K2** or **K3**: only that one. |
+| **ERASE** | Set the start and end back to the whole sample. **ERASE** + **K1** or **K2**: only that one. |
 
 In a folder, MPC kits come first, then instruments, then folders, then
 samples.
@@ -226,7 +265,7 @@ track's pattern in place of the notes there.
 - An MPC 3 track file (`.xty`) or program goes with its own data folder, so
   an auto sampled keygroup goes whole. To delete one, press **ERASE** on its
   folder in `PerfectOS/Samples/Keygroups`, or on its `.xty` inside.
-- A file the open project uses is not deleted (**In use by this project**).
+- A file the open project uses is not deleted (**IN USE**).
   Take it off its pad or track first, or open another project.
 - Only files on the card can be deleted, and not the folders at the top of
   the card or anything in the `PerfectOS` folder outside `PerfectOS/Samples`.
@@ -394,6 +433,9 @@ closes the sheet without saving.
 
 A bank from a file replaces all 16 pads of the bank it goes into.
 
+On a kit with no sounds yet, **LOAD KIT** does not open: the file or MPC kit
+loads at once as **WHOLE KIT** would, and **UNDO** takes it back.
+
 ![Bank files in the browser](../images/screens/banks.png)
 
 ### Loading banks of an MPC kit
@@ -460,9 +502,9 @@ to go back to **TRIM**. Chop does not work on a sampled instrument.
 | **−** / **+** | The slice before / after. |
 | **SHIFT** + **K1** / **K2** | Zoom in at the slice's start / end. |
 | **PAD BANK** | The next 16 slices on the pads (A: 1–16, B: 17–32, up to H). **SHIFT** + **PAD BANK**: the 16 before. On the **TO PADS** sheet: the bank the slices start in. |
-| **B1** (**CANCEL**) | Leave without changing the pads. |
+| **B1** (**CANCEL**) | Leave Chop and put the slices back as they were when you opened it, in the sample's WAV file too. The pads are not changed. **UNDO** brings the cuts back. While **CLEAN** separates, **B1** calls it off. To keep the cuts, leave with **CHOP** or any other page. |
 | **B2** (**PREVIEW**) | Turn on or off hearing a cut after you move it. The LED shows on. Not on Auto, where **B2** is **CLEAN**. |
-| **B3** (**TO PADS**) | Put the slices on pads, as Poly, Mono, Thru or Kit, with a pattern of them. |
+| **B3** (**TO PADS**) | Press: put the slices on pads at once, with your last choice. Hold: open the **TO PADS** sheet to choose Poly, Mono, Thru or Kit, the bank and the pattern. |
 | **SHIFT** + **B1** (**EXTRACT**) | Save the slice as a new file in `PerfectOS/Samples/Edits` and put it on the next empty pad. **SHIFT** + **ERASE** does the same. |
 | **SHIFT** + **B2** (**SPLIT**) | Split the slice in two. |
 | **SHIFT** + **B3** (**MERGE**) | Join the slice to the one before. |
@@ -585,7 +627,14 @@ land just next to a hand cut, the hand cut wins and no sliver is left.
 
 ### Slices on pads
 
-1. Press **B3** (**TO PADS**). The sheet shows the number of slices and the
+Press **B3** (**TO PADS**) to put the slices on pads at once, with the
+choice you made last time, from the first empty pad. Stage opens and a
+message says where they went, how many and how they play, such as
+**B01 · 12 POLY**; with **PATTERN** on, the pattern written in place of how
+they play: **B01 · 12 → A2**. **UNDO** takes it back. To choose
+first, hold **B3**:
+
+1. Hold **B3** (**TO PADS**). The sheet shows the number of slices and the
    first empty pad they go on, such as **from A05**. It starts on your last
    choice.
 2. To start in another bank, press **PAD BANK** (**SHIFT** + **PAD BANK**
@@ -604,7 +653,7 @@ land just next to a hand cut, the hand cut wins and no sliver is left.
    Stage opens.
 
 Filled pads are skipped: the slices go around them. With no empty pad from
-the bank on, the sheet shows **no empty pad from C01** and stays open.
+the bank on, the sheet shows **FULL FROM C01** and stays open.
 
 **B1** (**BACK**) closes the sheet. MONO, THRU and KIT's hats use the chopped
 pad's mute group, or the first free one. Slices put on pads keep the chopped pad's
@@ -645,10 +694,9 @@ slice note on a slice the chop no longer has is silent.
 
 Changing the chop type or amount, **SPLIT**, **MERGE**, **ERASE** + pad and
 **ERASE** + **CHOP** change which part of the sample a slice number plays.
-When recorded slice notes use the slices that would change, Perfect'OS asks
-first (**Rechop?**, with how many notes change sound). **B3** (**RECHOP**)
-goes ahead; it asks once a visit to Chop. Undo (**SHIFT** + **−**) takes the
-change back.
+When recorded slice notes use the slices that would change, Perfect'OS says how
+many changed sound (`3 slice hits changed`), once a visit to Chop. Undo
+(**SHIFT** + **−**) takes the change back.
 
 An MPC 3 export puts each slice that is played on a free pad of the kit and
 moves its notes there, as TO PADS would. If the kit has no free pad left, the
@@ -689,15 +737,25 @@ Takes are saved in `PerfectOS/Samples/Recorded`. With a card, a take can run up 
 hours; without one, 60 seconds. With the length Free, a take also ends by
 itself after a quiet stretch.
 
-On Record, **B1** (**MONITOR**) sets monitoring, **B2** (**INPUT**) opens
-Input Config, and **B3** (**PRINT**) opens the PRINT sheet to
+On Record, **B1** (**MONITOR**) sets monitoring, **B2** (**INPUT FX**)
+runs Knob FX on the input, and **B3** (**PRINT**) opens the PRINT sheet to
 [freeze the track](tracks.md#freeze-a-track).
 
-**Input Config** (**SHIFT** + **SAMPLE**, or **B2** on Record) sets the
-input. **K1** source: Mic, Rear (L, R or both), USB (L, R or both),
-Resample, or any track with a sound. **K2** length, **K3** threshold,
-**SHIFT** + **K3** gain. With a track as the source, **SHIFT** + **K1**
-records it **Post FX** (with its effect chain) or **Pre FX**.
+Record is also the input page. **SHIFT** + **SAMPLE** (Input Config, as
+printed) and the mixer's input channel open it; **SHIFT** + **SAMPLE** again
+goes back. Before a take, and for a moment while you turn **K1**, the page
+shows the inputs as sockets: the source in use glows, with its sides (MONO,
+L + R, L, R) and a line into the meter. After a take it shows the take.
+**K1** source: Mic, Rear (L, R or both), USB (L, R or both), Resample, or
+any track with a sound. **K2** length, **K3** threshold, **SHIFT** + **K3**
+gain. With a track as the source, **SHIFT** + **K1** records it **Post FX**
+(with its effect chain) or **Pre FX**. On a track that is not a kit the pads
+play the track.
+
+While Record waits, the pad the encoder push records onto pulses. With
+**SHIFT** held, the pad Audio Recall goes onto pulses. A take onto a pad
+that had a sound gives it the default settings; the message says
+**pad reset**, and **UNDO** brings them back.
 
 - **B1** (**MONITOR**): Off, Auto or On. You hear the input as loud as the
   take will play back. Choosing Mic while the speaker plays sets Monitor
@@ -705,14 +763,14 @@ records it **Post FX** (with its effect chain) or **Pre FX**.
   headphones or line out plugged in, Monitor stays as it is. While the
   mic is monitored the speaker goes quiet.
 - **B2** (**INPUT FX**): run Knob FX on the input. You hear them while the
-  input is monitored, and they are recorded.
+  input is monitored, and they are recorded. The LED shows on.
 
 The mic and the rear inputs cannot be used at the same time. While a MIDI
 track or a Looper loop uses the rear inputs, the source Mic shows **IN USE**,
 is silent and does not record. While one uses the mic and none uses the rear
 inputs, Rear shows **IN USE** the same way.
 
-![Input Config](../images/screens/inputconfig.png)
+![Record before a take: the inputs](../images/screens/inputconfig.png)
 
 To sample a Perfect'OS track, choose **Track** as the source. During the take
 the pads play that track.
@@ -721,7 +779,8 @@ the pads play that track.
 
 - **Audio Recall** (**SHIFT** + **SAMPLE RECORD**): the input is always
   recorded into a buffer. Audio Recall puts the last phrase onto the next
-  empty pad. The buffer is 25 seconds long; set **Recall length** in
+  empty pad after the last pad you hit (on Record, it pulses while **SHIFT**
+  is held). The buffer is 25 seconds long; set **Recall length** in
   Settings (**SAMPLING**) to 1, 2 or 4 minutes for more. A longer buffer
   takes more memory (4 minutes at 48 kHz: about 92 MB), and a new length
   starts the buffer empty.
@@ -732,14 +791,17 @@ the pads play that track.
   only with **USB-C in** set to **Tracks** (Settings, **AUDIO**): **Direct**
   plays it straight to the jacks.
 - **Resample** (**SHIFT** + **Pad 11**, then a pad): records the selected
-  pattern with every track playing onto the pad you press. On the Song page,
+  pattern with every track playing onto the pad you press. A pad that had a
+  sound gets the default settings (**pad reset**; **UNDO** brings them back).
+  On the Song page,
   it records the song. On a plug-in or MIDI track, **SHIFT** + **Pad 11**
   opens **AUTO SAMPLE** instead (see
   [Auto sample a plug-in](instrument-and-midi-tracks.md#auto-sample-a-plug-in)).
 - **Trim Sample** (**SHIFT** + **Pad 13**): save the pad's region as a new
   file in `PerfectOS/Samples/Edits` and set the pad to all of it.
-- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): name the pad's region and
-  save it as a WAV file in `PerfectOS/Samples`.
+- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): save the pad's region as
+  a WAV file in `PerfectOS/Samples` at once, named after its sample (with a
+  number when that name is taken), as Trim Sample does.
 
 ## Stems
 
@@ -771,8 +833,8 @@ sample back. One Undo removes all four. The files are in `PerfectOS/Samples/Stem
 
 Stems needs a sample of one second or more and four empty pads on the
 track. It does not work on a sampled instrument. **BEST** needs more
-memory: when a long sample does not fit, the notice says whether it fits
-with **BEST** off.
+memory: when a long sample does not fit, the notice says **MEMORY FULL**, or
+**BEST OFF FITS** when it fits with **BEST** off.
 
 ## 16 Levels
 

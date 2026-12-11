@@ -42,13 +42,22 @@ float item(Paint& p, const HeaderItem& it, float x, bool measure_only) {
         float tw = it.text.isEmpty() ? 0 : p.width(it.text, style);
         float gw = glyph ? 10 + (tw > 0 ? 3 : 0) : 0;
         float w = gw + tw + 8;
+        // A chip's second part, 2 px after it: a play glyph and its text on its own fill.
+        const bool then = it.kind == Kind::Chip && it.then.isNotEmpty();
+        const float tw2 = then ? p.width(it.then, style) : 0, w2 = then ? 10 + 3 + tw2 + 8 : 0;
         if (!measure_only) {
             p.fill(x, top, w, item_h, it.kind == Kind::Pill ? colour::surf : it.colour, 3);
             if (glyph && it.icon == Icon::DeepSnow && it.kind == Kind::Chip) deep_snow(p, x + 4, header_mid - 5, 10, colour::bg, it.colour, 1.5f); // on the chip's fill
             else if (glyph) icon(p, it.icon, x + 4, header_mid - 5, 10, style.colour, 1.5f);
             if (tw > 0) p.text(it.text, x + 4 + gw, top, tw + 1, item_h, style);
+            if (then) {
+                const float x2 = x + w + 2;
+                p.fill(x2, top, w2, item_h, it.then_colour, 3);
+                icon(p, Icon::Play, x2 + 4, header_mid - 5, 10, style.colour, 1.5f);
+                p.text(it.then, x2 + 4 + 13, top, tw2 + 1, item_h, style);
+            }
         }
-        return w;
+        return then ? w + 2 + w2 : w;
     }
     case Kind::Text: {
         auto style = plain(it.colour, type::body, Weight::Medium);
@@ -96,7 +105,9 @@ void soft_keys(Paint& p, const SoftKeys& keys) {
         bool toggle = (keys.toggles >> n) & 1, lit = (keys.lit >> n) & 1;
         bool on = n == keys.active || lit;
         float x = n * column, cx = x + column / 2;
-        if (on && !toggle) p.fill(cx - 15, -2, 30, 4, keys.accent, 1.5f); // drawn from above the edge: only the lower corners show
+        // The page's own key, or a lit key that is no toggle: a bar drawn from above the edge (only the lower corners
+        // show). A toggle that is the page's own key (Stage's FOLLOW, ARP) has both, its bar and its LED.
+        if (n == keys.active || (lit && !toggle)) p.fill(cx - 15, -2, 30, 4, keys.accent, 1.5f);
         const auto& text = keys.labels[k];
         auto tint = keys.tints[k];
         auto style = caps_text(!tint.isTransparent() ? tint : on ? colour::text : colour::mid, type::soft);
@@ -125,23 +136,6 @@ void soft_keys(Paint& p, const SoftKeys& keys) {
         }
     }
 }
-
-namespace {
-// A chip on more than one line (a long notice): from the header's chip row down over the top of the picture,
-// which is cleared behind it. The lines are drawn in boxes `room` wide, so the audit reports one that is wider.
-float lines_chip(Paint& p, const HeaderItem& it, const juce::StringArray& lines, float x, float room) {
-    constexpr float line = 13; // capitals at the floor size with 2 px between lines
-    auto style = caps_text(colour::bg);
-    float tw = 0;
-    for (const auto& l : lines) tw = std::max(tw, p.width(l, style));
-    const float top = header_mid - item_h / 2, h = item_h + float(lines.size() - 1) * line, w = tw + 8;
-    const float below = zone::header_y + zone::header_h;
-    p.fill(0, below, zone::width, top + h + 3 - below, colour::bg);
-    p.fill(x, top, w, h, it.colour, 3);
-    for (int n = 0; n < lines.size(); ++n) p.text(lines[n], x + 4, top + float(n) * line, room, item_h, style);
-    return w;
-}
-} // namespace
 
 void header(Paint& p, const Header& h) {
     if (const auto own = app_look().header) { own(p, h); return; } // an app's own row (ui/app_look.h)
@@ -178,22 +172,10 @@ void header(Paint& p, const Header& h) {
         if (left[n].spare) left.erase(left.begin() + std::ptrdiff_t(n));
     for (auto& it : left) // and a pill with a shorter way to say it says that ("Velvet Organs" without its count)
         if (!fits() && it.shorter.isNotEmpty()) it.text = it.shorter;
-    // A notice still too long: it takes the room of the transport sign and the tempo, then breaks onto more lines.
-    const bool wraps = !left.empty() && left.back().wraps && left.back().kind == HeaderItem::Kind::Chip && left.back().icon == Icon::None;
-    const bool wide = wraps && !fits();
-    if (wide) start = zone::pad;
-    juce::StringArray lines;
-    float room = 0;
-    if (wide && !fits()) {
-        room = right - total - 2 - start - (left_width() - item(p, left.back(), 0, true)) - 8; // the chip's text, beside the rest
-        auto style = caps_text(colour::bg);
-        lines = p.wrap(left.back().text, style, room, 3);
-    }
-    if (!fits() && lines.size() < 2) { // one word wider than the row
-        report_text_issue({"header", type::floor, start + left_width() + total, right - zone::pad});
-    }
+    if (!fits()) // nothing is cut: the row that does not fit is said, by its last chip (a notice)
+        report_text_issue({left.empty() ? juce::String("header") : left.back().text, type::floor, start + left_width() + total, right - zone::pad, "header row"});
     float x = zone::pad;
-    if (!wide) { // transport: the red dot while recording (no word), a red ring while armed, a play triangle, a stop square
+    { // transport: the red dot while recording (no word), a red ring while armed, a play triangle, a stop square
         if (h.recording) {
             p.circle(x + 4, header_mid, 3.6f, colour::rec);
         } else if (h.armed) {
@@ -209,8 +191,7 @@ void header(Paint& p, const Header& h) {
         p.text(h.bpm, x + 13, zone::header_y, 50, zone::header_h, tempo);
     }
     x = start;
-    for (size_t n = 0; n < left.size(); ++n)
-        x += (n + 1 == left.size() && lines.size() > 1 ? lines_chip(p, left[n], lines, x, room) : item(p, left[n], x, false)) + 4;
+    for (const auto& it : left) x += item(p, it, x, false) + 4;
     float at = right - total;
     for (const auto& it : right_items) at += item(p, it, at, false) + 4;
 }

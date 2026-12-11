@@ -21,6 +21,16 @@ stop square, a red dot while recording, a red ring while recording is
 armed. The **place bar** under the soft keys shows where playback is: green
 while playing, red while recording, amber while waiting for a bar to start.
 
+After a press, a white chip in the header says what happened for a moment:
+a symbol and one to three words. A tick is a result (**B01 · 3 CUTS**), a
+struck-through ring a press that does nothing here (**SEQUENCES OFF**). A
+limit shows the symbol of what it is about (scissors and **128 MAX**). A bin
+with **SHIFT** **−** beside it names what an erase took; **SHIFT** + **−**
+brings it back. A job that runs (a print, a render, Stems, a file being
+written) has a grey pill with a ring in the header until it ends: **PRINTING
+T3**, **STEMS 2/4**. Why a press does nothing, and where to change it, is in
+this guide.
+
 When the pads do not play the selected track, the first chip in the header
 says what they do: **TRACKS**, **PATTERNS**, **SEQUENCES**, **STEPS**,
 **PAD FX**, **LOOPS**, **LEVELS** or **CHORDS**. The button of that job is bright; on
@@ -56,8 +66,8 @@ back. A held key's cards also take over from Knob FX.
 
 | Hold | The pads pick | K1–K3 set |
 | --- | --- | --- |
-| **SAMPLE** | A kit pad, without playing it | Its pitch, volume and pan |
-| **SEQ** | A sequence, on every track. On Patterns: a pattern of the selected track | The length and Q of the selected track's pattern, and the project's swing |
+| **SAMPLE** | A kit pad, without playing it | Its pitch, level and pan |
+| **SEQ** | A pattern of the selected track (**SHIFT** + pad, with **Sequences** on: a sequence, on every track) | The length, Q and swing of the selected track's pattern |
 | **PAD BANK** | A track | Its level, pan and send to bus A |
 
 On an instrument track, **SAMPLE** held shows the keys and their root, scale
@@ -239,19 +249,19 @@ creating a project clears the undo history.
   bank A, B's pad 1 moves onto A16 and B's pads move down one, leaving B16
   empty. Bank C stays, and a gap in bank H never pulls from A. To take a pad
   out and close the gap, press **ERASE** + that pad twice: the first press
-  shows `Deleted A05 · again closes gap`, the second which pads moved, such
-  as `A06-B01 moved down one`.
+  shows a bin and `A05`, the second an arrow and which pads moved, such as
+  `A06-B01 down one`. Each press is one undo.
 - **ERASE** + pad on a kit, playing: hold both to erase that pad's notes as
   the playhead passes them. Notes outside the hold stay. One undo.
 - **ERASE** + pad on a keygroup, plug-in or MIDI track: erase that key's
-  notes (asks first).
+  notes. One undo.
 - **ERASE** + **CHOP** on Chop: take every cut out, so the region is one
   slice again. One undo.
 - **ERASE** + **SEQ RECORD** on a kit: erase all notes of the selected pad
-  from the pattern (asks first). With 16 Levels on, this is the 16 Levels
+  from the pattern. One undo. With 16 Levels on, this is the 16 Levels
   pad, so every level goes.
 - **ERASE** + knob: set the value back to its default.
-- **ERASE** + fader: clear the fader's Motion lane (asks first).
+- **ERASE** + fader: clear the fader's Motion lane. One undo.
 - **ERASE** pressed alone erases what the page has selected:
 
 | Page | ERASE alone |
@@ -259,14 +269,14 @@ creating a project clears the undo history.
 | Roll | The selected note, or the marked notes |
 | Step Edit | The selected event. In STEPS mode: the caret's step |
 | Sequences | The selected sequence's name and tempo |
-| Patterns | The pattern (asks first). On the **SEQUENCE** cards: the sequence's name and tempo |
-| Tracks | The track (asks first) |
+| Patterns | The pattern. On the **SEQUENCE** cards: the sequence's name and tempo |
+| Tracks | The track |
 | Looper | The selected loop (asks first) |
 | Effect chains | The selected effect |
 | Chop | The selected slice: it joins the slice before it (slice 1 joins the next) |
 | Layers | The selected layer |
 | Mod | The selected target |
-| Project | The selected project: press twice |
+| Project | The selected project (asks first) |
 | Song | The clip under the cursor |
 | Sample browser, plug-in picker | The file or folder under the cursor, deleted from the card (asks first) |
 
@@ -287,11 +297,18 @@ creating a project clears the undo history.
 | Effect chains | The selected effect, placed after itself |
 | Chop | The selected slice, onto the next empty pad |
 
-When an action deletes something, Perfect'OS asks first. The question says
-what is lost and whether undo brings it back. **B1** cancels, **B3** does
-it. Or turn the encoder to pick one and push it.
+Perfect'OS asks first only before a loss that undo can't bring back: a file
+deleted from the card, a project's unsaved changes, Looper audio, settings.
+The question says what is lost. **B1** cancels, **B3** does it. Or turn the
+encoder to pick one and push it.
 
-![A question before a loss](../images/screens/seqclear.png)
+Everything else happens at once: a pattern or track cleared, notes or a
+Motion lane erased, a kit pad emptied, an effect removed, a plug-in
+replaced, a rechop. The header names what went, with the undo keys beside
+it for 3 seconds. **SHIFT** + **−** brings it back, plug-ins with their
+settings.
+
+![Cleared at once, with the undo keys](../images/screens/seqclear.png)
 
 ## Mute and solo
 

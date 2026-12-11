@@ -77,7 +77,7 @@ The same page updates Perfect'OS: drop the release zip on **Update**, press
 A new build of a plug-in a track uses takes over by itself. Copy it over the
 old file on the card (from this page, over card access, or any other way)
 and a moment after the copy ends Perfect'OS opens it again, with the sound it
-had. The header shows **Reloaded** and the plug-in's name. That track is
+had. The header shows the plug-in's name and **RELOADED**. That track is
 silent while the plug-in opens. Perfect'OS looks only at the plug-in's own file
 (a bundle's library), not at the folders beside it: after changing those,
 pick the plug-in again with **SAMPLE SELECT**.
@@ -143,10 +143,9 @@ first page under **B1**, and Stage moves there as soon as the plug-in is open
 - Hold **SHIFT** on **PRESETS**, **PANEL** or **EDIT** for the plug-in's
   own keys. **SHIFT** + **B1** (**PLUG-INS**) opens the picker, as **SAMPLE
   SELECT** does. **SHIFT** + **B2** (**PRESETS**) opens the plug-in's
-  presets, when it has some. Picking another plug-in in the picker asks
-  "Replace Surge XT?" first. The old plug-in's sound and settings go;
-  **SHIFT** + **−** (undo) brings it back with its settings. The same
-  question comes on an effect slot.
+  presets, when it has some. Picking another plug-in in the picker replaces
+  the one in use at once, on a track or an effect slot. **SHIFT** + **−**
+  (undo) brings the old one back with its settings.
 - Every plug-in hears Perfect'OS's Play and Stop, the tempo and the place in
   the song, so its own sequencer plays only while Perfect'OS plays.
   **SHIFT** + **B3** (**TRANSPORT**) sets whether the plug-in hears Play and
@@ -158,6 +157,8 @@ first page under **B1**, and Stage moves there as soon as the plug-in is open
 stays open, so you can play each preset in turn. **K1**–**K3** still set
 the three parameters shown on **EDIT**. **B1** goes back. Push the encoder on
 Stage's **PRESETS** page, or press **SHIFT** + **B2**, to open the same list.
+Each preset load is one undo step: **SHIFT** + **−** (undo) brings back the
+sound before it, edits made by hand included, after the plug-in opens again.
 
 ![Plug-in presets](../images/screens/pluginpresets.png)
 

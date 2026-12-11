@@ -3,6 +3,7 @@
 #pragma once
 #include "melodee/model/project.h"
 #include "melodee/shell/ui_state.h"
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <string>
@@ -141,7 +142,7 @@ struct Binding {
         InputMonitor, InputWet,
         PadOut, // Stage's SENDS on a kit, Shift + K2: the last pad's output (PadSound::out), 0 the kit, 1-8 a submix
         // Samples' trim sheet (shell/browse_trim.h): the file under the cursor's START and END in frames (id 1: not read
-        // yet, the card shows no value), Shift + K2 / K3 its zoom 0..100 (id 0 at START, 1 at END).
+        // yet, the card shows no value), Shift + K1 / K2 its zoom 0..100 (id 0 at START, 1 at END).
         BrowseStart, BrowseEnd, BrowseZoom,
         PreviewLevel, // the browser's preview level (Settings::preview_level), the fader's job on Samples
         // Motion's cards (K1-K3 on its three lanes, motion_lanes()): lane `id`, shown and turned as the lane's own card
@@ -257,6 +258,23 @@ inline Binding strip_card(unsigned n, StripPart part, const Strip& s) {
 }
 // The chain a page shows: the selected track's, its bus's, or the master's.
 unsigned page_chain(const Project& project, const UiState& ui);
+// One FX map on every door to a chain ((b) step 6, as the mixer's FX block since 2026-11-24): the chain whose effect in
+// hand the page in view shows, -1 none. The mixer's FX block (its channel's), a chain page (Rack, Bus, Master, a kit's
+// PadFx), Stage's FX (the track's; a kit's last pad's). None while the picker is up. On each, Minus / Plus the effect
+// before or after (fx_door_step), a MUTE tap switches it off or on, Push edits it, ERASE takes it out.
+int fx_door_chain(const Project& project, const UiState& ui);
+// Minus / Plus on a door: the effect before or after in chain `n`, the open slot (the plus) after the last.
+inline void fx_door_step(UiState& ui, const Chain& chain, unsigned n, int way) {
+    const unsigned at = UiState::cursor_of(n), last = std::min<unsigned>(chain.count(), chain.size - 1);
+    ui.fx_cursor[at] = uint8_t(std::clamp(int(std::min<unsigned>(ui.fx_cursor[at], last)) + way, 0, int(last)));
+    ui.fx_row[at] = 0;
+}
+// The effect in hand's three on K1-K3 on any door, its FX page's row (fx_row); `shift_row` its other one. A plug-in's
+// own three (none on Shift); none on the plus.
+std::array<Binding, 3> door_effect_cards(const Project& project, const UiState& ui, unsigned chain, bool shift_row);
+// The parameter a knob position of an effect holds (row * 3 + knob): as stored, but the Compressor's knobs keep the
+// mixer strip COMP's order ((b) step 7): THRESH, RATIO, ATTACK; Shift RELEASE, MIX, MAKEUP (KEY its own row after).
+unsigned fx_knob_param(uint8_t kind, unsigned position);
 // Patterns' K1: lengths in bars, as on the MPC: every bar to 16 (issue 52: 3, 5, 7 ..), then longer steps to 128 so
 // the pot's travel still finds each; Shift + K1 in sixteenths, 1 to pattern_step_max (issue 27: 5/16 against a
 // 16-step pattern on another track).

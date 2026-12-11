@@ -17,11 +17,13 @@ void song_copy(Context& c); // Shift + Erase: the clip after itself, as DUPLICAT
 bool song_copy_bars(Context& c); // Shift + Erase with a loop range: its bars copied (issue 60); Push then pastes them
 void song_view_all(Context& c);  // PAD BANK tap on Song: every lane at once, or the selected track's again (issue 60)
 // Erase tapped and Shift + Erase on the page in view (shell/erase_copy.h): a chain's effect in focus out, or again
-// after itself; the project under Project's cursor deleted (tapped twice) or duplicated. False with nothing there.
+// after itself; the project under Project's cursor deleted (asked first) or duplicated. False with nothing there.
 bool chain_erase(Context& c);
 bool chain_copy(Context& c);
 bool project_erase(Context& c);
 bool project_copy(Context& c);
+// B3 on the Project list's questions (UiState::Ask::DeleteProject, RevertProject, LoadLoses): the job asked about.
+void project_ask_yes(Context& c, UiState::Ask kind);
 // The Project list's folder listed: the cursor onto the entry it was to land on (Context::project_row_path).
 void project_listed(Context& c);
 // Project's list up a folder (BACK, Shift + Push), on the folder it came out of: from the list's top to the card's
@@ -40,6 +42,9 @@ extern const PageSpec stage_page, keys_page, sounds_page, edit_page, roll_page, 
     fader_page, midi_config_page, card_access_page, looper_page, plugins_page,
     plugin_presets_page, print_page, auto_sample_page, stems_page,
     mixer_page, usb_device_page;
+// Chop's B3 TO PADS (D10-C, shell/slices_to_pads.h): tapped, the slices laid the way picked last; held, the sheet.
+void chop_to_pads_now(Context& c);
+void chop_to_pads_sheet(Context& c);
 // Shift + pad on Samples: the file under the cursor onto the next empty pad (false elsewhere).
 bool samples_shift_pad(Context& c);
 // The sampler's ten pages share their soft keys: B1 / B2 / B3 their groups, as the MPC (sampler_common.cpp, shell/sampler_map.h).

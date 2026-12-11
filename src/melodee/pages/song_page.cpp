@@ -29,6 +29,7 @@
 #include "melodee/model/print.h"
 #include "melodee/model/smf.h"
 #include "melodee/ui/widgets.h"
+#include "melodee/shell/pattern_name.h"
 #include <algorithm>
 #include <cmath>
 #include <iterator>
@@ -162,7 +163,7 @@ void draw_jam_lanes(Paint& p, const Snapshot& s, const JamLog& jam, float x, flo
                 if (muted) p.ring(bx + 0.5f, ly + 0.25f, std::max(bwid - 1, 1.0f), std::max(lh - 0.5f, 0.5f), c.withAlpha(0.6f), 1.5f, 0.8f);
                 else p.fill(bx + 0.5f, ly + 0.25f, std::max(bwid - 1, 1.0f), std::max(lh - 0.5f, 0.5f), c.withAlpha(0.55f), 1.5f);
                 if (labels && !muted && lh >= 11 && bwid >= 18)
-                    p.text("P" + juce::String(pat % pattern_count + 1), bx + 3, ly, bwid - 4, lh, plain(colour::bg, type::small, Weight::Bold));
+                    p.text(juce::String(pattern_name(pat)), bx + 3, ly, bwid - 4, lh, plain(colour::bg, type::small, Weight::Bold));
             }
             b = e;
         }
@@ -283,7 +284,7 @@ void draw(Paint& p, const Snapshot& s) {
         juce::String sub = kind == export_kinds::stems ? juce::String(stems) + " STEMS" : juce::String(formats[kind]);
         juce::String value = project_file ? juce::String(stems) + (stems == 1 ? " TRACK" : " TRACKS") : bars ? length : juce::String("P");
         key_tiles(p, {KeyTile {}, value_tile(made, value, sub, true), // the wheel picks
-                      value_tile(Icon::Pattern, free < pattern_count ? "P" + juce::String(free + 1) : juce::String("FULL"),
+                      value_tile(Icon::Pattern, free < pattern_count ? juce::String(pattern_name(free)) : juce::String("FULL"),
                                  juce::String(bars) + (bars == 1 ? " BAR" : " BARS"))});
         return;
     }
@@ -436,11 +437,16 @@ void draw(Paint& p, const Snapshot& s) {
 
 int clip_index(const Context& c) { return c.project.song.clip_at(c.ui.track, c.ui.song_cursor); }
 
+// The next clip at the cursor; the cursor then goes to its end, where the next one would follow it, as a duplicate's
+// does (step 11).
 void place(Context& c) {
     if (!c.track().used()) return;
     Clip clip;
     clip.track = c.ui.track; clip.pattern = c.ui.song_pattern; clip.bar = c.ui.song_cursor; clip.bars = c.ui.song_length;
-    if (c.project.song.place(clip)) c.sync_song();
+    if (!c.project.song.place(clip)) return;
+    c.ui.song_cursor = uint16_t(std::min<unsigned>(clip.end(), song_bars - 1));
+    c.ui.song_view = uint16_t(view_of(c.ui));
+    c.sync_song();
 }
 
 void duplicate(Context& c, int index) {
@@ -466,7 +472,7 @@ void own_pattern(Context& c, int index) {
         c.sync_song();
         return;
     }
-    c.notice("No free pattern");
+    c.notice(ui::Icon::Ban, "No free pattern");
 }
 
 // Into the clip's pattern: its notes, or with `motion` its motion lanes.
@@ -495,11 +501,11 @@ void wheel(Context& c, int delta) {
 void paste(Context& c) {
     auto& ui = c.ui;
     const auto& section = c.song_section;
-    if (!song_paste(c.project.song, section, ui.song_cursor)) { c.notice("Paste: the song is full"); return; }
+    if (!song_paste(c.project.song, section, ui.song_cursor)) { c.notice(ui::Icon::Bars, "Song full"); return; }
     ui.song_cursor = uint16_t(std::min<unsigned>(ui.song_cursor + section.bars, song_bars - 1));
     ui.song_view = uint16_t(view_of(ui));
     c.sync_song();
-    c.notice("Pasted " + std::to_string(section.bars) + (section.bars == 1 ? " bar" : " bars"));
+    c.notice(ui::Icon::Copy, std::to_string(section.bars) + (section.bars == 1 ? " bar" : " bars"));
 }
 
 void push(Context& c) {
@@ -566,8 +572,8 @@ void song_chop(Context& c) {
     if (c.ui.jam_sheet) return; // JAMS: the song is not in view
     auto& song = c.project.song;
     int index = clip_index(c);
-    if (index < 0 || c.ui.song_cursor <= song.clips[size_t(index)].bar) { c.notice("Chop: cursor inside a clip"); return; }
-    if (song.count >= song.clips.size()) { c.notice("Chop: the song is full"); return; } // the tail would be lost
+    if (index < 0 || c.ui.song_cursor <= song.clips[size_t(index)].bar) { c.notice(ui::Icon::Ban, "Not in clip"); return; } // the cursor inside a clip
+    if (song.count >= song.clips.size()) { c.notice(ui::Icon::Bars, "Song full"); return; } // the tail would be lost
     Clip clip = song.clips[size_t(index)];
     unsigned cursor = c.ui.song_cursor;
     song.clips[size_t(index)].bars = uint16_t(cursor - clip.bar);
@@ -589,13 +595,13 @@ void song_erase(Context& c) {
     auto& song = c.project.song;
     if (song.looping()) { // issue 60: the loop range's bars out, what comes after moved back (the lane, or every lane)
         const unsigned from = song.loop_start, to = song.loop_end;
-        if (!song_remove_bars(song, from, to, song_lanes(c.ui.song_all, c.ui.track))) { c.notice("Erase: the song is full"); return; }
+        if (!song_remove_bars(song, from, to, song_lanes(c.ui.song_all, c.ui.track))) { c.notice(ui::Icon::Bars, "Song full"); return; }
         song.loop_start = song.loop_end = 0;
         c.ui.song_loop_in = -1;
         c.ui.song_cursor = uint16_t(from);
         c.ui.song_view = uint16_t(view_of(c.ui));
         c.sync_song();
-        c.notice("Bars " + std::to_string(from + 1) + "-" + std::to_string(to) + " out");
+        c.notice(ui::Icon::Trash, "Bars " + std::to_string(from + 1) + "-" + std::to_string(to));
         return;
     }
     int index = clip_index(c);
@@ -612,7 +618,7 @@ void song_repeat(Context& c) {
     if (index < 0) return;
     Clip clip = song.clips[size_t(index)];
     unsigned until = song.next_marker(clip.bar);
-    if (until <= clip.end()) { c.notice("Repeat: needs a marker ahead"); return; }
+    if (until <= clip.end()) { c.notice(ui::Icon::Flag, "No marker ahead"); return; }
     for (unsigned at = clip.end(); at < until;) {
         Clip copy = clip;
         copy.bar = uint16_t(at); copy.bars = uint16_t(std::min<unsigned>(clip.bars, until - at));
@@ -630,9 +636,9 @@ bool song_loop(Context& c) {
     auto& song = c.project.song;
     auto& ui = c.ui;
     switch (song_loop_tap(song, ui.song_loop_in, ui.song_cursor, clip_index(c))) { // shell/song_range.h
-    case SongLoopTap::Set: c.sync_song(); c.notice("Loop " + std::to_string(song.loop_start + 1) + "-" + std::to_string(song.loop_end)); break;
-    case SongLoopTap::Off: c.sync_song(); c.notice("Loop off"); break;
-    case SongLoopTap::Start: c.notice("Loop from " + std::to_string(ui.song_cursor + 1) + ": LOOP at end"); break;
+    case SongLoopTap::Set: c.sync_song(); c.notice(ui::Icon::Loop, "Loop " + std::to_string(song.loop_start + 1) + "-" + std::to_string(song.loop_end)); break;
+    case SongLoopTap::Off: c.sync_song(); c.notice(ui::Icon::Loop, "Loop off", "Loop off"); break;
+    case SongLoopTap::Start: c.notice(ui::Icon::Loop, "Loop from " + std::to_string(ui.song_cursor + 1)); break; // LOOP again at its end
     }
     return true;
 }
@@ -643,13 +649,13 @@ bool song_copy_bars(Context& c) {
     if (!song.looping()) return false;
     c.song_section = song_copy_range(song, song.loop_start, song.loop_end, song_lanes(c.ui.song_all, c.ui.track));
     const unsigned bars = c.song_section.bars;
-    c.notice("Copy " + std::to_string(bars) + (bars == 1 ? " bar" : " bars") + ": Push pastes");
+    c.notice(ui::Icon::Push, "Pastes " + std::to_string(bars) + (bars == 1 ? " bar" : " bars")); // copied: Push pastes them
     return true;
 }
 
 void song_view_all(Context& c) {
     c.ui.song_all = !c.ui.song_all;
-    c.notice(c.ui.song_all ? "All tracks" : "Track " + std::to_string(c.ui.track % track_count + 1));
+    c.notice(ui::Icon::Bars, c.ui.song_all ? "All tracks" : "Track " + std::to_string(c.ui.track % track_count + 1));
 }
 
 const PageSpec song_page {draw, pad, wheel, push, soft, nudge};

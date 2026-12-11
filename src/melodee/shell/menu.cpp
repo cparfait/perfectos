@@ -93,16 +93,16 @@ void run(Context& c, MenuJob job) {
     case J::SequenceClear: c.clear_scene(scene); break;
     case J::PatternDouble: c.double_length(); break;
     case J::PatternHalf: c.half_length(); break;
-    case J::PatternClear: ask(c, UiState::Ask::ClearPattern, int(column)); break; // asked first, as Seq + Erase + pad
+    case J::PatternClear: ask(c, UiState::Ask::ClearPattern, int(column)); break; // as Seq + Erase + pad (shell/ask.h: undo brings it back)
     case J::TrackName: c.name_track(ui.track); break;
     case J::TrackColour: track_colour_open(c); break;
     case J::SequenceColour: sequence_colour_open(c); break; // the sequence in hand's
     case J::TrackMove: start_track_pick(ui, true); break;  // then the track, then where
     case J::TrackCopy: start_track_pick(ui, false); break;
-    case J::TrackClear: { // asked first, as Pad Bank + Erase + pad
+    case J::TrackClear: { // as Pad Bank + Erase + pad (shell/ask.h: undo brings it back)
         unsigned t = ui.track % track_count;
-        if (ui.recording) c.notice("Stop recording first");
-        else if (!track_clearable(c.project.tracks[t], c.patterns.at[t])) c.notice("Track " + std::to_string(t + 1) + " is empty");
+        if (ui.recording) c.notice(ui::Icon::Ban, "Not in take");
+        else if (!track_clearable(c.project.tracks[t], c.patterns.at[t])) c.notice(ui::Icon::Ban, "Track " + std::to_string(t + 1) + " empty");
         else ask(c, UiState::Ask::ClearTrack, int(t));
         break;
     }
@@ -154,7 +154,7 @@ bool menu_button(Context& c, SurfaceButton b) {
             ui.menu = menu_closed;
             if (way == 0) c.open_demo();
             else if (way == 1) lesson_start(c, lesson_of_row(0));
-            else c.notice("perfectos.local: Song to Kit");
+            else c.notice(ui::Icon::Laptop, "Kit \xc2\xb7 perfectos.local"); // Song to Kit, on the web page
         }
         return b != B::Play && b != B::Stop && b != B::Shift;
     }

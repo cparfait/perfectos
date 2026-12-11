@@ -16,7 +16,11 @@ ui::Header header_of(const Snapshot& s);
 ui::HeaderItem tag_of(const Snapshot& s, unsigned track);
 // The bank of patterns in view (UiState::pattern_bank): "BANK B" beside the pattern grids.
 ui::HeaderItem bank_pill(const Snapshot& s);
-ui::HeaderItem edit_pattern_chip(const Snapshot& s); // "P20": the pattern edited; amber while another plays
+ui::HeaderItem key_pill(const Snapshot& s);         // the project's key, read-only (D3: set on Keys and 16 Levels SCALE)
+ui::HeaderItem edit_pattern_chip(const Snapshot& s); // "B4": the pattern edited; amber while another plays, "▶A1" beside it
+ui::HeaderItem armed_chip(const Snapshot& s);        // Seq Record armed: "Q 1/16" (Rec Quantize), an audio track's "1 PASS"
+// D13-B: a take on the audio track's pattern in hand grows it bar by bar (an empty Free pattern), or does now.
+bool audio_take_free(const Snapshot& s);
 std::array<ui::KnobCard, 3> cards_of(const Snapshot& s);
 // A card's label, value and unit for one Binding (also the fader's card).
 void describe_card(const Snapshot& s, const struct Binding& b, ui::KnobCard& c);
@@ -46,8 +50,13 @@ juce::Colour colour_of(const Snapshot& s);              // the selected track's 
 juce::Colour channel_shade(unsigned strip, unsigned knob);
 juce::Colour load_colour(float load);                   // a load's: green, amber from 60 %, red from 85 % (of a block, a core)
 // A kit pad's name: its sample's, or for pads sharing one sample (a chop),
-// the last word of it and which slice: "Break 5" in full, "Brk 5" on a pad.
-juce::String pad_name(const Snapshot& s, unsigned kit, bool short_form);
+// the last word of it and which slice ("Break 5"). Never shortened: a cell
+// too narrow for it gives it two lines (cell_name).
+juce::String pad_name(const Snapshot& s, unsigned kit);
+juce::String pad_name(const Snapshot& s, const Track& track, unsigned kit); // another track's pad (Step Edit's sounds)
+// A name at the foot of a pad's cell (x, w the room across it, bottom its last line's foot): one line where it fits,
+// else broken at spaces over two, at the floor at least; returns the lines drawn.
+int cell_name(ui::Paint& p, const juce::String& name, float x, float bottom, float w, ui::Paint::Text style);
 // Stage on a kit pad holding an instrument (an SFZ, EXS, keygroup; round 3 "instrument C", pages/instrument_map.cpp):
 // ZONES (Trim's place) the whole map; the envelopes, Tune and the filters a key strip over their own drawing; the
 // rest the map.

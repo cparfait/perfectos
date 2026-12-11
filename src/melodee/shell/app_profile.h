@@ -176,6 +176,12 @@ inline bool stock_pad_fx() { return app_profile().stock_pad_fx; }
 inline bool stock_knob_fx() { return app_profile().stock_knob_fx; }
 inline bool stock_fader() { return app_profile().stock_fader; }
 inline bool stock_midi_config() { return app_profile().stock_midi_config; }
+// Notices in the stock app's words (shell/notice.h): the app's pages show them as the stock app's pop-ups, and read
+// some of them ("16 Levels: ", "Saved as ", "Count-In on"). Melodee's own are a glyph and one to three words.
+inline bool stock_notices() { return stock_controls() || stock_sequencer() || stock_sample_mode() || stock_levels() || stock_browser() || stock_song(); }
+// A pad's and the kit's level worded as the stock app prints them, VOLUME; Melodee's cards say LEVEL as the mixer,
+// zones, layers and clips do ((b) step 7, shell/controls_rules.h).
+inline bool stock_volume_word() { return stock_sample_mode() || stock_controls(); }
 
 // An .xpj open as itself under stock_projects: SAVE writes into it, nothing else does.
 inline bool stock_project_path(const std::string& path) {
@@ -185,6 +191,18 @@ inline bool stock_project_path(const std::string& path) {
 // Saved by hand only, never in the background or on the way out: Settings' Autosave Off (issue 18), or an .xpj open
 // as itself, which only SAVE writes into.
 inline bool saves_by_hand(bool autosave, const std::string& path) { return !autosave || stock_project_path(path) || app_profile().stock_projects; }
+
+// NEW, or LOAD of another project: the open project is saved to its file first, unless it saves by hand or has no
+// file yet.
+inline bool saves_before_leaving(bool autosave, bool dirty, const std::string& path) { return dirty && !path.empty() && !saves_by_hand(autosave, path); }
+// NEW, or LOAD of another project: the open project's changes are lost (it saves by hand, or it has no file yet). LOAD
+// says CHANGES LOST and asks once more.
+inline bool leaving_loses_changes(bool autosave, bool dirty, const std::string& path) { return dirty && (path.empty() || saves_by_hand(autosave, path)); }
+
+// D1-A, one confirmation rule: Melodee asks only before a loss undo can't bring back (a file, a project's changes,
+// Looper audio, settings); an erase or change undo restores acts at once, its notice showing the undo keys. The stock
+// profile asks before them as the stock app does.
+inline bool asks_before_undoable() { return app_profile().stock_controls || app_profile().stock_sequencer; }
 
 inline bool page_hidden(PageId page) {
     const auto hidden = app_profile().page_hidden;

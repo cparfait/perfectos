@@ -40,8 +40,8 @@ Back up your card before you install Perfect'OS.
   each with factory presets.
 - **Kits** of 128 pads in 8 banks, with the stock Sample mode pages (Trim,
   Mix, Amp Env, Tune, Play, Filter, Filt Env) plus Layers, Follow (tempo
-  follow), Cloud (granular) and a kit filter. Each pad has its own effects
-  and sends to the four buses.
+  follow), Cloud (granular) and a kit filter (Shift on Filter). Each pad has
+  its own effects, on Stage's FX, and sends to the four buses.
 - **Sampling**: Chop (by hits, regions, beats, or by hand as the sample
   plays, up to 128 slices), Sample Record, Audio Recall, Resample and 16
   Levels. Samples load from WAV, MP3, FLAC, Ogg Vorbis and AIFF files; a
