@@ -5148,6 +5148,53 @@ void render_pool_early_stop() {
     set_worker_setup(nullptr);
 }
 
+// Shimmer's and Tape echo's loops always lose: after a second of noise, and with a small steady offset going in, what
+// they hold falls away by itself at any setting. Shimmer's octave is fed to its own reverb, and Tape echo's drive comes
+// on top of its FEEDBACK; both could hold or grow for ever.
+void effect_loops_die_away() {
+    auto level = [](EffectKind kind, std::initializer_list<std::pair<unsigned, int>> set, float offset, float& early, float& late) {
+        DelayPool pool(1);
+        Effect effect;
+        effect.set_kind(kind, pool);
+        for (auto [param, value] : set) effect.set_param(param, value);
+        effect.finish_clearing();
+        const unsigned second = unsigned(dsp::sample_rate()) / 128;
+        uint32_t seed = 1;
+        std::array<float, 128> l {}, r {};
+        auto run = [&](unsigned seconds, bool noise) { // the last second's level, dB
+            double sum = 0;
+            for (unsigned b = 0; b < seconds * second; ++b) {
+                for (unsigned f = 0; f < 128; ++f) {
+                    seed = seed * 1664525u + 1013904223u;
+                    l[f] = r[f] = noise ? float(int32_t(seed)) * (0.25f / 2147483648.0f) : offset;
+                }
+                effect.process(l.data(), r.data(), 128);
+                if (b >= (seconds - 1) * second) for (unsigned f = 0; f < 128; ++f) sum += double(l[f]) * l[f] + double(r[f]) * r[f];
+            }
+            return float(10 * std::log10(sum / (256.0 * second) + 1e-30));
+        };
+        run(1, true);
+        early = run(20, false);
+        late = run(40, false);
+    };
+    float early = 0, late = 0;
+    for (int size : {0, 75, 100})
+        for (int decay : {88, 95, 100})
+            for (int shimmer : {55, 100}) {
+                level(EffectKind::Shimmer, {{0, size}, {1, decay}, {2, 0}, {4, shimmer}}, 0.0f, early, late);
+                if (late > std::max(early - 12, -100.0f)) std::fprintf(stderr, "Shimmer SIZE %d DECAY %d SHIMMER %d: %.1f dB, 40 s later %.1f\n", size, decay, shimmer, double(early), double(late));
+                CHECK(late <= std::max(early - 12, -100.0f));
+                level(EffectKind::Shimmer, {{0, size}, {1, decay}, {2, 0}, {4, shimmer}}, 1e-4f, early, late); // -80 dB in
+                if (late > -50) std::fprintf(stderr, "Shimmer SIZE %d DECAY %d SHIMMER %d, offset: %.1f dB, 40 s later %.1f\n", size, decay, shimmer, double(early), double(late));
+                CHECK(late <= -50);
+            }
+    for (int feedback : {50, 80, 84, 90, 95}) {
+        level(EffectKind::TapeEcho, {{1, feedback}, {4, 100}}, 0.0f, early, late);
+        if (late > std::max(early - 12, -100.0f)) std::fprintf(stderr, "Tape echo FEEDBACK %d: %.1f dB, 40 s later %.1f\n", feedback, double(early), double(late));
+        CHECK(late <= std::max(early - 12, -100.0f));
+    }
+}
+
 // Rendering on several cores (engine/render_pool.h): a busy project sounds the same, sample for sample, with
 // render workers sharing every block as with the audio thread alone; and the workers did share them.
 void parallel_render() {
@@ -14127,6 +14174,7 @@ static void* run_tests(void*) {
     expansion_paths();
     sample_cache();
     stream_pager();
+    effect_loops_die_away();
     parallel_render();
     render_worker_setup();
     render_pool_early_stop();
