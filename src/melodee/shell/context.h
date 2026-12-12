@@ -747,7 +747,8 @@ public:
     std::unique_ptr<Project> kit_held;        // the kit read, while the sheet is open
     // Perfect'OS: the web page's Load on the MPC (POST /songkit/load): the project saved first when `save`, then a
     // new project named after the kit, its bank file's banks each into its own on track 1.
-    void web_load_kit(const std::string& bank_path, const std::string& name, bool save);
+    void web_load_kit(const std::string& bank_path, const std::string& name, bool save, int pad_bank = -1);
+    void web_pad_bank(int bank); // Perfect'OS: Beat-Train's layout, the kit track (track 1) on bank A or G
     // Perfect'OS: the web page's New project (0), Save (1) and Open `path` (2); `save`: the open one saved first
     void web_project(int what, const std::string& path, bool save);
     void open_demo(); // Perfect'OS: the demo song's kit ("Le Cercle", tools/make_release.py) in a new project
@@ -763,6 +764,7 @@ public:
     std::string bank_from;                    // the file Load Bank waits for
     bool bank_whole = false;                  // Perfect'OS: and its banks go in whole, no LOAD KIT sheet (web_load_kit)
     std::string bank_track_name;              // Perfect'OS: and the track takes the kit's name (web_load_kit)
+    int pad_bank_wanted = -1;                 // Perfect'OS: and its pads on this bank, not the first loaded (Beat-Train)
     // Switches the whole app to `project`: the audio thread gets a copy, samples reload.
     // `plugin_states`: what its file kept of each plug-in (none: each opens at its defaults).
     // `prints`: what its file kept of its prints (none: none).

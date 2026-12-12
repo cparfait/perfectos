@@ -266,7 +266,8 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
         melodee::web::WebApp::KitLoad load;
         if (web.take_kit_load(load)) {
             using K = melodee::web::WebApp::KitLoad;
-            if (load.kind == K::Kit) context.web_load_kit(load.bank, load.name, load.save);
+            if (load.kind == K::Kit) context.web_load_kit(load.bank, load.name, load.save, load.pad_bank);
+            else if (load.kind == K::Bank) context.web_pad_bank(load.pad_bank);
             else context.web_project(load.kind == K::New ? 0 : load.kind == K::Save ? 1 : 2, load.bank, load.save);
         }
         static int64_t told = 0;

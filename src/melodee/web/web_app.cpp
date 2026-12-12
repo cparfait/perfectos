@@ -7,6 +7,7 @@
 #include "melodee/shell/update.h"
 #include "melodee/shell/sample_library.h"
 #include <array>
+#include <cctype>
 #include <fcntl.h>
 #include <unistd.h>
 #include <chrono>
@@ -179,6 +180,7 @@ Reply WebApp::handle(const Request& request, const Body& body) {
     if (request.method == "POST" && request.path == "/songkit/beattrain") return song_kit_chart(request);
     if (request.method == "POST" && request.path == "/songkit/delete") return song_kit_files(request, true);
     if (request.method == "POST" && request.path == "/songkit/load") return song_kit_load(request);
+    if (request.method == "POST" && request.path == "/songkit/bank") return pad_bank(request);
     if (get && request.path == "/project") return project_state();
     if (request.method == "POST" && request.path.rfind("/project/", 0) == 0) return project_ask(request);
     if (get && request.path == "/stems/model") return stems_model();
@@ -511,6 +513,14 @@ Reply WebApp::project_state() {
 }
 
 // The kit's bank file (Samples/Banks/<name> <tempo> BPM.mldb, the newest of its name) into a new project on the MPC.
+namespace {
+int bank_letter(const std::string& text) { // "A".."H" (or "a".."h"): 0..7; anything else -1
+    if (text.size() != 1) return -1;
+    const char c = char(std::toupper(static_cast<unsigned char>(text[0])));
+    return c >= 'A' && c <= 'H' ? c - 'A' : -1;
+}
+} // namespace
+
 Reply WebApp::song_kit_load(const Request& request) {
     Facts f = current();
     if (f.card.empty()) return fail(409, f.card_lent ? "card-lent" : "No SD card in the MPC");
@@ -526,9 +536,19 @@ Reply WebApp::song_kit_load(const Request& request) {
     if (bank.empty()) return fail(404, "This kit has no bank on the card");
     {
         std::lock_guard<std::mutex> held(project_lock);
-        kit_load = KitLoad {KitLoad::Kit, bank, name, query_of(request, "save") == "1"};
+        kit_load = KitLoad {KitLoad::Kit, bank, name, query_of(request, "save") == "1", bank_letter(query_of(request, "bank"))};
     }
     return {200, "application/json; charset=utf-8", "{\"bank\":" + json_text(fs::path(bank).stem().string()) + "}"};
+}
+
+// Beat-Train: the pads on the bank its layout plays (A: kick on pad 1, G: kick on pad 5), the kit already open
+Reply WebApp::pad_bank(const Request& request) {
+    const int bank = bank_letter(query_of(request, "bank"));
+    if (bank < 0) return fail(400, "bank is A to H");
+    std::lock_guard<std::mutex> held(project_lock);
+    if (!kit_load) kit_load = KitLoad {KitLoad::Bank, {}, {}, false, bank};
+    else kit_load->pad_bank = bank; // a kit on its way: on that bank once loaded
+    return {200, "application/json; charset=utf-8", "{\"bank\":\"" + std::string(1, char('A' + bank)) + "\"}"};
 }
 
 Reply WebApp::project_ask(const Request& request) {

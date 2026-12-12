@@ -45,11 +45,12 @@ the screen has four columns, as pads 1 to 4: the kick (red), the snare
 and 8). With **As in Beat-Train** the kick is an orange bar across the
 screen. The other pads play no note.
 
-The MPC also plays its pads' sounds during the game: load the song's kit
-(**Load on the MPC** on the **Song → Kit** tab, or its bank with LOAD KIT).
-Its **bank A** has the kick on pad 1, its **bank G** is laid out as
-Beat-Train: pick the one that goes with your layout (**PAD BANK**). Or turn
-the MPC down to hear only the computer.
+The MPC also plays its pads' sounds during the game. When the song starts,
+the MPC loads the song's kit on track 1 and puts its pads on the bank that
+goes with your layout: **bank A** has the kick on pad 1, **bank G** is laid
+out as Beat-Train. The open project is saved first; one never saved asks
+before. When the kit is already open, only the bank changes. Or turn the MPC
+down to hear only the computer.
 
 ## Settings
 

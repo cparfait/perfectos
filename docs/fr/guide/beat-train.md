@@ -50,11 +50,13 @@ la caisse claire (jaune), le charleston (bleu), puis la cymbale et les toms
 une barre orange qui traverse l'écran. Les autres pads ne jouent pas de
 note.
 
-Le MPC joue aussi les sons de ses pads pendant la partie : charge le kit du
-morceau (**Charger sur la MPC** dans l'onglet **Morceau → Kit**, ou sa banque
-avec LOAD KIT). Sa **banque A** est rangée kick sur le pad 1, sa **banque G**
-comme Beat-Train : choisis celle qui va avec ta disposition (**PAD BANK**).
-Ou baisse le volume du MPC pour n'entendre que l'ordinateur.
+Le MPC joue aussi les sons de ses pads pendant la partie. Au lancement du
+morceau, il charge le kit du morceau sur la piste 1 et met ses pads sur la
+banque de ta disposition : la **banque A** a le kick sur le pad 1, la
+**banque G** est rangée comme Beat-Train. Le projet ouvert est d'abord
+enregistré ; s'il ne l'a jamais été, la page demande avant. Si le kit est
+déjà ouvert, seule la banque change. Ou baisse le volume du MPC pour
+n'entendre que l'ordinateur.
 
 ## Réglages
 

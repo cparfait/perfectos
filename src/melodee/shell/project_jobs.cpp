@@ -160,7 +160,8 @@ void Context::load_kit_banks(bool whole) {
         result.pads += r.pads; result.missing += r.missing;
     }
     if (!bank_track_name.empty()) { next->track.set_name(bank_track_name.c_str()); next->track.named = true; bank_track_name.clear(); } // web_load_kit's
-    next->track.bank = uint8_t(first); // the pads play the first bank loaded (a kit's drums are in A, its chops after)
+    next->track.bank = uint8_t(pad_bank_wanted >= 0 ? unsigned(pad_bank_wanted) : first); // the pads play the first bank loaded (a kit's drums are in A, its chops after), or Beat-Train's
+    pad_bank_wanted = -1;
     restore_track(*this, ui.track, *next);
     edit.track_after = std::move(next);
     edits.push(std::move(edit));
@@ -171,7 +172,7 @@ void Context::load_kit_banks(bool whole) {
     if (ui.page == PageId::Samples) open(PageId::Stage); // Perfect'OS: loaded from the browser, the Sample page (Stage) to play it
 }
 
-void Context::web_load_kit(const std::string& bank_path, const std::string& name, bool save) {
+void Context::web_load_kit(const std::string& bank_path, const std::string& name, bool save, int pad_bank) {
     if (ui.recording) { notice(ui::Icon::Ban, "Not in take"); return; }
     if (save && dirty) save_project();
     new_project(true); // an empty kit on track 1, for the bank on its way
@@ -180,6 +181,7 @@ void Context::web_load_kit(const std::string& bank_path, const std::string& name
     open(PageId::Stage);
     bank_whole = true;
     bank_track_name = name; // the kit track named after the kit, not "New Kit"
+    pad_bank_wanted = pad_bank < int(sampler_banks) ? pad_bank : -1;
     load_bank_file(bank_path, name);
     // the tempo its bank's name states ("Le Cercle 91 BPM"), as a kit brings its own
     if (const int tenths = name_tempo_tenths(std::filesystem::path(bank_path).stem().string())) set_tempo(tenths);
@@ -192,6 +194,14 @@ void Context::web_project(int what, const std::string& path, bool save) {
     dirty = false; // not saved when asked so: left as it is on the card
     if (what == 0) { start_new_project(true); return; } // the factory kit on track 1, where there is one
     if (store && !path.empty()) { store->load(path); notice(ui::Icon::Folder, notice_name(std::filesystem::path(path).stem().string())); }
+}
+
+void Context::web_pad_bank(int bank) {
+    if (bank < 0 || bank >= int(sampler_banks)) return;
+    if (ui.track != 0) select_track(0); // the kit's track, as web_load_kit leaves it
+    if (track().engine != EngineKind::Sampler) { notice(ui::Icon::Ban, "Kit tracks only"); return; }
+    track().bank = uint8_t(bank);
+    notice(ui::Icon::Pads, std::string("Bank ") + char('A' + bank));
 }
 
 void Context::open_demo() {

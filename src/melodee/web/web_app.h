@@ -81,13 +81,14 @@ public:
     // Perfect'OS: a kit loaded from the page (POST /songkit/load) into a new project. The MIDI thread publishes the
     // project's state (GET /project: the page asks to save first when it has changes) and takes the load to do.
     // The same way, New project, Save and Open (POST /project/new, /project/save, /project/open?path=).
-    struct KitLoad { enum Kind : uint8_t { Kit, New, Save, Open } kind = Kit; std::string bank, name; bool save = false; };
+    struct KitLoad { enum Kind : uint8_t { Kit, New, Save, Open, Bank } kind = Kit; std::string bank, name; bool save = false; int pad_bank = -1; };
     void put_project(const std::string& name, bool dirty, bool saved);
     bool take_kit_load(KitLoad& out);
 
 private:
     Reply project_state();                        // GET /project
-    Reply song_kit_load(const Request& request);  // POST /songkit/load?name=&save=0|1
+    Reply song_kit_load(const Request& request);  // POST /songkit/load?name=&save=0|1[&bank=A-H]
+    Reply pad_bank(const Request& request);       // POST /songkit/bank?bank=A-H: the kit track's pads on that bank (Beat-Train)
     Reply project_ask(const Request& request);    // POST /project/new?save=, /project/save, /project/open?path=&save=
     std::mutex project_lock;
     std::string project_name;    // under project_lock

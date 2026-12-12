@@ -8,7 +8,18 @@ Perfect'OS's (NOTICE, section 7(c)).
 Each version is signed and shipped as `PerfectOS-MPC-Sample-<version>.zip`.
 The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
-and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`.
+and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`.
+
+## 0.4.4 (2026-12-12)
+
+- **Beat-Train puts the MPC on the song's kit**: when a song starts, the MPC
+  loads its kit (the open project saved first when it has a file; one never
+  saved asks), and its pads go to the bank of the layout you picked: **A**
+  for the kick on pad 1, **G** for the kick on pad 5. When the kit is
+  already open, only the bank changes.
+- **Beat-Train after a pause**: the notes no longer all count as missed
+  when the song goes on (the song's clock no longer runs on through the
+  pause), and the countdown is no longer drawn over **Pause**.
 
 ## 0.4.3 (2026-12-11)
 

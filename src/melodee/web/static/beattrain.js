@@ -100,6 +100,13 @@ const BT_PAUSE_WORDS = {
   es: {"Pause": "Pausa", "Reprendre": "Reanudar", "STOP ou PLAY du MPC pour reprendre": "STOP o PLAY del MPC para reanudar"},
 };
 for (const l in BT_PAUSE_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_PAUSE_WORDS[l]);
+const BT_KIT_WORDS = {
+  en: {"Charger le kit du morceau sur la MPC ? Le projet en cours n'a jamais été enregistré.": "Load the song's kit on the MPC? The current project was never saved."},
+  de: {"Charger le kit du morceau sur la MPC ? Le projet en cours n'a jamais été enregistré.": "Das Kit des Songs auf den MPC laden? Das aktuelle Projekt wurde nie gespeichert."},
+  it: {"Charger le kit du morceau sur la MPC ? Le projet en cours n'a jamais été enregistré.": "Caricare il kit del brano sull'MPC? Il progetto attuale non è mai stato salvato."},
+  es: {"Charger le kit du morceau sur la MPC ? Le projet en cours n'a jamais été enregistré.": "¿Cargar el kit de la canción en el MPC? El proyecto actual nunca se ha guardado."},
+};
+for (const l in BT_KIT_WORDS) BT_WORDS[l] = Object.assign(BT_WORDS[l] || {}, BT_KIT_WORDS[l]);
 const BT_COVER_WORDS = {
   en: {"Vignette": "Cover", "Impossible d'enregistrer la vignette :": "Could not save the cover:", "Pas une image lisible.": "Not a readable picture."},
   de: {"Vignette": "Cover", "Impossible d'enregistrer la vignette :": "Cover konnte nicht gespeichert werden:", "Pas une image lisible.": "Kein lesbares Bild."},
@@ -407,11 +414,23 @@ window.addEventListener("DOMContentLoaded", () => {
   let game = null, audio = null;
   const canvas = el("bt-canvas"), g = canvas.getContext("2d");
 
+  // The song's kit on the MPC, its pads on the layout's bank (A: kick on pad 1, G: kick on pad 5): the bank only
+  // when the kit is the open project, else the kit loaded as Morceau → Kit's Load does (the open project saved first).
+  async function kitOnMpc(name) {
+    const bank = layout === "bt" ? "G" : "A", post = url => fetch(url, {method: "POST", headers: {"X-Melodee": "1"}}).catch(() => null);
+    let project = {};
+    try { const r = await fetch("/project", {cache: "no-store"}); if (r.ok) project = await r.json(); } catch (e) { return; }
+    if (project.name === name) { await post("/songkit/bank?bank=" + bank); return; }
+    if (project.dirty && !project.saved && !confirm(T("Charger le kit du morceau sur la MPC ? Le projet en cours n'a jamais été enregistré."))) return;
+    await post("/songkit/load?name=" + encodeURIComponent(name) + "&save=" + (project.dirty && project.saved ? 1 : 0) + "&bank=" + bank);
+  }
+
   async function start(path, ini, title) {
     const entries = await list(path);
     const mid = entries.find(e => /^notes\.midi?$/i.test(e.name));
     if (!mid) { alert(T("Pas de notes.mid dans ce dossier.")); return; }
     if (!(await askLayout())) return;
+    await kitOnMpc(path.split("/").pop());
     const sounds = entries.filter(e => !e.dir && /\.(ogg|opus|mp3|wav)$/i.test(e.name) && !/^preview\./i.test(e.name));
     if (!sounds.length) { alert(T("Pas de son lisible dans ce dossier.")); return; }
     el("bt-list").querySelectorAll("button").forEach(b => { b.disabled = true; });
@@ -482,11 +501,15 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     // The song's second heard at page time `ms`: the audio clock where the speakers are, then the chart's delay and
     // the player's own offset.
+    // After a pause the output timestamp can be stale (its context time held while suspended): one that strays
+    // from the audio clock is not taken, or the whole pause would count as song time and its notes as missed.
     songAt(ms) {
-      let ctx;
-      const ts = audio.getOutputTimestamp ? audio.getOutputTimestamp() : null;
-      if (ts && ts.performanceTime > 0) ctx = ts.contextTime + (ms - ts.performanceTime) / 1000;
-      else ctx = audio.currentTime - (audio.outputLatency || audio.baseLatency || 0) + (ms - performance.now()) / 1000;
+      let ctx = audio.currentTime - (audio.outputLatency || audio.baseLatency || 0) + (ms - performance.now()) / 1000;
+      const ts = audio.state === "running" && audio.getOutputTimestamp ? audio.getOutputTimestamp() : null;
+      if (ts && ts.performanceTime > 0) {
+        const stamped = ts.contextTime + (ms - ts.performanceTime) / 1000;
+        if (Math.abs(stamped - ctx) < 0.25) ctx = stamped;
+      }
       return ctx - this.startAt - this.delay - (+offset.value) / 1000;
     }
     hit(lane, ms, velocity) {
@@ -575,7 +598,7 @@ window.addEventListener("DOMContentLoaded", () => {
         g.font = "600 48px Inter, system-ui, sans-serif"; g.fillText(T("Pause"), W / 2, H / 2);
         g.font = "500 16px Inter, system-ui, sans-serif"; g.fillStyle = "#C5C5C5"; g.fillText(T("STOP ou PLAY du MPC pour reprendre"), W / 2, H / 2 + 36);
       }
-      if (t < 0) { g.font = "600 64px Inter, system-ui, sans-serif"; g.fillStyle = "#F2F2F2"; g.fillText(String(Math.ceil(-t)), W / 2, H / 2); }
+      if (t < 0 && !this.paused) { g.font = "600 64px Inter, system-ui, sans-serif"; g.fillStyle = "#F2F2F2"; g.fillText(String(Math.ceil(-t)), W / 2, H / 2); }
     }
     finish(ended) {
       this.over = true;
