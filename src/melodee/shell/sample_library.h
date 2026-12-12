@@ -54,7 +54,8 @@ struct SampleFile {
     bool folder = false;
     bool bank = false;      // a kit bank file (".mldb", model/project_file.h), listed with the WAV files
     bool instrument = false; // a multisampled instrument (".sfz", ".xpm", ".exs"), loaded onto a pad as a WAV file is
-    bool kit = false;        // an MPC drum program (".xpm", ".xty", an MPC 3 kit's ".xtd"): Push loads it onto the track as Load Kit does
+    bool kit = false;        // an MPC drum program (".xpm", ".xty", an MPC 3 kit's ".xtd"): Push loads it onto the track as Load Kit does;
+                            // with `bank` too, an Ableton Drum Rack preset: Push loads it as a bank
     bool expansion = false;  // an MPC expansion (".xpn"): Push installs it onto the card
     bool presets = false;    // a SoundFont (".sf2", roadmap P3): listed as a folder, its presets inside it
     bool midi = false;       // a Standard MIDI File (".mid", roadmap P4): Push lays its notes on the track's pattern
@@ -163,7 +164,8 @@ public:
     // name; done() tells how it went); a bank file to read, whose bytes take_bank() hands back.
     void write_bank(const std::string& name, std::vector<uint8_t> bytes);
     void read_bank(const std::string& path);
-    struct BankBytes { std::string path, error; std::vector<uint8_t> bytes; };
+    // `rack`: an Ableton Drum Rack preset, its 16 pads as a bank file's; `missing`: its pads whose sample was not found.
+    struct BankBytes { std::string path, error; std::vector<uint8_t> bytes; bool rack = false; unsigned missing = 0; };
     bool take_bank(BankBytes& out);
     // MIDI thread: a file or a folder to delete from the card: a folder with all in it, an MPC 3 track, program or
     // project with the data folder that is its own ("<name>_[TrackData]"). done() tells how it went, and the folder
