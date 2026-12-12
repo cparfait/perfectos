@@ -1045,7 +1045,10 @@ void EngineHost::apply(const Command& c) {
     case Type::RecordGain: record_gain = std::pow(10.0f, std::clamp<int>(c.value, -24, 24) / 20.0f); break;
     case Type::RecordNow: take.start_now(); break;
     case Type::RecordStop: take.stop(); cue_track = -1; break;
-    case Type::Monitor: monitor_on.store(c.value != 0, std::memory_order_relaxed); break;
+    case Type::Monitor:
+        monitor_track = c.index && c.index <= track_count ? int(c.index) - 1 : -1;
+        monitor_on.store(c.value != 0, std::memory_order_relaxed);
+        break;
     case Type::InputTaken: source_taken.store(c.value != 0, std::memory_order_relaxed); break;
     case Type::Chop: // issue 24: a sample's chop for slice hits; the one it replaces back to the MIDI thread
         if (c.index < sample_slots) {
@@ -2061,8 +2064,15 @@ void EngineHost::key_effect(unsigned chain, unsigned slot, Effect& effect) {
 }
 
 void EngineHost::key_buffers(unsigned chain, unsigned key, const float*& l, const float*& r) {
-    if (chain == input_chain) chain = master_chain; // it runs just before the master's
     unsigned source = key - 1;
+    if (chain == input_chain) {
+        if (input_first) { // before the tracks (Monitor through an audio track): what its key played the block before
+            const bool none = fx_key_is_track(key) && !slots[source].engine;
+            l = none ? silence_block : key_prev_l[source].data(); r = none ? silence_block : key_prev_r[source].data();
+            return;
+        }
+        chain = master_chain; // it runs just before the master's
+    }
     if (fx_key_is_track(key)) {
         unsigned t = source;
         bool now = slots[t].engine && ((chain >= track_count && chain <= master_chain) || is_sub_chain(chain)
@@ -4100,6 +4110,54 @@ void EngineHost::render(int32_t* out, unsigned frames, float volume, const int32
     unsigned tapped = source_track.load(std::memory_order_relaxed) % track_count;
     bool tap_post = source_post.load(std::memory_order_relaxed);
     if (tapping) { std::fill(tap_l, tap_l + frames, 0.0f); std::fill(tap_r, tap_r + frames, 0.0f); }
+    // The input source, after the gain: the take, the Recall ring and the meter hear it. Rec Input FX: Knob FX on it
+    // while it is monitored or a take waits or runs, fading in and out as Bypass does. Resample takes the mix itself,
+    // so it is taken after the master (below); Track, and any source Monitor plays straight into the mix, before the
+    // master; one Monitor plays through an audio track here, before the tracks.
+    const auto source = InputSource(source_now.load(std::memory_order_relaxed));
+    const bool resampling = source == InputSource::Resample;
+    auto is_audio = [&](int t) { return t >= 0 && slots[unsigned(t)].kind == EngineKind::Audio && slots[unsigned(t)].engine; };
+    const int through = !resampling && source != InputSource::Track && is_audio(monitor_track) ? monitor_track : -1;
+    if (monitor_on.load(std::memory_order_relaxed) && (monitor_now.silent() || snap_mix)) live_track = through;
+    if (!is_audio(live_track)) live_track = -1;
+    input_first = live_track >= 0 && !resampling && source != InputSource::Track;
+    // A USB-C source with direct monitoring on: heard straight at the jacks, not here.
+    const bool usb_direct_source = usb_direct.load(std::memory_order_relaxed) && from_usb(source);
+    if (usb_direct_source && monitor_on.load(std::memory_order_relaxed)) {
+        if (through < 0) { // its input gain, at a centred pad's pan law
+            usb_wanted = true;
+            usb_want_l += record_gain * pan_centre; usb_want_r += record_gain * pan_centre;
+        } else if (heard(unsigned(through))) { // and at its track's level and pan
+            const auto& slot = slots[unsigned(through)];
+            usb_wanted = true;
+            usb_want_l += record_gain * slot.gain * slot.pan_left * pan_scale(); usb_want_r += record_gain * slot.gain * slot.pan_right * pan_scale();
+        }
+    }
+    const bool monitored = monitor_on.load(std::memory_order_relaxed) && !resampling && !usb_direct_source;
+    auto take_input = [&] {
+        select_input(input, usb, frames);
+        auto taking = take.state();
+        knob_in.set_bypass(!(knob_rec && knob_heard && (monitored || taking == TakeRecorder::State::Armed
+                                                        || taking == TakeRecorder::State::Recording || taking == TakeRecorder::State::Cued)));
+        knob_in.process(record_l, record_r, frames);
+    };
+    // Monitor: the source heard with the mix, eased in and out (moved to another track or to none: out, then in there).
+    // Through an audio track: into it as its take plays back, before its chain. Else through the master chain and
+    // compressor as a take played back from a pad is: a hardware or USB source at a centred pad's pan law, the level a
+    // kit pad at unity plays its take at; a tapped track as it is. Never into a render.
+    monitor_now.aim(monitored && live_track == through && !render_out.running() && !render_out.cued() ? 1.0f : 0.0f, frames, snap_mix);
+    const float* heard_l = record_l; // the input after its strip (the mixer), as Monitor hears it
+    const float* heard_r = record_r;
+    if (live_track >= 0) {
+        auto& slot = slots[unsigned(live_track)];
+        if (pdc.on) compensate(CompensationLines::track0 + unsigned(live_track), slot.left, slot.right, frames);
+        if (input_first) {
+            take_input();
+            strip_on_input(frames, heard_l, heard_r);
+            if (!monitor_now.silent())
+                for (unsigned f = 0; f < frames; ++f) { const float g = monitor_now.at(f); slot.left[f] += heard_l[f] * g; slot.right[f] += heard_r[f] * g; }
+        }
+    }
     // Each track on its own: level, pan, its chain, punches on it, and what it taps or keys (only one track does
     // each); on the render workers too. Then into the master, the buses and the rest, in track order, here.
     unsigned active = 0;
@@ -4178,7 +4236,7 @@ void EngineHost::render(int32_t* out, unsigned frames, float volume, const int32
         }
         if (punch_target == t) punch.process(slot.left, slot.right, frames);
         run_live(uint8_t(t), slot.left, slot.right, frames);
-        if (pdc.on) compensate(CompensationLines::track0 + t, slot.left, slot.right, frames); // meets the latest track (roadmap P4)
+        if (pdc.on && int(t) != live_track) compensate(CompensationLines::track0 + t, slot.left, slot.right, frames); // meets the latest track (roadmap P4)
         // A print host's Post FX print: the track before its level and pan (its strip is flat: print_project()).
         if (tap && tap_post && print_host) { std::copy(slot.left, slot.left + frames, tap_l); std::copy(slot.right, slot.right + frames, tap_r); }
         // Last, the track's level and pan. A gain that does not move in this block (all but the 10 ms after a
@@ -4514,35 +4572,11 @@ void EngineHost::render(int32_t* out, unsigned frames, float volume, const int32
         comp.duck(key_l, key_r, master_l, master_r, frames);
         for (unsigned f = 0; f < frames; ++f) { master_l[f] += aside_l[f]; master_r[f] += aside_r[f]; }
     }
-    // The input source, after the gain: the take, the Recall ring and the meter hear it. Rec Input FX: Knob FX on it
-    // while it is monitored or a take waits or runs, fading in and out as Bypass does. Resample takes the mix itself,
-    // so it is taken after the master (below); any other source here, so Monitor can join the mix before the master.
-    const bool resampling = source_now.load(std::memory_order_relaxed) == unsigned(InputSource::Resample);
-    // A USB-C source with direct monitoring on: heard straight at the jacks, not here.
-    const bool usb_direct_source = usb_direct.load(std::memory_order_relaxed) && from_usb(InputSource(source_now.load(std::memory_order_relaxed)));
-    if (usb_direct_source && monitor_on.load(std::memory_order_relaxed)) { // its input gain, at a centred pad's pan law
-        usb_wanted = true;
-        usb_want_l += record_gain * pan_centre; usb_want_r += record_gain * pan_centre;
-    }
-    const bool monitored = monitor_on.load(std::memory_order_relaxed) && !resampling && !usb_direct_source;
-    auto take_input = [&] {
-        select_input(input, usb, frames);
-        auto taking = take.state();
-        knob_in.set_bypass(!(knob_rec && knob_heard && (monitored || taking == TakeRecorder::State::Armed
-                                                        || taking == TakeRecorder::State::Recording || taking == TakeRecorder::State::Cued)));
-        knob_in.process(record_l, record_r, frames);
-    };
-    // Monitor: the source heard with the mix, eased in and out, through the master chain and compressor as a take
-    // played back from a pad is. A hardware or USB source at a centred pad's pan law, the level a kit pad at unity
-    // plays its take at; a tapped track as it is. Never into a render.
-    monitor_now.aim(monitored && !render_out.running() && !render_out.cued() ? 1.0f : 0.0f, frames, snap_mix);
-    const float* heard_l = record_l; // the input after its strip (the mixer), as Monitor hears it
-    const float* heard_r = record_r;
-    if (!resampling) {
+    if (!resampling && !input_first) { // Monitor straight into the mix
         take_input();
         strip_on_input(frames, heard_l, heard_r);
         if (!monitor_now.silent()) {
-            const float pan = source_now.load(std::memory_order_relaxed) == unsigned(InputSource::Track) ? 1.0f : pan_centre;
+            const float pan = source == InputSource::Track ? 1.0f : pan_centre;
             for (unsigned f = 0; f < frames; ++f) { float g = monitor_now.at(f) * pan; master_l[f] += heard_l[f] * g; master_r[f] += heard_r[f] * g; }
         }
     }
@@ -4868,7 +4902,7 @@ void EngineHost::strip_on_input(unsigned frames, const float*& heard_l, const fl
         const float* kl = nullptr;
         const float* kr = nullptr;
         if (chained) run_chain(input_chain, l, r, frames);
-        if (strip_keyed(strip_input)) key_buffers(master_chain, strip.values().comp_key, kl, kr);
+        if (strip_keyed(strip_input)) key_buffers(input_chain, strip.values().comp_key, kl, kr);
         strip.process(l, r, frames, kl, kr);
         heard_l = l; heard_r = r;
     }

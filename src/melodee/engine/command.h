@@ -96,7 +96,8 @@ struct Command {
         SongRecord,     // value: Seq Record on (a song playing on past its end keeps going, for launches written into it)
         PadMute,        // track, index = kit pad (0xffff: every pad), value: muted
         TrackLoad,      // track_pack: one whole track (sound, kit, patterns with their motion); handed back like Reload's
-        Monitor,        // value: the input source heard with the mix (not the mix itself)
+        Monitor,        // value: the input source heard with the mix (not the mix itself); index = an audio track + 1: through
+                        // that track (its chain, strip, level, pan, mute and sends), 0: straight into the mix
         LoopMonitor,    // value: Monitor (Input Config's): when a loop on a hardware input of its own hears it
         BounceArm,      // the next Play renders: value 0 the patterns for `position` ticks, 1 the song to its end and its tail
         // Knob FX (parity phase 7): index 0 the effect (value = EffectKind, its initial values with it), 1 a parameter

@@ -12122,6 +12122,160 @@ void input_chain_heard() {
     CHECK(host->compensation() == 0);
 }
 
+// An audio track's monitored input plays through its track (Command::Monitor's index): its chain, strip, level, pan, mute
+// and solo, as its take does when it plays back. The take is the input before them, and the sound played by hand does
+// not wait for another track's latency, while the track's takes still do.
+void input_through_track() {
+    const double rate = dsp::sample_rate();
+    auto bank = std::make_unique<PatternBank>();
+    std::vector<int32_t> in(256), out(256);
+    auto monitor = [](int track, bool on = true) { return Command {Command::Type::Monitor, 0, 0, uint16_t(track + 1), int16_t(on)}; };
+    auto blank = [] {
+        auto project = std::make_unique<Project>();
+        for (auto& t : project->tracks) t.engine = EngineKind::None;
+        project->tracks[3].engine = EngineKind::Audio;
+        return project;
+    };
+    auto start = [&](const Project& project) {
+        auto host = std::make_unique<EngineHost>();
+        host->load(project, *bank);
+        host->send({Command::Type::RecordSource, uint8_t(InputSource::Rear)});
+        return host;
+    };
+    unsigned at = 0;
+    struct Level { float left = 0, right = 0; };
+    auto play = [&](EngineHost& host, double hz = 440) { // the last of 60 blocks of a tone at a quarter
+        Level peak;
+        for (unsigned n = 0; n < 60; ++n) {
+            for (unsigned f = 0; f < 128; ++f, ++at) in[2 * f] = in[2 * f + 1] = int32_t(0.25 * std::sin(2 * 3.14159265358979 * hz * at / rate) * 2147483647.0);
+            host.render(out.data(), 128, 1, in.data());
+            if (n < 50) continue;
+            for (unsigned f = 0; f < 128; ++f) {
+                peak.left = std::max(peak.left, std::fabs(out[2 * f] / 2147483648.0f));
+                peak.right = std::max(peak.right, std::fabs(out[2 * f + 1] / 2147483648.0f));
+            }
+        }
+        return peak;
+    };
+
+    { // at the level its take plays back at (unity at level 100, centred), then the track's level, pan, mute and solo
+        auto project = blank();
+        auto host = start(*project);
+        CHECK(play(*host).left < 1e-6f); // not monitored
+        host->send(monitor(3));
+        const Level open = play(*host);
+        CHECK(std::fabs(open.left - 0.25f) < 0.01f && std::fabs(open.right - 0.25f) < 0.01f);
+        host->send({Command::Type::Pan, 3, 0, 0, -50});
+        const Level left = play(*host);
+        CHECK(left.left > 0.2f && left.right < 1e-3f);
+        host->send({Command::Type::Pan, 3, 0, 0, 0});
+        host->send({Command::Type::Level, 3, 0, 0, 50});
+        CHECK(play(*host).left < open.left * 0.7f);
+        host->send({Command::Type::Level, 3, 0, 0, 100});
+        host->send({Command::Type::Mute, 3, 0, 0, 1});
+        CHECK(play(*host).left < 1e-6f && std::fabs(host->in_level(0) - 0.25f) < 0.01f); // the input's meter still hears it
+        host->send({Command::Type::Mute, 3, 0, 0, 0});
+        CHECK(std::fabs(play(*host).left - open.left) < 1e-3f);
+        host->send(monitor(3, false));
+        CHECK(play(*host).left < 1e-6f);
+        host->send(monitor(5)); // a track that is not an audio track: straight into the mix, as with none
+        CHECK(std::fabs(play(*host).left - 0.25f * 0.7071f) < 0.01f);
+        host->send(monitor(3)); // moved while heard: it fades over to the track
+        CHECK(std::fabs(play(*host).left - 0.25f) < 0.01f);
+        host->send({Command::Type::RecordSource, uint8_t(InputSource::Resample)});
+        CHECK(play(*host).left < 1e-6f); // the mix is never monitored, nor fed back through a track
+    }
+
+    { // the track's effects are heard, and the take does not have them; the input's own chain plays first
+        auto filtered = [&](Chain& chain) {
+            auto& slot = chain.slots[0];
+            slot.kind = uint8_t(EffectKind::Filter);
+            const auto& info = effect_info(EffectKind::Filter);
+            for (unsigned q = 0; q < effect_params; ++q) slot.params[q] = info.params[q].label ? info.params[q].initial : 0;
+            slot.params[0] = 0; slot.params[1] = 0;
+        };
+        auto run = [&](const Project& project, double& taken) {
+            auto host = start(project);
+            host->send(monitor(3));
+            host->send({Command::Type::RecordArm, uint8_t(InputSource::Rear), 1, 5, -96});
+            for (unsigned n = 0; n < 4; ++n) play(*host, 6000);
+            const float heard = play(*host, 6000).left;
+            taken = 0;
+            for (uint32_t f = 12000; f < host->recorder().frames(); ++f) taken += double(host->recorder().left()[f]) * host->recorder().left()[f];
+            return heard;
+        };
+        double plain_take = 0, track_take = 0, input_take = 0;
+        auto plain = blank(), on_track = blank(), on_input = blank();
+        filtered(on_track->tracks[3].fx);
+        filtered(on_input->input_fx);
+        const float open = run(*plain, plain_take);
+        CHECK(open > 0.2f && plain_take > 0);
+        CHECK(run(*on_track, track_take) * 4 < open && std::fabs(track_take - plain_take) < plain_take * 0.01);
+        CHECK(run(*on_input, input_take) * 4 < open && std::fabs(input_take - plain_take) < plain_take * 0.01);
+    }
+
+    { // another track's plug-in 500 frames late: the take waits for it, the input does not
+        auto project = blank();
+        project->tracks[0].engine = EngineKind::Audio;
+        project->tracks[0].fx.slots[0].kind = plugin_effect_kind;
+        project->tracks[0].fx.slots[0].params[0] = 2;
+        LatePlugin late;
+        late.instrument = false; late.late = 500;
+        auto host = start(*project);
+        CHECK(host->offer_plugin(2, &late));
+        auto* pack = new AudioPack; // the take: one frame, half a second in, on the right
+        std::vector<float> l(size_t(rate), 0.0f), r(size_t(rate), 0.0f);
+        const unsigned mark = 128 * 100;
+        r[mark] = 0.5f;
+        const unsigned part = pack->hold_take(std::move(l), std::move(r), float(rate));
+        RegionClip& clip = pack->add(0);
+        clip.take = pack->takes[part].get(); clip.frames = uint32_t(rate); clip.resident = true;
+        Command regions {Command::Type::AudioRegions, 3};
+        regions.audio = pack;
+        CHECK(host->send(regions));
+        host->send(monitor(3));
+        std::fill(in.begin(), in.end(), 0);
+        for (unsigned n = 0; n < 20; ++n) host->render(out.data(), 128, 1, in.data());
+        CHECK(host->compensation() == 500);
+        host->send({Command::Type::Play});
+        int heard_in = -1, heard_take = -1;
+        for (unsigned n = 0; n < 120; ++n) {
+            in[0] = n == 100 ? 1 << 29 : 0; // a click on the left, on the block the take's is on
+            host->render(out.data(), 128, 1, in.data());
+            for (unsigned f = 0; f < 128; ++f) {
+                if (heard_in < 0 && std::abs(out[2 * f]) > 1 << 27) heard_in = int(n * 128 + f);
+                if (heard_take < 0 && std::abs(out[2 * f + 1]) > 1 << 29) heard_take = int(n * 128 + f);
+            }
+        }
+        CHECK(heard_in == int(mark) && std::abs(heard_take - int(mark + 500)) <= 1);
+        host->send({Command::Type::AudioRegions, 3});
+        AudioPack* back = nullptr;
+        for (unsigned b = 0; b < 20 && !host->take_done_audio(back); ++b) host->render(out.data(), 128, 1);
+        CHECK(back == pack);
+        delete back;
+        CHECK(host->offer_plugin(2, nullptr));
+        host->render(out.data(), 128, 1);
+    }
+
+    { // USB-C heard direct: at the jacks at the track's level, pan and mute
+        auto project = blank();
+        auto host = start(*project);
+        host->send({Command::Type::RecordSource, uint8_t(InputSource::Usb)});
+        host->set_usb_direct(true);
+        host->send(monitor(3));
+        std::vector<float> usb(256, 0.5f);
+        auto blocks = [&] { for (unsigned n = 0; n < 8; ++n) host->render(out.data(), 128, 1, nullptr, nullptr, usb.data()); };
+        blocks();
+        CHECK(host->usb_heard() && std::fabs(host->usb_gain_left() - 1.0f) < 0.01f && std::abs(out[0]) < 1000);
+        host->send({Command::Type::Pan, 3, 0, 0, -50});
+        blocks();
+        CHECK(host->usb_gain_left() > 0.9f && host->usb_gain_right() < 1e-3f);
+        host->send({Command::Type::Mute, 3, 0, 0, 1});
+        blocks();
+        CHECK(!host->usb_heard());
+    }
+}
+
 // The mixer's strip as it sounds (engine/channel_strip.h, core step 2): flat passes every sample untouched; a band
 // lifts or cuts its octave and leaves the others; trim and the compressor's gain are plain gains; the compressor
 // takes a loud tone down by its ratio over the threshold, hears its key in place of the channel when keyed, and does
@@ -14115,6 +14269,7 @@ static void* run_tests(void*) {
     slice_hit_notes();
     mixer_strips();
     input_chain_heard();
+    input_through_track();
     channel_strip_sound();
     mixer_tracks();
     mixer_spectrum();

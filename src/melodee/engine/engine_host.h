@@ -266,8 +266,8 @@ public:
     // at the jacks, so this mix leaves it out wherever it would play it (a MIDI track's AUDIO input with MONITOR on,
     // Input Config's Monitor, a loop on it); usb_heard() says, after each block, whether one of those wanted it, and
     // usb_gain_left() / right() at what level each side, before main volume: what those would have given it before
-    // their effects (a MIDI track's AUDIO LEVEL, level and pan; Monitor's input gain at a centred pan; a loop's level
-    // and pan), added up.
+    // their effects (a MIDI track's AUDIO LEVEL, level and pan; Monitor's input gain at a centred pan, or at its audio
+    // track's level and pan; a loop's level and pan), added up.
     void set_usb_direct(bool on) { usb_direct.store(on, std::memory_order_relaxed); }
     // USB out: render()'s `stems` rows hold the submixes instead of the tracks: submix n's left in row 2n, its right
     // in row 2n + 1, as it joins the master (the same as a render's submix stems).
@@ -1003,6 +1003,7 @@ private:
     uint32_t auto_quiet = 0;       // RecordAutoEnd: a Free take ends after this long quiet (frames at the model rate; 0 never)
     float auto_silence_db = -60;   // and what quiet is
     std::atomic<bool> monitor_on {false};
+    int monitor_track = -1; // Command::Monitor's: the audio track the input plays through; -1: straight into the mix
     std::atomic<bool> usb_direct {false}, usb_heard_now {false};
     std::atomic<float> usb_gain_l {0}, usb_gain_r {0};
     bool usb_wanted = false;              // this block: a monitor wanted USB-C in, which direct monitoring plays instead
@@ -1250,6 +1251,11 @@ private:
     bool input_wet = false, input_chained = false; // input_chained: its chain ran in the block before
     float wet_l[block] {}, wet_r[block] {};
     void strip_on_input(unsigned frames, const float*& heard_l, const float*& heard_r);
+    // The audio track Monitor plays the input through as the block has it: monitor_track once the input has faded out
+    // of where it was, then kept, heard or not. Its takes are held back for a later track (compensation) before the
+    // input joins them, not after its chain, so the input waits for no other track.
+    int live_track = -1;
+    bool input_first = false; // this block: the input's chain and strip run before the tracks, so it can join one
     void keep_keys(unsigned frames); // this block's key sources, for the next
     static inline const float silence_block[block] {}; // the key of a track with nothing on it
     // Roadmap P4, delay compensation: each block's plan (plan_compensation(), at its start) of how late each line
