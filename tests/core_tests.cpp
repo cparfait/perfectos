@@ -11927,13 +11927,14 @@ void mixer_strips() {
     auto bank = std::make_unique<PatternBank>();
     CHECK(plain->strip(0).flat() && plain->strip(strip_sub(7)).flat() && plain->subs[3].plain());
     auto bytes = save_project(*plain, *bank);
-    CHECK(!has(bytes, "STRP") && !has(bytes, "OUTS") && !has(bytes, "SUBM"));
+    CHECK(!has(bytes, "STRP") && !has(bytes, "OUTS") && !has(bytes, "SUBM") && !has(bytes, "INFX"));
     // Strip numbers: tracks, buses and the master as their chains, then the input and the submixes.
     CHECK(&plain->strip(3) == &plain->tracks[3].strip && &plain->strip(bus_chain(2)) == &plain->buses[2].strip);
     CHECK(&plain->strip(master_chain) == &plain->master_strip && &plain->strip(strip_input) == &plain->input_strip);
     CHECK(&plain->strip(strip_sub(5)) == &plain->subs[5].strip && strip_channels == strip_sub(sub_count - 1) + 1);
     // Chain numbers: the submixes' after the Looper's (past chain_count), then the kit pads'.
     CHECK(&plain->chain(sub_chain(3)) == &plain->subs[3].fx && sub_chain(0) == chain_count && pad_chain(0, 0) == mix_chain_count);
+    CHECK(input_chain == sub_chain(sub_count - 1) + 1 && mix_chain_count == input_chain + 1 && &plain->chain(input_chain) == &plain->input_fx);
     CHECK(&plain->chain(pad_chain(2, 5)) == &plain->tracks[2].pad_fx.at[5] && &plain->chain(loop_chain(1)) == &plain->loop_fx[1]);
 
     auto project = std::make_unique<Project>();
@@ -11987,6 +11988,91 @@ void mixer_strips() {
     for (const auto& s : back->subs) CHECK(s.plain());
     for (const auto& b : back->buses) CHECK(!b.mute);
     CHECK(!back->input_wet);
+
+    // The input's chain alone: its effects, a bypass, a key and a plug-in come back; the master's chain stays empty.
+    auto with = std::make_unique<Project>();
+    auto& fx = with->input_fx;
+    fx.slots[0].kind = uint8_t(EffectKind::Drive); fx.slots[0].params[0] = 33; fx.slots[0].bypass = true;
+    fx.slots[1].kind = uint8_t(EffectKind::Compressor); fx.slots[1].key = fx_key_track(2);
+    fx.slots[2].kind = plugin_effect_kind; fx.slots[2].params[0] = 4;
+    std::snprintf(with->plugins[4].path, sizeof(with->plugins[4].path), "/amp.clap");
+    CHECK(plugin_used_by(*with, 4) && !plugin_used_by(*with, 3) && mixer_left_out(*with) == 1 && mixer_left_out(*with, true) == 1);
+    bytes = save_project(*with, *bank);
+    CHECK(has(bytes, "INFX") && load_project(bytes, *back, *back_bank).empty());
+    CHECK(back->input_fx.count() == 3 && back->input_fx.size == track_slots && back->master.count() == 0);
+    CHECK(back->input_fx.slots[0].bypass && back->input_fx.slots[0].params[0] == 33 && back->input_fx.slots[1].key == fx_key_track(2));
+    CHECK(back->input_fx.slots[2].kind == plugin_effect_kind && back->input_fx.slots[2].params[0] == 4 && back->plugins[4].used());
+    CHECK(load_project(save_project(*plain, *bank), *back, *back_bank).empty() && back->input_fx.count() == 0);
+}
+
+// The mixer's input chain: heard by Monitor, recorded only wet, at rest while nothing hears it.
+void input_chain_heard() {
+    auto project = std::make_unique<Project>();
+    auto bank = std::make_unique<PatternBank>();
+    std::vector<int32_t> in(256), out(256);
+    unsigned at = 0;
+    struct Result { double heard = 0, taken = 0; };
+    // A 6 kHz tone in, through a low-pass at its lowest when `filter`: what is heard and what the take holds.
+    auto run = [&](bool filter, bool monitor, bool wet, InputSource source = InputSource::Rear) {
+        project->input_fx = Chain {{}, track_slots};
+        if (filter) {
+            auto& slot = project->input_fx.slots[0];
+            slot.kind = uint8_t(EffectKind::Filter);
+            const auto& info = effect_info(EffectKind::Filter);
+            for (unsigned q = 0; q < effect_params; ++q) slot.params[q] = info.params[q].label ? info.params[q].initial : 0;
+            slot.params[0] = 0; slot.params[1] = 0;
+        }
+        project->input_wet = wet;
+        auto host = std::make_unique<EngineHost>();
+        host->load(*project, *bank);
+        host->send({Command::Type::Monitor, 0, 0, 0, int16_t(monitor)});
+        host->send({Command::Type::RecordArm, uint8_t(source), 1, 5, -96});
+        Result sum;
+        at = 0;
+        for (unsigned n = 0; n < 400; ++n) {
+            for (unsigned f = 0; f < 128; ++f, ++at) in[2 * f] = in[2 * f + 1] = int32_t(0.25 * std::sin(2 * 3.14159265358979 * 6000 * at / dsp::sample_rate()) * 2147483647.0);
+            host->render(out.data(), 128, 1, in.data());
+            if (n >= 100) for (auto v : out) sum.heard += double(v) * v / (2147483648.0 * 2147483648.0);
+        }
+        for (uint32_t f = 12000; f < host->recorder().frames(); ++f) sum.taken += double(host->recorder().left()[f]) * host->recorder().left()[f];
+        return sum;
+    };
+    const auto plain = run(false, true, false), dry = run(true, true, false), wet = run(true, true, true);
+    CHECK(plain.heard > 0 && plain.taken > 0);
+    CHECK(dry.heard * 20 < plain.heard && std::fabs(dry.taken - plain.taken) < plain.taken * 1e-6); // heard, not recorded
+    CHECK(wet.heard * 20 < plain.heard && wet.taken * 20 < plain.taken);                             // both
+    const auto unheard = run(true, false, true);
+    CHECK(unheard.heard < 1e-9 && unheard.taken * 20 < plain.taken); // Monitor off: a wet take has it still
+
+    // An echo does not come back when Monitor goes off and on again, and the chain delays nothing else.
+    project->input_fx = Chain {{}, track_slots};
+    project->input_wet = false;
+    auto& echo = project->input_fx.slots[0];
+    echo.kind = uint8_t(EffectKind::Echo);
+    for (unsigned q = 0; q < effect_params; ++q) echo.params[q] = effect_info(EffectKind::Echo).params[q].label ? effect_info(EffectKind::Echo).params[q].initial : 0;
+    project->input_fx.slots[1].kind = uint8_t(EffectKind::Limiter);
+    for (unsigned q = 0; q < effect_params; ++q) project->input_fx.slots[1].params[q] = effect_info(EffectKind::Limiter).params[q].label ? effect_info(EffectKind::Limiter).params[q].initial : 0;
+    auto host = std::make_unique<EngineHost>();
+    host->load(*project, *bank);
+    host->send({Command::Type::RecordSource, uint8_t(InputSource::Rear)});
+    auto play = [&](unsigned blocks, double level) {
+        double sum = 0;
+        for (unsigned n = 0; n < blocks; ++n) {
+            for (unsigned f = 0; f < 128; ++f, ++at) in[2 * f] = in[2 * f + 1] = int32_t(level * std::sin(2 * 3.14159265358979 * 440 * at / dsp::sample_rate()) * 2147483647.0);
+            host->render(out.data(), 128, 1, in.data());
+            for (auto v : out) sum += double(v) * v / (2147483648.0 * 2147483648.0);
+        }
+        return sum;
+    };
+    host->send({Command::Type::Monitor, 0, 0, 0, 1});
+    play(400, 0.25);
+    CHECK(play(60, 0) > 1e-4); // its echoes ring on
+    play(400, 0.25);
+    host->send({Command::Type::Monitor, 0, 0, 0, 0});
+    play(20, 0);
+    host->send({Command::Type::Monitor, 0, 0, 0, 1});
+    CHECK(play(400, 0) < 1e-6);
+    CHECK(host->compensation() == 0);
 }
 
 // The mixer's strip as it sounds (engine/channel_strip.h, core step 2): flat passes every sample untouched; a band
@@ -13981,6 +14067,7 @@ static void* run_tests(void*) {
     clock_960();
     slice_hit_notes();
     mixer_strips();
+    input_chain_heard();
     channel_strip_sound();
     mixer_tracks();
     mixer_spectrum();

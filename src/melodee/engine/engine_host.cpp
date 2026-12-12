@@ -288,7 +288,7 @@ void EngineHost::stock_knob_run(unsigned frames) {
 }
 
 void EngineHost::load_state(const Project& project, bool keep_loops) {
-    for (unsigned n = track_count; n < mix_chain_count; ++n) { // the buses, master, loops, submixes; each track's in load_track()
+    for (unsigned n = track_count; n < mix_chain_count; ++n) { // the buses, master, loops, submixes, input; each track's in load_track()
         const auto& chain = project.chain(n);
         for (unsigned k = 0; k < max_slots; ++k) {
             const auto& s = chain.slots[k];
@@ -2061,6 +2061,7 @@ void EngineHost::key_effect(unsigned chain, unsigned slot, Effect& effect) {
 }
 
 void EngineHost::key_buffers(unsigned chain, unsigned key, const float*& l, const float*& r) {
+    if (chain == input_chain) chain = master_chain; // it runs just before the master's
     unsigned source = key - 1;
     if (fx_key_is_track(key)) {
         unsigned t = source;
@@ -4845,13 +4846,19 @@ bool EngineHost::plugin_on_two_chains(unsigned first, unsigned count_of) const {
     return false;
 }
 
-// The mixer's input strip on the input source this block (after its gain and Rec Input FX). Recorded wet: in place, so
+// The mixer's input chain and strip on the input source this block (after its gain and Rec Input FX). Recorded wet: in place, so
 // takes, Audio Recall and the input meter hear it too; dry: on a copy (wet_l / wet_r), for Monitor and its meter alone.
 // `heard`: where the input after its strip is. Its key is heard as the master's chain hears one.
 void EngineHost::strip_on_input(unsigned frames, const float*& heard_l, const float*& heard_r) {
     auto& strip = strips[strip_input];
     heard_l = record_l; heard_r = record_r;
-    if (!strip.idle()) {
+    // Its chain: while Monitor is heard, and always when takes record it wet. Not on Resample (the mix itself) and not
+    // in a print host. As it stops, its effects forget what they hold.
+    const bool resampling = source_now.load(std::memory_order_relaxed) == unsigned(InputSource::Resample);
+    const bool chained = !is_lean && !resampling && fx[input_chain][0].kind() != EffectKind::None && (input_wet || !monitor_now.silent());
+    if (!chained && input_chained) for (auto& effect : fx[input_chain]) effect.clear();
+    input_chained = chained;
+    if (chained || !strip.idle()) {
         float* l = record_l;
         float* r = record_r;
         if (!input_wet) {
@@ -4860,6 +4867,7 @@ void EngineHost::strip_on_input(unsigned frames, const float*& heard_l, const fl
         }
         const float* kl = nullptr;
         const float* kr = nullptr;
+        if (chained) run_chain(input_chain, l, r, frames);
         if (strip_keyed(strip_input)) key_buffers(master_chain, strip.values().comp_key, kl, kr);
         strip.process(l, r, frames, kl, kr);
         heard_l = l; heard_r = r;

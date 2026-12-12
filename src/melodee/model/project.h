@@ -102,7 +102,8 @@ struct Bus {
     bool mute = false;  // the mixer: its return silent
 };
 // Chains are numbered for commands: tracks 0-15, buses 16-19, master 20, the Looper's L1-L4 21-24, the submixes
-// 25-32 (sub_chain; past chain_count, which counts the chains as they were before the mixer), then each kit pad's.
+// 25-32 (sub_chain; past chain_count, which counts the chains as they were before the mixer), the mixer's input 33,
+// then each kit pad's.
 constexpr unsigned bus_chain(unsigned bus) { return track_count + bus; }
 constexpr unsigned master_chain = track_count + bus_count;
 // The mixer's strips are numbered for files and commands: tracks 0-15, buses 16-19 and the master 20 as their
@@ -114,7 +115,8 @@ constexpr unsigned loop_chain(unsigned loop) { return master_chain + 1 + loop; }
 constexpr bool is_loop_chain(unsigned n) { return n > master_chain && n < master_chain + 1 + loop_tracks; }
 constexpr unsigned sub_chain(unsigned sub) { return chain_count + sub % sub_count; }
 constexpr bool is_sub_chain(unsigned n) { return n >= chain_count && n < chain_count + sub_count; }
-constexpr unsigned mix_chain_count = chain_count + sub_count; // every chain but the kit pads'
+constexpr unsigned input_chain = chain_count + sub_count;
+constexpr unsigned mix_chain_count = input_chain + 1; // every chain but the kit pads'
 // Each sampler pad's own chain follows: pad_chain(track, pad).
 constexpr unsigned pad_chain_base = mix_chain_count;
 constexpr unsigned pad_chain(unsigned track, unsigned pad) { return pad_chain_base + track * sampler_pads + pad; }
@@ -566,7 +568,8 @@ struct Project {
     // are their own.
     std::array<Submix, sub_count> subs {};
     Strip master_strip, input_strip;
-    bool input_wet = false; // the mixer's input: takes, Audio Recall and the input meter after its strip (else before)
+    Chain input_fx {{}, track_slots}; // the mixer's input: its effects, before its strip
+    bool input_wet = false; // the mixer's input: takes, Audio Recall and the input meter after its chain and strip (else before)
     // A strip by its number (strip_input, strip_sub; tracks, buses and the master as their chains).
     Strip& strip(unsigned n) {
         if (n < track_count) return tracks[n].strip;
@@ -579,6 +582,7 @@ struct Project {
     Chain& chain(unsigned n) {
         if (n >= pad_chain_base) { n -= pad_chain_base; return tracks[(n / sampler_pads) % track_count].pad_fx.at[n % sampler_pads]; }
         if (is_sub_chain(n)) return subs[n - chain_count].fx;
+        if (n == input_chain) return input_fx;
         if (is_loop_chain(n)) return loop_fx[n - loop_chain(0)];
         return n < track_count ? tracks[n].fx : n < master_chain ? buses[n - track_count].fx : master;
     }
@@ -608,7 +612,7 @@ struct Project {
 // takes none: plugin effects go on tracks, buses, the master and the loop tracks).
 // The mixer's settings in `project` that an export to another product's project does not carry: each strip that is
 // not flat, each used track sent to a submix, each submix with something of its own (a name, its mix or chain), each
-// bus muted. `routes`: the export carries the tracks' outputs and the submixes' level, pan, mute and solo (MPC 3), so
+// bus muted, the input's chain. `routes`: the export carries the tracks' outputs and the submixes' level, pan, mute and solo (MPC 3), so
 // only a submix's name, sends or chain count. 0: the export plays as Melodee does.
 inline unsigned mixer_left_out(const Project& project, bool routes = false) {
     unsigned n = 0;
@@ -620,6 +624,7 @@ inline unsigned mixer_left_out(const Project& project, bool routes = false) {
         n += sub.name[0] || sub.mix.sends != m.sends || sub.fx.count() > 0;
     }
     for (const auto& bus : project.buses) n += bus.mute;
+    n += project.input_fx.count() > 0;
     if (!routes) // a kit's pads sent to submixes (MPC 3 sends them to its own)
         for (const auto& t : project.tracks)
             if (t.engine == EngineKind::Sampler) for (const auto& pad : t.pads) n += pad.used() && pad.out;

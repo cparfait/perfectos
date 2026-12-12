@@ -1247,7 +1247,7 @@ private:
     // Core step 5: each bus's return muted; the input heard by takes after its strip (input_wet) or before, the
     // input after its strip as Monitor hears it (wet_l / wet_r, when it is not recorded wet).
     std::array<bool, bus_count> bus_mute {};
-    bool input_wet = false;
+    bool input_wet = false, input_chained = false; // input_chained: its chain ran in the block before
     float wet_l[block] {}, wet_r[block] {};
     void strip_on_input(unsigned frames, const float*& heard_l, const float*& heard_r);
     void keep_keys(unsigned frames); // this block's key sources, for the next
