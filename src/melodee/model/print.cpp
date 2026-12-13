@@ -68,6 +68,7 @@ void print_project(Project& project, PatternBank& bank, unsigned track, unsigned
     for (unsigned e = 0; e < max_plugins; ++e) {
         bool used = tr.engine == EngineKind::Plugin && tr.plugin == e;
         for (const auto& s : tr.fx.slots) used |= s.kind == plugin_effect_kind && unsigned(s.params[0]) == e;
+        for (const auto& s : tr.note_fx.slots) used |= s.kind == NoteFxKind::Plugin && unsigned(s.params[0]) == e;
         if (used) out->plugins[e] = project.plugins[e];
     }
     for (unsigned m = 0; m < modulator_count; ++m) { // only targets on the track's own sound

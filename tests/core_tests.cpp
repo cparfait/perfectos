@@ -52,6 +52,7 @@
 #include "melodee/engine/print_render.h"
 #include "melodee/engine/pad_flatten.h"
 #include "melodee/model/print.h"
+#include "melodee/model/note_fx.h"
 #include "melodee/engine/plugin_engine.h"
 #include "melodee/engine/punch.h"
 #include "melodee/engine/pad_fx_info.h"
@@ -6959,6 +6960,114 @@ void hits_on_time() {
         while (host.take_midi(e)) if (e.kind == K::NoteOn) on.push_back(e.frame);
         CHECK(on.size() == 1 && on[0] == 11 * 128 && host.timed_missed() == 1 && host.timed_worst_frames() == 12 * 128 - f1);
     }
+}
+
+// A track's MIDI FX chain (model/note_fx.h): its values, its file section and what a print keeps of it.
+void note_fx_model() {
+    const auto echo = new_note_fx(NoteFxKind::Echo);
+    CHECK(echo.kind == NoteFxKind::Echo && !echo.bypass);
+    CHECK((echo.params == std::array<int16_t, 6> {6, 3, 30, 0, 80, 0}));
+    CHECK(note_fx_value(NoteFxKind::Echo, 0, 6) == "1/8");
+    CHECK(note_fx_value(NoteFxKind::Strum, 1, 2) == "Alternate" && note_fx_value(NoteFxKind::Scale, 2, 0) == "Project");
+    CHECK(note_fx_value(NoteFxKind::Scale, 1, 1) == "C" && note_fx_value(NoteFxKind::Scale, 2, 1) == scales()[0].name);
+    CHECK(note_fx_info(NoteFxKind::Random).params[3].high == 3 && note_fx_info(NoteFxKind::Random).params[4].label == nullptr);
+    CHECK(note_fx_info(NoteFxKind::Scale).params[2].high == int(scales().size()));
+
+    NoteFxChain chain;
+    CHECK(chain.count() == 0 && !chain.active());
+    chain.slots[0] = new_note_fx(NoteFxKind::Strum);
+    chain.slots[2] = new_note_fx(NoteFxKind::Scale);
+    CHECK(chain.count() == 1 && chain.active()); // counted to the first empty slot
+    chain.slots[1] = new_note_fx(NoteFxKind::Random);
+    CHECK(chain.count() == 3);
+    for (auto& slot : chain.slots) slot.bypass = true;
+    CHECK(!chain.active());
+    chain.slots[1].bypass = false;
+    CHECK(chain.active());
+
+    CHECK(note_fx_takes(EngineKind::Plugin) && note_fx_takes(EngineKind::Keygroup) && note_fx_takes(EngineKind::Midi));
+    CHECK(!note_fx_takes(EngineKind::Sampler) && !note_fx_takes(EngineKind::Audio) && !note_fx_takes(EngineKind::None));
+
+    auto project = std::make_unique<Project>();
+    auto bank = std::make_unique<PatternBank>();
+    auto empty = save_project(*project, *bank);
+    auto has_section = [](const std::vector<uint8_t>& bytes, const char* tag) {
+        return std::search(bytes.begin(), bytes.end(), tag, tag + 4) != bytes.end();
+    };
+    CHECK(!has_section(empty, "MIFX"));
+
+    auto& track = project->tracks[3];
+    track.engine = EngineKind::Midi;
+    track.note_fx.slots[0] = new_note_fx(NoteFxKind::Echo);
+    track.note_fx.slots[0].params[3] = -7;
+    track.note_fx.slots[1] = new_note_fx(NoteFxKind::Scale);
+    track.note_fx.slots[1].bypass = true;
+    track.note_fx.slots[2] = new_note_fx(NoteFxKind::Plugin);
+    track.note_fx.slots[2].params[0] = 5;
+    track.note_fx.slots[3] = new_note_fx(NoteFxKind::Random);
+    std::strcpy(project->plugins[5].path, "/card/Plugins/Arp.clap");
+    std::strcpy(project->plugins[6].path, "/card/Plugins/Unused.clap"); // nothing plays it: not kept
+    std::array<std::vector<uint8_t>, max_plugins> states {};
+    states[5] = {1, 2, 3, 4};
+    auto bytes = save_project(*project, *bank, &states);
+    CHECK(has_section(bytes, "MIFX") && has_section(bytes, "PLUG"));
+    auto back = std::make_unique<Project>();
+    auto back_bank = std::make_unique<PatternBank>();
+    std::array<std::vector<uint8_t>, max_plugins> back_states {};
+    CHECK(load_project(bytes, *back, *back_bank, nullptr, &back_states).empty());
+    const auto& got = back->tracks[3].note_fx;
+    CHECK(got.count() == 4 && got.slots[1].bypass && !got.slots[0].bypass);
+    CHECK(got.slots[0].kind == NoteFxKind::Echo && got.slots[0].params == track.note_fx.slots[0].params);
+    CHECK(got.slots[2].kind == NoteFxKind::Plugin && got.slots[2].params[0] == 5);
+    CHECK(got.slots[3].kind == NoteFxKind::Random);
+    CHECK(std::string(back->plugins[5].path) == "/card/Plugins/Arp.clap" && back_states[5] == states[5] && !back->plugins[6].used());
+    CHECK(!back->tracks[0].note_fx.active() && plugin_used_by(*back, 5) && !plugin_used_by(*back, 6));
+
+    // A file from a build that knows other kinds, or other limits: what it cannot read is left out, the rest is clamped.
+    auto edit = [&](const std::function<void(NoteFxChain&)>& change) {
+        auto p = std::make_unique<Project>();
+        p->tracks[3].engine = EngineKind::Midi;
+        change(p->tracks[3].note_fx);
+        auto data = save_project(*p, *bank);
+        return data;
+    };
+    auto data = edit([](NoteFxChain& c) { c.slots[0] = new_note_fx(NoteFxKind::Strum); c.slots[1] = new_note_fx(NoteFxKind::Echo); c.slots[2] = new_note_fx(NoteFxKind::Scale); });
+    size_t at = 0; // the section's bytes: tag, size, version, track, count, then each slot's kind, bypass, six values
+    for (size_t k = 0; k + 4 < data.size(); ++k) if (std::memcmp(&data[k], "MIFX", 4) == 0) { at = k + 8; break; }
+    CHECK(at && data[at] == 1 && data[at + 1] == 3 && data[at + 2] == 3);
+    const size_t slot_size = 2 + 12;
+    auto hacked = data;
+    hacked[at + 3 + slot_size] = 200;                      // the second slot: a kind that does not exist
+    auto clamped = data;
+    clamped[at + 3 + 2] = 0xFF; clamped[at + 3 + 3] = 0x7F; // the first slot's TIME: 32767
+    clamped[at + 3 + 4] = 0x00; clamped[at + 3 + 5] = 0x80; // its DIR: -32768
+    auto loaded = std::make_unique<Project>();
+    CHECK(load_project(hacked, *loaded, *back_bank).empty());
+    CHECK(loaded->tracks[3].note_fx.count() == 1 && loaded->tracks[3].note_fx.slots[0].kind == NoteFxKind::Strum && !loaded->tracks[3].note_fx.slots[2].used());
+    loaded = std::make_unique<Project>();
+    CHECK(load_project(clamped, *loaded, *back_bank).empty());
+    CHECK(loaded->tracks[3].note_fx.slots[0].params[0] == 120 && loaded->tracks[3].note_fx.slots[0].params[1] == 0);
+    auto later = data; later[at] = 2; // a later version of the section: skipped
+    loaded = std::make_unique<Project>();
+    CHECK(load_project(later, *loaded, *back_bank).empty() && loaded->tracks[3].note_fx.count() == 0);
+
+    // A print: the chain is part of what made it, and its plug-in entry stays in the isolated project.
+    auto printed = std::make_unique<Project>(*project);
+    auto printed_bank = std::make_unique<PatternBank>();
+    std::array<std::vector<uint8_t>, max_plugins> none {};
+    auto hash = [&](const Project& p) {
+        auto q = std::make_unique<Project>(p);
+        auto b = std::make_unique<PatternBank>(*printed_bank);
+        print_project(*q, *b, 3, 0);
+        return print_hash(*q, *b, none, PrintTap::PostFx, PrintTail::Loop, 48000);
+    };
+    const uint64_t h = hash(*printed);
+    CHECK(h == hash(*printed));
+    printed->tracks[3].note_fx.slots[0].params[1] = 4; // ECHO's REPEATS
+    CHECK(hash(*printed) != h);
+    auto isolated = std::make_unique<Project>(*project);
+    print_project(*isolated, *printed_bank, 3, 0);
+    CHECK(isolated->plugins[5].used() && !isolated->plugins[6].used() && isolated->tracks[3].note_fx.count() == 4);
 }
 
 // The audio audit's fixes (2026-11-12): nothing steps where the sound should run on, nothing comes back that
@@ -14457,6 +14566,7 @@ static void* run_tests(void*) {
     drum_racks();
     sequenced_legato();
     audio_quality();
+    note_fx_model();
     std::puts("core ok");
     return nullptr;
 }

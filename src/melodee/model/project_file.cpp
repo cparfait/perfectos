@@ -1136,6 +1136,18 @@ std::vector<uint8_t> save_project(const Project& project, const PatternBank& pat
         w.u8(t); w.u8(tr.plugin);
         w.end(at);
     }
+    for (unsigned t = 0; t < track_count; ++t) { // a track's MIDI FX (model/note_fx.h), when it has any
+        const auto& chain = project.tracks[t].note_fx;
+        if (!chain.count()) continue;
+        at = w.begin("MIFX");
+        w.u8(1); w.u8(t); w.u8(chain.count()); // the section's version
+        for (unsigned n = 0; n < chain.count(); ++n) {
+            const auto& slot = chain.slots[n];
+            w.u8(unsigned(slot.kind)); w.u8(slot.bypass ? 1 : 0);
+            for (auto v : slot.params) w.i16(v);
+        }
+        w.end(at);
+    }
     for (unsigned e = 0; e < max_plugins; ++e) { // the plug-ins: the entry, its path, its state as it saved itself
         const auto& ref = project.plugins[e];
         // Only one something plays, or the one the Knob FX insert keeps for a VST2: a removed effect's entry (kept
@@ -2035,6 +2047,23 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
                 project->tracks[t].engine = EngineKind::Plugin;
                 project->tracks[t].plugin = uint8_t(entry < max_plugins ? entry : no_plugin);
             }
+        } else if (name == "MIFX") { // a track's MIDI FX; a version past the first is skipped
+            unsigned version = r.u8(), t = r.u8(), count = r.u8();
+            if (!r.ok || version != 1 || t >= track_count) continue;
+            NoteFxChain chain;
+            bool stop = false; // a kind this build does not know ends the chain: the slots after it are left out
+            for (unsigned n = 0; n < count && r.ok; ++n) {
+                NoteFxSlot slot;
+                unsigned kind = r.u8();
+                slot.bypass = r.u8() != 0;
+                for (auto& v : slot.params) v = r.i16();
+                if (!r.ok || stop || n >= note_fx_slots) continue;
+                if (kind == 0 || kind >= unsigned(NoteFxKind::Count)) { stop = true; continue; }
+                slot.kind = NoteFxKind(kind);
+                clamp_note_fx(slot);
+                chain.slots[n] = slot;
+            }
+            project->tracks[t].note_fx = chain;
         } else if (name == "PLUG") {
             unsigned e = r.u8(), length = r.u16();
             char path[plugin_path_length] {};

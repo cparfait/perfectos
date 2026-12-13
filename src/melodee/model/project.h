@@ -10,6 +10,7 @@
 #include "melodee/model/midi_config.h"
 #include "melodee/model/midi_track.h"
 #include "melodee/model/modulators.h"
+#include "melodee/model/note_fx.h"
 #include "melodee/model/pad_fx.h"
 #include "melodee/model/progression_data.h"
 #include "melodee/model/pattern.h"
@@ -320,6 +321,7 @@ struct Track {
     uint8_t last_note = 50;
     std::array<ModRoute, mod_routes> mods {};
     Chain fx {{}, track_slots};
+    NoteFxChain note_fx;  // its MIDI FX (model/note_fx.h): the notes it plays go through them
     Strip strip;          // the mixer's strip, after `fx` (model/strip.h)
     PadChains pad_fx;     // a sampler track: each pad's chain (PadFX)
     int8_t transpose = 0; // Shift + Minus / Plus: the pads moved by semitones, -12..12
@@ -638,6 +640,9 @@ inline bool plugin_used_by(const Project& project, unsigned entry) {
     for (unsigned n = 0; n < mix_chain_count; ++n)
         for (const auto& s : project.chain(n).slots)
             if (s.kind == plugin_effect_kind && unsigned(s.params[0]) == entry) return true;
+    for (const auto& t : project.tracks)
+        for (const auto& s : t.note_fx.slots)
+            if (s.kind == NoteFxKind::Plugin && unsigned(s.params[0]) == entry) return true;
     return false;
 }
 
