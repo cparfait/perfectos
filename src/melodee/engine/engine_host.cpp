@@ -1217,7 +1217,7 @@ void EngineHost::apply(const Command& c) {
             slot.arp.press_harder(c.index, value);
             if (slot.arp_from >= 0 && arp_named(slot.arp_from) == int(c.index) && slot.arp_played >= 0 && slot.arp_played != int(c.index))
             {
-                if (slot.fx_notes) press_note(slot, slot.arp_id, slot.arp_played, int(std::lround(value * 127)));
+                if (slot.fx_notes) press_note(slot, slot.arp_id, slot.arp_played, int(std::lround(value * 127)), false); // heard, not sent
                 else engine_pressure(slot, slot.arp_played, value);
             }
         }
@@ -1621,6 +1621,7 @@ void EngineHost::print_tick(unsigned, Slot& slot, uint32_t at, uint32_t length) 
     const float rate = dsp::sample_rate();
     PrintClip* clip = slot.freeze->clips[slot.pattern % pattern_count];
     if (clip && (clip->rate != uint32_t(std::lround(rate)) || std::fabs(double(clip->pass) - pattern_frames(length)) > 64)) clip = nullptr;
+    if (!slot.print_on) slot.print_from = window_shifted(slot, 0);
     slot.print_on = clip != nullptr;
     if (!clip && !slot.freeze->deep) wake(slot); // freeze plan F2d: a deep freeze stays asleep (its plug-ins are gone)
     slot.print.follow(clip, at, pattern_frames(at), tick_samples(tick_now), rate);
@@ -1858,10 +1859,10 @@ bool EngineHost::owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool 
     return false;
 }
 
-void EngineHost::press_note(Slot& slot, uint32_t id, int key, int value) {
+void EngineHost::press_note(Slot& slot, uint32_t id, int key, int value, bool midi) {
     NoteEvent press;
     press.kind = NoteEvent::Kind::Pressure; press.id = id; press.key = int16_t(key); press.velocity = uint8_t(std::clamp(value, 0, 127));
-    press.hand = from_hand; press.at = from_hand ? int32_t(block_at) : window_shifted(slot, midi_shift);
+    press.hand = from_hand; press.midi = midi; press.at = from_hand ? int32_t(block_at) : window_shifted(slot, midi_shift);
     slot.notes->push(press);
 }
 
@@ -1893,6 +1894,7 @@ void EngineHost::drop_notes(unsigned t, bool said) {
     slot.note_fx->run(*slot.notes, 1, note_context(t));
     if (!said) play_notes(t, slot, true, int64_t(frame_now));
     slot.notes->clear();
+    play_waiting(slot, UINT64_MAX);
     slot.note_out->due[0].fill(INT64_MIN); // a new start is as late as it is; not before what the hand played
 }
 
@@ -1954,10 +1956,13 @@ void EngineHost::run_note_fx(unsigned frames) {
             for (const auto& e : list)
                 if ((e.kind == NoteEvent::Kind::On || e.kind == NoteEvent::Kind::Slide) && e.at == press.at && e.key == press.key) press.id = e.id;
         }
+        slot.note_fx->silence_clip(slot.print_on ? slot.print_from : NoteChain::never);
+        slot.print_from = 0;
         slot.note_fx->run(list, frames, note_context(t));
         const int64_t start = int64_t(frame_now) - slot.fx_back;
         play_notes(t, slot, false, start);
         list.clear();
+        play_waiting(slot, uint64_t(std::max<int64_t>(0, start + frames)));
         if (const int32_t by = int32_t(note_fx_back(t)) - slot.fx_back) { // DELAY or the latency changed: what waits keeps its time
             slot.fx_back += by;
             slot.note_fx->shift(by);
@@ -1983,6 +1988,27 @@ uint64_t EngineHost::note_at(unsigned t, int key, bool hand, int64_t at) {
     return uint64_t(when - after);
 }
 
+void EngineHost::clip_program(unsigned t, uint64_t at, int pattern_index) {
+    auto& slot = slots[t % track_count];
+    if (slot.fx_notes) slot.program_at = std::min(slot.program_at, at);
+    midi_program(t, at, false, pattern_index);
+    if (!slot.note_out->count) slot.program_at = UINT64_MAX; // none, or the device has it
+}
+
+void EngineHost::play_waiting(Slot& slot, uint64_t before) {
+    auto& out = *slot.note_out;
+    if (!out.count || slot.program_at >= before) return;
+    const bool hand = from_hand;
+    from_hand = false;
+    slot.program_at = UINT64_MAX;
+    unsigned gone = 0;
+    while (gone < out.count && out.waiting[gone].frame < before) emit(out.waiting[gone++]);
+    std::copy(out.waiting.begin() + gone, out.waiting.begin() + out.count, out.waiting.begin());
+    out.count -= gone;
+    if (out.count) slot.program_at = out.waiting[0].frame;
+    from_hand = hand;
+}
+
 // The list in its own order: at one frame a key's off may follow its on there. MIDI out first, then the engine's calls
 // among those the pass kept, after them at one frame, so a value is there before the note it was set for.
 void EngineHost::play_notes(unsigned t, Slot& slot, bool now, int64_t start) {
@@ -1998,6 +2024,7 @@ void EngineHost::play_notes(unsigned t, Slot& slot, bool now, int64_t start) {
         count += e.sound;
         if (!e.midi) continue;
         const int64_t frame = std::max<int64_t>(0, (e.hand ? int64_t(frame_now) : start) + e.at);
+        if (!e.hand) play_waiting(slot, uint64_t(frame) + (e.kind != Kind::Off)); // a clip's program: after the offs on its frame
         from_hand = e.hand;
         const uint64_t at = note_at(t, e.key, e.hand, frame);
         const bool room = !midi_offs_held || std::any_of(midi_offs.begin(), midi_offs.end(), [](const auto& off) { return !off.on; });
@@ -2870,7 +2897,7 @@ void EngineHost::bar_start() {
             leave_pattern(t, slot.queued);
             slot.set_pattern(slot.queued, tick_now); slot.queued = 255;
             drop_kept(t); // pad-fx C: the old pattern's punches end here
-            if (slot.kind == EngineKind::Midi && !sent) midi_program(t, early_frame(t), false); // roadmap P4: a pattern's own program, ahead of its notes
+            if (slot.kind == EngineKind::Midi && !sent) clip_program(t, early_frame(t)); // roadmap P4: a pattern's own program, ahead of its notes
             patterns_now[t].store(slot.pattern, std::memory_order_relaxed);
             lead = slot.pattern;
             slot.off = false; // a launch ends off (sequence links)
@@ -3001,7 +3028,7 @@ void EngineHost::follow(unsigned t) {
     leave_pattern(t, unsigned(to));
     slot.set_pattern(uint8_t(to), tick_now);
     drop_kept(t); // pad-fx C: the old pattern's punches end here
-    if (slot.kind == EngineKind::Midi) midi_program(t, early_frame(t), false);
+    if (slot.kind == EngineKind::Midi) clip_program(t, early_frame(t));
     patterns_now[t].store(slot.pattern, std::memory_order_relaxed);
     lead = slot.pattern;
     follow_tempo();
@@ -3056,7 +3083,7 @@ void EngineHost::clips_at_bar(bool force) {
             slot.clip = index;
             slot.set_pattern(clip.pattern);
             drop_kept(t); // pad-fx C: the clip before's punches end here
-            if (slot.kind == EngineKind::Midi) midi_program(t, early_frame(t), false); // roadmap P4
+            if (slot.kind == EngineKind::Midi) clip_program(t, early_frame(t)); // roadmap P4
             slot.set_start(start);
             patterns_now[t].store(slot.pattern, std::memory_order_relaxed);
         }
@@ -3307,7 +3334,7 @@ void EngineHost::arp_note(Slot& slot, int key, int velocity, int from, int32_t l
         NoteEvent note;
         note.key = int16_t(key & 0xff); note.velocity = uint8_t(std::clamp(velocity, 1, 127)); note.accent = 1;
         slot.arp_id = start_note(slot, note, length);
-        if (const float pressure = slot.arp.pressure_of(from); pressure > 0) press_note(slot, slot.arp_id, key & 0xff, int(std::lround(pressure * 127)));
+        if (const float pressure = slot.arp.pressure_of(from); pressure > 0) press_note(slot, slot.arp_id, key & 0xff, int(std::lround(pressure * 127)), false); // heard, not sent
         slot.arp_played = key; slot.arp_from = from;
         return;
     }
@@ -4151,7 +4178,7 @@ void EngineHost::play_ahead(unsigned t, Slot& slot, bool seq) {
             slot.ahead_bar = next_bar; slot.ahead_queued = slot.queued;
             const uint64_t at = uint64_t(std::max<int64_t>(0, int64_t(frame_now + block_at) + shift));
             if (slot.queued != slot.pattern) { if (slot.fx_notes) end_owed(slot, window_at(slot, at)); else midi_all_off(t, at); }
-            midi_program(t, at, false, slot.queued);
+            clip_program(t, at, slot.queued);
         }
         midi_shift = shift;
         play_tick_notes(t, slot, tk, queued ? slot.queued : slot.pattern, queued ? next_bar : slot.start, seq);

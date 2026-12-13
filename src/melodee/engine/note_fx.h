@@ -57,6 +57,10 @@ public:
     // The windows start `by` frames earlier from the next one on: what waits keeps its time. Notes by hand are timed
     // from the block, not from the window's time, and stay where they are.
     void shift(int32_t by);
+    // From frame `from` of the next window on, a clip's notes (NoteEvent::place) make no sound, the repeats that wait
+    // too, and go out by MIDI alone: the track's print has them. never: they sound.
+    static constexpr int32_t never = INT32_MAX;
+    void silence_clip(int32_t from) { clip_silent = from; }
     // The chain goes: what it plays ends, and the notes kept for later windows come out now, at their frames, past the
     // effects. silence() and a run after it, so that the chain forgets them.
     void leave(NoteList& list, const NoteContext& context);
@@ -145,6 +149,7 @@ private:
     std::array<Gathered, 256> gathered {}; // ons at one frame on their way into a STRUM: it needs them all for its order
     unsigned gathered_count = 0;
     bool silent = false, drop = false;
+    int32_t clip_silent = never;
     uint32_t last_id = 0, draws = 0;   // draws: RANDOM's notes by hand so far
 };
 

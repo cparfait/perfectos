@@ -213,6 +213,7 @@ bool NoteChain::arrives(const NoteEvent& event) {
 
 void NoteChain::enter(NoteEvent event, unsigned slot, NoteList& out, const NoteContext& context) {
     for (; slot < note_fx_slots; ++slot) if (!pass(slot, event, context)) return;
+    if (event.kind == Kind::On && event.place && event.at >= clip_silent) event.sound = false;
     finish(event, out);
 }
 

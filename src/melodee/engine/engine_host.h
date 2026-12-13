@@ -667,11 +667,17 @@ private:
         std::unique_ptr<NoteList> notes = std::make_unique<NoteList>();
         std::array<uint32_t, 128> hand_ids {};
         int32_t fx_back = 0;    // the chain's window starts that many frames before the block (note_fx_back()), as of this block
-        // Its notes by MIDI: when each key's last event goes out (note_at()), by the sequencer [0] and by hand [1].
+        int32_t print_from = 0; // the print plays (print_on) from that frame of the window on
+        // Its notes by MIDI: when each key's last event goes out (note_at()), by the sequencer [0] and by hand [1]. And
+        // after a clip's program (clip_program()), that and what came after it, until the notes before it are out; from
+        // frame program_at on (UINT64_MAX: none waits).
         struct NoteOut {
             std::array<std::array<int64_t, 128>, 2> due {};
+            std::array<MidiOutEvent, 64> waiting {};
+            unsigned count = 0;
         };
         std::unique_ptr<NoteOut> note_out = std::make_unique<NoteOut>();
+        uint64_t program_at = UINT64_MAX;
         std::bitset<256> hand_down {}, hand_ended {};
         uint32_t arp_id = 0;  // the arp's last note
         bool drums = false;   // on the Drums layout
@@ -702,7 +708,7 @@ private:
     void end_note(Slot& slot, uint32_t id, int32_t at, bool hand = false); // its off; nothing after it goes on from it
     void end_by(Slot& slot, uint32_t id, int32_t at); // the same at `at`, or where it ends by itself when that is before
     bool owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool sound, int32_t at); // it started at `at`
-    void press_note(Slot& slot, uint32_t id, int key, int value); // its pressure, 0..127
+    void press_note(Slot& slot, uint32_t id, int key, int value, bool midi = true); // its pressure, 0..127
     int32_t window_at(const Slot& slot, uint64_t frame) const { return int32_t(int64_t(frame) - int64_t(frame_now)) + slot.fx_back; }
     int32_t window_shifted(const Slot& slot, int64_t shift) const { return window_at(slot, uint64_t(std::max<int64_t>(0, int64_t(frame_now + block_at) + shift))); }
     void end_owed(Slot& slot, int32_t at = 0); // every note still owed an off (a clip's, the arp's, Note Repeat's) ends, in MIDI FX at `at`
@@ -715,6 +721,8 @@ private:
     void play_notes(unsigned t, Slot& slot, bool now, int64_t start);
     int64_t due_after(unsigned t, bool hand) const; // when a note's MIDI goes out, from its frame on, as emit() and the MIDI thread have it
     uint64_t note_at(unsigned t, int key, bool hand, int64_t at); // its frame, but no event of a key before its last
+    void clip_program(unsigned t, uint64_t at, int pattern_index = -1); // a clip's program, after the notes before it
+    void play_waiting(Slot& slot, uint64_t before); // what waits behind the notes, up to frame `before`
     NoteContext note_context(unsigned t) const;
     uint8_t note_root = 0, note_scale = 0; // the project's key
     bool note_fx_out = false;              // leave_out_note_fx()
@@ -889,6 +897,10 @@ private:
     // only by a positive DELAY, the MIDI thread woken for it (set_hand_waker()).
     int64_t track_delay(unsigned t) const;
     void emit(const MidiOutEvent& e) {
+        if (!from_hand && e.track < track_count && e.frame >= slots[e.track].program_at && e.kind != MidiOutEvent::Kind::NoteOn && e.kind != MidiOutEvent::Kind::NoteOff) {
+            auto& out = *slots[e.track].note_out;
+            if (out.count < out.waiting.size()) { out.waiting[out.count++] = e; return; }
+        }
         MidiOutEvent late = e;
         if (from_hand) {
             late.live = true;

@@ -8205,12 +8205,13 @@ void note_fx_midi_track() {
                 return v;
             };
             CHECK(others(without).size() > 8 && others(without) == others(with));
-            // As the MIDI thread sends them, no note is left on.
+            // As the MIDI thread sends them, the program of a launch between the old clip's last off and what follows it.
             auto sent = with;
             std::stable_sort(sent.begin(), sent.end(), [](const Got& a, const Got& b) { return a.e.frame < b.e.frame; });
             int down = 0;
             for (size_t n = 0; n < sent.size(); ++n) {
                 down += sent[n].e.kind == Out::NoteOn ? 1 : sent[n].e.kind == Out::NoteOff ? -1 : 0;
+                if (sent[n].e.kind == Out::Program) CHECK(down == 0);
             }
             CHECK(down == 0);
         }
@@ -8371,6 +8372,19 @@ void note_fx_midi_track() {
             const auto on = r.of(Out::NoteOn, key), off = r.of(Out::NoteOff, key);
             CHECK(on.size() == 1 && off.size() == 1 && off[0].e.frame > on[0].e.frame);
         }
+    }
+    for (auto unit : {midi_track::PressurePoly, midi_track::PressureChannel}) { // pressure of the arp's notes is heard, not sent, as without a chain
+        const auto play = [&](bool chain) {
+            Rig r(0);
+            r.track().params[midi_track::PressureOut] = int16_t(unit);
+            if (chain) r.track().note_fx.slots[0] = same;
+            r.load(256);
+            r.send({T::Arp, 0, 0, 0, 1}); r.send({T::Arp, 0, 0, 3, 2}); // over octaves: other keys than the one held
+            r.send({T::ArpKey, 0, 0, 60, 100});
+            for (int n = 1; n < 40; ++n) { r.send({T::Pressure, 0, 0, 60, int16_t(n * 3)}); r.render(1500); }
+            return r.got.size();
+        };
+        CHECK(play(false) == play(true));
     }
 }
 
@@ -8909,6 +8923,49 @@ void note_fx_host() {
             for (const auto& m : r.ons()) { CHECK(m.a == 76); ++pads; }
             CHECK(pads == (deep ? 0u : 2u) && !r.sounding());
         }
+    }
+    for (auto kind : {NoteFxKind::Echo, NoteFxKind::Strum}) { // a print takes over on the bar: what the clip's chain still holds back goes out by MIDI alone, the print has its sound
+        Rig r;
+        r.track().note_fx.slots[0] = fx(NoteFxKind::Strum, {kind == NoteFxKind::Strum ? 100 : 0, 0, 0});
+        if (kind == NoteFxKind::Echo) r.track().note_fx.slots[1] = fx(kind, {9, 8, 0, 0, 50}); // a quarter apart
+        chord(r.clip(), 15, {48, 50, 52, 53, 55});
+        r.load();
+        r.send({T::MidiTrack, 0, 0, 3, 1});
+        r.send({T::Play});
+        r.render(1280);
+        auto* pack = new FreezePack;
+        auto print = std::make_unique<PrintClip>();
+        print->hold_whole(std::vector<float>(2 * 88200, 0.0f), 44100, 88200, PrintTail::Loop);
+        pack->owned.push_back(std::move(print));
+        pack->clips[0] = pack->owned.back().get();
+        Command c {T::Freeze, 0, 0, 0, 1}; // on the bar
+        c.freeze = pack;
+        r.send(c);
+        r.render(88244 - 1280);
+        r.on(55); r.render(60000); // a pad on a repeat's key sounds until it is let go
+        // After the bar the pad alone, with its own two repeats; in STRUM the chord is late and half of it falls there.
+        for (const auto& m : r.ons()) CHECK(m.frame < 88200 || (m.a == 55 && (m.frame - 88244) % 22050 == 0));
+        CHECK(r.ons().size() == (kind == NoteFxKind::Strum ? 3u : 8u) && r.sounding() == (kind == NoteFxKind::Strum ? 1u : 0u));
+        CHECK(r.midi_count(Out::NoteOn, 53) >= (kind == NoteFxKind::Strum ? 1u : 3u));
+        r.off(55); r.render(1280);
+        CHECK(!r.sounding());
+    }
+    {   // to the frame: one that STRUM brings a few frames before the bar, in its block, still sounds
+        Rig r;
+        r.track().note_fx.slots[0] = fx(NoteFxKind::Strum, {90, 0, 0});
+        chord(r.clip(), 15, {48, 50});
+        for (auto& e : r.clip().events) e.tick = 3667;
+        r.load();
+        r.send({T::Play});
+        auto* pack = new FreezePack;
+        auto print = std::make_unique<PrintClip>();
+        print->hold_whole(std::vector<float>(2 * 88200, 0.0f), 44100, 88200, PrintTail::Loop);
+        pack->owned.push_back(std::move(print));
+        pack->clips[0] = pack->owned.back().get();
+        Command c {T::Freeze, 0, 0, 0, 1};
+        c.freeze = pack;
+        r.render(1280); r.send(c); r.render(95000);
+        CHECK(r.ons().size() == 2 && r.ons()[1].frame >= 88192 && r.ons()[1].frame < 88200 && !r.sounding());
     }
     // Frozen: the clip's silent notes leave what the hand plays on their keys alone, with MIDI out and without.
     for (bool midi : {false, true}) for (auto kind : {NoteFxKind::Scale, NoteFxKind::Echo}) for (bool repeat : {false, true}) {
