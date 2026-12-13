@@ -497,7 +497,7 @@ private:
     const bool is_lean = false;
     EffectClock own_clock;                // a print host's
     EffectClock* fx_clock = &effect_clock; // the clock its effects hear: the live one, or own_clock
-    struct PendingOff { int32_t key = -1; int32_t samples = 0; uint32_t id = 0; }; // a pad's key, with an instrument's semitones over it; id: of a note in the track's MIDI FX (0 none)
+    struct PendingOff { int32_t key = -1; int32_t samples = 0; uint32_t id = 0; bool sound = true; }; // a pad's key, with an instrument's semitones over it; id: of a note in the track's MIDI FX (0 none), and whether it sounds
     struct PendingOn { int32_t key = -1; int16_t velocity = 0; int32_t from = -1; int32_t samples = 0, length = 0; }; // an arp note swung late
     // A ratchet's hit still to come (roadmap P1): `samples` frames on it plays `key` (as the engine plays it; a kit
     // pad's semitones over it) and `midi` out, for `length` frames.
@@ -689,7 +689,7 @@ private:
     // already (no room to keep its end). Kits never come here: their keys hold more than a note's number.
     uint32_t start_note(Slot& slot, NoteEvent note, int32_t length = -1);
     void end_note(Slot& slot, uint32_t id, unsigned at); // its off, `at` frames into the block; nothing after it goes on from it
-    bool owe_off(Slot& slot, uint32_t id, int key, int32_t length);
+    bool owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool sound);
     void press_note(Slot& slot, uint32_t id, int key, int value); // its pressure, 0..127
     // Whether a clip's notes go there too: not yet those of a MIDI track with a negative DELAY, read ahead (play_ahead()).
     bool clip_fx(unsigned t) const { return slots[t % track_count].fx_notes && !midi_early(t); }

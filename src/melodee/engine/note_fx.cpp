@@ -128,7 +128,7 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
     held.sort();
     list.clear();
     if (silent) {
-        for (unsigned key = 0; key < keys.size(); ++key) end_key(key, 0, list);
+        for (unsigned key = 0; key < 128; ++key) end_key(key, true, true, 0, list);
         for (auto& table : tables) table.count = 0;
         chords = {};
         waits.count = owed = 0;
@@ -384,52 +384,77 @@ bool NoteChain::change(unsigned slot, NoteEvent& event, const NoteContext& conte
     return true;
 }
 
-// The list keeps room for the off of each key that sounds, so an off always fits: what starts a note is left out first.
+// The list keeps room for the off of each note that sounds, so an off always fits: what starts a note is left out first.
 void NoteChain::finish(const NoteEvent& event, NoteList& out) {
     if (event.kind == Kind::On) {
-        if (!midi_key(event.key) || out.size() + sounding + 2 > NoteList::room) return;
-        end_key(unsigned(event.key), event.at, out);
-        keys[size_t(event.key)] = {true, event};
+        if (!midi_key(event.key) || !(event.sound || event.midi)) return;
+        const unsigned key = unsigned(event.key);
+        if (out.size() + sounding + 2 + splits(key, event.sound, event.midi) > NoteList::room) return;
+        end_key(key, event.sound, event.midi, event.at, out);
+        if (event.sound) keys[0][key] = {true, event};
+        if (event.midi) keys[1][key] = {true, event};
         ++sounding;
         out.push(event);
         return;
     }
+    auto plays = [&](unsigned half, unsigned key) { return keys[half][key].on && keys[half][key].note.id == event.id; };
     unsigned key = 0;
-    while (key < keys.size() && !(keys[key].on && keys[key].note.id == event.id)) ++key;
-    if (key == keys.size()) { // it does not sound: another note took its key, or it was left out
+    while (key < 128 && !plays(0, key) && !plays(1, key)) ++key;
+    if (key == 128) { // it does not sound: another note took its key, or it was left out
         if (event.kind != Kind::Slide) return;
         NoteEvent again = event;
         start_again(again);
         return finish(again, out);
     }
-    if (event.kind == Kind::Off || (event.kind == Kind::Slide && !midi_key(event.key))) { end_key(key, event.at, out); return; }
-    if (out.size() + sounding + 1 > NoteList::room) return;
+    const bool sound = plays(0, key), midi = plays(1, key); // what it still has: another note may have taken one
+    if (event.kind == Kind::Off || (event.kind == Kind::Slide && !midi_key(event.key))) { end_key(key, sound, midi, event.at, out); return; }
     NoteEvent played = event;
-    const NoteEvent note = keys[key].note;
-    if (event.kind == Kind::Slide) {
-        played.from = int16_t(key); // where it sounds, also after RANDOM moved it
-        played.sound = note.sound; played.midi = note.midi; played.hand = note.hand;
-        if (unsigned(event.key) != key) {
-            end_key(unsigned(event.key), event.at, out);
-            keys[key].on = false;
-            keys[size_t(event.key)] = {true, note};
-            keys[size_t(event.key)].note.key = event.key;
-        }
-    } else {
+    played.sound = sound; played.midi = midi;
+    if (event.kind == Kind::Pressure) {
+        if (out.size() + sounding + 1 > NoteList::room) return;
         played.key = int16_t(key);
-        played.sound &= note.sound; played.midi &= note.midi;
+        played.sound &= event.sound; played.midi &= event.midi;
+        if (played.sound || played.midi) out.push(played);
+        return;
     }
+    NoteEvent note = keys[sound ? 0 : 1][key].note;
+    played.from = int16_t(key); // where it sounds, also after RANDOM moved it
+    played.hand = note.hand;
+    NoteEvent again = event; // what another note took starts again, as a whole note would
+    start_again(again);
+    again.sound = note.sound && !sound; again.midi = note.midi && !midi; again.hand = note.hand;
+    const bool lost = again.sound || again.midi;
+    const unsigned to = unsigned(event.key);
+    const bool ends_sound = again.sound || (sound && to != key), ends_midi = again.midi || (midi && to != key);
+    if (out.size() + sounding + 1 + lost + splits(to, ends_sound, ends_midi) > NoteList::room) return;
+    end_key(to, ends_sound, ends_midi, event.at, out);
+    note.key = event.key;
+    if (sound) keys[0][key].on = false;
+    if (midi) keys[1][key].on = false;
+    if (note.sound) keys[0][to] = {true, note};
+    if (note.midi) keys[1][to] = {true, note};
     out.push(played);
+    if (lost) out.push(again);
 }
 
-void NoteChain::end_key(unsigned key, int32_t at, NoteList& out) {
-    if (!keys[key].on) return;
-    NoteEvent off = keys[key].note;
-    off.kind = Kind::Off;
-    off.at = at;
-    out.push(off);
-    keys[key].on = false;
-    --sounding;
+bool NoteChain::splits(unsigned key, bool sound, bool midi) const {
+    return sound != midi && keys[0][key].on && keys[1][key].on && keys[0][key].note.id == keys[1][key].note.id;
+}
+
+void NoteChain::end_key(unsigned key, bool sound, bool midi, int32_t at, NoteList& out) {
+    const bool one = keys[0][key].on && keys[1][key].on && keys[0][key].note.id == keys[1][key].note.id;
+    const bool ends[] {sound, midi};
+    for (unsigned half : {0u, 1u}) {
+        if (!ends[half] || !keys[half][key].on) continue;
+        NoteEvent off = keys[half][key].note;
+        off.kind = Kind::Off;
+        off.at = at;
+        off.sound = half == 0 || (one && sound); off.midi = half == 1 || (one && midi);
+        keys[half][key].on = false;
+        if (one && sound && midi) keys[1][key].on = false; // one off for both
+        if (!one || (sound && midi)) --sounding;
+        out.push(off);
+    }
 }
 
 } // namespace melodee

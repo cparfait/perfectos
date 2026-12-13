@@ -116,7 +116,9 @@ private:
     bool fits() const { return waits.count + owed + 2 <= Waits::room; } // an on and its off
     bool change(unsigned slot, NoteEvent& event, const NoteContext& context);              // a note's key and velocity; false: not played
     void finish(const NoteEvent& event, NoteList& out);
-    void end_key(unsigned key, int32_t at, NoteList& out);
+    // Ends the sound and the MIDI that play on a key, or one of them, whoever's they are.
+    void end_key(unsigned key, bool sound, bool midi, int32_t at, NoteList& out);
+    bool splits(unsigned key, bool sound, bool midi) const; // that leaves a note there its other half
 
     NoteFxChain fx;
     // The notes that came in and whose off has not, playing or not (left out, its key taken, silenced): a slide of one
@@ -125,8 +127,10 @@ private:
     static constexpr int16_t silenced_key = -1;
     Table arrived;
     std::array<Table, note_fx_slots> tables {};
-    std::array<Sounding, 128> keys {}; // the chain's end: what sounds on each key
-    unsigned sounding = 0;             // how many of them do
+    // The chain's end: whose each key's sound is [0], and whose its MIDI [1]. Mostly one note's; a note of a frozen
+    // track's clip goes out by MIDI alone and leaves the sound of one by hand on its key as it is.
+    std::array<std::array<Sounding, 128>, 2> keys {};
+    unsigned sounding = 0;             // how many notes have either
     NoteList held;                     // events past the window; during run(), all of them
     Waits waits;
     unsigned owed = 0; // places in it kept for the offs of ons that wait, or that STRUM started late
