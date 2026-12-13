@@ -136,6 +136,33 @@ void read_chain(Reader& r, Chain& chain) {
         for (auto& v : s.params) v = int16_t(r.i16());
     }
 }
+// A mixer strip's values, as STRP and a bank's effects keep them.
+void write_strip(Writer& w, const Strip& s) {
+    w.i16(s.trim); w.u8(s.width); w.u8(s.eq_on);
+    w.u8(eq_bands); for (auto g : s.eq) w.i16(g);
+    w.u8(s.comp_on); w.u8(s.comp_amount); w.u8(s.comp_ratio); w.u8(s.comp_speed); w.u8(s.comp_key); w.u8(s.comp_mix);
+    w.i16(s.comp_gain);
+}
+Strip read_strip(Reader& r) {
+    Strip s;
+    s.trim = int16_t(std::clamp(r.i16(), -trim_range, trim_range));
+    s.width = uint8_t(std::min(width_max, r.u8()));
+    s.eq_on = r.u8() != 0;
+    unsigned bands = r.u8();
+    for (unsigned b = 0; b < bands && r.ok; ++b) {
+        int g = std::clamp(r.i16(), -eq_range, eq_range);
+        if (b < eq_bands) s.eq[b] = int16_t(g);
+    }
+    s.comp_on = r.u8() != 0;
+    s.comp_amount = uint8_t(std::min(comp_amount_max, r.u8()));
+    s.comp_ratio = uint8_t(std::clamp(r.u8(), comp_ratio_min, comp_ratio_max));
+    unsigned speed = r.u8(), key = r.u8();
+    s.comp_speed = uint8_t(speed < unsigned(CompSpeed::Count) ? speed : unsigned(CompSpeed::Medium));
+    s.comp_key = uint8_t(key < fx_key_count ? key : 0);
+    s.comp_mix = uint8_t(std::min(100u, r.u8()));
+    s.comp_gain = int16_t(std::clamp(r.i16(), comp_gain_min, comp_gain_max));
+    return s;
+}
 // One kit pad's sound: the same record in TRAK (banks A-D) and KITX (E-H).
 void write_pad(Writer& w, unsigned n, const PadSound& pad) {
     w.u8(n); w.u16(pad.sample); w.u32(pad.start); w.u32(pad.end); w.i16(pad.pitch); w.i16(pad.fine); w.u8(pad.level);
@@ -949,10 +976,7 @@ std::vector<uint8_t> save_project(const Project& project, const PatternBank& pat
         const auto& s = project.strip(n);
         if (s.flat()) continue;
         at = w.begin("STRP");
-        w.u8(n); w.i16(s.trim); w.u8(s.width); w.u8(s.eq_on);
-        w.u8(eq_bands); for (auto g : s.eq) w.i16(g);
-        w.u8(s.comp_on); w.u8(s.comp_amount); w.u8(s.comp_ratio); w.u8(s.comp_speed); w.u8(s.comp_key); w.u8(s.comp_mix);
-        w.i16(s.comp_gain);
+        w.u8(n); write_strip(w, s);
         w.end(at);
     }
     if (project.input_wet) { // the mixer's input recorded after its strip
@@ -1834,23 +1858,7 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
             if (r.ok && t < track_count) project->tracks[t].mix.sends = sends;
         } else if (name == "STRP") { // a mixer strip; without it the channel's is flat
             unsigned n = r.u8();
-            Strip s;
-            s.trim = int16_t(std::clamp(r.i16(), -trim_range, trim_range));
-            s.width = uint8_t(std::min(width_max, r.u8()));
-            s.eq_on = r.u8() != 0;
-            unsigned bands = r.u8();
-            for (unsigned b = 0; b < bands && r.ok; ++b) {
-                int g = std::clamp(r.i16(), -eq_range, eq_range);
-                if (b < eq_bands) s.eq[b] = int16_t(g);
-            }
-            s.comp_on = r.u8() != 0;
-            s.comp_amount = uint8_t(std::min(comp_amount_max, r.u8()));
-            s.comp_ratio = uint8_t(std::clamp(r.u8(), comp_ratio_min, comp_ratio_max));
-            unsigned speed = r.u8(), key = r.u8();
-            s.comp_speed = uint8_t(speed < unsigned(CompSpeed::Count) ? speed : unsigned(CompSpeed::Medium));
-            s.comp_key = uint8_t(key < fx_key_count ? key : 0);
-            s.comp_mix = uint8_t(std::min(100u, r.u8()));
-            s.comp_gain = int16_t(std::clamp(r.i16(), comp_gain_min, comp_gain_max));
+            const Strip s = read_strip(r);
             if (r.ok && n < strip_channels) project->strip(n) = s;
         } else if (name == "INWT") { // the mixer's input recorded after its strip; without it, before
             project->input_wet = r.u8() != 0;
@@ -2432,6 +2440,32 @@ void write_bank_parts(Writer& w, const BankFile& bank) {
         if (bank.chains[k].count()) { w.u8(k); write_chain(w, bank.chains[k]); }
     w.u8(255);
     w.end(at);
+    // The buses and submixes its pads use (issue 109), each in a section of its own: its number, what a bus or a
+    // submix keeps, its chain, strip and the chain's keys. A build from before skips them.
+    const auto& fx = bank.effects;
+    auto keys = [&](const Chain& chain) { for (const auto& s : chain.slots) w.u8(s.key); };
+    for (unsigned b = 0; b < bus_count; ++b) {
+        const bool bare = fx.bare_buses >> b & 1;
+        if (!bare && !(fx.has_buses >> b & 1)) continue;
+        at = w.begin("BFXB");
+        w.u8(b); w.u8(bare); w.u8(fx.buses[b].level);
+        write_chain(w, fx.buses[b].fx); write_strip(w, fx.buses[b].strip); keys(fx.buses[b].fx);
+        w.end(at);
+    }
+    for (unsigned n = 0; n < sub_count; ++n) {
+        if (!(fx.has_subs >> n & 1)) continue;
+        const auto& sub = fx.subs[n];
+        at = w.begin("BFXS");
+        w.u8(n); w.text(sub.name); w.u8(sub.mix.level); w.i16(sub.mix.pan);
+        for (auto send : sub.mix.sends) w.u8(send);
+        write_chain(w, sub.fx); write_strip(w, sub.strip); keys(sub.fx);
+        w.end(at);
+    }
+    if (fx.lost) { // plug-ins those chains had, left out
+        at = w.begin("BFXL");
+        w.u8(fx.lost);
+        w.end(at);
+    }
 }
 
 // One of a bank's sections (BSMP to BPFX) into `bank`; a tag it does not know is skipped. False: damaged.
@@ -2509,6 +2543,30 @@ bool read_bank_part(const std::string& name, Reader& r, BankFile& bank) {
             for (unsigned n = pad_slots; n < max_slots; ++n) chain.slots[n] = EffectSlot {};
             chain.size = pad_slots;
         }
+    } else if (name == "BFXB") { // issue 109; without it the pads' sends go to whatever is on the project's buses
+        const unsigned b = r.u8();
+        const bool bare = r.u8() != 0;
+        Bus bus;
+        bus.level = uint8_t(std::min(100u, r.u8()));
+        read_chain(r, bus.fx);
+        bus.strip = read_strip(r);
+        for (auto& s : bus.fx.slots) { const unsigned key = r.u8(); s.key = uint8_t(key < fx_key_count ? key : 0); }
+        if (r.ok && b < bus_count) {
+            bank.effects.buses[b] = bus;
+            (bare ? bank.effects.bare_buses : bank.effects.has_buses) |= uint8_t(1u << b);
+        }
+    } else if (name == "BFXS") {
+        const unsigned n = r.u8();
+        Submix sub;
+        r.text(sub.name, sizeof(sub.name));
+        sub.mix.level = uint8_t(std::min(127u, r.u8())); sub.mix.pan = int8_t(std::clamp(r.i16(), -50, 50));
+        for (auto& send : sub.mix.sends) send = uint8_t(std::min(100u, r.u8()));
+        read_chain(r, sub.fx);
+        sub.strip = read_strip(r);
+        for (auto& s : sub.fx.slots) { const unsigned key = r.u8(); s.key = uint8_t(key < fx_key_count ? key : 0); }
+        if (r.ok && n < sub_count) { bank.effects.subs[n] = sub; bank.effects.has_subs |= uint8_t(1u << n); }
+    } else if (name == "BFXL") {
+        bank.effects.lost = uint8_t(r.u8());
     }
     return r.ok;
 }
@@ -2601,6 +2659,9 @@ BankFile bank_of(const Project& project, unsigned track, unsigned bank, const ch
             if (mapped[s] < 0) { l = PadLayer {}; continue; }
             l.sample = uint16_t(mapped[s]);
         }
+    KitPads own;
+    for (unsigned k = 0; k < bank_pads; ++k) own[(bank % sampler_banks) * bank_pads + k] = out.pads[k].used();
+    out.effects = kit_effects(project, track, own);
     return out;
 }
 
