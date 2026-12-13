@@ -7904,6 +7904,648 @@ void note_fx_never_hangs() {
     CHECK(!chain->waiting() && ons > 20000 && slides > 500);
 }
 
+// MIDI FX inside EngineHost: a track's notes, from a clip, the arp, Note Repeat or the hand, go through its chain
+// once each block is sequenced, and only what comes out reaches the engine and MIDI out.
+void note_fx_host() {
+    using T = Command::Type;
+    using Out = MidiOutEvent::Kind;
+    struct Heard { uint8_t status = 0, a = 0, b = 0; uint64_t frame = 0; };
+    struct Recorder final : PluginRunner { // what a plug-in hears, each message at its frame
+        std::vector<Heard> heard;
+        uint64_t frame = 0;
+        void midi(uint8_t status, uint8_t a, uint8_t b) override { heard.push_back({status, a, b, frame}); }
+        void silence() override {}
+        void render(float*, float*, unsigned frames) override { frame += frames; }
+    };
+    auto fx = [](NoteFxKind kind, std::initializer_list<int> values = {}) {
+        NoteFxSlot slot = new_note_fx(kind);
+        unsigned n = 0;
+        for (int v : values) slot.params[n++] = int16_t(v);
+        return slot;
+    };
+    const auto major = fx(NoteFxKind::Scale, {0, 1, 1, 0}); // Nearest, C, the first scale: C major
+    CHECK(note_fx_value(NoteFxKind::Scale, 2, 1) == "Major" && scales()[0].mask == 0xab5);
+    struct Rig {
+        std::unique_ptr<Project> project = std::make_unique<Project>();
+        std::unique_ptr<PatternBank> bank = std::make_unique<PatternBank>();
+        std::unique_ptr<Recorder> plugin = std::make_unique<Recorder>();
+        std::unique_ptr<EngineHost> host = std::make_unique<EngineHost>();
+        std::vector<MidiOutEvent> midi; // notes only
+        explicit Rig(EngineKind kind = EngineKind::Plugin) {
+            project->tempo = 1200;
+            if (kind == EngineKind::Midi) {
+                load_sound(project->tracks[0], EngineKind::Midi, 0);
+                project->tracks[0].params[midi_track::Port] = midi_track::UsbC; project->tracks[0].params[midi_track::Channel] = 1;
+            } else synth(project->tracks[0], 0);
+        }
+        Track& track() { return project->tracks[0]; }
+        Pattern& clip(unsigned n = 0) { return bank->at[0][n]; }
+        void load() {
+            host->load(*project, *bank);
+            CHECK(host->offer_plugin(0, plugin.get()));
+        }
+        void send(const Command& c) { CHECK(host->send(c)); }
+        void timed(Command c, uint64_t frame) { c.timed = true; c.at = uint32_t(frame); send(c); }
+        void fx(unsigned slot, unsigned part, int value) { send({T::NoteFx, 0, uint8_t(part), uint16_t(slot), int16_t(value)}); }
+        void on(int key, int velocity = 100, bool midi_in = false) { send({T::NoteOn, 0, uint8_t(midi_in), uint16_t(key), int16_t(velocity)}); }
+        void off(int key) { send({T::NoteOff, 0, 0, uint16_t(key)}); }
+        void render(unsigned frames, unsigned block = 128) {
+            std::vector<int32_t> out(256);
+            for (unsigned n; frames; frames -= n) {
+                n = std::min(frames, block);
+                host->render(out.data(), n, 1);
+                MidiOutEvent e;
+                while (host->take_midi(e)) if (e.kind == Out::NoteOn || e.kind == Out::NoteOff) midi.push_back(e);
+            }
+        }
+        static bool is_on(const Heard& m) { return (m.status & 0xf0) == 0x90 && m.b; }
+        static bool is_off(const Heard& m) { return (m.status & 0xf0) == 0x80 || ((m.status & 0xf0) == 0x90 && !m.b); }
+        std::vector<Heard> ons() const { std::vector<Heard> v; for (const auto& m : plugin->heard) if (is_on(m)) v.push_back(m); return v; }
+        std::vector<Heard> offs() const { std::vector<Heard> v; for (const auto& m : plugin->heard) if (is_off(m)) v.push_back(m); return v; }
+        unsigned sounding() const { // keys whose last note has no off
+            std::array<bool, 128> keys {};
+            for (const auto& m : plugin->heard) { if (is_on(m)) keys[m.a] = true; if (is_off(m)) keys[m.a] = false; }
+            return unsigned(std::count(keys.begin(), keys.end(), true));
+        }
+        unsigned midi_sounding() const {
+            std::array<int, 128> keys {};
+            auto sorted = midi; // as the MIDI thread sends them: by frame
+            std::stable_sort(sorted.begin(), sorted.end(), [](const auto& a, const auto& b) { return a.frame < b.frame; });
+            for (const auto& e : sorted) keys[e.a] += e.kind == Out::NoteOn ? 1 : -1;
+            unsigned n = 0;
+            for (int k : keys) { CHECK(k >= 0); n += unsigned(k); }
+            return n;
+        }
+        unsigned midi_count(Out kind, int key = -1) const {
+            return unsigned(std::count_if(midi.begin(), midi.end(), [&](const auto& e) { return e.kind == kind && (key < 0 || e.a == key); }));
+        }
+        void clear() { plugin->heard.clear(); midi.clear(); }
+    };
+    auto chord = [](Pattern& p, unsigned step, std::initializer_list<int> keys, uint8_t length = 1) {
+        Step s;
+        unsigned n = 0;
+        for (int k : keys) s.notes[n++] = {uint8_t(k), 100};
+        s.length = length;
+        p.set_step(step, s);
+    };
+
+    {   // Bypassed is the same as no chain, sample for sample and event for event: slides, ties, ratchets, feel, the
+        // arp and Note Repeat, on synths, a kit and a MIDI track.
+        auto play = [&](bool bypassed) {
+            auto p = std::make_unique<Project>();
+            auto b = std::make_unique<PatternBank>();
+            for (unsigned t = 0; t < 4; ++t) synth(p->tracks[t], t);
+            tone_kit(*p, 4);
+            load_sound(p->tracks[5], EngineKind::Midi, 0);
+            p->tracks[5].params[midi_track::Port] = midi_track::UsbC; p->tracks[5].params[midi_track::Channel] = 2;
+            p->tempo = 1330; p->swing = 60;
+            std::mt19937 random(7);
+            for (unsigned t = 0; t < 6; ++t) {
+                if (bypassed) { p->tracks[t].note_fx.slots[0] = fx(NoteFxKind::Echo); p->tracks[t].note_fx.slots[0].bypass = true; }
+                auto& q = b->at[t][0];
+                for (unsigned s = 0; s < 16; s += 1 + random() % 2)
+                    put(q, s, uint8_t((t == 4 ? sampler_first_note : 55) + random() % 4), uint8_t(50 + random() % 70), uint8_t(1 + random() % 3),
+                        std::array<uint8_t, 4> {0, step_slide, step_tie, step_accent}[random() % 4]);
+                for (auto& e : q.events) if (random() % 3 == 0) { e.ratchet = uint8_t(2 + random() % 4); e.ramp = -40; }
+                q.feel.humanize = 50; q.feel.swing = 62;
+            }
+            auto host = std::make_unique<EngineHost>();
+            host->load(*p, *b);
+            SampleData tone = tone_sample();
+            CHECK(host->offer_sample(0, &tone));
+            auto tones = std::make_unique<Tones>();
+            tones->offer(*host, *p);
+            host->send({T::MidiTrack, 1, 0, 4, 1});
+            host->send({T::Arp, 2, 0, 0, 1});
+            host->send({T::Repeat, 3, 0, 0, 1});
+            for (uint16_t key : {60, 64}) { host->send({T::ArpKey, 2, 0, key, 100}); host->send({T::RepeatKey, 3, 0, key, 90}); }
+            host->send({T::Play});
+            std::vector<int32_t> out(256), all;
+            for (unsigned n = 0; n < 900; ++n) {
+                if (n % 11 == 4) host->send({T::NoteOn, 1, 0, uint16_t(70 + n % 3), 90});
+                if (n % 11 == 9) for (uint16_t k = 70; k < 73; ++k) host->send({T::NoteOff, 1, 0, k});
+                host->render(out.data(), 128, 1);
+                all.insert(all.end(), out.begin(), out.end());
+                MidiOutEvent e;
+                while (host->take_midi(e)) for (uint64_t v : {uint64_t(e.kind), uint64_t(e.channel), uint64_t(e.a), uint64_t(e.b), e.frame, uint64_t(e.live)}) all.push_back(int32_t(v));
+            }
+            return all;
+        };
+        CHECK(play(false) == play(true));
+    }
+    {   // a chord through STRUM: the same keys and spacing from a clip and from the hand, MIDI out with it
+        std::array<std::vector<Heard>, 2> played;
+        const uint64_t apart = 882; // 20 ms
+        const uint8_t keys[] {67, 64, 60};
+        for (bool hand : {false, true}) {
+            Rig r;
+            r.track().note_fx.slots[0] = fx(NoteFxKind::Strum, {20, 1, 0}); // Down: the whole chord on one frame
+            if (!hand) chord(r.clip(), 0, {60, 64, 67});
+            r.load();
+            CHECK(r.host->note_fx_on(0) && !r.host->note_fx_on(1));
+            r.send({T::MidiTrack, 0, 0, 3, 1}); // Pad MIDI Out: Always
+            if (hand) for (int k : {60, 64, 67}) r.on(k); // sent before the first block
+            else r.send({T::Play});
+            r.render(3000);
+            played[hand] = r.ons();
+            CHECK(played[hand].size() == 3);
+            for (unsigned n = 0; n < 3; ++n) {
+                CHECK(played[hand][n].a == keys[n] && played[hand][n].frame == n * apart);
+                CHECK(r.midi.size() >= 3 && r.midi[n].kind == Out::NoteOn && r.midi[n].a == played[hand][n].a && r.midi[n].channel == 3);
+            }
+            CHECK(r.midi[2].frame - r.midi[1].frame == apart);
+            if (hand) { for (int k : {60, 64, 67}) r.off(k); r.render(4000); }
+            else r.render(6000);
+            CHECK(r.ons().size() == 3 && r.offs().size() == 3 && !r.sounding() && r.midi.size() == 6 && !r.midi_sounding());
+        }
+    }
+    {   // send_at(): the notes of one press come to one frame, though the clock moves between them
+        Rig r(EngineKind::Midi);
+        r.load();
+        r.render(512);
+        const auto stamp = uint64_t(r.host->audio_clock().rendered_at(512 + 240));
+        CHECK(r.host->send_at({T::NoteOn, 0, 0, 60, 100}, stamp));
+        r.render(128); // faster than the clock: its schedule moves
+        CHECK(r.host->send_at({T::NoteOn, 0, 0, 64, 100}, stamp));
+        r.render(1280);
+        CHECK(r.midi.size() == 2 && r.midi[0].frame == r.midi[1].frame);
+    }
+    {   // the same times whatever the blocks: a clip's notes, by hand at frames 0 and 127, repeats, offs
+        std::vector<std::vector<Heard>> runs;
+        for (unsigned block : {1u, 37u, 128u}) {
+            Rig r;
+            r.track().note_fx.slots[0] = fx(NoteFxKind::Strum, {7, 0, 20});
+            r.track().note_fx.slots[1] = fx(NoteFxKind::Echo, {3, 2, 10, 12, 40});
+            chord(r.clip(), 0, {48, 52, 55}); put(r.clip(), 3, 50, 90, 2, step_slide); put(r.clip(), 5, 53, 90);
+            r.clip().events.back().ratchet = 3;
+            r.load();
+            r.send({T::Play});
+            r.timed({T::NoteOn, 0, 0, 72, 80}, 0);
+            r.timed({T::NoteOn, 0, 0, 74, 80}, 127);
+            r.timed({T::NoteOff, 0, 0, 72}, 255);
+            r.timed({T::NoteOff, 0, 0, 74}, 2560);
+            r.render(60000, block);
+            CHECK(!r.sounding());
+            auto& heard = r.plugin->heard;
+            std::stable_sort(heard.begin(), heard.end(), [](const Heard& a, const Heard& b) { return a.frame < b.frame; });
+            runs.push_back(heard);
+        }
+        CHECK(runs[0].size() > 30);
+        for (const auto& run : runs) {
+            CHECK(run.size() == runs[0].size());
+            for (size_t n = 0; n < run.size(); ++n) CHECK(run[n].status == runs[0][n].status && run[n].a == runs[0][n].a && run[n].b == runs[0][n].b && run[n].frame == runs[0][n].frame);
+        }
+        // The one by hand at frame 127 is the fifth of the chord on frame 0: four times 7 ms on.
+        CHECK(std::count_if(runs[0].begin(), runs[0].end(), [](const Heard& m) { return Rig::is_on(m) && m.a == 74 && m.frame == 4 * 309; }) == 1);
+    }
+    {   // a print of the track is the track live, sample for sample: its repeats are in it
+        auto p = std::make_unique<Project>();
+        auto b = std::make_unique<PatternBank>();
+        tone_kit(*p, 0);
+        p->tracks[0].engine = EngineKind::Keygroup;
+        p->tempo = 1200; p->swing = 50;
+        p->tracks[0].note_fx.slots[0] = major;
+        p->tracks[0].note_fx.slots[1] = fx(NoteFxKind::Echo, {3, 2, 40, 0, 50});
+        put(b->at[0][0], 0, 61, 100); put(b->at[0][0], 4, 66, 90, 2);
+        const uint32_t ticks = played_pattern(b->at[0][0], speed_normal).length;
+        SampleData tone = tone_sample();
+        auto made = [&](bool chain) {
+            auto q = std::make_unique<Project>(*p);
+            auto c = std::make_unique<PatternBank>(*b);
+            if (!chain) q->tracks[0].note_fx = {};
+            print_project(*q, *c, 0, 0);
+            auto host = std::make_unique<EngineHost>(EngineHost::Lean {2});
+            host->load(*q, *c);
+            CHECK(host->offer_sample(0, &tone));
+            return render_print(*host, 0, ticks, PrintTap::PostFx, PrintTail::Loop);
+        };
+        const auto print = made(true), dry = made(false);
+        CHECK(print.error.empty() && print.left.size() >= print.pass);
+        auto live = std::make_unique<EngineHost>();
+        live->load(*p, *b);
+        CHECK(live->offer_sample(0, &tone));
+        live->set_print_tap(0, true);
+        live->send({T::Play});
+        std::vector<int32_t> out(256);
+        uint64_t same = 0, other = 0;
+        for (uint64_t at = 0; at + 128 <= print.pass; at += 128) {
+            live->render(out.data(), 128, 1);
+            for (unsigned f = 0; f < 128; ++f) { same += live->print_left()[f] == print.left[at + f]; other += dry.left[at + f] != print.left[at + f]; }
+        }
+        CHECK(same == print.pass / 128 * 128 && other > 1000);
+    }
+    {   // a keygroup step's own sound and its accent come through SCALE
+        SampleData low = tone_sample(220), high = tone_sample(900);
+        auto play = [&](bool chain, uint16_t sample, uint8_t flags) {
+            auto p = std::make_unique<Project>();
+            auto b = std::make_unique<PatternBank>();
+            tone_kit(*p, 0);
+            p->tracks[0].engine = EngineKind::Keygroup;
+            p->samples.edit(1) = p->samples[0];
+            if (chain) p->tracks[0].note_fx.slots[0] = major;
+            put(b->at[0][0], 0, 60, 60, 4, flags);
+            b->at[0][0].events[0].sample = sample;
+            auto host = std::make_unique<EngineHost>();
+            host->load(*p, *b);
+            CHECK(host->offer_sample(0, &low) && host->offer_sample(1, &high));
+            host->send({T::Play});
+            std::vector<int32_t> out(256), all;
+            for (unsigned n = 0; n < 60; ++n) { host->render(out.data(), 128, 1); all.insert(all.end(), out.begin(), out.end()); }
+            return all;
+        };
+        for (uint16_t sample : {0, 2}) for (uint8_t flags : {uint8_t(0), uint8_t(step_accent)}) CHECK(play(false, sample, flags) == play(true, sample, flags));
+        CHECK(play(true, 0, 0) != play(true, 2, 0) && play(true, 0, 0) != play(true, 0, step_accent));
+    }
+    // A pad held while its chain changes: one off, at once, and its release later does nothing. A note begun before
+    // the chain was there too.
+    for (int change = 0; change < 5; ++change) {
+        Rig r;
+        if (change < 4) r.track().note_fx.slots[0] = major;
+        if (change == 3) r.track().note_fx.slots[1] = fx(NoteFxKind::Random, {0, 100, 0, 1});
+        r.load();
+        r.send({T::MidiTrack, 0, 0, 3, 1});
+        r.on(61);
+        r.render(1280);
+        const uint8_t key = change < 4 ? 60 : 61;
+        CHECK(r.ons().size() == 1 && r.ons()[0].a == key && r.offs().empty());
+        switch (change) {
+        case 0: r.fx(0, note_fx_kind, int(NoteFxKind::None)); break;
+        case 1: r.fx(0, note_fx_bypass, 1); break;
+        case 2: r.fx(0, note_fx_kind, int(NoteFxKind::Random)); break; // another effect, the chain still on
+        case 3: r.fx(0, note_fx_bypass, 1); break;
+        case 4: r.fx(0, note_fx_kind, int(NoteFxKind::Random)); break; // the first effect
+        }
+        r.render(128);
+        CHECK(r.offs().size() == 1 && r.offs()[0].a == key && r.offs()[0].frame == 1280 && r.midi_count(Out::NoteOff) == 1 && !r.midi_sounding());
+        CHECK(r.host->note_fx_on(0) == (change >= 2));
+        r.render(1280);
+        r.off(61);
+        r.render(1280);
+        CHECK(r.offs().size() == 1 && r.midi_count(Out::NoteOff) == 1);
+        r.on(64); r.render(1280); r.off(64); r.render(1280); // and the next note is played as ever
+        CHECK(r.ons().size() == 2 && r.offs().size() == 2 && r.offs()[1].frame - r.ons()[1].frame == 1280);
+    }
+    {   // a parameter is heard from the next note, sent inside a block too; a note that sounds keeps its off
+        Rig r;
+        r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {0, 1, 1, 0});
+        r.load();
+        r.send({T::MidiTrack, 0, 0, 3, 1});
+        r.on(60); r.render(640);
+        r.fx(0, 3, 12);
+        r.timed({T::NoteOn, 0, 0, 64, 100}, 700); r.fx(0, 3, 24); r.timed({T::NoteOn, 0, 0, 65, 100}, 767); // one block, its last frame: the last value
+        r.render(640); r.off(60); r.off(64); r.off(65); r.render(640);
+        const auto ons = r.ons();
+        CHECK(ons.size() == 3 && ons[0].a == 60 && ons[1].a == 88 && ons[2].a == 89 && ons[1].frame == 700 && ons[2].frame == 767);
+        CHECK(r.offs().size() == 3 && !r.sounding());
+        CHECK(r.midi.size() == 6 && r.midi_count(Out::NoteOn, 88) == 1 && r.midi_count(Out::NoteOff, 88) == 1 && !r.midi_count(Out::NoteOn, 64));
+        // SCALE on Project follows the project's key as it changes
+        r.fx(0, 1, 0); r.fx(0, 2, 0); r.fx(0, 3, 0);
+        r.send({T::NoteKey, 0, 0, 2, 0}); // D major
+        r.on(60); r.render(128); r.off(60); r.render(128);
+        CHECK(r.ons().back().a == 59); // Nearest, a tie goes down
+        Command drums {T::NoteKey, 0, 0, 2, 0};
+        drums.position = 1; // track 1 on the Drums layout: SCALE leaves it
+        r.send(drums);
+        r.on(60); r.render(128); r.off(60); r.render(128);
+        CHECK(r.ons().back().a == 60 && !r.sounding());
+    }
+    // A tied line that crosses the chain's coming or going goes on from its next note, and ends.
+    for (bool start_on : {true, false}) for (uint8_t flag : {step_tie, step_slide}) {
+        Rig r;
+        r.track().note_fx.slots[0] = major;
+        r.track().note_fx.slots[0].bypass = !start_on;
+        for (unsigned s = 0; s < 6; ++s) put(r.clip(), s, 60, 100, 1, flag);
+        put(r.clip(), 6, 60, 100);
+        r.load();
+        r.send({T::MidiTrack, 0, 0, 3, 1});
+        r.send({T::Play});
+        r.render(9 * 1280); // inside the third note
+        CHECK(r.ons().size() == 1 && r.offs().empty() && r.midi.size() == 1);
+        r.fx(0, note_fx_bypass, start_on);
+        r.render(1280);
+        CHECK(r.offs().size() == 1 && r.midi.size() == 2 && !r.sounding());
+        r.render(20 * 1280);
+        const auto ons = r.ons();
+        CHECK(ons.size() == 2 && ons[1].frame >= 16537 && ons[1].frame <= 16539); // step 4: the line again, one note
+        CHECK(r.offs().size() == 2 && !r.sounding() && r.midi.size() == 4 && !r.midi_sounding());
+    }
+    {   // a slide through the chain: one note to the next, MIDI out overlapping; a tie sends nothing
+        Rig r(EngineKind::Midi);
+        r.track().note_fx.slots[0] = major;
+        put(r.clip(), 0, 60, 100, 1, step_tie); put(r.clip(), 1, 61, 100, 1, step_slide); put(r.clip(), 2, 64, 100);
+        r.load();
+        r.send({T::Play});
+        r.render(40000);
+        CHECK(r.midi.size() == 4 && r.midi[0].a == 60 && r.midi[1].kind == Out::NoteOn && r.midi[1].a == 64); // 61 is 60 here: a tie
+        CHECK(r.midi[2].kind == Out::NoteOff && r.midi[2].a == 60 && r.midi[2].frame == r.midi[1].frame && !r.midi_sounding());
+    }
+    {   // a line that starts again after SCALE dropped a note of it keeps what its on was: MIDI alone on a frozen track
+        auto line = std::make_unique<NoteChain>();
+        auto list = std::make_unique<NoteList>();
+        NoteFxChain drop;
+        drop.slots[0] = fx(NoteFxKind::Scale, {3, 1, 1, 0}); // Drop
+        line->set(drop);
+        const NoteContext context {100, 44100, 0, 0, false, 0};
+        NoteEvent e;
+        e.id = line->next_id(); e.key = 60; e.midi = false;
+        CHECK(list->push(e));
+        for (int key : {61, 62}) {
+            NoteEvent slide = e;
+            slide.kind = NoteEvent::Kind::Slide; slide.from = e.key; slide.key = int16_t(key); slide.at = key;
+            CHECK(list->push(slide));
+            e.key = int16_t(key);
+        }
+        line->run(*list, 128, context);
+        CHECK(list->size() == 3 && list->begin()[2].kind == NoteEvent::Kind::On && list->begin()[2].key == 62 && !list->begin()[2].midi);
+    }
+    // Stop, All Notes Off, another engine and a project load leave nothing sounding and nothing to come, from a clip,
+    // the hand and the arp, and the pads let go after it do nothing.
+    for (int end = 0; end < 5; ++end) {
+        Rig r;
+        r.track().note_fx.slots[0] = fx(NoteFxKind::Strum, {100, 0, 0});
+        r.track().note_fx.slots[1] = fx(NoteFxKind::Echo, {9, 8, 0, 0, 100});
+        chord(r.clip(), 0, {48, 52, 55}, 16); put(r.clip(), 1, 57, 100, 1, step_tie);
+        r.load();
+        r.send({T::MidiTrack, 0, 0, 3, 1});
+        r.send({T::Play});
+        r.on(72); r.on(76);
+        r.render(70 * 128);
+        CHECK(r.sounding() >= 4 && r.midi_sounding() >= 4);
+        const uint64_t at = 70 * 128;
+        switch (end) {
+        case 0: r.send({T::Stop}); break;
+        case 1: r.send({T::AllNotesOff, 0}); break;
+        case 2: r.send({T::AllNotesOff, 255}); break;
+        case 3: r.send({T::Engine, 0, 0, uint16_t(EngineKind::Plugin)}); break;
+        case 4: { Command c {T::Reload}; c.pack = new ProjectPack(*r.project, *r.bank); r.send(c); } break;
+        }
+        r.render(128);
+        CHECK(!r.sounding() && !r.midi_sounding());
+        if (end != 4) r.send({T::Stop}); // so that the clip starts nothing more
+        for (const auto& m : r.ons()) CHECK(m.frame < at);
+        const size_t heard = r.plugin->heard.size(), sent = r.midi.size();
+        r.off(72); r.off(76);
+        r.render(200000);
+        CHECK(r.plugin->heard.size() == heard && r.midi.size() == sent);
+        const ProjectPack* done = nullptr;
+        while (r.host->take_done_pack(done)) delete done;
+    }
+    {   // a launch and a clip's loop leave ECHO's repeats to ring; on a MIDI track the old clip's notes end there
+        for (auto kind : {EngineKind::Plugin, EngineKind::Midi}) for (bool launch : {true, false}) {
+            Rig r(kind);
+            r.track().note_fx.slots[0] = fx(NoteFxKind::Echo, {9, 4, 0, 12, 50}); // a quarter apart, up an octave each
+            put(r.clip(), 14, 48, 100, 8);
+            r.load();
+            r.send({T::MidiTrack, 0, 0, 3, 1});
+            r.send({T::Play});
+            r.render(80000);
+            if (launch) r.send({T::Pattern, 0, 0, 0, 1}); // an empty one, on the bar
+            r.render(100000);
+            for (int key : {60, 72, 84, 96}) CHECK(r.midi_count(Out::NoteOn, key) == 1 && r.midi_count(Out::NoteOff, key) == 1);
+            for (const auto& e : r.midi) if (e.kind == Out::NoteOff && e.a == 48 && kind == EngineKind::Midi && launch) CHECK(e.frame == 88200);
+            CHECK(r.midi_count(Out::NoteOn, 48) == (launch ? 1u : 2u));
+        }
+    }
+    {   // and a key held over a launch on a MIDI track is the hand's: it ends when it is let go
+        Rig r(EngineKind::Midi);
+        r.track().note_fx.slots[0] = major;
+        put(r.clip(), 0, 49, 100, 64);
+        r.load();
+        r.send({T::Play});
+        r.on(73); r.render(12800);
+        r.send({T::Pattern, 0, 0, 0, 1});
+        r.render(80000);
+        CHECK(r.midi_count(Out::NoteOff, 48) == 1 && !r.midi_count(Out::NoteOff, 72));
+        r.off(73); r.render(128);
+        CHECK(r.midi_count(Out::NoteOff, 72) == 1 && !r.midi_sounding());
+    }
+    {   // Mute Notes: a muted track starts nothing, its repeats neither, and what sounds gets its off
+        for (auto kind : {EngineKind::Plugin, EngineKind::Midi}) {
+            Rig r(kind);
+            r.track().note_fx.slots[0] = fx(NoteFxKind::Echo, {6, 8, 0, 1, 50});
+            r.load();
+            r.send({T::MidiTrack, 0, 0, 3, 1});
+            r.send({T::MuteMode, 0, 0, 0, 1});
+            r.on(60);
+            r.render(12800);
+            const unsigned ons = r.midi_count(Out::NoteOn);
+            CHECK(ons == 2); // the pad's and its first repeat
+            r.send({T::Mute, 0, 0, 0, 1});
+            r.on(70);
+            r.render(60000);
+            CHECK(r.midi_count(Out::NoteOn) == ons && r.midi_count(Out::NoteOff, 61) == 1 && r.midi_sounding() == 1);
+            r.off(60); r.off(70);
+            r.render(60000);
+            CHECK(!r.midi_sounding() && !r.sounding() && r.midi_count(Out::NoteOn) == ons);
+            if (kind == EngineKind::Plugin) CHECK(r.ons().size() == ons);
+        }
+    }
+    for (bool before : {false, true}) { // a tied line: Mute Notes lets it ring on; one begun on a muted MIDI track goes out from its next note after
+        Rig r(EngineKind::Midi);
+        r.track().note_fx.slots[0] = major;
+        for (unsigned s = 0; s < 4; ++s) put(r.clip(), s, 60, 100, 1, s < 3 ? step_tie : 0);
+        r.load();
+        r.send({T::MuteMode, 0, 0, 0, int16_t(!before)});
+        if (before) { r.send({T::Mute, 0, 0, 0, 1}); r.render(128); }
+        r.send({T::Play});
+        r.render(2560);
+        CHECK(r.midi_count(Out::NoteOn) == (before ? 0u : 1u));
+        r.send({T::Mute, 0, 0, 0, int16_t(!before)});
+        r.render(7680); // over its second note
+        CHECK(r.midi_count(Out::NoteOn) == 1 && !r.midi_count(Out::NoteOff));
+        r.render(30000);
+        CHECK(r.midi_count(Out::NoteOn) == 1 && r.midi_count(Out::NoteOff) == 1 && !r.midi_sounding());
+    }
+    {   // the arp and Note Repeat: what Seq Record writes is what they played, before the chain
+        for (bool repeat : {false, true}) {
+            Rig r;
+            r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {0, 1, 1, 12});
+            r.load();
+            r.send({T::SongRecord, 0, 0, 0, 1});
+            r.send({repeat ? T::Repeat : T::Arp, 0, 0, 0, 1});
+            r.send({repeat ? T::RepeatKey : T::ArpKey, 0, 0, 61, 100});
+            r.send({T::Play});
+            r.render(30000);
+            EngineHost::ArpWritten w;
+            unsigned written = 0;
+            while (r.host->take_arp_written(w)) { CHECK(w.key == 61); ++written; }
+            CHECK(written >= 5 && r.ons().size() == written);
+            for (const auto& m : r.ons()) CHECK(m.a == 72);
+            r.send({repeat ? T::RepeatKey : T::ArpKey, 0, 0, 61, 0});
+            r.render(30000);
+            CHECK(!r.sounding() && r.offs().size() == r.ons().size());
+        }
+    }
+    {   // a note from MIDI in sounds and does not go out again, its repeats neither
+        Rig r;
+        r.track().note_fx.slots[0] = fx(NoteFxKind::Echo, {6, 3, 0, 0, 50});
+        load_sound(r.project->tracks[1], EngineKind::Midi, 0);
+        r.project->tracks[1].params[midi_track::Port] = midi_track::UsbC;
+        r.load();
+        r.send({T::MidiTrack, 0, 0, 3, 1});
+        r.on(60, 100, true); r.render(1280); r.off(60); r.render(80000);
+        CHECK(r.ons().size() == 4 && r.offs().size() == 4 && r.midi.empty());
+        r.on(62); r.render(1280); r.off(62); r.render(80000); // a pad's does
+        CHECK(r.midi_count(Out::NoteOn, 62) == 4 && r.midi_count(Out::NoteOff, 62) == 4 && !r.midi_sounding());
+        for (const auto& e : r.midi) CHECK(e.live);
+        for (uint16_t key = 40; key < 60; ++key) r.send({T::NoteOn, 1, 0, key, 100}); // another track's, and then
+        for (int key = 0; key < 128; ++key) r.on(key); // more notes than MIDI out keeps offs for, all let go
+        r.on(5); r.render(1280);
+        for (uint16_t key = 40; key < 60; ++key) r.send({T::NoteOff, 1, 0, key});
+        for (int key = 0; key < 128; ++key) r.off(key);
+        r.render(200000);
+        CHECK(!r.midi_sounding() && !r.sounding());
+    }
+    {   // pressure follows its note to the key it plays, the arp's too
+        Rig r(EngineKind::Midi);
+        r.track().params[midi_track::PressureOut] = midi_track::PressurePoly;
+        r.track().note_fx.slots[0] = major;
+        r.load();
+        r.on(61); r.send({T::Pressure, 0, 0, 61, 50});
+        std::vector<int32_t> out(256);
+        r.host->render(out.data(), 128, 1);
+        MidiOutEvent e;
+        std::vector<MidiOutEvent> all;
+        while (r.host->take_midi(e)) all.push_back(e);
+        CHECK(all.size() == 2 && all[0].kind == Out::NoteOn && all[1].kind == Out::PolyPressure && all[1].a == 60 && all[1].b == 50);
+    }
+    {   // frozen: the clip's notes go out by MIDI alone; a pad sounds through the chain; deep-frozen, it plays nothing
+        for (bool deep : {false, true}) {
+            Rig r;
+            r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {3, 1, 1, 0}); // Drop: a line of C, C# and D starts again on D
+            r.track().note_fx.slots[1] = fx(NoteFxKind::Echo, {13, 1, 0, 0, 50}); // once, a bar on: two seconds
+            put(r.clip(), 2, 60, 100, 1, step_tie); put(r.clip(), 3, 61, 100, 1, step_tie); put(r.clip(), 4, 62, 100);
+            r.load();
+            r.send({T::MidiTrack, 0, 0, 3, 1});
+            auto* pack = new FreezePack;
+            pack->deep = deep;
+            auto clip = std::make_unique<PrintClip>();
+            clip->hold_whole(std::vector<float>(2 * 88200, 0.0f), 44100, 88200, PrintTail::Loop);
+            pack->owned.push_back(std::move(clip));
+            pack->clips[0] = pack->owned.back().get();
+            Command c {T::Freeze, 0};
+            c.freeze = pack;
+            r.send(c);
+            r.send({T::Play});
+            r.render(88064);
+            CHECK(r.host->printing_tracks() == 1 && r.ons().empty() && r.offs().empty());
+            CHECK(r.midi_count(Out::NoteOn, 60) >= 1 && r.midi_count(Out::NoteOn, 62) >= 1 && !r.midi_count(Out::NoteOn, 61));
+            r.on(76); r.render(1280); r.off(76); r.render(60000);
+            CHECK(r.host->sleeping_tracks() == 1);
+            r.render(28000); // its repeat wakes the engine again
+            CHECK(r.host->sleeping_tracks() == (deep ? 1u : 0u));
+            r.render(60000);
+            unsigned pads = 0;
+            for (const auto& m : r.ons()) { CHECK(m.a == 76); ++pads; }
+            CHECK(pads == (deep ? 0u : 2u) && !r.sounding());
+        }
+    }
+    {   // unfrozen inside a tied line: the line sounds from its next note on
+        Rig r;
+        r.track().note_fx.slots[0] = major;
+        for (unsigned s = 0; s < 4; ++s) put(r.clip(), s, 60, 100, 1, s < 3 ? step_tie : 0);
+        r.load();
+        Command c {T::Freeze, 0};
+        c.freeze = new FreezePack;
+        c.freeze->deep = true; // its engine hears no note
+        r.send(c);
+        r.send({T::Play});
+        r.render(7680);
+        CHECK(r.ons().empty());
+        r.send({T::Freeze, 0}); // at once
+        r.render(40000);
+        CHECK(r.ons().size() == 1 && r.ons()[0].frame >= 11024 && r.ons()[0].frame <= 11026 && r.offs().size() == 1);
+    }
+    {   // the auto sampler and its check play the key they are asked for
+        for (bool notes : {false, true}) {
+            Rig r;
+            r.track().note_fx.slots[0] = major;
+            r.track().note_fx.slots[1] = fx(NoteFxKind::Echo, {3, 8, 0, 0, 50});
+            r.load();
+            if (notes) CHECK(render_notes(*r.host, 0, {{0, true, 61, 100}, {5000, false, 61, 0}}, 30000, PrintTap::PreFx).size() == 30000);
+            else CHECK(render_note(*r.host, 0, 61, 100, 5000, PrintTap::PreFx, 1).error.empty());
+            CHECK(r.ons().size() == 1 && r.ons()[0].a == 61 && r.offs().size() == 1 && r.offs()[0].frame == 5000);
+        }
+    }
+    {   // a parameter and the wheel at a note's frame reach the engine before it; the old way has no MIDI FX
+        Rig r;
+        r.track().note_fx.slots[0] = major;
+        r.load();
+        r.render(128);
+        r.timed({T::NoteOff, 0, 0, 1}, 170); // what is sent after it waits for its frame
+        r.send({T::Wheel, 0, 0, 0, 500});
+        r.timed({T::NoteOn, 0, 0, 61, 100}, 170);
+        r.render(128);
+        size_t wheel = 0, note = 0;
+        for (size_t n = 0; n < r.plugin->heard.size(); ++n) {
+            if (r.plugin->heard[n].status == 0xb0 && r.plugin->heard[n].a == 1) wheel = n + 1;
+            if (Rig::is_on(r.plugin->heard[n])) { note = n + 1; CHECK(r.plugin->heard[n].frame == 170); }
+        }
+        CHECK(wheel && note == wheel + 1);
+        r.host->set_one_dispatch(false);
+        CHECK(!r.host->note_fx_on(0));
+        r.render(128);
+        CHECK(r.offs().size() == 1);
+        r.on(66); r.render(128); r.off(66); r.render(128);
+        CHECK(r.ons().back().a == 66 && !r.sounding());
+        r.host->set_one_dispatch(true);
+        r.on(66); r.render(128); r.off(66); r.render(128);
+        CHECK(r.ons().back().a == 65 && !r.sounding());
+    }
+    {   // more notes in a block than the list or the track's calls have room for: some are not played, none hangs
+        Rig r;
+        r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {0, 1, int(chromatic_scale) + 1, 0});
+        r.load();
+        r.render(128);
+        auto play = [&](unsigned count, unsigned first) { // keys pressed again and again inside one block
+            for (unsigned n = 0; n < count; ++n) r.timed({T::NoteOn, 0, 0, uint16_t(n * 37 % 128), 100}, first + n * 128 / count);
+            r.send({T::Wheel, 0, 0, 0, 500}); // a call the pass keeps, on the last one's frame
+            r.render(128);
+            for (int key = 0; key < 128; ++key) r.off(key);
+        };
+        play(500, 128); // more calls than the track's job keeps (384): all made at the block's start, in their order
+        CHECK(r.host->calls_lost() == 1 && r.ons().size() == 500 && r.offs().size() == 372);
+        const auto& heard = r.plugin->heard;
+        CHECK(std::count_if(heard.begin(), heard.end(), [](const Heard& m) { return m.status == 0xb0 && m.a == 1; }) == 1 && Rig::is_on(heard.back()));
+        r.render(128);
+        CHECK(!r.sounding() && r.offs().size() == 500);
+        play(1400, 384); // more than the list holds: the offs stay
+        r.render(256);
+        CHECK(!r.sounding());
+    }
+    {   // a follow action's STOP, a song's end: the clip's notes end
+        Rig r;
+        r.track().note_fx.slots[0] = major;
+        put(r.clip(), 0, 61, 100, 64);
+        r.load();
+        r.send({T::Play});
+        r.render(1280);
+        r.send({T::Pattern, 0, 0, 0, -1}); // off, on the bar
+        r.render(100000);
+        CHECK(r.ons().size() == 1 && r.offs().size() == 1 && r.offs()[0].a == 60 && r.offs()[0].frame == 88200);
+        Rig s;
+        s.track().note_fx.slots[0] = major;
+        put(s.clip(), 0, 61, 100, 64);
+        s.project->song.clips[0] = {};
+        s.project->song.clips[0].track = 0; s.project->song.clips[0].bars = 1;
+        s.project->song.count = 1;
+        s.load();
+        s.send({T::Play, 0, 0, 0, 1});
+        s.render(100000);
+        CHECK(s.ons().size() == 1 && s.offs().size() == 1 && s.offs()[0].frame >= 88199 && s.offs()[0].frame <= 88201 && !s.host->playing());
+    }
+    {   // a MIDI track's clip with a negative DELAY plays as it did, its pads through the chain (Task 5's: the clip too)
+        Rig r(EngineKind::Midi);
+        r.track().params[midi_track::Delay] = -50;
+        r.track().note_fx.slots[0] = major;
+        put(r.clip(), 0, 49, 100, 2); put(r.clip(), 4, 49, 100, 2);
+        r.load();
+        r.send({T::Play});
+        r.on(61); r.render(40000); r.off(61); r.render(40000);
+        CHECK(r.midi_count(Out::NoteOn, 60) == 1 && r.midi_count(Out::NoteOff, 60) == 1 && !r.midi_sounding());
+    }
+}
+
 // The audio audit's fixes (2026-11-12): nothing steps where the sound should run on, nothing comes back that
 // had gone, and nothing loud is clipped on its way to a file.
 void audio_quality() {
@@ -15403,6 +16045,7 @@ static void* run_tests(void*) {
     note_fx_model();
     note_fx_effects();
     note_fx_never_hangs();
+    note_fx_host();
     std::puts("core ok");
     return nullptr;
 }

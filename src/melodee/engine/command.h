@@ -24,6 +24,9 @@ inline uint32_t pass_end_bar(uint32_t now, uint32_t start, uint32_t length, uint
     return uint32_t((end + bar - 1) / bar * bar);
 }
 
+// Command::NoteFx's `pattern` past the parameters.
+constexpr uint8_t note_fx_bypass = 6, note_fx_kind = 7;
+
 struct Command {
     enum class Type : uint8_t {
         NoteOn,      // track, index = key, value = velocity
@@ -212,7 +215,13 @@ struct Command {
         RecallMix,
         // Pad FX as the stock app's (EngineHost::use_stock_pad_fx): index = effect 0-15, pattern = its value 0-2,
         // position = the value's float bits (0..1, the .xpj's Trigger FX "<name> 1..3").
-        StockPadFxValue
+        StockPadFxValue,
+        // A track's MIDI FX (model/note_fx.h): track, index = slot, pattern = parameter 0-5, note_fx_bypass or
+        // note_fx_kind (value = NoteFxKind, its initial values with it), value.
+        NoteFx,
+        // What MIDI FX read of the project: index = its key (0-11), value = its scale (model/scales.h), position = the
+        // tracks on the Drums layout (a bit a track), whose notes SCALE leaves as they are.
+        NoteKey
 
     };
     enum SubPart : uint16_t { SubLevel, SubPan, SubMute, SubSolo, SubSend0 }; // SubMix's index; SubSend0 + bus

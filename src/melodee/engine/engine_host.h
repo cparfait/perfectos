@@ -133,7 +133,10 @@ public:
     // a block after the frame being rendered then, at that frame (Command::timed), so two hits keep their spacing
     // to the frame instead of moving to block starts. Untimed (the next block's start) while the clock is unknown.
     bool send_at(Command command, uint64_t ns) {
-        if (ns && clock.known()) { command.timed = true; command.at = uint32_t(clock.frame_at(int64_t(ns)) + block); }
+        if (ns && clock.known()) {
+            if (ns != timed_ns) { timed_ns = ns; timed_frame = uint32_t(clock.frame_at(int64_t(ns)) + block); }
+            command.timed = true; command.at = timed_frame; // one press's notes (a chord) on one frame, though the clock moves between them
+        }
         return send(command);
     }
     // Any thread: where `track` was in its pattern when a hit at `ns` was heard (its stamp less the output latency),
@@ -184,6 +187,11 @@ public:
     // track cut wherever any track has a tick or a note and the workers called for each run, then for the chains.
     void set_one_dispatch(bool on) { whole_blocks.store(on, std::memory_order_relaxed); }
     bool one_dispatch() const { return whole_blocks.load(std::memory_order_relaxed); }
+    // Track `t`'s notes go through its MIDI FX (engine/note_fx.h): the chain changes something, its engine takes one,
+    // and a block is one dispatch (the old way its engines have played before the chain could run).
+    bool note_fx_on(unsigned t) const;
+    // From the next block: every track plays as if it had no MIDI FX (the auto sampler: the key it asks for).
+    void leave_out_note_fx(bool out) { note_fx_out = out; }
     // Tests: one dispatch, but each track's engine cut wherever the old way cut every track, so the two sound the same
     // to the sample (engines step their modulation from the start of each render call).
     void set_split_cuts(bool on) { split_cuts = on; }
@@ -489,11 +497,11 @@ private:
     const bool is_lean = false;
     EffectClock own_clock;                // a print host's
     EffectClock* fx_clock = &effect_clock; // the clock its effects hear: the live one, or own_clock
-    struct PendingOff { int32_t key = -1; int32_t samples = 0; }; // a pad's key, with an instrument's semitones over it
+    struct PendingOff { int32_t key = -1; int32_t samples = 0; uint32_t id = 0; }; // a pad's key, with an instrument's semitones over it; id: of a note in the track's MIDI FX (0 none)
     struct PendingOn { int32_t key = -1; int16_t velocity = 0; int32_t from = -1; int32_t samples = 0, length = 0; }; // an arp note swung late
     // A ratchet's hit still to come (roadmap P1): `samples` frames on it plays `key` (as the engine plays it; a kit
     // pad's semitones over it) and `midi` out, for `length` frames.
-    struct PendingHit { int32_t key = -1; int16_t midi = -1; uint8_t velocity = 0; bool accent = false, sound = true; int32_t samples = 0, length = 0, shift = 0; StepSound step; };
+    struct PendingHit { int32_t key = -1; int16_t midi = -1; uint8_t velocity = 0; bool accent = false, sound = true; int32_t samples = 0, length = 0, shift = 0; StepSound step; uint32_t place = 0; }; // place: for MIDI FX (NoteEvent::place)
     // Roadmap P2, one dispatch a block: a call to a track's engine the sequencing pass made past the block's first
     // frame, kept for the track's job to make at that frame (play_calls()).
     struct EngineCall {
@@ -511,6 +519,7 @@ private:
         // next_hit(), arp_live()): first and side by side. A slot is over 100 kB (the sampler most of it), so these
         // apart would be ten lines far apart in each slot for a block on a cold cache to wait for, not a few.
         EngineKind kind = EngineKind::None;
+        bool fx_notes = false; // its notes go through its MIDI FX (note_fx, below), as note_fx_on() had it at the block's start
         bool mute = false, solo = false;
         bool mute_own = false, mute_moved = false; // issue 179: the mute as set, and whether Motion moved it since
         // A solo counts only on a track that plays something (Track::used(), as the pad lights have it): an empty
@@ -554,7 +563,8 @@ private:
         std::array<PendingOff, 32> offs {};
         // A note with Slide or Tie, held into the next note of its pattern, which takes it over (key: as the
         // engine plays it; midi: as it went out). Its off, a sixteenth past that note, lets it go if none comes.
-        struct Held { int16_t key = -1, midi = -1; bool glide = false; } held;
+        // id: a note in the track's MIDI FX (0 none), and whether it sounds or goes out by MIDI alone.
+        struct Held { int16_t key = -1, midi = -1; bool glide = false; uint32_t id = 0; bool sound = true; } held;
         std::array<int16_t, max_params> base {}; // the track's own values; motion only borrows them
         std::array<std::array<int16_t, effect_params>, max_slots> fx_base {}; // and its effects'
         bool fx_moved = false;
@@ -646,11 +656,22 @@ private:
         AudioPack* audio_pack = nullptr;
         AudioPack* audio_leaving = nullptr;
         uint32_t audio_last = UINT32_MAX;
+        // MIDI FX (engine/note_fx.h), on the heap (140 kB a track, and tests keep hosts on the stack): the chain, and
+        // the block's notes on their way into it. Each note by hand is known by its key: its id in the chain, or
+        // (hand_down) one begun without the chain; a key in hand_ended was let go for it (a Stop, its chain gone): its
+        // release does nothing.
+        std::unique_ptr<NoteChain> note_fx = std::make_unique<NoteChain>();
+        std::unique_ptr<NoteList> notes = std::make_unique<NoteList>();
+        std::array<uint32_t, 128> hand_ids {};
+        std::bitset<256> hand_down {}, hand_ended {};
+        uint32_t arp_id = 0;  // the arp's last note
+        bool drums = false;   // on the Drums layout
     };
     // The sequencing pass's calls to a track's engine: straight in at the block's first frame (nothing of it rendered
     // yet) or the old way (every track rendered up to each tick), else kept for its job, at block_at (roadmap P2).
     bool deferring = false; // the sequencing pass of a one-dispatch block is running
     bool keep_call(Slot& slot, const EngineCall& call);
+    static EngineCall note_call(int key, int velocity, float accent, const StepSound& step, uint16_t frame = 0);
     void engine_note_on(Slot& slot, int key, int velocity, float accent = 1, const StepSound& step = {});
     void engine_note_off(Slot& slot, int key);
     void engine_slide(Slot& slot, int from, int to, int velocity, bool glide, float accent);
@@ -659,9 +680,28 @@ private:
     void engine_bend(Slot& slot, float value); // -1..1
     void engine_pressure(Slot& slot, int key, float value);
     void press_key(unsigned t, Slot& slot, unsigned key, int value, uint64_t at); // and a MIDI track's PRESSURE out
+    void press_out(unsigned t, const Slot& slot, unsigned key, int value, uint64_t at); // that alone
     void make_call(unsigned t, Slot& slot, const EngineCall& call); // one kept call, now
     void render_engine(unsigned t, Slot& slot, unsigned at, unsigned frames); // the engine's frames [at, at + frames)
     void play_calls(unsigned t, Slot& slot, unsigned frames);   // the engine over the whole block, each call at its frame
+    // MIDI FX. A track's notes on their way into its chain (Slot::fx_notes; only then are these called): a note starts
+    // at block_at, and ends by itself `length` frames on (below 0: end_note() ends it). Its id; 0 when it has ended
+    // already (no room to keep its end). Kits never come here: their keys hold more than a note's number.
+    uint32_t start_note(Slot& slot, NoteEvent note, int32_t length = -1);
+    void end_note(Slot& slot, uint32_t id, unsigned at); // its off, `at` frames into the block; nothing after it goes on from it
+    bool owe_off(Slot& slot, uint32_t id, int key, int32_t length);
+    void press_note(Slot& slot, uint32_t id, int key, int value); // its pressure, 0..127
+    // Whether a clip's notes go there too: not yet those of a MIDI track with a negative DELAY, read ahead (play_ahead()).
+    bool clip_fx(unsigned t) const { return slots[t % track_count].fx_notes && !midi_early(t); }
+    void end_owed(Slot& slot);      // every note still owed an off (a clip's, the arp's, Note Repeat's) ends now, at block_at
+    void drop_notes(unsigned t);    // at a block's start: all the chain plays ends, and nothing waits in it
+    void follow_note_fx(unsigned t); // at a block's start: the chain came or went, and what the track played before ends
+    void run_note_fx(unsigned frames); // the block sequenced: each chain's notes to its engine's calls and MIDI out
+    void play_notes(unsigned t, Slot& slot, bool now); // what came out of it (now: straight into the engine)
+    NoteContext note_context(unsigned t) const;
+    uint8_t note_root = 0, note_scale = 0; // the project's key
+    bool note_fx_out = false;              // leave_out_note_fx()
+    bool note_fx_allowed = true;           // this block: one dispatch, and not left out
     std::atomic<bool> whole_blocks {true};
     int keyed_pad = -1;                            // this block's: the Sidechain's key track, when its key is one kit pad
     bool split_cuts = false;                       // tests: each job cut where the old way cut every track
@@ -848,6 +888,7 @@ private:
     static bool by_hand(const Command& c); // its MIDI out goes at once: a note, pressure, the mod wheel, a knob, MIDI in
     bool hand_midi(const Command& c, unsigned offset); // a note played by hand: its MIDI out as it is taken (true: done)
     bool from_hand = false, hand_early = false; // applying a command played by hand; the waiting one's MIDI went out
+    uint64_t timed_ns = 0; uint32_t timed_frame = 0; // MIDI thread: send_at()'s last stamp and its frame
     void (*hand_waker)(void*) = nullptr;
     void* hand_waker_context = nullptr;
     bool out_wanted(unsigned t, int key) const;                              // this note of this track goes out
@@ -951,7 +992,7 @@ private:
     Command waiting {};
     bool has_waiting = false;
     unsigned take_commands(unsigned offset, unsigned frames); // those due by `offset`; the offset the next one waits for
-    static bool mid_block(Command::Type type);                // applied inside a block too (notes and values)
+    static bool mid_block(const Command& c);                 // applied inside a block too (notes and values)
     static constexpr int32_t timed_reach = 3 * 128;           // further ahead than a hit can be (three blocks): at once
     // Each tick of a pattern playing: its frame (low 32 bits) and tick_now, for place_at(). The audio thread writes
     // the ring, any thread reads it: four quarters and more back (a power of two, so the count wraps round it whole).

@@ -54,6 +54,7 @@ public:
     void set_value(unsigned slot, unsigned param, int value); // from the next note
     void silence() { silent = true; }                   // ends what sounds, drops what waits, on the next run's frame 0
     bool active() const { return fx.active(); }
+    const NoteFxChain& chain() const { return fx; }     // as set
     bool waiting() const { return sounding || held.size() || waits.count; } // notes still to come or to end
     // In place: the list becomes what plays, in the order it plays. At one frame a key's off may follow its on there
     // (two notes that came to one key), so it is not to be sorted again. Events at `frames` or later are kept here
