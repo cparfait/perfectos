@@ -635,7 +635,7 @@ void EngineHost::load_track(unsigned t, const Track& track) {
     apply({Command::Type::TrackOut, uint8_t(t), 0, 0, track.mix.out});
     slot.out_was = slot.out; // loaded: no crossing over
     for (unsigned b = 0; b < bus_count; ++b) { slot.sends[b] = track.mix.sends[b] / 100.0f; slot.mix_sends[b] = track.mix.sends[b]; }
-    slot.mute = track.mix.mute; slot.solo = track.mix.solo;
+    set_track_mute(t, track.mix.mute); slot.solo = track.mix.solo;
     slot.set_pattern(track.pattern);
     slot.before = follow_nothing; slot.heard = false;
     slot.off = track.off; slot.off_queued = false; // sequence links: silent from the next Play
@@ -1251,12 +1251,13 @@ void EngineHost::apply(const Command& c) {
         if (mute_waits(c.position)) { // issue 40: on the next step of Rec quantize's Q; pressed back before it, nothing waits
             mute_wait_on = uint16_t(c.value ? mute_wait_on | bit : mute_wait_on & ~bit);
             mute_wait_set = uint16_t((c.value != 0) != slot.mute ? mute_wait_set | bit : mute_wait_set & ~bit);
+            if (!(mute_wait_set & bit)) set_track_mute(c.track % track_count, c.value != 0); // as heard (issue 179: Motion may have put it there)
             wait_for(c.track, c.position);
             publish_mute_waits();
             break;
         }
         if (mute_wait_set & bit) { mute_wait_set = uint16_t(mute_wait_set & ~bit); publish_mute_waits(); }
-        slot.mute = c.value != 0;
+        set_track_mute(c.track % track_count, c.value != 0);
         midi_silenced();
         break;
     }
@@ -1953,7 +1954,7 @@ void EngineHost::mod_back(unsigned t, int param, unsigned pad) {
 // A modulated value to its lane, as Motion would write it, telling no modulator (at a block's start: straight in).
 void EngineHost::mod_write(unsigned t, unsigned param, unsigned pad, int value) {
     auto& slot = slots[t % track_count];
-    if (is_flex_lane(param)) return; // Flex Beat's: Motion's only
+    if (is_flex_lane(param) || is_mute_lane(param)) return; // Flex Beat's and the track's mute: Motion's only
     if (is_strip_lane(param)) { move_strip(t % track_count, param, value); return; } // a modulator's swing: Stop leaves it
     if (is_mix_lane(param)) {
         bool mix = slot.mix_moved, master = slot.master_moved; // a modulator's swing is not Motion's: Stop leaves it be
@@ -2196,6 +2197,7 @@ void EngineHost::restore(Slot& slot) {
         }
         slot.pad_mutes_moved = false;
     }
+    if (slot.mute_moved) put_track_mute(unsigned(&slot - slots.data()), slot.mute_own, false); // issue 179: the track's mute back as set
     for (auto& l : slot.locks) l.param = -1; // locks end with everything they moved
     slot.locks_on = 0;
     for (auto& r : slot.ramps) r.param = -1; // and ramps
@@ -2405,6 +2407,7 @@ void EngineHost::restore_mix(Slot& slot, unsigned param) {
 
 void EngineHost::move_lane(unsigned t, Slot& slot, unsigned param, unsigned pad, int value) {
     if (is_flex_lane(param)) { move_flex(t, param, value); return; }
+    if (is_mute_lane(param)) { put_track_mute(t, value != 0, true); return; } // issue 179
     if (mods_on) { if (is_master_lane(param)) mod_note_any(param, value, false); else mod_note(t, param, pad, value, false); } // roadmap P4: modulated around it
     if (is_strip_lane(param)) { move_strip(t, param, value); slot.strip_moved = true; return; } // the mixer
     if (is_mix_lane(param)) { move_mix(t, slot, param, value); return; } // roadmap P4
@@ -2451,6 +2454,7 @@ void EngineHost::move_lane(unsigned t, Slot& slot, unsigned param, unsigned pad,
 void EngineHost::restore_lane(unsigned t, Slot& slot, unsigned param, unsigned pad) {
     if (param == motion_flex) { if (flex_by == int(t)) { pick_flex(0); flex_by = -1; } return; }
     if (param == motion_flex_mix) { if (flex_mix_by == int(t)) { set_flex_mix(flex_mix_own); flex_mix_by = -1; } return; }
+    if (is_mute_lane(param)) { put_track_mute(t, slot.mute_own, false); return; } // issue 179
     if (mods_on) mod_back(t, int(param), pad); // roadmap P4: modulated around its own again
     if (is_strip_lane(param)) { restore_strip(t, param); return; } // the mixer
     if (is_mix_lane(param)) { restore_mix(slot, param); return; } // roadmap P4
@@ -2478,6 +2482,16 @@ void EngineHost::restore_lane(unsigned t, Slot& slot, unsigned param, unsigned p
     if (!slot.engine || param >= max_params) return;
     engine_param(slot, int(param), slot.base[param]);
     if (slot.kind == EngineKind::Midi) midi_param(t, int(param), slot.base[param], seq_frame());
+}
+
+// A MIDI track muted here lets its notes go with this tick's, early by its DELAY as they are.
+void EngineHost::put_track_mute(unsigned t, bool on, bool moved) {
+    auto& slot = slots[t];
+    const bool was = slot.mute;
+    slot.mute = on; slot.mute_moved = moved;
+    const uint32_t bits = (moved ? 0x10000u : 0u) | (moved && on ? 1u : 0u);
+    track_mutes_now.store((track_mutes_now.load(std::memory_order_relaxed) & ~(0x10001u << t)) | bits << t, std::memory_order_relaxed);
+    if (on && !was && is_midi(t) && !heard(t)) midi_all_off(t, seq_frame());
 }
 
 void EngineHost::pad_mute_call(Slot& slot, unsigned pad, bool on) {
@@ -3012,7 +3026,7 @@ void EngineHost::mutes_due(int track) {
         if (track >= 0 && t != unsigned(track)) continue;
         auto& slot = slots[t];
         const uint16_t bit = uint16_t(1u << t);
-        if (mute_wait_set & bit) slot.mute = (mute_wait_on & bit) != 0;
+        if (mute_wait_set & bit) set_track_mute(t, (mute_wait_on & bit) != 0);
         if (solo_wait_set & bit) slot.solo = (solo_wait_on & bit) != 0;
         mute_wait_set = uint16_t(mute_wait_set & ~bit);
         solo_wait_set = uint16_t(solo_wait_set & ~bit);
@@ -3041,7 +3055,7 @@ void EngineHost::publish_mute_waits() {
 void EngineHost::scene_mutes_now() {
     if (!scene_mute_set) return;
     for (unsigned t = 0; t < track_count; ++t)
-        if (scene_mute_set >> t & 1) slots[t].mute = (scene_mute_on >> t & 1) != 0;
+        if (scene_mute_set >> t & 1) set_track_mute(t, (scene_mute_on >> t & 1) != 0);
     scene_mute_set = scene_mute_on = 0;
     midi_silenced();
 }

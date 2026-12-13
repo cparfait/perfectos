@@ -770,6 +770,82 @@ void pad_mute_lane() {
     CHECK(lane_own(project, 0, motion_pad_mute, 2) == 1 && lane_own(project, 0, motion_pad_mute, 1) == 0);
 }
 
+// Issue 179: a track's mute recorded as a lane (model/strip.h motion_track_mute): the whole track off and on where its
+// points are, the clip's start and Stop put it back as set, the hand's press stands until the next point; kept in the
+// file with the strip's lanes and not printed.
+void track_mute_lane() {
+    CHECK(is_mute_lane(motion_track_mute) && !is_strip_lane(motion_track_mute) && !is_flex_lane(motion_track_mute) && !is_mix_lane(motion_track_mute) && !is_pad_lane(motion_track_mute));
+    CHECK(motion_track_mute < motion_pressure);
+    auto project = std::make_unique<Project>();
+    auto bank = std::make_unique<PatternBank>();
+    tone_kit(*project, 0);
+    project->tempo = 1200;
+    auto& p = bank->at[0][0];
+    for (unsigned step : {0u, 4u, 8u, 12u}) put(p, step, uint8_t(sampler_first_note), 100, 2);
+    p.write_motion(point(4, motion_track_mute, 1)); p.write_motion(point(8, motion_track_mute, 0)); p.write_motion(point(12, motion_track_mute, 1));
+    auto tone = tone_sample();
+    std::unique_ptr<EngineHost> host;
+    std::vector<int32_t> out(256);
+    std::vector<float> left;
+    auto render = [&](unsigned n) {
+        for (unsigned b = 0; b < n; ++b) {
+            host->render(out.data(), 128, 1);
+            for (unsigned f = 0; f < 128; ++f) left.push_back(out[2 * f] / 2147483648.0f);
+        }
+    };
+    auto start = [&] {
+        host = std::make_unique<EngineHost>();
+        host->load(*project, *bank);
+        CHECK(host->offer_sample(0, &tone));
+        left.clear();
+        host->send({Command::Type::Play});
+    };
+    start();
+    render(100);
+    CHECK(host->track_mute_moved(0) < 0);       // before its first point: as set
+    render(100);
+    CHECK(host->track_mute_moved(0) == 1 && host->track_mute_moved(1) < 0);
+    render(200);
+    CHECK(host->track_mute_moved(0) == 0);
+    render(400);                                // two passes and a bit (88200 frames a pass)
+    CHECK(peak_of(left, 2000, 20000) > 0.05f);  // step 1: heard
+    CHECK(peak_of(left, 24000, 43000) < 1e-4f); // steps 5-8: muted by the lane
+    CHECK(peak_of(left, 45500, 52000) > 0.05f); // step 9: on again
+    CHECK(peak_of(left, 68000, 87500) < 1e-4f); // steps 13-16: muted
+    CHECK(peak_of(left, 89500, 96000) > 0.05f); // the next pass starts as set: heard
+    // Stopped on step 13, muted by the lane: back as set.
+    start();
+    render(560);
+    CHECK(host->track_mute_moved(0) == 1);
+    host->send({Command::Type::Stop});
+    render(20);
+    left.clear();
+    host->send({Command::Type::NoteOn, 0, 0, uint16_t(sampler_first_note), 100});
+    render(40);
+    CHECK(host->track_mute_moved(0) < 0 && peak_of(left) > 0.05f);
+    // The hand: on step 6 the mute comes off until the lane's next one, and it is how the next pass starts.
+    start();
+    render(220);
+    host->send({Command::Type::Mute, 0, 0, 0, 0});
+    render(20);
+    CHECK(host->track_mute_moved(0) < 0);
+    host->send({Command::Type::Mute, 0, 0, 0, 1});
+    render(120);                                // step 9: the lane unmutes a track muted by hand
+    CHECK(host->track_mute_moved(0) == 0);
+    render(340);                                // the next pass, before its first point: muted, as set
+    CHECK(host->track_mute_moved(0) < 0 && peak_of(left, 89500, 89600) < 1e-4f);
+    // As set, the file and a print.
+    project->tracks[0].mix.mute = true;
+    CHECK(lane_own(*project, 0, motion_track_mute, 0) == 1 && lane_own(*project, 1, motion_track_mute, 0) == 0);
+    auto bytes = save_project(*project, *bank);
+    auto back = std::make_unique<Project>();
+    auto back_bank = std::make_unique<PatternBank>();
+    CHECK(load_project(bytes, *back, *back_bank).empty() && back_bank->at[0][0].motion == p.motion);
+    for (size_t n = 0; n + 4 <= bytes.size(); ++n) CHECK(std::memcmp(&bytes[n], "MOTK", 4) != 0); // where an older build would take it for a pad's values
+    print_project(*back, *back_bank, 0, 0);
+    CHECK(back_bank->at[0][0].motion.empty());
+}
+
 void motion() {
     // The store (a pattern's own since roadmap P1): a second write at the same place replaces, clear drops one lane,
     // and it fills at the limit.
@@ -14371,6 +14447,7 @@ static void* run_tests(void*) {
     flex_lanes();
     note_mutes();
     pad_mute_lane();
+    track_mute_lane();
     layouts();
     host_sequencer();
     stock_knob_on_time();

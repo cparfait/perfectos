@@ -298,6 +298,12 @@ public:
     // Issue 40: the tracks whose mute or solo waits for its step (Rec quantize's Q, a bit each), and a kit track's
     // pads whose mute waits (a bit each, 64 to a word).
     uint32_t mutes_waiting() const { return mute_waits_now.load(std::memory_order_relaxed); }
+    // Issue 179: track `track`'s mute where its Motion lane put it (1 muted, 0 not), -1 as set: no point of it passed
+    // since the clip's start, or set by hand since.
+    int track_mute_moved(unsigned track) const {
+        const uint32_t now = track_mutes_now.load(std::memory_order_relaxed) >> (track % track_count);
+        return now >> 16 & 1 ? int(now & 1) : -1;
+    }
     uint64_t pad_mutes_waiting(unsigned track, unsigned word) const {
         return pad_waits_now[track % track_count][word % pad_wait_words].load(std::memory_order_relaxed);
     }
@@ -510,6 +516,7 @@ private:
         // apart would be ten lines far apart in each slot for a block on a cold cache to wait for, not a few.
         EngineKind kind = EngineKind::None;
         bool mute = false, solo = false;
+        bool mute_own = false, mute_moved = false; // issue 179: the mute as set, and whether Motion moved it since
         // A solo counts only on a track that plays something (Track::used(), as the pad lights have it): an empty
         // track kept soloed would silence every other track with nothing to show why.
         bool soloing() const { return solo && kind != EngineKind::None; }
@@ -745,6 +752,9 @@ private:
     bool launch_due(unsigned t, uint32_t tick) const;
     void relaunch_waits(); // after a Locate: the launches, offs and a scene's tempo and mutes waiting, from the new place
     void scene_mutes_now(); // and now
+    // Issue 179: a track's mute as set (the hand, a scene, a load), moved by its lane, and back as set after it.
+    void set_track_mute(unsigned t, bool on) { slots[t].mute_own = on; put_track_mute(t, on, false); }
+    void put_track_mute(unsigned t, bool on, bool moved);
     // Issue 40: mutes pressed while playing with Rec quantize on wait for the next step of the track's Q (the
     // command's position, in ticks): tracks' mutes and solos (the tracks, and on or off) and kit pads' mutes (a bit a
     // pad), each track's due on one tick (wait_due), set there (mutes_due()) or on Stop.
@@ -1380,6 +1390,7 @@ private:
     std::array<std::atomic<uint32_t>, track_count> follows_now {}; // roadmap P5
     std::atomic<uint32_t> stopped_now {0};
     std::atomic<uint32_t> mute_waits_now {0};
+    std::atomic<uint32_t> track_mutes_now {0}; // issue 179: the tracks muted by Motion, from bit 16 those it moved
     std::array<std::array<std::atomic<uint64_t>, pad_wait_words>, track_count> pad_waits_now {};
 };
 
