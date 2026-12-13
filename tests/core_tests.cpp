@@ -15,6 +15,8 @@
 #include <functional>
 #include <limits>
 #include <memory>
+#include <numeric>
+#include <random>
 #include <map>
 #include <atomic>
 #include <chrono>
@@ -7450,6 +7452,298 @@ void note_fx_effects() {
         CHECK(starts[0] > 150 && starts[0] < 250 && starts[1] > 60 && starts[1] < 140 && starts[2] > 20);
     }
 
+    // STRUM and ECHO move notes in time: what goes in and comes out here has its frame from the start. 120 BPM.
+    struct Player : Rig {
+        std::vector<NoteEvent> to_come, out;
+        std::array<uint32_t, 128> sounds {}; // the id on each key
+        int now = 0;
+        explicit Player(std::initializer_list<NoteFxSlot> slots) : Rig(slots) { context.tick_frames = 22050.0 / ticks_per_quarter; }
+        NoteEvent& put(K kind, uint32_t id, int key, int at, int velocity = 100) {
+            NoteEvent e;
+            e.kind = kind; e.id = id; e.key = int16_t(key); e.at = at; e.velocity = uint8_t(velocity);
+            to_come.push_back(e);
+            return to_come.back();
+        }
+        uint32_t note(int key, int at, int length, int velocity = 100) { // length 0: held
+            const uint32_t id = chain->next_id();
+            put(K::On, id, key, at, velocity);
+            if (length) put(K::Off, id, key, at + length);
+            return id;
+        }
+        // Up to frame `end` at least. Each on finds its key free, each off and slide the note it is of.
+        void play(int end) {
+            for (; now < end; now += int(frames)) {
+                for (auto e : to_come) if (e.at >= now && e.at < now + int(frames)) { e.at -= now; CHECK(list->push(e)); }
+                for (auto e : run()) {
+                    CHECK(e.at >= 0 && e.at < int(frames));
+                    auto& key = sounds[size_t(e.key)];
+                    if (e.kind == K::On) { CHECK(!key); key = e.id; }
+                    if (e.kind == K::Off) { CHECK(key && key == e.id); key = 0; }
+                    if (e.kind == K::Slide) { auto& from = sounds[size_t(e.from)]; CHECK(from == e.id); from = 0; CHECK(!key); key = e.id; }
+                    e.at += now;
+                    out.push_back(e);
+                }
+            }
+        }
+        std::vector<NoteEvent> of(K kind) const {
+            std::vector<NoteEvent> got;
+            for (const auto& e : out) if (e.kind == kind) got.push_back(e);
+            return got;
+        }
+        // The events of that kind as {frame, key}.
+        std::vector<std::pair<int, int>> at(K kind) const {
+            std::vector<std::pair<int, int>> got;
+            for (const auto& e : of(kind)) got.emplace_back(e.at, int(e.key));
+            return got;
+        }
+        std::vector<int> velocities() const { std::vector<int> got; for (const auto& e : of(K::On)) got.push_back(e.velocity); return got; }
+        bool over() const { return !chain->waiting() && std::all_of(sounds.begin(), sounds.end(), [](uint32_t id) { return !id; }); }
+    };
+    using Times = std::vector<std::pair<int, int>>;
+    auto strum = [&](int time, int dir = 0, int tilt = 0) { return fx(NoteFxKind::Strum, {time, dir, tilt}); };
+    auto echo = [&](int time, int repeats, int decay, int pitch = 0, int gate = 80) { return fx(NoteFxKind::Echo, {time, repeats, decay, pitch, gate}); };
+
+    // STRUM: 18 ms is 794 frames.
+    for (int from : {0, 100}) { // the chord's first note at the first frame of a window, and inside one
+        Player up({strum(18)});
+        for (int key : {64, 67, 60}) up.note(key, from, 2000);
+        up.play(5000);
+        CHECK((up.at(K::On) == Times {{from, 60}, {from + 794, 64}, {from + 1588, 67}}));
+        CHECK((up.at(K::Off) == Times {{from + 2000, 60}, {from + 2794, 64}, {from + 3588, 67}}) && up.over());
+        Player down({strum(18, 1)});
+        for (int key : {64, 67, 60}) down.note(key, from, 300); // shorter than the delays: the lengths are kept
+        down.play(5000);
+        CHECK((down.at(K::On) == Times {{from, 67}, {from + 794, 64}, {from + 1588, 60}}));
+        CHECK((down.at(K::Off) == Times {{from + 300, 67}, {from + 1094, 64}, {from + 1888, 60}}) && down.over());
+    }
+    {
+        Player rig({strum(18, 2)});
+        for (int at : {0, 10000, 20000}) for (int key : {60, 64}) rig.note(key, at, 500);
+        rig.play(25000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {794, 64}, {10000, 64}, {10794, 60}, {20000, 60}, {20794, 64}}));
+        Player single({strum(120)});
+        for (int n = 0; n < 5; ++n) single.note(60 + n, 50 + n * 1400, 100);
+        single.play(10000);
+        CHECK((single.at(K::On) == Times {{50, 60}, {1450, 61}, {2850, 62}, {4250, 63}, {5650, 64}}) && single.at(K::Off)[4].first == 5750 && single.over());
+        Player still({strum(0, 1)});
+        for (int key : {60, 64, 67}) still.note(key, 5, 100);
+        still.note(48, 600, 100);
+        still.play(1000);
+        for (const auto& e : still.out) CHECK(e.at == (e.key == 48 ? 600 : 5) + (e.kind == K::Off ? 100 : 0));
+        CHECK(still.of(K::On).size() == 4 && still.over());
+    }
+    { // a chord by hand: 20 ms after its first note is still in it, 31 ms is not
+        Player rig({strum(18)});
+        for (int key : {60, 64, 67}) rig.note(key, 100, 5000);
+        rig.note(50, 100 + 882, 5000);
+        rig.note(72, 100 + 1367, 5000);
+        rig.play(10000);
+        CHECK((rig.at(K::On) == Times {{100, 60}, {894, 64}, {100 + 1367, 72}, {1688, 67}, {100 + 3 * 794, 50}}) && rig.over());
+        Player late({strum(1)}); // its place has gone by: it plays at once
+        late.note(60, 0, 100);
+        late.note(64, 1323, 100); // 30 ms to the frame
+        late.note(67, 1323, 100);
+        late.play(3000);
+        CHECK((late.at(K::On) == Times {{0, 60}, {1323, 64}, {1323, 67}}) && late.over());
+    }
+    for (int tilt : {100, 0, -100}) {
+        Player rig({strum(18, 0, tilt)});
+        for (int key : {60, 64, 67}) rig.note(key, 0, 100, 50);
+        rig.note(40, 20000, 100, 50); // alone: as it is
+        rig.play(25000);
+        CHECK((rig.velocities() == std::vector<int> {50, 50 + tilt / 4, std::max(50 + tilt / 2, 1), 50}));
+    }
+    { // a slide while its note still waits: the note starts on the new key
+        Player rig({strum(18)});
+        rig.note(60, 0, 3000);
+        const auto id = rig.note(64, 0, 3000);
+        rig.put(K::Slide, id, 65, 400).from = 64;
+        rig.put(K::Pressure, id, 65, 500);
+        rig.put(K::Slide, id, 69, 1000).from = 65; // and one after its start passes
+        rig.play(6000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {794, 65}}) && (rig.at(K::Slide) == Times {{1000, 69}}) && rig.of(K::Pressure).empty());
+        CHECK((rig.at(K::Off) == Times {{3000, 60}, {3794, 69}}) && rig.over());
+        // Two STRUMs: it waits in the second one too.
+        Player two({strum(18), strum(18), scale(0)});
+        for (int key : {60, 64}) two.note(key, 0, 200);
+        const auto last = two.note(67, 0, 200);
+        two.put(K::Slide, last, 72, 100).from = 67;
+        two.play(8000);
+        CHECK((two.at(K::On) == Times {{0, 60}, {794, 64}, {1588, 72}}) && two.at(K::Off).size() == 3 && two.over());
+    }
+    { // a slide after its note's own off, whose off still waits: nothing
+        Player rig({strum(18), echo(6, 1, 0)});
+        rig.note(60, 0, 100);
+        const auto id = rig.note(64, 0, 500);
+        rig.put(K::Slide, id, 65, 600).from = 64;  // its on waits as well
+        rig.put(K::Slide, id, 66, 1000).from = 64; // it sounds
+        rig.play(20000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {794, 64}, {11025, 60}, {11819, 64}}) && rig.of(K::Slide).empty() && rig.over());
+    }
+    { // Drop ends a note on the frame it starts, and starts it again while the first off still waits in STRUM
+        Player rig({scale(3), strum(120)});
+        rig.note(60, 0, 100);
+        const auto id = rig.note(64, 0, 9000);
+        rig.put(K::Slide, id, 66, 0).from = 64;
+        rig.put(K::Slide, id, 67, 1000).from = 66;
+        rig.put(K::Slide, id, 69, 11000).from = 67; // after its off
+        rig.play(30000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {5292, 64}, {10584, 67}}) && (rig.at(K::Off) == Times {{100, 60}, {5293, 64}, {18584, 67}}) && rig.over());
+    }
+    { // started again while it still sounds, late as its on was: each has its own off
+        Player rig({scale(3), strum(120)});
+        rig.note(60, 0, 100);
+        const auto id = rig.note(64, 0, 20000);
+        rig.put(K::Slide, id, 66, 6000).from = 64;
+        rig.put(K::Slide, id, 62, 7000).from = 66;
+        rig.play(30000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {5292, 64}, {7000, 62}}) && (rig.at(K::Off) == Times {{100, 60}, {11292, 64}, {20000, 62}}) && rig.over());
+    }
+
+    // ECHO: 1/8 is 11025 frames.
+    {
+        Player rig({echo(6, 3, 30)});
+        rig.note(60, 10, 1000);
+        rig.play(50000);
+        CHECK((rig.at(K::On) == Times {{10, 60}, {11035, 60}, {22060, 60}, {33085, 60}}));
+        CHECK((rig.velocities() == std::vector<int> {100, 70, 49, 34}));
+        CHECK((rig.at(K::Off) == Times {{1010, 60}, {12035, 60}, {23060, 60}, {34085, 60}}) && rig.over());
+        Player faint({echo(6, 8, 50)}); // 5, 2, 1, and then none
+        faint.note(60, 0, 100, 5);
+        faint.play(100000);
+        CHECK((faint.velocities() == std::vector<int> {5, 2, 1}) && faint.over());
+        Player gone({echo(6, 8, 100)});
+        gone.note(60, 0, 100);
+        gone.play(200);
+        CHECK(gone.over());
+    }
+    { // a held key, PITCH 0: each repeat ends what sounds there and starts it anew, and the last one ends the sound
+        Player rig({echo(6, 3, 30)});
+        const auto id = rig.note(60, 0, 0);
+        rig.play(50000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {11025, 60}, {22050, 60}, {33075, 60}}));
+        CHECK((rig.at(K::Off) == Times {{11025, 60}, {11025 + 8820, 60}, {22050 + 8820, 60}, {33075 + 8820, 60}}) && rig.over());
+        std::set<uint32_t> ids;
+        for (const auto& e : rig.of(K::On)) ids.insert(e.id);
+        CHECK(ids.size() == 4); // notes of their own
+        rig.put(K::Off, id, 60, 51000);
+        rig.play(52000);
+        CHECK(rig.out.size() == 8 && rig.over());
+        Player full({echo(6, 2, 0, 0, 100)}); // GATE 100: up to the next one, and on another key than the held one
+        full.chain->set_value(0, 3, 12);
+        full.note(60, 0, 40000);
+        full.play(50000);
+        CHECK((full.at(K::Off) == Times {{22050, 72}, {33075, 84}, {40000, 60}}) && full.over());
+    }
+    {
+        Player rig({echo(6, 3, 0, 12)});
+        rig.note(100, 0, 100);
+        rig.play(50000);
+        CHECK((rig.at(K::On) == Times {{0, 100}, {11025, 112}, {22050, 124}}) && rig.over());
+        Player scaled({echo(6, 3, 0, 1), scale(0)});
+        scaled.note(60, 0, 100);
+        scaled.play(50000);
+        CHECK((scaled.at(K::On) == Times {{0, 60}, {11025, 60}, {22050, 62}, {33075, 62}}) && scaled.over());
+    }
+    { // a note played where a repeat starts: the key is the played one's
+        Player rig({echo(6, 1, 0)});
+        rig.note(60, 0, 100);
+        rig.note(60, 11025, 5000);
+        rig.play(30000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {11025, 60}, {11025, 60}, {22050, 60}}));
+        CHECK((rig.at(K::Off) == Times {{100, 60}, {11025, 60}, {16025, 60}, {27050, 60}}) && rig.over());
+    }
+    { // another tempo, other values: for later notes, not for what waits
+        Player rig({echo(6, 2, 0)});
+        rig.note(60, 0, 100);
+        rig.play(1000);
+        rig.context.tick_frames /= 2;
+        rig.chain->set_value(0, 1, 1);
+        rig.note(72, 2000, 100);
+        rig.play(50000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {2000, 72}, {2000 + 5513, 72}, {11025, 60}, {22050, 60}}) && rig.over());
+    }
+    { // a slide is passed and repeated as a note of its own; the note before it is as long as up to it
+        Player rig({echo(6, 2, 0)});
+        auto& on = rig.put(K::On, rig.chain->next_id(), 60, 0);
+        on.midi = false; on.hand = true; on.place = 77; on.step.sample = 5;
+        auto slide = on;
+        slide.kind = K::Slide; slide.key = 64; slide.from = 60; slide.at = 1000; slide.velocity = 80; slide.glide = true;
+        rig.to_come.push_back(slide);
+        rig.put(K::Off, slide.id, 64, 1500);
+        rig.play(50000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {11025, 60}, {12025, 64}, {22050, 60}, {23050, 64}}) && (rig.at(K::Slide) == Times {{1000, 64}}));
+        CHECK((rig.at(K::Off) == Times {{1500, 64}, {12025, 60}, {12525, 64}, {23050, 60}, {23550, 64}}) && rig.over());
+        for (const auto& e : rig.of(K::On)) {
+            CHECK(!e.midi && e.sound && e.hand && e.place == 77 && e.step.sample == 5 && !e.glide && e.from == -1);
+            CHECK(e.velocity == (e.key == 64 ? 80 : 100));
+        }
+    }
+    { // a chord strummed, then repeated
+        Player rig({strum(18), echo(6, 1, 0)});
+        for (int key : {60, 64}) rig.note(key, 0, 100);
+        rig.play(20000);
+        CHECK((rig.at(K::On) == Times {{0, 60}, {794, 64}, {11025, 60}, {11819, 64}}) && rig.over());
+        Player back({echo(6, 1, 0), strum(18)});
+        for (int key : {60, 64}) back.note(key, 0, 100);
+        back.play(20000);
+        CHECK(back.at(K::On) == rig.at(K::On) && back.over());
+    }
+    for (auto slots : {std::array<NoteFxSlot, 2> {echo(1, 8, 0), {}}, {strum(1), {}}, {strum(1), echo(1, 8, 0)}}) { // more than can wait
+        Player rig({slots[0], slots[1]});
+        unsigned late = 0;
+        for (int round = 0; round < 3; ++round) { // the same each time: its room is free again
+            const int from = rig.now;
+            const size_t before = rig.of(K::On).size();
+            for (int n = 0; n < 300; ++n) rig.note(n % 128, from, 50);
+            rig.play(from + 200000);
+            unsigned now = 0;
+            const auto ons = rig.of(K::On);
+            for (size_t n = before; n < ons.size(); ++n) now += ons[n].at > from;
+            CHECK(!round || now == late);
+            late = now;
+        }
+        const bool echoes = slots[0].kind == NoteFxKind::Echo || slots[1].kind == NoteFxKind::Echo;
+        CHECK(late > 100 && late <= 256 * 8 && rig.of(K::On).size() == rig.of(K::Off).size() && rig.over());
+        if (slots[0].kind == NoteFxKind::Echo) CHECK(late == 128 * 8); // two places each, kept to the last repeat
+        const size_t before = rig.out.size();
+        for (int key : {60, 64}) rig.note(key, rig.now, 50);
+        rig.play(rig.now + 50000);
+        CHECK(rig.out.size() - before == (echoes ? 36u : 4u) && rig.over());
+    }
+    { // silence() with notes waiting in both
+        Player rig({strum(120), echo(6, 3, 0, 12)});
+        for (int key : {60, 64, 67}) rig.note(key, 0, 30000);
+        rig.play(12800);
+        CHECK(rig.chain->waiting());
+        const size_t before = rig.out.size();
+        const auto sounding = std::count_if(rig.sounds.begin(), rig.sounds.end(), [](uint32_t id) { return id != 0; });
+        rig.chain->silence();
+        rig.play(100000);
+        CHECK(sounding == 4 && rig.out.size() == before + size_t(sounding) && rig.over());
+        for (size_t n = before; n < rig.out.size(); ++n) CHECK(rig.out[n].kind == K::Off && rig.out[n].at == 12800);
+    }
+    { // the list kept for later is full of offs: that of a note that plays is not lost
+        Rig rig({scale(0)});
+        rig.add(K::On, 1, 60);
+        CHECK(rig.run().size() == 1);
+        for (uint32_t n = 0; n < NoteList::room; ++n) rig.add(K::Off, 5000 + n, 60, 100000);
+        rig.run();
+        rig.add(K::Off, 1, 60, 3);
+        auto out = rig.run();
+        CHECK(out.size() == 1 && out[0].kind == K::Off && out[0].id == 1);
+        rig.chain->silence();
+        CHECK(rig.run().empty() && !rig.chain->waiting());
+    }
+    { // a tap whose on was kept for this window and whose off comes with it
+        Rig rig({scale(0)});
+        rig.add(K::On, 1, 60, 138);
+        CHECK(rig.run().empty());
+        rig.add(K::Off, 1, 60, 10);
+        auto out = rig.run();
+        CHECK(out.size() == 2 && out[0].kind == K::On && out[0].at == 10 && out[1].kind == K::Off && out[1].at == 11 && !rig.chain->waiting());
+    }
+
     // More than the tables or the list hold: some notes are left out, and each on that played has its off.
     for (bool on_one_key : {false, true}) {
         Rig rig({scale(0, 0, 13), random(0, 100, 0, 1)});
@@ -7477,6 +7771,96 @@ void note_fx_effects() {
         for (int n : sounding) CHECK(n == 0);
         CHECK(!bare.chain->waiting());
     }
+}
+
+// Notes, slides and changes at random, through each order of the effects: whatever was done, every note ends.
+void note_fx_never_hangs() {
+    using K = NoteEvent::Kind;
+    constexpr unsigned frames = 128, kinds = 5; // None to Random
+    std::mt19937 random(20261213);
+    auto below = [&](unsigned n) { return unsigned(random() % n); };
+    auto chain = std::make_unique<NoteChain>();
+    auto list = std::make_unique<NoteList>();
+    NoteContext context {1, 8000, 0, 0, false, 3}; // slow frames, so that the longest echo is over in the empty blocks
+    struct Held { uint32_t id; int key; };
+    std::vector<Held> held, ended;
+    std::array<uint32_t, 128> sounds {};
+    std::array<int, 128> balance {};
+    unsigned ons = 0, slides = 0;
+    auto run = [&] {
+        chain->run(*list, frames, context);
+        int last = 0;
+        for (const auto& e : *list) {
+            CHECK(e.at >= last && e.at < int(frames) && e.key >= 0 && e.key < 128);
+            last = e.at;
+            auto& key = sounds[size_t(e.key)];
+            if (e.kind == K::On) { CHECK(!key); key = e.id; ++balance[size_t(e.key)]; ++ons; }
+            if (e.kind == K::Off) { CHECK(key && key == e.id); key = 0; --balance[size_t(e.key)]; }
+            if (e.kind == K::Slide) {
+                CHECK(sounds[size_t(e.from)] == e.id);
+                sounds[size_t(e.from)] = 0; --balance[size_t(e.from)];
+                CHECK(!key);
+                key = e.id; ++balance[size_t(e.key)]; ++slides;
+            }
+        }
+        list->clear();
+    };
+    auto put = [&](K kind, uint32_t id, int key, int at, int from = -1) {
+        NoteEvent e;
+        e.kind = kind; e.id = id; e.key = int16_t(key); e.at = at; e.from = int16_t(from);
+        e.velocity = uint8_t(1 + below(127)); e.place = below(2) ? random() : 0;
+        CHECK(list->push(e));
+    };
+    std::vector<unsigned> orders(kinds * kinds * kinds * kinds);
+    std::iota(orders.begin(), orders.end(), 0u);
+    for (size_t n = orders.size(); n-- > 1;) std::swap(orders[n], orders[below(unsigned(n) + 1)]);
+    auto any_value = [&](NoteFxKind kind, unsigned param) {
+        const auto& p = note_fx_info(kind).params[param];
+        return p.label ? p.low + int(below(unsigned(p.high - p.low) + 1)) : 0;
+    };
+    for (unsigned block = 0; block < 20000; ++block) {
+        if (block % 32 == 0) {
+            NoteFxChain next;
+            unsigned order = orders[block / 32 % orders.size()];
+            for (auto& slot : next.slots) {
+                slot = new_note_fx(NoteFxKind(order % kinds));
+                order /= kinds;
+                slot.bypass = below(8) == 0;
+                for (unsigned n = 0; n < slot.params.size(); ++n) if (below(2)) slot.params[n] = int16_t(any_value(slot.kind, n));
+            }
+            chain->set(next);
+            context.tick_frames = 0.05 + below(100) * 0.01;
+            context.scale = uint8_t(below(unsigned(scales().size())));
+        }
+        if (below(8) == 0) { const unsigned slot = below(4), param = below(6); chain->set_value(slot, param, int(below(300)) - 150); }
+        if (below(200) == 0) chain->silence();
+        const bool crowd = held.size() < 150 && below(400) == 0; // more than can wait
+        for (unsigned n = crowd ? 200 : below(5); n-- > 0;) {
+            const int at = int(below(frames)), key = int(below(128));
+            if (held.empty() || crowd || (held.size() < 150 && below(3) == 0)) { // fewer than the list has room for
+                const uint32_t id = chain->next_id();
+                put(K::On, id, key, at);
+                if (below(3) == 0) { put(K::Off, id, key, at + int(below(300))); ended.push_back({id, key}); } // some for a later window
+                else held.push_back({id, key});
+                continue;
+            }
+            // The block's last frame: after whatever this block had of the note.
+            const size_t which = below(unsigned(held.size()));
+            auto& note = held[which];
+            switch (below(4)) {
+            case 0: put(K::Slide, note.id, key, int(frames) - 1, note.key); note.key = key; break;
+            case 1: put(K::Pressure, note.id, note.key, int(frames) - 1); break;
+            default: put(K::Off, note.id, note.key, int(frames) - 1); ended.push_back(note); held.erase(held.begin() + long(which));
+            }
+        }
+        if (!ended.empty() && below(4) == 0) { const auto& note = ended[below(unsigned(ended.size()))]; put(K::Slide, note.id, int(below(128)), int(below(frames)), note.key); }
+        if (ended.size() > 32) ended.erase(ended.begin(), ended.end() - 8);
+        run();
+    }
+    for (const auto& note : held) put(K::Off, note.id, note.key, 0);
+    for (unsigned n = 0; n < 2000; ++n) run();
+    for (int n : balance) CHECK(n == 0);
+    CHECK(!chain->waiting() && ons > 20000 && slides > 500);
 }
 
 // The audio audit's fixes (2026-11-12): nothing steps where the sound should run on, nothing comes back that
@@ -14977,6 +15361,7 @@ static void* run_tests(void*) {
     audio_quality();
     note_fx_model();
     note_fx_effects();
+    note_fx_never_hangs();
     std::puts("core ok");
     return nullptr;
 }

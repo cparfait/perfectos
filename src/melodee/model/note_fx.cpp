@@ -6,30 +6,31 @@
 #include "melodee/model/project.h"
 #include "melodee/model/scales.h"
 #include <algorithm>
+#include <type_traits>
 
 namespace melodee {
 namespace {
 
 constexpr NoteFxParam none {nullptr, 0, 0, 0};
 
-const std::array<NoteFxInfo, unsigned(NoteFxKind::Count)>& table() {
-    static const std::array<NoteFxInfo, unsigned(NoteFxKind::Count)> list {{
-        {"", {none, none, none, none, none, none}},
-        {"STRUM", {{{"TIME", 0, 120, 18}, {"DIR", 0, 2, 0}, {"TILT", -100, 100, 0}, none, none, none}}},
-        {"ECHO", {{{"TIME", 1, 13, 6}, {"REPEATS", 1, 8, 3}, {"DECAY", 0, 100, 30}, {"PITCH", -12, 12, 0}, {"GATE", 10, 100, 80}, none}}},
-        {"SCALE", {{{"FIT", 0, 3, 0}, {"KEY", 0, 12, 0}, {"SCALE", 0, int16_t(scales().size()), 0}, {"TRANSPOSE", -24, 24, 0}, none, none}}},
-        {"RANDOM", {{{"VELOCITY", 0, 100, 20}, {"CHANCE", 0, 100, 100}, {"OCTAVE", 0, 100, 0}, {"RANGE", 1, 3, 1}, none, none}}},
-        {"PLUG-IN", {none, none, none, none, none, none}}, // its entry in params[0], not a value to edit
-    }};
-    return list;
-}
+constexpr int16_t scale_count = int16_t(std::tuple_size_v<std::decay_t<decltype(scales())>>);
+
+// Built by the compiler: the audio thread reads it (NoteChain::set()).
+constexpr std::array<NoteFxInfo, unsigned(NoteFxKind::Count)> table {{
+    {"", {none, none, none, none, none, none}},
+    {"STRUM", {{{"TIME", 0, 120, 18}, {"DIR", 0, 2, 0}, {"TILT", -100, 100, 0}, none, none, none}}},
+    {"ECHO", {{{"TIME", 1, 13, 6}, {"REPEATS", 1, 8, 3}, {"DECAY", 0, 100, 30}, {"PITCH", -12, 12, 0}, {"GATE", 10, 100, 80}, none}}},
+    {"SCALE", {{{"FIT", 0, 3, 0}, {"KEY", 0, 12, 0}, {"SCALE", 0, scale_count, 0}, {"TRANSPOSE", -24, 24, 0}, none, none}}},
+    {"RANDOM", {{{"VELOCITY", 0, 100, 20}, {"CHANCE", 0, 100, 100}, {"OCTAVE", 0, 100, 0}, {"RANGE", 1, 3, 1}, none, none}}},
+    {"PLUG-IN", {none, none, none, none, none, none}}, // its entry in params[0], not a value to edit
+}};
 
 std::string signed_text(int value) { return (value > 0 ? "+" : "") + std::to_string(value); }
 
 } // namespace
 
 const NoteFxInfo& note_fx_info(NoteFxKind kind) {
-    return table()[std::min<unsigned>(unsigned(kind), unsigned(NoteFxKind::Count) - 1)];
+    return table[std::min<unsigned>(unsigned(kind), unsigned(NoteFxKind::Count) - 1)];
 }
 
 std::string note_fx_value(NoteFxKind kind, unsigned param, int value) {

@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #include "melodee/engine/note_fx.h"
+#include "melodee/engine/effect_info.h"
+#include "melodee/model/limits.h"
 #include "melodee/model/scales.h"
 #include "melodee/model/step_order.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <numeric>
 
 namespace melodee {
 namespace {
@@ -16,6 +19,18 @@ bool before(const NoteEvent& a, const NoteEvent& b) { return a.at != b.at ? a.at
 bool midi_key(int key) { return key >= 0 && key < 128; }
 // A slide of a note that does not play, left out or ended before its off: the note starts there.
 void start_again(NoteEvent& slide) { slide.kind = Kind::On; slide.from = -1; slide.glide = false; }
+
+// ECHO: a repeat softer by DECAY and moved by PITCH from the one before. False: not played, and none after it.
+bool repeated(NoteEvent& note, int decay, int pitch) {
+    const int velocity = note.velocity * (100 - decay) / 100, key = note.key + pitch;
+    if (velocity < 1 || !midi_key(key)) return false;
+    note.velocity = uint8_t(velocity);
+    note.key = int16_t(key);
+    return true;
+}
+
+// STRUM: how long after a chord's first note another one still joins it.
+int32_t chord_frames(const NoteContext& context) { return int32_t(std::lround(context.frame_rate * 0.030)); }
 
 // SCALE: the key on the scale, -1 when FIT is Drop and it is not on it.
 int fit_key(int key, int fit, unsigned root, unsigned mask) {
@@ -53,6 +68,23 @@ NoteChain::Started* NoteChain::Table::find(uint32_t source) {
     return nullptr;
 }
 
+NoteChain::Waits::Waits() { std::iota(order.begin(), order.end(), uint8_t(0)); }
+
+void NoteChain::Waits::push(const Waiting& waiting) { // the caller has seen that it fits
+    const uint8_t place = order[count];
+    notes[place] = waiting;
+    unsigned n = count++;
+    for (; n > 0 && before(waiting.event, notes[order[n - 1]].event); --n) order[n] = order[n - 1];
+    order[n] = place;
+}
+
+NoteChain::Waiting NoteChain::Waits::pop() {
+    const uint8_t place = order[0];
+    std::copy(order.begin() + 1, order.begin() + count, order.begin());
+    order[--count] = place;
+    return notes[place];
+}
+
 void NoteChain::set(const NoteFxChain& chain) {
     for (unsigned n = 0; n < note_fx_slots; ++n) {
         const auto &a = fx.slots[n], &b = chain.slots[n];
@@ -77,22 +109,58 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
         for (unsigned n = 0; n < arrived.count; ++n) arrived.notes[n].key = silenced_key;
         held.clear();
     }
-    for (const auto& event : list) held.push(event);
-    // A note that starts and ends on one frame (a tap inside a block): its off a frame later, as offs go first.
-    for (auto& off : held)
-        if (off.kind == Kind::Off)
-            for (const auto& on : held)
-                if (on.kind == Kind::On && on.id == off.id) { off.at = std::max(off.at, on.at + 1); break; }
+    for (const auto& event : list) if (event.kind != Kind::Off) held.push(event);
+    for (NoteEvent off : list) {
+        if (off.kind != Kind::Off) continue;
+        // A note that starts and ends on one frame (a tap inside a block): its off a frame later, as offs go first.
+        // Its on may be one kept from before.
+        for (const auto& on : held)
+            if (on.kind == Kind::On && on.id == off.id) { off.at = std::max(off.at, on.at + 1); break; }
+        if (held.push(off)) continue;
+        if (Started* note = arrived.find(off.id)) note->ended = true; // nothing but offs there: it ends now
+    }
     held.sort();
     list.clear();
     if (silent) {
         for (unsigned key = 0; key < keys.size(); ++key) end_key(key, 0, list);
         for (auto& table : tables) table.count = 0;
+        chords = {};
+        waits.count = owed = 0;
         silent = false;
     }
+    for (unsigned n = arrived.count; n-- > 0;) {
+        if (!arrived.notes[n].ended) continue;
+        NoteEvent off;
+        off.kind = Kind::Off;
+        off.id = arrived.notes[n].source;
+        if (arrives(off)) enter(off, 0, list, context);
+    }
+    // What comes in and what waits, by frame. At one frame and kind what waits goes first: a key is the new note's.
     NoteEvent* event = held.begin();
-    for (; event != held.end() && event->at < int32_t(frames); ++event)
-        if (arrives(*event)) enter(*event, 0, list, context);
+    for (;;) {
+        const NoteEvent* in = event != held.end() && event->at < int32_t(frames) ? event : nullptr;
+        const NoteEvent* late = waits.count && waits[0].event.at < int32_t(frames) ? &waits[0].event : nullptr;
+        const NoteEvent* next = late && (!in || !before(*in, *late)) ? late : in;
+        if (gathered_count && (!next || next->kind != Kind::On || next->at != gathered[0].event.at)) {
+            for (unsigned slot = 0; slot < note_fx_slots; ++slot) strum_chord(slot, list, context); // may gather for a later one
+            gathered_count = 0;
+            continue;
+        }
+        if (!next) break;
+        if (next == late) {
+            const Waiting waiting = next_waiting();
+            enter(waiting.event, waiting.slot, list, context);
+        } else {
+            if (arrives(*event)) enter(*event, 0, list, context);
+            ++event;
+        }
+    }
+    for (unsigned n = 0; n < waits.count; ++n) waits[n].event.at -= int32_t(frames);
+    for (auto& chord : chords) {
+        if (!chord.open) continue;
+        chord.first -= int32_t(frames);
+        chord.open = -chord.first <= chord_frames(context);
+    }
     NoteEvent *const rest = event, *const last = held.end();
     held.clear();
     for (event = rest; event != last; ++event) { // down to the front of the same list
@@ -123,7 +191,10 @@ void NoteChain::enter(NoteEvent event, unsigned slot, NoteList& out, const NoteC
 
 bool NoteChain::pass(unsigned slot, NoteEvent& event, const NoteContext& context) {
     const auto& effect = fx.slots[slot];
-    if (effect.bypass || (effect.kind != NoteFxKind::Scale && effect.kind != NoteFxKind::Random)) return true;
+    if (effect.bypass) return true;
+    if (effect.kind == NoteFxKind::Strum) return strum(slot, event);
+    if (effect.kind == NoteFxKind::Echo) { echo(slot, event, context); return true; }
+    if (effect.kind != NoteFxKind::Scale && effect.kind != NoteFxKind::Random) return true;
     auto& table = tables[slot];
     Started* note = event.kind == Kind::On ? nullptr : table.find(event.id);
     if (!note && event.kind == Kind::Slide) start_again(event);
@@ -144,6 +215,135 @@ bool NoteChain::pass(unsigned slot, NoteEvent& event, const NoteContext& context
     event.key = note->key;
     if (event.kind == Kind::Off) table.remove(note);
     return true;
+}
+
+bool NoteChain::strum(unsigned slot, NoteEvent& event) {
+    auto& table = tables[slot];
+    Started* note = event.kind == Kind::On ? nullptr : table.find(event.id);
+    if (!note && event.kind == Kind::Slide) start_again(event);
+    if (event.kind == Kind::On) {
+        if (gathered_count < gathered.size()) gathered[gathered_count++] = {event, uint8_t(slot)};
+        return false;
+    }
+    if (!note) return false;
+    event.id = note->id;
+    Waiting* on = nullptr; // its on, when that still waits
+    for (unsigned n = 0; note->delay && !on && n < waits.count; ++n)
+        if (waits[n].event.id == note->id && waits[n].event.kind == Kind::On && waits[n].slot == slot + 1) on = &waits[n];
+    if (event.kind == Kind::Off) {
+        const int32_t delay = note->delay;
+        table.remove(note);
+        if (!delay) return true;
+        event.at += delay;
+        if (on) event.at = std::max(event.at, on->event.at + 1); // an effect before this one may end it where it starts
+        --owed;
+        Waiting off;
+        off.event = event;
+        off.slot = uint8_t(slot + 1);
+        waits.push(off);
+        return false;
+    }
+    if (on && event.kind == Kind::Slide) on->event.key = event.key; // it starts on the new key
+    return !on;
+}
+
+void NoteChain::strum_chord(unsigned slot, NoteList& out, const NoteContext& context) {
+    const auto& params = fx.slots[slot].params;
+    std::array<uint8_t, 256> order; // of the notes in `gathered`
+    static_assert(std::tuple_size_v<decltype(gathered)> == std::tuple_size_v<decltype(order)>);
+    auto& chord = chords[slot];
+    unsigned count = 0;
+    for (unsigned n = 0; n < gathered_count; ++n) {
+        if (gathered[n].slot != slot) continue;
+        const NoteEvent& note = gathered[n].event;
+        if (!count && (!chord.open || note.at - chord.first > chord_frames(context))) {
+            const bool down = params[1] == 1 || (params[1] == 2 && chord.next_down);
+            chord = {true, down, !down, note.at, 0};
+        }
+        unsigned k = count++;
+        for (; k > 0; --k) { // stable: one key twice stays as it came
+            const int16_t other = gathered[order[k - 1]].event.key;
+            if (chord.down ? other >= note.key : other <= note.key) break;
+            order[k] = order[k - 1];
+        }
+        order[k] = uint8_t(n);
+    }
+    if (!count) return;
+    const int32_t apart = int32_t(std::lround(params[0] * context.frame_rate / 1000));
+    const unsigned last = chord.count + count - 1; // the chord's last note so far
+    for (unsigned k = 0; k < count; ++k) {
+        NoteEvent note = gathered[order[k]].event;
+        const unsigned place = chord.count + k;
+        const int32_t at = std::max(note.at, chord.first + int32_t(place) * apart), delay = at - note.at;
+        auto& table = tables[slot];
+        if (table.count == Table::room || (delay && !fits())) continue; // left out, and its off is not known here then
+        if (last) note.velocity = uint8_t(std::clamp(int(std::lround(note.velocity * (1 + params[2] / 100.0 * place / last))), 1, 127));
+        // A late one is a note of its own: it may start again (a slide) while its off from before still waits.
+        const uint32_t source = note.id;
+        if (delay) note.id = next_id();
+        Started started {source, note.id, note.key};
+        started.delay = delay;
+        table.notes[table.count++] = started;
+        if (!delay) { enter(note, slot + 1, out, context); continue; }
+        note.at = at;
+        ++owed;
+        Waiting on;
+        on.event = note;
+        on.slot = uint8_t(slot + 1);
+        waits.push(on);
+    }
+    chord.count += count;
+}
+
+// The event itself passes. An on or slide leaves its first repeat waiting; the end of it, an off or the next slide,
+// makes that shorter when it comes before it.
+void NoteChain::echo(unsigned slot, const NoteEvent& event, const NoteContext& context) {
+    if (event.kind == Kind::Pressure) return;
+    for (unsigned n = 0; event.kind != Kind::On && n < waits.count; ++n) {
+        Waiting& first = waits[n];
+        if (first.source != event.id || first.slot != slot + 1) continue;
+        first.length = std::clamp(event.at - (first.event.at - first.step), 1, first.length);
+        first.source = 0;
+        break;
+    }
+    if (event.kind == Kind::Off || !fits()) return;
+    const auto& params = fx.slots[slot].params;
+    Waiting repeat;
+    repeat.event = event;
+    start_again(repeat.event);
+    if (!repeated(repeat.event, params[2], params[3])) return;
+    const double time = delay_sync_quarters(params[0]) * ticks_per_quarter * context.tick_frames;
+    repeat.step = int32_t(std::lround(std::clamp(time, 1.0, 1e8)));
+    repeat.length = std::max(int32_t(int64_t(repeat.step) * params[4] / 100), 1);
+    repeat.event.at += repeat.step;
+    repeat.event.id = next_id();
+    repeat.slot = uint8_t(slot + 1);
+    repeat.left = uint8_t(params[1] - 1);
+    repeat.decay = uint8_t(params[2]);
+    repeat.pitch = int8_t(params[3]);
+    repeat.source = event.id;
+    ++owed;
+    waits.push(repeat);
+}
+
+// A repeat that starts puts its off and the next repeat in its own two places, so they always fit.
+NoteChain::Waiting NoteChain::next_waiting() {
+    const Waiting waiting = waits.pop();
+    if (waiting.more) ++owed;
+    if (!waiting.step) return waiting;
+    Waiting next = waiting, off;
+    next.event.at += next.step;
+    next.event.id = next_id();
+    next.source = 0;
+    off.more = next.left && repeated(next.event, next.decay, next.pitch);
+    off.event = waiting.event;
+    off.event.kind = Kind::Off;
+    off.event.at += waiting.length;
+    off.slot = waiting.slot;
+    --owed;
+    waits.push(off);
+    if (off.more) { --next.left; waits.push(next); }
+    return waiting;
 }
 
 bool NoteChain::change(unsigned slot, NoteEvent& event, const NoteContext& context) {

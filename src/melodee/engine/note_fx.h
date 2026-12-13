@@ -14,6 +14,7 @@ namespace melodee {
 // takes (a draw, modulo the chop's slices).
 struct StepSound { int32_t sample = -1; uint8_t play = 0; uint16_t pick = 0; bool own() const { return sample < 0 && !play; } };
 
+// A slide carries the same sound, midi, hand, accent and step as its on: a note may start again from it.
 struct NoteEvent {
     enum class Kind : uint8_t { Off, On, Slide, Pressure }; // at one frame in this order
     Kind kind = Kind::On;
@@ -47,11 +48,13 @@ struct NoteContext { double tick_frames, frame_rate; uint8_t root, scale; bool d
 
 class NoteChain {
 public:
-    void set(const NoteFxChain& chain);                 // a kind, order or bypass changed: silence() on the next run
+    // A kind, bypass or plug-in changed: silence() on the next run. Two slots of one kind that change places look like
+    // new values here: whoever moves slots calls silence().
+    void set(const NoteFxChain& chain);
     void set_value(unsigned slot, unsigned param, int value); // from the next note
     void silence() { silent = true; }                   // ends what sounds, drops what waits, on the next run's frame 0
     bool active() const { return fx.active(); }
-    bool waiting() const { return sounding || held.size(); } // notes still to come or to end
+    bool waiting() const { return sounding || held.size() || waits.count; } // notes still to come or to end
     // In place: the list becomes what plays, in the order it plays. At one frame a key's off may follow its on there
     // (two notes that came to one key), so it is not to be sorted again. Events at `frames` or later are kept here
     // for the next run.
@@ -59,7 +62,12 @@ public:
     uint32_t next_id() { if (!++last_id) ++last_id; return last_id; } // never 0
 private:
     // The notes a slot has started: for each that came in, what it plays. One that plays nothing is not in it.
-    struct Started { uint32_t source, id; int16_t key; };
+    struct Started {
+        uint32_t source, id;
+        int16_t key;
+        bool ended = false; // arrived: its off found no room in `held`
+        int32_t delay = 0;  // STRUM: how late it started, and how late it ends
+    };
     struct Table {
         static constexpr unsigned room = 256;
         std::array<Started, room> notes {};
@@ -69,9 +77,40 @@ private:
     };
     struct Sounding { bool on = false; NoteEvent note; }; // the note as it started, on the key it has now
 
+    // An event that goes on later, from `slot`. A repeat of ECHO's has the rest: its on makes its off and the next repeat.
+    struct Waiting {
+        NoteEvent event;
+        uint8_t slot = 0, left = 0, decay = 0; // left: repeats after this one
+        int8_t pitch = 0;
+        bool more = false;                     // a repeat's off: one more waits, and its off takes this one's place
+        int32_t step = 0, length = 0;          // frames; step 0: not a repeat
+        uint32_t source = 0;                   // the first repeat: of this note, whose end may still make it shorter
+    };
+    struct Waits { // in time order, as a NoteList; only the numbers in `order` move
+        static constexpr unsigned room = 256;
+        std::array<Waiting, room> notes {};
+        std::array<uint8_t, room> order {}; // the first `count` are in use, the rest free
+        unsigned count = 0;
+        Waits();
+        Waiting& operator[](unsigned n) { return notes[order[n]]; }
+        void push(const Waiting& waiting);
+        Waiting pop(); // the first
+    };
+    struct Chord { // STRUM's, notes that came within 30 ms
+        bool open = false, down = false, next_down = false; // next_down: Alternate's
+        int32_t first = 0;  // its first note's frame from the window's first
+        unsigned count = 0; // notes so far
+    };
+    struct Gathered { NoteEvent event; uint8_t slot = 0; };
+
     bool arrives(const NoteEvent& event); // the chain's start; false: of a note it does not know, or no longer
     void enter(NoteEvent event, unsigned slot, NoteList& out, const NoteContext& context); // through the slots from `slot` on
     bool pass(unsigned slot, NoteEvent& event, const NoteContext& context);                // false: left out
+    bool strum(unsigned slot, NoteEvent& event);
+    void strum_chord(unsigned slot, NoteList& out, const NoteContext& context); // the ons gathered on one frame
+    void echo(unsigned slot, const NoteEvent& event, const NoteContext& context);
+    Waiting next_waiting(); // takes the first out
+    bool fits() const { return waits.count + owed + 2 <= Waits::room; } // an on and its off
     bool change(unsigned slot, NoteEvent& event, const NoteContext& context);              // a note's key and velocity; false: not played
     void finish(const NoteEvent& event, NoteList& out);
     void end_key(unsigned key, int32_t at, NoteList& out);
@@ -86,6 +125,11 @@ private:
     std::array<Sounding, 128> keys {}; // the chain's end: what sounds on each key
     unsigned sounding = 0;             // how many of them do
     NoteList held;                     // events past the window; during run(), all of them
+    Waits waits;
+    unsigned owed = 0; // places in it kept for the offs of ons that wait, or that STRUM started late
+    std::array<Chord, note_fx_slots> chords {};
+    std::array<Gathered, 256> gathered {}; // ons at one frame on their way into a STRUM: it needs them all for its order
+    unsigned gathered_count = 0;
     bool silent = false;
     uint32_t last_id = 0, draws = 0;   // draws: RANDOM's notes by hand so far
 };
