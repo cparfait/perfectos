@@ -58,7 +58,7 @@ public:
     void run(NoteList& list, unsigned frames, const NoteContext& context);
     uint32_t next_id() { if (!++last_id) ++last_id; return last_id; } // never 0
 private:
-    // The notes a slot has started: for each that came in, what it plays.
+    // The notes a slot has started: for each that came in, what it plays. One that plays nothing is not in it.
     struct Started { uint32_t source, id; int16_t key; };
     struct Table {
         static constexpr unsigned room = 256;
@@ -69,6 +69,7 @@ private:
     };
     struct Sounding { bool on = false; NoteEvent note; }; // the note as it started, on the key it has now
 
+    bool arrives(const NoteEvent& event); // the chain's start; false: of a note it does not know, or no longer
     void enter(NoteEvent event, unsigned slot, NoteList& out, const NoteContext& context); // through the slots from `slot` on
     bool pass(unsigned slot, NoteEvent& event, const NoteContext& context);                // false: left out
     bool change(unsigned slot, NoteEvent& event, const NoteContext& context);              // a note's key and velocity; false: not played
@@ -76,6 +77,11 @@ private:
     void end_key(unsigned key, int32_t at, NoteList& out);
 
     NoteFxChain fx;
+    // The notes that came in and whose off has not, playing or not (left out, its key taken, silenced): a slide of one
+    // that does not play starts it again, so a tied line goes on. Key silenced_key: not heard of since a silence(),
+    // the first to go when the table is full (a Stop may send no offs).
+    static constexpr int16_t silenced_key = -1;
+    Table arrived;
     std::array<Table, note_fx_slots> tables {};
     std::array<Sounding, 128> keys {}; // the chain's end: what sounds on each key
     unsigned sounding = 0;             // how many of them do

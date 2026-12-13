@@ -14,6 +14,8 @@ using Kind = NoteEvent::Kind;
 
 bool before(const NoteEvent& a, const NoteEvent& b) { return a.at != b.at ? a.at < b.at : a.kind < b.kind; }
 bool midi_key(int key) { return key >= 0 && key < 128; }
+// A slide of a note that does not play, left out or ended before its off: the note starts there.
+void start_again(NoteEvent& slide) { slide.kind = Kind::On; slide.from = -1; slide.glide = false; }
 
 // SCALE: the key on the scale, -1 when FIT is Drop and it is not on it.
 int fit_key(int key, int fit, unsigned root, unsigned mask) {
@@ -70,7 +72,11 @@ void NoteChain::set_value(unsigned slot, unsigned param, int value) {
 }
 
 void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context) {
-    if (silent) held.clear();
+    if (silent) { // what waits is dropped, but a note whose on or off was in it has begun or ended
+        for (const auto& event : held) if (event.kind == Kind::On || event.kind == Kind::Off) arrives(event);
+        for (unsigned n = 0; n < arrived.count; ++n) arrived.notes[n].key = silenced_key;
+        held.clear();
+    }
     for (const auto& event : list) held.push(event);
     // A note that starts and ends on one frame (a tap inside a block): its off a frame later, as offs go first.
     for (auto& off : held)
@@ -85,7 +91,8 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
         silent = false;
     }
     NoteEvent* event = held.begin();
-    for (; event != held.end() && event->at < int32_t(frames); ++event) enter(*event, 0, list, context);
+    for (; event != held.end() && event->at < int32_t(frames); ++event)
+        if (arrives(*event)) enter(*event, 0, list, context);
     NoteEvent *const rest = event, *const last = held.end();
     held.clear();
     for (event = rest; event != last; ++event) { // down to the front of the same list
@@ -93,6 +100,20 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
         later.at -= int32_t(frames);
         held.push(later);
     }
+}
+
+bool NoteChain::arrives(const NoteEvent& event) {
+    Started* note = arrived.find(event.id);
+    if (event.kind == Kind::On) {
+        if (!note && arrived.count < Table::room) note = &arrived.notes[arrived.count++];
+        for (unsigned n = 0; !note && n < arrived.count; ++n) if (arrived.notes[n].key == silenced_key) note = &arrived.notes[n];
+        if (note) *note = {event.id, event.id, std::max<int16_t>(event.key, 0)}; // never silenced_key
+    } else if (note && event.kind == Kind::Off) {
+        arrived.remove(note);
+    } else if (note && event.kind == Kind::Slide) {
+        note->key = std::max<int16_t>(event.key, 0);
+    }
+    return note != nullptr;
 }
 
 void NoteChain::enter(NoteEvent event, unsigned slot, NoteList& out, const NoteContext& context) {
@@ -104,19 +125,20 @@ bool NoteChain::pass(unsigned slot, NoteEvent& event, const NoteContext& context
     const auto& effect = fx.slots[slot];
     if (effect.bypass || (effect.kind != NoteFxKind::Scale && effect.kind != NoteFxKind::Random)) return true;
     auto& table = tables[slot];
+    Started* note = event.kind == Kind::On ? nullptr : table.find(event.id);
+    if (!note && event.kind == Kind::Slide) start_again(event);
     if (event.kind == Kind::On) {
         const uint32_t source = event.id;
         if (table.count == Table::room || !change(slot, event, context)) return false; // its off is not known here then
         table.notes[table.count++] = {source, event.id, event.key};
         return true;
     }
-    Started* note = table.find(event.id);
     if (!note) return false;
     event.id = note->id;
     if (event.kind == Kind::Slide) {
         event.from = note->key;
         if (change(slot, event, context)) { note->key = event.key; return true; }
-        event.kind = Kind::Off; // the note it goes to is left out: the one before it ends here
+        event.kind = Kind::Off; // the note it goes to is left out: the one before it ends here, the next starts again
         event.from = -1;
     }
     event.key = note->key;
@@ -165,7 +187,12 @@ void NoteChain::finish(const NoteEvent& event, NoteList& out) {
     }
     unsigned key = 0;
     while (key < keys.size() && !(keys[key].on && keys[key].note.id == event.id)) ++key;
-    if (key == keys.size()) return; // it does not sound: another note took its key, or it was left out
+    if (key == keys.size()) { // it does not sound: another note took its key, or it was left out
+        if (event.kind != Kind::Slide) return;
+        NoteEvent again = event;
+        start_again(again);
+        return finish(again, out);
+    }
     if (event.kind == Kind::Off || (event.kind == Kind::Slide && !midi_key(event.key))) { end_key(key, event.at, out); return; }
     if (out.size() + sounding + 1 > NoteList::room) return;
     NoteEvent played = event;

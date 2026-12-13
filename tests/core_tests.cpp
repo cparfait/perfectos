@@ -7353,6 +7353,103 @@ void note_fx_effects() {
         CHECK(plain.list->size() == 2 && plain.list->begin()[1].from == 60 && plain.list->begin()[1].key == 64);
     }
 
+    // A tied line, one note that slides on: what is left out of it, ended or taken over is that note, not those after.
+    const int line[] {60, 61, 62, 64, 65, 67};
+    // What the line starts or moves to, note by note (-1: nothing), and that it all ends with its off.
+    auto plays_line = [&](Rig& rig, const std::function<void()>& after_first = {}) {
+        std::vector<int> got;
+        int sounds = -1; // the line's key now
+        for (unsigned n = 0; n < std::size(line); ++n) {
+            if (n) rig.add(K::Slide, 900, line[n], 5, line[n - 1]);
+            else rig.add(K::On, 900, line[n], 5);
+            int key = -1;
+            for (const auto& e : rig.run()) {
+                if (e.id != 900) continue;
+                if (e.kind == K::Off) { CHECK(sounds == e.key); sounds = -1; continue; }
+                CHECK(e.kind == (sounds < 0 ? K::On : K::Slide) && e.from == sounds);
+                key = sounds = e.key;
+            }
+            got.push_back(key);
+            if (!n && after_first) {
+                after_first();
+                for (const auto& e : rig.run()) if (e.id == 900) { CHECK(e.kind == K::Off && e.key == sounds); sounds = -1; }
+            }
+        }
+        rig.add(K::Off, 900, line[5]);
+        unsigned offs = 0;
+        for (const auto& e : rig.run()) if (e.id == 900) { CHECK(e.kind == K::Off && e.key == sounds); ++offs; }
+        CHECK(offs == (sounds >= 0 ? 1u : 0u));
+        rig.add(K::Slide, 900, 60, 0, line[5]); // after its own off: nothing
+        for (const auto& e : rig.run()) CHECK(e.id != 900);
+        return got;
+    };
+    const std::vector<int> dropped {60, -1, 62, 64, 65, 67}, nearest {60, 60, 62, 64, 65, 67};
+    {
+        Rig rig({scale(3)});
+        CHECK(plays_line(rig) == dropped && !rig.chain->waiting());
+        Rig second({scale(0, 0, 13), scale(3)}); // in a later slot
+        CHECK(plays_line(second) == dropped);
+        Rig then({scale(3), scale(0)}); // and with one after it
+        CHECK(plays_line(then) == dropped);
+        Rig first({scale(3, 0, 0, 1)}); // 61, 62, 63, 65, 66, 68: the line's first note is left out
+        CHECK((plays_line(first) == std::vector<int> {-1, 62, -1, 65, -1, -1}));
+    }
+    { // a pad takes the line's key, and has its own off
+        Rig rig({scale(0)});
+        CHECK(plays_line(rig, [&] { rig.add(K::On, 7, 60); rig.add(K::Off, 7, 60, 60); }) == nearest && !rig.chain->waiting());
+        CHECK((plays_line(rig, [&] { rig.add(K::On, 8, 64); }) == std::vector<int> {60, 60, 62, 64, 65, 67}));
+        rig.add(K::Off, 8, 64);
+        CHECK(rig.run().empty() && !rig.chain->waiting()); // the line took that one's key
+    }
+    { // silence() and a chain change
+        Rig rig({scale(0)});
+        CHECK(plays_line(rig, [&] { rig.chain->silence(); }) == nearest);
+        CHECK(plays_line(rig, [&] { NoteFxChain c; c.slots[1] = scale(3); rig.chain->set(c); }) == dropped);
+        CHECK(plays_line(rig, [&] { rig.chain->set({}); }) == std::vector<int>(std::begin(line), std::end(line)));
+        // Its off in the same window, or held for a later one when the silence comes: it has ended.
+        for (int at : {0, 200}) {
+            rig.add(K::On, 20, 60);
+            if (at) rig.add(K::Off, 20, 60, at);
+            rig.run();
+            if (!at) rig.add(K::Off, 20, 60);
+            rig.chain->silence();
+            CHECK(rig.run().size() == 1);
+            rig.add(K::Slide, 20, 62, 0, 60);
+            CHECK(rig.run().empty() && !rig.chain->waiting());
+        }
+        rig.add(K::On, 21, 60, 200); // its start dropped with what waits: the line goes on from its next note
+        rig.run();
+        rig.chain->silence();
+        CHECK(rig.run().empty());
+        rig.add(K::Slide, 21, 62, 0, 60);
+        auto out = rig.run();
+        CHECK(out.size() == 1 && out[0].kind == K::On && out[0].key == 62);
+        rig.add(K::Off, 21, 62);
+        CHECK(rig.run().size() == 1 && !rig.chain->waiting());
+        // Notes ended so whose offs never come do not fill the chain.
+        for (uint32_t n = 0; n < 1000; ++n) {
+            rig.add(K::On, 2000 + n, 60);
+            CHECK(rig.run().size() == 1);
+            rig.chain->silence();
+            rig.run();
+        }
+        CHECK(plays_line(rig) == std::vector<int>(std::begin(line), std::end(line)));
+    }
+    { // CHANCE leaves out the first note; each later one draws until one plays, and from there the line slides on
+        Rig rig({random(0, 0, 0, 1)});
+        CHECK((plays_line(rig, [&] { rig.chain->set_value(0, 1, 100); }) == std::vector<int> {-1, 61, 62, 64, 65, 67}));
+        rig.chain->set_value(0, 1, 50);
+        std::array<int, 7> starts {};
+        for (int n = 0; n < 400; ++n) {
+            const auto got = plays_line(rig);
+            size_t first = 0;
+            while (first < got.size() && got[first] < 0) ++first;
+            for (size_t k = first; k < got.size(); ++k) CHECK(got[k] == line[k]);
+            ++starts[first];
+        }
+        CHECK(starts[0] > 150 && starts[0] < 250 && starts[1] > 60 && starts[1] < 140 && starts[2] > 20);
+    }
+
     // More than the tables or the list hold: some notes are left out, and each on that played has its off.
     for (bool on_one_key : {false, true}) {
         Rig rig({scale(0, 0, 13), random(0, 100, 0, 1)});
