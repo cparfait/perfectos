@@ -94,8 +94,8 @@ NoteChain::Waiting NoteChain::Waits::pop() {
 void NoteChain::set(const NoteFxChain& chain) {
     for (unsigned n = 0; n < note_fx_slots; ++n) {
         const auto &a = fx.slots[n], &b = chain.slots[n];
-        if (a.kind != b.kind || a.bypass != b.bypass) silence();
-        if (b.kind == NoteFxKind::Plugin && a.params[0] != b.params[0]) silence(); // another plug-in
+        if (a.kind != b.kind || a.bypass != b.bypass) restart();
+        if (b.kind == NoteFxKind::Plugin && a.params[0] != b.params[0]) restart(); // another plug-in
     }
     fx = chain;
     for (auto& slot : fx.slots) clamp_note_fx(slot);
@@ -110,11 +110,11 @@ void NoteChain::set_value(unsigned slot, unsigned param, int value) {
 }
 
 void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context) {
-    if (silent) { // what waits is dropped, but a note whose on or off was in it has begun or ended
+    if (drop) { // but a note whose on or off was in it has begun or ended
         for (const auto& event : held) if (event.kind == Kind::On || event.kind == Kind::Off) arrives(event);
-        for (unsigned n = 0; n < arrived.count; ++n) arrived.notes[n].key = silenced_key;
         held.clear();
     }
+    if (silent) for (unsigned n = 0; n < arrived.count; ++n) arrived.notes[n].key = silenced_key;
     for (const auto& event : list) if (event.kind != Kind::Off) held.push(event);
     for (NoteEvent off : list) {
         if (off.kind != Kind::Off) continue;
@@ -132,7 +132,7 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
         for (auto& table : tables) table.count = 0;
         chords = {};
         waits.count = owed = 0;
-        silent = false;
+        silent = drop = false;
     }
     for (unsigned n = arrived.count; n-- > 0;) {
         if (!arrived.notes[n].ended) continue;
@@ -174,6 +174,27 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
         later.at -= int32_t(frames);
         held.push(later);
     }
+}
+
+void NoteChain::shift(int32_t by) {
+    for (auto& event : held) if (!event.hand) event.at += by; // run() sorts it
+    for (unsigned n = 0; n < waits.count; ++n) {
+        const uint8_t place = waits.order[n];
+        auto& event = waits.notes[place].event;
+        if (!event.hand) event.at += by;
+        unsigned k = n;
+        for (; k > 0 && before(event, waits[k - 1].event); --k) waits.order[k] = waits.order[k - 1];
+        waits.order[k] = place;
+    }
+    for (auto& chord : chords) chord.first += by;
+}
+
+void NoteChain::leave(NoteList& list, const NoteContext& context) {
+    const NoteFxChain kept = fx;
+    fx = {};
+    restart();
+    run(list, 1u << 30, context);
+    fx = kept;
 }
 
 bool NoteChain::arrives(const NoteEvent& event) {

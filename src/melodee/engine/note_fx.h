@@ -48,11 +48,18 @@ struct NoteContext { double tick_frames, frame_rate; uint8_t root, scale; bool d
 
 class NoteChain {
 public:
-    // A kind, bypass or plug-in changed: silence() on the next run. Two slots of one kind that change places look like
-    // new values here: whoever moves slots calls silence().
+    // A kind, bypass or plug-in changed: restart(). Two slots of one kind that change places look like new values here:
+    // whoever moves slots calls restart().
     void set(const NoteFxChain& chain);
     void set_value(unsigned slot, unsigned param, int value); // from the next note
-    void silence() { silent = true; }                   // ends what sounds, drops what waits, on the next run's frame 0
+    void restart() { silent = true; }                   // ends what sounds, drops what the effects hold back, on the next run's frame 0
+    void silence() { silent = drop = true; }            // and the notes kept for a later window (a MIDI track's clip, read ahead)
+    // The windows start `by` frames earlier from the next one on: what waits keeps its time. Notes by hand are timed
+    // from the block, not from the window's time, and stay where they are.
+    void shift(int32_t by);
+    // The chain goes: what it plays ends, and the notes kept for later windows come out now, at their frames, past the
+    // effects. silence() and a run after it, so that the chain forgets them.
+    void leave(NoteList& list, const NoteContext& context);
     bool active() const { return fx.active(); }
     const NoteFxChain& chain() const { return fx; }     // as set
     bool waiting() const { return sounding || held.size() || waits.count; } // notes still to come or to end
@@ -137,7 +144,7 @@ private:
     std::array<Chord, note_fx_slots> chords {};
     std::array<Gathered, 256> gathered {}; // ons at one frame on their way into a STRUM: it needs them all for its order
     unsigned gathered_count = 0;
-    bool silent = false;
+    bool silent = false, drop = false;
     uint32_t last_id = 0, draws = 0;   // draws: RANDOM's notes by hand so far
 };
 

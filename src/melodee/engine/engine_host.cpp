@@ -737,7 +737,7 @@ void EngineHost::apply(const Command& c) {
         if (slot.fx_notes) { // into its MIDI FX
             if (c.index > 127) break;
             auto& id = slot.hand_ids[c.index];
-            if (id) end_note(slot, id, block_at); // pressed again before its release
+            if (id) end_note(slot, id, int32_t(block_at), true); // pressed again before its release
             NoteEvent note;
             note.key = int16_t(c.index); note.velocity = uint8_t(std::clamp<int>(c.value, 1, 127)); note.accent = 1;
             note.midi = c.pattern != 1 && !hand_early; note.hand = from_hand;
@@ -754,7 +754,7 @@ void EngineHost::apply(const Command& c) {
         if (slot.fx_notes) {
             slot.hand_ended.reset(c.index & 0xff);
             if (c.index > 127) break;
-            if (slot.hand_ids[c.index]) end_note(slot, slot.hand_ids[c.index], block_at);
+            if (slot.hand_ids[c.index]) end_note(slot, slot.hand_ids[c.index], int32_t(block_at), true);
             slot.hand_ids[c.index] = 0;
             break;
         }
@@ -1559,7 +1559,7 @@ void EngineHost::apply(const Command& c) {
         else if (c.pattern == note_fx_kind) next.slots[c.index] = new_note_fx(NoteFxKind(std::clamp<int>(c.value, 0, int(NoteFxKind::Count) - 1)));
         else break;
         chain.set(next);
-        chain.silence(); // of the same kind too: slots that close up or change places
+        chain.restart(); // of the same kind too: slots that close up or change places
         follow_note_fx(c.track);
         break;
     }
@@ -1819,54 +1819,63 @@ NoteContext EngineHost::note_context(unsigned t) const {
     return {tick_length(), double(dsp::sample_rate()), note_root, note_scale, slots[t].drums, t};
 }
 
-uint32_t EngineHost::start_note(Slot& slot, NoteEvent note, int32_t length) {
-    if (note.key < 0 || note.key > 127) return 0;
-    note.id = slot.note_fx->next_id();
-    note.at = int32_t(block_at);
-    slot.notes->push(note);
-    return length < 0 || owe_off(slot, note.id, note.key, length, note.sound) ? note.id : 0;
+int64_t EngineHost::note_fx_back(unsigned t) const {
+    return std::min(midi_early(t), int64_t(clock.latency_frames())); // no further: a note waits no longer than its sound does
 }
 
-void EngineHost::end_note(Slot& slot, uint32_t id, unsigned at) {
+uint32_t EngineHost::start_note(Slot& slot, NoteEvent note, int32_t length, int64_t shift) {
+    if (note.key < 0 || note.key > 127) return 0;
+    note.id = slot.note_fx->next_id();
+    note.at = note.hand ? int32_t(block_at) : window_shifted(slot, shift);
+    slot.notes->push(note);
+    return length < 0 || owe_off(slot, note.id, note.key, length, note.sound, note.at) ? note.id : 0;
+}
+
+void EngineHost::end_note(Slot& slot, uint32_t id, int32_t at, bool hand) {
     NoteEvent off;
-    off.kind = NoteEvent::Kind::Off; off.id = id; off.at = int32_t(at);
+    off.kind = NoteEvent::Kind::Off; off.id = id; off.at = at; off.hand = hand;
     slot.notes->push(off);
     for (auto& owed : slot.offs) if (owed.key >= 0 && owed.id == id) owed.key = -1;
     if (slot.held.id == id) slot.held = {};
 }
 
-// Note `id`, on `key` now, ends `length` frames from block_at; the one that was to end there before it, now: but one
+void EngineHost::end_by(Slot& slot, uint32_t id, int32_t at) {
+    for (const auto& off : slot.offs) if (off.key >= 0 && off.id == id) at = std::min(at, int32_t(block_at) + off.samples);
+    end_note(slot, id, at);
+}
+
+// Note `id`, on `key` now, ends `length` frames from `at`; the one that was to end there before it, at `at`: but one
 // that sounds not for one that is silent (a frozen track's clip).
-bool EngineHost::owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool sound) {
+bool EngineHost::owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool sound, int32_t at) {
     for (auto& off : slot.offs) {
         if (off.key < 0 || !off.id) continue;
         if (off.id == id) off.key = -1; // a slide: its end moves
-        else if (off.key == key && off.sound == sound) end_note(slot, off.id, block_at);
+        else if (off.key == key && off.sound == sound) end_by(slot, off.id, at);
     }
     for (auto& off : slot.offs)
-        if (off.key < 0) { off = {key, length, id, sound}; return true; }
-    end_note(slot, id, block_at); // no room: end it now rather than hang
+        if (off.key < 0) { off = {key, at - int32_t(block_at) + length, id, sound}; return true; }
+    end_note(slot, id, at); // no room: end it now rather than hang
     return false;
 }
 
 void EngineHost::press_note(Slot& slot, uint32_t id, int key, int value) {
     NoteEvent press;
     press.kind = NoteEvent::Kind::Pressure; press.id = id; press.key = int16_t(key); press.velocity = uint8_t(std::clamp(value, 0, 127));
-    press.hand = from_hand; press.at = int32_t(block_at);
+    press.hand = from_hand; press.at = from_hand ? int32_t(block_at) : window_shifted(slot, midi_shift);
     slot.notes->push(press);
 }
 
-void EngineHost::end_owed(Slot& slot) {
+void EngineHost::end_owed(Slot& slot, int32_t at) {
     for (auto& off : slot.offs) {
         if (off.key < 0) continue;
-        if (off.id) { end_note(slot, off.id, block_at); continue; }
+        if (off.id) { end_by(slot, off.id, at); continue; }
         engine_note_off(slot, off.key);
         off.key = -1;
     }
     slot.held = {};
 }
 
-void EngineHost::drop_notes(unsigned t) {
+void EngineHost::drop_notes(unsigned t, bool said) {
     auto& slot = slots[t];
     if (!slot.fx_notes) return;
     slot.notes->clear(); // not begun
@@ -1882,22 +1891,54 @@ void EngineHost::drop_notes(unsigned t) {
     slot.arp_id = 0;
     slot.note_fx->silence();
     slot.note_fx->run(*slot.notes, 1, note_context(t));
-    play_notes(t, slot, true);
+    if (!said) play_notes(t, slot, true, int64_t(frame_now));
     slot.notes->clear();
+    slot.note_out->due[0].fill(INT64_MIN); // a new start is as late as it is; not before what the hand played
+}
+
+// What the old way has sent ahead by now (play_ahead()) the chain still holds: it goes out, each note to its own end.
+void EngineHost::leave_note_fx(unsigned t) {
+    auto& slot = slots[t];
+    const int64_t start = int64_t(frame_now) - slot.fx_back;
+    slot.notes->clear();
+    slot.note_fx->leave(*slot.notes, note_context(t));
+    play_notes(t, slot, true, start);
+    for (const auto& owed : slot.offs) {
+        if (owed.key < 0 || !owed.id || !midi_offs_held) continue;
+        for (auto& off : midi_offs)
+            if (off.on && off.track == t && off.key == owed.key && off.at == ~uint64_t(0)) off.at = uint64_t(std::max<int64_t>(0, start + owed.samples));
+    }
+    drop_notes(t, true);
 }
 
 void EngineHost::follow_note_fx(unsigned t) {
     auto& slot = slots[t];
     const bool on = slot.note_fx->active() && note_fx_takes(slot.kind) && note_fx_allowed;
     if (on == slot.fx_notes) return;
-    midi_all_off(t, frame_now);
     if (on) {
+        slot.fx_back = int32_t(note_fx_back(t));
+        for (auto& due : slot.note_out->due) due.fill(INT64_MIN);
+        // What went out ends where the chain's notes begin. A clip's read ahead, from there on, goes on to its own end.
+        const int64_t start = int64_t(frame_now) - slot.fx_back, after = due_after(t, false);
+        const bool hand = from_hand;
+        from_hand = false;
+        if (midi_offs_held) for (auto& off : midi_offs) {
+            if (!off.on || off.track != t) continue;
+            const int64_t begun = off.due - after; // not let go before that, though the track's DELAY has changed since
+            const bool ahead = off.at != ~uint64_t(0) && begun >= start;
+            const auto at = uint64_t(std::max<int64_t>({0, begun, ahead ? int64_t(off.at) : start}));
+            slot.note_out->due[0][off.key] = std::max(slot.note_out->due[0][off.key], ahead ? off.due : int64_t(at) + after);
+            if (ahead) { off.at = at; continue; }
+            emit(off_event(off, at));
+            off.on = false;
+        }
+        from_hand = hand;
         end_owed(slot);
         for (unsigned key = 0; key < 128; ++key)
             if (slot.hand_down.test(key)) engine_note_off(slot, int(key)); // its release finds no note of the chain's
         slot.hand_down.reset();
     } else {
-        drop_notes(t);
+        leave_note_fx(t);
     }
     slot.fx_notes = on;
 }
@@ -1914,27 +1955,51 @@ void EngineHost::run_note_fx(unsigned frames) {
                 if ((e.kind == NoteEvent::Kind::On || e.kind == NoteEvent::Kind::Slide) && e.at == press.at && e.key == press.key) press.id = e.id;
         }
         slot.note_fx->run(list, frames, note_context(t));
-        play_notes(t, slot, false);
+        const int64_t start = int64_t(frame_now) - slot.fx_back;
+        play_notes(t, slot, false, start);
         list.clear();
+        if (const int32_t by = int32_t(note_fx_back(t)) - slot.fx_back) { // DELAY or the latency changed: what waits keeps its time
+            slot.fx_back += by;
+            slot.note_fx->shift(by);
+            for (auto& off : slot.offs) if (off.id) off.samples += by;
+        }
     }
+}
+
+// On top of the frame: what emit() adds, and the latency of what goes out when it is heard.
+int64_t EngineHost::due_after(unsigned t, bool hand) const {
+    const int64_t delay = track_delay(t);
+    return hand ? delay - int64_t(block) : delay + pdc.total + int64_t(clock.latency_frames());
+}
+
+// DELAY turned, or a jump, can put a note before one that has gone out on its key, whose off would then come before its
+// on and leave it sounding: such a note starts at the other's end. One by hand does not wait for the sequencer's.
+uint64_t EngineHost::note_at(unsigned t, int key, bool hand, int64_t at) {
+    auto& due = slots[t].note_out->due;
+    const int64_t after = due_after(t, hand);
+    int64_t when = std::max(std::max<int64_t>(at, 0) + after, due[1][size_t(key)]);
+    if (!hand) when = std::max(when, due[0][size_t(key)]);
+    due[hand][size_t(key)] = when;
+    return uint64_t(when - after);
 }
 
 // The list in its own order: at one frame a key's off may follow its on there. MIDI out first, then the engine's calls
 // among those the pass kept, after them at one frame, so a value is there before the note it was set for.
-void EngineHost::play_notes(unsigned t, Slot& slot, bool now) {
+void EngineHost::play_notes(unsigned t, Slot& slot, bool now, int64_t start) {
     using Kind = NoteEvent::Kind;
     auto& list = *slot.notes;
     const bool hand = from_hand, muted = note_muted(t), deep = slot.freeze && slot.freeze->deep;
     unsigned count = 0;
     for (auto& e : list) {
-        const uint64_t at = frame_now + uint64_t(e.at);
         // Mute Notes (issue 27): nothing new, a repeat neither (what goes out by MIDI: out_wanted()).
         if (muted && e.kind == Kind::Slide) { e.kind = Kind::Off; e.key = e.from; }
         if ((muted || deep) && e.kind == Kind::On) e.sound = false;
         if (slot.freeze && !deep && e.sound && (e.kind == Kind::On || e.kind == Kind::Slide)) wake(slot); // a late repeat too
         count += e.sound;
         if (!e.midi) continue;
+        const int64_t frame = std::max<int64_t>(0, (e.hand ? int64_t(frame_now) : start) + e.at);
         from_hand = e.hand;
+        const uint64_t at = note_at(t, e.key, e.hand, frame);
         const bool room = !midi_offs_held || std::any_of(midi_offs.begin(), midi_offs.end(), [](const auto& off) { return !off.on; });
         switch (e.kind) {
         case Kind::On: if (room) midi_note(t, e.key, e.velocity, at, -1); break; // else no off would be kept for it
@@ -1942,16 +2007,17 @@ void EngineHost::play_notes(unsigned t, Slot& slot, bool now) {
         case Kind::Slide: // over each other, which a mono synth plays legato; a tie goes on (one that began muted goes out now)
             if (e.from == e.key && midi_hold(t, e.key, INT64_MAX, at)) break;
             if (room) midi_note(t, e.key, e.velocity, at, -1);
-            if (e.from != e.key) midi_note_off(t, e.from, at);
+            if (e.from != e.key) midi_note_off(t, e.from, note_at(t, e.from, e.hand, int64_t(at)));
             break;
         case Kind::Pressure: press_out(t, slot, unsigned(e.key), e.velocity, at); break;
         }
     }
     from_hand = hand;
 
-    auto call_of = [](const NoteEvent& e) {
+    auto frame_of = [](const NoteEvent& e) { return uint16_t(std::max(e.at, 0)); }; // below 0: a MIDI track's, late
+    auto call_of = [&](const NoteEvent& e) {
         EngineCall call;
-        call.frame = uint16_t(e.at);
+        call.frame = frame_of(e);
         call.a = e.key;
         switch (e.kind) {
         case Kind::On: return note_call(e.key, e.velocity, e.accent, e.step, call.frame);
@@ -1967,7 +2033,7 @@ void EngineHost::play_notes(unsigned t, Slot& slot, bool now) {
         unsigned k = 0;
         for (const auto& e : list) {
             if (!e.sound) continue;
-            while (k < kept && slot.calls[k].frame <= e.at) make_call(t, slot, slot.calls[k++]);
+            while (k < kept && slot.calls[k].frame <= frame_of(e)) make_call(t, slot, slot.calls[k++]);
             make_call(t, slot, call_of(e));
         }
         while (k < kept) make_call(t, slot, slot.calls[k++]);
@@ -1980,7 +2046,7 @@ void EngineHost::play_notes(unsigned t, Slot& slot, bool now) {
     for (const NoteEvent* e = list.end(); e != list.begin();) {
         --e;
         if (!e->sound) continue;
-        while (from > 0 && slot.calls[from - 1].frame > e->at) slot.calls[--to] = slot.calls[from - 1], --from;
+        while (from > 0 && slot.calls[from - 1].frame > frame_of(*e)) slot.calls[--to] = slot.calls[from - 1], --from;
         slot.calls[--to] = call_of(*e);
     }
 }
@@ -2044,7 +2110,7 @@ void EngineHost::run_offs(Slot& slot, unsigned frames) {
         if (off.key < 0) continue;
         if (off.id) { // in the track's MIDI FX: on its frame, so that a block's length changes nothing
             if (off.samples >= int32_t(frames)) off.samples -= int32_t(frames);
-            else end_note(slot, off.id, block_at + unsigned(std::max(off.samples, 0)));
+            else end_note(slot, off.id, int32_t(block_at) + off.samples);
             continue;
         }
         // Melodee lets go at the run the end falls in; the stock app (use_stock_pads()) on its frame (a run starts on
@@ -2799,7 +2865,7 @@ void EngineHost::bar_start() {
             // A MIDI track that read this launch ahead (play_ahead()) sent these already, ahead of the notes it sent.
             const bool sent = slot.kind == EngineKind::Midi && slot.ahead_bar == tick_now && slot.ahead_queued == slot.queued;
             if (slot.kind == EngineKind::Midi && slot.queued != slot.pattern && !sent) { // the old pattern's notes end
-                if (clip_fx(t)) end_owed(slot); else midi_all_off(t, early_frame(t));
+                if (slot.fx_notes) end_owed(slot, window_at(slot, early_frame(t))); else midi_all_off(t, early_frame(t));
             }
             leave_pattern(t, slot.queued);
             slot.set_pattern(slot.queued, tick_now); slot.queued = 255;
@@ -2827,7 +2893,7 @@ void EngineHost::bar_start() {
         bar_now.store(song_bar_now, std::memory_order_relaxed); // the song's end: the playhead stays on its last bar line
         if (rendering && stock_song_tail) render_out.tail_for(uint32_t(uint64_t(stock_song_tail) * render_out.rate() / uint32_t(dsp::model_rate)), block_at);
         else if (rendering) render_out.tail(); // on until the mix falls silent
-        for (auto& s : slots) end_owed(s);
+        for (unsigned t = 0; t < track_count; ++t) end_owed(slots[t], window_at(slots[t], early_frame(t)));
         drop_punches(); // no tick comes to end them
         return;
     }
@@ -2879,8 +2945,8 @@ void EngineHost::relaunch_waits() {
 // launch or Play (off: a launch).
 void EngineHost::stop_track(unsigned t) {
     auto& slot = slots[t % track_count];
-    end_owed(slot);
-    if (slot.kind == EngineKind::Midi && !clip_fx(t)) midi_all_off(t % track_count, frame_now + block_at);
+    end_owed(slot, window_shifted(slot, 0));
+    if (slot.kind == EngineKind::Midi && !slot.fx_notes) midi_all_off(t % track_count, frame_now + block_at);
     slot.silent = true;
     slot.follow_do = 0;
     positions_now[t % track_count].store(-1, std::memory_order_relaxed);
@@ -2930,7 +2996,7 @@ void EngineHost::follow(unsigned t) {
     follows_now[t].store(follows_now[t].load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
     if (to < 0) { stop_track(t); return; } // STOP
     if (slot.kind == EngineKind::Midi && unsigned(to) != slot.pattern) { // as a launch
-        if (clip_fx(t)) end_owed(slot); else midi_all_off(t, early_frame(t));
+        if (slot.fx_notes) end_owed(slot, window_at(slot, early_frame(t))); else midi_all_off(t, early_frame(t));
     }
     leave_pattern(t, unsigned(to));
     slot.set_pattern(uint8_t(to), tick_now);
@@ -2962,13 +3028,13 @@ void EngineHost::clip_ends() {
 void EngineHost::let_go(unsigned t) {
     t %= track_count;
     auto& slot = slots[t];
-    end_owed(slot);
+    end_owed(slot, window_at(slot, early_frame(t)));
     if (slot.engine) {
         EngineCall call;
         call.op = EngineCall::Op::AllOff;
         if (!keep_call(slot, call)) make_call(t, slot, call);
     }
-    if (!clip_fx(t)) midi_all_off(t, early_frame(t));
+    if (!slot.fx_notes) midi_all_off(t, early_frame(t));
 }
 
 void EngineHost::clips_at_bar(bool force) {
@@ -3025,7 +3091,7 @@ void EngineHost::mtc_place(double seconds) {
             song_bar_now = b ? b - 1 : 0; // the first tick's bar_start() moves it on to b (and finds its end)
         } else if (!song.looping() && !song_recording && b >= std::max(song.length(), 1u)) {
             running = false; // past the song's end
-            for (auto& s : slots) end_owed(s);
+            for (unsigned t = 0; t < track_count; ++t) end_owed(slots[t], window_at(slots[t], early_frame(t)));
             drop_punches();
         } else {
             song_bar_now = b;
@@ -3185,11 +3251,11 @@ void EngineHost::run_hits(unsigned t, Slot& slot, unsigned frames) {
 }
 
 void EngineHost::play_hit(unsigned t, Slot& slot, const PendingHit& hit, uint64_t at) {
-    if (clip_fx(t)) {
+    if (slot.fx_notes) {
         NoteEvent note;
         note.key = hit.midi; note.velocity = hit.velocity; note.accent = hit.accent ? accent_gain : 1.0f; note.step = hit.step;
         note.sound = hit.sound; note.place = hit.place;
-        if (note.sound || out_wanted(t, note.key)) start_note(slot, note, hit.length);
+        if (note.sound || out_wanted(t, note.key)) start_note(slot, note, hit.length, hit.shift);
         hits_played.fetch_add(1, std::memory_order_relaxed);
         return;
     }
@@ -3367,7 +3433,7 @@ void EngineHost::midi_note(unsigned t, int key, int velocity, uint64_t at, int64
     event(MidiOutEvent::Kind::NoteOn, uint8_t(std::clamp(velocity, 1, 127)), at);
     for (auto& off : midi_offs)
         if (!off.on) {
-            off = {true, channel, uint8_t(key), uint8_t(t), length >= 0 ? at + uint64_t(length) : ~uint64_t(0), dest};
+            off = {true, channel, uint8_t(key), uint8_t(t), length >= 0 ? at + uint64_t(length) : ~uint64_t(0), dest, int64_t(at) + due_after(t, from_hand)};
             midi_offs_held = true;
             return;
         }
@@ -3580,7 +3646,7 @@ void EngineHost::midi_all_off(unsigned track, uint64_t at) {
     from_hand = false;
     for (auto& off : midi_offs)
         if (off.on && (track == 255 || off.track == track % track_count)) {
-            emit(off_event(off, at));
+            emit(off_event(off, slots[off.track].fx_notes ? note_at(off.track, off.key, false, int64_t(at)) : at));
             off.on = false;
         }
     from_hand = by;
@@ -3834,10 +3900,11 @@ void EngineHost::play_event(unsigned t, Slot& slot, const Pattern& pattern, size
     slot.held = {};
     // For RANDOM: where the note is, so that each pass from the top draws the same (step_sound()'s way).
     const uint32_t place = std::max(step_hash(e.tick * 0x9e3779b9u ^ uint32_t(e.key) << 24 ^ direction_seed(t, pass, 0x3d1f)), 1u);
-    const bool in_fx = clip_fx(t);
+    const bool in_fx = slot.fx_notes;
+    const int32_t in_at = window_shifted(slot, midi_shift);
     // A line held into this note from the other side of a chain's coming or going, or that sounded where this one does
     // not (a print took over), ends, and the note starts it again.
-    if (from.id && (!in_fx || from.sound != sound || !(sound || out_wanted(t, e.key)))) { end_note(slot, from.id, block_at); from = {}; }
+    if (from.id && (!in_fx || from.sound != sound || !(sound || out_wanted(t, e.key)))) { end_by(slot, from.id, in_at); from = {}; }
     if (in_fx && !sound && !out_wanted(t, e.key)) {
         // Frozen and with no MIDI out: its print has it, and only what the hand plays goes through the chain.
     } else if (in_fx) {
@@ -3846,11 +3913,11 @@ void EngineHost::play_event(unsigned t, Slot& slot, const Pattern& pattern, size
         note.sound = sound; note.place = place;
         uint32_t id = from.id;
         if (id) {
-            note.kind = NoteEvent::Kind::Slide; note.id = id; note.from = from.key; note.glide = from.glide; note.at = int32_t(block_at);
+            note.kind = NoteEvent::Kind::Slide; note.id = id; note.from = from.key; note.glide = from.glide; note.at = in_at;
             slot.notes->push(note);
-            if (!owe_off(slot, id, e.key, samples, sound)) id = 0;
+            if (!owe_off(slot, id, e.key, samples, sound, in_at)) id = 0;
         } else {
-            id = start_note(slot, note, samples);
+            id = start_note(slot, note, samples, midi_shift);
         }
         if (legato && id) holding = {int16_t(e.key), int16_t(e.key), (e.flags & step_slide) != 0, id, sound};
     } else {
@@ -4083,7 +4150,7 @@ void EngineHost::play_ahead(unsigned t, Slot& slot, bool seq) {
         if (queued && slot.ahead_bar != next_bar) { // the launch's: the old pattern's notes end, the new one's program
             slot.ahead_bar = next_bar; slot.ahead_queued = slot.queued;
             const uint64_t at = uint64_t(std::max<int64_t>(0, int64_t(frame_now + block_at) + shift));
-            if (slot.queued != slot.pattern) midi_all_off(t, at);
+            if (slot.queued != slot.pattern) { if (slot.fx_notes) end_owed(slot, window_at(slot, at)); else midi_all_off(t, at); }
             midi_program(t, at, false, slot.queued);
         }
         midi_shift = shift;

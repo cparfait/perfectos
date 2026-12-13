@@ -190,6 +190,9 @@ public:
     // Track `t`'s notes go through its MIDI FX (engine/note_fx.h): the chain changes something, its engine takes one,
     // and a block is one dispatch (the old way its engines have played before the chain could run).
     bool note_fx_on(unsigned t) const;
+    // Its chain works on MIDI time, that many frames before the block's: the part of a MIDI track's negative DELAY the
+    // output's latency covers (0: no negative DELAY), so a clip's note goes out when it would without a chain.
+    int64_t note_fx_back(unsigned t) const;
     // From the next block: every track plays as if it had no MIDI FX (the auto sampler: the key it asks for).
     void leave_out_note_fx(bool out) { note_fx_out = out; }
     // Tests: one dispatch, but each track's engine cut wherever the old way cut every track, so the two sound the same
@@ -663,6 +666,12 @@ private:
         std::unique_ptr<NoteChain> note_fx = std::make_unique<NoteChain>();
         std::unique_ptr<NoteList> notes = std::make_unique<NoteList>();
         std::array<uint32_t, 128> hand_ids {};
+        int32_t fx_back = 0;    // the chain's window starts that many frames before the block (note_fx_back()), as of this block
+        // Its notes by MIDI: when each key's last event goes out (note_at()), by the sequencer [0] and by hand [1].
+        struct NoteOut {
+            std::array<std::array<int64_t, 128>, 2> due {};
+        };
+        std::unique_ptr<NoteOut> note_out = std::make_unique<NoteOut>();
         std::bitset<256> hand_down {}, hand_ended {};
         uint32_t arp_id = 0;  // the arp's last note
         bool drums = false;   // on the Drums layout
@@ -684,20 +693,28 @@ private:
     void make_call(unsigned t, Slot& slot, const EngineCall& call); // one kept call, now
     void render_engine(unsigned t, Slot& slot, unsigned at, unsigned frames); // the engine's frames [at, at + frames)
     void play_calls(unsigned t, Slot& slot, unsigned frames);   // the engine over the whole block, each call at its frame
-    // MIDI FX. A track's notes on their way into its chain (Slot::fx_notes; only then are these called): a note starts
-    // at block_at, and ends by itself `length` frames on (below 0: end_note() ends it). Its id; 0 when it has ended
-    // already (no room to keep its end). Kits never come here: their keys hold more than a note's number.
-    uint32_t start_note(Slot& slot, NoteEvent note, int32_t length = -1);
-    void end_note(Slot& slot, uint32_t id, unsigned at); // its off, `at` frames into the block; nothing after it goes on from it
-    bool owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool sound);
+    // MIDI FX. A track's notes on their way into its chain (Slot::fx_notes; only then are these called), at frames of its
+    // window: the block's for a note by hand, else MIDI time's, from fx_back frames before the block (window_at()). A
+    // note starts at block_at, its MIDI `shift` frames from there, and ends by itself `length` frames on (below 0:
+    // end_note() ends it). Its id; 0 when it has ended already (no room to keep its end). Kits never come here: their
+    // keys hold more than a note's number.
+    uint32_t start_note(Slot& slot, NoteEvent note, int32_t length = -1, int64_t shift = 0);
+    void end_note(Slot& slot, uint32_t id, int32_t at, bool hand = false); // its off; nothing after it goes on from it
+    void end_by(Slot& slot, uint32_t id, int32_t at); // the same at `at`, or where it ends by itself when that is before
+    bool owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool sound, int32_t at); // it started at `at`
     void press_note(Slot& slot, uint32_t id, int key, int value); // its pressure, 0..127
-    // Whether a clip's notes go there too: not yet those of a MIDI track with a negative DELAY, read ahead (play_ahead()).
-    bool clip_fx(unsigned t) const { return slots[t % track_count].fx_notes && !midi_early(t); }
-    void end_owed(Slot& slot);      // every note still owed an off (a clip's, the arp's, Note Repeat's) ends now, at block_at
-    void drop_notes(unsigned t);    // at a block's start: all the chain plays ends, and nothing waits in it
+    int32_t window_at(const Slot& slot, uint64_t frame) const { return int32_t(int64_t(frame) - int64_t(frame_now)) + slot.fx_back; }
+    int32_t window_shifted(const Slot& slot, int64_t shift) const { return window_at(slot, uint64_t(std::max<int64_t>(0, int64_t(frame_now + block_at) + shift))); }
+    void end_owed(Slot& slot, int32_t at = 0); // every note still owed an off (a clip's, the arp's, Note Repeat's) ends, in MIDI FX at `at`
+    // At a block's start: all the chain plays ends, and nothing waits in it. said: that went out already (leave_note_fx()).
+    void drop_notes(unsigned t, bool said = false);
+    void leave_note_fx(unsigned t); // at a block's start: a clip's notes read ahead go on without the chain
     void follow_note_fx(unsigned t); // at a block's start: the chain came or went, and what the track played before ends
     void run_note_fx(unsigned frames); // the block sequenced: each chain's notes to its engine's calls and MIDI out
-    void play_notes(unsigned t, Slot& slot, bool now); // what came out of it (now: straight into the engine)
+    // What came out of it, the sequencer's from MIDI frame `start` on (now: straight into the engine).
+    void play_notes(unsigned t, Slot& slot, bool now, int64_t start);
+    int64_t due_after(unsigned t, bool hand) const; // when a note's MIDI goes out, from its frame on, as emit() and the MIDI thread have it
+    uint64_t note_at(unsigned t, int key, bool hand, int64_t at); // its frame, but no event of a key before its last
     NoteContext note_context(unsigned t) const;
     uint8_t note_root = 0, note_scale = 0; // the project's key
     bool note_fx_out = false;              // leave_out_note_fx()
@@ -945,7 +962,7 @@ private:
     AudioClock clock;
     uint64_t frame_now = 0;                                                  // frames rendered before this block
     std::array<uint8_t, track_count> out_channel {}, out_mode {};
-    struct MidiOff { bool on = false; uint8_t channel = 1, key = 0, track = 0; uint64_t at = 0; MidiDest dest = MidiDest::Config; };
+    struct MidiOff { bool on = false; uint8_t channel = 1, key = 0, track = 0; uint64_t at = 0; MidiDest dest = MidiDest::Config; int64_t due = 0; }; // due: when its on goes out (due_after())
     static MidiOutEvent off_event(const MidiOff& off, uint64_t at) {
         MidiOutEvent e {MidiOutEvent::Kind::NoteOff, off.channel, off.key, 0, 0, at};
         e.dest = off.dest;
