@@ -8353,6 +8353,35 @@ void note_fx_midi_track() {
             }
         }
     }
+    // DELAY turned back leaves notes already sent past where the chain's begin. Two slots come on in one block, or one
+    // comes and goes: these notes keep their length, and only those begun before may be cut.
+    struct Turn { int from, to; };
+    for (Turn turn : {Turn {0, -5}, Turn {0, -50}, Turn {-5, -50}}) for (uint64_t latency : {384, 1024}) for (bool goes : {false, true}) {
+        unsigned ahead = 0;
+        for (unsigned at = 0; at < 5600; at += 61) {
+            Rig r(turn.from);
+            r.track().note_fx.slots[0] = r.track().note_fx.slots[1] = same;
+            r.track().note_fx.slots[0].bypass = r.track().note_fx.slots[1].bypass = true;
+            for (unsigned s = 0; s < 8; ++s) put(r.clip(), s, uint8_t(40 + s), 100);
+            r.load(latency);
+            r.send({T::Play});
+            r.render(8192 + at);
+            const auto sent = r.of(Out::NoteOn);
+            r.send({T::Param, 0, 0, midi_track::Delay, int16_t(turn.to)});
+            r.send({T::NoteFx, 0, note_fx_bypass, 0, 0});
+            r.send({T::NoteFx, 0, note_fx_bypass, uint16_t(goes ? 0 : 1), int16_t(goes)});
+            r.render(20000);
+            const auto start = r.now - 20000 - uint64_t(r.host->note_fx_back(0)); // where the chain's notes begin
+            for (const auto& on : sent) {
+                const auto ons = r.of(Out::NoteOn, on.e.a), offs = r.of(Out::NoteOff, on.e.a);
+                CHECK(ons.size() == 1 && offs.size() == 1);
+                const auto length = int64_t(offs[0].e.frame - on.e.frame);
+                CHECK(on.e.frame >= start ? std::llabs(length - 4961) <= 2 : length > 0 && length <= 4963);
+                ahead += on.e.frame >= start;
+            }
+        }
+        CHECK(ahead > 0);
+    }
     for (int from : {0, -50}) { // DELAY turned: the notes begun before it end, and repeat, when they would have
         const auto play = [&](bool turn) {
             Rig r(from);

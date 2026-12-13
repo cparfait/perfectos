@@ -727,7 +727,7 @@ private:
     uint64_t note_at(unsigned t, int key, bool hand, int64_t at); // its frame, but no event of a key before its last
     void clip_program(unsigned t, uint64_t at, int pattern_index = -1); // a clip's program, after the notes before it
     void play_waiting(Slot& slot, uint64_t before); // what waits behind the notes, up to frame `before`
-    void end_tails(unsigned t, uint64_t before, uint64_t cut = UINT64_MAX); // the offs held for frames before `before`; all of them at `cut` at the latest
+    void end_tails(unsigned t, uint64_t before, uint64_t cut = UINT64_MAX); // the offs held for frames before `before`; those of notes begun before `cut`, at `cut` at the latest
     NoteContext note_context(unsigned t) const;
     uint8_t note_root = 0, note_scale = 0; // the project's key
     bool note_fx_out = false;              // leave_out_note_fx()

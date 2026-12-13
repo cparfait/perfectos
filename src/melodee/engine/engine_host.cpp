@@ -2010,16 +2010,19 @@ void EngineHost::clip_program(unsigned t, uint64_t at, int pattern_index) {
 
 void EngineHost::end_tails(unsigned t, uint64_t before, uint64_t cut) {
     auto& slot = slots[t];
-    cut = std::min(cut, slot.cut_at);
-    if (std::min(slot.tail_at, cut) >= before) return;
+    if (std::min({slot.tail_at, cut, slot.cut_at}) >= before) return;
     const bool hand = from_hand;
     from_hand = false;
-    if (cut < before) slot.cut_at = UINT64_MAX; else cut = UINT64_MAX; // it comes later
+    const uint64_t all = slot.cut_at < before ? slot.cut_at : UINT64_MAX; // else it comes later
+    if (std::min(cut, slot.cut_at) < before) slot.cut_at = UINT64_MAX;
     slot.tail_at = UINT64_MAX;
+    const int64_t after = due_after(t, false);
     if (midi_offs_held) for (auto& off : midi_offs) {
         if (!off.on || off.track != t || open(off)) continue;
-        const uint64_t at = std::min(off.at, cut);
-        if (at >= before) { slot.tail_at = std::min(slot.tail_at, at); continue; }
+        uint64_t at = std::min(off.at, all);
+        const bool ahead = cut != UINT64_MAX && off.due - after >= int64_t(cut); // sent before the chain came: to its own end
+        if (!ahead) at = std::min(at, cut);
+        if (ahead || at >= before) { off.at = at; slot.tail_at = std::min(slot.tail_at, at); continue; }
         emit(off_event(off, note_at(t, off.key, false, int64_t(at))));
         off.on = false;
     }
