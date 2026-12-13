@@ -5,6 +5,7 @@
 #include "melodee/engine/arp.h"
 #include "melodee/engine/click_sounds.h"
 #include "melodee/engine/channel_strip.h"
+#include "melodee/engine/note_fx.h"
 #include "melodee/engine/note_repeat.h"
 #include "melodee/engine/command.h"
 #include "melodee/engine/compensation.h"
@@ -94,11 +95,6 @@ struct TrackPack {
     Track value;
     PlayPatterns patterns {};
 };
-
-// A sequenced note's own sound (step SOUND and PLAY): the sample slot it plays in place of its pad's (-1 the pad's),
-// the way it plays (StepPlay: Forward or Reverse, Random already turned into one of them) and the slice a SLICE RND
-// takes (a draw, modulo the chop's slices).
-struct StepSound { int32_t sample = -1; uint8_t play = 0; uint16_t pick = 0; bool own() const { return sample < 0 && !play; } };
 
 class EngineHost {
 public:
