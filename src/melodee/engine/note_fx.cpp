@@ -29,6 +29,12 @@ bool repeated(NoteEvent& note, int decay, int pitch) {
     return true;
 }
 
+// ECHO: the place of a repeat, for a draw of its own after it (RANDOM): the same each pass, 0 by hand as its note's.
+// The slot is in it, so that two ECHOs' repeats differ too.
+uint32_t repeat_place(uint32_t place, unsigned number, unsigned slot) {
+    return place ? std::max(step_hash(place ^ step_hash(number * note_fx_slots + slot + 0x51ed270bu)), 1u) : 0;
+}
+
 // STRUM: how long after a chord's first note another one still joins it.
 int32_t chord_frames(const NoteContext& context) { return int32_t(std::lround(context.frame_rate * 0.030)); }
 
@@ -317,11 +323,13 @@ void NoteChain::echo(unsigned slot, const NoteEvent& event, const NoteContext& c
     repeat.length = std::max(int32_t(int64_t(repeat.step) * params[4] / 100), 1);
     repeat.event.at += repeat.step;
     repeat.event.id = next_id();
+    repeat.event.place = repeat_place(event.place, 1, slot + 1);
     repeat.slot = uint8_t(slot + 1);
     repeat.left = uint8_t(params[1] - 1);
     repeat.decay = uint8_t(params[2]);
     repeat.pitch = int8_t(params[3]);
     repeat.source = event.id;
+    repeat.place = event.place;
     ++owed;
     waits.push(repeat);
 }
@@ -334,6 +342,7 @@ NoteChain::Waiting NoteChain::next_waiting() {
     Waiting next = waiting, off;
     next.event.at += next.step;
     next.event.id = next_id();
+    next.event.place = repeat_place(next.place, ++next.number, next.slot);
     next.source = 0;
     off.more = next.left && repeated(next.event, next.decay, next.pitch);
     off.event = waiting.event;

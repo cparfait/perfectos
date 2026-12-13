@@ -7521,6 +7521,11 @@ void note_fx_effects() {
         for (int at : {0, 10000, 20000}) for (int key : {60, 64}) rig.note(key, at, 500);
         rig.play(25000);
         CHECK((rig.at(K::On) == Times {{0, 60}, {794, 64}, {10000, 64}, {10794, 60}, {20000, 60}, {20794, 64}}));
+        Player mixed({strum(18, 2)}); // a single note is a chord of one: it turns Alternate round too
+        for (int at : {0, 20000}) for (int key : {60, 64}) mixed.note(key, at, 500);
+        mixed.note(72, 10000, 500);
+        mixed.play(25000);
+        CHECK((mixed.at(K::On) == Times {{0, 60}, {794, 64}, {10000, 72}, {20000, 60}, {20794, 64}}) && mixed.over());
         Player single({strum(120)});
         for (int n = 0; n < 5; ++n) single.note(60 + n, 50 + n * 1400, 100);
         single.play(10000);
@@ -7674,10 +7679,46 @@ void note_fx_effects() {
         rig.play(50000);
         CHECK((rig.at(K::On) == Times {{0, 60}, {11025, 60}, {12025, 64}, {22050, 60}, {23050, 64}}) && (rig.at(K::Slide) == Times {{1000, 64}}));
         CHECK((rig.at(K::Off) == Times {{1500, 64}, {12025, 60}, {12525, 64}, {23050, 60}, {23550, 64}}) && rig.over());
+        std::set<uint32_t> places;
         for (const auto& e : rig.of(K::On)) {
-            CHECK(!e.midi && e.sound && e.hand && e.place == 77 && e.step.sample == 5 && !e.glide && e.from == -1);
+            places.insert(e.place);
+            CHECK((e.place == 77) == (e.at == 0) && e.place); // a repeat has a place of its own
+            CHECK(!e.midi && e.sound && e.hand && e.step.sample == 5 && !e.glide && e.from == -1);
             CHECK(e.velocity == (e.key == 64 ? 80 : 100));
         }
+        CHECK(places.size() == 3); // the two repeats of the on; the slide's, from the same place here, draw as those
+    }
+    { // RANDOM draws each repeat for itself, from a clip the same each time from the top; by hand the place stays 0
+        auto played = [&](std::initializer_list<NoteFxSlot> slots, bool clip) {
+            Player rig(slots);
+            for (int n = 0; n < 200; ++n) {
+                rig.note(60, n * 50000, 100);
+                if (clip) for (size_t k = rig.to_come.size() - 2; k < rig.to_come.size(); ++k) rig.to_come[k].place = step_hash(uint32_t(n) + 1);
+            }
+            rig.play(200 * 50000);
+            CHECK(rig.over());
+            std::vector<unsigned> got(200); // bit k: the note's repeat k played, bit 0 the note
+            for (const auto& e : rig.of(K::On)) {
+                CHECK((e.place != 0) == clip);
+                got[size_t(e.at / 50000)] |= 1u << (e.at % 50000 / 11025);
+            }
+            return got;
+        };
+        for (bool clip : {true, false}) {
+            const auto got = played({echo(6, 3, 0), random(0, 50, 0, 1)}, clip);
+            std::array<int, 5> of_four {};
+            for (unsigned bits : got) ++of_four[std::bitset<4>(bits).count()];
+            CHECK(of_four[1] > 25 && of_four[2] > 45 && of_four[3] > 25 && of_four[0] < 35 && of_four[4] < 35);
+            if (clip) CHECK(got == played({echo(6, 3, 0), random(0, 50, 0, 1)}, true));
+        }
+        // Two ECHOs: the first one's repeat and the second one's are not drawn alike, though both are a first repeat.
+        Player two({echo(6, 1, 0), echo(9, 1, 0)});
+        two.note(60, 0, 100);
+        two.to_come[0].place = 77;
+        two.play(60000);
+        std::set<uint32_t> places;
+        for (const auto& e : two.of(K::On)) places.insert(e.place);
+        CHECK(two.of(K::On).size() == 4 && places.size() == 4 && two.over());
     }
     { // a chord strummed, then repeated
         Player rig({strum(18), echo(6, 1, 0)});

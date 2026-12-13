@@ -25,7 +25,7 @@ struct NoteEvent {
     uint8_t velocity = 100;  // On, Slide; Pressure: its value
     float accent = -1;       // as engine_note_on()'s
     StepSound step;
-    uint32_t place = 0;      // a clip note's draw: its tick, key, pass and track mixed (step_hash()); 0 by hand
+    uint32_t place = 0;      // a clip note's draw: its tick, key, pass and track mixed (step_hash()); 0 by hand. ECHO gives each repeat its own
 };
 
 class NoteList {
@@ -84,6 +84,8 @@ private:
         int8_t pitch = 0;
         bool more = false;                     // a repeat's off: one more waits, and its off takes this one's place
         int32_t step = 0, length = 0;          // frames; step 0: not a repeat
+        uint8_t number = 1;                    // of the repeat, from 1
+        uint32_t place = 0;                    // its source's
         uint32_t source = 0;                   // the first repeat: of this note, whose end may still make it shorter
     };
     struct Waits { // in time order, as a NoteList; only the numbers in `order` move
