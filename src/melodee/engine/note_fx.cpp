@@ -35,7 +35,7 @@ uint32_t repeat_place(uint32_t place, unsigned number, unsigned slot) {
     return place ? std::max(step_hash(place ^ step_hash(number * note_fx_slots + slot + 0x51ed270bu)), 1u) : 0;
 }
 
-// STRUM: how long after a chord's first note another one still joins it.
+// STRUM: how far from a chord's first note another one still joins it (before it too: DELAY turned, a jump).
 int32_t chord_frames(const NoteContext& context) { return int32_t(std::lround(context.frame_rate * 0.030)); }
 
 // SCALE: the key on the scale, -1 when FIT is Drop and it is not on it.
@@ -284,7 +284,7 @@ void NoteChain::strum_chord(unsigned slot, NoteList& out, const NoteContext& con
     for (unsigned n = 0; n < gathered_count; ++n) {
         if (gathered[n].slot != slot) continue;
         const NoteEvent& note = gathered[n].event;
-        if (!count && (!chord.open || note.at - chord.first > chord_frames(context))) {
+        if (!count && (!chord.open || std::abs(note.at - chord.first) > chord_frames(context))) {
             const bool down = params[1] == 1 || (params[1] == 2 && chord.next_down);
             chord = {true, down, !down, note.at, 0};
         }

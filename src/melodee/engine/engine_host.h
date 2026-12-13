@@ -191,7 +191,8 @@ public:
     // and a block is one dispatch (the old way its engines have played before the chain could run).
     bool note_fx_on(unsigned t) const;
     // Its chain works on MIDI time, that many frames before the block's: the part of a MIDI track's negative DELAY the
-    // output's latency covers (0: no negative DELAY), so a clip's note goes out when it would without a chain.
+    // output's latency covers less a block (0: no negative DELAY), so a clip's note goes out when it would without a
+    // chain and the MIDI thread has it a block before. Down to a block below 0: the window is then after the block's.
     int64_t note_fx_back(unsigned t) const;
     // From the next block: every track plays as if it had no MIDI FX (the auto sampler: the key it asks for).
     void leave_out_note_fx(bool out) { note_fx_out = out; }
@@ -678,6 +679,9 @@ private:
         };
         std::unique_ptr<NoteOut> note_out = std::make_unique<NoteOut>();
         uint64_t program_at = UINT64_MAX;
+        // By MIDI the key a slide leaves goes on over the next (midi_offs holds its off): the first such off's frame at
+        // the earliest, and where a launch or a stop ends them all.
+        uint64_t tail_at = UINT64_MAX, cut_at = UINT64_MAX;
         std::bitset<256> hand_down {}, hand_ended {};
         uint32_t arp_id = 0;  // the arp's last note
         bool drums = false;   // on the Drums layout
@@ -723,6 +727,7 @@ private:
     uint64_t note_at(unsigned t, int key, bool hand, int64_t at); // its frame, but no event of a key before its last
     void clip_program(unsigned t, uint64_t at, int pattern_index = -1); // a clip's program, after the notes before it
     void play_waiting(Slot& slot, uint64_t before); // what waits behind the notes, up to frame `before`
+    void end_tails(unsigned t, uint64_t before, uint64_t cut = UINT64_MAX); // the offs held for frames before `before`; all of them at `cut` at the latest
     NoteContext note_context(unsigned t) const;
     uint8_t note_root = 0, note_scale = 0; // the project's key
     bool note_fx_out = false;              // leave_out_note_fx()
@@ -932,7 +937,7 @@ private:
     void midi_note(unsigned t, int key, int velocity, uint64_t at, int64_t length); // and its off after `length` frames (-1 none)
     void midi_note_off(unsigned t, int key, uint64_t at);
     bool midi_hold(unsigned t, int key, int64_t length, uint64_t at); // a tie: the note sounding goes on `length` frames from `at`
-    void midi_offs_due(uint64_t until);                                      // offs before `until`, at their frames
+    void midi_offs_due(uint64_t until);                                      // offs before `until`, at their frames (a track's with MIDI FX: end_tails())
     void midi_all_off(unsigned track, uint64_t at);                         // 255: every track's
     // A MIDI track's own parameter beyond port and channel: a controller value goes out as a CC; bank and
     // program (any of the three) as the bank selects that are on, then the program, when it is on.
@@ -981,6 +986,7 @@ private:
         if (off.dest != MidiDest::Config) e.track = off.track;
         return e;
     }
+    static bool open(const MidiOff& off) { return off.at >= uint64_t(INT64_MAX); } // no end yet: an off or a slide ends it
     std::array<MidiOff, 128> midi_offs {};
     // Some off may be on in midi_offs (only midi_note() puts one there). Without one nothing reads them: 3 kB each
     // block and on every note let go, which a block on a cold cache waits for while Pad MIDI Out is off.

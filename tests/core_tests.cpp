@@ -7501,6 +7501,13 @@ void note_fx_effects() {
     };
     using Times = std::vector<std::pair<int, int>>;
     auto strum = [&](int time, int dir = 0, int tilt = 0) { return fx(NoteFxKind::Strum, {time, dir, tilt}); };
+    for (int before : {1000, 2000}) { // a note before an open chord (DELAY turned, a jump) joins it within 30 ms, as one after it does
+        Rig r {strum(100)};
+        r.add(K::On, r.chain->next_id(), 60, 100);
+        CHECK(r.run().size() == 1);
+        r.add(K::On, r.chain->next_id(), 64, 100 - before);
+        CHECK(r.run().size() == (before == 1000 ? 0u : 1u)); // its second note, 100 ms after the first; or a chord of its own
+    }
     auto echo = [&](int time, int repeats, int decay, int pitch = 0, int gate = 80) { return fx(NoteFxKind::Echo, {time, repeats, decay, pitch, gate}); };
 
     // STRUM: 18 ms is 794 frames.
@@ -8167,7 +8174,49 @@ void note_fx_midi_track() {
         return v;
     };
 
-    for (int delay : {-50, 0, 50}) for (uint64_t latency : {0, 256, 1024}) for (unsigned block : {37u, 128u}) {
+    const auto add = [](Pattern& q, uint32_t tick, int key, uint32_t length) {
+        Event e;
+        e.tick = tick; e.key = uint8_t(key); e.velocity = 100; e.length = length;
+        q.events.push_back(e);
+        q.sort();
+    };
+    // In time for the MIDI thread, which can take a block's events once it is rendered: those with a block or more from
+    // the start of the block they come with to when they are due have it with a chain too.
+    for (int delay : {-5, -50}) for (uint64_t latency : {0, 64, 256, 384, 1024}) {
+        const auto play = [&](bool chain, unsigned block = 128) {
+            Rig r(delay);
+            if (chain) r.track().note_fx.slots[0] = same;
+            for (unsigned s = 0; s < 16; ++s) put(r.clip(), s, uint8_t(40 + s), 100, 1, s % 4 == 1 ? step_slide : 0);
+            r.load(latency);
+            r.send({T::Play}); r.render(200000, block);
+            std::vector<std::array<int64_t, 4>> v; // of all but the first block: frame, kind, key, margin
+            for (const auto& g : r.got) if (g.from > begin) v.push_back({int64_t(g.e.frame), int64_t(g.e.kind), g.e.a, int64_t(g.e.frame + latency) - int64_t(g.from)});
+            std::sort(v.begin(), v.end());
+            return v;
+        };
+        const auto without = play(false), with = play(true);
+        size_t n = 0;
+        unsigned early = 0;
+        for (const auto& w : without) {
+            while (n < with.size() && with[n] < std::array<int64_t, 4> {w[0], w[1], w[2], INT64_MIN}) ++n;
+            if (w[0] > begin + 190000) break; // may wait for the next block at the end
+            CHECK(n < with.size() && with[n][0] == w[0] && with[n][1] == w[1] && with[n][2] == w[2]);
+            early += w[3] >= 128;
+            CHECK(w[3] < 128 || with[n][3] >= 128);
+        }
+        CHECK(early > (delay == -50 && latency >= 256 ? 60u : 30u));
+        if (delay == -50) for (const auto& w : play(true, 37)) CHECK(w[3] >= 128 || w[0] < begin); // short blocks too
+    }
+    for (int delay : {-50, -5, 0, 50}) for (uint64_t latency : {0, 64, 256, 384, 1024}) for (unsigned block : {37u, 128u}) {
+        // In short blocks a chain's clip is read further ahead than without one, and a tick's frame can round the other way.
+        const auto alike = [&](auto a, auto b) {
+            if (block == 128) return a == b;
+            const auto by_kind = [](const auto& x, const auto& y) { return std::lexicographical_compare(x.begin() + 1, x.end(), y.begin() + 1, y.end()); };
+            std::stable_sort(a.begin(), a.end(), by_kind); std::stable_sort(b.begin(), b.end(), by_kind);
+            return std::equal(a.begin(), a.end(), b.begin(), b.end(), [](const auto& x, const auto& y) {
+                return std::equal(x.begin() + 1, x.end(), y.begin() + 1) && std::llabs(int64_t(x[0] - y[0])) <= 1;
+            });
+        };
         {   // X, and a clip of all kinds, a launch, a follow action, off, a stop and a second start: the same events at the same frames
             const auto play = [&](bool chain) {
                 Rig r(delay);
@@ -8176,16 +8225,16 @@ void note_fx_midi_track() {
                     auto& q = r.clip(n);
                     q.program = uint8_t(5 + n);
                     for (unsigned s = 0; s < 16; ++s)
-                        if (s % 5 != 3) put(q, s, uint8_t(48 + 3 * n + s / 2 % 4), uint8_t(60 + s), uint8_t(1 + s % 2), s % 8 == 0 ? step_tie : s % 3 == 0 ? step_accent : 0);
-                    for (auto& e : q.events) if (!(e.flags & step_tie) && latency) { e.ratchet = 3; break; }
-                    put(q, 0, 70, 100); q.events[q.lower(1) - 1].length = 40; // with a longer DELAY it is late, its off too
-                    if (latency && delay < 0) { put(q, 15, 71, 100); auto& e = q.events[q.lower(q.length) - 1]; e.tick = q.length - 100; e.length = 108; } // ends 3 ticks before the bar, and a launch (without a chain, with no DELAY, at the bar when both are in one block)
+                        if (s % 5 != 3) put(q, s, uint8_t(48 + 3 * n + s / 2 % 4), uint8_t(60 + s), uint8_t(1 + s % 2), s % 8 == 0 ? step_tie : s % 5 == 0 || s == 1 ? step_slide : s == 7 ? step_tie : s % 3 == 0 ? step_accent : 0); // ties and slides to another key, over the bar too
+                    for (auto& e : q.events) if (!(e.flags & (step_tie | step_slide)) && latency >= 256) { e.ratchet = 2; break; } // less: read ahead by more than is between its hits, where an off without a chain waits for the next on
+                    add(q, 0, 70, 40); // with a longer DELAY it is late, its off too
+                    if (latency >= 256 && delay < 0) add(q, q.length - 100, 71, 108); // ends 3 ticks before the bar, and a launch (without a chain, with no DELAY, at the bar when both are in one block)
                     q.sort();
                     q.write_motion(point(0, midi_track::Cc1, int(20 + n))); q.write_motion(point(5, midi_track::Cc1, int(40 + n)));
                 }
                 r.clip(2).follow.action = uint8_t(FollowAction::Next);
                 r.load(latency);
-                CHECK(r.host->note_fx_back(0) == (delay < 0 ? int64_t(latency) : 0) && r.host->note_fx_on(0) == chain);
+                CHECK(r.host->note_fx_back(0) == (delay < 0 ? std::min<int64_t>(std::lround(-delay * 44.1), int64_t(latency) - 128) : 0) && r.host->note_fx_on(0) == chain);
                 r.send({T::Play}); r.render(100000, block);
                 r.send({T::Pattern, 0, 0, 0, 1}); r.render(100000, block);
                 r.send({T::Pattern, 0, 0, 0, 2}); r.render(200000, block);
@@ -8197,14 +8246,14 @@ void note_fx_midi_track() {
                 return r.got;
             };
             const auto without = play(false), with = play(true);
-            CHECK(without.size() > 150 && keys(without) == keys(with));
+            CHECK(without.size() > 150 && alike(keys(without), keys(with)));
             const auto others = [](std::vector<Got> got) { // a program and the controllers after it, in their order
                 std::vector<Key> v;
                 std::stable_sort(got.begin(), got.end(), [](const Got& a, const Got& b) { return a.e.frame < b.e.frame; });
                 for (const auto& g : got) if (g.e.kind != Out::NoteOn && g.e.kind != Out::NoteOff) v.push_back({g.e.frame, uint64_t(g.e.kind), g.e.a, g.e.b});
                 return v;
             };
-            CHECK(others(without).size() > 8 && others(without) == others(with));
+            CHECK(others(without).size() > 8 && alike(others(without), others(with)));
             // As the MIDI thread sends them, the program of a launch between the old clip's last off and what follows it.
             auto sent = with;
             std::stable_sort(sent.begin(), sent.end(), [](const Got& a, const Got& b) { return a.e.frame < b.e.frame; });
@@ -8276,22 +8325,25 @@ void note_fx_midi_track() {
             CHECK(without.size() > 10 && keys(without) == keys(play(true)));
         }
         // The chain comes, goes or changes under a clip: each of its notes is played, once.
-        for (int change = 0; change < 4; ++change) {
+        for (int change = 0; change < 5; ++change) {
             Rig r(delay);
             r.track().note_fx.slots[0] = same;
-            r.track().note_fx.slots[0].bypass = change == 0;
+            r.track().note_fx.slots[0].bypass = change == 0 || change == 4;
             for (unsigned s = 0; s < 16; ++s) put(r.clip(), s, uint8_t(40 + s), 100);
             r.load(latency);
             r.send({T::Play});
-            r.render(change == 3 ? unsigned(16537 - 2205 + int(latency) - 100) : 2000, block); // 3: once, with a note read ahead
+            // Once: 3: the chain goes while it holds a note read ahead; 4: it comes, such a note sent already.
+            const bool once = change >= 3;
+            const unsigned until = once ? unsigned(16537 + std::min(delay, 0) * 441 / 10 + r.host->note_fx_back(0) - 10) : 2000;
+            r.render(until % block); r.render(until - until % block, block);
             std::vector<uint64_t> changes;
-            for (unsigned n = 0; n < (change == 3 ? 1 : 60); ++n) {
+            for (unsigned n = 0; n < (once ? 1 : 60); ++n) {
                 changes.push_back(r.now - uint64_t(r.host->note_fx_back(0)));
                 if (change == 2) r.send({T::NoteFx, 0, note_fx_kind, 1, int16_t(n % 2 ? NoteFxKind::None : NoteFxKind::Random)});
-                else r.send({T::NoteFx, 0, note_fx_bypass, 0, int16_t((n + unsigned(change)) % 2)});
+                else r.send({T::NoteFx, 0, note_fx_bypass, 0, int16_t(change == 4 ? 0 : (n + unsigned(change)) % 2)});
                 r.render(1337, block);
             }
-            if (change == 3) r.render(62000, block);
+            if (once) r.render(62000, block);
             for (int s = 0; s < 14; ++s) {
                 const auto on = r.of(Out::NoteOn, 40 + s), off = r.of(Out::NoteOff, 40 + s);
                 CHECK(on.size() == 1 && off.size() == 1 && off[0].e.frame > on[0].e.frame);
@@ -8319,6 +8371,65 @@ void note_fx_midi_track() {
         };
         CHECK(play(false) == play(true));
     }
+    // What ends all notes ends the key a slide has left too, which goes on over the next: once, and then.
+    for (int delay : {-50, 0}) for (int end = 0; end < 9; ++end) {
+        Rig r(delay);
+        r.track().note_fx.slots[0] = same;
+        put(r.clip(), 4, 60, 100, 1, step_slide); put(r.clip(), 5, 64, 100, 8);
+        r.load(384);
+        r.send({T::Play});
+        const int64_t back = r.host->note_fx_back(0);
+        r.render(unsigned(27563 + delay * 441 / 10 + back + 2000)); // 2000 frames into the overlap
+        CHECK(r.of(Out::NoteOn).size() == 2 && r.of(Out::NoteOff).empty());
+        uint64_t at = r.now;
+        switch (end) {
+        case 0: r.send({T::Stop}); break;
+        case 1: r.send({T::AllNotesOff, 0}); break;
+        case 2: r.send({T::AllNotesOff, 255}); break;
+        case 3: r.send({T::Engine, 0, 0, uint16_t(EngineKind::Plugin)}); break;
+        case 4: r.send({T::Mute, 0, 0, 0, 1}); break;
+        case 5: { Command c {T::Reload}; c.pack = new ProjectPack(*r.project, *r.bank); r.send(c); } break;
+        case 6: r.send({T::NoteFx, 0, note_fx_bypass, 0, 1}); at -= uint64_t(back); break; // the chain goes
+        case 7: r.send({T::NoteFx, 0, note_fx_kind, 1, int16_t(NoteFxKind::Scale)}); at -= uint64_t(back); break; // another
+        case 8: r.send({T::Param, 0, 0, midi_track::Channel, 2}); break;
+        }
+        r.render(30000);
+        const ProjectPack* done = nullptr;
+        while (r.host->take_done_pack(done)) delete done;
+        for (int key : {60, 64}) {
+            const auto off = r.of(Out::NoteOff, key);
+            CHECK(off.size() == 1 && off[0].e.frame == at && r.of(Out::NoteOn, key).size() == 1);
+        }
+    }
+    for (uint64_t latency : {0, 384, 1024}) { // a slide's old key that would end 10 ticks after a launch ends at it, before its program
+        Rig r(-50);
+        r.track().note_fx.slots[0] = same;
+        put(r.clip(), 15, 60, 100, 1, step_slide); add(r.clip(), 3610, 64, 100);
+        r.clip(1).program = 9;
+        put(r.clip(1), 8, 50, 100);
+        r.load(latency);
+        r.send({T::Play}); r.render(1280);
+        r.send({T::Pattern, 0, 0, 0, 1}); r.render(100000);
+        size_t off = 0, program = 0;
+        for (size_t n = 0; n < r.got.size(); ++n) {
+            if (r.got[n].e.kind == Out::NoteOff && r.got[n].e.a == 60) off = n;
+            if (r.got[n].e.kind == Out::Program) program = n;
+        }
+        CHECK(off && off < program && r.got[off].e.frame == r.got[program].e.frame);
+    }
+    {   // DELAY turned after a slide's old key has ended: its next note does not begin before that
+        Rig r(0);
+        r.track().note_fx.slots[0] = same;
+        put(r.clip(), 4, 60, 100, 1, step_slide); put(r.clip(), 5, 64, 100); add(r.clip(), 6 * sixteenth_ticks + 80, 60, 100);
+        r.load(1024);
+        r.send({T::Play});
+        r.render(33075 + 200);
+        CHECK(r.of(Out::NoteOff, 60).size() == 1);
+        r.send({T::Param, 0, 0, midi_track::Delay, -50});
+        r.render(20000);
+        const auto on = r.of(Out::NoteOn, 60), off = r.of(Out::NoteOff, 60);
+        CHECK(on.size() == 2 && off.size() == 2 && on[1].e.frame >= off[0].e.frame && off[1].e.frame > on[1].e.frame);
+    }
     {   // a launch read ahead, and before its frame Stop, or the chain goes: the program goes out, as without a chain
         const auto play = [&](bool chain, bool stop) {
             Rig r(-50);
@@ -8326,9 +8437,10 @@ void note_fx_midi_track() {
             r.clip(1).program = 9;
             put(r.clip(), 0, 40, 100); put(r.clip(1), 8, 50, 100);
             r.load(1024);
-            r.send({T::Play}); r.render(1280);
+            const unsigned until = unsigned(88200 - 2205 + r.host->note_fx_back(0) - 10); // the launch read, and 10 frames past the window
+            r.send({T::Play}); r.render(until % 128);
             r.send({T::Pattern, 0, 0, 0, 1});
-            r.render(88200 - 2205 + 1024 - 100 - 1280);
+            r.render(until - until % 128);
             if (stop) r.send({T::Stop}); else if (chain) r.send({T::NoteFx, 0, note_fx_bypass, 0, 1});
             r.render(12800);
             return r.of(Out::Program).size();
@@ -8721,7 +8833,8 @@ void note_fx_host() {
         r.send({T::Play});
         r.render(40000);
         CHECK(r.midi.size() == 4 && r.midi[0].a == 60 && r.midi[1].kind == Out::NoteOn && r.midi[1].a == 64); // 61 is 60 here: a tie
-        CHECK(r.midi[2].kind == Out::NoteOff && r.midi[2].a == 60 && r.midi[2].frame == r.midi[1].frame && !r.midi_sounding());
+        CHECK(r.midi[2].kind == Out::NoteOff && r.midi[2].a == 64 && r.midi[3].kind == Out::NoteOff && r.midi[3].a == 60 && !r.midi_sounding());
+        CHECK(std::llabs(int64_t(r.midi[3].frame - r.midi[1].frame) - 5512) <= 2); // a sixteenth over the next, as without a chain
     }
     {   // a line that starts again after SCALE dropped a note of it keeps what its on was: MIDI alone on a frozen track
         auto line = std::make_unique<NoteChain>();

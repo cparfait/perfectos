@@ -22,6 +22,7 @@ struct NoteEvent {
     int32_t at = 0;          // frames from the window's first
     uint32_t id = 0;         // of the note: an off, slide or pressure carries its on's
     int16_t key = 0, from = -1; // from: a slide's old key
+    int32_t tail = 0;        // a slide: the old key goes on by MIDI that many frames over the new one
     uint8_t velocity = 100;  // On, Slide; Pressure: its value
     float accent = -1;       // as engine_note_on()'s
     StepSound step;
@@ -64,6 +65,7 @@ public:
     // The chain goes: what it plays ends, and the notes kept for later windows come out now, at their frames, past the
     // effects. silence() and a run after it, so that the chain forgets them.
     void leave(NoteList& list, const NoteContext& context);
+    bool restarting() const { return silent; }
     bool active() const { return fx.active(); }
     const NoteFxChain& chain() const { return fx; }     // as set
     bool waiting() const { return sounding || held.size() || waits.count; } // notes still to come or to end
