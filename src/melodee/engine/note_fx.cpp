@@ -3,6 +3,7 @@
 #include "melodee/engine/note_fx.h"
 #include "melodee/engine/effect_info.h"
 #include "melodee/model/limits.h"
+#include "melodee/model/sampler.h"
 #include "melodee/model/step_order.h"
 #include <algorithm>
 #include <cmath>
@@ -479,7 +480,8 @@ bool NoteChain::next_made(unsigned slot, NoteEvent& event, const NoteContext& co
         const bool on = status == 0x90 && note.data2, off = status == 0x80 || (status == 0x90 && !note.data2);
         const uint8_t flags = plug.now.flags | room.flags;
         const bool sound = (flags & Plug::Pad) || out_at < context.frozen;
-        if (key > 127 || !(on ? sound || context.clip_out : (off || status == 0xa0) && plug.made[key])) { ++room.out_read; continue; }
+        const bool no_pad = context.kit && key < sampler_first_note; // below A01
+        if (key > 127 || (on && no_pad) || !(on ? sound || context.clip_out : (off || status == 0xa0) && plug.made[key])) { ++room.out_read; continue; }
         if (off || (on && plug.made[key])) return ends(key, out_at);
         event = {};
         event.at = out_at; event.key = int16_t(key); event.velocity = uint8_t(std::min<unsigned>(note.data2, 127));
@@ -844,7 +846,7 @@ void NoteChain::finish_pad(const NoteEvent& event, NoteList& out) {
     if (midi) { keys[1][key].on = false; --sounding; }
     if (ends) {
         played.kind = Kind::Off;
-        played.at = event.at;
+        played.at = event.at; played.tail = event.tail;
         out.push(played);
         return;
     }

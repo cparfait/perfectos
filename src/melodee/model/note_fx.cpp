@@ -149,7 +149,7 @@ bool scale_changes(const NoteFxSlot& slot, unsigned root, unsigned scale, unsign
 }
 
 bool note_fx_takes(EngineKind engine) {
-    return engine == EngineKind::Plugin || engine == EngineKind::Keygroup || engine == EngineKind::Midi;
+    return engine == EngineKind::Plugin || engine == EngineKind::Keygroup || engine == EngineKind::Midi || engine == EngineKind::Sampler;
 }
 
 } // namespace melodee

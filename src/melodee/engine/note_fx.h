@@ -31,7 +31,7 @@ struct NoteEvent {
     int16_t key = 0, from = -1; // from: a slide's old key
     // A kit's hit: the sampler's packed pad note (pad_note(), model/sampler.h), `key` its low 7 bits; -1 on other tracks.
     int32_t pad = -1, pad_from = -1; // pad_from: a slide's old one
-    int32_t tail = 0;        // a slide: the old key goes on by MIDI that many frames over the new one
+    int32_t tail = 0;        // a slide: the old key goes on by MIDI that many frames over the new one; a kit's off: its MIDI note too
     uint8_t velocity = 100;  // On, Slide; Pressure: its value
     float accent = -1;       // as engine_note_on()'s
     StepSound step;

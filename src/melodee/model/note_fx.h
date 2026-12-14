@@ -61,7 +61,7 @@ bool scale_follows(const NoteFxSlot& slot, bool key);
 // Whether a project of another root and scale makes it play any key 0-127 otherwise, or not at all: what a frozen track
 // asks about.
 bool scale_changes(const NoteFxSlot& slot, unsigned root, unsigned scale, unsigned new_root, unsigned new_scale);
-// The engines whose notes go through the chain (a kit and an audio track have none).
+// The engines whose notes go through the chain (an audio track has none).
 bool note_fx_takes(EngineKind engine);
 
 } // namespace melodee

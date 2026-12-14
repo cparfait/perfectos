@@ -663,10 +663,13 @@ private:
         // MIDI FX (engine/note_fx.h), on the heap (140 kB a track, and tests keep hosts on the stack): the chain, and
         // the block's notes on their way into it. Each note by hand is known by its key: its id in the chain, or
         // (hand_down) one begun without the chain; a key in hand_ended was let go for it (a Stop, its chain gone): its
-        // release does nothing.
+        // release does nothing. On a kit, whose pad may sound at several pitches, it is known by pad and pitch instead
+        // (pad_voice()), and the release of one that is not there goes straight to the sampler.
         std::unique_ptr<NoteChain> note_fx = std::make_unique<NoteChain>();
         std::unique_ptr<NoteList> notes = std::make_unique<NoteList>();
         std::array<uint32_t, 128> hand_ids {};
+        struct PadHand { int voice = 0; uint32_t id = 0; }; // id 0: free
+        std::array<PadHand, 64> pad_hands {};
         int32_t fx_back = 0;    // the chain's window starts that many frames before the block (note_fx_back()), as of this block
         int32_t print_from = 0; // the print plays (print_on) from that frame of the window on
         bool print_none = false, was_frozen = false; // no print fits what plays (print_tick()): live; and whether the last block was all a print's, for its plug-ins
@@ -707,12 +710,19 @@ private:
     // MIDI FX. A track's notes on their way into its chain (Slot::fx_notes; only then are these called), at frames of its
     // window: the block's for a note by hand, else MIDI time's, from fx_back frames before the block (window_at()). A
     // note starts at block_at, its MIDI `shift` frames from there, and ends by itself `length` frames on (below 0:
-    // end_note() ends it). Its id; 0 when it has ended already (no room to keep its end). Kits never come here: their
-    // keys hold more than a note's number.
+    // end_note() ends it). Its id; 0 when it has ended already (no room to keep its end).
+    static bool is_kit(const Slot& slot) { return slot.kind == EngineKind::Sampler; }
+    // Whether `note` (a kit's as its pad_note()) goes into the chain: a kit's pads past key 127 go by it.
+    bool into_fx(const Slot& slot, int note) const { return slot.fx_notes && (!is_kit(slot) || (note & 0xff) < 128); }
+    NoteEvent fx_note(const Slot& slot, int note) const; // of that note: its key, and a kit's pad
+    // What Slot::offs knows the note by: its key, a kit's pad and pitch.
+    static int owed_key(const NoteEvent& note) { return note.pad >= 0 ? pad_voice(note.pad) : note.key; }
+    void press_pad(Slot& slot, NoteEvent note);       // a kit's pad by hand
+    bool release_pad(Slot& slot, int note);           // false: it is not known (Slot::pad_hands)
     uint32_t start_note(Slot& slot, NoteEvent note, int32_t length = -1, int64_t shift = 0);
-    void end_note(Slot& slot, uint32_t id, int32_t at, bool hand = false); // its off; nothing after it goes on from it
+    void end_note(Slot& slot, uint32_t id, int32_t at, bool hand = false, int32_t tail = 0); // its off (tail: NoteEvent::tail); nothing after it goes on from it
     void end_by(Slot& slot, uint32_t id, int32_t at); // the same at `at`, or where it ends by itself when that is before
-    bool owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool sound, int32_t at); // it started at `at`
+    bool owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool sound, int32_t at); // it started at `at`; key: owed_key()
     void press_note(Slot& slot, uint32_t id, int key, int value, bool midi = true); // its pressure, 0..127
     int32_t window_at(const Slot& slot, uint64_t frame) const { return int32_t(int64_t(frame) - int64_t(frame_now)) + slot.fx_back; }
     int32_t window_shifted(const Slot& slot, int64_t shift) const { return window_at(slot, uint64_t(std::max<int64_t>(0, int64_t(frame_now + block_at) + shift))); }
