@@ -1564,6 +1564,7 @@ void EngineHost::apply(const Command& c) {
             const int kind = c.value < 0 ? 0 : c.value & 0xff;
             next.slots[c.index] = new_note_fx(NoteFxKind(std::min(kind, int(NoteFxKind::Count) - 1)));
             next.slots[c.index].bypass = kind && c.value >= note_fx_off && (c.value & note_fx_off);
+            if (next.slots[c.index].kind == NoteFxKind::Plugin) next.slots[c.index].params[0] = int16_t(std::min<uint32_t>(c.position, max_plugins - 1));
         }
         else break;
         chain.set(next);

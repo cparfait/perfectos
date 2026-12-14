@@ -10153,6 +10153,31 @@ void note_fx_runner() {
         r.render(1280);
         CHECK(r.runner->calls == 0);
     }
+    {   // a new slot has its own plug-in from its first block, never entry 0's, which a later track plays through
+        Rig r;
+        Recorder second;
+        NoteRunner first;
+        first.plays = NoteRunner::same;
+        r.track().note_fx.slots[0] = {};
+        synth(r.project->tracks[1], 6);
+        synth(r.project->tracks[0], 7);
+        r.project->tracks[1].note_fx.slots[0] = plugin_fx(0);
+        r.host->load(*r.project, *r.bank);
+        CHECK(r.host->offer_plugin(7, r.plugin.get()) && r.host->offer_plugin(6, &second) && r.host->offer_plugin(0, &first) && r.host->offer_plugin(5, r.runner.get()));
+        r.render(128);
+        r.send({T::NoteOn, 1, 0, 60, 100});
+        r.render(1280);
+        const unsigned before = first.calls;
+        Command added {T::NoteFx, 0, note_fx_kind, 0, int16_t(NoteFxKind::Plugin)};
+        added.position = 5; // its entry
+        r.send(added);
+        r.render(128);
+        CHECK(first.calls == before + 1 && first.silenced == 0 && first.down.test(60) && r.runner->calls == 1);
+        CHECK(std::none_of(second.heard.begin(), second.heard.end(), [](const Heard& m) { return m.status == 0x80; }));
+        r.on(62);
+        r.render(128);
+        CHECK(r.runner->down.test(62) && r.ons(62) == 1 && !first.down.test(62));
+    }
 }
 
 // The audio audit's fixes (2026-11-12): nothing steps where the sound should run on, nothing comes back that

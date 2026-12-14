@@ -220,7 +220,7 @@ struct Command {
         // A track's MIDI FX (model/note_fx.h): track, index = slot, pattern = parameter 0-5, note_fx_bypass or
         // note_fx_kind, value. A kind: value = NoteFxKind, and note_fx_off with it when the effect is bypassed, so that
         // a bypassed one is at no moment on (a chain that comes on or goes off ends the track's notes); its initial
-        // values with it.
+        // values with it. A plug-in's: position = its entry in the project's list, so that no block runs it as another's.
         NoteFx,
         // What MIDI FX read of the project: index = its key (0-11), value = its scale (model/scales.h), position = the
         // tracks on the Drums layout (a bit a track), whose notes SCALE leaves as they are.
