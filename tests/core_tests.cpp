@@ -8053,7 +8053,7 @@ void note_fx_host_never_hangs() {
                 else if (what == 10) c = {T::Pressure, t, 0, key, velocity};
                 else if (what == 11) c = {T::Repeat, t, 0, 0, int16_t(below(2))};
                 else if (what == 12) c = {T::RepeatKey, t, 0, key, int16_t(below(2) ? 90 : 0)};
-                else if (what == 13) c = {T::NoteFx, t, note_fx_kind, uint16_t(below(4)), int16_t(below(5))};
+                else if (what == 13) c = {T::NoteFx, t, note_fx_kind, uint16_t(below(4)), int16_t(below(5) | (below(2) ? note_fx_off : 0))};
                 else if (what == 14) c = {T::NoteFx, t, note_fx_bypass, uint16_t(below(4)), int16_t(below(2))};
                 else if (what == 15) c = {T::NoteFx, t, uint8_t(below(6)), uint16_t(below(4)), int16_t(int(below(200)) - 60)};
                 else if (what == 16) c = {T::Pattern, t, 0, 0, int16_t(int(below(4)) - 1)};
@@ -8809,6 +8809,22 @@ void note_fx_host() {
         CHECK(r.offs().size() == 1 && r.midi_count(Out::NoteOff) == 1);
         r.on(64); r.render(1280); r.off(64); r.render(1280); // and the next note is played as ever
         CHECK(r.ons().size() == 2 && r.offs().size() == 2 && r.offs()[1].frame - r.ons()[1].frame == 1280);
+    }
+    {   // an effect put in bypassed is never on, not for a moment: what sounds goes on
+        Rig r;
+        r.track().note_fx.slots[0] = major;
+        r.track().note_fx.slots[0].bypass = true;
+        r.load();
+        r.send({T::MidiTrack, 0, 0, 3, 1});
+        r.on(61); r.render(1280);
+        for (int kind : {int(NoteFxKind::Random), int(NoteFxKind::None), int(NoteFxKind::Scale)}) { r.fx(0, note_fx_kind, kind | note_fx_off); r.render(128); }
+        r.fx(1, note_fx_kind, int(NoteFxKind::Echo) | note_fx_off); r.render(1280);
+        CHECK(r.ons().size() == 1 && r.offs().empty() && !r.host->note_fx_on(0));
+        r.off(61); r.render(1280);
+        CHECK(r.offs().size() == 1 && r.offs()[0].a == 61);
+        r.send({T::NoteKey, 0, 0, 0, 0}); // C major
+        r.fx(0, note_fx_bypass, 0); r.on(61); r.render(1280); r.off(61); r.render(1280); // SCALE with its initial values: on Project
+        CHECK(r.host->note_fx_on(0) && r.ons().back().a == 60 && !r.sounding());
     }
     {   // a parameter is heard from the next note, sent inside a block too; a note that sounds keeps its off
         Rig r;

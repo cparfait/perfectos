@@ -26,6 +26,7 @@ inline uint32_t pass_end_bar(uint32_t now, uint32_t start, uint32_t length, uint
 
 // Command::NoteFx's `pattern` past the parameters.
 constexpr uint8_t note_fx_bypass = 6, note_fx_kind = 7;
+constexpr int16_t note_fx_off = 0x100; // with a note_fx_kind value: the effect comes in bypassed
 
 struct Command {
     enum class Type : uint8_t {
@@ -217,7 +218,9 @@ struct Command {
         // position = the value's float bits (0..1, the .xpj's Trigger FX "<name> 1..3").
         StockPadFxValue,
         // A track's MIDI FX (model/note_fx.h): track, index = slot, pattern = parameter 0-5, note_fx_bypass or
-        // note_fx_kind (value = NoteFxKind, its initial values with it), value.
+        // note_fx_kind, value. A kind: value = NoteFxKind, and note_fx_off with it when the effect is bypassed, so that
+        // a bypassed one is at no moment on (a chain that comes on or goes off ends the track's notes); its initial
+        // values with it.
         NoteFx,
         // What MIDI FX read of the project: index = its key (0-11), value = its scale (model/scales.h), position = the
         // tracks on the Drums layout (a bit a track), whose notes SCALE leaves as they are.

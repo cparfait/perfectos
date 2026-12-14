@@ -1556,7 +1556,11 @@ void EngineHost::apply(const Command& c) {
         if (c.pattern < note_fx_bypass) { chain.set_value(c.index, c.pattern, c.value); break; }
         NoteFxChain next = chain.chain();
         if (c.pattern == note_fx_bypass) next.slots[c.index].bypass = c.value != 0;
-        else if (c.pattern == note_fx_kind) next.slots[c.index] = new_note_fx(NoteFxKind(std::clamp<int>(c.value, 0, int(NoteFxKind::Count) - 1)));
+        else if (c.pattern == note_fx_kind) {
+            const int kind = c.value < 0 ? 0 : c.value & 0xff;
+            next.slots[c.index] = new_note_fx(NoteFxKind(std::min(kind, int(NoteFxKind::Count) - 1)));
+            next.slots[c.index].bypass = kind && c.value >= note_fx_off && (c.value & note_fx_off);
+        }
         else break;
         chain.set(next);
         chain.restart(); // of the same kind too: slots that close up or change places
