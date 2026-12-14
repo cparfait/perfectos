@@ -8140,6 +8140,41 @@ void note_fx_kit() {
         CHECK(!rig.chain->waiting());
     }
 
+    for (bool kit : {true, false}) { // a Slide between two ons of its frame: a kit's plays in its place, else after them
+        for (bool effect : {false, true}) {
+            Rig rig({effect ? neutral : NoteFxSlot {}}, kit);
+            const auto id = rig.note(40, 0, 300);
+            rig.note(41, 50, 300);
+            rig.put(K::Slide, id, 45, 50, 40);
+            rig.note(42, 50, 300);
+            const auto out = rig.play(1);
+            std::vector<int> keys;
+            for (const auto& e : out) keys.push_back(e.key);
+            CHECK(keys == (kit ? std::vector<int> {40, 41, 45, 42} : std::vector<int> {40, 41, 42, 45}));
+        }
+    }
+    for (unsigned place : {0u, 1u, 2u}) for (bool down : {false, true}) { // STRUM: they are one chord all the same, and the Slide is not in it
+        Rig rig({fx(NoteFxKind::Strum, {1, down, 0})});
+        const auto id = rig.note(40, 0, 3000);
+        for (unsigned n = 0; n < 3; ++n) {
+            if (n == place) rig.put(K::Slide, id, 45, 2000, 40);
+            if (n < 2) rig.note(n ? 41 : 43, 2000, 3000);
+        }
+        const auto out = rig.play(30);
+        const auto ons = only(out, K::On), slides = only(out, K::Slide);
+        CHECK(slides.size() == 1 && slides[0].at == 2000 && slides[0].pad == 45 && slides[0].pad_from == 40);
+        CHECK(ons.size() == 3 && ons[1].at == 2000 && ons[2].at == 2044 && ons[1].key == (down ? 43 : 41) && ons[2].key == (down ? 41 : 43));
+        CHECK(only(out, K::Off).size() == 3 && !rig.chain->waiting());
+    }
+    {   // and a Slide of one of the chord, on its frame: that one starts where it goes, and ends
+        Rig rig({fx(NoteFxKind::Strum, {1, 0, 0})});
+        rig.note(40, 0, 300);
+        const auto id = rig.note(41, 0, 300);
+        rig.put(K::Slide, id, 45, 0, 41);
+        rig.note(43, 0, 300);
+        CHECK((line(rig.play(5), false) == Line {{0, 40}, {44, 43}, {88, 45}, {off(300), 40}, {off(344), 43}, {off(388), 45}}) && !rig.chain->waiting());
+    }
+
     // Hits over each other: the newest one's end is that of the pad and pitch. By MIDI one note a key.
     for (bool through : {false, true}) { // past the effects, and through one
         auto out_of = [&](int a, int b) {
@@ -9999,9 +10034,13 @@ void note_fx_kit_host() {
         add(p, 1, 2, 5); add(p, 3, 2, 1); // a short hit inside a long one of its pad
         add(p, 2, 2, 6, [](Event& e) { e.pitch = 7; }); add(p, 9, 2, 4, [](Event& e) { e.cutoff = 41; });
         add(p, 3, 3, 4, [](Event& e) { e.ratchet = 4; e.ramp = -40; e.pitch_ramp = 5; });
-        // Slide, then Tie: the hit goes on over step 15. A line is taken over on a tick of its own (see below).
+        // Slide, then Tie: the hit goes on over step 15.
         add(p, 13, 3, 1, [](Event& e) { e.flags = step_slide; e.pitch = 2; }); add(p, 14, 3, 1, [](Event& e) { e.flags = step_tie; e.pitch = 5; });
         add(p, 15, 3, 1, [](Event& e) { e.pitch = 5; e.cutoff = 31; });
+        // Slides taken over on a tick with other hits: A05 with A06 of its choke group, and A01 with a slice.
+        auto half = [](Event& e) { e.tick += sixteenth_ticks / 2; };
+        add(p, 10, 3, 0.5, [&](Event& e) { half(e); e.flags = step_slide; }); add(p, 11, 4, 0.5); add(p, 11, 5, 0.5);
+        add(p, 11, 3, 0.5, [&](Event& e) { half(e); e.flags = step_slide; });
         add(p, 6, 4, 3); add(p, 7, 5, 1); add(p, 25, 4, 1, [](Event& e) { e.chance = 50; });
         add(p, 10, 6, 2); add(p, 22, 6, 3, [](Event& e) { e.pitch = -3; }); add(p, 23, 7, 1);
         add(p, 12, chopped, 2, [](Event& e) { e.slice = 2; }); add(p, 17, chopped, 2, [](Event& e) { e.slice = 3; e.cutoff = 61; });
@@ -10013,8 +10052,7 @@ void note_fx_kit_host() {
         add(p, 29, 3, 0.1); add(p, 30, 2, 12);
     };
 
-    // A chain that changes nothing plays each path as none does, to the sample; and what the clip sends by MIDI. Not in
-    // the clip: a line taken over on a tick with other hits. At one frame the chain plays those before the slide.
+    // A chain that changes nothing plays each path as none does, to the sample; and what the clip sends by MIDI.
     enum Path { Clip, Repeat, Arp, Hand, Levels, Paths };
     auto play = [&](Path path, bool chain, unsigned block) {
         Rig r;
@@ -10060,6 +10098,31 @@ void note_fx_kit_host() {
         const auto none = play(Path(path), false, block), chain = play(Path(path), true, block);
         CHECK(none.first == chain.first);
         CHECK(none.second == chain.second && (path != Clip || none.second.size() > 100));
+    }
+
+    // A Slide on a tick with other hits: they play in the clip's order, as without a chain.
+    for (int way = 0; way < 3; ++way) {
+        std::array<std::vector<int32_t>, 2> runs;
+        std::array<std::vector<std::array<uint64_t, 4>>, 2> sent;
+        for (bool chain : {false, true}) {
+            Rig r;
+            if (chain) r.slot(0) = neutral;
+            for (unsigned n : {2u, 3u, 4u, 7u}) r.pad(n).loop = true; // heard until it is let go, or choked
+            auto& p = r.bank->at[0][0];
+            p.length = 64 * sixteenth_ticks;
+            const unsigned from = way == 2 ? 7 : way == 1 ? 2 : 3;
+            add(p, 0, from, 4, [](Event& e) { e.flags = step_slide; });
+            if (way == 0) { add(p, 4, 4, 8); add(p, 4, 5, 1); }                                                         // onto a pad another one chokes
+            if (way == 1) { add(p, 4, 3, 8, [](Event& e) { e.pitch = -2; }); add(p, 4, 3, 8, [](Event& e) { e.pitch = 5; }); } // a Mono pad at two pitches
+            if (way == 2) { add(p, 4, 2, 4); add(p, 4, 7, 8); }                                                         // the pad slid from is hit again
+            r.load();
+            r.send({T::Play});
+            r.render(44100 * 3);
+            CHECK(r.silent() && !r.midi_sounding());
+            runs[chain] = r.heard; sent[chain] = r.notes();
+        }
+        CHECK(runs[0] == runs[1]);
+        CHECK(sent[0] == sent[1]);
     }
 
     // 16 Levels on a Note On pad: its release ends it, whatever the chain does in between.
@@ -10179,7 +10242,7 @@ void note_fx_kit_host() {
         CHECK(r.silent() == mute);
     }
     {   // 40 long hits over each other on four Note On pads: more ends owed than the track keeps. Each is heard as without a
-        // chain, and all end: by themselves, and with Stop.
+        // chain, one on a fifth pad among them, and all end: by themselves, and with Stop.
         for (bool stop : {false, true}) {
             std::array<std::vector<int32_t>, 2> runs;
             for (bool chain : {false, true}) {
@@ -10189,6 +10252,7 @@ void note_fx_kit_host() {
                 auto& p = r.bank->at[0][0];
                 p.length = 128 * sixteenth_ticks;
                 for (unsigned n = 0; n < 40; ++n) add(p, n, pads[n % 4], 40);
+                add(p, 33, 3, 4); r.pad(3).loop = true;
                 for (unsigned n : pads) { r.pad(n).level = 20; r.pad(n).loop = true; } // heard until it is let go
                 r.load();
                 r.send({T::Play});

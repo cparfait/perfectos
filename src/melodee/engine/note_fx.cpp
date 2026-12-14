@@ -15,7 +15,9 @@ namespace {
 
 using Kind = NoteEvent::Kind;
 
-bool before(const NoteEvent& a, const NoteEvent& b) { return a.at != b.at ? a.at < b.at : a.kind < b.kind; }
+// The order at one frame: by kind, but a kit's slide among its ons, as the clip has them: one may choke or cut another.
+int rank(const NoteEvent& e) { return int(e.pad >= 0 && e.kind == Kind::Slide ? Kind::On : e.kind); }
+bool before(const NoteEvent& a, const NoteEvent& b) { return a.at != b.at ? a.at < b.at : rank(a) < rank(b); }
 bool midi_key(int key) { return key >= 0 && key < 128; }
 // A slide of a note that does not play, left out or ended before its off: the note starts there.
 void start_again(NoteEvent& slide) { slide.kind = Kind::On; slide.from = slide.pad_from = -1; slide.glide = false; }
@@ -263,7 +265,7 @@ void NoteChain::play(NoteEvent* event, const NoteEvent* end, int from, unsigned 
         const NoteEvent* next = late && (!in || !before(*in, *late)) ? late : in;
         NoteEvent made;
         if (from >= 0 && next_made(unsigned(from), made, context) && (!next || before(made, *next))) next = &made;
-        if (gathered_count && (!next || next->kind != Kind::On || next->at != gathered[0].event.at)) {
+        if (gathered_count && (!next || rank(*next) != int(Kind::On) || next->at != gathered[0].event.at)) {
             for (unsigned k = slot; k < stage_end; ++k) strum_chord(k, out, context); // may gather for a later one
             gathered_count = 0;
             continue;
@@ -591,6 +593,12 @@ bool NoteChain::pass(unsigned slot, NoteEvent& event, const NoteContext& context
 bool NoteChain::strum(unsigned slot, NoteEvent& event) {
     auto& table = tables[slot];
     Started* note = event.kind == Kind::On ? nullptr : table.find(event.id);
+    for (unsigned n = 0; event.kind == Kind::Slide && n < gathered_count; ++n) { // a kit's, of one of the chord: it starts there
+        auto& on = gathered[n];
+        if (on.slot != slot || on.event.id != event.id) continue;
+        on.event.key = event.key; on.event.pad = event.pad;
+        return false;
+    }
     if (!note && event.kind == Kind::Slide) start_again(event);
     if (event.kind == Kind::On) {
         if (gathered_count < gathered.size()) gathered[gathered_count++] = {event, uint8_t(slot)};

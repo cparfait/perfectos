@@ -23,7 +23,7 @@ constexpr int pad_voice(int pad) { return pad & 0xffff; }
 
 // A slide carries the same sound, midi, hand, accent and step as its on: a note may start again from it.
 struct NoteEvent {
-    enum class Kind : uint8_t { Off, On, Slide, Pressure }; // at one frame in this order
+    enum class Kind : uint8_t { Off, On, Slide, Pressure }; // at one frame in this order, a kit's slides among its ons
     Kind kind = Kind::On;
     bool sound = true, midi = true, hand = false, glide = false;
     int32_t at = 0;          // frames from the window's first
@@ -44,7 +44,7 @@ public:
     // False when full: the event is left out. An off still goes in then, in place of the last event that is not one:
     // a note that never starts is better than one that never ends.
     bool push(const NoteEvent& event);
-    void sort(); // stable: at, then kind
+    void sort(); // stable: at, then kind (NoteEvent::Kind)
     void clear() { count = 0; }
     NoteEvent* begin() { return events.data(); }
     NoteEvent* end() { return events.data() + count; }
@@ -254,7 +254,7 @@ private:
     Waits waits;
     unsigned owed = 0; // places in it kept for the offs of ons that wait, or that STRUM started late
     std::array<Chord, note_fx_slots> chords {};
-    std::array<Gathered, 256> gathered {}; // ons at one frame on their way into a STRUM: it needs them all for its order
+    std::array<Gathered, 256> gathered {}; // ons at one frame on their way into a STRUM: it needs them all for its order (a kit's slides there go on before them)
     unsigned gathered_count = 0;
     bool silent = false, drop = false;
     int32_t clip_silent = never;
