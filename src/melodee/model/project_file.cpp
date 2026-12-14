@@ -1136,11 +1136,11 @@ std::vector<uint8_t> save_project(const Project& project, const PatternBank& pat
         w.u8(t); w.u8(tr.plugin);
         w.end(at);
     }
-    for (unsigned t = 0; t < track_count; ++t) { // a track's MIDI FX (model/note_fx.h), when it has any
+    for (unsigned t = 0; t < track_count; ++t) { // a track's MIDI FX (model/note_fx.h), when it has any; a kit's as version 2, which 0.17.0 skips
         const auto& chain = project.tracks[t].note_fx;
         if (!chain.count()) continue;
         at = w.begin("MIFX");
-        w.u8(1); w.u8(t); w.u8(chain.count()); // the section's version
+        w.u8(project.tracks[t].engine == EngineKind::Sampler ? 2 : 1); w.u8(t); w.u8(chain.count()); // the section's version
         for (unsigned n = 0; n < chain.count(); ++n) {
             const auto& slot = chain.slots[n];
             w.u8(unsigned(slot.kind)); w.u8(slot.bypass ? 1 : 0);
@@ -1241,6 +1241,7 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
     std::array<bool, track_count> pad4 {};  // tracks whose pads had a PAD4 section
     std::array<bool, track_count> programs {}; // tracks whose patterns' programs came in PPRG
     std::array<uint8_t, track_count> legacy {}; // tracks of a synth or kit Melodee no longer has (legacy_engine)
+    std::array<bool, track_count> first_note_fx {}; // tracks whose MIDI FX came as version 1 (MIFX)
     // Motion before roadmap P1 (MOT2, MOTP, MOTW: the project's, on sixteenths; MOTN: steps of each pattern's division),
     // laid into the patterns at the end, once their lengths and divisions are known.
     struct LegacyMotion { uint8_t track = 0, pattern = 0, param = 0, pad = 0; uint16_t step = 0; int16_t value = 0; bool division = false; };
@@ -2047,9 +2048,9 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
                 project->tracks[t].engine = EngineKind::Plugin;
                 project->tracks[t].plugin = uint8_t(entry < max_plugins ? entry : no_plugin);
             }
-        } else if (name == "MIFX") { // a track's MIDI FX; a version past the first is skipped
+        } else if (name == "MIFX") { // a track's MIDI FX; a version past the second is skipped
             unsigned version = r.u8(), t = r.u8(), count = r.u8();
-            if (!r.ok || version != 1 || t >= track_count) continue;
+            if (!r.ok || version < 1 || version > 2 || t >= track_count) continue;
             NoteFxChain chain;
             bool stop = false; // a kind this build does not know ends the chain: the slots after it are left out
             for (unsigned n = 0; n < count && r.ok; ++n) {
@@ -2064,6 +2065,7 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
                 chain.slots[n] = slot;
             }
             project->tracks[t].note_fx = chain;
+            first_note_fx[t] = version == 1;
         } else if (name == "PLUG") {
             unsigned e = r.u8(), length = r.u16();
             char path[plugin_path_length] {};
@@ -2275,6 +2277,8 @@ std::string load_project(const std::vector<uint8_t>& data, Project& target, Patt
     for (unsigned t = 0; t < track_count; ++t) // PROPHET, CZ and SID as their plug-ins; FM6 and the 909 empty, patterns kept
         for (const auto& synth : legacy_synths)
             if (legacy[t] == synth.engine) open_as_plugin(*project, t, synth, file_version, plugin_states);
+    for (unsigned t = 0; t < track_count; ++t) // left over from before the track was a kit, where it was never heard
+        if (first_note_fx[t] && project->tracks[t].engine == EngineKind::Sampler) project->tracks[t].note_fx = {};
     for (unsigned t = 0; t < track_count; ++t) { // a MIDI track's P1-P16 programs: from TRAK's values when no PPRG came
         auto& tr = project->tracks[t];
         for (unsigned p = 0; p < legacy_patterns; ++p) {

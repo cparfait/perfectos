@@ -174,7 +174,7 @@ unsigned available_engines(std::array<EngineKind, size_t(EngineKind::Count)>& ou
 
 // A sound's full parameter values.
 void sound_values(const EngineInfo& info, unsigned sound, std::array<int16_t, max_params>& out);
-// Loads an engine and one of its sounds onto a track (model only).
+// Loads an engine and one of its sounds onto a track (model only). A track that becomes a kit loses its MIDI FX.
 void load_sound(Track& track, EngineKind kind, unsigned sound);
 
 // The value as a knob card shows it: the number and its unit.

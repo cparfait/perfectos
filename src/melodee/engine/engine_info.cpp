@@ -226,6 +226,7 @@ void sound_values(const EngineInfo& info, unsigned sound, std::array<int16_t, ma
 
 void load_sound(Track& track, EngineKind kind, unsigned sound) {
     const auto& info = engine_info(kind);
+    if (kind == EngineKind::Sampler && track.engine != kind) track.note_fx = {};
     track.engine = kind;
     track.preset = uint16_t(sound < info.sound_count ? sound : 0);
     sound_values(info, track.preset, track.params);

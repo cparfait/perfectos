@@ -7106,7 +7106,7 @@ void note_fx_model() {
     loaded = std::make_unique<Project>();
     CHECK(load_project(clamped, *loaded, *back_bank).empty());
     CHECK(loaded->tracks[3].note_fx.slots[0].params[0] == 120 && loaded->tracks[3].note_fx.slots[0].params[1] == 0);
-    auto later = data; later[at] = 2; // a later version of the section: skipped
+    auto later = data; later[at] = 3; // a later version of the section: skipped
     loaded = std::make_unique<Project>();
     CHECK(load_project(later, *loaded, *back_bank).empty() && loaded->tracks[3].note_fx.count() == 0);
 
@@ -7127,6 +7127,96 @@ void note_fx_model() {
     auto isolated = std::make_unique<Project>(*project);
     print_project(*isolated, *printed_bank, 3, 0);
     CHECK(isolated->plugins[5].used() && !isolated->plugins[6].used() && isolated->tracks[3].note_fx.count() == 4);
+
+    // Kits. Their chains are version 2 of the section, which 0.17.0 skips; a version 1 chain on one was never heard.
+    auto mixed = std::make_unique<Project>();
+    tone_kit(*mixed, 0);
+    load_sound(mixed->tracks[1], EngineKind::Keygroup, 0);
+    load_sound(mixed->tracks[2], EngineKind::Plugin, 0);
+    load_sound(mixed->tracks[4], EngineKind::Midi, 0);
+    mixed->tracks[2].plugin = 7;
+    for (unsigned t : {0u, 1u, 2u, 4u}) {
+        auto& c = mixed->tracks[t].note_fx;
+        c.slots[0] = new_note_fx(NoteFxKind::Strum);
+        c.slots[0].params = {int16_t(40 + t), 2, -30, 0, 0, 0};
+        c.slots[1] = new_note_fx(NoteFxKind::Echo);
+        c.slots[1].bypass = true;
+    }
+    auto& kit = mixed->tracks[0].note_fx;
+    kit.slots[2] = new_note_fx(NoteFxKind::Plugin);
+    kit.slots[2].params[0] = 5;
+    std::strcpy(mixed->plugins[5].path, "/card/Plugins/Drums.clap");
+    std::strcpy(mixed->plugins[7].path, "/card/Plugins/Synth.clap");
+    states[7] = {9};
+    auto same = [](const NoteFxChain& a, const NoteFxChain& b) {
+        return std::equal(a.slots.begin(), a.slots.end(), b.slots.begin(), [](const auto& x, const auto& y) { return x.kind == y.kind && x.bypass == y.bypass && x.params == y.params; });
+    };
+    auto versions = [](std::vector<uint8_t>& bytes) { // where each track's section has its version
+        std::array<uint8_t*, track_count> out {};
+        for (size_t k = 8; k + 10 <= bytes.size();) {
+            if (std::memcmp(&bytes[k], "MIFX", 4) == 0) out[bytes[k + 9]] = &bytes[k + 8];
+            k += 8 + (size_t(bytes[k + 4]) | size_t(bytes[k + 5]) << 8 | size_t(bytes[k + 6]) << 16 | size_t(bytes[k + 7]) << 24);
+        }
+        return out;
+    };
+    auto open = [&](const std::vector<uint8_t>& file) {
+        auto p = std::make_unique<Project>();
+        back_states = {};
+        CHECK(load_project(file, *p, *back_bank, nullptr, &back_states).empty());
+        return p;
+    };
+    auto file = save_project(*mixed, *bank, &states);
+    auto version = versions(file);
+    CHECK(version[0] && *version[0] == 2);
+    for (unsigned t : {1u, 2u, 4u}) CHECK(version[t] && *version[t] == 1);
+    auto opened = open(file);
+    for (unsigned t : {0u, 1u, 2u, 4u}) CHECK(same(opened->tracks[t].note_fx, mixed->tracks[t].note_fx));
+    CHECK(std::string(opened->plugins[5].path) == "/card/Plugins/Drums.clap" && back_states[5] == states[5]);
+    CHECK(save_project(*opened, *back_bank, &back_states) == file);
+    *version[0] = 1;
+    CHECK(open(file)->tracks[0].note_fx.count() == 0);
+    // The sections of the chains before those that say what the tracks are: the same.
+    std::vector<uint8_t> first(file.begin(), file.begin() + 8), rest;
+    for (size_t k = 8; k + 8 <= file.size();) {
+        const size_t size = 8 + (size_t(file[k + 4]) | size_t(file[k + 5]) << 8 | size_t(file[k + 6]) << 16 | size_t(file[k + 7]) << 24);
+        auto& to = std::memcmp(&file[k], "MIFX", 4) == 0 ? first : rest;
+        to.insert(to.end(), file.begin() + long(k), file.begin() + long(k + size));
+        k += size;
+    }
+    first.insert(first.end(), rest.begin(), rest.end());
+    opened = open(first);
+    CHECK(opened->tracks[0].engine == EngineKind::Sampler && opened->tracks[0].note_fx.count() == 0);
+    for (unsigned t : {1u, 2u, 4u}) CHECK(opened->tracks[t].engine == mixed->tracks[t].engine && same(opened->tracks[t].note_fx, mixed->tracks[t].note_fx));
+
+    // A kit's print is made through its chain, so its hash moves with it. A pad's flatten is not: the chain stays live.
+    auto kit_hash = [&](const Project& p) {
+        auto q = std::make_unique<Project>(p);
+        auto b = std::make_unique<PatternBank>();
+        print_project(*q, *b, 0, 0);
+        CHECK(q->plugins[5].used() && q->tracks[0].note_fx.count() == 3);
+        return print_hash(*q, *b, none, PrintTap::PostFx, PrintTail::Loop, 48000);
+    };
+    auto turned = std::make_unique<Project>(*mixed);
+    CHECK(kit_hash(*turned) == kit_hash(*mixed));
+    turned->tracks[0].note_fx.slots[0].params[0] = 12; // STRUM's TIME
+    CHECK(kit_hash(*turned) != kit_hash(*mixed));
+    auto flat_bank = std::make_unique<PatternBank>();
+    flatten_project(*turned, *flat_bank, 0, 0);
+    CHECK(turned->tracks[0].pads[0].used() && turned->tracks[0].note_fx.count() == 0 && !turned->plugins[5].used());
+
+    // A track that becomes a kit loses its chain; a kit loaded again, and one that becomes something else, keeps it.
+    for (auto from : {EngineKind::Midi, EngineKind::Plugin, EngineKind::Keygroup, EngineKind::None, EngineKind::Sampler}) {
+        Track tr;
+        tr.engine = from;
+        tr.note_fx.slots[0] = new_note_fx(NoteFxKind::Echo);
+        load_sound(tr, EngineKind::Sampler, 0);
+        CHECK(tr.engine == EngineKind::Sampler && tr.note_fx.count() == (from == EngineKind::Sampler ? 1u : 0u));
+    }
+    Track changed;
+    changed.engine = EngineKind::Sampler;
+    changed.note_fx.slots[0] = new_note_fx(NoteFxKind::Echo);
+    load_sound(changed, EngineKind::Midi, 0);
+    CHECK(changed.note_fx.count() == 1);
 }
 
 // MIDI FX on plain lists (engine/note_fx.h), in windows of 128 frames.
@@ -10289,6 +10379,93 @@ void note_fx_kit_host() {
             runs[chain] = r.heard;
         }
         CHECK(runs[0] == runs[1]);
+    }
+    // A plug-in that starts a Note On pad and never ends it: each of these lets the pad go. Its release falls by 70 dB in
+    // its time: silent in twice that.
+    for (int way = 0; way < 6; ++way) for (bool playing : {true, false}) {
+        Rig r;
+        r.slot(0) = plugin_fx(0);
+        r.pad(3).loop = true; // sounds until it is let go
+        r.pad(3).release = 50;
+        r.plugin.plays = [n = 0](const NoteRunner::Notes&, NoteRunner::Notes& out, unsigned) mutable {
+            if (++n == 2) out.push_back({0, 0x90, uint8_t(sampler_first_note + 3), 100});
+            return 0;
+        };
+        r.load();
+        if (playing) r.send({T::Play});
+        r.render(44100);
+        CHECK(!r.silent() && r.midi_sounding() == 1);
+        switch (way) {
+        case 0: r.send({T::Stop}); break;
+        case 1: r.send({T::Mute, 0, 0, 0, 1}); break;
+        case 2: r.send({T::MuteMode, 0, 0, 0, 1}); r.send({T::Mute, 0, 0, 0, 1}); break;
+        case 3: r.fx(0, note_fx_bypass, 1); break;
+        case 4: { Command c {T::Reload}; c.pack = new ProjectPack(*r.project, *r.bank); r.send(c); } break;
+        case 5: // another clip does not: the pad sounds on until Stop
+            r.send({T::Pattern, 0, 0, 0, 1});
+            r.render(3 * 44100);
+            CHECK(!r.silent() && r.host->pattern_of(0) == 1);
+            r.send({T::Stop});
+            break;
+        }
+        r.render(unsigned(2 * time_seconds(50) * 44100) + 512);
+        CHECK(r.silent() && !r.midi_sounding());
+        r.render(44100);
+        CHECK(r.silent());
+        const ProjectPack* done = nullptr;
+        while (r.host->take_done_pack(done)) delete done;
+    }
+    {   // Frozen: the print has the plug-in's hits, each once. A pad by hand wakes the kit and goes through the chain.
+        auto with_next = [](const NoteRunner::Notes& in, NoteRunner::Notes& out, unsigned) { // each pad, and the one after it
+            for (auto e : in) { out.push_back(e); ++e.data1; out.push_back(e); }
+            return 0;
+        };
+        std::array<std::vector<int32_t>, 3> runs;
+        for (int run = 0; run < 3; ++run) { // live, frozen, and live without the plug-in
+            Rig r;
+            if (run < 2) r.slot(0) = plugin_fx(0);
+            r.plugin.plays = with_next;
+            r.project->tempo = 1200; r.project->swing = 50; // a bar is 88200 frames
+            auto& clip = r.bank->at[0][0];
+            add(clip, 0, 7, 2); add(clip, 8, 7, 1); // and A09 with it
+            r.load(0);
+            if (run == 1) {
+                auto p = std::make_unique<Project>(*r.project);
+                auto b = std::make_unique<PatternBank>(*r.bank);
+                print_project(*p, *b, 0, 0);
+                NoteRunner own;
+                own.plays = with_next;
+                EngineHost printer(EngineHost::Lean {2});
+                printer.load(*p, *b);
+                CHECK(printer.offer_sample(0, &r.tone) && printer.offer_plugin(0, &own));
+                const auto made = render_print(printer, 0, played_pattern(b->at[0][0], speed_normal).length, PrintTap::PostFx, PrintTail::Loop);
+                CHECK(made.error.empty() && made.left.size() == 88200);
+                std::vector<float> frames;
+                for (size_t f = 0; f < made.left.size(); ++f) { frames.push_back(made.left[f]); frames.push_back(made.right[f]); }
+                auto* pack = new FreezePack;
+                auto whole = std::make_unique<PrintClip>();
+                whole->hold_whole(std::move(frames), 44100, uint32_t(made.pass), PrintTail::Loop);
+                pack->owned.push_back(std::move(whole));
+                pack->clips[0] = pack->owned.back().get();
+                Command c {T::Freeze, 0};
+                c.freeze = pack;
+                r.send(c);
+            }
+            r.send({T::Play});
+            r.render(88200 + 12800);
+            if (run == 1) CHECK(r.host->printing_tracks() == 1 && r.host->sleeping_tracks() == 1 && r.plugin.count(0x90) == 0);
+            r.on(first + 2); r.render(12800); // A03, and A04 with it
+            if (run == 1) CHECK(r.host->sleeping_tracks() == 0 && r.plugin.count(0x90) == 1);
+            r.off(first + 2); r.render(88200);
+            runs[size_t(run)] = r.heard;
+        }
+        auto most = [&](unsigned a, unsigned b, size_t from, size_t to) {
+            double d = 0;
+            for (size_t f = from; f < to; ++f) d = std::max(d, std::fabs(double(runs[a][f]) - double(runs[b][f])) / 2147483648.0);
+            return d;
+        };
+        CHECK(most(0, 1, 0, runs[0].size()) < 1e-5);
+        CHECK(most(0, 2, 0, 88200) > 0.01 && most(0, 2, 101000, 113800) > 0.01); // the plug-in's hits are heard in both
     }
     {   // Seq Record takes Note Repeat's notes as they are without ECHO
         auto record = [&](bool chain) {

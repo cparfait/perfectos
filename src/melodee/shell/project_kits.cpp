@@ -27,6 +27,7 @@ int kit_track(const Project& from) {
 KitImport import_kit(const Project& from, unsigned track, Track& into, const std::function<int(const SampleRef&)>& slot_for) {
     KitImport result;
     const auto& src = from.tracks[track % track_count];
+    if (into.engine != EngineKind::Sampler) into.note_fx = {}; // as load_sound()
     into.engine = EngineKind::Sampler;
     into.preset = src.preset;
     into.params = src.params;
