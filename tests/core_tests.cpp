@@ -6864,6 +6864,57 @@ void plugin_transport() {
     host.send({Command::Type::PatternSignature, 0, 0, 0, 0});
 }
 
+// The song's loop as plug-ins hear it: its range while it will come round, and a place inside it on every block, also
+// where a block starts on the loop's end. None in a loop of clips, with LOOP off, from past its end or in the mixdown.
+void plugin_loop() {
+    auto project = std::make_unique<Project>();
+    auto bank = std::make_unique<PatternBank>();
+    project->tracks[0].engine = EngineKind::Plugin;
+    project->tracks[0].plugin = 3;
+    Clip clip;
+    clip.bars = 4;
+    project->song.place(clip);
+    std::vector<int32_t> out(256);
+    ClockPlugin plugin;
+    const Command song {Command::Type::Play, 0, 0, 0, 1};
+    auto play = [&](const Command& how, unsigned blocks, unsigned swing = 50, bool mixdown = false) {
+        project->swing = uint8_t(swing);
+        EngineHost host;
+        host.load(*project, *bank);
+        CHECK(host.offer_plugin(3, &plugin));
+        for (unsigned n = 0; n < 4; ++n) host.render(out.data(), 128, 1);
+        if (mixdown) host.send({Command::Type::BounceArm, 0, 0, 0, 1});
+        host.send(how);
+        plugin.heard.clear();
+        for (unsigned n = 0; n < blocks; ++n) host.render(out.data(), 128, 1);
+        CHECK(plugin.heard.size() == blocks);
+    };
+    auto no_loop = [&] { return std::all_of(plugin.heard.begin(), plugin.heard.end(), [](const EffectClock& c) { return c.loop_from == c.loop_to; }); };
+    project->song.loop_start = 1; project->song.loop_end = 2;
+    play(song, 12000); // 120 BPM: a bar is 88200 frames, and each 16th ends on a block's start
+    unsigned on_top = 0;
+    for (size_t n = 0; n < plugin.heard.size(); ++n) {
+        const auto& c = plugin.heard[n];
+        const double gone = double(n) * 128 / 22050, place = gone < 8 ? gone : 4 + std::fmod(gone, 4);
+        CHECK(c.playing && c.loop_from == 4 && c.loop_to == 8 && c.song < 8 && std::fabs(c.song - place) < 1e-3);
+        on_top += n && c.song == 4;
+    }
+    CHECK(on_top > 0);
+    play(song, 12000, 75);
+    for (const auto& c : plugin.heard) CHECK(c.loop_from == 4 && c.loop_to == 8 && c.song < 8);
+    play({Command::Type::Play}, 2000); // clips: their place runs on
+    CHECK(no_loop() && plugin.heard.back().song > 11);
+    play({Command::Type::Play, 0, 0, 2, 1}, 100); // Start on the loop's end is its top, as bar_start() has it
+    CHECK(plugin.heard.front().song == 4 && plugin.heard.front().loop_to == 8);
+    play({Command::Type::Play, 0, 0, 3, 1}, 100);
+    CHECK(no_loop() && plugin.heard.front().song == 12);
+    play(song, 1500, 50, true);
+    CHECK(no_loop() && plugin.heard.back().song > 8);
+    project->song.loop_start = project->song.loop_end = 0;
+    play(song, 1500);
+    CHECK(no_loop() && plugin.heard.back().song > 8);
+}
+
 // Roadmap P0: a hit lands in Seq Record where it was heard, and plays at its own frame, a block late.
 void hits_on_time() {
     // The place's arithmetic: counted back from the playhead and wrapped; a step snapped onto still to come or not.
@@ -18798,6 +18849,7 @@ static void* run_tests(void*) {
     instrument_formats_p3();
     plugins();
     plugin_transport();
+    plugin_loop();
     card_sample_paths();
     sfz_reader();
     keygroup_reader();

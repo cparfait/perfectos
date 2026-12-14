@@ -4531,12 +4531,20 @@ void EngineHost::render(int32_t* out, unsigned frames, float volume, const int32
     fx_clock->sig_unit = std::max(1u, 4 * ticks_per_quarter / std::max(beat, 1u));
     fx_clock->block = block_count;
     fx_clock->playing = running && !count_left;
+    const bool song_loops = song_mode && song.looping() && !(bounce_song && render_out.running()); // the mixdown plays through, as bar_start()
     if (fx_clock->playing) {
         unsigned bar_ticks = std::max(bar, 1u), in_bar = tick_now % bar_ticks;
         // The next tick's bar: one on from song_bar_now when it starts a bar (bar_start() has not counted it yet).
         double from = song_mode ? double(tick_now && !in_bar ? song_bar_now + 1 : song_bar_now) * bar_ticks + in_bar : double(tick_now);
+        // The loop comes round on the tick due now (bar_start() takes it there): its top, not its end.
+        if (song_loops && until_tick <= 0 && from == double(song.loop_end) * bar_ticks) from = double(song.loop_start) * bar_ticks;
         fx_clock->song = std::max(0.0, (from - std::max(until_tick, 0.0) / tick_length()) / ticks_per_quarter);
     }
+    // Its range, while it will come round: not from past its end.
+    const double quarters_a_bar = double(std::max(bar, 1u)) / ticks_per_quarter;
+    const bool comes_round = song_loops && fx_clock->song < song.loop_end * quarters_a_bar;
+    fx_clock->loop_from = comes_round ? song.loop_start * quarters_a_bar : 0;
+    fx_clock->loop_to = comes_round ? song.loop_end * quarters_a_bar : 0;
     if (mods_on) run_modulators(frames); // roadmap P4: before the tracks' buffers are cleared (a follower hears the last block)
     bool solo = false;
     for (auto& strip : loop_strips) solo |= strip.solo && loops.on();
