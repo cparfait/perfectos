@@ -733,7 +733,7 @@ bool NoteChain::change(unsigned slot, NoteEvent& event, const NoteContext& conte
     const auto& params = fx.slots[slot].params;
     int key = event.key;
     if (fx.slots[slot].kind == NoteFxKind::Scale) {
-        if (context.drums || context.kit) return true;
+        if (!note_fx_does(NoteFxKind::Scale, context.drums || context.kit)) return true;
         key = scale_key(fx.slots[slot], key, context.root, context.scale);
     } else {
         // A clip's note draws from where it is, so a song plays the same each time from the top; one by hand from a count.

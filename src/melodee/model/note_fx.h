@@ -66,5 +66,9 @@ bool scale_follows(const NoteFxSlot& slot, bool key);
 bool scale_changes(const NoteFxSlot& slot, unsigned root, unsigned scale, unsigned new_root, unsigned new_scale);
 // The engines whose notes go through the chain (an audio track has none).
 bool note_fx_takes(EngineKind engine);
+// Whether the engine's chain is a kit's, the `kit` of note_fx_has(): its notes are pads.
+bool note_fx_kit(EngineKind engine);
+// Whether the effect changes anything where the notes are pads (`pads`: a kit, or the Drums layout): SCALE leaves them.
+bool note_fx_does(NoteFxKind kind, bool pads);
 
 } // namespace melodee

@@ -159,4 +159,8 @@ bool note_fx_takes(EngineKind engine) {
     return engine == EngineKind::Plugin || engine == EngineKind::Keygroup || engine == EngineKind::Midi || engine == EngineKind::Sampler;
 }
 
+bool note_fx_kit(EngineKind engine) { return engine == EngineKind::Sampler; }
+
+bool note_fx_does(NoteFxKind kind, bool pads) { return kind != NoteFxKind::None && (kind != NoteFxKind::Scale || !pads); }
+
 } // namespace melodee
