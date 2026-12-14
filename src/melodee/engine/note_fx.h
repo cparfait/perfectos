@@ -56,11 +56,13 @@ struct NoteRunnerRoom {
     static constexpr int32_t never = INT32_MAX;
 
     // At the block's start, before the first chain.
-    void start(unsigned block_frames) { frames = block_frames; ran_count = 0; }
-    // A plug-in is run once a block, whatever asks for it. False: it has been.
-    bool claim(const PluginRunner* runner);
-    std::array<const PluginRunner*, track_count * (note_fx_slots + 1)> ran {}; // and the instruments: they play after this
-    unsigned ran_count = 0, frames = 0;
+    void start(unsigned block_frames) { frames = block_frames; for (auto& r : ran) r.now = false; }
+    // A plug-in is run once a block, whatever asks for it. False: it has been. `by`: the place that asks, a slot's Plug
+    // (nullptr: an instrument, which plays after this). What another place left sounding in it is silenced first.
+    bool claim(PluginRunner* runner, const void* by = nullptr);
+    struct Ran { const PluginRunner* runner = nullptr; const void* by = nullptr; bool now = false; }; // only compared: both may be gone
+    std::array<Ran, track_count * (note_fx_slots + 1)> ran {}; // the last place each ran for; now: in this block
+    unsigned frames = 0;
 
     // The tracks' controllers, bend and channel pressure, each track's in time order: all its plug-in slots hear them. One
     // past the block's end (a MIDI track reads its clip ahead) waits for its own.
@@ -79,6 +81,7 @@ struct NoteRunnerRoom {
     std::array<After, in_room> after {};
     std::array<RunnerNote, most> out {};
     unsigned in_count = 0, out_count = 0, in_read = 0, out_read = 0;
+    uint8_t flags = 0; // of all held into it in the block: an answer may have an earlier frame than what it answers
     int32_t frozen_at = never, end_at = never; // the frame the print starts on, not come to yet; and one where notes end:
     bool end_all = false;                      // all the plug-in plays, else what sounds
 };
@@ -172,23 +175,24 @@ private:
     // The notes that go by it (the plug-in lets them through, or a frozen track's pads) are in the slot's table.
     struct Plug {
         // What is held into it: a note by hand, for MIDI (NoteEvent::hand); one that is not a clip's (the arp's too); one
-        // that came by MIDI and is not sent on, or the last one in was such.
-        enum : uint8_t { Hand = 1, Pad = 2, Private = 4 };
+        // that came by MIDI and is not sent on, or the last one in was such; one whose pressure is not sent on.
+        enum : uint8_t { Hand = 1, Pad = 2, Private = 4, Quiet = 8 };
         struct Down { uint32_t id = 0; uint8_t flags = 0; };
         PluginRunner* runner = nullptr;
         bool ran = false;                  // it has been called: it may hold notes
         bool gives = false;                // its last answer: notes, not -1
         std::array<Down, 128> down {};     // its keys, as it has them
         std::bitset<128> release;          // down there, though the chain has ended them: up first thing in the next block
-        unsigned hands = 0, pads = 0, privates = 0, held = 0; // of `down`
+        unsigned hands = 0, pads = 0, privates = 0, quiets = 0, held = 0; // of `down`
         bool last_private = false;
         uint32_t place = 0;                // of the last clip note in
         std::array<uint32_t, 128> made {}; // the notes it plays
-        std::bitset<128> loud;             // of those, the ones that sound
+        std::bitset<128> loud, by_hand;    // of those, the ones that sound, and that go out as by hand
         uint32_t drawn = 0;                // its notes since the last one in, for their places
         NoteRunnerRoom::After now;         // as far as its notes have gone on
         int32_t cut = never;               // what it plays ends there
         NoteRunnerRoom::After after() const;
+        void lift() { down.fill({}); hands = pads = privates = quiets = held = 0; } // nothing is held into it
     };
 
     // The chain from one plug-in slot (`from`; -1 its start) to the next, or to its end: what comes there, what waits

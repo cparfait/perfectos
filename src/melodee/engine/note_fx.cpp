@@ -53,10 +53,19 @@ int32_t in_block(int32_t at, unsigned frames) { return std::max(std::min(at, int
 
 } // namespace
 
-bool NoteRunnerRoom::claim(const PluginRunner* runner) {
-    for (unsigned n = 0; n < ran_count; ++n) if (ran[n] == runner) return false;
-    if (ran_count == ran.size()) return false;
-    ran[ran_count++] = runner;
+bool NoteRunnerRoom::claim(PluginRunner* runner, const void* by) {
+    Ran* place = nullptr;
+    for (auto& r : ran) {
+        if (r.runner == runner) {
+            if (r.now) return false;
+            if (r.by != by) runner->silence();
+            place = &r;
+            break;
+        }
+        if (!r.now && (!place || !r.runner)) place = &r;
+    }
+    if (!place) return false;
+    *place = {runner, by, true};
     return true;
 }
 
@@ -134,7 +143,7 @@ void NoteChain::set(const NoteFxChain& chain) {
         const auto &a = fx.slots[n], &b = chain.slots[n];
         if (a.kind != b.kind || a.bypass != b.bypass) restart();
         if (b.kind == NoteFxKind::Plugin && a.params[0] != b.params[0]) restart(); // another plug-in
-        if (b.bypass && !a.bypass && plugs[n].ran) plugs[n].runner->silence(); // not called until it is on again
+        if (b.bypass && !a.bypass && plugs[n].ran) { plugs[n].runner->silence(); plugs[n].ran = false; } // not called until it is on again
     }
     fx = chain;
     for (auto& slot : fx.slots) clamp_note_fx(slot);
@@ -171,8 +180,7 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
         for (auto& table : tables) table.count = 0;
         for (auto& plug : plugs) {
             for (unsigned key = 0; key < 128; ++key) if (plug.down[key].id) plug.release.set(key);
-            plug.down.fill({});
-            plug.hands = plug.pads = plug.privates = plug.held = 0;
+            plug.lift();
             plug.made.fill(0);
             plug.loud.reset();
             plug.place = plug.drawn = 0;
@@ -273,7 +281,7 @@ void NoteChain::play(NoteEvent* event, const NoteEvent* end, int from, unsigned 
 // --- A plug-in in a slot ---
 
 NoteRunnerRoom::After NoteChain::Plug::after() const {
-    return {uint8_t((hands ? Hand : 0) | (pads ? Pad : 0) | (privates || last_private ? Private : 0)), place};
+    return {uint8_t((hands ? Hand : 0) | (pads ? Pad : 0) | (privates || last_private ? Private : 0) | (quiets ? Quiet : 0)), place};
 }
 
 void NoteChain::set_runner(unsigned slot, PluginRunner* runner) {
@@ -281,11 +289,11 @@ void NoteChain::set_runner(unsigned slot, PluginRunner* runner) {
     auto& plug = plugs[slot];
     if (plug.ran) plug.runner->silence(); // it may go on elsewhere
     const auto made = plug.made;
-    const auto loud = plug.loud;
+    const auto loud = plug.loud, by_hand = plug.by_hand;
     const bool gives = plug.gives;
     plug = {};
     plug.runner = runner;
-    plug.made = made; plug.loud = loud; plug.gives = gives;
+    plug.made = made; plug.loud = loud; plug.by_hand = by_hand; plug.gives = gives;
     plug.cut = 0;
 }
 
@@ -311,20 +319,19 @@ unsigned NoteChain::next_plugin(unsigned slot, const NoteContext& context) const
 void NoteChain::run_plugin(unsigned slot, const NoteList& list, unsigned frames, const NoteContext& context) {
     auto& plug = plugs[slot];
     auto& room = *context.runners;
-    room.in_count = room.out_count = room.in_read = room.out_read = 0;
+    room.in_count = room.out_count = room.in_read = room.out_read = room.flags = 0;
     room.fed.set(); // not run: what goes by it is the plug-in's all the same, and ends when it gives notes
     room.frozen_at = context.frozen < int32_t(frames) ? std::max(context.frozen, 0) : never;
     room.end_at = never;
     int count = -1;
-    if (plug.runner && room.claim(plug.runner)) {
+    if (plug.runner && room.claim(plug.runner, &plug)) {
         feed(slot, list, frames, context);
         plug.ran = true;
         count = plug.runner->render_notes(room.in.data(), room.in_count, room.out.data(), NoteRunnerRoom::most, frames);
-    } else if (plug.held || plug.release.any()) { // another place has it now: its keys of this one's come up
-        plug.runner->silence();
-        plug.down.fill({});
+    } else { // another place has it now, and claim() has silenced what this one left in it
+        plug.lift();
         plug.release.reset();
-        plug.hands = plug.pads = plug.privates = plug.held = 0;
+        plug.ran = false;
     }
     if (plug.gives && count < 0) plug.cut = 0; // what it plays ends, the notes go by it from here on
     plug.gives = count >= 0;
@@ -338,10 +345,12 @@ void NoteChain::run_plugin(unsigned slot, const NoteList& list, unsigned frames,
 void NoteChain::feed(unsigned slot, const NoteList& list, unsigned frames, const NoteContext& context) {
     auto& plug = plugs[slot];
     auto& room = *context.runners;
-    auto add = [&](int32_t at, uint8_t status, unsigned a, unsigned b) { room.in[room.in_count++] = {uint16_t(in_block(at, frames)), status, uint8_t(a), uint8_t(b)}; };
+    int32_t last = 0; // a full list has offs in places of earlier events (NoteList::push()): the frames still go forward
+    auto add = [&](int32_t at, uint8_t status, unsigned a, unsigned b) { room.in[room.in_count++] = {uint16_t(last = std::max(last, in_block(at, frames))), status, uint8_t(a), uint8_t(b)}; };
     auto up = [&](unsigned key, int32_t at) {
         auto& down = plug.down[key];
         plug.hands -= down.flags & Plug::Hand ? 1 : 0; plug.pads -= down.flags & Plug::Pad ? 1 : 0; plug.privates -= down.flags & Plug::Private ? 1 : 0;
+        plug.quiets -= down.flags & Plug::Quiet ? 1 : 0;
         --plug.held;
         down = {};
         add(at, 0x80, key, 0);
@@ -352,6 +361,7 @@ void NoteChain::feed(unsigned slot, const NoteList& list, unsigned frames, const
         if (plug.down[key].id) up(key, event.at);
         const uint8_t flags = uint8_t((event.hand ? Plug::Hand : 0) | (event.place ? 0 : Plug::Pad) | (event.midi ? 0 : Plug::Private));
         plug.down[key] = {event.id, flags};
+        room.flags |= flags;
         plug.hands += event.hand; plug.pads += !event.place; plug.privates += !event.midi;
         ++plug.held;
         plug.last_private = !event.midi;
@@ -363,6 +373,8 @@ void NoteChain::feed(unsigned slot, const NoteList& list, unsigned frames, const
     plug.release.reset();
     const auto now = plug.after();
     for (unsigned n = 0; n < room.in_count; ++n) room.after[n] = now;
+    // What is held now. That only the last one in was private, or pressed and not sent, ends with the next (Plug::now).
+    room.flags = uint8_t((now.flags & (Plug::Hand | Plug::Pad)) | (plug.privates ? Plug::Private : 0));
     unsigned control = 0, index = 0;
     auto controls = [&](int32_t until) {
         for (; control < room.control_count; ++control) {
@@ -383,7 +395,15 @@ void NoteChain::feed(unsigned slot, const NoteList& list, unsigned frames, const
         bool fed = has;
         switch (event.kind) {
         case Kind::Off: if (has) up(key, event.at); break;
-        case Kind::Pressure: if (has && room.in_count + plug.held + 1 <= NoteRunnerRoom::in_room) add(event.at, 0xa0, key, event.velocity); break;
+        case Kind::Pressure: {
+            if (!has || room.in_count + plug.held + 1 > NoteRunnerRoom::in_room) break;
+            auto& flags = plug.down[key].flags;
+            plug.quiets += !event.midi; plug.quiets -= flags & Plug::Quiet ? 1 : 0;
+            flags = uint8_t((flags & ~Plug::Quiet) | (event.midi ? 0 : Plug::Quiet));
+            room.flags |= flags & Plug::Quiet;
+            add(event.at, 0xa0, key, event.velocity);
+            break;
+        }
         case Kind::On: case Kind::Slide:
             // Frozen: a plug-in does not say which note came of which. So the clip alone goes in when it goes out by MIDI,
             // and the pads go by; else the pads alone.
@@ -438,27 +458,30 @@ bool NoteChain::next_made(unsigned slot, NoteEvent& event, const NoteContext& co
         const int32_t at = std::min({in_at, cut, room.frozen_at});
         if (at != never && at <= out_at) {
             if (room.end_all = cut == at; room.end_all) plug.cut = never;
-            if (room.frozen_at == at) room.frozen_at = never;
+            const bool starts = room.frozen_at == at, pad = plug.now.flags & Plug::Pad;
+            if (starts) room.frozen_at = never;
             for (; room.in_read < room.in_count && room.in[room.in_read].at == at; ++room.in_read) {
                 if (room.after[room.in_read].place != plug.now.place) plug.drawn = 0;
                 plug.now = room.after[room.in_read];
             }
-            if (room.end_all || (at >= context.frozen && !(plug.now.flags & Plug::Pad))) room.end_at = at;
+            // The last pad up, not any frame without one: it may have played already what a pad further on is for.
+            if (room.end_all || (at >= context.frozen && (starts || pad) && !(plug.now.flags & Plug::Pad))) room.end_at = at;
             continue;
         }
         if (out_at == never) return false;
         const RunnerNote& note = room.out[room.out_read];
         const unsigned status = note.status & 0xf0, key = note.data1;
         const bool on = status == 0x90 && note.data2, off = status == 0x80 || (status == 0x90 && !note.data2);
-        const bool pad = plug.now.flags & Plug::Pad, sound = pad || out_at < context.frozen;
+        const uint8_t flags = plug.now.flags | room.flags;
+        const bool sound = (flags & Plug::Pad) || out_at < context.frozen;
         if (key > 127 || !(on ? sound || context.clip_out : (off || status == 0xa0) && plug.made[key])) { ++room.out_read; continue; }
         if (off || (on && plug.made[key])) return ends(key, out_at);
         event = {};
         event.at = out_at; event.key = int16_t(key); event.velocity = uint8_t(std::min<unsigned>(note.data2, 127));
-        if (!on) { event.kind = Kind::Pressure; event.id = plug.made[key]; return true; }
-        event.hand = plug.now.flags & Plug::Hand;
+        event.midi = !(flags & (on ? Plug::Private : Plug::Private | Plug::Quiet)); // what came in by MIDI must not go round
+        if (!on) { event.kind = Kind::Pressure; event.id = plug.made[key]; event.hand = plug.by_hand[key]; return true; } // timed as its note
+        event.hand = flags & Plug::Hand;
         event.sound = sound;
-        event.midi = !(plug.now.flags & Plug::Private); // what came in by MIDI must not go round
         return true;
     }
 }
@@ -471,8 +494,8 @@ void NoteChain::take_made(unsigned slot, NoteEvent& event, NoteRunnerRoom& room)
     ++room.out_read;
     if (event.kind != Kind::On) return;
     event.id = plug.made[key] = next_id();
-    plug.loud[key] = event.sound;
-    if (!(plug.now.flags & Plug::Pad)) event.place = std::max(step_hash(plug.now.place ^ step_hash(++plug.drawn << 10 | key << 2 | slot)), 1u);
+    plug.loud[key] = event.sound; plug.by_hand[key] = event.hand;
+    if (!((plug.now.flags | room.flags) & Plug::Pad)) event.place = std::max(step_hash(plug.now.place ^ step_hash(++plug.drawn << 10 | key << 2 | slot)), 1u);
 }
 
 void NoteChain::shift(int32_t by) {

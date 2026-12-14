@@ -9559,6 +9559,124 @@ void note_fx_runner() {
         line.chain->set(next);
         out = line.run();
         CHECK(runner.calls == 3 && out.size() == 1 && out[0].kind == K::Off && out[0].key == 71 && runner.down.none());
+        next.slots[0].bypass = true; // again, and a note comes as the first takes it back: the second does not cut it, nor when it goes
+        line.chain->set(next);
+        line.add(K::On, 3, 70);
+        line.run();
+        CHECK(runner.down.count() == 1 && runner.down[70]);
+        next.slots[0].bypass = false;
+        line.chain->set(next);
+        line.add(K::On, 4, 72);
+        line.run();
+        CHECK(runner.down.count() == 1 && runner.down[72]);
+        next.slots[1].bypass = true;
+        line.chain->set(next);
+        line.chain->set_runner(1, nullptr);
+        CHECK(runner.down.count() == 1 && runner.down[72]);
+    }
+    {   // pressure it sends: not sent on while a note that is not is held into it
+        NoteRunner runner;
+        runner.plays = [](const Notes& in, Notes& out, unsigned) {
+            for (const auto& n : in) if (n.status != 0xa0) out.push_back(n); else for (uint8_t key : {60, 64}) out.push_back({n.at, 0xa0, key, n.data2});
+            return 0;
+        };
+        Line line({plugin_fx(0)});
+        line.chain->set_runner(0, &runner);
+        line.add(K::On, 1, 60);
+        line.run();
+        line.add(K::On, 2, 64).midi = false;
+        line.add(K::Pressure, 2, 64, 9);
+        auto out = line.run();
+        CHECK(out.size() == 3 && out[0].kind == K::On && !out[0].midi);
+        for (unsigned n : {1u, 2u}) CHECK(out[n].kind == K::Pressure && out[n].sound && !out[n].midi);
+        line.add(K::Off, 2, 64);
+        line.run();
+        line.add(K::On, 3, 67); line.add(K::Pressure, 3, 67, 9); // sent on again
+        out = line.run();
+        CHECK(out.size() == 2 && out[1].kind == K::Pressure && out[1].key == 60 && out[1].midi);
+    }
+    for (bool at_zero : {false, true}) { // pressure that is heard and not sent (the arp's) stays so, until some that is sent
+        NoteRunner runner;
+        runner.plays = [=](const Notes& in, Notes& out, unsigned) { for (auto n : in) { if (at_zero) n.at = 0; out.push_back(n); } return 0; };
+        Line line({plugin_fx(0)});
+        line.chain->set_runner(0, &runner);
+        line.add(K::On, 1, 60, 20); line.add(K::Pressure, 1, 60, 20).midi = false;
+        auto out = line.run();
+        CHECK(out.size() == 2 && out[0].midi && out[1].kind == K::Pressure && out[1].sound && !out[1].midi);
+        line.add(K::Pressure, 1, 60);
+        out = line.run();
+        CHECK(out.size() == 1 && out[0].sound && out[0].midi);
+    }
+    {   // pressure goes out as its note does, by hand, also when the hand has let go of what the plug-in holds
+        NoteRunner runner;
+        runner.plays = [](const Notes& in, Notes& out, unsigned) { for (const auto& n : in) if (n.status != 0x80) out.push_back(n); out.push_back({90, 0xa0, 60, 5}); return 0; };
+        Line line({plugin_fx(0)});
+        line.chain->set_runner(0, &runner);
+        line.add(K::On, 1, 60, 5).hand = true;
+        line.add(K::Pressure, 1, 60, 30).hand = true;
+        auto out = line.run();
+        CHECK(out.size() == 3 && out[0].hand && out[1].kind == K::Pressure && out[1].hand && out[2].kind == K::Pressure && out[2].hand);
+        line.add(K::Off, 1, 60).hand = true;
+        line.run();
+        out = line.run();
+        CHECK(out.size() == 1 && out[0].kind == K::Pressure && out[0].hand);
+    }
+    {   // one that answers at frame 0 whatever the frame: what comes in later in the block counts all the same
+        NoteRunner runner;
+        runner.plays = [](const Notes& in, Notes& out, unsigned) { for (auto n : in) if (n.status < 0xb0) { n.at = 0; out.push_back(n); } return 0; };
+        Line line({plugin_fx(0)});
+        line.chain->set_runner(0, &runner);
+        line.add(K::On, 1, 60, 50).midi = false;
+        auto out = line.run();
+        CHECK(out.size() == 1 && out[0].at == 0 && out[0].sound && !out[0].midi);
+        line.add(K::Off, 1, 60, 50);
+        line.run();
+        line.run();
+        line.add(K::On, 2, 60, 50).hand = true; // of no note that came by MIDI: sent, where its frame is not before it
+        runner.plays = NoteRunner::same;
+        out = line.run();
+        CHECK(out.size() == 1 && out[0].hand && out[0].midi);
+        line.add(K::Off, 2, 60);
+        line.run();
+        runner.plays = [](const Notes& in, Notes& out, unsigned) { for (auto n : in) if (n.status < 0xb0) { n.at = 0; out.push_back(n); } return 0; };
+        line.add(K::On, 3, 60, 50).hand = true;
+        out = line.run();
+        CHECK(out.size() == 1 && out[0].at == 0 && out[0].hand && out[0].midi);
+        line.add(K::Off, 3, 60);
+        line.run();
+        // Frozen, and no MIDI out: the pad sounds, a controller before it does not end it; the clip never does.
+        line.context.frozen = 0; line.context.clip_out = false;
+        line.chain->silence_clip(0);
+        line.room->control({20, 0, 0xb0, 1, 1});
+        line.add(K::On, 4, 60, 50);
+        out = line.run();
+        CHECK(out.size() == 1 && out[0].kind == K::On && out[0].at == 0 && out[0].sound && !out[0].place);
+        CHECK(line.run().empty());
+        line.add(K::Off, 4, 60, 70);
+        out = line.run();
+        CHECK(out.size() == 1 && out[0].kind == K::Off);
+        line.add(K::On, 5, 62, 40); line.add(K::Off, 5, 62, 90); // all of it in one block
+        out = line.run();
+        CHECK(out.size() == 2 && out[0].kind == K::On && out[0].sound && out[1].kind == K::Off);
+        for (bool clip_out : {false, true}) {
+            line.context.clip_out = clip_out;
+            runner.plays = [](const Notes&, Notes& out, unsigned) { out = {{0, 0x90, 72, 90}, {100, 0x80, 72, 0}}; return 0; };
+            line.add(K::On, 6, 64, 50).place = 99; line.add(K::Off, 6, 64, 80);
+            for (const auto& e : line.run()) CHECK(e.kind != K::On || !e.sound);
+        }
+    }
+    {   // the list before it full, where a late off takes an earlier event's place: its frames do not fall (NoteRunner checks)
+        NoteRunner runner;
+        Line line({fx(NoteFxKind::Echo, {1, 3, 0, 1, 10}), plugin_fx(0)});
+        line.context.tick_frames = 0.05;
+        line.chain->set_runner(1, &runner);
+        for (int block = 0; block < 8; ++block) {
+            for (uint32_t n = 0; n < 500; ++n) line.add(K::On, n + 1, int(n % 128), int(n % 50));
+            for (uint32_t n = 0; n < 500; ++n) line.add(K::Off, n + 1, int(n % 128), int(n % 60 + 60));
+            line.chain->run(*line.list, 128, (line.room->start(128), line.context));
+            line.list->clear();
+        }
+        CHECK(runner.calls == 8);
     }
     // It comes, goes, and changes between letting through and giving, over a held note: that ends, and its off does nothing.
     for (int change = 0; change < 5; ++change) {
@@ -9647,6 +9765,7 @@ void note_fx_runner() {
         std::unique_ptr<NoteRunner> runner = std::make_unique<NoteRunner>();
         std::unique_ptr<EngineHost> host = std::make_unique<EngineHost>();
         std::vector<MidiOutEvent> midi; // notes only
+        unsigned pressed = 0;           // and the pressure sent
         explicit Rig(EngineKind kind = EngineKind::Plugin) {
             project->tempo = 1200;
             if (kind == EngineKind::Midi) {
@@ -9672,7 +9791,7 @@ void note_fx_runner() {
                 n = std::min(frames, 128u);
                 host->render(out.data(), n, 1);
                 MidiOutEvent e;
-                while (host->take_midi(e)) if (e.kind == Out::NoteOn || e.kind == Out::NoteOff) midi.push_back(e);
+                while (host->take_midi(e)) if (e.kind == Out::NoteOn || e.kind == Out::NoteOff) midi.push_back(e); else pressed += e.kind == Out::PolyPressure || e.kind == Out::ChannelPressure;
             }
         }
         void freeze() { // a silent print of the first clip, a bar long
@@ -9855,6 +9974,44 @@ void note_fx_runner() {
         CHECK(r.sent(Out::NoteOn, 64) == 1 && r.sent(Out::NoteOn, 80) >= 1);
         CHECK(r.sent(Out::NoteOff, 64) == 1);
     }
+    {   // frozen, and it answers at frame 0: a pad pressed inside a block sounds, the clip does not
+        Rig r;
+        r.runner->plays = [](const Notes& in, Notes& out, unsigned) { for (auto n : in) { n.at = 0; out.push_back(n); } return 0; };
+        for (unsigned s = 0; s < 16; ++s) put(r.clip(), s, 50, 100, 1);
+        r.load();
+        r.freeze();
+        r.send({T::Play});
+        r.render(1280);
+        r.timed({T::NoteOn, 0, 0, 60, 100}, 1280 + 50);
+        r.render(1280);
+        CHECK(r.ons(60) == 1 && r.ons() == 1 && r.offs() == 0);
+        r.timed({T::NoteOff, 0, 0, 60}, 2560 + 50);
+        r.render(12800);
+        CHECK(r.ons() == 1 && r.offs(60) == 1);
+    }
+    {   // pressure of the arp's notes is heard, not sent; of a note by hand it is sent
+        Rig r(EngineKind::Midi);
+        r.track().params[midi_track::PressureOut] = midi_track::PressurePoly;
+        r.load();
+        r.render(128);
+        r.on(60);
+        r.send({T::Pressure, 0, 0, 60, 50});
+        r.render(1280);
+        CHECK(r.pressed == 1);
+        r.off(60);
+        r.send({T::Arp, 0, 0, 0, 1}); r.send({T::Arp, 0, 0, 3, 2});
+        r.send({T::ArpKey, 0, 0, 60, 100});
+        r.pressed = 0;
+        for (int n = 1; n < 40; ++n) { r.send({T::Pressure, 0, 0, 60, int16_t(n * 3)}); r.render(1500); }
+        Rig plain(EngineKind::Midi);
+        plain.track().params[midi_track::PressureOut] = midi_track::PressurePoly; plain.track().note_fx = {};
+        plain.load();
+        plain.render(128);
+        plain.send({T::Arp, 0, 0, 0, 1}); plain.send({T::Arp, 0, 0, 3, 2});
+        plain.send({T::ArpKey, 0, 0, 60, 100});
+        for (int n = 1; n < 40; ++n) { plain.send({T::Pressure, 0, 0, 60, int16_t(n * 3)}); plain.render(1500); }
+        CHECK(r.runner->count(0xa0) > 10 && r.pressed == plain.pressed); // the hand's on the key held, as without a chain
+    }
     {   // controllers, the wheel and the bend go into it at their frames, before the notes there, and to the instrument
         Rig r;
         r.load();
@@ -9950,12 +10107,22 @@ void note_fx_runner() {
             r.send({T::Play});
             r.render(60000);
             std::vector<std::array<uint64_t, 3>> v;
-            for (const auto& e : r.midi) if (e.frame < 50000 && e.a > 40) v.push_back({e.frame, uint64_t(e.kind), e.a}); // the first may be due before Play: late either way
+            for (const auto& e : r.midi) if (e.frame < 50000) v.push_back({e.frame, uint64_t(e.kind), e.a});
             std::sort(v.begin(), v.end());
             return v;
         };
-        const auto with = play(true);
-        CHECK(with.size() >= 6 && with == play(false));
+        auto with = play(true), without = play(false);
+        CHECK(with.size() >= 8);
+        // The first note may be due before Play: into the plug-in, and so out, at the start of the first window after it.
+        auto first = [](auto& v) {
+            std::vector<std::array<uint64_t, 3>> of;
+            for (size_t n = v.size(); n-- > 0;) if (v[n][2] == 40) { of.insert(of.begin(), v[n]); v.erase(v.begin() + long(n)); }
+            CHECK(of.size() == 2 && of[0][1] == uint64_t(Out::NoteOn) && of[1][1] == uint64_t(Out::NoteOff) && of[1][0] > of[0][0]);
+            return of;
+        };
+        const auto a = first(with), b = first(without);
+        CHECK((a[0] == b[0] || (a[0][0] > b[0][0] && a[0][0] <= 4096 + 128 - latency)) && a[1] == b[1]);
+        CHECK(with == without);
     }
     {   // one that is replaced is let go of before the rack may take it back and free it: as an instrument, in a MIDI FX slot
         struct Leaving final : PluginRunner {
