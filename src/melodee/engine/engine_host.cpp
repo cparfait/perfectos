@@ -1806,11 +1806,14 @@ void EngineHost::press_key(unsigned t, Slot& slot, unsigned key, int value, uint
     if (!slot.engine) return;
     value = std::clamp(value, 0, 127);
     if (slot.fx_notes && key < 128) { // that of the note it plays, on the key MIDI FX play it on
-        uint32_t id = slot.hand_ids[key];
+        uint32_t id = is_kit(slot) ? 0 : slot.hand_ids[key];
         if (is_kit(slot)) { // of its pad's, at any pitch, the newest
-            auto newer = [&](int voice, uint32_t other) { if (other && (voice & 0xff) == int(key) && (!id || int32_t(other - id) > 0)) id = other; };
-            for (const auto& hand : slot.pad_hands) newer(hand.voice, hand.id);
-            for (const auto& off : slot.offs) if (off.key >= 0 && off.sound) newer(off.key, off.id);
+            uint32_t last = 0;
+            auto newer = [&](int voice, const auto& hit) { // a slide keeps its id, so by `made`
+                if (hit.id && (voice & 0xff) == int(key) && (!id || int32_t(hit.made - last) > 0)) { id = hit.id; last = hit.made; }
+            };
+            for (const auto& hand : slot.pad_hands) newer(hand.voice, hand);
+            for (const auto& off : slot.offs) if (off.key >= 0 && off.sound) newer(off.key, off);
         }
         for (const auto& off : slot.offs) if (!id && off.key == int(key) && off.sound) id = off.id;
         if (!id) for (const auto& off : slot.offs) { // a silent one's goes out by MIDI; the engine has it as it is
@@ -1874,7 +1877,8 @@ void EngineHost::press_pad(Slot& slot, NoteEvent note) {
     }
     if (!hand) hand = oldest;
     if (hand->id) end_note(slot, hand->id, int32_t(block_at) + (hand->voice == voice), true);
-    *hand = {voice, start_note(slot, note)};
+    const uint32_t id = start_note(slot, note);
+    *hand = {voice, id, ++slot.notes_made};
 }
 
 bool EngineHost::release_pad(Slot& slot, int note) {
@@ -1919,7 +1923,7 @@ bool EngineHost::owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool 
         else if (!is_kit(slot) && off.key == key && off.sound == sound) end_by(slot, off.id, at);
     }
     for (auto& off : slot.offs)
-        if (off.key < 0) { off = {key, at - int32_t(block_at) + length, id, sound, ++slot.offs_made}; return true; }
+        if (off.key < 0) { off = {key, at - int32_t(block_at) + length, id, sound, ++slot.notes_made}; return true; }
     const PendingOff* first = nullptr;
     auto find = [&](auto&& goes) {
         for (const auto& off : slot.offs) if (off.id && (!first || off.samples < first->samples) && goes(off)) first = &off;

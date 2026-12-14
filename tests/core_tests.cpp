@@ -10503,6 +10503,23 @@ void note_fx_kit_host() {
         r.send({T::Pressure, 0, 0, uint16_t(first + 2), 50}); r.render(256);
         CHECK(r.plugin.count(0xa0) == 2 && r.plugin.heard.back().b == 50);
     }
+    for (int by : {0, 1, 2}) { // and to a line slid onto it after the hit before, a clip's (0) or by hand (1); to a hand's after the line (2)
+        Rig r;
+        r.slot(0) = plugin_fx(0);
+        r.plugin.plays = NoteRunner::same;
+        auto& p = r.bank->at[0][0];
+        p.length = 64 * sixteenth_ticks;
+        add(p, 0, 2, 4, [](Event& e) { e.flags = step_slide; });
+        if (by == 0) add(p, 0, 7, 40);
+        add(p, 4, 7, 20);
+        r.load(); r.send({T::Play}); r.render(2560);
+        if (by == 1) { r.level(7, 3); r.render(256); }
+        r.render(4 * 5500);
+        if (by == 2) { r.level(7, 3); r.render(256); }
+        CHECK(r.plugin.count(0x90) == 3 && r.plugin.count(0xa0) == 0);
+        r.send({T::Pressure, 0, 0, uint16_t(first + 7), 60}); r.render(256);
+        CHECK(r.plugin.count(0xa0) == 1 && r.plugin.heard.back().a == first + 7 && r.plugin.heard.back().b == 60);
+    }
     for (int out : {1, 2}) { // keys 0 to 35 are no pads: nothing plays, by MIDI neither (Always; notes with no sound)
         Rig r;
         r.slot(0) = plugin_fx(0);
