@@ -501,7 +501,9 @@ private:
     const bool is_lean = false;
     EffectClock own_clock;                // a print host's
     EffectClock* fx_clock = &effect_clock; // the clock its effects hear: the live one, or own_clock
-    struct PendingOff { int32_t key = -1; int32_t samples = 0; uint32_t id = 0; bool sound = true; }; // a pad's key, with an instrument's semitones over it; id: of a note in the track's MIDI FX (0 none), and whether it sounds
+    // key: a pad's, with an instrument's semitones over it. id: of a note in the track's MIDI FX (0 none), and whether it
+    // sounds; made: Slot::offs_made as it was owed, which a slide, its id the same, gets anew.
+    struct PendingOff { int32_t key = -1; int32_t samples = 0; uint32_t id = 0; bool sound = true; uint32_t made = 0; };
     struct PendingOn { int32_t key = -1; int16_t velocity = 0; int32_t from = -1; int32_t samples = 0, length = 0; }; // an arp note swung late
     // A ratchet's hit still to come (roadmap P1): `samples` frames on it plays `key` (as the engine plays it; a kit
     // pad's semitones over it) and `midi` out, for `length` frames.
@@ -565,6 +567,7 @@ private:
         // bar line launch_at says (Command::Pattern with a value below 0).
         bool off = false, off_queued = false;
         std::array<PendingOff, 32> offs {};
+        uint32_t offs_made = 0; // ends owed to notes in the MIDI FX so far (PendingOff::made)
         // A note with Slide or Tie, held into the next note of its pattern, which takes it over (key: as the
         // engine plays it; midi: as it went out). Its off, a sixteenth past that note, lets it go if none comes.
         // id: a note in the track's MIDI FX (0 none), and whether it sounds or goes out by MIDI alone.

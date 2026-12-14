@@ -10267,6 +10267,29 @@ void note_fx_kit_host() {
             CHECK(runs[0] == runs[1]);
         }
     }
+    {   // A line slid onto a pad that a later hit already sounds is the newer of the two: with all 32 places taken, a hit on
+        // another pad takes the place of that later hit, and the line goes on as without a chain.
+        std::array<std::vector<int32_t>, 2> runs;
+        for (bool chain : {false, true}) {
+            Rig r;
+            if (chain) r.slot(0) = neutral;
+            r.pad(7).loop = true; // heard until it is let go
+            auto& p = r.bank->at[0][0];
+            p.length = 128 * sixteenth_ticks;
+            for (int n = 0; n < 30; ++n) add(p, 0, 0, 100, [&](Event& e) { e.pitch = int8_t(n - 15); }); // short one shots, their ends long owed
+            add(p, 8, 2, 1, [](Event& e) { e.flags = step_slide; }); add(p, 8, 7, 80); // the line, then the long hit
+            add(p, 9, 7, 60);                                                         // the line goes on here
+            add(p, 12, 3, 1);
+            r.load();
+            r.send({T::Play});
+            r.render(40 * 5380); // a sixteenth is 5378 frames
+            CHECK(!r.silent());
+            r.render(90 * 5380);
+            CHECK(r.silent());
+            runs[chain] = r.heard;
+        }
+        CHECK(runs[0] == runs[1]);
+    }
     {   // Seq Record takes Note Repeat's notes as they are without ECHO
         auto record = [&](bool chain) {
             Rig r;

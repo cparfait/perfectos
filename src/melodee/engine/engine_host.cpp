@@ -1919,14 +1919,14 @@ bool EngineHost::owe_off(Slot& slot, uint32_t id, int key, int32_t length, bool 
         else if (!is_kit(slot) && off.key == key && off.sound == sound) end_by(slot, off.id, at);
     }
     for (auto& off : slot.offs)
-        if (off.key < 0) { off = {key, at - int32_t(block_at) + length, id, sound}; return true; }
+        if (off.key < 0) { off = {key, at - int32_t(block_at) + length, id, sound, ++slot.offs_made}; return true; }
     const PendingOff* first = nullptr;
     auto find = [&](auto&& goes) {
         for (const auto& off : slot.offs) if (off.id && (!first || off.samples < first->samples) && goes(off)) first = &off;
     };
     if (is_kit(slot)) find([&](const PendingOff& off) { return off.key == key && off.sound == sound; });
     if (is_kit(slot) && !first) find([&](const PendingOff& off) {
-        return std::any_of(slot.offs.begin(), slot.offs.end(), [&](const PendingOff& o) { return o.id && o.key == off.key && o.sound == off.sound && int32_t(o.id - off.id) > 0; });
+        return std::any_of(slot.offs.begin(), slot.offs.end(), [&](const PendingOff& o) { return o.id && o.key == off.key && o.sound == off.sound && int32_t(o.made - off.made) > 0; });
     });
     if (first) { // its place is free then
         end_note(slot, first->id, at + 1);
