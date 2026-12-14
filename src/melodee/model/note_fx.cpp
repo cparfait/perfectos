@@ -139,6 +139,15 @@ bool scale_follows(const NoteFxSlot& slot, bool key) {
     return mode == ScaleMode::Convert || (key && mode == ScaleMode::Steps) || !slot.params[key ? 1 : 2];
 }
 
+bool scale_changes(const NoteFxSlot& slot, unsigned root, unsigned scale, unsigned new_root, unsigned new_scale) {
+    if (slot.kind != NoteFxKind::Scale || (root == new_root && scale == new_scale)) return false;
+    for (int key = 0; key < 128; ++key) {
+        const int was = scale_key(slot, key, root, scale), now = scale_key(slot, key, new_root, new_scale);
+        if (was != now && ((was >= 0 && was < 128) || (now >= 0 && now < 128))) return true; // outside: not played either way
+    }
+    return false;
+}
+
 bool note_fx_takes(EngineKind engine) {
     return engine == EngineKind::Plugin || engine == EngineKind::Keygroup || engine == EngineKind::Midi;
 }

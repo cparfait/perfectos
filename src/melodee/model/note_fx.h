@@ -58,6 +58,9 @@ int scale_key(const NoteFxSlot& slot, int key, unsigned root, unsigned scale);
 // Whether the project's root (`key`) or its scale changes what it plays: Steps counts from the root and Convert reads
 // both, also where KEY and SCALE are set.
 bool scale_follows(const NoteFxSlot& slot, bool key);
+// Whether a project of another root and scale makes it play any key 0-127 otherwise, or not at all: what a frozen track
+// asks about.
+bool scale_changes(const NoteFxSlot& slot, unsigned root, unsigned scale, unsigned new_root, unsigned new_scale);
 // The engines whose notes go through the chain (a kit and an audio track have none).
 bool note_fx_takes(EngineKind engine);
 

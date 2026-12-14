@@ -6993,6 +6993,39 @@ void note_fx_model() {
             return int(scale_follows(slot, true)) + 2 * int(scale_follows(slot, false));
         };
         CHECK(follows(0, 1, 1) == 1 && follows(0, 1, 0) == 3 && follows(1, 1, 1) == 3);
+        { // what a frozen track asks about: exactly where a key plays something else in a project of that root and scale
+            auto slot = new_note_fx(NoteFxKind::Scale);
+            auto set = [&](int mode, int key, int scale, int move) { slot.params = {int16_t(mode), int16_t(key), int16_t(scale), int16_t(move), 2, 0}; };
+            const unsigned chromatic = chromatic_scale, count = unsigned(scales().size());
+            set(1, 0, 0, 0); // a new SCALE in a project with a scale: each note as it is
+            CHECK(!scale_changes(slot, 0, 0, 5, 0) && !scale_changes(slot, 0, 0, 0, 1) && !scale_changes(slot, 0, 0, 0, chromatic));
+            set(1, 1, int(chromatic) + 1, 0);
+            CHECK(!scale_changes(slot, 0, 0, 0, 1) && scale_changes(slot, 0, 0, 5, 0));
+            for (int mode : {1, 2, 3, 4, 5}) { set(mode, 0, int(chromatic) + 1, 0); CHECK(!scale_changes(slot, 0, 0, 5, 0)); }
+            set(0, 0, 0, 0);
+            CHECK(scale_changes(slot, 0, 0, 5, 0) && scale_changes(slot, 0, 0, 0, 1));
+            CHECK(!scale_changes(new_note_fx(NoteFxKind::Echo), 0, 0, 5, 1));
+            std::vector<std::array<int, 128>> plays(12 * count); // in a project of each root and scale
+            unsigned asked = 0, quiet = 0;
+            for (int mode = 0; mode < 6; ++mode) for (int key : {0, 8}) for (unsigned scale = 0; scale <= count; ++scale) for (int move : {0, 2, -14}) {
+                if (scale > 1 && scale != 11 && scale != chromatic + 1 && move) continue;
+                set(mode, key, int(scale), move);
+                for (unsigned p = 0; p < plays.size(); ++p) for (int k = 0; k < 128; ++k) {
+                    const int to = scale_key(slot, k, p / count, p % count);
+                    plays[p][size_t(k)] = to < 0 || to > 127 ? -1 : to;
+                }
+                auto look = [&](unsigned root, unsigned which, unsigned new_root, unsigned new_which) {
+                    const bool change = plays[root * count + which] != plays[new_root * count + new_which];
+                    CHECK(scale_changes(slot, root, which, new_root, new_which) == change);
+                    ++(change ? asked : quiet);
+                };
+                for (unsigned which = 0; which < count; ++which) for (unsigned root = 0; root < 12; ++root) {
+                    for (unsigned to = 0; to < 12; ++to) if (which < 4 || root == 7) look(root, which, to, which);
+                    for (unsigned to = 0; to < count; ++to) if (root == 7) look(root, which, root, to);
+                }
+            }
+            CHECK(asked > 100000 && quiet > 100000);
+        }
         for (int mode : {2, 3, 4, 5}) CHECK(follows(mode, 1, 1) == 0 && follows(mode, 0, 1) == 1 && follows(mode, 1, 0) == 2 && follows(mode, 0, 0) == 3);
     }
 
