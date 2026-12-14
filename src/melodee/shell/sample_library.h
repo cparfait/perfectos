@@ -21,6 +21,7 @@
 #include <atomic>
 #include <chrono>
 #include <deque>
+#include <functional>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -190,6 +191,7 @@ public:
 
     // Service thread, every few milliseconds: files, loads, finished takes, recalls and renders.
     void service(Hardware& hardware);
+    void service(const Platform& platform); // the same; a product's self-checks have no other hardware
 
     // MIDI thread (parity phase 6, shell/sample_capture.cpp). Audio Recall:
     // the ring's last stretch (cut as `options` say) into slot `slot`, as
@@ -257,7 +259,12 @@ public:
         loop_copies.pop_front();
         return true;
     }
-    struct LoopFiles { bool save = true; std::string dir; uint8_t mask = 0; std::array<LoopTrack, loop_tracks> loops {}; };
+    struct LoopFiles {
+        bool save = true;
+        std::function<std::string()> dir; // service thread, each pass: the folder now (its project may be renamed meanwhile)
+        uint8_t mask = 0;
+        std::array<LoopTrack, loop_tracks> loops {};
+    };
     void loop_files(LoopFiles job);
     bool loops_busy() const; // loop files still being written (leaving waits)
 
