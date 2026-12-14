@@ -13595,13 +13595,52 @@ void prints_f2a() {
         CHECK(hash(*p, *bank) != used && used != unused);
         states[2].clear();
     }
+    {   // a sample's file in another place (a save copies it into the project's folder): the same sound, another path
+        std::array<uint64_t, sample_slots> sounds {};
+        sounds[0] = 11;
+        auto p = std::make_unique<Project>(*project);
+        auto print = [&] {
+            auto q = std::make_unique<Project>(*p);
+            auto k = std::make_unique<PatternBank>(*bank);
+            print_project(*q, *k, 0, 3);
+            PrintRecord r;
+            r.file = print_file_name(0, 3);
+            r.hash = print_hash(*q, *k, states, PrintTap::PostFx, PrintTail::Loop, 48000);
+            r.sound = print_sound_hash(*q, *k, states, PrintTap::PostFx, PrintTail::Loop, 48000, sounds);
+            return r;
+        };
+        auto name = [&](const char* path) { std::snprintf(p->samples.edit(0).path, sizeof(SampleRef::path), "%s", path); };
+        const PrintRecord made = print();
+        CHECK(made.sound != 0 && print_stands(made, made));
+        name("/media/card/Song Samples/Other 2.wav");
+        CHECK(print().hash != made.hash && print().sound == made.sound && print_stands(made, print()));
+        sounds[0] = 12; // another sound there
+        CHECK(!print_stands(made, print()));
+        sounds[0] = 0; // a file that cannot be read: its path alone speaks for it
+        CHECK(print().sound == 0 && !print_stands(made, print()));
+        name(project->samples[0].path);
+        CHECK(print_stands(made, print()));
+        sounds[0] = 11;
+        p->tracks[0].pads[0].pitch = 3;
+        CHECK(!print_stands(made, print()));
+        p->tracks[0].pads[0].pitch = project->tracks[0].pads[0].pitch;
+        auto before = made; // of a build that kept no sound
+        before.sound = 0;
+        CHECK(print_stands(before, print()));
+        name("/media/card/Song Samples/Other 2.wav");
+        CHECK(!print_stands(before, print()));
+        name("/media/card/Keys/Piano.sfz"); // an instrument is never copied: by its path
+        const PrintRecord keys = print();
+        name("/media/card/Other/Piano.sfz");
+        CHECK(keys.sound != 0 && print().sound != keys.sound);
+    }
 
     // PRNT: the records go and come back with the project; a file without them loads with none.
     PrintTable table;
     PrintRecord a; a.track = 0; a.pattern = 3; a.frames = 88200; a.pass = 88200; a.hash = h; a.file = print_file_name(0, 3);
     PrintRecord b2; b2.track = 5; b2.pattern = 127; b2.tap = PrintTap::PreFx; b2.tail = PrintTail::Ring; b2.frames = 99999; b2.pass = 44100;
     b2.rate = 96000;
-    b2.hash = 0xfedcba9876543210ull; b2.file = print_file_name(5, 127);
+    b2.hash = 0xfedcba9876543210ull; b2.sound = 0x0123456789abcdefull; b2.sends = 5; b2.file = print_file_name(5, 127);
     table.put(b2); table.put(a);
     CHECK(table.records.size() == 2 && table.records[0].track == 0 && table.find(5, 127) && !table.find(5, 126));
     CHECK(a.file == "Track 1 A4.wav" && b2.file == "Track 6 H16.wav");

@@ -3,6 +3,7 @@
 #include "melodee/model/print.h"
 #include "melodee/model/project_file.h"
 #include <algorithm>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <memory>
@@ -100,6 +101,19 @@ uint64_t print_hash(const Project& project, const PatternBank& bank, const std::
     uint64_t h = 0xcbf29ce484222325ull;
     for (uint8_t b : bytes) { h ^= b; h *= 0x100000001b3ull; }
     return h;
+}
+
+uint64_t print_sound_hash(const Project& project, const PatternBank& bank, const std::array<std::vector<uint8_t>, max_plugins>& states,
+                          PrintTap tap, PrintTail tail, unsigned rate, const std::array<uint64_t, sample_slots>& sounds) {
+    auto heard = std::make_unique<Project>(project);
+    for (unsigned n = 0; n < sample_slots; ++n) {
+        const auto& ref = project.samples[n];
+        if (!ref.used() || ref.instrument()) continue;
+        if (!sounds[n]) return 0;
+        std::snprintf(heard->samples.edit(n).path, sizeof(SampleRef::path), "%016llx", static_cast<unsigned long long>(sounds[n]));
+    }
+    const uint64_t h = print_hash(*heard, bank, states, tap, tail, rate);
+    return h ? h : 1;
 }
 
 std::string prints_folder(const std::string& project_path) {
