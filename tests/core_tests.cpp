@@ -8295,6 +8295,46 @@ void note_fx_kit() {
         const auto ons = only(rig.play(1), K::On);
         CHECK(ons.size() == 2 && ons[0].pad == slice && ons[1].pad == 40 && !rig.chain->waiting());
     }
+    // Sends all on, `late` frames later, as its latency says.
+    auto pass_on = [](NoteRunner& runner, unsigned late) {
+        runner.late = late;
+        runner.plays = [late, waits = Notes {}](const Notes& in, Notes& out, unsigned frames) mutable {
+            for (auto n : in) { n.at = uint16_t(n.at + late); waits.push_back(n); }
+            Notes rest;
+            for (auto n : waits) if (n.at < frames) out.push_back(n); else { n.at = uint16_t(n.at - frames); rest.push_back(n); }
+            waits = rest;
+            return 0;
+        };
+    };
+    for (unsigned late : {0u, 64u}) { // a slide between two pitches of a pad: its key starts again. The same voice is a tie
+        const int to = int(late);
+        for (bool tie : {false, true}) {
+            NoteRunner runner;
+            pass_on(runner, late);
+            Rig rig({plugin_fx(0)});
+            rig.chain->set_runner(0, &runner);
+            const int next = tie ? pad_note(40, -5, 20) : pad_note(40, 7, 20);
+            const auto id = rig.note(slice, 0, 100);
+            rig.put(K::Slide, id, next, 50, slice).step = {7, 1, 9};
+            const auto out = rig.play(3);
+            CHECK(runner.count(0x90) == (tie ? 1u : 2u) && runner.count(0x80) == (tie ? 1u : 2u) && runner.down.none() && !rig.chain->waiting());
+            if (tie) { CHECK((line(out, false) == Line {{to, low}, {off(100 + to), low}})); continue; }
+            CHECK((line(out, false) == Line {{to, low}, {off(50 + to), low}, {50 + to, pad_note(40, 7)}, {off(100 + to), pad_note(40, 7)}}));
+            const auto ons = only(out, K::On);
+            CHECK(ons[0].pad == slice && ons[1].pad == next && ons[1].step.sample == 7 && ons[1].step.play == 1 && ons[1].step.pick == 9);
+        }
+    }
+    for (bool silenced : {false, true}) { // a hit that waits for the latency: kept over a restart, dropped by a silence
+        NoteRunner runner;
+        pass_on(runner, 64);
+        Rig rig({plugin_fx(0)});
+        rig.chain->set_runner(0, &runner);
+        rig.note(slice, 100);
+        CHECK(rig.play(1).empty());
+        if (silenced) rig.chain->silence(); else rig.chain->restart();
+        const auto ons = only(rig.play(1), K::On);
+        CHECK(ons.size() == 1 && ons[0].at == 164 && ons[0].pad == (silenced ? 40 : slice));
+    }
     {   // it lets them through: whole, as they came
         NoteRunner runner;
         Rig rig({plugin_fx(0)});

@@ -132,9 +132,11 @@ NoteChain::Waiting NoteChain::Waits::pop(unsigned n) {
 void NoteChain::set(const NoteFxChain& chain) {
     for (unsigned n = 0; n < note_fx_slots; ++n) {
         const auto &a = fx.slots[n], &b = chain.slots[n];
-        if (a.kind != b.kind || a.bypass != b.bypass) restart();
+        if (a.kind != b.kind || a.bypass != b.bypass) {
+            restart();
+            plugs[n].hit_count = 0; // their frames are counted only while it is called
+        }
         if (b.kind == NoteFxKind::Plugin && a.params[0] != b.params[0]) restart(); // another plug-in
-        if (a.kind != b.kind || a.bypass != b.bypass) plugs[n].hit_count = 0; // their frames are counted only while it is called
         if (b.bypass && !a.bypass && plugs[n].ran) { plugs[n].runner->silence(); plugs[n].ran = false; } // not called until it is on again
     }
     fx = chain;
@@ -362,7 +364,7 @@ void NoteChain::feed(unsigned slot, const NoteList& list, unsigned frames, const
         if (!midi_key(event.key) || room.in_count + plug.held + 2 > NoteRunnerRoom::in_room) return;
         if (plug.down[key].id) up(key, event.at);
         const uint8_t flags = uint8_t((event.hand ? Plug::Hand : 0) | (event.place ? 0 : Plug::Pad) | (event.midi ? 0 : Plug::Private));
-        plug.down[key] = {event.id, flags};
+        plug.down[key] = {event.id, flags, pad_voice(event.pad)};
         room.flags |= flags;
         plug.hands += event.hand; plug.pads += !event.place; plug.privates += !event.midi;
         ++plug.held;
@@ -411,9 +413,9 @@ void NoteChain::feed(unsigned slot, const NoteList& list, unsigned frames, const
             // Frozen: a plug-in does not say which note came of which. So the clip alone goes in when it goes out by MIDI,
             // and the pads go by; else the pads alone.
             if (!has) fed = (event.kind == Kind::On || !tables[slot].find(event.id)) && (event.at < context.frozen || (event.place != 0) == context.clip_out);
-            if (!fed || (has && event.key == int(key))) break; // a tie goes on
-            start(event); // over the one it slides from, which a mono synth plays legato
-            if (has && plug.down[key].id == event.id) up(key, event.at);
+            if (!fed || (has && event.key == int(key) && pad_voice(event.pad) == plug.down[key].voice)) break; // a tie goes on
+            start(event); // over the one it slides from, which a mono synth plays legato; another pitch of a pad: its key again
+            if (has && event.key != int(key) && plug.down[key].id == event.id) up(key, event.at);
             break;
         }
         room.fed[index++] = fed;

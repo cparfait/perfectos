@@ -185,7 +185,7 @@ private:
         // What is held into it: a note by hand, for MIDI (NoteEvent::hand); one that is not a clip's (the arp's too); one
         // that came by MIDI and is not sent on, or the last one in was such; one whose pressure is not sent on.
         enum : uint8_t { Hand = 1, Pad = 2, Private = 4, Quiet = 8 };
-        struct Down { uint32_t id = 0; uint8_t flags = 0; };
+        struct Down { uint32_t id = 0; uint8_t flags = 0; int voice = 0; }; // voice: of a kit's hit (pad_voice()); one value on other tracks
         PluginRunner* runner = nullptr;
         bool ran = false;                  // it has been called: it may hold notes
         bool gives = false;                // its last answer: notes, not -1
