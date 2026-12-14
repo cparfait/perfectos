@@ -41,6 +41,9 @@ struct NoteFxParam { const char* label; int16_t low, high, initial; }; // label 
 struct NoteFxInfo { const char* name; std::array<NoteFxParam, 6> params; }; // 0-2 on K1-K3, 3-5 with Shift
 
 const NoteFxInfo& note_fx_info(NoteFxKind kind);
+// Whether the effect has that value on a track. A kit's chain has none that moves a note to another key, which is another
+// pad there: no PITCH, OCTAVE or RANGE, and nothing of SCALE.
+bool note_fx_has(NoteFxKind kind, unsigned param, bool kit);
 // A value as the page shows it. root: the project's, which SCALE's HOME names.
 std::string note_fx_value(NoteFxKind kind, unsigned param, int value, unsigned root);
 // A slot of that kind with its initial values.

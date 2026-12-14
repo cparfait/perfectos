@@ -53,6 +53,13 @@ const NoteFxInfo& note_fx_info(NoteFxKind kind) {
     return table[std::min<unsigned>(unsigned(kind), unsigned(NoteFxKind::Count) - 1)];
 }
 
+bool note_fx_has(NoteFxKind kind, unsigned param, bool kit) {
+    const auto& params = note_fx_info(kind).params;
+    if (param >= params.size() || !params[param].label) return false;
+    if (!kit) return true;
+    return kind == NoteFxKind::Strum || (kind == NoteFxKind::Echo && param != 3) || (kind == NoteFxKind::Random && param < 2);
+}
+
 std::string note_fx_value(NoteFxKind kind, unsigned param, int value, unsigned root) {
     static const char* const directions[] {"Up", "Down", "Alternate"};
     static const char* const modes[] {"Steps", "Convert", "Nearest", "Up", "Down", "Drop"};

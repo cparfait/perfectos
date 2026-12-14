@@ -134,11 +134,12 @@ const StageGroups& stage_groups(EngineKind kind) {
     using P = StagePicture;
     constexpr int8_t _ = -1;
     // A kit, on the last pad hit: B1 the sample (trim, layers, tune, its envelope), B2 how it plays (as
-    // the sampler pages, shell/sampler_map.h) and the pad's colour, B3 where it goes (mix, sends, the pad's own effect
-    // chain) and its filters (F4-B, 2026-12-09: one FILTER page, the pad's filter on K1-K3 and the kit's on Shift + K).
+    // the sampler pages, shell/sampler_map.h), the pad's colour and the whole kit's MIDI FX, B3 where it goes
+    // (mix, sends, the pad's own effect chain) and its filters (F4-B, 2026-12-09: one FILTER page, the pad's filter on K1-K3 and the kit's on Shift + K).
     static const StageGroups kit {{{
         {{{{"TRIM", K::Trim, P::Wave}, {"LAYERS", K::Layers, P::Wave}, {"TUNE", K::Tune, P::Wave}, {"AMP ENV", K::AmpEnv, P::Wave}}}, 4},
-        {{{{"PLAY", K::Play, P::Wave}, {"COLOUR", K::Colour, P::Colours}, {"FOLLOW", K::Follow, P::Wave}, {"CLOUD", K::Cloud, P::Wave}}}, 4},
+        {{{{"PLAY", K::Play, P::Wave}, {"COLOUR", K::Colour, P::Colours}, {"FOLLOW", K::Follow, P::Wave}, {"CLOUD", K::Cloud, P::Wave},
+           stage_note_fx}}, 5},
         {{{{"MIX", K::PadMix, P::Wave}, stage_sends, stage_fx, {"FILTER", K::Filter, P::Wave}, {"FILT ENV", K::FiltEnv, P::Wave}}}, 5},
     }}};
     // MIDI: B1 where the notes go, bank and program, three controllers; B2 the arp, chord and MIDI FX; B3 EDIT, the Edit page's
