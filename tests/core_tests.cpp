@@ -35,6 +35,7 @@
 #include "melodee/shell/stem_writer.h"
 #include "melodee/shell/xpj_document.h"
 #include "melodee/shell/mpc_project_save.h"
+#include "melodee/shell/mpc_signatures.h"
 #include "melodee/shell/xpj_upgrade.h"
 #include "melodee/shell/expansion_install.h"
 #include "melodee/engine/stream_pager.h"
@@ -17670,6 +17671,34 @@ void stock_song() {
     std::puts("stock song ok");
 }
 
+// Issue 159: an MPC project's sequences keep their own time signatures whatever its tempo mode.
+void mpc_signatures() {
+    constexpr int three_four = 2, four_four = 3;
+    auto patterns = std::make_unique<PatternBank>();
+    auto add = [&](unsigned n) { Event e; e.key = 36; e.velocity = 100; patterns->at[0][n].add(e); };
+    auto fresh = [] { auto p = std::make_unique<Project>(); p->tracks[0].engine = EngineKind::Sampler; p->tempo = 900; p->pattern_tempo[1] = 1280; return p; };
+    add(1); add(2);
+    auto p = fresh(); // a global tempo, an empty first sequence in 4/4 and the rest in 3/4: the project is in 3/4
+    take_signatures(*p, *patterns, {{0, four_four}, {1, three_four}, {2, three_four}}, false);
+    CHECK(p->signature == three_four && !p->seq_tempo);
+    p = fresh(); // two that differ: each keeps its own, all at the global tempo
+    take_signatures(*p, *patterns, {{0, four_four}, {1, four_four}, {2, three_four}}, false);
+    CHECK(p->seq_tempo && p->signature_index(1) == four_four && p->signature_index(2) == three_four);
+    CHECK(p->tempo_of(0) == 900 && p->tempo_of(1) == 900 && p->tempo_of(2) == 900);
+    p = fresh(); // a tempo a sequence already: the tempos stay
+    p->seq_tempo = true;
+    take_signatures(*p, *patterns, {{1, four_four}, {2, three_four}}, false);
+    CHECK(p->tempo_of(1) == 1280 && p->signature_index(1) == four_four && p->signature_index(2) == three_four);
+    p = fresh(); // Purist: the first sequence's, the tempo mode the file's
+    take_signatures(*p, *patterns, {{0, four_four}, {1, three_four}, {2, four_four}}, true);
+    CHECK(p->signature == four_four && !p->seq_tempo);
+    p = fresh(); // one Melodee does not have, and nothing at all
+    take_signatures(*p, *patterns, {{1, -1}}, false);
+    CHECK(p->signature == Project {}.signature && !p->seq_tempo);
+    take_signatures(*p, *patterns, {}, false);
+    CHECK(p->signature == Project {}.signature);
+}
+
 static void* run_tests(void*) {
     tape_timeline_tests();
     halfband_tests();
@@ -17824,6 +17853,7 @@ static void* run_tests(void*) {
     note_fx_runner();
     note_fx_midi_track();
     note_fx_host_never_hangs();
+    mpc_signatures();
     std::puts("core ok");
     return nullptr;
 }

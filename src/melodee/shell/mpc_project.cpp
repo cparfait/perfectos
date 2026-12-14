@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #include "melodee/shell/mpc_project.h"
+#include "melodee/shell/mpc_signatures.h"
 #include "melodee/shell/mpc_effect_state.h"
 #include "melodee/shell/mpc_wav_slices.h"
 #include "melodee/engine/engine_info.h"
@@ -1104,8 +1105,7 @@ std::string import_mpc_project(const std::vector<uint8_t>& file, const std::stri
         }
     }();
 
-    // The project's time signature: the first sequence's. Under BPM per pattern (sequence tempos) each other sequence
-    // with another one keeps it as its pattern's own (issue 93).
+    // The time signatures, each sequence's first (shell/mpc_signatures.h).
     auto signature_of = [&](const juce::var& sequence) -> int {
         const auto* signatures = sequence["timeSignatureTrack"]["timeSignatures"].getArray();
         if (!signatures || signatures->isEmpty()) return -1;
@@ -1115,13 +1115,9 @@ std::string import_mpc_project(const std::vector<uint8_t>& file, const std::stri
             if (time_signatures[n].beats == beats && time_signatures[n].unit == unit) return int(n);
         return -1;
     };
-    if (!sequences.empty()) {
-        if (int first = signature_of(*sequences.begin()->second); first >= 0) project.signature = uint8_t(first);
-        if (project.seq_tempo)
-            for (const auto& [n, sequence] : sequences)
-                if (int own = signature_of(*sequence); own >= 0 && own != int(project.signature) && n < pattern_count)
-                    project.pattern_signature[n] = uint8_t(own + 1);
-    }
+    std::map<unsigned, int> signatures;
+    for (const auto& [n, sequence] : sequences) signatures[n] = signature_of(*sequence);
+    take_signatures(project, patterns, signatures, stock_steps);
 
     // The stock app's Song (Purist): the first song's steps as they are, a sequence not in the file too (it plays as
     // an empty one); Purist lays them out itself (model/stock_song.h).
