@@ -6970,11 +6970,31 @@ void note_fx_model() {
     const auto echo = new_note_fx(NoteFxKind::Echo);
     CHECK(echo.kind == NoteFxKind::Echo && !echo.bypass);
     CHECK((echo.params == std::array<int16_t, 6> {6, 3, 30, 0, 80, 0}));
-    CHECK(note_fx_value(NoteFxKind::Echo, 0, 6) == "1/8");
-    CHECK(note_fx_value(NoteFxKind::Strum, 1, 2) == "Alternate" && note_fx_value(NoteFxKind::Scale, 2, 0) == "Project");
-    CHECK(note_fx_value(NoteFxKind::Scale, 1, 1) == "C" && note_fx_value(NoteFxKind::Scale, 2, 1) == scales()[0].name);
+    CHECK(note_fx_value(NoteFxKind::Echo, 0, 6, 0) == "1/8");
+    CHECK(note_fx_value(NoteFxKind::Strum, 1, 2, 0) == "Alternate" && note_fx_value(NoteFxKind::Scale, 2, 0, 0) == "Project");
+    CHECK(note_fx_value(NoteFxKind::Scale, 1, 1, 0) == "C" && note_fx_value(NoteFxKind::Scale, 2, 1, 0) == scales()[0].name);
     CHECK(note_fx_info(NoteFxKind::Random).params[3].high == 3 && note_fx_info(NoteFxKind::Random).params[4].label == nullptr);
     CHECK(note_fx_info(NoteFxKind::Scale).params[2].high == int(scales().size()));
+    { // SCALE's values; HOME is the project's root in that octave
+        const auto& params = note_fx_info(NoteFxKind::Scale).params;
+        CHECK(std::string(params[0].label) == "MODE" && params[0].high == 5 && std::string(params[3].label) == "MOVE" && params[3].low == -14 && params[3].high == 14);
+        CHECK(std::string(params[4].label) == "HOME" && params[4].low == -1 && params[4].high == 7 && !params[5].label);
+        CHECK((new_note_fx(NoteFxKind::Scale).params == std::array<int16_t, 6> {0, 0, 0, 0, 2, 0}));
+        const char* const modes[] {"Steps", "Convert", "Nearest", "Up", "Down", "Drop"};
+        for (int n = 0; n < 6; ++n) CHECK(note_fx_value(NoteFxKind::Scale, 0, n, 0) == modes[n]);
+        auto shown = [](unsigned param, int value, unsigned root) { return note_fx_value(NoteFxKind::Scale, param, value, root); };
+        CHECK(shown(3, 2, 0) == "+2" && shown(3, 0, 0) == "0" && shown(3, -14, 0) == "-14");
+        CHECK(shown(4, 2, 0) == "C2" && shown(4, -1, 9) == "A-1" && shown(4, 7, 11) == "B7");
+        CHECK(scale_home(2, 0) == 36 && scale_home(-1, 0) == 0 && scale_home(7, 11) == 107);
+        // What a SCALE takes from the project: Steps its root at all times, Convert its root and scale, the rest what is on Project.
+        auto follows = [](int mode, int key, int scale) {
+            NoteFxSlot slot = new_note_fx(NoteFxKind::Scale);
+            slot.params[0] = int16_t(mode); slot.params[1] = int16_t(key); slot.params[2] = int16_t(scale);
+            return int(scale_follows(slot, true)) + 2 * int(scale_follows(slot, false));
+        };
+        CHECK(follows(0, 1, 1) == 1 && follows(0, 1, 0) == 3 && follows(1, 1, 1) == 3);
+        for (int mode : {2, 3, 4, 5}) CHECK(follows(mode, 1, 1) == 0 && follows(mode, 0, 1) == 1 && follows(mode, 1, 0) == 2 && follows(mode, 0, 0) == 3);
+    }
 
     NoteFxChain chain;
     CHECK(chain.count() == 0 && !chain.active());
@@ -7004,6 +7024,7 @@ void note_fx_model() {
     track.note_fx.slots[0] = new_note_fx(NoteFxKind::Echo);
     track.note_fx.slots[0].params[3] = -7;
     track.note_fx.slots[1] = new_note_fx(NoteFxKind::Scale);
+    track.note_fx.slots[1].params = {1, 8, 3, -5, 6, 0};
     track.note_fx.slots[1].bypass = true;
     track.note_fx.slots[2] = new_note_fx(NoteFxKind::Plugin);
     track.note_fx.slots[2].params[0] = 5;
@@ -7021,6 +7042,7 @@ void note_fx_model() {
     const auto& got = back->tracks[3].note_fx;
     CHECK(got.count() == 4 && got.slots[1].bypass && !got.slots[0].bypass);
     CHECK(got.slots[0].kind == NoteFxKind::Echo && got.slots[0].params == track.note_fx.slots[0].params);
+    CHECK(got.slots[1].kind == NoteFxKind::Scale && got.slots[1].params == track.note_fx.slots[1].params);
     CHECK(got.slots[2].kind == NoteFxKind::Plugin && got.slots[2].params[0] == 5);
     CHECK(got.slots[3].kind == NoteFxKind::Random);
     CHECK(std::string(back->plugins[5].path) == "/card/Plugins/Arp.clap" && back_states[5] == states[5] && !back->plugins[6].used());
@@ -7116,7 +7138,7 @@ void note_fx_effects() {
         for (int v : values) slot.params[n++] = int16_t(v);
         return slot;
     };
-    auto scale = [&](int fit, int key = 0, int which = 0, int transpose = 0) { return fx(NoteFxKind::Scale, {fit, key, which, transpose}); };
+    auto scale = [&](int mode, int key = 0, int which = 0, int move = 0, int home = 2) { return fx(NoteFxKind::Scale, {mode, key, which, move, home}); };
     auto random = [&](int velocity, int chance, int octave, int range) { return fx(NoteFxKind::Random, {velocity, chance, octave, range}); };
 
     { // the list: by frame, then off, on, slide, pressure, and as they came
@@ -7134,33 +7156,119 @@ void note_fx_effects() {
         CHECK(std::count_if(list->begin(), list->end(), [](const NoteEvent& e) { return e.kind == K::Off; }) == 1);
     }
 
-    // SCALE, C major.
-    CHECK(Rig({scale(0)}).plays(61) == 60 && Rig({scale(1)}).plays(61) == 62 && Rig({scale(2)}).plays(61) == 60 && Rig({scale(3)}).plays(61) == -1);
-    CHECK(Rig({scale(3)}).plays(60) == 60);
-    CHECK(Rig({scale(0, 0, 0, 1)}).plays(60) == 60 && Rig({scale(0, 0, 0, 2)}).plays(60) == 62);
-    CHECK(Rig({scale(1, 0, chromatic_scale + 1)}).plays(61) == 61);
-    CHECK(Rig({scale(0, 3)}).plays(60) == 59 && Rig({scale(0, 3)}).plays(61) == 61); // D major
+    // SCALE: Nearest (2), Up (3), Down (4) and Drop (5), in C major.
+    CHECK(Rig({scale(2)}).plays(61) == 60 && Rig({scale(3)}).plays(61) == 62 && Rig({scale(4)}).plays(61) == 60 && Rig({scale(5)}).plays(61) == -1);
+    CHECK(Rig({scale(5)}).plays(60) == 60);
+    CHECK(Rig({scale(3, 0, chromatic_scale + 1)}).plays(61) == 61);
+    CHECK(Rig({scale(2, 3)}).plays(60) == 59 && Rig({scale(2, 3)}).plays(61) == 61); // D major
     {
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         rig.context.root = 2;
         CHECK(rig.plays(61) == 61 && rig.plays(60) == 59);
         rig.context.scale = chromatic_scale;
         CHECK(rig.plays(60) == 60);
-        Rig drums({scale(0, 0, 0, 5)});
-        drums.context.drums = true;
-        CHECK(drums.plays(61) == 61);
     }
-    CHECK(Rig({scale(0, 0, 0, 24)}).plays(110) == -1 && Rig({scale(0, 0, 0, -24)}).plays(20) == -1);
+    auto played = [](const NoteFxSlot& slot, unsigned root, unsigned which, const std::vector<int>& keys) { // in a project of that key and scale
+        Rig rig({slot});
+        rig.context.root = uint8_t(root); rig.context.scale = uint8_t(which);
+        std::vector<int> out;
+        for (int key : keys) out.push_back(rig.plays(key));
+        return out;
+    };
+    using Keys = std::vector<int>;
+    const Keys white {60, 62, 64, 65, 67, 69, 71};
+    Keys all(128);
+    std::iota(all.begin(), all.end(), 0);
+    auto moved = [](Keys keys, int by) { for (auto& key : keys) key += by; return keys; };
+    { // Steps: each key the next note of the scale, from HOME
+        const auto minor = scale(0, 1, 2);
+        CHECK((played(minor, 0, chromatic_scale, {36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48}) == Keys {36, 38, 39, 41, 43, 44, 46, 48, 50, 51, 53, 55, 56}));
+        CHECK((played(minor, 0, chromatic_scale, {35, 34}) == Keys {34, 32}));
+        CHECK((played(scale(0, 1, 2, 0, 3), 0, chromatic_scale, {48, 49, 47}) == Keys {48, 50, 46}));
+        // The project's root in HOME plays KEY's nearest to it: G under C, F# over it; C over A, and the project's own.
+        CHECK((played(scale(0, 8, 1), 0, chromatic_scale, {36, 37}) == Keys {31, 33}));
+        CHECK((played(scale(0, 7, 1), 0, chromatic_scale, {36, 37}) == Keys {42, 44}));
+        CHECK((played(scale(0, 1, 1), 9, chromatic_scale, {45, 46}) == Keys {48, 50}));
+        CHECK((played(scale(0), 9, 1, {45, 46, 44}) == Keys {45, 47, 43}));
+        Project project;
+        for (unsigned which = 0; which < scales().size(); ++which) for (unsigned root : {0u, 5u, 11u}) {
+            project.root = uint8_t(root); project.scale = uint8_t(which);
+            const int home = 36 + int(root);
+            for (bool own : {false, true}) { // the scale the project's, or SCALE's own in a Chromatic project
+                const auto slot = own ? scale(0, int(root) + 1, int(which) + 1) : scale(0);
+                Keys keys, pads;
+                for (unsigned pad = 0; pad < 16; ++pad) { keys.push_back(home + int(pad)); pads.push_back(home + level_scale_step(project, pad)); }
+                for (auto& key : pads) if (key > 127) key = -1;
+                CHECK(played(slot, root, own ? chromatic_scale : which, keys) == pads); // as 16 Levels' pads
+                int last = -1;
+                for (int key : played(slot, root, own ? chromatic_scale : which, all)) if (key >= 0) { CHECK(key > last); last = key; }
+                CHECK(last > 0);
+            }
+        }
+    }
+    { // Convert: the same degree of another key and scale
+        CHECK((played(scale(1, 1, 2), 0, 0, white) == Keys {60, 62, 63, 65, 67, 68, 70}));
+        CHECK((played(scale(1, 3, 2), 0, 0, white) == Keys {62, 64, 65, 67, 69, 70, 72}));
+        CHECK(played(scale(1, 8), 0, 0, white) == moved(white, -5) && played(scale(1, 7), 0, 0, white) == moved(white, 6));
+        CHECK((played(scale(1, 1, 2), 0, 0, {61, 66, 59, 48}) == Keys {61, 66, 58, 48})); // off the scale: as far over the degree below it
+        for (unsigned which = 0; which < scales().size(); ++which) for (unsigned root = 0; root < 12; ++root)
+            CHECK(played(scale(1), root, which, all) == all && played(scale(1, int(root) + 1, int(which) + 1), root, which, all) == all);
+        // Another number of notes: moved, then the nearest.
+        CHECK((played(scale(1, 1, 11), 0, 0, white) == Keys {60, 63, 63, 65, 67, 70, 70})); // C minor pentatonic
+        CHECK((played(scale(1, 3, 11), 0, 0, {60, 62, 64}) == Keys {62, 65, 65}));
+        CHECK((played(scale(1, 1, 1), 0, chromatic_scale, {60, 61, 62}) == Keys {60, 60, 62}));
+    }
+    { // MOVE: along the scale, after MODE
+        for (int mode : {1, 2, 3, 4, 5}) CHECK((played(scale(mode, 0, 0, 2), 0, 0, {60, 62, 71}) == Keys {64, 65, 74}));
+        for (int mode : {1, 2, 5}) CHECK((played(scale(mode, 0, 0, -1), 0, 0, {60}) == Keys {59}));
+        CHECK((played(scale(0, 1, 1, 2), 0, chromatic_scale, {36, 37, 35}) == Keys {40, 41, 38}));
+        CHECK((played(scale(0, 1, 1, -1), 0, chromatic_scale, {36, 37}) == Keys {35, 36}));
+        CHECK((played(scale(5, 0, 0, 2), 0, 0, {60, 61}) == Keys {64, -1}));
+        CHECK((played(scale(1, 0, 0, 2), 0, 0, {61, 63}) == Keys {65, 66})); // off the scale: its distance kept
+        CHECK((played(scale(1, 1, 2, 1), 0, 0, {64, 71}) == Keys {65, 72}));
+    }
+    for (int mode = 0; mode < 6; ++mode) {
+        // The Drums layout: nothing happens. Keys outside 0-127: not played.
+        Rig drums({scale(mode, 8, 2, 5)});
+        drums.context.drums = true;
+        for (int key : {0, 36, 61, 127}) CHECK(drums.plays(key) == key);
+        CHECK(Rig({scale(mode, 1, 1, 14, 5)}).plays(125) == -1 && Rig({scale(mode, 1, 1, -14, 7)}).plays(5) == -1);
+        // A held note ends on its key whatever changes meanwhile, and a slide moves both its keys.
+        for (int what = 0; what < 7; ++what) {
+            Rig rig({scale(mode, 1, 1)});
+            rig.add(K::On, 1, 60);
+            const int key = rig.run()[0].key;
+            const int values[] {(mode + 1) % 6, 4, 4, 3, 5};
+            if (what < 5) rig.chain->set_value(0, unsigned(what), values[what]);
+            if (what == 5) rig.context.root = 5;
+            if (what == 6) rig.context.scale = 1;
+            CHECK(rig.run().empty());
+            rig.add(K::Off, 1, 60);
+            const auto out = rig.run();
+            CHECK(out.size() == 1 && out[0].kind == K::Off && out[0].key == key && !rig.chain->waiting());
+        }
+    }
+    { // a slide in Steps and in Convert
+        for (auto [slot, from, to] : {std::tuple {scale(0, 1, 2), 48 + 8, 48 + 12}, {scale(1, 3, 2), 62, 65}}) {
+            Rig rig({slot});
+            const int a = slot.params[0] ? 60 : 48, b = slot.params[0] ? 64 : 50;
+            rig.add(K::On, 1, a);
+            rig.add(K::Slide, 1, b, 40, a);
+            rig.add(K::Off, 1, b, 80);
+            const auto out = rig.run();
+            CHECK(out.size() == 3 && out[0].key == from && out[1].kind == K::Slide && out[1].from == from && out[1].key == to && out[2].key == to);
+        }
+    }
     { // a later effect does not bring back a key that was left out
-        CHECK(Rig({scale(0, 0, 13, 24), scale(0, 0, 13, -24)}).plays(110) == -1);
-        auto off = scale(0);
+        CHECK(Rig({scale(2, 0, 13, 14), scale(2, 0, 13, -14)}).plays(120) == -1);
+        auto off = scale(2);
         off.bypass = true;
         CHECK(Rig({off}).plays(61) == 61 && Rig({}).plays(61) == 61);
         // The kinds that come later let notes through.
-        CHECK(Rig({new_note_fx(NoteFxKind::Plugin), scale(0)}).plays(61) == 60);
+        CHECK(Rig({new_note_fx(NoteFxKind::Plugin), scale(2)}).plays(61) == 60);
     }
     { // a slide: both its keys, and its off on the key it moved to
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         rig.add(K::On, 1, 61);
         rig.add(K::Slide, 1, 66, 40, 61);
         rig.add(K::Pressure, 1, 66, 50, -1, 33);
@@ -7172,7 +7280,7 @@ void note_fx_effects() {
         CHECK(out.size() == 1 && out[0].kind == K::Off && out[0].key == 65 && out[0].at == 3 && !rig.chain->waiting());
     }
     { // a slide onto a key that another note has: that one ends first
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         rig.add(K::On, 1, 60);
         rig.add(K::On, 2, 64);
         rig.run();
@@ -7186,7 +7294,7 @@ void note_fx_effects() {
         CHECK(out.size() == 1 && out[0].key == 64 && out[0].id == 1);
     }
     { // a slide that Drop or the keys' end leaves out ends its note there
-        Rig rig({scale(3)});
+        Rig rig({scale(5)});
         rig.add(K::On, 1, 60);
         rig.add(K::Slide, 1, 61, 20, 60);
         rig.add(K::Off, 1, 61, 90);
@@ -7194,7 +7302,7 @@ void note_fx_effects() {
         CHECK(out.size() == 2 && out[1].kind == K::Off && out[1].key == 60 && out[1].at == 20 && !rig.chain->waiting());
     }
     { // two notes that come to one key
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         rig.add(K::On, 1, 60);
         rig.add(K::On, 2, 61);
         auto out = rig.run();
@@ -7208,10 +7316,10 @@ void note_fx_effects() {
         CHECK(out.size() == 1 && out[0].kind == K::Off && out[0].id == 2 && out[0].key == 60 && !rig.chain->waiting());
     }
     { // a value changed while a key is held; then the effect itself
-        Rig rig({scale(1)});
+        Rig rig({scale(3)});
         rig.add(K::On, 1, 61);
         CHECK(rig.run()[0].key == 62);
-        rig.chain->set_value(0, 3, 12);
+        rig.chain->set_value(0, 3, 7);
         CHECK(rig.run().empty());
         rig.add(K::Off, 1, 61);
         auto out = rig.run();
@@ -7221,7 +7329,7 @@ void note_fx_effects() {
         rig.add(K::On, 3, 64);
         rig.run();
         NoteFxChain next;
-        next.slots[0] = scale(1);
+        next.slots[0] = scale(3);
         next.slots[0].bypass = true;
         rig.chain->set(next);
         CHECK(!rig.chain->active());
@@ -7236,7 +7344,7 @@ void note_fx_effects() {
         CHECK(out.size() == 1 && out[0].kind == K::Off && out[0].key == 61 && out[0].id == 4 && !rig.chain->waiting() && rig.run().empty());
     }
     { // the off has the flags of its on, whatever it came with
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         NoteEvent e;
         e.id = 1; e.key = 61; e.sound = false; e.hand = true; e.accent = 1.5f; e.step.sample = 7;
         CHECK(rig.list->push(e));
@@ -7250,7 +7358,7 @@ void note_fx_effects() {
         CHECK(out.size() == 1 && !out[0].sound && out[0].midi && out[0].hand);
     }
     for (int at : {0, 127}) { // a tap, its on and off on one frame: the off comes a frame later, not before the on
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         rig.add(K::On, 1, 61, at);
         rig.add(K::Off, 1, 61, at);
         auto out = rig.run();
@@ -7258,7 +7366,7 @@ void note_fx_effects() {
         CHECK(out.size() == 2 && out[0].kind == K::On && out[0].at == at && out[1].kind == K::Off && out[1].at == (at + 1) % 128 && !rig.chain->waiting());
     }
     { // what the chain does not know; and events past the window, kept for the next
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         rig.add(K::Off, 50, 60);
         rig.add(K::Slide, 51, 62, 0, 60);
         rig.add(K::Pressure, 52, 60);
@@ -7324,7 +7432,7 @@ void note_fx_effects() {
         };
         const auto r = random(50, 70, 50, 2);
         const auto first = drawn({r}, 0);
-        CHECK(first == drawn({r}, 7) && first != drawn({scale(0, 0, 13), r}, 0));
+        CHECK(first == drawn({r}, 7) && first != drawn({scale(2, 0, 13), r}, 0));
         CHECK(std::count(first.begin(), first.end(), -1) > 5 && std::count(first.begin(), first.end(), -1) < 40);
     }
     {
@@ -7387,26 +7495,26 @@ void note_fx_effects() {
     };
     const std::vector<int> dropped {60, -1, 62, 64, 65, 67}, nearest {60, 60, 62, 64, 65, 67};
     {
-        Rig rig({scale(3)});
+        Rig rig({scale(5)});
         CHECK(plays_line(rig) == dropped && !rig.chain->waiting());
-        Rig second({scale(0, 0, 13), scale(3)}); // in a later slot
+        Rig second({scale(2, 0, 13), scale(5)}); // in a later slot
         CHECK(plays_line(second) == dropped);
-        Rig then({scale(3), scale(0)}); // and with one after it
+        Rig then({scale(5), scale(2)}); // and with one after it
         CHECK(plays_line(then) == dropped);
-        Rig first({scale(3, 0, 0, 1)}); // 61, 62, 63, 65, 66, 68: the line's first note is left out
-        CHECK((plays_line(first) == std::vector<int> {-1, 62, -1, 65, -1, -1}));
+        Rig first({scale(5, 3)}); // D major: the line's first note is left out
+        CHECK((plays_line(first) == std::vector<int> {-1, 61, 62, 64, -1, 67}));
     }
     { // a pad takes the line's key, and has its own off
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         CHECK(plays_line(rig, [&] { rig.add(K::On, 7, 60); rig.add(K::Off, 7, 60, 60); }) == nearest && !rig.chain->waiting());
         CHECK((plays_line(rig, [&] { rig.add(K::On, 8, 64); }) == std::vector<int> {60, 60, 62, 64, 65, 67}));
         rig.add(K::Off, 8, 64);
         CHECK(rig.run().empty() && !rig.chain->waiting()); // the line took that one's key
     }
     { // silence() and a chain change
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         CHECK(plays_line(rig, [&] { rig.chain->silence(); }) == nearest);
-        CHECK(plays_line(rig, [&] { NoteFxChain c; c.slots[1] = scale(3); rig.chain->set(c); }) == dropped);
+        CHECK(plays_line(rig, [&] { NoteFxChain c; c.slots[1] = scale(5); rig.chain->set(c); }) == dropped);
         CHECK(plays_line(rig, [&] { rig.chain->set({}); }) == std::vector<int>(std::begin(line), std::end(line)));
         // Its off in the same window, or held for a later one when the silence comes: it has ended.
         for (int at : {0, 200}) {
@@ -7576,7 +7684,7 @@ void note_fx_effects() {
         CHECK((rig.at(K::On) == Times {{0, 60}, {794, 65}}) && (rig.at(K::Slide) == Times {{1000, 69}}) && rig.of(K::Pressure).empty());
         CHECK((rig.at(K::Off) == Times {{3000, 60}, {3794, 69}}) && rig.over());
         // Two STRUMs: it waits in the second one too.
-        Player two({strum(18), strum(18), scale(0)});
+        Player two({strum(18), strum(18), scale(2)});
         for (int key : {60, 64}) two.note(key, 0, 200);
         const auto last = two.note(67, 0, 200);
         two.put(K::Slide, last, 72, 100).from = 67;
@@ -7593,7 +7701,7 @@ void note_fx_effects() {
         CHECK((rig.at(K::On) == Times {{0, 60}, {794, 64}, {11025, 60}, {11819, 64}}) && rig.of(K::Slide).empty() && rig.over());
     }
     { // Drop ends a note on the frame it starts, and starts it again while the first off still waits in STRUM
-        Player rig({scale(3), strum(120)});
+        Player rig({scale(5), strum(120)});
         rig.note(60, 0, 100);
         const auto id = rig.note(64, 0, 9000);
         rig.put(K::Slide, id, 66, 0).from = 64;
@@ -7603,7 +7711,7 @@ void note_fx_effects() {
         CHECK((rig.at(K::On) == Times {{0, 60}, {5292, 64}, {10584, 67}}) && (rig.at(K::Off) == Times {{100, 60}, {5293, 64}, {18584, 67}}) && rig.over());
     }
     { // started again while it still sounds, late as its on was: each has its own off
-        Player rig({scale(3), strum(120)});
+        Player rig({scale(5), strum(120)});
         rig.note(60, 0, 100);
         const auto id = rig.note(64, 0, 20000);
         rig.put(K::Slide, id, 66, 6000).from = 64;
@@ -7652,7 +7760,7 @@ void note_fx_effects() {
         rig.note(100, 0, 100);
         rig.play(50000);
         CHECK((rig.at(K::On) == Times {{0, 100}, {11025, 112}, {22050, 124}}) && rig.over());
-        Player scaled({echo(6, 3, 0, 1), scale(0)});
+        Player scaled({echo(6, 3, 0, 1), scale(2)});
         scaled.note(60, 0, 100);
         scaled.play(50000);
         CHECK((scaled.at(K::On) == Times {{0, 60}, {11025, 60}, {22050, 62}, {33075, 62}}) && scaled.over());
@@ -7772,7 +7880,7 @@ void note_fx_effects() {
         for (size_t n = before; n < rig.out.size(); ++n) CHECK(rig.out[n].kind == K::Off && rig.out[n].at == 12800);
     }
     { // the list kept for later is full of offs: that of a note that plays is not lost
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         rig.add(K::On, 1, 60);
         CHECK(rig.run().size() == 1);
         for (uint32_t n = 0; n < NoteList::room; ++n) rig.add(K::Off, 5000 + n, 60, 100000);
@@ -7784,7 +7892,7 @@ void note_fx_effects() {
         CHECK(rig.run().empty() && !rig.chain->waiting());
     }
     { // a tap whose on was kept for this window and whose off comes with it
-        Rig rig({scale(0)});
+        Rig rig({scale(2)});
         rig.add(K::On, 1, 60, 138);
         CHECK(rig.run().empty());
         rig.add(K::Off, 1, 60, 10);
@@ -7794,7 +7902,7 @@ void note_fx_effects() {
 
     // More than the tables or the list hold: some notes are left out, and each on that played has its off.
     for (bool on_one_key : {false, true}) {
-        Rig rig({scale(0, 0, 13), random(0, 100, 0, 1)});
+        Rig rig({scale(2, 0, 13), random(0, 100, 0, 1)});
         std::array<int, 128> sounding {};
         unsigned ons = 0;
         auto count = [&](const std::vector<NoteEvent>& out) {
@@ -8644,8 +8752,8 @@ void note_fx_host() {
         for (int v : values) slot.params[n++] = int16_t(v);
         return slot;
     };
-    const auto major = fx(NoteFxKind::Scale, {0, 1, 1, 0}); // Nearest, C, the first scale: C major
-    CHECK(note_fx_value(NoteFxKind::Scale, 2, 1) == "Major" && scales()[0].mask == 0xab5);
+    const auto major = fx(NoteFxKind::Scale, {2, 1, 1, 0}); // Nearest, C, the first scale: C major
+    CHECK(note_fx_value(NoteFxKind::Scale, 2, 1, 0) == "Major" && scales()[0].mask == 0xab5);
     struct Rig {
         std::unique_ptr<Project> project = std::make_unique<Project>();
         std::unique_ptr<PatternBank> bank = std::make_unique<PatternBank>();
@@ -8919,17 +9027,17 @@ void note_fx_host() {
         r.off(61); r.render(1280);
         CHECK(r.offs().size() == 1 && r.offs()[0].a == 61);
         r.send({T::NoteKey, 0, 0, 0, 0}); // C major
-        r.fx(0, note_fx_bypass, 0); r.on(61); r.render(1280); r.off(61); r.render(1280); // SCALE with its initial values: on Project
-        CHECK(r.host->note_fx_on(0) && r.ons().back().a == 60 && !r.sounding());
+        r.fx(0, note_fx_bypass, 0); r.on(61); r.render(1280); r.off(61); r.render(1280); // SCALE with its initial values: Steps from C2, on Project
+        CHECK(r.host->note_fx_on(0) && r.ons().back().a == 79 && !r.sounding());
     }
     {   // a parameter is heard from the next note, sent inside a block too; a note that sounds keeps its off
         Rig r;
-        r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {0, 1, 1, 0});
+        r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {2, 1, 1, 0});
         r.load();
         r.send({T::MidiTrack, 0, 0, 3, 1});
         r.on(60); r.render(640);
-        r.fx(0, 3, 12);
-        r.timed({T::NoteOn, 0, 0, 64, 100}, 700); r.fx(0, 3, 24); r.timed({T::NoteOn, 0, 0, 65, 100}, 767); // one block, its last frame: the last value
+        r.fx(0, 3, 7);
+        r.timed({T::NoteOn, 0, 0, 64, 100}, 700); r.fx(0, 3, 14); r.timed({T::NoteOn, 0, 0, 65, 100}, 767); // one block, its last frame: the last value
         r.render(640); r.off(60); r.off(64); r.off(65); r.render(640);
         const auto ons = r.ons();
         CHECK(ons.size() == 3 && ons[0].a == 60 && ons[1].a == 88 && ons[2].a == 89 && ons[1].frame == 700 && ons[2].frame == 767);
@@ -8981,7 +9089,7 @@ void note_fx_host() {
         auto line = std::make_unique<NoteChain>();
         auto list = std::make_unique<NoteList>();
         NoteFxChain drop;
-        drop.slots[0] = fx(NoteFxKind::Scale, {3, 1, 1, 0}); // Drop
+        drop.slots[0] = fx(NoteFxKind::Scale, {5, 1, 1, 0}); // Drop
         line->set(drop);
         const NoteContext context {100, 44100, 0, 0, false, 0};
         NoteEvent e;
@@ -9097,7 +9205,7 @@ void note_fx_host() {
     {   // the arp and Note Repeat: what Seq Record writes is what they played, before the chain
         for (bool repeat : {false, true}) {
             Rig r;
-            r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {0, 1, 1, 12});
+            r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {2, 1, 1, 7});
             r.load();
             r.send({T::SongRecord, 0, 0, 0, 1});
             r.send({repeat ? T::Repeat : T::Arp, 0, 0, 0, 1});
@@ -9150,7 +9258,7 @@ void note_fx_host() {
     {   // frozen: the clip's notes go out by MIDI alone; a pad sounds through the chain; deep-frozen, it plays nothing
         for (bool deep : {false, true}) {
             Rig r;
-            r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {3, 1, 1, 0}); // Drop: a line of C, C# and D starts again on D
+            r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {5, 1, 1, 0}); // Drop: a line of C, C# and D starts again on D
             r.track().note_fx.slots[1] = fx(NoteFxKind::Echo, {13, 1, 0, 0, 50}); // once, a bar on: two seconds
             put(r.clip(), 2, 60, 100, 1, step_tie); put(r.clip(), 3, 61, 100, 1, step_tie); put(r.clip(), 4, 62, 100);
             r.load();
@@ -9336,7 +9444,7 @@ void note_fx_host() {
     }
     {   // more notes in a block than the list or the track's calls have room for: some are not played, none hangs
         Rig r;
-        r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {0, 1, int(chromatic_scale) + 1, 0});
+        r.track().note_fx.slots[0] = fx(NoteFxKind::Scale, {2, 1, int(chromatic_scale) + 1, 0});
         r.load();
         r.render(128);
         auto play = [&](unsigned count, unsigned first) { // keys pressed again and again inside one block
@@ -9390,7 +9498,7 @@ void note_fx_runner() {
         for (int v : values) slot.params[n++] = int16_t(v);
         return slot;
     };
-    const auto major = fx(NoteFxKind::Scale, {0, 1, 1, 0}); // Nearest, C major
+    const auto major = fx(NoteFxKind::Scale, {2, 1, 1, 0}); // Nearest, C major
 
     // --- The chain alone, in windows of 128 frames ---
     struct Line {

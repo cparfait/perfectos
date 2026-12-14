@@ -41,12 +41,23 @@ struct NoteFxParam { const char* label; int16_t low, high, initial; }; // label 
 struct NoteFxInfo { const char* name; std::array<NoteFxParam, 6> params; }; // 0-2 on K1-K3, 3-5 with Shift
 
 const NoteFxInfo& note_fx_info(NoteFxKind kind);
-// A value as the page shows it.
-std::string note_fx_value(NoteFxKind kind, unsigned param, int value);
+// A value as the page shows it. root: the project's, which SCALE's HOME names.
+std::string note_fx_value(NoteFxKind kind, unsigned param, int value, unsigned root);
 // A slot of that kind with its initial values.
 NoteFxSlot new_note_fx(NoteFxKind kind);
 // A slot as a file may have it: every value inside its range, a parameter the effect does not have 0.
 void clamp_note_fx(NoteFxSlot& slot);
+// SCALE, its MODE in params[0], then KEY, SCALE (0: the project's), MOVE and HOME. The engine plays and the screen draws
+// what these say.
+enum class ScaleMode : uint8_t { Steps, Convert, Nearest, Up, Down, Drop, Count };
+// The key HOME stands for: the project's root in that octave (C4 = 60).
+int scale_home(int octave, unsigned root);
+// The key it plays for `key` in a project of that root and scale: it may be outside 0-127. scale_no_key: left out (Drop).
+constexpr int scale_no_key = INT32_MIN;
+int scale_key(const NoteFxSlot& slot, int key, unsigned root, unsigned scale);
+// Whether the project's root (`key`) or its scale changes what it plays: Steps counts from the root and Convert reads
+// both, also where KEY and SCALE are set.
+bool scale_follows(const NoteFxSlot& slot, bool key);
 // The engines whose notes go through the chain (a kit and an audio track have none).
 bool note_fx_takes(EngineKind engine);
 

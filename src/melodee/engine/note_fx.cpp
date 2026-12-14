@@ -3,7 +3,6 @@
 #include "melodee/engine/note_fx.h"
 #include "melodee/engine/effect_info.h"
 #include "melodee/model/limits.h"
-#include "melodee/model/scales.h"
 #include "melodee/model/step_order.h"
 #include <algorithm>
 #include <cmath>
@@ -37,17 +36,6 @@ uint32_t repeat_place(uint32_t place, unsigned number, unsigned slot) {
 
 // STRUM: how far from a chord's first note another one still joins it (before it too: DELAY turned, a jump).
 int32_t chord_frames(const NoteContext& context) { return int32_t(std::lround(context.frame_rate * 0.030)); }
-
-// SCALE: the key on the scale, -1 when FIT is Drop and it is not on it.
-int fit_key(int key, int fit, unsigned root, unsigned mask) {
-    auto on = [&](int k) { return (mask >> ((k - int(root)) % 12 + 12) % 12 & 1) != 0; };
-    for (int d = 0; d < 12; ++d) { // every scale has its root
-        if (fit != 1 && on(key - d)) return key - d; // Nearest looks down first: a tie goes down
-        if (fit <= 1 && on(key + d)) return key + d;
-        if (fit == 3) return -1;
-    }
-    return key;
-}
 
 int32_t in_block(int32_t at, unsigned frames) { return std::max(std::min(at, int32_t(frames) - 1), 0); }
 
@@ -706,9 +694,7 @@ bool NoteChain::change(unsigned slot, NoteEvent& event, const NoteContext& conte
     int key = event.key;
     if (fx.slots[slot].kind == NoteFxKind::Scale) {
         if (context.drums) return true;
-        const unsigned root = params[1] ? unsigned(params[1]) - 1 : context.root;
-        const unsigned scale = params[2] ? unsigned(params[2]) - 1 : context.scale;
-        key = fit_key(key + params[3], params[0], root, scales()[scale % scales().size()].mask);
+        key = scale_key(fx.slots[slot], key, context.root, context.scale);
     } else {
         // A clip's note draws from where it is, so a song plays the same each time from the top; one by hand from a count.
         const uint32_t from = event.place ? event.place : step_hash(++draws ^ direction_seed(context.track, 0));
