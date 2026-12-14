@@ -17,7 +17,7 @@ using Kind = NoteEvent::Kind;
 bool before(const NoteEvent& a, const NoteEvent& b) { return a.at != b.at ? a.at < b.at : a.kind < b.kind; }
 bool midi_key(int key) { return key >= 0 && key < 128; }
 // A slide of a note that does not play, left out or ended before its off: the note starts there.
-void start_again(NoteEvent& slide) { slide.kind = Kind::On; slide.from = -1; slide.glide = false; }
+void start_again(NoteEvent& slide) { slide.kind = Kind::On; slide.from = slide.pad_from = -1; slide.glide = false; }
 
 // ECHO: a repeat softer by DECAY and moved by PITCH from the one before. False: not played, and none after it.
 bool repeated(NoteEvent& note, int decay, int pitch) {
@@ -33,6 +33,9 @@ bool repeated(NoteEvent& note, int decay, int pitch) {
 uint32_t repeat_place(uint32_t place, unsigned number, unsigned slot) {
     return place ? std::max(step_hash(place ^ step_hash(number * note_fx_slots + slot + 0x51ed270bu)), 1u) : 0;
 }
+
+// STRUM's order: by key, a kit's by pad and then by pitch.
+int strum_place(const NoteEvent& note) { return note.key * 256 + int8_t(note.pad >> 8) + 128; }
 
 // STRUM: how far from a chord's first note another one still joins it (before it too: DELAY turned, a jump).
 int32_t chord_frames(const NoteContext& context) { return int32_t(std::lround(context.frame_rate * 0.030)); }
@@ -131,6 +134,7 @@ void NoteChain::set(const NoteFxChain& chain) {
         const auto &a = fx.slots[n], &b = chain.slots[n];
         if (a.kind != b.kind || a.bypass != b.bypass) restart();
         if (b.kind == NoteFxKind::Plugin && a.params[0] != b.params[0]) restart(); // another plug-in
+        if (a.kind != b.kind || a.bypass != b.bypass) plugs[n].hit_count = 0; // their frames are counted only while it is called
         if (b.bypass && !a.bypass && plugs[n].ran) { plugs[n].runner->silence(); plugs[n].ran = false; } // not called until it is on again
     }
     fx = chain;
@@ -164,6 +168,12 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
     held.sort();
     list.clear();
     if (silent) {
+        while (pad_count) {
+            NoteEvent off;
+            off.kind = Kind::Off;
+            off.id = pads[0].id;
+            finish_pad(off, list);
+        }
         for (unsigned key = 0; key < 128; ++key) end_key(key, true, true, 0, list);
         for (auto& table : tables) table.count = 0;
         for (auto& plug : plugs) {
@@ -174,6 +184,7 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
             plug.place = plug.drawn = 0;
             plug.now = plug.after();
             plug.cut = never;
+            if (drop) plug.hit_count = 0;
         }
         chords = {};
         waits.count = owed = 0;
@@ -219,6 +230,8 @@ void NoteChain::run(NoteList& list, unsigned frames, const NoteContext& context)
         play(in.begin(), in.end(), int(slot), frames, *out, context);
         plug.now = plug.after();
         if (plug.cut != never) plug.cut -= int32_t(frames);
+        const int32_t late = plug.hit_count ? int32_t(plug.runner->latency()) : 0;
+        for (unsigned n = plug.hit_count; n-- > 0;) if ((plug.hits[n].at -= int32_t(frames)) + late < 0) plug.drop_hit(n);
     }
     stage_end = note_fx_slots;
     for (unsigned n = 0; n < waits.count; ++n) waits[n].event.at -= int32_t(frames);
@@ -254,7 +267,7 @@ void NoteChain::play(NoteEvent* event, const NoteEvent* end, int from, unsigned 
         }
         if (!next) break;
         if (next == &made) {
-            take_made(unsigned(from), made, *context.runners);
+            take_made(unsigned(from), made, context);
             enter(made, slot, out, context);
         } else if (next == late) {
             const Waiting waiting = next_waiting(wait);
@@ -318,6 +331,7 @@ void NoteChain::run_plugin(unsigned slot, const NoteList& list, unsigned frames,
         count = plug.runner->render_notes(room.in.data(), room.in_count, room.out.data(), NoteRunnerRoom::most, frames);
     } else { // another place has it now, and claim() has silenced what this one left in it
         plug.lift();
+        plug.hit_count = 0;
         plug.release.reset();
         plug.ran = false;
     }
@@ -356,6 +370,7 @@ void NoteChain::feed(unsigned slot, const NoteList& list, unsigned frames, const
         if (event.place) plug.place = event.place;
         const float gain = event.accent < 0 ? 1.0f : event.accent; // the accent is in its velocity
         add(event.at, 0x90, key, unsigned(std::clamp<long>(std::lround(float(event.velocity) * gain), 1, 127)));
+        if (context.kit && plug.hit_count < plug.hits.size()) plug.hits[plug.hit_count++] = {last, event.key, event.pad, event.step};
     };
     for (unsigned key = 0; key < 128; ++key) if (plug.release[key]) add(0, 0x80, key, 0);
     plug.release.reset();
@@ -474,8 +489,10 @@ bool NoteChain::next_made(unsigned slot, NoteEvent& event, const NoteContext& co
     }
 }
 
-// Its id, and as a clip's note its place: the same each time from the top.
-void NoteChain::take_made(unsigned slot, NoteEvent& event, NoteRunnerRoom& room) {
+// Its id, and as a clip's note its place: the same each time from the top. On a kit its pad note: of the hit it sends on,
+// which went in on that key and frame, else its key's pad as it is set.
+void NoteChain::take_made(unsigned slot, NoteEvent& event, const NoteContext& context) {
+    auto& room = *context.runners;
     auto& plug = plugs[slot];
     const unsigned key = unsigned(event.key);
     if (event.kind == Kind::Off) { plug.made[key] = 0; plug.loud.reset(key); return; } // sent: its key has none now, and it is passed over
@@ -484,6 +501,16 @@ void NoteChain::take_made(unsigned slot, NoteEvent& event, NoteRunnerRoom& room)
     event.id = plug.made[key] = next_id();
     plug.loud[key] = event.sound; plug.by_hand[key] = event.hand;
     if (!((plug.now.flags | room.flags) & Plug::Pad)) event.place = std::max(step_hash(plug.now.place ^ step_hash(++plug.drawn << 10 | key << 2 | slot)), 1u);
+    if (!context.kit) return;
+    event.pad = event.key;
+    const int32_t late = plug.hit_count ? int32_t(plug.runner->latency()) : 0;
+    for (unsigned n = 0; n < plug.hit_count; ++n) {
+        const auto hit = plug.hits[n];
+        if (hit.key != event.key || hit.at + late != event.at) continue;
+        event.pad = hit.pad; event.step = hit.step;
+        plug.drop_hit(n);
+        break;
+    }
 }
 
 void NoteChain::shift(int32_t by) {
@@ -525,7 +552,7 @@ void NoteChain::enter(NoteEvent event, unsigned slot, NoteList& out, const NoteC
     for (; slot < stage_end; ++slot) if (!pass(slot, event, context)) return;
     if (stage_end < note_fx_slots) { out.push(event); return; }
     if (event.kind == Kind::On && event.place && event.at >= clip_silent) event.sound = false;
-    finish(event, out);
+    finish(event, out, context);
 }
 
 bool NoteChain::pass(unsigned slot, NoteEvent& event, const NoteContext& context) {
@@ -583,7 +610,7 @@ bool NoteChain::strum(unsigned slot, NoteEvent& event) {
         waits.push(off);
         return false;
     }
-    if (on && event.kind == Kind::Slide) on->event.key = event.key; // it starts on the new key
+    if (on && event.kind == Kind::Slide) { on->event.key = event.key; on->event.pad = event.pad; } // it starts on the new key
     return !on;
 }
 
@@ -602,8 +629,8 @@ void NoteChain::strum_chord(unsigned slot, NoteList& out, const NoteContext& con
         }
         unsigned k = count++;
         for (; k > 0; --k) { // stable: one key twice stays as it came
-            const int16_t other = gathered[order[k - 1]].event.key;
-            if (chord.down ? other >= note.key : other <= note.key) break;
+            const int other = strum_place(gathered[order[k - 1]].event), place = strum_place(note);
+            if (chord.down ? other >= place : other <= place) break;
             order[k] = order[k - 1];
         }
         order[k] = uint8_t(n);
@@ -648,10 +675,11 @@ void NoteChain::echo(unsigned slot, const NoteEvent& event, const NoteContext& c
     }
     if (event.kind == Kind::Off || !fits()) return;
     const auto& params = fx.slots[slot].params;
+    const int pitch = context.kit ? 0 : params[3]; // another key is another pad
     Waiting repeat;
     repeat.event = event;
     start_again(repeat.event);
-    if (!repeated(repeat.event, params[2], params[3])) return;
+    if (!repeated(repeat.event, params[2], pitch)) return;
     const double time = delay_sync_quarters(params[0]) * ticks_per_quarter * context.tick_frames;
     repeat.step = int32_t(std::lround(std::clamp(time, 1.0, 1e8)));
     repeat.length = std::max(int32_t(int64_t(repeat.step) * params[4] / 100), 1);
@@ -661,7 +689,7 @@ void NoteChain::echo(unsigned slot, const NoteEvent& event, const NoteContext& c
     repeat.slot = uint8_t(slot + 1);
     repeat.left = uint8_t(params[1] - 1);
     repeat.decay = uint8_t(params[2]);
-    repeat.pitch = int8_t(params[3]);
+    repeat.pitch = int8_t(pitch);
     repeat.source = event.id;
     repeat.place = event.place;
     ++owed;
@@ -693,7 +721,7 @@ bool NoteChain::change(unsigned slot, NoteEvent& event, const NoteContext& conte
     const auto& params = fx.slots[slot].params;
     int key = event.key;
     if (fx.slots[slot].kind == NoteFxKind::Scale) {
-        if (context.drums) return true;
+        if (context.drums || context.kit) return true;
         key = scale_key(fx.slots[slot], key, context.root, context.scale);
     } else {
         // A clip's note draws from where it is, so a song plays the same each time from the top; one by hand from a count.
@@ -702,7 +730,7 @@ bool NoteChain::change(unsigned slot, NoteEvent& event, const NoteContext& conte
         auto draw = [&](uint32_t n) { return step_hash(seed + n * 0x9e3779b9u); };
         if (event.kind == Kind::On) { // a slide changes its velocity only
             if (int(draw(1) % 100) >= params[1]) return false;
-            if (int(draw(2) % 100) < params[2]) {
+            if (!context.kit && int(draw(2) % 100) < params[2]) {
                 const int octaves = 1 + int(draw(3) % uint32_t(std::max<int>(params[3], 1)));
                 key += draw(4) & 1 ? 12 * octaves : -12 * octaves;
             }
@@ -717,7 +745,8 @@ bool NoteChain::change(unsigned slot, NoteEvent& event, const NoteContext& conte
 }
 
 // The list keeps room for the off of each note that sounds, so an off always fits: what starts a note is left out first.
-void NoteChain::finish(const NoteEvent& event, NoteList& out) {
+void NoteChain::finish(const NoteEvent& event, NoteList& out, const NoteContext& context) {
+    if (context.kit) { finish_pad(event, out); return; }
     if (event.kind == Kind::On) {
         if (!midi_key(event.key) || !(event.sound || event.midi)) return;
         const unsigned key = unsigned(event.key);
@@ -736,7 +765,7 @@ void NoteChain::finish(const NoteEvent& event, NoteList& out) {
         if (event.kind != Kind::Slide) return;
         NoteEvent again = event;
         start_again(again);
-        return finish(again, out);
+        return finish(again, out, context);
     }
     const bool sound = plays(0, key), midi = plays(1, key); // what it still has: another note may have taken one
     if (event.kind == Kind::Off || (event.kind == Kind::Slide && !midi_key(event.key))) { end_key(key, sound, midi, event.at, out); return; }
@@ -767,6 +796,80 @@ void NoteChain::finish(const NoteEvent& event, NoteList& out) {
     if (note.midi) keys[1][to] = {true, note};
     out.push(played);
     if (lost) out.push(again);
+}
+
+// A hit sounds over the one before it on its pad and pitch, whose own end is none any more: the sampler lets go of all of
+// them at once, so that is at the newest one's end. By MIDI it is one note a key, as in finish().
+void NoteChain::finish_pad(const NoteEvent& event, NoteList& out) {
+    auto hold_key = [&](const NoteEvent& note) {
+        end_key(unsigned(note.key), false, true, event.at, out);
+        keys[1][size_t(note.key)] = {true, note};
+        ++sounding;
+    };
+    // What an on or a slide needs at most: it and two ends, or it, the on of what it lost and that one's end.
+    const bool room_left = out.size() + sounding + 3 <= NoteList::room;
+    if (event.kind == Kind::On) {
+        if (!midi_key(event.key) || !(event.sound || event.midi) || !room_left) return;
+        if (event.sound && !hold_pad(event)) return;
+        if (event.midi) hold_key(event);
+        out.push(event);
+        return;
+    }
+    PadSounding* const last = pads.data() + pad_count;
+    PadSounding* pad = std::find_if(pads.data(), last, [&](const PadSounding& p) { return p.id == event.id; });
+    unsigned key = 0;
+    while (key < 128 && !(keys[1][key].on && keys[1][key].note.id == event.id)) ++key;
+    const bool sound = pad != last, midi = key < 128; // what it still has
+    if (!sound && !midi) {
+        if (event.kind != Kind::Slide) return;
+        NoteEvent again = event;
+        start_again(again);
+        return finish_pad(again, out);
+    }
+    NoteEvent note = sound ? pad->note : keys[1][key].note;
+    const bool ends = event.kind == Kind::Off || (event.kind == Kind::Slide && !midi_key(event.key));
+    NoteEvent played = ends ? note : event;
+    played.sound = sound; played.midi = midi;
+    if (event.kind == Kind::Pressure) {
+        if (out.size() + sounding + 1 > NoteList::room) return;
+        played.key = note.key; played.pad = note.pad;
+        played.sound &= event.sound; played.midi &= event.midi;
+        if (played.sound || played.midi) out.push(played);
+        return;
+    }
+    if (!ends && !room_left) return;
+    if (sound) drop_pad(pad);
+    if (midi) { keys[1][key].on = false; --sounding; }
+    if (ends) {
+        played.kind = Kind::Off;
+        played.at = event.at;
+        out.push(played);
+        return;
+    }
+    played.from = note.key; played.pad_from = note.pad;
+    played.hand = note.hand;
+    NoteEvent again = event; // what another hit took starts again
+    start_again(again);
+    again.hand = note.hand;
+    note.key = event.key; note.pad = event.pad;
+    again.sound = note.sound && hold_pad(note) && !sound;
+    again.midi = note.midi && !midi;
+    if (note.midi) hold_key(note);
+    out.push(played);
+    if (again.sound || again.midi) out.push(again);
+}
+
+bool NoteChain::hold_pad(const NoteEvent& note) {
+    const int voice = pad_voice(note.pad);
+    PadSounding* const last = pads.data() + pad_count;
+    PadSounding* pad = std::find_if(pads.data(), last, [&](const PadSounding& p) { return p.voice == voice; });
+    if (pad == last) {
+        if (pad_count == pads.size()) return false;
+        ++pad_count;
+        ++sounding;
+    }
+    *pad = {voice, note.id, note};
+    return true;
 }
 
 bool NoteChain::splits(unsigned key, bool sound, bool midi) const {

@@ -4,6 +4,7 @@
 #include "melodee/model/limits.h"
 #include "melodee/model/note_fx.h"
 #include "melodee/plugin/plugin_runner.h"
+#include <algorithm>
 #include <array>
 #include <bitset>
 #include <cstdint>
@@ -17,6 +18,9 @@ namespace melodee {
 // takes (a draw, modulo the chop's slices).
 struct StepSound { int32_t sample = -1; uint8_t play = 0; uint16_t pick = 0; bool own() const { return sample < 0 && !play; } };
 
+// The pad and semitones of a kit's pad note (NoteEvent::pad): what a release of the sampler's matches.
+constexpr int pad_voice(int pad) { return pad & 0xffff; }
+
 // A slide carries the same sound, midi, hand, accent and step as its on: a note may start again from it.
 struct NoteEvent {
     enum class Kind : uint8_t { Off, On, Slide, Pressure }; // at one frame in this order
@@ -25,6 +29,8 @@ struct NoteEvent {
     int32_t at = 0;          // frames from the window's first
     uint32_t id = 0;         // of the note: an off, slide or pressure carries its on's
     int16_t key = 0, from = -1; // from: a slide's old key
+    // A kit's hit: the sampler's packed pad note (pad_note(), model/sampler.h), `key` its low 7 bits; -1 on other tracks.
+    int32_t pad = -1, pad_from = -1; // pad_from: a slide's old one
     int32_t tail = 0;        // a slide: the old key goes on by MIDI that many frames over the new one
     uint8_t velocity = 100;  // On, Slide; Pressure: its value
     float accent = -1;       // as engine_note_on()'s
@@ -92,6 +98,7 @@ struct NoteContext {
     NoteRunnerRoom* runners = nullptr;
     int32_t frozen = NoteRunnerRoom::never; // from that frame on a print plays the clip
     bool clip_out = true;                   // and the clip goes out by MIDI
+    bool kit = false;                       // its notes are pads (NoteEvent::pad)
 };
 
 class NoteChain {
@@ -143,6 +150,7 @@ private:
         void remove(Started* note) { *note = notes[--count]; }
     };
     struct Sounding { bool on = false; NoteEvent note; }; // the note as it started, on the key it has now
+    struct PadSounding { int voice = 0; uint32_t id = 0; NoteEvent note; }; // the same of a kit's pad and pitch (pad_voice())
 
     // An event that goes on later, from `slot`. A repeat of ECHO's has the rest: its on makes its off and the next repeat.
     struct Waiting {
@@ -191,6 +199,12 @@ private:
         uint32_t drawn = 0;                // its notes since the last one in, for their places
         NoteRunnerRoom::After now;         // as far as its notes have gone on
         int32_t cut = never;               // what it plays ends there
+        // A kit: the hits that went in, in order, until one the plug-in sends has taken its pad note and step, or the
+        // frame for that (its latency later) has gone by. Full: the newest is left out.
+        struct Hit { int32_t at; int16_t key; int32_t pad; StepSound step; };
+        std::array<Hit, 256> hits {};
+        unsigned hit_count = 0;
+        void drop_hit(unsigned n) { std::copy(hits.begin() + n + 1, hits.begin() + hit_count, hits.begin() + n); --hit_count; }
         NoteRunnerRoom::After after() const;
         void lift() { down.fill({}); hands = pads = privates = quiets = held = 0; } // nothing is held into it
     };
@@ -203,7 +217,7 @@ private:
     void feed(unsigned slot, const NoteList& list, unsigned frames, const NoteContext& context); // into NoteRunnerRoom::in
     bool goes_past(unsigned slot, NoteEvent& event, bool fed);
     bool next_made(unsigned slot, NoteEvent& event, const NoteContext& context); // false: no more; not taken yet
-    void take_made(unsigned slot, NoteEvent& event, NoteRunnerRoom& room);
+    void take_made(unsigned slot, NoteEvent& event, const NoteContext& context);
     bool arrives(const NoteEvent& event); // the chain's start; false: of a note it does not know, or no longer
     void enter(NoteEvent event, unsigned slot, NoteList& out, const NoteContext& context); // through the slots from `slot` on
     bool pass(unsigned slot, NoteEvent& event, const NoteContext& context);                // false: left out
@@ -213,7 +227,10 @@ private:
     Waiting next_waiting(unsigned n); // takes it out
     bool fits() const { return waits.count + owed + 2 <= Waits::room; } // an on and its off
     bool change(unsigned slot, NoteEvent& event, const NoteContext& context);              // a note's key and velocity; false: not played
-    void finish(const NoteEvent& event, NoteList& out);
+    void finish(const NoteEvent& event, NoteList& out, const NoteContext& context);
+    void finish_pad(const NoteEvent& event, NoteList& out); // a kit's
+    bool hold_pad(const NoteEvent& note);                   // its pad and pitch are this one's; false: no room
+    void drop_pad(PadSounding* pad) { *pad = pads[--pad_count]; --sounding; }
     // Ends the sound and the MIDI that play on a key, or one of them, whoever's they are.
     void end_key(unsigned key, bool sound, bool midi, int32_t at, NoteList& out);
     bool splits(unsigned key, bool sound, bool midi) const; // that leaves a note there its other half
@@ -230,7 +247,9 @@ private:
     // The chain's end: whose each key's sound is [0], and whose its MIDI [1]. Mostly one note's; a note of a frozen
     // track's clip goes out by MIDI alone and leaves the sound of one by hand on its key as it is.
     std::array<std::array<Sounding, 128>, 2> keys {};
-    unsigned sounding = 0;             // how many notes have either
+    std::array<PadSounding, 256> pads {}; // a kit's sound, in place of keys[0]: the newest hit of each pad and pitch
+    unsigned pad_count = 0;
+    unsigned sounding = 0;             // how many notes have either; a kit's count once for each
     NoteList held;                     // events past the window; during run(), all of them
     Waits waits;
     unsigned owed = 0; // places in it kept for the offs of ons that wait, or that STRUM started late
