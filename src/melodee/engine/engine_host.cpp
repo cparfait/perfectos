@@ -2600,12 +2600,13 @@ void EngineHost::take_plugins() {
         if (offer.entry >= max_plugins) continue;
         PluginRunner* old = runners[offer.entry];
         runners[offer.entry] = offer.runner;
-        for (auto& slot : slots) give_runners(slot); // before the old one may be freed
-        if (old && !retired_plugins.push(old))
-            for (auto& q : plugin_limbo) if (!q) { q = old; break; }
-        for (auto& slot : slots)
+        for (auto& slot : slots) { // before the old one may be freed
+            give_runners(slot);
             if (slot.kind == EngineKind::Plugin && slot.plugin_entry == offer.entry) slot.plugin.attach(offer.runner);
             else if (slot.plugin.attached() == old && old) slot.plugin.attach(nullptr);
+        }
+        if (old && !retired_plugins.push(old))
+            for (auto& q : plugin_limbo) if (!q) { q = old; break; }
     }
 }
 

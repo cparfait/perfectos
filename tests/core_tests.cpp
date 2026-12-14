@@ -9957,6 +9957,26 @@ void note_fx_runner() {
         const auto with = play(true);
         CHECK(with.size() >= 6 && with == play(false));
     }
+    {   // one that is replaced is let go of before the rack may take it back and free it: as an instrument, in a MIDI FX slot
+        struct Leaving final : PluginRunner {
+            EngineHost* host = nullptr;
+            unsigned silenced = 0;
+            void midi(uint8_t, uint8_t, uint8_t) override {}
+            void silence() override { PluginRunner* gone = nullptr; ++silenced; CHECK(!host->take_retired_plugin(gone)); }
+            void render(float*, float*, unsigned) override {}
+        } instrument, effect;
+        Rig r;
+        instrument.host = effect.host = r.host.get();
+        r.host->load(*r.project, *r.bank);
+        CHECK(r.host->offer_plugin(0, &instrument) && r.host->offer_plugin(5, &effect));
+        r.render(128);
+        for (auto [entry, old] : {std::pair {0u, &instrument}, {5u, &effect}}) {
+            CHECK(r.host->offer_plugin(entry, nullptr));
+            r.render(128);
+            PluginRunner* gone = nullptr;
+            CHECK(old->silenced == 1 && r.host->take_retired_plugin(gone) && gone == old);
+        }
+    }
     {   // an entry that a track plays as its instrument is not run a second time
         Rig r;
         r.track().note_fx.slots[0] = plugin_fx(0);
