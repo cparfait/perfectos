@@ -669,6 +669,7 @@ private:
         std::array<uint32_t, 128> hand_ids {};
         int32_t fx_back = 0;    // the chain's window starts that many frames before the block (note_fx_back()), as of this block
         int32_t print_from = 0; // the print plays (print_on) from that frame of the window on
+        bool print_none = false, was_frozen = false; // no print fits what plays (print_tick()): live; and whether the last block was all a print's, for its plug-ins
         // Its notes by MIDI: when each key's last event goes out (note_at()), by the sequencer [0] and by hand [1]. And
         // after a clip's program (clip_program()), that and what came after it, until the notes before it are out; from
         // frame program_at on (UINT64_MAX: none waits).
@@ -721,6 +722,8 @@ private:
     void leave_note_fx(unsigned t); // at a block's start: a clip's notes read ahead go on without the chain
     void follow_note_fx(unsigned t); // at a block's start: the chain came or went, and what the track played before ends
     void run_note_fx(unsigned frames); // the block sequenced: each chain's notes to its engine's calls and MIDI out
+    void give_runners(Slot& slot); // its chain's plug-in slots get the plug-ins of their entries
+    void note_control(Slot& slot, uint8_t status, int a, int b); // a controller, bend or channel pressure: to its plug-ins too
     // What came out of it, the sequencer's from MIDI frame `start` on (now: straight into the engine).
     void play_notes(unsigned t, Slot& slot, bool now, int64_t start);
     int64_t due_after(unsigned t, bool hand) const; // when a note's MIDI goes out, from its frame on, as emit() and the MIDI thread have it
@@ -730,6 +733,7 @@ private:
     void end_tails(unsigned t, uint64_t before, uint64_t cut = UINT64_MAX); // the offs held for frames before `before`; those of notes begun before `cut`, at `cut` at the latest
     NoteContext note_context(unsigned t) const;
     uint8_t note_root = 0, note_scale = 0; // the project's key
+    std::unique_ptr<NoteRunnerRoom> note_runners = std::make_unique<NoteRunnerRoom>(); // the chains' plug-ins, one after another
     bool note_fx_out = false;              // leave_out_note_fx()
     bool note_fx_allowed = true;           // this block: one dispatch, and not left out
     std::atomic<bool> whole_blocks {true};

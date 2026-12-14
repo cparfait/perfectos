@@ -625,6 +625,7 @@ void EngineHost::load_track(unsigned t, const Track& track) {
     const auto& info = engine_info(track.engine);
     slot.note_fx->set(track.note_fx);
     slot.note_fx->silence(); // two effects of one kind that changed places look like new values to it
+    give_runners(slot);
     slot.drums = drum_pads(track);
     slot.base = track.params;
     if (slot.engine) for (unsigned r = 0; r < mod_routes; ++r) slot.engine->set_mod(r, track.mods[r]);
@@ -810,6 +811,8 @@ void EngineHost::apply(const Command& c) {
             else if (c.index != 0xb0) break;
             e.dest = midi_track::dest_of(slot.base[midi_track::Port]); e.track = c.track % track_count;
             emit(e);
+            if (c.index == 0xb0) note_control(slot, 0xb0, e.a, e.b);
+            else if (c.index == 0xd0) note_control(slot, 0xd0, e.b, 0);
         }
         break;
     case Type::Modulator: // roadmap P4
@@ -1241,6 +1244,7 @@ void EngineHost::apply(const Command& c) {
         EngineCall call;
         call.op = EngineCall::Op::Control; call.a = c.index & 0x7f; call.b = std::clamp<int>(c.value, 0, 127);
         if (!keep_call(slot, call)) make_call(c.track % track_count, slot, call);
+        note_control(slot, 0xb0, call.a, call.b);
         break;
     }
     case Type::Level: slot.mix_level = c.value; set_level(slot, c.value); if (mods_on) mod_note(c.track % track_count, motion_level, 0, c.value, true); break; // roadmap P4: kept, Motion borrows it
@@ -1468,7 +1472,7 @@ void EngineHost::apply(const Command& c) {
         for (auto& s : slots) {
             for (auto& off : s.offs) if (off.key >= 0 && s.engine) { s.engine->note_off(off.key); off.key = -1; }
             s.held = {};
-            s.print.release(dsp::sample_rate()); s.print_on = false; // freeze plan F2b: a Ring print's tail rings on
+            s.print.release(dsp::sample_rate()); s.print_on = s.print_none = false; // freeze plan F2b: a Ring print's tail rings on
         }
         freeze_at_bar(); // stopped: no bar to wait for
         break;
@@ -1553,7 +1557,7 @@ void EngineHost::apply(const Command& c) {
     case Type::NoteFx: {
         if (c.track >= track_count || c.index >= note_fx_slots) break;
         auto& chain = *slot.note_fx;
-        if (c.pattern < note_fx_bypass) { chain.set_value(c.index, c.pattern, c.value); break; }
+        if (c.pattern < note_fx_bypass) { chain.set_value(c.index, c.pattern, c.value); give_runners(slot); break; }
         NoteFxChain next = chain.chain();
         if (c.pattern == note_fx_bypass) next.slots[c.index].bypass = c.value != 0;
         else if (c.pattern == note_fx_kind) {
@@ -1564,6 +1568,7 @@ void EngineHost::apply(const Command& c) {
         else break;
         chain.set(next);
         chain.restart(); // of the same kind too: slots that close up or change places
+        give_runners(slot);
         follow_note_fx(c.track);
         break;
     }
@@ -1603,7 +1608,7 @@ void EngineHost::set_freeze(unsigned t, FreezePack* pack) {
     }
     slot.freeze = pack;
     if (pack) slot.print_post = pack->tap == PrintTap::PostFx;
-    slot.print_on = false;
+    slot.print_on = slot.print_none = false;
     wake(slot);
 }
 
@@ -1627,6 +1632,7 @@ void EngineHost::print_tick(unsigned, Slot& slot, uint32_t at, uint32_t length) 
     if (clip && (clip->rate != uint32_t(std::lround(rate)) || std::fabs(double(clip->pass) - pattern_frames(length)) > 64)) clip = nullptr;
     if (!slot.print_on) slot.print_from = window_shifted(slot, 0);
     slot.print_on = clip != nullptr;
+    slot.print_none = !clip && !slot.freeze->deep;
     if (!clip && !slot.freeze->deep) wake(slot); // freeze plan F2d: a deep freeze stays asleep (its plug-ins are gone)
     slot.print.follow(clip, at, pattern_frames(at), tick_samples(tick_now), rate);
 }
@@ -1767,12 +1773,15 @@ void EngineHost::engine_wheel(Slot& slot, float value) {
     EngineCall call;
     call.op = EngineCall::Op::Wheel; call.x = value;
     if (!keep_call(slot, call)) make_call(unsigned(&slot - slots.data()), slot, call);
+    note_control(slot, 0xb0, 1, int(std::lround(std::clamp(value, 0.0f, 1.0f) * 127)));
 }
 
 void EngineHost::engine_bend(Slot& slot, float value) {
     EngineCall call;
     call.op = EngineCall::Op::Bend; call.x = value;
     if (!keep_call(slot, call)) make_call(unsigned(&slot - slots.data()), slot, call);
+    const int wide = std::clamp(int(std::lround((value + 1) * 8192)), 0, 16383); // as PluginEngine::set_bend()
+    note_control(slot, 0xe0, wide & 0x7f, wide >> 7);
 }
 
 void EngineHost::engine_pressure(Slot& slot, int key, float value) {
@@ -1955,10 +1964,30 @@ void EngineHost::follow_note_fx(unsigned t) {
     slot.fx_notes = on;
 }
 
-// With nothing in the list too: what waits in a chain comes when its time does.
+void EngineHost::give_runners(Slot& slot) {
+    const auto& chain = slot.note_fx->chain();
+    for (unsigned k = 0; k < note_fx_slots; ++k)
+        slot.note_fx->set_runner(k, chain.slots[k].kind == NoteFxKind::Plugin ? runner_of(unsigned(chain.slots[k].params[0])) : nullptr);
+}
+
+void EngineHost::note_control(Slot& slot, uint8_t status, int a, int b) {
+    if (!slot.fx_notes || !slot.note_fx->runs_plugins()) return;
+    const unsigned at = deferring ? block_at : 0; // before the pass: the block's start
+    note_runners->control({from_hand ? int32_t(at) : window_at(slot, uint64_t(std::max<int64_t>(0, int64_t(frame_now + at) + midi_shift))),
+                           uint8_t(&slot - slots.data()), status, uint8_t(a), uint8_t(b)});
+}
+
+// With nothing in the list too: what waits in a chain comes when its time does, and a plug-in plays when it likes.
 void EngineHost::run_note_fx(unsigned frames) {
+    auto& runners_room = *note_runners;
+    runners_room.start(frames);
+    for (const auto& slot : slots) if (slot.engine == &slot.plugin && slot.plugin.attached()) runners_room.claim(slot.plugin.attached()); // as instruments
     for (unsigned t = 0; t < track_count; ++t) {
         auto& slot = slots[t];
+        // Where its print has the plug-ins' notes: all a frozen track's time, stopped too, but where it plays live.
+        const bool frozen = slot.freeze && !slot.print_none;
+        const int32_t frozen_from = !frozen ? NoteChain::never : slot.was_frozen || !slot.print_on ? 0 : slot.print_from;
+        slot.was_frozen = frozen;
         if (!slot.fx_notes) continue;
         auto& list = *slot.notes;
         for (auto& press : list) { // pressure of no note yet (press_key()): of one that starts on its key and frame
@@ -1974,7 +2003,9 @@ void EngineHost::run_note_fx(unsigned frames) {
             end_tails(t, UINT64_MAX, uint64_t(std::max<int64_t>(0, start)));
             slot.cut_at = cut;
         }
-        slot.note_fx->run(list, frames, note_context(t));
+        NoteContext context = note_context(t);
+        context.runners = &runners_room; context.frozen = frozen_from; context.clip_out = out_wanted(t, 60); // any note
+        slot.note_fx->run(list, frames, context);
         play_notes(t, slot, false, start);
         list.clear();
         const auto end = uint64_t(std::max<int64_t>(0, start + frames));
@@ -1984,8 +2015,10 @@ void EngineHost::run_note_fx(unsigned frames) {
             slot.fx_back += by;
             slot.note_fx->shift(by);
             for (auto& off : slot.offs) if (off.id) off.samples += by;
+            runners_room.shift(t, by);
         }
     }
+    runners_room.next_block();
 }
 
 // On top of the frame: what emit() adds, and the latency of what goes out when it is heard.
@@ -2512,6 +2545,7 @@ void EngineHost::plan_compensation() {
         if (!slot.engine) continue;
         if (slot.out) through[t] = chain_latency(sub_chain(slot.out - 1));
         unsigned engine_own = slot.engine == &slot.plugin && slot.plugin.attached() ? slot.plugin.attached()->latency() : 0;
+        if (slot.fx_notes && !is_midi(t)) engine_own += slot.note_fx->latency(); // its MIDI FX plug-ins'
         pdc_engines[t].store(engine_own, std::memory_order_relaxed);
         own[t] = chain_latency(t) + engine_own;
         // Freeze plan F2b: a print starts on its pattern's first tick, its track's latency taken out; at Pre FX the
@@ -2565,9 +2599,10 @@ void EngineHost::take_plugins() {
         if (!room || !plugin_offers.pop(offer)) break;
         if (offer.entry >= max_plugins) continue;
         PluginRunner* old = runners[offer.entry];
+        runners[offer.entry] = offer.runner;
+        for (auto& slot : slots) give_runners(slot); // before the old one may be freed
         if (old && !retired_plugins.push(old))
             for (auto& q : plugin_limbo) if (!q) { q = old; break; }
-        runners[offer.entry] = offer.runner;
         for (auto& slot : slots)
             if (slot.kind == EngineKind::Plugin && slot.plugin_entry == offer.entry) slot.plugin.attach(offer.runner);
             else if (slot.plugin.attached() == old && old) slot.plugin.attach(nullptr);
@@ -2825,6 +2860,7 @@ void EngineHost::move_lane(unsigned t, Slot& slot, unsigned param, unsigned pad,
             EngineCall call;
             call.op = EngineCall::Op::Control; call.a = int32_t(pad & 0x7f); call.b = std::clamp(value, 0, 127);
             if (!keep_call(slot, call)) make_call(t, slot, call);
+            note_control(slot, 0xb0, call.a, call.b);
         }
         return;
     }
@@ -2889,6 +2925,7 @@ void EngineHost::put_track_mute(unsigned t, bool on, bool moved) {
     const uint32_t bits = (moved ? 0x10000u : 0u) | (moved && on ? 1u : 0u);
     track_mutes_now.store((track_mutes_now.load(std::memory_order_relaxed) & ~(0x10001u << t)) | bits << t, std::memory_order_relaxed);
     if (on && !was && is_midi(t) && !heard(t)) midi_all_off(t, seq_frame());
+    if (on && !was && slot.fx_notes) slot.note_fx->end_made(window_shifted(slot, midi_shift)); // a plug-in may never end them
 }
 
 void EngineHost::pad_mute_call(Slot& slot, unsigned pad, bool on) {
@@ -3522,6 +3559,7 @@ void EngineHost::midi_param(unsigned t, int id, int value, uint64_t at) {
         MidiOutEvent e {MidiOutEvent::Kind::PitchBend, uint8_t(std::clamp<int>(base[Channel], 1, 16)), 0, 0, uint32_t(std::clamp((value + 64) * 128, 0, 16383)), at};
         e.dest = dest_of(base[Port]); e.track = uint8_t(t);
         emit(e);
+        note_control(slots[t], 0xe0, int(e.value & 0x7f), int(e.value >> 7));
         return;
     }
     if (!is_cc(id)) return;
@@ -3557,6 +3595,13 @@ void EngineHost::midi_slot(unsigned t, int slot, int value, uint64_t at) {
     }
     e.dest = dest_of(s.base[Port]); e.track = uint8_t(t % track_count);
     emit(e);
+    switch (e.kind) { // to the plug-ins in its MIDI FX too
+    case MidiOutEvent::Kind::Control: note_control(s, 0xb0, e.a, e.b); break;
+    case MidiOutEvent::Kind::Cc14: note_control(s, 0xb0, e.a, int(e.value >> 7)); note_control(s, 0xb0, e.a + 32, int(e.value & 0x7f)); break;
+    case MidiOutEvent::Kind::PitchBend: note_control(s, 0xe0, int(e.value & 0x7f), int(e.value >> 7)); break;
+    case MidiOutEvent::Kind::ChannelPressure: note_control(s, 0xd0, e.b, 0); break;
+    default: break;
+    }
     cc_sent.fetch_add(1, std::memory_order_relaxed);
 }
 
@@ -4097,6 +4142,7 @@ void EngineHost::tick() {
             if (slot.print_on || slot.print.playing()) { slot.print.release(dsp::sample_rate()); slot.print_on = false; } // a STOP, no clip
             if (slot.audio.player.playing()) slot.audio.player.release(dsp::sample_rate()); // freeze plan F3
             slot.audio_last = UINT32_MAX;
+            slot.print_none = false;
             continue;
         }
         const auto& pattern = *patterns[t][slot.pattern];
