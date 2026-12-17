@@ -82,9 +82,9 @@ Autour du projet :
 - **Les kits et le tempo** : charger un kit règle le tempo du projet sur
   celui du kit, lu dans son nom (« Funk 92 BPM ») ou dans son projet (voir
   [Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).
-- **Les effets HS** : Perfect'OS est livré avec les effets HS Effects de
-  HenrySkillz D.S.B, installés tout seuls dans `PerfectOS/Plugins` (voir
-  [Plug-ins](plug-ins.md#les-effets-hs-fournis-hs-effects)).
+- **Onze plug-ins et 128 instruments** installés tout seuls sur la carte :
+  scratch, accords, synthés, effets et la SoundFont GeneralUser GS (voir
+  [Les plug-ins fournis](plug-ins.md#les-plug-ins-fournis)).
 - **La carte sur l'ordinateur** : avec SD card access, la carte apparaît
   comme un disque sur l'ordinateur. Éjecte-la sur l'ordinateur et elle
   revient toute seule au MPC (voir

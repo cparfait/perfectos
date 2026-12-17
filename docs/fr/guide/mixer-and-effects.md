@@ -427,7 +427,7 @@ En clair : **Space** donne de l'espace (réverbérations), **Time** répète le 
 
 La septième famille, **Plug-ins**, charge un effet plug-in (VST3, LV2, CLAP ou
 VST2). La chaîne propre d'un pad n'accepte pas de plug-in. Pour des captures
-d'amplis en plus de l'**Amp sim**, ajoute le plug-in Neural Amp Modeler (voir
+d'amplis en plus de l'**Amp sim**, charge le plug-in Neural Amp Modeler (voir
 [Neural Amp Modeler](plug-ins.md)).
 
 - **Sidechain** : la dernière rangée d'un Compressor ou d'un Gate a **KEY**.

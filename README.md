@@ -108,7 +108,8 @@ separation runs in your browser or on the MPC.
 - **Sequencing**: steps, piano roll, parameter locks, ratchets, trig
   conditions, sequences and scenes.
 - **Plug-ins**: VST3, LV2, CLAP and VST2 built for ARM Linux, and Open MPC
-  plug-ins.
+  plug-ins. HS Effects and ten more come with the release (see
+  [Plug-ins](docs/guide/plug-ins.md)).
 - **Instruments**: SFZ, SoundFont, DecentSampler, EXS24, and MPC programs and
   expansions.
 - **Effects**: 41 effects, a six-slot chain on every track, four sends and a

@@ -8,7 +8,19 @@ Perfect'OS's (NOTICE, section 7(c)).
 Each version is signed and shipped as `PerfectOS-MPC-Sample-<version>.zip`.
 The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
-and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`.
+and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`.
+
+## 0.4.5 (2026-12-17)
+
+- **Ten more plug-ins on the card from the first start**: **SLIP** (scratch
+  with the fader), **Orbit** (chords), **Rhythm Slicer**, **Loopsy**
+  (looper), **Melodee Poly**, **PD** and **Chip**, hdslave **MoonBass** and
+  **TB-303**, and **Neural Amp Modeler**. One you delete does not come back,
+  and one you had already installed is not replaced.
+- **GeneralUser GS** in `PerfectOS/Samples/Instruments`: the 128 General MIDI
+  instruments and drum kits, to play without looking for sounds.
+- **HS Effects 0.9.0**: a newer EQ, channel strip, bus compressor, tube strip
+  and saturator.
 
 ## 0.4.4 (2026-12-12)
 

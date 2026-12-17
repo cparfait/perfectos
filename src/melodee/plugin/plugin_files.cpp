@@ -4,6 +4,7 @@
 #include "melodee/model/card_folders.h"
 #include "melodee/shell/app_profile.h"
 #include <juce_core/juce_core.h>
+#include <map>
 #include <algorithm>
 #include <cctype>
 #include <cstring>
@@ -284,6 +285,100 @@ std::vector<PluginFile> list_plugins(const std::string& folder, bool zips) {
         return juce::String(a.name).compareNatural(juce::String(b.name)) < 0;
     });
     return out;
+}
+
+namespace {
+// install_shipped(): what was put on the card, a line "<size> <zip>" each, in the Plugins folder.
+const char* const shipped_list = ".shipped";
+
+std::map<std::string, uintmax_t> read_shipped(const fs::path& folder) {
+    std::map<std::string, uintmax_t> out;
+    std::ifstream in(folder / shipped_list);
+    uintmax_t size = 0;
+    std::string name;
+    while (in >> size && std::getline(in >> std::ws, name)) out[name] = size;
+    return out;
+}
+
+bool write_shipped(const fs::path& folder, const std::map<std::string, uintmax_t>& list) {
+    std::error_code error;
+    const fs::path fresh = folder / (std::string(shipped_list) + ".new");
+    {
+        std::ofstream out(fresh, std::ios::trunc);
+        for (const auto& [name, size] : list) out << size << " " << name << "\n";
+        if (!out.flush()) return false;
+    }
+    fs::rename(fresh, folder / shipped_list, error);
+    return !error;
+}
+
+// The one top folder every entry of a shipped zip is in (tools/fetch_extras.py makes them so); empty when not.
+std::string zip_top(juce::ZipFile& zip) {
+    juce::String top;
+    for (int n = 0; n < zip.getNumEntries(); ++n) {
+        auto name = zip.getEntry(n)->filename;
+        auto first = name.upToFirstOccurrenceOf("/", false, false);
+        if (!name.containsChar('/') || first.isEmpty() || first.startsWithChar('.') || (top.isNotEmpty() && first != top)) return {};
+        top = first;
+    }
+    return top.toStdString();
+}
+
+bool unzip_all(juce::ZipFile& zip, const fs::path& to) {
+    for (int n = 0; n < zip.getNumEntries(); ++n)
+        if (zip.uncompressEntry(n, juce::File(juce::String(to.string())), juce::ZipFile::OverwriteFiles::yes,
+                                juce::ZipFile::FollowSymlinks::no).failed()) return false;
+    return true;
+}
+} // namespace
+
+void install_shipped(const std::string& from, const std::string& folder) {
+    std::error_code error;
+    if (!fs::is_directory(from, error)) return;
+    fs::create_directories(folder, error);
+    auto list = read_shipped(folder);
+    std::vector<fs::path> items;
+    for (const auto& item : fs::directory_iterator(from, error))
+        if (item.is_regular_file(error)) items.push_back(item.path());
+    std::sort(items.begin(), items.end());
+    for (const auto& item : items) {
+        std::string name = item.filename().string(); // shipped with "_" for spaces (sd-update.sh)
+        std::replace(name.begin(), name.end(), '_', ' ');
+        std::error_code e;
+        const auto size = fs::file_size(item, e);
+        if (e) continue;
+        if (!is_zip(name)) { // a plug-in of one file: there, at this size
+            const fs::path to = fs::path(folder) / name;
+            std::error_code missing;
+            if (fs::exists(to, missing) && fs::file_size(to, missing) == size) continue;
+            fs::copy_file(item, to, fs::copy_options::overwrite_existing, e);
+            continue;
+        }
+        const auto known = list.find(name);
+        if (known != list.end() && known->second == size) continue;
+        juce::ZipFile zip {juce::File {juce::String {item.string()}}};
+        const std::string top = zip_top(zip);
+        if (top.empty()) continue;
+        const fs::path to = fs::path(folder) / top;
+        const bool there = fs::exists(to, e), ours = known != list.end();
+        if (there == ours) { // neither the owner's own copy, nor one of ours they deleted: those are only noted
+            const auto needed = zip_size(item.string());
+            if (needed < 0 || uintmax_t(needed) + unzip_margin > fs::space(folder, e).available || e) continue;
+            if (there) { // an update goes over the older one: files a plug-in or its owner added stay
+                if (!unzip_all(zip, folder)) continue;
+            } else {
+                const fs::path temp = fs::path(folder) / (unzip_prefix + top);
+                fs::remove_all(temp, e);
+                bool done = unzip_all(zip, temp);
+                if (done) { fs::rename(temp / top, to, e); done = !e; }
+                std::error_code ignored;
+                fs::remove_all(temp, ignored);
+                if (!done) continue;
+            }
+        }
+        list[name] = size;
+        write_shipped(folder, list);
+    }
 }
 
 std::vector<std::string> unzip_plugins(const std::string& folder) {

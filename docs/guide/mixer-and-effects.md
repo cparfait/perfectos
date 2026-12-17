@@ -340,7 +340,7 @@ Perfect'OS has 41 effects in six families:
 
 The seventh family, **Plug-ins**, loads a plug-in effect (VST3, LV2, CLAP or VST2).
 A pad's own chain takes no plug-ins. For amp captures beside the **Amp
-sim**, add the Neural Amp Modeler plug-in (see
+sim**, load the Neural Amp Modeler plug-in (see
 [Neural Amp Modeler](plug-ins.md#neural-amp-modeler)).
 
 - **Sidechain**: the last row of a Compressor or Gate has **KEY**. Set it to

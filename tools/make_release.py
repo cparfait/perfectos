@@ -194,6 +194,15 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     if hs.is_file():
         files[f"{PACKAGE}/plugins/HS_Effects.clap"] = hs.read_bytes() # sd-update.sh takes no spaces: "_" stands for one
         files[f"{PACKAGE}/licenses/henryskillz/LICENSE"] = (ROOT / "build/ext/hs-kit/LICENSE").read_bytes()
+    # The other plug-ins and the instruments it ships (tools/fetch_extras.py, THIRD_PARTY.md): each zip is one plug-in
+    # folder with its licence, unzipped into PerfectOS/Plugins once (plugin/plugin_files.cpp install_shipped); sounds/ is
+    # copied into PerfectOS/Samples once (shell/sample_library.cpp).
+    for path in sorted((ROOT / "build/ext/plugins").glob("*.zip")):
+        files[f"{PACKAGE}/plugins/{path.name.replace(' ', '_')}"] = path.read_bytes()
+    sounds = ROOT / "build/ext/sounds"
+    for path in sorted(sounds.rglob("*")) if sounds.is_dir() else []:
+        if path.is_file():
+            files[f"{PACKAGE}/sounds/{path.relative_to(sounds).as_posix().replace(' ', '_')}"] = path.read_bytes()
     # The courses' loops (tools/make_lesson_loops.py, CC0): copied into the card's PerfectOS/Samples at start.
     for loop in sorted((ROOT / "build/loops").glob("*.wav")):
         files[f"{PACKAGE}/lessons/loops/{loop.name.replace(' ', '_')}"] = loop.read_bytes() # copied back with spaces

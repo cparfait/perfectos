@@ -280,11 +280,52 @@ emplacements à la place (voir
 
 ![La fiche d'un effet plug-in](../../images/screens/rackpluginsheet.png)
 
+### Les plug-ins fournis
+
+Au premier démarrage avec une carte, Perfect'OS installe ces plug-ins gratuits
+dans `PerfectOS/Plugins`. Tu n'as rien à télécharger.
+
+| Plug-in | À quoi il sert |
+| --- | --- |
+| **SLIP** (instrument) | Scratcher un sample avec le fader. |
+| **Orbit** (instrument) | Un pad joue un accord entier : 100 styles, arpèges, strums. Sans sample. |
+| **Melodee Poly** (instrument) | Synthé façon analogique pour basses et nappes, avec presets. |
+| **Melodee PD** (instrument) | Synthé à distorsion de phase : basses, piano électrique, cordes. |
+| **Melodee Chip** (instrument) | Les sons des vieilles consoles de jeu. |
+| **hdslave MoonBass** (instrument) | Synthé de basse. |
+| **hdslave TB-MPC-3-P-0** (instrument) | Ligne de basse acid qui s'écrit toute seule, dans le dossier `hdslave TB-303`. |
+| **Rhythm Slicer** (effet) | Découpe un son tenu ou une boucle en rythme : **Speed**, **Cutoff**, **Space**. |
+| **Loopsy** (effet) | Looper à huit couches, avec annulation et usure de bande. |
+| **Neural Amp Modeler** (effet) | Captures d'amplis de guitare (voir [Neural Amp Modeler](#neural-amp-modeler)). |
+| **HS Effects** (effets) | Saturateur, tranche de console, compresseur de bus et d'autres (voir juste après). |
+
+Par où commencer ? **Orbit** pour jouer des accords tout de suite, **SLIP**
+pour scratcher, **Rhythm Slicer** pour transformer une boucle en motif.
+
+- Si tu supprimes le dossier d'un plug-in, il ne revient pas. Si tu avais déjà
+  mis ce plug-in toi-même, ta version reste. Une mise à jour de Perfect'OS
+  apporte les nouvelles versions.
+- La licence et le mode d'emploi de chaque plug-in sont dans son dossier. Ce
+  sont les œuvres de leurs auteurs, qui ne font ni ne soutiennent Perfect'OS.
+
+Pour scratcher avec **SLIP** :
+
+1. Charge **SLIP** sur une piste plug-in. Au départ, il est vide.
+2. Joue un pad, pousse l'encodeur, choisis un fichier WAV et pousse encore :
+   il est chargé sur ce pad.
+3. Fais **SHIFT** + pad 9, choisis **Mod Wheel**, puis **B2** (**PIN**) et
+   **B3** (**FADER**).
+4. Tiens le pad et bouge le fader.
+
+Perfect'OS installe aussi **GeneralUser GS** dans
+`PerfectOS/Samples/Instruments` : une SoundFont de S. Christian Collins avec
+les 128 instruments General MIDI et des kits de batterie. Ouvre-la dans le
+navigateur comme un dossier et charge un preset sur une piste keygroup.
+
 ### Les effets HS fournis (HS Effects)
 
-Perfect'OS est livré avec un plug-in d'effets prêt à l'emploi : **HS
-Effects**, les effets de studio de HenrySkillz D.S.B (Drums. Sample. Bass.),
-par Henry Skillz, sous licence MIT. Tu n'as rien à télécharger : au
+Les effets **HS Effects** sont les effets de studio de HenrySkillz D.S.B
+(Drums. Sample. Bass.), par Henry Skillz, sous licence MIT. Tu n'as rien à télécharger : au
 démarrage, Perfect'OS copie le fichier `HS Effects.clap` dans
 `PerfectOS/Plugins` sur la carte, s'il n'y est pas encore (ou s'il y est dans
 une autre version).
@@ -364,17 +405,10 @@ Créateurs d'écrans : [Companion screens](../../PLUGIN_COMPANIONS.md).
 ## Neural Amp Modeler
 
 Le simulateur d'ampli de Perfect'OS est l'effet **Amp sim**, dans la famille
-Dirt. Pour des captures d'amplis et de pédales, tu peux ajouter à part le
-plug-in Neural Amp Modeler. Il joue des captures d'amplis et de pédales
-(fichiers `.nam`) avec une réponse impulsionnelle de baffle (IR de « cab »).
-Sa version MPC Sample est gratuite :
-[Neural Amp Modeler](https://github.com/keremimo/mpc-vst-neural-amp-modeler/releases/latest).
-
-1. Sur la page de la version, télécharge
-   `NeuralAmpModeler-<version>-mpc-sample.zip`.
-2. Copie-le dans `PerfectOS/Plugins`.
-3. Ouvre le sélecteur de plug-ins : Perfect'OS le décompresse dans le dossier
-   `Neural Amp Modeler`.
+Dirt. Pour des captures d'amplis et de pédales, le plug-in
+[Neural Amp Modeler](https://github.com/keremimo/mpc-vst-neural-amp-modeler)
+est fourni avec Perfect'OS. Il joue des fichiers `.nam` avec une réponse
+impulsionnelle de baffle (IR de « cab »). Il est livré sans captures.
 
 Mets les fichiers qu'il joue dans `PerfectOS/Plugin Data/Neural Amp Modeler` :
 

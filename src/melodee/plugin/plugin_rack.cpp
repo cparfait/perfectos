@@ -1275,10 +1275,9 @@ std::string PluginRack::use_plugin_home() {
 }
 
 namespace {
-// Perfect'OS ships plug-ins in its release (autorun/perfectos/plugins: HenrySkillz D.S.B's HS Effects.clap, MIT):
-// each one not yet in the card's Plugins folder (or there at another size, an older copy) is copied there, once a
-// card, on the rack's worker. The release folder: sd-folder beside the running app (install/sd-worker.sh), else
-// autorun/perfectos on the card.
+// Perfect'OS ships plug-ins in its release (autorun/perfectos/plugins, THIRD_PARTY.md): put in the card's Plugins folder
+// (plugin_files.h install_shipped) once a card, on the rack's worker. The release folder: sd-folder beside the running
+// app (install/sd-worker.sh), else autorun/perfectos on the card.
 void install_shipped_plugins(const std::string& top, const std::string& folder) {
     static std::string done;
     if (top.empty() || folder.empty() || done == top) return;
@@ -1292,17 +1291,7 @@ void install_shipped_plugins(const std::string& top, const std::string& folder) 
         if (std::getline(in, sd) && !sd.empty() && sd[0] == '/') from = fs::path(sd) / "plugins";
     }
     if (from.empty() || !fs::is_directory(from, e)) from = fs::path(top) / "autorun/perfectos/plugins";
-    if (!fs::is_directory(from, e)) return;
-    fs::create_directories(folder, e);
-    for (const auto& item : fs::directory_iterator(from, e)) {
-        if (!item.is_regular_file(e)) continue;
-        std::string name = item.path().filename().string(); // shipped with "_" for spaces (sd-update.sh)
-        std::replace(name.begin(), name.end(), '_', ' ');
-        const fs::path to = fs::path(folder) / name;
-        std::error_code missing;
-        if (fs::exists(to, missing) && fs::file_size(to, missing) == item.file_size(e)) continue;
-        fs::copy_file(item.path(), to, fs::copy_options::overwrite_existing, e);
-    }
+    install_shipped(from.string(), folder);
 }
 } // namespace
 

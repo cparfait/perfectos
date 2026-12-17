@@ -110,6 +110,26 @@ https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit, unde
 `src/clap` and `src/fx` by `tools/build_hs_effects.sh`. Perfect'OS copies it into the card's
 `PerfectOS/Plugins` at start. Not made or endorsed by Henry Skillz.
 
+## Plug-ins and instruments shipped as their makers release them
+
+`tools/fetch_extras.py` fetches these at pinned versions and checksums and puts each in one folder, with its licence,
+notices and source where its release has them. `autorun/perfectos/plugins/*.zip` are unzipped into the card's
+`PerfectOS/Plugins` once, `autorun/perfectos/sounds/` is copied into `PerfectOS/Samples` once. They are separate works
+beside Perfect'OS, not linked into it, and each stays under its own licence. None of their makers makes or endorses
+Perfect'OS.
+
+| What | By | Licence | From |
+| --- | --- | --- | --- |
+| SLIP 1.3.0, Orbit 1.1.0 | Nick Chen (Outside Audio) | GPL-3.0-only, source in the zip; SLIP's fader tracker by Keebz, MIT | https://outside-audio.com |
+| Rhythm Slicer 2.0.0 | mattaereal | CC0-1.0 | https://github.com/mattaereal/awesome-mpc-sample |
+| Loopsy 0.1.1 | GreasyCratez | MIT | https://github.com/GreasyCratez/Loopsy |
+| Melodee Poly, PD, Chip 1.0.0 | Kerem Kilic (Ellic Studio) | AGPL-3.0, source at the link | https://github.com/keremimo/mpc-vst-melodee-poly, -pd, -chip |
+| Neural Amp Modeler 0.8.0 | Steven Atkinson; MPC Sample build by Kerem Kilic | MIT | https://github.com/keremimo/mpc-vst-neural-amp-modeler |
+| MoonBass 0.2.2, TB-MPC-3-P-0 (Slink) 0.9.28 | hdslave | hdslave Plug-in License 1.0: free, the whole unchanged release only, never sold | https://github.com/hdslave |
+| GeneralUser GS 2.0.3 | S. Christian Collins | GeneralUser GS License 2.0 | https://github.com/mrbumpy409/GeneralUser-GS |
+
+hdslave's licence forbids including these plug-ins in anything sold: a paid copy of Perfect'OS must leave them out.
+
 ## Stem separator
 
 Stems (`src/melodee/shell/stems.h`) runs a program of its own,

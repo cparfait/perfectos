@@ -5,7 +5,7 @@
 # autorun/perfectos/plugins. Its own check (check-clap) runs on it. Needs build/deps/clap (./build.sh fetches it).
 set -eu
 cd "$(dirname "$0")/.."
-[ -d build/ext/hs-kit ] || git -c core.autocrlf=false clone --depth 1 https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit build/ext/hs-kit
+[ -d build/ext/hs-kit ] || git -c core.autocrlf=false clone --depth 1 --branch v0.9.0 https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit build/ext/hs-kit
 mkdir -p build/ext/hs-out
 docker run --rm --platform linux/arm64 -v "$PWD/build/ext/hs-kit:/w" -v "$PWD/build/deps/clap:/clap:ro" -v "$PWD/build/ext/hs-out:/out" -w /w/src melodee-builder sh -ec '
   F="clap/hs_clap.c"; for f in hs_ladspa.c hs_eq2.c hs_pump.c hs_heat.c hs_crush.c hs_bass_focus.c hs_tube_strip.c hs_bus.c hs_xsat.c hs_channel.c hs_saturator.c hs_air_exciter.c hs_env.c; do F="$F fx/$f"; done

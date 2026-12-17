@@ -601,26 +601,39 @@ void SampleLibrary::service(Hardware& hardware) {
                 const auto exe = fs::read_symlink("/proc/self/exe", e);
                 fs::path shipped = e ? fs::path() : fs::path(release_sd_folder(exe.parent_path()));
                 if (shipped.empty()) shipped = fs::path(top) / "autorun/perfectos";
-                // The demo song (tools/make_release.py: "Le Cercle", its stems, kit and Beat-Train song), laid out as
-                // on a card: copied to the card's top once, so what is deleted from it stays deleted.
-                const fs::path demo = shipped / "demo", copied = fs::path(root).parent_path() / ".demo-copied";
-                if (!top.empty() && fs::is_directory(demo, e) && !fs::exists(copied, e)) {
-                    for (auto it = fs::recursive_directory_iterator(demo, e); !e && it != fs::recursive_directory_iterator(); it.increment(e)) {
+                // A folder of the release laid out as `to` is, copied there once: what is deleted from it stays deleted.
+                auto once = [&](const char* name, const fs::path& to_folder, const char* mark, const char* what) {
+                    const fs::path tree = shipped / name, copied = fs::path(root).parent_path() / mark;
+                    if (to_folder.empty() || !fs::is_directory(tree, e) || fs::exists(copied, e)) return;
+                    bool whole = true;
+                    for (auto it = fs::recursive_directory_iterator(tree, e); !e && it != fs::recursive_directory_iterator(); it.increment(e)) {
                         if (!it->is_regular_file(e)) continue;
-                        fs::path to = top; // shipped with "_" for spaces (sd-update.sh)
-                        for (const auto& part : it->path().lexically_relative(demo)) {
-                            std::string name = part.string();
-                            std::replace(name.begin(), name.end(), '_', ' ');
-                            to /= name;
+                        fs::path to = to_folder; // shipped with "_" for spaces (sd-update.sh)
+                        for (const auto& part : it->path().lexically_relative(tree)) {
+                            std::string spaced = part.string();
+                            std::replace(spaced.begin(), spaced.end(), '_', ' ');
+                            to /= spaced;
                         }
                         std::error_code there;
                         fs::create_directories(to.parent_path(), there);
-                        if (!fs::exists(to, there)) fs::copy_file(it->path(), to, there);
+                        if (fs::exists(to, there)) continue;
+                        // Under another name until it is whole: a stop mid-way (30 MB of SoundFont) leaves no cut file.
+                        const fs::path part_file = to.parent_path() / ("." + to.filename().string() + ".part");
+                        std::error_code failed;
+                        fs::copy_file(it->path(), part_file, fs::copy_options::overwrite_existing, failed);
+                        if (!failed) fs::rename(part_file, to, failed);
+                        if (failed) { whole = false; fs::remove(part_file, there); }
                     }
+                    if (e) whole = false;
                     e.clear();
+                    if (!whole) return; // the rest at the next start
                     fs::create_directories(copied.parent_path(), e);
-                    std::ofstream(copied) << "Le Cercle\n";
-                }
+                    std::ofstream(copied) << what << "\n";
+                };
+                // The demo song (tools/make_release.py: "Le Cercle", its stems, kit and Beat-Train song) to the card's
+                // top, and the instruments (GeneralUser GS) to its Samples folder.
+                once("demo", top, ".demo-copied", "Le Cercle");
+                once("sounds", root, ".sounds-copied", "GeneralUser GS");
                 const fs::path from = shipped / "lessons/loops";
                 if (!fs::is_directory(from, e)) return;
                 fs::create_directories(root, e);

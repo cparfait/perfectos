@@ -89,8 +89,9 @@ On top of Melodee 0.14.2, Perfect'OS adds:
 - **A richer web page**: five languages, the version in the header, the
   MPC's screen live, whole kit folders, kit zips and MPC expansions sent in
   one go (see [The web page](projects-and-files.md#the-web-page)).
-- **HS Effects**: HenrySkillz D.S.B's effects, installed on the card for
-  you (see [HS Effects](plug-ins.md#hs-effects)).
+- **Eleven plug-ins and 128 instruments**, installed on the card for you:
+  scratch, chords, synths, effects and the GeneralUser GS SoundFont (see
+  [The plug-ins Perfect'OS comes with](plug-ins.md#the-plug-ins-perfectos-comes-with)).
 - **Updates under a boot menu**: an update installs where Perfect'OS runs,
   at the card's top or under a boot menu (see
   [Updates and boot menus](projects-and-files.md#updates-and-boot-menus)).

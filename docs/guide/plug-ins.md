@@ -210,9 +210,47 @@ A plug-in effect that draws its own screen draws under the slots instead (see
 
 ![A plug-in effect's sheet](../images/screens/rackpluginsheet.png)
 
+## The plug-ins Perfect'OS comes with
+
+When it starts for the first time with a card, Perfect'OS puts these free
+plug-ins in `PerfectOS/Plugins`. There is nothing to download.
+
+| Plug-in | What it is for |
+| --- | --- |
+| **SLIP** (instrument) | Scratch a sample with the fader. |
+| **Orbit** (instrument) | One pad plays a whole chord: 100 styles, arpeggios, strums. No samples needed. |
+| **Melodee Poly** (instrument) | Analogue-style synth for basses and pads, with presets. |
+| **Melodee PD** (instrument) | Phase distortion synth: basses, electric piano, strings. |
+| **Melodee Chip** (instrument) | Game console sounds. |
+| **hdslave MoonBass** (instrument) | Bass synth. |
+| **hdslave TB-MPC-3-P-0** (instrument) | Acid bass line that writes itself, in the folder `hdslave TB-303`. |
+| **Rhythm Slicer** (effect) | Cuts a held sound or a loop into a rhythm: **Speed**, **Cutoff**, **Space**. |
+| **Loopsy** (effect) | Looper with up to eight layers, undo and tape ageing. |
+| **Neural Amp Modeler** (effect) | Guitar amp captures (see [Neural Amp Modeler](#neural-amp-modeler)). |
+| **HS Effects** (effects) | Saturator, channel strip, bus compressor and more (see [HS Effects](#hs-effects)). |
+
+- A plug-in folder you delete does not come back, and one you had already put
+  there is not replaced. An update of Perfect'OS brings newer versions.
+- Each plug-in's own licence and manual are in its folder. They are their
+  makers' work: Perfect'OS is not made or endorsed by them.
+
+To scratch with **SLIP**:
+
+1. Load **SLIP** on a plug-in track. It is empty at first.
+2. Play a pad, push the encoder, pick a WAV file and push again to load it on
+   that pad.
+3. Press **SHIFT** + pad 9, choose **Mod Wheel**, then press **B2** (**PIN**)
+   and **B3** (**FADER**).
+4. Hold the pad and move the fader.
+
+Perfect'OS also puts **GeneralUser GS** in `PerfectOS/Samples/Instruments`, a
+SoundFont by S. Christian Collins with the 128 General MIDI instruments and
+drum kits. Open it in the browser as a folder and load a preset on a keygroup
+track.
+
 ## HS Effects
 
-Perfect'OS comes with one plug-in: **HS Effects**, the studio effects of
+**HS Effects** are the studio effects of
 HenrySkillz D.S.B (Drums. Sample. Bass.), by Henry Skillz, under the MIT
 License. They include HS Saturator, HS Channel Strip, HS Bus Compressor,
 HS Pump, HS Heat, HS Para EQ, HS Crush, HS Bass Focus and HS Tube Strip.
@@ -281,13 +319,10 @@ Screen makers: [Companion screens](../PLUGIN_COMPANIONS.md).
 ## Neural Amp Modeler
 
 Perfect'OS's own amp sim is the **Amp sim** effect in the Dirt family. For amp
-and pedal captures, the Neural Amp Modeler plug-in can be added on its own.
-It plays amp and pedal captures (`.nam` files) with a cab
-IR. Its MPC Sample build is a free download:
-[Neural Amp Modeler](https://github.com/keremimo/mpc-vst-neural-amp-modeler/releases/latest).
-From the release, download `NeuralAmpModeler-<version>-mpc-sample.zip` and
-copy it into `PerfectOS/Plugins`. The next time the plug-in picker opens,
-Perfect'OS unzips it into the `Neural Amp Modeler` folder. Put the files it plays in
+and pedal captures, the
+[Neural Amp Modeler](https://github.com/keremimo/mpc-vst-neural-amp-modeler)
+plug-in comes with Perfect'OS. It plays `.nam` files with a cab IR, and comes
+without captures. Put the files it plays in
 `PerfectOS/Plugin Data/Neural Amp Modeler`:
 
 - `Models`: `.nam` captures, in folders if you like.

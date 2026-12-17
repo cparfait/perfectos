@@ -299,7 +299,7 @@ firmware MPC 1.3.0.12 ; avec le firmware 1.4, il ne démarre pas.
 | `PerfectOS/Progressions/` | Les progressions d'accords que tu crées |
 | `PerfectOS/Sounds/` | Les sons que tu enregistres |
 | `PerfectOS/Cache/` | Les samples d'instruments décodés, et les longs samples MP3, FLAC, Ogg et AIFF convertis en WAV. Tu peux le supprimer sans risque : Perfect'OS les refait. |
-| `PerfectOS/Plugins/` | Les plug-ins VST3, LV2, CLAP et VST2, dont `HS Effects.clap` que Perfect'OS y copie au démarrage (voir [Plug-ins](plug-ins.md#les-effets-hs-fournis-hs-effects)) |
+| `PerfectOS/Plugins/` | Les plug-ins VST3, LV2, CLAP et VST2, dont ceux que Perfect'OS fournit et y copie au démarrage (voir [Plug-ins](plug-ins.md#les-effets-hs-fournis-hs-effects)) |
 | `PerfectOS/Plugin Data/` | Les réglages et presets des plug-ins |
 | `PerfectOS/Crashes/` | Les rapports de plantage, un fichier par plantage (voir [Quitter et dépanner](exit-and-troubleshooting.md)) |
 | `PerfectOS/SysEx/` | Les fichiers `.syx` pour les pistes MIDI |

@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OBJ = ROOT / "build/obj"
@@ -27,12 +28,12 @@ FLAGS = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Werror", *["-I" + str(ROOT /
          "-isystem", str(ROOT / LV2_SDK / "lv2"), *DEFINES]  # the LV2 headers as JUCE ships them: their warnings are not ours
 
 
-def compile_and_run(test, temp, plugin, host_source, extra_objects, expected):
+def compile_and_run(test, temp, plugin, host_source, extra_objects, expected, arguments=None):
     cxx = os.environ.get("CXX", "g++")
     host = Path(temp) / "host"
     subprocess.run([cxx, *FLAGS, str(ROOT / host_source), *[str(OBJ / o) for o in extra_objects + OBJECTS],
                     "-ldl", "-pthread", "-lrt", "-o", str(host)], check=True)
-    result = subprocess.run([str(host), str(plugin)], capture_output=True, text=True, timeout=60,
+    result = subprocess.run([str(host), *map(str, arguments or [plugin])], capture_output=True, text=True, timeout=60,
                             env={**os.environ, "HOME": temp})
     test.assertEqual(result.returncode, 0, result.stderr)
     test.assertIn(expected, result.stdout)
@@ -104,6 +105,46 @@ class PluginHostTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn("written=6", result.stdout)
                 self.assertEqual(len(list(out.glob("*.png"))), 6)
+
+    def test_shipped_plugins(self):
+        """What the release ships goes into the Plugins folder once: not over the owner's copy, not back once deleted;
+        a newer one shipped goes over ours and keeps the files added in it."""
+        def ship(name, files):
+            with zipfile.ZipFile(shipped / name, "w") as made:
+                for path, text in files.items():
+                    made.writestr(path, text)
+
+        with tempfile.TemporaryDirectory() as temp:
+            shipped, plugins = Path(temp) / "shipped", Path(temp) / "Plugins"
+            shipped.mkdir()
+            (plugins / "Mine").mkdir(parents=True)
+            (plugins / "Mine/a.txt").write_text("owner's")
+            (shipped / "HS_Effects.clap").write_text("clap")
+            ship("One.zip", {"M - VST - One/one.so": "1", "M - VST - One/Skins/x.png": "x"})
+            ship("Two_Words.zip", {"Two/two.so": "2"})
+            ship("Mine.zip", {"Mine/a.txt": "shipped"})
+            ship("Loose.zip", {"a.so": "no folder", "b/c.so": "x"})
+
+            def run():
+                compile_and_run(self, temp, "", "tests/shipped_plugins.cpp", [], "shipped ok", [shipped, plugins])
+
+            run()
+            self.assertEqual((plugins / "HS Effects.clap").read_text(), "clap")
+            self.assertEqual((plugins / "M - VST - One/Skins/x.png").read_text(), "x")
+            self.assertEqual((plugins / "Two/two.so").read_text(), "2")
+            self.assertEqual((plugins / "Mine/a.txt").read_text(), "owner's")
+            self.assertEqual(sorted(p.name for p in plugins.iterdir()),
+                             [".shipped", "HS Effects.clap", "M - VST - One", "Mine", "Two"])
+            shutil.rmtree(plugins / "Two")
+            (plugins / "M - VST - One/mine.wav").write_text("added")
+            ship("One.zip", {"M - VST - One/one.so": "a newer one", "M - VST - One/Skins/x.png": "x"})
+            run()
+            self.assertFalse((plugins / "Two").exists())
+            self.assertEqual((plugins / "M - VST - One/one.so").read_text(), "a newer one")
+            self.assertEqual((plugins / "M - VST - One/mine.wav").read_text(), "added")
+            ship("Two_Words.zip", {"Two/two.so": "a newer 2"})
+            run()
+            self.assertFalse((plugins / "Two").exists())
 
     def test_lv2_host_against_fixture(self):
         with tempfile.TemporaryDirectory() as temp:

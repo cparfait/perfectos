@@ -65,6 +65,12 @@ std::vector<PluginFile> list_plugins(const std::string& folder, bool zips = true
 // listing, and on the web page's thread after an upload (web/web_app.h): one call at a time. Returns the
 // names of the folders it put in place.
 std::vector<std::string> unzip_plugins(const std::string& folder);
+
+// Perfect'OS ships plug-ins in its release (autorun/perfectos/plugins, tools/make_release.py): `from` into the card's
+// Plugins folder. A .clap is copied when missing or at another size. A .zip (one top folder) is unzipped once: not over
+// a folder the owner put there, not again once they deleted it, and a newer one shipped goes over ours, keeping the
+// files added in it. What was done is noted in <folder>/.shipped.
+void install_shipped(const std::string& from, const std::string& folder);
 // One path as list_plugins() would describe it (a project names its plug-ins by path).
 PluginFile describe_plugin(const std::string& path);
 
