@@ -136,12 +136,22 @@ def piper_voice(arguments, language):
     return say
 
 
-def kokoro_voice(arguments, language):
+def save(wav, sound, rate):
+    """Writes the sound as loud as Piper's (a peak near full scale); 44.1 kHz is halved, half the room on the card."""
     import numpy
     import soundfile
+    if rate == 44100:
+        sound, rate = numpy.fft.irfft(numpy.fft.rfft(sound[:len(sound) // 2 * 2])[:len(sound) // 4 + 1], len(sound) // 2) / 2, 22050
+    soundfile.write(wav, sound * (0.95 / max(abs(sound).max(), 1e-6)), rate, subtype="PCM_16")
+
+
+def kokoro_voice(arguments, language):
+    import numpy
     from kokoro import KPipeline
-    english = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M", model=False)  # the English words inside Chinese
-    pipeline = KPipeline(lang_code={"zh": "z", "ja": "j"}[language], repo_id="hexgrad/Kokoro-82M",
+    # v1.1-zh says the English words inside Chinese (Seq Record, Stems) right; the first model garbles them
+    model = "hexgrad/Kokoro-82M-v1.1-zh" if language == "zh" else "hexgrad/Kokoro-82M"
+    english = KPipeline(lang_code="a", repo_id=model, model=False)  # the English words inside Chinese
+    pipeline = KPipeline(lang_code={"zh": "z", "ja": "j"}[language], repo_id=model,
                          **({"en_callable": lambda word: next(english(word)).phonemes} if language == "zh" else {}))
 
     def say(text, wav):
@@ -150,19 +160,18 @@ def kokoro_voice(arguments, language):
             if sentence.strip():
                 parts += [piece.audio.numpy() for piece in pipeline(sentence, voice=arguments.voice, speed=arguments.speed)]
                 parts.append(numpy.zeros(4800, numpy.float32))  # 0.2 s at 24 kHz
-        soundfile.write(wav, numpy.concatenate(parts[:-1]), 24000, subtype="PCM_16")
+        save(wav, numpy.concatenate(parts[:-1]), 24000)
     return say
 
 
 def supertonic_voice(arguments, language):
-    import soundfile
     from supertonic import TTS
     engine = TTS(auto_download=True)
     style = engine.get_voice_style(voice_name=arguments.voice)
 
     def say(text, wav):
         sound, _ = engine.synthesize(text, voice_style=style, lang=language, total_steps=12, speed=arguments.speed)
-        soundfile.write(wav, sound.squeeze(), engine.sample_rate, subtype="PCM_16")
+        save(wav, sound.squeeze(), engine.sample_rate)
     return say
 
 
