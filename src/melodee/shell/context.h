@@ -724,6 +724,7 @@ public:
     // Parity phase 10 (shell/project_jobs.cpp): New project asks first (B3 / B1); Load Kit.
     void ask_new_project();                   // the question, with what happens to unsaved changes
     void start_new_project(bool kit = false); // its B3: saved first if it has a file, then a new one with no tracks and the track types on track 1 (B2 KIT: the factory kit on track 1, Stage)
+    bool quest_wanted = false;                // MPC Quest asked for on LEARN (shell/lesson_jobs.h quest_start()): MelodeeApp takes it
     std::string lesson_return;                // a lesson runs (shell/lesson_jobs.h): the file of the project open before it, "" none
     // Perfect'OS's courses (shell/lesson_jobs.cpp): stems landed so far (a State step waits for one more), the step
     // the voice and the marks were last taken for (its lesson_at), the stems count then, the voice file asked for

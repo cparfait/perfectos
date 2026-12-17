@@ -15,6 +15,7 @@ the AGPL-3.0. Everything Melodee does, Perfect'OS does too.
   [Lesson language](guide/basics.md#lesson-language),
   [Language](guide/settings.md#language)
 - Voiced lessons on **LEARN**: [Lessons](guide/basics.md#lessons)
+- Eight practice games on **LEARN**: [MPC Quest](guide/basics.md#mpc-quest)
 - Restart on another OS: [Other OS](guide/basics.md#other-os)
 - **SHIFT** + **Pad 16** opens Project on every page:
   [The Project page](guide/projects-and-files.md#the-project-page)

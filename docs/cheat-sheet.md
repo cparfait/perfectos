@@ -49,7 +49,8 @@ machine. For every detail, read the [user guide](GUIDE.md).
 
 Nine voiced lessons: hold the encoder (Menu), **B3** (**GO**), pad 16
 (**LEARN**). Turn the encoder left to hear a step again. **B2** on LEARN:
-the language. Next read [The basics](guide/basics.md) and the
+the language. The last card, **MPC Quest**: eight practice games; **SHIFT** +
+**STOP** leaves them. Next read [The basics](guide/basics.md) and the
 [quickstart](QUICKSTART.md). In French, the beginners' course:
 [Premiers pas](fr/premiers-pas/README.md).
 

@@ -54,6 +54,8 @@ on an empty track's types (where **SHIFT** + **Pad 8**, Settings, also works).
 | The Menu's **GO** | Pad 16 | **LEARN**, the voiced lessons (see [Lessons](basics.md#lessons)) |
 | LEARN | **B2** | The lessons' next language |
 | In a lesson | Encoder turned left | Hear the step again |
+| LEARN | Last card, encoder push or **B3** | [MPC Quest](basics.md#mpc-quest), eight practice games |
+| MPC Quest | **SHIFT** + **STOP**, or **POWER** | Back to LEARN |
 | Exit screen | Encoder to **OTHER OS**, push | Restart on the card's boot menu |
 | AUTO SAMPLE | **SHIFT** + **B3**, or **SHIFT** + encoder push | **TO PADS**: each note on its own pad of a new kit (see [Auto sample onto pads](instrument-and-midi-tracks.md#auto-sample-onto-pads)) |
 | Settings | Encoder push on a two-value row or **Language** | The next value |

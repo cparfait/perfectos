@@ -49,7 +49,8 @@ sur la machine. Pour tout le détail : le [guide](GUIDE.md).
 
 Neuf leçons guidées à voix haute : maintiens l'encodeur (Menu), **B3**
 (**GO**), pad 16 (**LEARN**). Encodeur vers la gauche : réécouter l'étape.
-**B2** dans LEARN : la langue. Le cours écrit, module par module :
+**B2** dans LEARN : la langue. Dernière carte, **MPC Quest** : huit jeux
+d'entraînement ; **SHIFT** + **STOP** pour les quitter. Le cours écrit, module par module :
 [Premiers pas](premiers-pas/README.md).
 
 ## La page web

@@ -21,4 +21,8 @@ void lesson_tick(Context& c, uint32_t now);
 // The encoder turned left in a lesson (lesson_replays()): the step's voice from its start, once a moment.
 void lesson_replay(Context& c, uint32_t now);
 
+// MPC Quest, LEARN's last card: the transport stops and the app opens it over the project (melodee/quest/quest.h), which
+// is neither saved nor changed. Says why not while a take runs.
+void quest_start(Context& c);
+
 } // namespace melodee

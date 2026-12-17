@@ -33,10 +33,13 @@
 //   --melodee-monkey [SEED COUNT MOVES]  random presses, holds and releases of every control
 //                                    (src/melodee/monkey.cpp); fails when a layer, a note, a
 //                                    held step or pattern outlives the hand that held it
+//   --quest-check DIR                the whole app with MPC Quest opened from LEARN, played and left
+//                                    (src/melodee/quest/quest_check.cpp); its screens in DIR
 // Returns the exit code, or nothing when argv names neither.
 namespace melodee {
 std::optional<int> run_tool(int argc, char** argv);
 int monkey(unsigned first, unsigned seeds, unsigned moves); // --melodee-monkey: seeds first.., the failures' moves printed
 int dsp_bench(int argc, char** argv); // --melodee-dsp-bench
+int quest_check(const char* folder); // --quest-check
 int print_spike(int argc, char** argv); // --melodee-print-spike
 }

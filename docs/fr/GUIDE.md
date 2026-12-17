@@ -27,6 +27,7 @@ Perfect'OS est un fork de Melodee par Kerem Kiliç (Ellic Studio).
    - [Les touches maintenues](guide/basics.md#les-touches-maintenues)
    - [Le Menu](guide/basics.md#le-menu)
    - [Les leçons](guide/basics.md#les-leçons)
+   - [MPC Quest](guide/basics.md#mpc-quest)
    - [La reprise des potards](guide/basics.md#la-reprise-des-potards)
    - [Annuler](guide/basics.md#annuler)
    - [Effacer et copier](guide/basics.md#effacer-et-copier)

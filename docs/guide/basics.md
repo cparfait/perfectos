@@ -215,6 +215,42 @@ To change it later:
 - Or open Settings > **SCREEN** > **Language** (see
   [Language](settings.md#language)).
 
+## MPC Quest
+
+The last card on **LEARN**, **MPC Quest**, opens eight practice games by
+mattaereal. They are short drills with a score, to play between two courses.
+The game is in English and has no voice.
+
+![MPC Quest: the games](../images/screens/quest.png)
+
+| Pad | Game | What it trains |
+| --- | --- | --- |
+| 1 | Beat Highway | Hit the pads in time as the notes fall. |
+| 2 | Ear Detective | Hear a beat and play it back. |
+| 3 | Beat Builder | Build a loop, one layer at a time. |
+| 4 | Posture Lab | Which hand and finger goes on which pad. |
+| 5 | Shortcut Dojo | What the MPC's buttons and shortcuts do in the stock MPC app. |
+| 6 | Knob & FX Lab | What filters, panning and a gate do to a sound. |
+| 7 | Chop Lab | Cut a sample into clean slices and play them. |
+| 8 | 16-Levels Scale Lab | Play a bass line or a melody in key. |
+
+- **Start**: turn the encoder to a game and push it, or press its pad twice.
+  The bottom of the screen names what **B1**, **B2** and **B3** do.
+- **Pads**: the kick is on pad 1, the snare on pad 2 and the closed hi-hat on
+  pad 3. **PAD BANK** changes to a mirrored layout, for two hands, and back.
+- **Leave**: **SHIFT** + **STOP**, **SHIFT** + encoder push, or **POWER**.
+  Shortcut Dojo asks for some of these shortcuts as answers: there, press
+  **B1** first, or use **POWER**. LEARN comes back.
+- **Your project** stops when the game opens, stays loaded behind it and is
+  as you left it when you come back, unsaved changes included. MPC Quest does
+  not open during a take: stop recording first.
+- **Cartridges**: the lessons come in three packs. **B2** (**NEXT CART**) on
+  the game's first screen changes pack; **SHIFT** + **Pad 16** opens the
+  game's settings.
+- **Files**: your scores are in `PerfectOS/Quest/progress.json`. The beats,
+  slices and phrases you export go to `PerfectOS/Samples/Quest`, where the
+  sample browser finds them.
+
 ## Knob takeover
 
 **K1**–**K3** are absolute knobs. When a knob is not at the value on its

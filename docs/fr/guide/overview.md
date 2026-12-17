@@ -64,6 +64,8 @@ Autour du projet :
   te demande la langue au premier démarrage (voir
   [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du MPC
   restent en anglais.
+- **MPC Quest** : huit jeux d'entraînement sur les pads, sur la dernière
+  carte de **LEARN** (voir [MPC Quest](basics.md#mpc-quest)).
 - **Project depuis partout** : **SHIFT** + **Pad 16** ouvre la page Project
   depuis n'importe quelle page, même le navigateur de samples (voir
   [Projets et fichiers](projects-and-files.md)).

@@ -148,3 +148,8 @@ def prepare(root):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     module.prepare(root)
+    # MPC Quest's core and cartridges (tools/quest.py), LEARN's last card.
+    spec = importlib.util.spec_from_file_location("quest", Path(root) / "tools/quest.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.prepare(root)

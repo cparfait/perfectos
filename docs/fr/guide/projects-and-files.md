@@ -302,6 +302,7 @@ firmware MPC 1.3.0.12 ; avec le firmware 1.4, il ne démarre pas.
 | `PerfectOS/Plugins/` | Les plug-ins VST3, LV2, CLAP et VST2, dont ceux que Perfect'OS fournit et y copie au démarrage (voir [Plug-ins](plug-ins.md#les-effets-hs-fournis-hs-effects)) |
 | `PerfectOS/Plugin Data/` | Les réglages et presets des plug-ins |
 | `PerfectOS/Crashes/` | Les rapports de plantage, un fichier par plantage (voir [Quitter et dépanner](exit-and-troubleshooting.md)) |
+| `PerfectOS/Quest/` | Tes scores dans [MPC Quest](basics.md#mpc-quest). Ses exports vont dans `PerfectOS/Samples/Quest/`. |
 | `PerfectOS/SysEx/` | Les fichiers `.syx` pour les pistes MIDI |
 | `PerfectOS/settings` | Les réglages de Perfect'OS |
 

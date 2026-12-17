@@ -196,6 +196,44 @@ Pendant un cours, Perfect'OS met Settings > **SEQ** > **Sequences** sur
 patterns changent à la mesure suivante. À la fin du cours, il remet ces deux
 réglages comme tu les avais (voir [Séquences](sequencing.md#séquences)).
 
+## MPC Quest
+
+La dernière carte de **LEARN**, **MPC Quest**, ouvre huit jeux d'entraînement
+créés par mattaereal. Ce sont des exercices courts, avec un score, à faire
+entre deux cours. Le jeu est en anglais et n'a pas de voix.
+
+![MPC Quest : les jeux](../../images/screens/quest.png)
+
+| Pad | Jeu | Ce qu'il fait travailler |
+| --- | --- | --- |
+| 1 | Beat Highway | Frapper les pads en rythme, quand les notes tombent. |
+| 2 | Ear Detective | Écouter un rythme et le rejouer à l'oreille. |
+| 3 | Beat Builder | Construire une boucle, une couche à la fois. |
+| 4 | Posture Lab | Quelle main et quel doigt sur quel pad. |
+| 5 | Shortcut Dojo | Le rôle des boutons et des raccourcis dans l'app MPC d'origine. |
+| 6 | Knob & FX Lab | L'effet des filtres, du panoramique et d'un gate sur un son. |
+| 7 | Chop Lab | Découper un sample en tranches propres et les jouer. |
+| 8 | 16-Levels Scale Lab | Jouer une basse ou une mélodie dans la gamme. |
+
+- **Commencer** : tourne l'encodeur jusqu'à un jeu et enfonce-le, ou frappe
+  deux fois son pad. Le bas de l'écran indique le rôle de **B1**, **B2** et **B3**.
+- **Les pads** : le kick est sur le pad 1, la snare sur le pad 2, le charley
+  fermé sur le pad 3. **PAD BANK** passe à une disposition en miroir, pour
+  jouer à deux mains, et en revient.
+- **Quitter** : **SHIFT** + **STOP**, **SHIFT** + appui sur l'encodeur, ou
+  **POWER**. Shortcut Dojo demande certains de ces raccourcis comme
+  réponses : là, appuie d'abord sur **B1**, ou utilise **POWER**. Tu reviens
+  sur LEARN.
+- **Ton projet** s'arrête quand le jeu s'ouvre et reste chargé derrière. Tu
+  le retrouves tel que tu l'as laissé, même s'il n'était pas enregistré. MPC
+  Quest ne s'ouvre pas pendant une prise : arrête d'abord l'enregistrement.
+- **Les cartouches** : les exercices sont répartis en trois packs. **B2**
+  (**NEXT CART**), sur le premier écran du jeu, passe au suivant ; **SHIFT** +
+  **Pad 16** ouvre les réglages du jeu.
+- **Les fichiers** : tes scores sont dans `PerfectOS/Quest/progress.json`.
+  Les rythmes, tranches et phrases que tu exportes vont dans
+  `PerfectOS/Samples/Quest`, où le navigateur de samples les trouve.
+
 ## La reprise des potards
 
 **K1**–**K3** sont des potards absolus : leur position physique correspond

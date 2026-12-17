@@ -203,6 +203,13 @@ def collect(binary, version, commit, stems=ROOT / "build/stems"):
     for path in sorted(sounds.rglob("*")) if sounds.is_dir() else []:
         if path.is_file():
             files[f"{PACKAGE}/sounds/{path.relative_to(sounds).as_posix().replace(' ', '_')}"] = path.read_bytes()
+    # MPC Quest's cartridges (tools/quest.py), read where they are (melodee/quest/quest.cpp), each with its LICENSE.txt.
+    quest = ROOT / "build/quest"
+    if quest.is_dir():
+        for path in sorted((quest / "cartridges").rglob("*")):
+            if path.is_file():
+                files[f"{PACKAGE}/quest/cartridges/{path.relative_to(quest / 'cartridges').as_posix()}"] = path.read_bytes()
+        files[f"{licenses}/mpc-quest/LICENSE"] = (quest / "LICENSE").read_bytes()
     # The courses' loops (tools/make_lesson_loops.py, CC0): copied into the card's PerfectOS/Samples at start.
     for loop in sorted((ROOT / "build/loops").glob("*.wav")):
         files[f"{PACKAGE}/lessons/loops/{loop.name.replace(' ', '_')}"] = loop.read_bytes() # copied back with spaces

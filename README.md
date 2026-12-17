@@ -65,6 +65,13 @@ Each step has three levels: the **gesture** for those who know, the **why**
 for those who don't, and, on some steps, a **going further** note on
 **SHIFT**.
 
+### MPC Quest: eight practice games on the machine
+
+The last card on **LEARN** opens [MPC Quest](https://github.com/mattaereal/mpc-quest)
+by mattaereal: timing, ear training, building a beat, chopping a sample and
+more, with a score. Your project waits behind it, as you left it.
+[How MPC Quest works](docs/guide/basics.md#mpc-quest)
+
 ### Beat-Train: practise your timing
 
 <img src="docs/images/readme/beat-train.png" alt="Beat-Train: coloured notes fall towards the pads' targets" width="100%">

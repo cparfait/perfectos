@@ -100,6 +100,29 @@ lessons). They are dedicated to the public domain (CC0 1.0). Perfect'OS copies t
 Beat-Train song. All rights reserved by the author; shared with Perfect'OS with permission and not covered by the
 AGPL (`licenses/demo/README.txt`). Perfect'OS copies it to the card's top once at start.
 
+## MPC Quest
+
+LEARN's last card runs the portable core of MPC Quest by mattaereal, https://github.com/mattaereal/mpc-quest at commit
+`eba98b3`, under the MIT License (Copyright (c) 2026 MPC Quest Contributors; `licenses/mpc-quest/LICENSE` in the
+release). `tools/quest.py` fetches it. Only its `src/core` is compiled in, with four on-screen labels reworded for
+Perfect'OS; its own screen, audio and MIDI drivers are left out, and `src/melodee/quest/` connects it to Perfect'OS.
+Not made or endorsed by mattaereal.
+
+`autorun/perfectos/quest/cartridges/` holds its three cartridges, each with a `LICENSE.txt`:
+
+| Sounds | Origin | Licence |
+| --- | --- | --- |
+| Electric piano chords in `01-day-one-beats` (`chord_1.wav` to `chord_4.wav`) | jRhodes3d by Jeff Learman, https://github.com/sfzinstruments/jlearman.jRhodes3d, cut and leveled by MPC Quest | CC BY 4.0 |
+| Loops, backings, bass, leads and chords of `01-day-one-beats` and `02-chop-and-melody` | Synthesized by MPC Quest | CC BY 4.0, CC0 1.0 |
+| All of `03-modern-grooves` | Synthesized by MPC Quest's `tools/gen_genre_packs.py`, which makes the same files bit for bit | CC BY 4.0 |
+| Drum hits of `01-day-one-beats` and `02-chop-and-melody` | Synthesized by the same generator | MIT (the generator) |
+
+MPC Quest took all twelve drum hits of `02-chop-and-melody` and six of `01-day-one-beats` (`hat_alt`, `perc`, `ride`,
+`rim`, `tom_hi`, `tom_lo`) from Dirt-Samples, which has no licence. Perfect'OS does not ship those: `tools/quest.py`
+replaces them with hits made by MPC Quest's generator.
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
+
 ## HenrySkillz D.S.B effects
 
 `autorun/perfectos/plugins/HS Effects.clap` is HenrySkillz D.S.B (Drums. Sample. Bass.)'s studio effects

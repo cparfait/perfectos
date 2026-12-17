@@ -270,6 +270,7 @@ again and Perfect'OS asks whether to eject anyway.
 | `PerfectOS/Plugin Data/` | Plug-in settings and presets |
 | `PerfectOS/Crashes/` | Crash reports, one file a crash (see [Troubleshooting](exit-and-troubleshooting.md#troubleshooting)) |
 | `PerfectOS/SysEx/` | `.syx` files for MIDI tracks |
+| `PerfectOS/Quest/` | Your scores in [MPC Quest](basics.md#mpc-quest). Its exports go to `PerfectOS/Samples/Quest/`. |
 | `PerfectOS/settings` | Perfect'OS's settings |
 
 Perfect'OS makes no other folders at the top of the card. `Samples/` and

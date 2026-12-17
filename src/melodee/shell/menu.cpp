@@ -164,7 +164,10 @@ bool menu_button(Context& c, SurfaceButton b) {
             ui.settings.language = uint8_t((ui.settings.language + 1) % language_count);
             if (c.store) c.store->save_settings(ui.settings.text());
         }
-        else if (b == B::TopRight || b == B::WheelPush) lesson_start(c, lesson_of_row(ui.menu_row));
+        else if (b == B::TopRight || b == B::WheelPush) {
+            if (ui.menu_row % learn_rows == learn_quest_row) quest_start(c);
+            else lesson_start(c, lesson_of_row(ui.menu_row));
+        }
         else if (b != B::TopMiddle && b != B::Play && b != B::Stop && b != B::Shift) { ui.menu = menu_closed; return false; }
         return b != B::Play && b != B::Stop && b != B::Shift;
     }
@@ -197,7 +200,7 @@ bool menu_button(Context& c, SurfaceButton b) {
 
 void menu_wheel(Context& c, int delta) {
     auto& ui = c.ui;
-    if (ui.menu == menu_learn_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % lesson_shown) + delta, 0, int(lesson_shown) - 1)); return; }
+    if (ui.menu == menu_learn_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % learn_rows) + delta, 0, int(learn_rows) - 1)); return; }
     if (ui.menu == menu_language_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % language_count) + delta, 0, int(language_count) - 1)); return; }
     if (ui.menu == menu_welcome_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % 3) + delta, 0, 2)); return; }
     if (ui.menu == menu_help_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % help_cards) + delta, 0, int(help_cards) - 1)); return; }

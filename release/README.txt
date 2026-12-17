@@ -13,9 +13,10 @@ card. If it fails to start, or crashes, the stock MPC app comes back. Back
 up the card before you install it.
 
 Perfect'OS is Melodee 0.14.2 with its own name, boot art, boot sound, page,
-lessons, Song to Kit and Beat-Train. What each version changed is in
-CHANGELOG-PERFECTOS.md, beside this file; what Melodee changed is Melodee's,
-in CHANGELOG.md.
+lessons, Song to Kit and Beat-Train, and with the practice games of MPC
+Quest by mattaereal. What each version changed is in
+CHANGELOG-PERFECTOS.md, beside this file; what Melodee changed is
+Melodee's, in CHANGELOG.md.
 
 
 Requirements

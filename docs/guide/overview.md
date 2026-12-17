@@ -72,6 +72,8 @@ On top of Melodee 0.14.2, Perfect'OS adds:
   [Language](settings.md#language)).
 - **Voiced lessons**: nine courses on **LEARN**, spoken in your language,
   with the pads the voice names lit (see [Lessons](basics.md#lessons)).
+- **MPC Quest**: eight practice games on **LEARN**'s last card, played on the
+  pads (see [MPC Quest](basics.md#mpc-quest)).
 - **Other OS**: restart the MPC on the card's boot menu, such as
   SampleBoot, to start another system (see [Other OS](basics.md#other-os)
   and [Exit](exit-and-troubleshooting.md#exit)).

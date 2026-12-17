@@ -64,6 +64,9 @@ static_assert(lesson_count <= 32, "Settings::lessons_done keeps a bit a lesson")
 // here, reached by their numbers, for their tests. The lesson a LEARN row starts:
 constexpr unsigned lesson_shown = course_count;
 static_assert(lesson_shown >= 1 && lesson_shown <= 12, "LEARN shows 1 to 12 cards");
+// After the courses, LEARN's last card: MPC Quest (melodee/quest/quest.h).
+constexpr unsigned learn_quest_row = lesson_shown, learn_rows = lesson_shown + 1;
+static_assert(learn_rows <= 12, "LEARN shows at most 12 cards");
 inline unsigned lesson_of_row(unsigned row) { return lesson_builtin + row % lesson_shown; }
 constexpr uint8_t lesson_knob_travel = 10;    // a knob's step is done once it has moved this far (of 127)
 constexpr uint32_t lesson_wait_ms = 15000;    // the kit not there by then: the lesson ends

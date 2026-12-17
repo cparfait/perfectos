@@ -1359,6 +1359,7 @@ const Preview previews[] {
     {"menuwelcomefr", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // Perfect'OS: after the language
     {"menuhelpfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Stage; s.ui.menu = menu_help_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // HELP on Stage
     {"menulearnfr", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }},
+    {"menulearnquest", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = learn_quest_row; }}, // MPC Quest's card
     {"stageemptylearn", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Learn); }}, // Perfect'OS: LEARN
     {"stageemptysynth", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Plugin); }},
     {"stageemptykeygroup", [](Shell&, Snapshot& s) { on_stage(s, 12, 0, 0); s.ui.new_pick = uint8_t(NewType::Keygroup); }}, // Push: Samples
@@ -4418,6 +4419,7 @@ std::optional<int> run_tool(int argc, char** argv) {
         auto arg = [&](int n, unsigned fallback) { return argc > n ? unsigned(std::strtoul(argv[n], nullptr, 10)) : fallback; };
         return monkey(arg(2, 1), arg(3, 12), arg(4, 3000));
     }
+    if (argc == 3 && !std::strcmp(argv[1], "--quest-check")) return quest_check(argv[2]);
     if (argc >= 3 && !std::strcmp(argv[1], "--melodee-preview")) {
         std::vector<std::string> names(argv + 3, argv + argc);
         return preview(argv[2], names);

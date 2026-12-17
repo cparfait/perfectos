@@ -101,8 +101,10 @@ void draw_menu(Paint& p, const Snapshot& s) {
             done += finished;
             m.items[k] = card_item(finished ? Icon::Check : Icon::Play, juce::String::fromUTF8(course_title(k, ui.settings.language)), finished ? juce::String("DONE") : juce::String(l.minutes) + " MIN");
         }
-        m.detail = juce::String(done) + " OF " + juce::String(lesson_shown) + " DONE"; m.detail_colour = colour::mid;
-        m.count = lesson_shown; m.current = ui.menu_row % lesson_shown;
+        m.items[learn_quest_row] = card_item(Icon::Pads, "MPC Quest", "8 GAMES"); // melodee/quest/quest.h
+        m.count = learn_rows; m.current = ui.menu_row % learn_rows;
+        m.detail = m.current == learn_quest_row ? juce::String("SHIFT + STOP: BACK") : juce::String(done) + " OF " + juce::String(lesson_shown) + " DONE";
+        m.detail_colour = colour::mid;
         card_sheet(p, m);
         return;
     }

@@ -178,6 +178,15 @@ void MelodeeApp::render(const AudioBlock& input, AudioBlock& output) {
     host.set_usb_submixes(shell.usb_submixes_on());
     host.render(output.data(), audio_frames, shell.volume(), input.data(), &stem_block.track[0][0], input_route.usb_block(audio_frames),
                 usb_full ? usb_block.data() : nullptr);
+    if (quest.open()) { // MPC Quest in place of the project, which is stopped: the jacks, and USB-C's mix and stems
+        const unsigned rate = session().audio.rate.load(std::memory_order_relaxed);
+        const float volume = shell.volume();
+        if (quest.render(output.data(), audio_frames, rate, usb_full ? 1.0f : volume) && usb_full) {
+            usb_block = output;
+            for (auto& sample : output) sample = int32_t(float(sample) * volume);
+        }
+        stem_block = {};
+    }
     // The USB DEVICE page (a device on the port while it is a USB host): the main mix, after MAIN VOLUME, to the device
     // at OUT LEVEL when OUT TO is it or Both; the jacks go quiet when it is the device alone and the device plays.
     input_route.set_host_gain(shell.usb_dev_in_gain());
@@ -219,7 +228,16 @@ void MelodeeApp::surface(const SurfaceEvent& event) {
         web.pad_hit(event.input.index == uint8_t(SurfaceButton::Stop) ? melodee::web::WebApp::stop_button : melodee::web::WebApp::play_button, 0,
             std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
     if (!event.syncing) touched.store(now_ms(), std::memory_order_relaxed); // any control: the screensaver goes, or waits
+    hand(event);
+}
+
+// A hand's event, or a remote one: MPC Quest's while it is open, else the shell's, which may ask for it (LEARN's last card).
+void MelodeeApp::hand(SurfaceEvent event) {
+    if (quest.surface(event)) return;
     shell.surface(event, now_ms());
+    if (!shell.context().quest_wanted) return;
+    shell.context().quest_wanted = false;
+    quest.start([] { return melodee::QuestMode::Places {melodee::quest_cartridges(), melodee::ProjectStore::own_root(Platform().storage())}; });
 }
 
 void MelodeeApp::midi(const MidiPortInfo& port, const MidiPacket& packet) {
@@ -282,20 +300,20 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
         if (remote.kind == 1) { // the wheel
             SurfaceEvent event;
             event.input.kind = SurfaceInput::Kind::Control; event.input.index = uint8_t(SurfaceControl::Wheel); event.input.delta = remote.delta;
-            shell.surface(event, now_ms());
+            hand(event);
             continue;
         }
         auto press = [&](uint8_t index, bool down) {
             SurfaceEvent event;
             event.input.kind = SurfaceInput::Kind::Button; event.input.index = index; event.input.pressed = down;
-            shell.surface(event, now_ms());
+            hand(event);
         };
         if (remote.kind == 3) { // a pot moved to a position; the top bit holds Shift around it
             bool shifted = remote.index & 0x80;
             if (shifted) press(uint8_t(SurfaceButton::Shift), true);
             SurfaceEvent event;
             event.input.kind = SurfaceInput::Kind::Control; event.input.index = remote.index & 0x7f; event.input.value = uint8_t(remote.delta);
-            shell.surface(event, now_ms());
+            hand(event);
             if (shifted) press(uint8_t(SurfaceButton::Shift), false);
             continue;
         }
@@ -306,7 +324,7 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
             event.pad = remote.index;
             event.timestamp_ns = remote_ns(); // timed as a hand's, to the frame
             event.midi = {uint8_t(down ? 0x99 : 0x89), surface_pad_notes[remote.index % 16], uint8_t(down ? 100 : 0)};
-            shell.surface(event, now_ms());
+            hand(event);
             continue;
         }
         if (remote.kind == 2) { // a pad, struck and let go; delta - 1 is a button held around it (Shift, Erase, ...)
@@ -314,7 +332,7 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
             auto hold = [&](bool down) {
                 SurfaceEvent event;
                 event.input.kind = SurfaceInput::Kind::Button; event.input.index = uint8_t(held); event.input.pressed = down;
-                shell.surface(event, now_ms());
+                hand(event);
             };
             bool holding = held >= 0;
             if (holding) hold(true);
@@ -323,7 +341,7 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
                 event.pad = remote.index;
                 event.midi = {uint8_t(down ? 0x99 : 0x89), surface_pad_notes[remote.index % 16], uint8_t(down ? 100 : 0)};
                 event.timestamp_ns = remote_ns();
-                shell.surface(event, now_ms());
+                hand(event);
             }
             if (holding) hold(false);
             continue;
@@ -333,7 +351,7 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
         auto send = [&](uint8_t index, bool down) {
             SurfaceEvent event;
             event.input.kind = SurfaceInput::Kind::Button; event.input.index = index; event.input.pressed = down;
-            shell.surface(event, now_ms());
+            hand(event);
         };
         bool shifted = button & 0x80;
         if (shifted) send(uint8_t(SurfaceButton::Shift), true);
@@ -355,6 +373,7 @@ void MelodeeApp::lights(SurfaceLights& lights, Clock::time_point) {
     }
     if (beat_train && !beat_train_shown) shell.context().notice(melodee::ui::Icon::Laptop, "Beat-Train \xc2\xb7 perfectos.local"); // played from the web page
     beat_train_shown = beat_train;
+    quest.lights(lights); // MPC Quest's over all of them, while it is open
 }
 
 std::string MelodeeApp::command(const std::string& action, const std::string& argument, Hardware&) {
@@ -581,6 +600,11 @@ void MelodeeApp::draw(juce::Graphics& g) {
     shell.set_screen_lead(session().screen.draw_us.load(std::memory_order_relaxed) +
                           session().screen.last_push_us.load(std::memory_order_relaxed)); // issue 128
     shell.snapshot(*frame, now);
+    if (quest.draw(g)) { // MPC Quest, over everything
+        saver_shows.store(false, std::memory_order_relaxed);
+        web_picture([&](juce::Graphics& shot) { quest.draw(shot); });
+        return;
+    }
     { // Settings' Screensaver (shell/screensaver.h): not while the sequencer plays, a take waits or records, or a render runs
         using Take = TakeRecorder::State;
         const Take take = Take(frame->take.state);
@@ -645,18 +669,24 @@ void MelodeeApp::draw(juce::Graphics& g) {
     page_spec(frame->ui.page).draw(p, *frame);
     draw_overlays(p, *frame);
     if (booting) boot.draw(g, now); // its fade out, over the app; nothing once it has ended
-    // Perfect'OS: the web page's screen (web/web_app.h /screen), drawn again into a picture of its own about six
-    // times a second, only while a page looks.
+    web_picture([&](juce::Graphics& shot) {
+        ui::Paint q(shot);
+        shot.fillAll(ui::colour::bg);
+        page_spec(frame->ui.page).draw(q, *frame);
+        draw_overlays(q, *frame);
+    });
+}
+
+// Perfect'OS: the web page's screen (web/web_app.h /screen), drawn again into a picture of its own about six times a
+// second, only while a page looks. Screen thread.
+void MelodeeApp::web_picture(const std::function<void(juce::Graphics&)>& paint) {
     const int64_t steady = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
     if (web.screen_wanted(steady) && steady - web_screen_at >= 160) {
         web_screen_at = steady;
         juce::Image picture(juce::Image::RGB, 320, 240, true);
         {
             juce::Graphics shot(picture);
-            ui::Paint q(shot);
-            shot.fillAll(ui::colour::bg);
-            page_spec(frame->ui.page).draw(q, *frame);
-            draw_overlays(q, *frame);
+            paint(shot);
         }
         juce::MemoryOutputStream png;
         if (juce::PNGImageFormat().writeImageToStream(picture, png))
@@ -774,7 +804,10 @@ void MelodeeApp::service(Hardware& hardware) {
     if (shell.rebooting() && !reboot_asked) { reboot_asked = true; request_reboot(); }
     // A short press of Power opens the Exit sheet.
     uint64_t presses = hardware.power.presses();
-    if (power_known && presses > power_presses && !hardware.power.pressed()) shell.power_pressed();
+    if (power_known && presses > power_presses && !hardware.power.pressed()) {
+        if (quest.open()) quest.leave(); // MPC Quest: out of it, from anywhere in it
+        else shell.power_pressed();
+    }
     if (!hardware.power.pressed()) { power_presses = presses; power_known = true; }
     // Settings' Screen row: the backlight, as a share of its range (0: as the MPC had it). While the screensaver
     // shows, its second step, if that is lower (shell/screensaver.h).

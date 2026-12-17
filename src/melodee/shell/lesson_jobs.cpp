@@ -113,6 +113,12 @@ void lesson_start(Context& c, unsigned lesson) {
     c.load_kit_file(factory_kit_path, factory_kit_name); // onto track 1; the first step waits for it
 }
 
+void quest_start(Context& c) {
+    if (c.ui.recording || c.ui.rec_armed) { c.notice(ui::Icon::Ban, "Not in take"); return; }
+    if (c.host.playing()) c.stop();
+    c.quest_wanted = true; // MelodeeApp opens it; LEARN stays open behind, there again after it
+}
+
 void lesson_leave(Context& c, bool done) {
     auto& ui = c.ui;
     if (!ui.lesson) return;

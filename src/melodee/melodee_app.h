@@ -7,6 +7,7 @@
 #include "melodee/shell/card_warm.h"
 #include "melodee/shell/sample_library.h"
 #include "melodee/plugin/plugin_rack.h"
+#include "melodee/quest/quest.h"
 #include "melodee/shell/print_engine.h"
 #include "melodee/shell/looper_jobs.h"
 #include "melodee/shell/shell.h"
@@ -22,14 +23,18 @@
 #include <array>
 #include <atomic>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <mutex>
 #include <vector>
+
+namespace melodee { int quest_check(const char* folder); } // --quest-check (quest/quest_check.cpp) looks inside
 
 // Melodee on sample-base (docs/MELODEE.md). This class only hands each
 // runtime hook to its owner: the engine host renders, the shell takes the
 // controls and lights, the pages draw a snapshot.
 class MelodeeApp : public App {
+    friend int melodee::quest_check(const char* folder);
 public:
     MelodeeApp();
     void render(const AudioBlock& input, AudioBlock& output) override; // audio thread
@@ -135,6 +140,9 @@ private:
     std::atomic<bool> power_off_failed {false}; // it could not be asked (or this is not the MPC): leave for the stock app
     melodee::CardNote card_note = melodee::CardNote::None; // service thread: why the last lend did not start
     uint64_t card_returns = 0;
+    void hand(SurfaceEvent event); // MIDI thread: the surface's and the remote's events, to MPC Quest or the shell
+    void web_picture(const std::function<void(juce::Graphics&)>& paint); // screen thread
+    melodee::QuestMode quest;      // Perfect'OS: MPC Quest, LEARN's last card (quest/quest.h)
     bool beat_train_shown = false; // Perfect'OS: the page's Beat-Train had the pads last pass (lights(), MIDI thread)
     bool card_was_connected = false; // Perfect'OS: lent and a computer on it, last pass (card_access())
     std::chrono::steady_clock::time_point card_ejected_since {}, card_gone_since {}; // Perfect'OS: how long, for card_access()

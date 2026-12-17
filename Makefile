@@ -61,6 +61,20 @@ build/obj/sample_host/%.o: sdk/sample-plugin-sdk/host/src/%.cpp
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -Wall -Wextra -Werror -c $< -o $@
 -include $(SDK_OBJECTS:.o=.d)
 
+# MPC Quest's core (tools/quest.py: mattaereal/mpc-quest, MIT, at a pinned commit), for src/melodee/quest.
+QUEST_SOURCES := $(wildcard build/quest/src/core/*.cpp)
+ifeq ($(QUEST_SOURCES),)
+$(error build/quest is missing: run python3 tools/dependencies.py)
+endif
+CPPFLAGS += -Ibuild/quest/src
+QUEST_OBJECTS := $(patsubst build/quest/src/core/%.cpp,build/obj/quest_core/%.o,$(QUEST_SOURCES))
+OBJECTS += $(QUEST_OBJECTS)
+$(TARGET): $(QUEST_OBJECTS)
+build/obj/quest_core/%.o: build/quest/src/core/%.cpp
+	@mkdir -p $(@D)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -w -c $< -o $@
+-include $(QUEST_OBJECTS:.o=.d)
+
 # The version shown on the Credits page and used to compare updates
 # (shell/update.cpp): ./release.sh passes its VERSION, build.sh passes git
 # describe, plain make uses "dev". The stamp file changes only when the
