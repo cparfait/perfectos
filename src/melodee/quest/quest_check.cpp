@@ -163,6 +163,20 @@ int quest_check(const char* folder) {
     app.quest.leave();
     check(wait([&] { return !app.quest.open(); }, 60000), "and leaves");
     check(bytes() == before, "the project is still the same");
+
+    // In each of the lessons' languages.
+    for (unsigned n = 1; n < language_count; ++n) {
+        context.ui.settings.language = uint8_t(n);
+        context.quest_wanted = true;
+        control(SurfaceControl::Wheel, 0, 0);
+        wait([&] { return app.quest.ready(); }, 60000);
+        pump(2500);
+        shot((std::string("6-hub-") + language_codes[n]).c_str());
+        press(B::TopRight);
+        shot((std::string("7-lessons-") + language_codes[n]).c_str());
+        app.quest.leave();
+        check(wait([&] { return !app.quest.open(); }, 10000), language_names[n]);
+    }
     std::printf(failures ? "quest: %d failed\n" : "quest ok\n", failures);
     return failures ? 1 : 0;
 }

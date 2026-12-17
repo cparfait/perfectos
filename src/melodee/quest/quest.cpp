@@ -3,9 +3,11 @@
 // What reads the cartridges and writes the exports follows MPC Quest's own src/platform/mpc_ac50/main.cpp
 // (MIT, Copyright (c) 2026 MPC Quest Contributors).
 #include "melodee/quest/quest.h"
+#include "melodee/shell/settings.h"
 #include "melodee/shell/stems_find.h"
 #include <core/engine.h>
 #include <core/exporter.h>
+#include <core/math_util.h>
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -57,8 +59,23 @@ bool write_file(const fs::path& path, const void* data, size_t size) {
 
 const char* text_of(const std::vector<uint8_t>& bytes) { return reinterpret_cast<const char*>(bytes.data()); }
 
+// A cartridge's JSON in the language, or in English when it has none. The game's letters are a byte each (Latin-1).
+std::vector<uint8_t> read_cartridge(const fs::path& folder, unsigned language) {
+    std::vector<uint8_t> json;
+    if (language) json = read_file(folder / (std::string("cartridge.") + language_codes[language % language_count] + ".json"));
+    if (json.empty()) json = read_file(folder / "cartridge.json");
+    size_t size = 0;
+    for (size_t n = 0; n < json.size(); ++n) {
+        const bool pair = (json[n] == 0xc2 || json[n] == 0xc3) && n + 1 < json.size();
+        json[size++] = pair ? uint8_t(json[n] << 6 | (json[n + 1] & 0x3f)) : json[n];
+        n += pair;
+    }
+    json.resize(size);
+    return json;
+}
+
 // The cartridges in `folder` (a folder each, with its cartridge.json), by name.
-void find_cartridges(mq::Engine& engine, const std::string& folder) {
+void find_cartridges(mq::Engine& engine, const std::string& folder, unsigned language) {
     engine.clear_cartridge_registry();
     std::error_code error;
     std::vector<fs::path> found;
@@ -67,7 +84,7 @@ void find_cartridges(mq::Engine& engine, const std::string& folder) {
             if (fs::is_regular_file(it->path() / "cartridge.json")) found.push_back(it->path());
     std::sort(found.begin(), found.end());
     for (const auto& path : found) {
-        const auto json = read_file(path / "cartridge.json");
+        const auto json = read_cartridge(path, language);
         mq::CartridgeInfo info {};
         if (json.empty() || !mq::parse_cartridge_header_json(text_of(json), json.size(), info)) continue;
         std::snprintf(info.slug, sizeof info.slug, "%s", path.filename().c_str());
@@ -235,12 +252,12 @@ void QuestMode::read_sounds(mq::Engine& engine, const std::string& folder) {
     engine.finalize_kit_audio(); // a sound missing: its synthesized stand-in
 }
 
-void QuestMode::switch_cartridge(mq::Engine& engine, const std::string& folder) {
+void QuestMode::switch_cartridge(mq::Engine& engine, const std::string& folder, unsigned language) {
     const int wanted = engine.requested_cartridge_idx();
     engine.clear_cartridge_request();
     const mq::CartridgeInfo* info = engine.cartridge_info(wanted);
     const std::string from = info ? folder + "/" + info->slug : std::string();
-    const auto json = info ? read_file(fs::path(from) / "cartridge.json") : std::vector<uint8_t>();
+    const auto json = info ? read_cartridge(from, language) : std::vector<uint8_t>();
     if (json.empty() || !engine.prepare_cartridge_json(text_of(json), json.size())) {
         engine.show_toast("SWITCH FAILED", "CANNOT READ CARTRIDGE", true, 3.0f);
         return;
@@ -312,13 +329,14 @@ void QuestMode::run(std::function<Places()> places) {
     {
         const auto made = std::make_unique<mq::Engine>(); // 10 MB, its sample pool: only while the mode is open
         mq::Engine& engine = *made;
+        const Places at = places ? places() : Places {};
+        mq::set_language(at.language); // read by this thread alone
         engine.init();
         publish(engine); // its logo, while the sounds are read
-        const Places at = places ? places() : Places {};
-        find_cartridges(engine, at.cartridges);
+        find_cartridges(engine, at.cartridges, at.language);
         if (const mq::CartridgeInfo* first = engine.cartridge_info(0)) {
             const std::string folder = at.cartridges + "/" + first->slug;
-            const auto json = read_file(fs::path(folder) / "cartridge.json");
+            const auto json = read_cartridge(folder, at.language);
             if (!json.empty() && engine.load_cartridge_json(text_of(json), json.size())) read_sounds(engine, folder);
         }
         if (!at.own.empty())
@@ -335,7 +353,7 @@ void QuestMode::run(std::function<Places()> places) {
             engine.tick(std::chrono::duration<float>(now - ticked).count());
             ticked = now;
             if (now - drawn >= std::chrono::milliseconds(33)) { drawn = now; publish(engine); }
-            if (engine.requested_cartridge_idx() >= 0) { switch_cartridge(engine, at.cartridges); ticked = Clock::now(); }
+            if (engine.requested_cartridge_idx() >= 0) { switch_cartridge(engine, at.cartridges, at.language); ticked = Clock::now(); }
             if (engine.export_requested()) { export_sounds(engine, at.own); ticked = Clock::now(); }
             save(engine, at.own, false);
             std::this_thread::sleep_for(std::chrono::milliseconds(2));

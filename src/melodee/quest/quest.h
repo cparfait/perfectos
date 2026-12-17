@@ -31,6 +31,7 @@ public:
     struct Places {
         std::string cartridges; // the release's quest/cartridges
         std::string own;        // the card's PerfectOS folder: Quest/progress.json, and exports into Samples/Quest
+        unsigned language = 0;  // the lessons': language_codes' order (shell/settings.h)
     };
     QuestMode();
     ~QuestMode();
@@ -59,7 +60,7 @@ private:
     void run(std::function<Places()> places);
     void take_inputs(mq::Engine& engine);
     void publish(mq::Engine& engine);
-    void switch_cartridge(mq::Engine& engine, const std::string& folder);
+    void switch_cartridge(mq::Engine& engine, const std::string& folder, unsigned language);
     void read_sounds(mq::Engine& engine, const std::string& folder);
     void export_sounds(mq::Engine& engine, const std::string& own);
     void save(mq::Engine& engine, const std::string& own, bool last);

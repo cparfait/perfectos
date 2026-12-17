@@ -16,7 +16,7 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
   mattaereal, full screen: timing, ear training, building a beat, chopping
   and more. The kick is on pad 1, the snare on pad 2, the hi-hat on pad 3.
   **SHIFT** + **STOP** or **POWER** comes back to LEARN, with the project as
-  you left it. Scores are in `PerfectOS/Quest`, exported beats in
+  you left it. It is in the lessons' five languages. Scores are in `PerfectOS/Quest`, exported beats in
   `PerfectOS/Samples/Quest`.
 
 ## 0.4.5 (2026-12-17)

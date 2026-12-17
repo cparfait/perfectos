@@ -105,7 +105,8 @@ AGPL (`licenses/demo/README.txt`). Perfect'OS copies it to the card's top once a
 LEARN's last card runs the portable core of MPC Quest by mattaereal, https://github.com/mattaereal/mpc-quest at commit
 `eba98b3`, under the MIT License (Copyright (c) 2026 MPC Quest Contributors; `licenses/mpc-quest/LICENSE` in the
 release). `tools/quest.py` fetches it. Only its `src/core` is compiled in, with four on-screen labels reworded for
-Perfect'OS; its own screen, audio and MIDI drivers are left out, and `src/melodee/quest/` connects it to Perfect'OS.
+Perfect'OS, accented letters added, and its texts and the cartridges' translated by Perfect'OS
+(`tools/quest_<code>.json`); its own screen, audio and MIDI drivers are left out, and `src/melodee/quest/` connects it to Perfect'OS.
 Not made or endorsed by mattaereal.
 
 `autorun/perfectos/quest/cartridges/` holds its three cartridges, each with a `LICENSE.txt`:

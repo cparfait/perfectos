@@ -219,7 +219,8 @@ To change it later:
 
 The last card on **LEARN**, **MPC Quest**, opens eight practice games by
 mattaereal. They are short drills with a score, to play between two courses.
-The game is in English and has no voice.
+The game is in the lessons' language (**B2** on LEARN). It has no voice, and
+the names of the games, the keys and the effects stay in English.
 
 ![MPC Quest: the games](../images/screens/quest.png)
 

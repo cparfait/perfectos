@@ -237,7 +237,8 @@ void MelodeeApp::hand(SurfaceEvent event) {
     shell.surface(event, now_ms());
     if (!shell.context().quest_wanted) return;
     shell.context().quest_wanted = false;
-    quest.start([] { return melodee::QuestMode::Places {melodee::quest_cartridges(), melodee::ProjectStore::own_root(Platform().storage())}; });
+    const unsigned language = shell.context().ui.settings.language % melodee::language_count;
+    quest.start([language] { return melodee::QuestMode::Places {melodee::quest_cartridges(), melodee::ProjectStore::own_root(Platform().storage()), language}; });
 }
 
 void MelodeeApp::midi(const MidiPortInfo& port, const MidiPacket& packet) {

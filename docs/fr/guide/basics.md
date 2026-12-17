@@ -200,9 +200,11 @@ réglages comme tu les avais (voir [Séquences](sequencing.md#séquences)).
 
 La dernière carte de **LEARN**, **MPC Quest**, ouvre huit jeux d'entraînement
 créés par mattaereal. Ce sont des exercices courts, avec un score, à faire
-entre deux cours. Le jeu est en anglais et n'a pas de voix.
+entre deux cours. Le jeu suit la langue des leçons (**B2** dans LEARN). Il n'a
+pas de voix, et les noms des jeux, des touches et des effets restent en
+anglais.
 
-![MPC Quest : les jeux](../../images/screens/quest.png)
+![MPC Quest : les jeux](../../images/screens/quest-fr.png)
 
 | Pad | Jeu | Ce qu'il fait travailler |
 | --- | --- | --- |
