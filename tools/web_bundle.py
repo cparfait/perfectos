@@ -276,7 +276,8 @@ def to_english(page):
 
 # Perfect'OS: Song to Kit's tab (songkit.html), in each language.
 SONGKIT_TAB = {"fr": "Morceau → Kit", "en": "Song → Kit", "de": "Song → Kit", "it": "Brano → Kit", "es": "Canción → Kit",
-               "pl": "Song → Kit", "zh": "Song → Kit", "ja": "Song → Kit", "ko": "Song → Kit"}
+               "pl": "Song → Kit", "zh": "Song → Kit", "ja": "Song → Kit", "ko": "Song → Kit",
+               "nl": "Nummer → Kit", "ru": "Трек → Кит", "uk": "Трек → Кіт", "pt": "Música → Kit"}
 
 
 def shell(title, active, main, description=""):
@@ -587,6 +588,7 @@ def main():
         qs_en, parts_en = build_docs(english, images)
         steps = "".join("<li>%s</li>" % re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", t)) for lvl, t, a in qs_en.headings if lvl == 2 and re.match(r"\d+\.", t))
         names = "".join("<li>%s</li>" % html.escape(t) for _, t, _ in parts_en)
+        steps_en, names_en = steps, names
         english["/"] = shell("Perfect'OS", "device", to_english((STATIC / "device.html").read_text(encoding="utf-8"))
                              .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                              .replace("{{chapter_count}}", str(len(parts_en))))
@@ -600,9 +602,10 @@ def main():
                 page = page.replace('"/docs/', '"/en/docs/')
             files["/en" + (path if path != "/" else "")] = page
         # The other languages: the device and files pages in their words, the manual theirs (docs/<language>), else the English one.
-        for language in ("de", "it", "es", "pl", "zh", "ja", "ko"):
+        for language in ("de", "it", "es", "pl", "zh", "ja", "ko", "nl", "ru", "uk", "pt"):
             LANG = language
             own = {}
+            steps, names = steps_en, names_en
             if translated(language):
                 MANUAL, L = DOCS / language, MANUAL_WORDS[language]
                 qs_own, parts_own = build_docs(own, images)

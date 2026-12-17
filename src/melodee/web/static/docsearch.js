@@ -17,6 +17,10 @@
     zh: ["没有找到。换一个词试试（例如：速度、MIDI）。", "1 个结果", n => n + " 个结果", "加载中…"],
     ja: ["見つかりません。別の言葉で試してください（例：テンポ、MIDI）。", "1 件", n => n + " 件", "読み込み中…"],
     ko: ["결과가 없어요. 다른 단어로 찾아보세요(예: 템포, MIDI).", "결과 1개", n => "결과 " + n + "개", "불러오는 중…"],
+    nl: ["Niets gevonden. Probeer een ander woord (bijvoorbeeld: tempo, MIDI).", "1 resultaat", n => n + " resultaten", "Laden…"],
+    ru: ["Ничего не найдено. Попробуйте другое слово (например: tempo, MIDI).", "1 результат", n => "Результатов: " + n, "Загрузка…"],
+    uk: ["Нічого не знайдено. Спробуйте інше слово (наприклад: tempo, MIDI).", "1 результат", n => "Результатів: " + n, "Завантаження…"],
+    pt: ["Nada encontrado. Experimenta outra palavra (por exemplo: tempo, MIDI).", "1 resultado", n => n + " resultados", "A carregar…"],
   }[document.documentElement.lang];
   const WORDS = OWN ? { none: OWN[0], one: OWN[1], many: OWN[2], wait: OWN[3] } : french
     ? { none: "Rien trouvé. Essaie un autre mot (par exemple : effacer, enregistrer, tempo).", one: "1 résultat", many: n => n + " résultats", wait: "Chargement…" }

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""The web page's own words in German, Italian, Spanish, Polish, Simplified Chinese, Japanese and Korean
+"""The web page's own words in German, Italian, Spanish, Polish, Simplified Chinese, Japanese, Korean, Dutch, Russian, Ukrainian and Portuguese
 (tools/web_bundle.py): the device and files pages are written in French; their English pages come from
 web_bundle.ENGLISH_WORDS, and these from the English ones. The manual stays French and English: these languages'
 Manual and Quickstart tabs lead to the English one. Messages the page's script shows are in static/app.js (TR)."""
@@ -13,6 +13,10 @@ TABS = {
     "zh": ("设备", "文件", "入门", "快速入门", "手册"),
     "ja": ("デバイス", "ファイル", "はじめに", "クイックスタート", "マニュアル"),
     "ko": ("기기", "파일", "첫걸음", "빠른 시작", "설명서"),
+    "nl": ("Apparaat", "Bestanden", "Eerste stappen", "Snelstart", "Handleiding"),
+    "ru": ("Устройство", "Файлы", "Первые шаги", "Быстрый старт", "Руководство"),
+    "uk": ("Пристрій", "Файли", "Перші кроки", "Швидкий старт", "Посібник"),
+    "pt": ("Dispositivo", "Ficheiros", "Primeiros passos", "Início rápido", "Manual"),
 }
 
 _EN = ["SD card", "MPC screen", ">live<", "The MPC's screen, live", ">Update<", "Release .zip", "Drop here or choose",
@@ -73,6 +77,34 @@ _WORDS = {
            "빠른 시작", "zip에서 첫 비트까지", ">설명서<", "개 챕터", "읽기 전용",
            "        폴더\n", "        업로드\n", "여기에 놓아 업로드", "        킷 폴더\n",
            "하위 폴더를 포함한 폴더 전체 (MPC 킷)"],
+    "nl": ["SD-kaart", "MPC-scherm", ">live<", "Het scherm van de MPC, live", ">Update<", "Release-.zip",
+           "Sleep hierheen of kies", ">Verzenden<", "Op de MPC installeren", ">Opslaan<", ">Controleren<", ">Kopiëren<",
+           ">Herstarten<", ">Installeren<", ">Geïnstalleerd<", "Eerste stappen", "Leer stap voor stap",
+           "<li>Het apparaat</li><li>Spelen en opnemen</li><li>Samplen, chops en stems</li><li>Mixen en een nummer maken</li>",
+           "Snelstart", "Van de zip naar je eerste beat", ">Handleiding<", "hoofdstukken", "Alleen-lezen",
+           "        Map\n", "        Uploaden\n", "Sleep hierheen om te uploaden", "        Kitmap\n",
+           "Een hele map, ook met submappen (een MPC-kit)"],
+    "ru": ["SD-карта", "Экран MPC", ">в реальном времени<", "Экран MPC в реальном времени", ">Обновление<", ".zip с версией",
+           "Перетащите сюда или выберите", ">Отправка<", "Установить на MPC", ">Сохранение<", ">Проверка<", ">Копирование<",
+           ">Перезапуск<", ">Установка<", ">Установлено<", "Первые шаги", "Учитесь шаг за шагом",
+           "<li>Устройство</li><li>Игра и запись</li><li>Сэмплы, чопы и стемы</li><li>Сведение и создание трека</li>",
+           "Быстрый старт", "От zip-файла до первого бита", ">Руководство<", "глав", "Только чтение",
+           "        Папка\n", "        Загрузить\n", "Перетащите сюда, чтобы загрузить", "        Папка кита\n",
+           "Вся папка вместе с вложенными (кит MPC)"],
+    "uk": ["SD-карта", "Екран MPC", ">наживо<", "Екран MPC наживо", ">Оновлення<", ".zip із версією",
+           "Перетягніть сюди або виберіть", ">Надсилання<", "Встановити на MPC", ">Збереження<", ">Перевірка<", ">Копіювання<",
+           ">Перезапуск<", ">Встановлення<", ">Встановлено<", "Перші кроки", "Навчайтеся крок за кроком",
+           "<li>Пристрій</li><li>Гра й запис</li><li>Семпли, чопи та стеми</li><li>Зведення і створення треку</li>",
+           "Швидкий старт", "Від zip-файлу до першого біта", ">Посібник<", "розділів", "Лише читання",
+           "        Папка\n", "        Завантажити\n", "Перетягніть сюди, щоб завантажити", "        Папка кіта\n",
+           "Уся папка разом із вкладеними (кіт MPC)"],
+    "pt": ["Cartão SD", "Ecrã da MPC", ">em direto<", "O ecrã da MPC, em direto", ">Atualização<", ".zip da versão",
+           "Larga aqui ou escolhe", ">Enviar<", "Instalar na MPC", ">Guardar<", ">Verificar<", ">Copiar<",
+           ">Reiniciar<", ">Instalar<", ">Instalados<", "Primeiros passos", "Aprende passo a passo",
+           "<li>A máquina</li><li>Tocar e gravar</li><li>Samplar, chops e stems</li><li>Misturar e fazer uma música</li>",
+           "Início rápido", "Do zip ao teu primeiro beat", ">Manual<", "capítulos", "Só de leitura",
+           "        Pasta\n", "        Carregar\n", "Larga aqui para carregar", "        Pasta do kit\n",
+           "Uma pasta inteira, com as subpastas (um kit MPC)"],
 }
 assert all(len(words) == len(_EN) for words in _WORDS.values())
 

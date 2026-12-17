@@ -70,10 +70,48 @@ document.addEventListener("DOMContentLoaded", () => {
       "pas encore enregistré": "아직 저장되지 않음", "Le projet en cours a des changements non enregistrés :": "현재 프로젝트에 저장되지 않은 변경 사항이 있습니다:", "Enregistrer d'abord": "먼저 저장",
       "Continuer sans enregistrer": "저장하지 않고 계속", "Aucun projet sur la carte.": "카드에 프로젝트가 없습니다.", "Le MPC ne répond pas.": "MPC가 응답하지 않습니다.",
       "Fait. Regarde l'écran du MPC.": "완료. MPC 화면을 확인하세요.", "Échec": "실패"},
+    nl: {"Démarrer": "Beginnen", "Jouer de la batterie": "Drummen",
+      "Beat-Train : les notes défilent, tu tapes les pads": "Beat-Train: de noten lopen voorbij, jij slaat op de pads",
+      "Un kit depuis un morceau": "Een kit uit een nummer",
+      "Morceau → Kit : stems, kit de 16 pads et partition": "Nummer → Kit: stems, een kit van 16 pads en een partituur", "Apprendre": "Leren",
+      "Premiers pas : la machine en 9 étapes": "Snelstart en het overzicht op één pagina", "Fiche d'une page": "Overzicht op één pagina",
+      "Projet sur la MPC": "Project op de MPC", "Nouveau projet": "Nieuw project", "Enregistrer": "Opslaan", "Ouvrir…": "Openen…", "Ouvrir": "Openen",
+      "Annuler": "Annuleren", "sans nom": "naamloos", "changements non enregistrés": "niet-opgeslagen wijzigingen", "enregistré": "opgeslagen",
+      "pas encore enregistré": "nog niet opgeslagen", "Le projet en cours a des changements non enregistrés :": "Het huidige project heeft niet-opgeslagen wijzigingen:",
+      "Enregistrer d'abord": "Eerst opslaan", "Continuer sans enregistrer": "Doorgaan zonder opslaan", "Aucun projet sur la carte.": "Geen project op de kaart.",
+      "Le MPC ne répond pas.": "De MPC reageert niet.", "Fait. Regarde l'écran du MPC.": "Klaar. Kijk op het scherm van de MPC.", "Échec": "Mislukt"},
+    ru: {"Démarrer": "Начать", "Jouer de la batterie": "Играть на барабанах",
+      "Beat-Train : les notes défilent, tu tapes les pads": "Beat-Train: ноты бегут, вы бьёте по пэдам", "Un kit depuis un morceau": "Кит из трека",
+      "Morceau → Kit : stems, kit de 16 pads et partition": "Трек → Кит: стемы, кит из 16 пэдов и партитура", "Apprendre": "Учиться",
+      "Premiers pas : la machine en 9 étapes": "Быстрый старт и памятка на одну страницу", "Fiche d'une page": "Памятка на одну страницу",
+      "Projet sur la MPC": "Проект на MPC", "Nouveau projet": "Новый проект", "Enregistrer": "Сохранить", "Ouvrir…": "Открыть…", "Ouvrir": "Открыть", "Annuler": "Отмена",
+      "sans nom": "без названия", "changements non enregistrés": "есть несохранённые изменения", "enregistré": "сохранён", "pas encore enregistré": "ещё не сохранён",
+      "Le projet en cours a des changements non enregistrés :": "В текущем проекте есть несохранённые изменения:", "Enregistrer d'abord": "Сначала сохранить",
+      "Continuer sans enregistrer": "Продолжить без сохранения", "Aucun projet sur la carte.": "На карте нет проектов.", "Le MPC ne répond pas.": "MPC не отвечает.",
+      "Fait. Regarde l'écran du MPC.": "Готово. Посмотрите на экран MPC.", "Échec": "Ошибка"},
+    uk: {"Démarrer": "Почати", "Jouer de la batterie": "Грати на барабанах",
+      "Beat-Train : les notes défilent, tu tapes les pads": "Beat-Train: ноти біжать, ви б’єте по педах", "Un kit depuis un morceau": "Кіт із треку",
+      "Morceau → Kit : stems, kit de 16 pads et partition": "Трек → Кіт: стеми, кіт із 16 педів і партитура", "Apprendre": "Навчатися",
+      "Premiers pas : la machine en 9 étapes": "Швидкий старт і пам’ятка на одну сторінку", "Fiche d'une page": "Пам’ятка на одну сторінку",
+      "Projet sur la MPC": "Проєкт на MPC", "Nouveau projet": "Новий проєкт", "Enregistrer": "Зберегти", "Ouvrir…": "Відкрити…", "Ouvrir": "Відкрити",
+      "Annuler": "Скасувати", "sans nom": "без назви", "changements non enregistrés": "є незбережені зміни", "enregistré": "збережено",
+      "pas encore enregistré": "ще не збережено", "Le projet en cours a des changements non enregistrés :": "У поточному проєкті є незбережені зміни:",
+      "Enregistrer d'abord": "Спершу зберегти", "Continuer sans enregistrer": "Продовжити без збереження", "Aucun projet sur la carte.": "На карті немає проєктів.",
+      "Le MPC ne répond pas.": "MPC не відповідає.", "Fait. Regarde l'écran du MPC.": "Готово. Подивіться на екран MPC.", "Échec": "Помилка"},
+    pt: {"Démarrer": "Começar", "Jouer de la batterie": "Tocar bateria",
+      "Beat-Train : les notes défilent, tu tapes les pads": "Beat-Train: as notas passam, tu bates nos pads", "Un kit depuis un morceau": "Um kit a partir de uma música",
+      "Morceau → Kit : stems, kit de 16 pads et partition": "Música → Kit: stems, kit de 16 pads e partitura", "Apprendre": "Aprender",
+      "Premiers pas : la machine en 9 étapes": "Início rápido e a folha de uma página", "Fiche d'une page": "Folha de uma página", "Projet sur la MPC": "Projeto na MPC",
+      "Nouveau projet": "Novo projeto", "Enregistrer": "Guardar", "Ouvrir…": "Abrir…", "Ouvrir": "Abrir", "Annuler": "Cancelar", "sans nom": "sem nome",
+      "changements non enregistrés": "alterações não guardadas", "enregistré": "guardado", "pas encore enregistré": "ainda não guardado",
+      "Le projet en cours a des changements non enregistrés :": "O projeto atual tem alterações não guardadas:", "Enregistrer d'abord": "Guardar primeiro",
+      "Continuer sans enregistrer": "Continuar sem guardar", "Aucun projet sur la carte.": "Nenhum projeto no cartão.", "Le MPC ne répond pas.": "A MPC não responde.",
+      "Fait. Regarde l'écran du MPC.": "Feito. Olha para o ecrã da MPC.", "Échec": "Falhou"},
   };
   const T = s => (WORDS[lang] && s in WORDS[lang]) ? WORDS[lang][s] : s;
-  const at = lang === "fr" ? "" : "/" + lang; // the manual and the games' pages in this language
-  const learn = lang === "fr" ? "/docs/premiers-pas" : at + "/docs/quickstart";
+  const at = lang === "fr" ? "" : "/" + lang; // the games' pages in this language
+  const book = ["nl", "ru", "uk", "pt"].includes(lang) ? "/en" : at; // no manual in these yet (docs/<language>): the English one
+  const learn = lang === "fr" ? "/docs/premiers-pas" : book + "/docs/quickstart";
   const card = (href, tone, title, line) =>
     '<a class="learn-card start-card" href="' + href + '" style="--tone:var(' + tone + ')"><span class="learn-title"></span><span class="aside"></span></a>';
   box.innerHTML = '<h2 class="label start-head"></h2><div class="learn start-cards">' +
@@ -95,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("start-save").textContent = T("Enregistrer");
   $("start-open").textContent = T("Ouvrir…");
   $("start-sheet").textContent = T("Fiche d'une page");
-  $("start-sheet").href = at + "/docs/fiche";
+  $("start-sheet").href = book + "/docs/fiche";
 
   let project = {};
   async function refresh() {

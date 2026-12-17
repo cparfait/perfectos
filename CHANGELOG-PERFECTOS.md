@@ -20,6 +20,9 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
   `PerfectOS/Quest`, exported beats in `PerfectOS/Samples/Quest`.
 - **The web page's languages in one list**, each with its flag and its name, in
   place of nine links across the top.
+- **The web page in Dutch, Russian, Ukrainian and Portuguese** too, thirteen
+  languages in all. The manual opens in English from these four, and the MPC
+  itself does not speak them yet.
 
 ## 0.4.6 (2026-12-17)
 
