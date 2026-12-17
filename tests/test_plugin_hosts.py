@@ -151,7 +151,7 @@ class PluginHostTests(unittest.TestCase):
             ship("Loose.zip", {"a.so": "no folder", "b/c.so": "x"})
 
             def run():
-                compile_and_run(self, temp, "", "tests/shipped_plugins.cpp", [], "shipped ok", [shipped, plugins])
+                compile_and_run(self, temp, "", "tests/shipped_plugins.cpp", [], "shipped ok", arguments=[shipped, plugins])
 
             run()
             self.assertEqual((plugins / "HS Effects.clap").read_text(), "clap")
