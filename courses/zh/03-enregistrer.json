@@ -1,0 +1,299 @@
+{
+  "id": "03-enregistrer",
+  "titre": "录制",
+  "minutes": 12,
+  "intro": "你会设置速度，循环录制一段节奏，修改它，把它对齐到网格，再用 Step Edit 一个一个地放音符。",
+  "lecons": [
+    {
+      "id": "tempo",
+      "titre": "速度和节拍器",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "我正在加载一套鼓组。想象一个旋转木马，不停地从你面前转过：每转一圈，你就往上面放一样东西，下一圈它们全都会回来。MPC 的音序器就是这样工作的：一个片段循环播放，留住你演奏的一切。",
+          "termes": [
+            "sequence",
+            "boucle",
+            "kit"
+          ]
+        },
+        {
+          "geste": "HOLD TAP TEMPO",
+          "controle": {
+            "type": "Button",
+            "id": "TapTempo"
+          },
+          "voix": "想合在一起演奏，就需要一个共同的速度，按每分钟多少拍来计算。按住 Tap Tempo 半秒，什么都不要转。Tempo 页面会打开，并且一直开着。",
+          "plus": "跟着节奏敲 Tap Tempo，也能设置速度。如果按住它再转动转轮，速度会按整数 BPM 变化，松开后页面就关闭。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "把旋钮 K1 转到 90 左右。速度慢一点，你就有时间把每一下敲准。看看 K1 卡片上的数字怎么变。",
+          "plus": "转轮每格调 0.1 BPM，减号键和加号键每次调 1 BPM。K3 调节拍器的音量，B1 把速度减半，B3 把速度加倍。"
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "按 Sample，回到 Stage 页面，这是音轨的主页面。",
+          "plus": "在 Tempo 页面上再次按住 Tap Tempo，也能关闭它。"
+        },
+        {
+          "geste": "CLICK ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "节拍器每一拍响一下，给你引路。按住 Shift，反复按 Tap Tempo，直到屏幕上显示 On。然后按下转轮继续。",
+          "plus": "节拍器在 Off、On 和 Rec 之间切换，Rec 表示只在录音时响。在 Tempo 页面上，B2，也就是 Click，作用相同。"
+        },
+        {
+          "geste": "SEQ + K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0,
+            "avec": "Seq"
+          },
+          "voix": "音轨里的音符存放在片段里。新片段的长度是 Free：第一次录音有多长，它就有多长。刚开始学，我们先固定长度：按住 Seq，把 K1 转到两小节。一小节有四拍。",
+          "termes": [
+            "pattern",
+            "mesure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "循环录音",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "按 Seq Record。现在播放是停止的，所以只是进入录音准备状态：按键会闪烁，等着你。",
+          "plus": "Shift 加 4 号打击垫可以打开或关闭预备拍，你的选择会被记住。如果已经在播放，按 Seq Record 会马上开始录音，没有预备拍。",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "按 Play。你会先听到一小节只有节拍器的声音。这就是预备拍，就像鼓手在数一、二、三、四。",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "等预备拍结束。预备拍期间敲的声音不会被录下来。",
+          "plus": "有一个例外：在预备拍最后一个十六分音符里敲的那一下，会放到录音的开头。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "跟着节拍器，在第一拍和第三拍敲底鼓，就是左下角的 1 号打击垫。"
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "让它继续转。你的底鼓会自己回来。现在用 2 号打击垫，在第二拍和第四拍加上军鼓。每一圈都会在上面继续录，不会删掉任何东西：这叫叠录。",
+          "termes": [
+            "overdub"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "下一圈，用 3 号打击垫，在每一拍上加上踩镲。"
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "再按一次 Seq Record。录音停止了，但循环还在播放。听听你的节奏。"
+        },
+        {
+          "geste": "ERASE + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            3
+          ],
+          "voix": "多敲了一下踩镲？播放的时候，在要删的声音经过的那一刻，按住 Erase 和 3 号打击垫。前面和后面的都会留下。然后按 Stop，再按下转轮继续。",
+          "plus": "想删掉一个打击垫的所有音符：先敲它，再按 Erase 加 Seq Record。会立刻删除，按 Shift 加减号键可以恢复。"
+        }
+      ]
+    },
+    {
+      "id": "recaler",
+      "titre": "量化和摇摆",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 10",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            10
+          ],
+          "voix": "没有人能敲得分秒不差。量化会把每一下吸到网格上，就像一把带磁铁的尺子。Rec Quantize 会在录音时自动做这件事，它一开始就是打开的。按住 Shift，再敲 10 号打击垫，可以打开或关闭它。让它保持打开，然后按下转轮。",
+          "plus": "在 Clips 页面上，顶部栏会显示一个磁铁，旁边是 On 或 Off。音符会对齐到 Q，也就是片段的网格。",
+          "termes": [
+            "quantification"
+          ]
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Time Correct 用来校正已经录好的片段。按住 Shift，敲 14 号打击垫。Time Correct 页面打开了：K1 调强度，K2 调网格，K3 调摇摆。"
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "按 Play，一边听循环一边调。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "转动 K1，也就是强度，调到接近百分之 100。在这个强度下，音符会正好落在网格上。其实音符还没有真的移动：Time Correct 只是改变了片段的播放方式。",
+          "plus": "强度低一点，音符会保留一部分你的手感。Shift 加 K1 和 Shift 加 K2 可以加入 humanize，也就是人性化。"
+        },
+        {
+          "geste": "COMPARE WITH B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "多按几次 B3，也就是 Quantize，屏幕上方右边的按键。这样可以对比你原来的演奏和校正后的演奏。最后停在校正后的演奏上，然后按下转轮。"
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "摇摆会把每两下里的第二下往后推一点，让节奏晃起来，不再像走正步。把 K3 转到百分之 60 左右。50 是平直的，超过 50 就开始晃了。",
+          "plus": "摇摆需要一点强度：强度为 0% 时，它的卡片是灰色的。",
+          "termes": [
+            "swing"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "按 B1，也就是 Apply，屏幕上方左边的按键。声音没有变化，但音符现在真的移动到网格上了。",
+          "plus": "Shift 加减号键可以撤销。Shift 加 B2，也就是 All，会把同样的设置用到这条音轨的其他片段上。"
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，再敲一次 14 号打击垫，关闭 Time Correct。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "按 Stop。"
+        }
+      ]
+    },
+    {
+      "id": "step-edit",
+      "titre": "一个一个放音符",
+      "etapes": [
+        {
+          "geste": "SHIFT + SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "avec": "Shift"
+          },
+          "voix": "你不一定要现场演奏。按住 Shift，再按 Seq，打开 Step Edit。你会看到一小节被分成很多步，你的音符叠在上面。",
+          "termes": [
+            "step-edit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 5",
+          "controle": {
+            "type": "Pad",
+            "id": 4
+          },
+          "voix": "敲 5 号打击垫，这是你还没用过的声音。它会写在光标的位置，接下来要放的就是它。",
+          "plus": "在这个模式下，B2 往前走一步，什么都不写；B3 退回一步，并删掉那一步。转轮用来移动光标。"
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，再按 B1。顶部栏显示 Steps 和声音的名字。现在 16 个打击垫就是这一小节的 16 步，只属于这一个声音。",
+          "plus": "按住 Sample，再敲一个打击垫，可以换一个声音，不用离开这个模式。"
+        },
+        {
+          "geste": "TAP, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "敲一个打击垫：它对应的那一步会在屏幕上和打击垫上亮起来。再敲一下就取消。放上几步，然后按 Play 听一听，再按 Stop。Shift 加 B1 回到普通模式，Shift 加 Seq 退出 Step Edit。最后，按下转轮结束。",
+          "plus": "按住某一步，再转动 K1 到 K3，可以把一个设置只锁定在这一步上。"
+        }
+      ]
+    }
+  ]
+}

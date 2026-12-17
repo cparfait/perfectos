@@ -7,6 +7,7 @@
 // the binary carries them to the MPC and
 // to host previews. src/melodee/dependencies.py fetches the pinned files; the
 // assembler reads them from the build folder (make runs at the repository root).
+// Perfect ZH, JA and KO: the few Chinese, Japanese and Korean letters Perfect'OS shows (tools/gen_cjk_fonts.py, OFL 1.1).
 #include "melodee/ui/font_data.h"
 
 asm(R"(
@@ -71,5 +72,23 @@ melodee_nationalpark_start:
     .incbin "build/deps/fonts/nationalpark/face.ttf"
     .global melodee_nationalpark_end
 melodee_nationalpark_end:
+    .balign 16
+    .global perfect_zh_start
+perfect_zh_start:
+    .incbin "src/melodee/ui/fonts/perfect_zh.ttf"
+    .global perfect_zh_end
+perfect_zh_end:
+    .balign 16
+    .global perfect_ja_start
+perfect_ja_start:
+    .incbin "src/melodee/ui/fonts/perfect_ja.ttf"
+    .global perfect_ja_end
+perfect_ja_end:
+    .balign 16
+    .global perfect_ko_start
+perfect_ko_start:
+    .incbin "src/melodee/ui/fonts/perfect_ko.ttf"
+    .global perfect_ko_end
+perfect_ko_end:
     .previous
 )");

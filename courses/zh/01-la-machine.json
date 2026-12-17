@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "认识机器",
+  "minutes": 12,
+  "intro": "把 MPC Sample 的控制部件看一遍：页面、屏幕上方的 B1 到 B3、下方的 K1 到 K3、Shift、Menu 和撤销。",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "控制部件一览",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "我们来把机器看一遍。想想汽车的仪表台：按键很多，但你每次只用到几个，而且每个都有固定的位置。我正在加载一套鼓组，等下就能演奏。",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "中间是 16 个打击垫，用来演奏。敲 1 号打击垫，它在左下角。",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "屏幕左边是大旋钮 Main Volume。打击垫左边有一根竖着的推杆，推杆正上方是 Shift 键。打击垫右边是大转轮，也叫编码器：它可以转，也可以按下去。按下转轮继续。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "右下角是走带按键。三角形是 Play，用来开始播放。方形是 Stop。Seq Record 就在 Play 的正上方。按一下 Stop，就是方形那个。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "再找一找 Sample、Seq、Pad Bank、Erase，还有减号键和加号键。不用全部记住，后面会一个一个讲到。按下转轮继续。"
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "屏幕和页面",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "屏幕上显示的是一个页面，就像摆在你面前的一张卡片。顶部有三个标签，对应屏幕正上方的 B1、B2 和 B3 三个按键。底部有三张卡片，对应屏幕正下方的 K1、K2 和 K3 三个旋钮。按下转轮继续。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "规则很简单。顶部写的内容，用 B1 到 B3 来选。底部写的内容，用 K1 到 K3 来调。你现在在 Stage，也就是声音页面，顶部是 Trim、Play 和 Mix。按下转轮继续。"
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "按 B2，屏幕上方中间的按键。页面换了：顶部带下划线的标签，就是当前打开的页面。"
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "按 B3，右边的按键。又换了一个页面。标签下面有小点，说明这个按键有好几个页面：再按一次，就到下一个。"
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "按 B1，左边的按键，回到第一个页面 Trim。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "轻轻转动旋钮 K1，它在屏幕下方左边。左边卡片上的数值会变。",
+          "plus": "如果数值变灰，还带一条小线，说明旋钮的位置和数值对不上：继续转，数值就会跟上来。"
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shift 和撤销",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "有些按键有第二个功能，用小字写着。按住 Shift 就能用到它，就像电脑键盘上的 Shift 键。按住 Shift，再按减号键：刚才的操作被撤销，数值又回来了。"
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，再按加号键：改动又回来了。Perfect O.S. 会记住你最近的 512 步操作，所以做错了也别慌。",
+          "plus": "按住 Shift 和减号键一会儿，会显示撤销列表；B1，也就是 Back，用来关闭它。"
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift 也可以和打击垫一起用。按住 Shift，敲 8 号打击垫：设置页面打开了，底部有 Features 卡片。"
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features 有两个选项：Basic 只有原厂应用的页面，Full 会显示全部内容。课程里始终用 Basic，所以现在先别动它。按住 Shift，再敲一次 8 号打击垫，关闭设置。",
+          "plus": "不上课的时候，保持 Full 才能跟上课程：切换不会删掉任何东西。在其他地方，按住 Shift 再按下转轮，可以返回上一页。"
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "还有一些按键，按住的时候会改变打击垫的作用。按住 Pad Bank：顶部会出现 Tracks、Move 和 Copy。只要你按着它，打击垫就用来选音轨。松开，页面就回来了。",
+          "plus": "短按 Pad Bank 是换库；按住它是选音轨。",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "Menu 和退出",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "从 Menu 可以去任何地方。按住转轮一会儿：它会盖在当前页面上打开，顶部是 Back、Here 和 Go。上课的时候，里面只有 B1 和 16 号打击垫能用。按 B1 关闭它，再按下转轮继续。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "不上课的时候，按 B3，也就是 Go，会显示 16 个地方，排列和打击垫一样。1 号打击垫是 Stage。14 号是 Project。15 号是 Settings。16 号是 Learn，也就是课程。最下面一行会提示每个地方的快捷键。按下转轮继续。",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "在页面里迷路了？Sample 总能带你回到 Stage，也就是声音页面。按一下 Sample。"
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "最后一个按键是 Power。短按它，会打开退出画面：B1 是留下，B2 是关机，B3 是保存工程并回到原厂应用。上课的时候先别试。按下转轮结束。",
+          "plus": "选了 MPC App 之后，把 MPC 关机再开机，就能回到 Perfect'OS；如果是 1.4 版固件，开机提问时回答 Yes。它会重新打开你的工程。"
+        }
+      ]
+    }
+  ]
+}

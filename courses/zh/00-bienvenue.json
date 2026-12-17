@@ -1,0 +1,150 @@
+{
+  "id": "00-bienvenue",
+  "titre": "欢迎",
+  "minutes": 5,
+  "intro": "了解什么是 MPC，Perfect'OS 给它加了什么，在打击垫上敲出你的第一批声音，再看看课程怎么上。",
+  "lecons": [
+    {
+      "id": "lecons",
+      "titre": "课程怎么上",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "欢迎来到 Perfect O.S. 的世界。我正在加载一套鼓组，你先坐舒服。插上耳机或音箱，把屏幕左边的大旋钮 Main Volume 调到大约四分之一。",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "课程是这样进行的。屏幕顶部有几个词，告诉你要做什么，要用的按键或打击垫会闪烁。这时候，其他按键都不起作用。想再听一遍讲解，就把转轮向左转。按下转轮继续。",
+          "plus": "B1 到 B3、Shift、减号键和加号键、旋钮和转轮都没有灯：轮到它们时，步骤会显示在屏幕上。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "课程里做的任何操作都不会保存，所以你可以随便试。想退出，就按住转轮一会儿，Menu 会打开。16 号打击垫是 Leave，用来结束课程。B1 用来关闭 Menu。按下转轮继续。"
+        }
+      ]
+    },
+    {
+      "id": "mpc",
+      "titre": "MPC 和 Perfect'OS",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "一台 MPC，就是三台机器装进一个盒子。一台采样器，存放录好的声音，这些声音叫采样。一台鼓机，用 16 个打击垫来演奏这些声音。还有一台音序器，把你演奏的内容循环播放出来。按下转轮继续。",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Akai 在上世纪八十年代末推出了第一台 MPC。嘻哈制作人用它来切唱片，再用打击垫把切下来的声音重新演奏出来。今天，几乎每种音乐风格里都有它。按下转轮继续。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. 从 microSD 卡上运行，代替原厂应用。它是从 Melodee 衍生出来的版本。Melodee 的作者是 Ellic Studio 的 Kerem Kiliç。它不会改动 MPC 里的任何东西：拔掉卡，机器就恢复原样。按下转轮继续。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. 给每个工程提供 16 条音轨，还有插件乐器、混音台、效果器、循环录音机，以及用来编排歌曲的 Song 模式。它还能把一首歌分离成鼓、贝斯、音乐和人声。按下转轮继续。",
+          "plus": "用 USB-C 连接 MPC 后，可以在网页 http://perfectos.local 上传输文件、查看说明书。",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "titre": "第一批声音",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "我们马上试试。敲 1 号打击垫，就是左下角那块方形橡胶垫。你会听到底鼓。如果声音太小，就慢慢调大 Main Volume。",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "现在敲 2 号打击垫，就在它右边。这是军鼓。先敲重一点，再敲轻一点：打击垫能感觉到你的力度，就像钢琴键一样。",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "16 号打击垫在最右上角。敲一下。每个打击垫都有自己的声音，16 个合在一起，就是一套鼓组。",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "在打击垫上自由演奏，想玩多久都行。试试 1 号打击垫来一声咚，2 号打击垫来一声哒，两个轮流敲。玩够了，就按下转轮继续。"
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "接下来的课程会带你认识机器、演奏鼓组、录制节奏、加载你的采样、把采样切开，再给音轨混音。请按顺序学。以后可以在 Menu 里找到它们：按 B3，也就是 Go，再敲 16 号打击垫 Learn。按下转轮结束。"
+        }
+      ]
+    }
+  ]
+}

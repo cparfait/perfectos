@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "演奏",
+  "minutes": 12,
+  "intro": "演奏一套鼓组，感受敲击的力度，换库、换鼓组，用 16 Levels 把一个声音铺开，再调一个打击垫的音高和音量。",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "打击垫",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "鼓组就像装在盒子里的一套鼓：一组声音，每个打击垫一个。我正在把 MPC 的一套原厂鼓组加载到 1 号音轨。",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "敲 1 号打击垫，它在左下角。这里通常是底鼓，就是低沉的咚。如果声音太小，就调大 Main Volume。",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "把其他打击垫一个一个敲过去。2 号打击垫通常是军鼓，就是那声哒。每个打击垫的声音都不一样。按下转轮继续。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "打击垫能感觉到你敲得多重，就像钢琴键一样。这叫力度，从 1 到 127，1 是轻轻一碰，127 是用力一敲。先很轻地敲 1 号打击垫，再用力敲。",
+          "plus": "如果每次敲出来都一样响，可能是 Full Level 打开了：Shift 加 1 号打击垫可以打开或关闭它。",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "库",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "按住 Sample。你会看到 Pads 页面：当前库的 16 个打击垫，每个都有名字和波形。顶部栏显示 Bank A。松开 Sample 就返回。"
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "16 个打击垫，对一套鼓组来说不算多。其实一套鼓组有 128 个，分成 8 个库，每个库 16 个，从 A 到 H。短按 Pad Bank，切换到 B 库。",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "敲 1 号打击垫：在 B 库里，它是另一个声音。如果这个库是空的，就没有声音。Main Volume 旁边的字母 A 到 H，显示当前选的是哪个库。"
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "要回到 A 库，就按住 Shift，再短按 Pad Bank。注意：按住 Pad Bank 是选音轨，不会换库。",
+          "plus": "在鼓组页面上，减号键和加号键也可以换库。"
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "换鼓组",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "我们换一套原厂鼓组。按 Sample Select。采样浏览器打开了，顶部栏显示哪个打击垫会收到文件。",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B3 THEN B2",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "按 B3，屏幕上方右边的按键，直到看见 Internal，也就是 MPC 的原厂声音。然后按 B2，也就是 Preview：选到哪个文件，就会播放哪个文件。接着按下转轮继续。"
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "转动转轮，浏览列表。选到一个文件夹，按下转轮打开它。如果进错了文件夹，按 B1 就能返回上一层。"
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "在文件夹里，鼓组排在最前面：那一行带有打击垫图标。把转轮转到一套鼓组，然后按下转轮。Load Kit 窗口打开了。"
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "把转轮转到 Whole Kit，然后按下转轮：整套鼓组会替换你的打击垫，连颜色一起换。B1，也就是 Back，会关闭窗口，什么都不加载。"
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "再按一次 Sample Select，关闭浏览器。"
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "在打击垫上演奏你的新鼓组。更喜欢原来那套？按住 Shift，再按减号键，就能撤销加载。按下转轮继续。"
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sixteen Levels 会把你最后敲的那个打击垫，铺到全部 16 个打击垫上。先敲 2 号打击垫。"
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "短按 Sixteen Levels。顶部栏显示 Levels：现在每个打击垫都播放 2 号打击垫的声音，只是力度不同。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "敲 1 号打击垫，再敲 16 号打击垫。从 1 号到 16 号，同一个声音越来越响：就像手指下面有一段音量的楼梯。"
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "按住 Sixteen Levels，把 K1 转到 Tune，然后松开，敲敲看：每个打击垫依次升高一个半音，就像一个小键盘。用同样的方法调回 Velocity，再按下转轮继续。",
+          "plus": "按住 Sixteen Levels 时，还会显示 Low 和 High，分别由 K2 和 K3 控制。"
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "短按 Sixteen Levels，回到普通鼓组：每个打击垫又播放自己的声音了。"
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "音高和音量",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "我们来调一个打击垫。敲 1 号打击垫，选中它。"
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "按 Sample。你会看到 1 号打击垫的 Trim 页面，上面有它的波形。",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "按 B1，屏幕上方左边的按键。标签变成了 Tune：K1 按半音调音高，K2 用来微调。",
+          "plus": "在 Full 模式下，不上课的时候，按 B1 会先经过 Layers，再到 Tune。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "把旋钮 K1 向左转几格。",
+          "plus": "按住 Erase 再转 K1：数值会回到默认设置。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "敲 1 号打击垫：底鼓变低了。向右转，它就会变高。"
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "按 B3，也就是 Mix，屏幕上方右边的按键。这个页面用来调打击垫的音量和声像。",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "转动 K1，也就是打击垫的音量，再敲 1 号打击垫，听听它变响或者变轻。K3 可以把它放到左边或右边。"
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "最后教你一个快捷方法：按住 Sample，转动 K1 和 K2。它们会调最后一个打击垫的音高和音量。按着 Sample 的时候，敲打击垫只会选中它，不会发出声音。按下转轮结束。"
+        }
+      ]
+    }
+  ]
+}

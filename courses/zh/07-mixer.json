@@ -1,0 +1,301 @@
+{
+  "id": "07-mixer",
+  "titre": "混音",
+  "minutes": 15,
+  "intro": "你会打开混音台，调音量和声像，共用一个混响，给一条音轨加上效果，还会现场演奏效果。",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "准备混音的节奏",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "想象一个合唱团。如果低音部唱得比该有的响一倍，你就听不见女高音了。混音，就是让每条音轨找到自己的位置，整体听起来才清楚。首先，我们需要一段循环的节奏。",
+          "termes": [
+            "mixer",
+            "piste"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "按 Seq Record，准备录音。",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "按 Play。先有一小节节拍器让你做好准备：这就是预备拍。",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "等预备拍结束。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "敲一小段节奏：1 号打击垫是底鼓，2 号打击垫是军鼓，3 号打击垫是踩镲。满意了，就按下转轮。"
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "再按一次 Seq Record，停止录音。播放还在继续：整个混音过程中，都让它一直播放。"
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "音量和声像",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "按住 Pad FX，再按 Knob FX。这就是混音台。每条音轨都是一个通道条，竖着排列，像真正的调音台一样，上面有编号、随着声音跳动的电平表，还有推杆。",
+          "plus": "在 Menu 的 Go 页面上，9 号打击垫 Mixer 也能打开混音台。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "在混音台里，打击垫不发声：它们用来选通道。敲 1 号打击垫，选中 1 号音轨，也就是你的鼓。它的通道条会亮起来。",
+          "plus": "转动转轮，也能从一条音轨移到下一条。敲空音轨的打击垫，会打开新建音轨的卡片。"
+        },
+        {
+          "geste": "FADER, PLUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "推动机器上的推杆：这条音轨在混音里会变响或者变轻。然后按住加号键：音轨卡片会打开，上面有推杆、声像和发送。按住减号键，回到通道条，然后按下转轮。",
+          "plus": "做真正的歌曲时，用推杆调好每条音轨，别让哪一条盖住其他的。卡片上还会显示静音和独奏。"
+        },
+        {
+          "geste": "SHIFT + K1",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "声像决定声音在左右扬声器之间的位置。如果 Sends 没有亮，就按 B1。然后按住 Shift，转动旋钮 K1：鼓声会滑向左边或者右边。按下转轮继续。",
+          "plus": "按住 Shift 时，底部一行显示声像、输出和 D 发送。",
+          "termes": [
+            "panoramique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "共用混响",
+      "etapes": [
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "发送，就是从一条音轨取出一部分声音，送到总线。总线是一个单独的通道，上面有大家共用的效果，就像整个合唱团共用一个音乐厅。按 Pad Bank：现在打击垫用来选总线和总输出。",
+          "termes": [
+            "envoi",
+            "bus"
+          ]
+        },
+        {
+          "geste": "TAP PAD 9",
+          "controle": {
+            "type": "Pad",
+            "id": 8
+          },
+          "voix": "敲 9 号打击垫：选中了 A 总线。",
+          "plus": "按 Pad Bank 之后，1 到 8 号打击垫是子混音，9 到 12 号是 A 到 D 总线，15 号是输入，16 号是总输出。"
+        },
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "按 B1，显示 FX，也就是总线的效果链。用加号键移到加号插槽，再按下转轮，打开效果器列表。"
+        },
+        {
+          "geste": "PICK SPACE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "把转轮转到 Space 这一类，也就是混响类，然后按下转轮。"
+        },
+        {
+          "geste": "PICK REVERB",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "转到 Reverb，按下转轮。混音台回来了，混响已经放在 A 总线上。现在推杆调的是总线的返回量，也就是处理之后回到混音里的声音。",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "SEND A, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1
+          ],
+          "voix": "按 Pad Bank 回到音轨，再敲 1 号打击垫。反复按 B1，直到 Sends 亮起来，然后把 K1 转到百分之 30 左右：鼓就像放进了一个大厅。按下转轮继续。",
+          "plus": "鼓组音轨的发送会把整套鼓组都送出去。如果只想送一个打击垫，就用 Sample 页面上的打击垫发送。"
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "效果和总输出",
+      "etapes": [
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "插入效果直接放在音轨的通路上，就像给相机镜头装一片滤镜。按 B1 显示 FX，用加号键移到加号插槽，再按下转轮。",
+          "termes": [
+            "insert"
+          ]
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "把转轮转到 Dirt，这一类会把声音弄脏，然后按下转轮。"
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "选择 Drive，按下转轮。只有鼓变得更脏、更失真。旋钮 K1 到 K3 用来调整效果。"
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "短按 Mute：效果变成灰色，表示它被旁通了。再按一次，重新打开。来回切换，是判断一个效果好不好的最佳方法。按下转轮继续。"
+        },
+        {
+          "geste": "MASTER COMP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            16
+          ],
+          "voix": "整个混音最后汇合到总输出。按 Pad Bank，敲 16 号打击垫，再按 B3：这是总输出的压缩器，它会让音量更平稳。按下转轮，打开它。",
+          "plus": "K1 调压缩量，K2 调压缩比，K3 调速度。屏幕右边的指示灯：亮红灯说明快要过载了。",
+          "termes": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "现场效果",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "按 Sample，离开混音台。打击垫又能演奏你的声音了。"
+        },
+        {
+          "geste": "PRESS KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx"
+          },
+          "voix": "按 Knob FX。现在旋钮控制一个可以现场演奏的效果，在任何页面上都能用。"
+        },
+        {
+          "geste": "PICK, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "转动转轮，选一个效果，然后按下转轮加载它。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "敲几个打击垫，让声音经过这个效果，再转动 K1、K2 和 K3：声音会现场变化。再按一次 Knob FX 退出，然后按下转轮继续。",
+          "plus": "B1 和 B2 保存两组设置，A 和 B，推杆在两组之间过渡。B3 旁通这个效果。"
+        },
+        {
+          "geste": "PAD FX, PUNCH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "按 Pad FX：每个打击垫都变成一个瞬间效果，叫 punch。按住一个打击垫：按多久，效果就响多久，按得越重，效果越深。然后按 Sample，让打击垫重新演奏你的声音，再按下转轮。",
+          "plus": "B2 在总输出和所选音轨之间切换。B3，也就是 Keep，把最后一遍的 punch 保存到片段里。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "按 Stop。要判断混音好不好，就问自己三个问题。每条音轨都听得见吗？有没有哪条音轨占满了空间？指示灯会不会变红？再用很小的音量听一听：好的混音依然清楚。"
+        }
+      ]
+    }
+  ]
+}

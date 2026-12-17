@@ -1,0 +1,266 @@
+{
+  "id": "08-morceau",
+  "titre": "做一首歌",
+  "minutes": 15,
+  "intro": "你会现场演奏你的场景，在 Song 页面上把它们变成一首歌，再学会保存、导出，并把它传到电脑上。",
+  "lecons": [
+    {
+      "id": "jouer",
+      "titre": "现场演奏",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "场景会一直循环下去。而一首歌有开头、中间和结尾。想想歌单：你的场景就是一首首曲子，而这首歌，就是你播放它们的顺序。我们先来录一个场景。",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "按 Seq Record，准备录音。"
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "按 Play。先有一小节节拍器让你做好准备：这就是预备拍。",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "等预备拍结束。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "敲一段节奏：1 号打击垫是底鼓，2 号打击垫是军鼓，3 号打击垫是踩镲。满意了，就按下转轮。"
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "按 Seq Record，停止录音。播放还在继续，不要停：从 Play 到 Stop，你演奏的一切 Perfect O.S. 都会记下来。这就是一段 jam。"
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "按 Seq。场景页面显示你的 16 个场景，排列和打击垫一样，1 号在左下角。有颜色的格子里有音符。"
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "敲 2 号打击垫，启动场景 2。它会在下一小节开始，正好踩在节奏上。它是空的：在你的歌里，它会是一个停顿，也就是 break。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "让安静持续一两个小节，然后敲 1 号打击垫，回到你的节奏。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "让它再播放几小节，然后按 Stop。你刚刚录下了一段 jam，完全不用提前准备录音。",
+          "plus": "不到两小节的演奏不会保留。Perfect'OS 会保留最近的 8 段 jam。"
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "titre": "Song 页面",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 12",
+          "controle": {
+            "type": "Pad",
+            "id": 11,
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，敲 12 号打击垫。这就是 Song：一条时间线，一小节一小节地排开，每条音轨占一行。右下角是保留的 jam 数量。",
+          "termes": [
+            "piste"
+          ]
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，再按 B1，也就是 Jams。你的 jam 会放大显示，能看到你启动过的场景，还有每条音轨的小节。",
+          "plus": "最新的排在最前面；转动转轮可以选另一段。B2 用来试听，K1 和 K2 选择要保留的第一小节和最后一小节。"
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "按 B3，也就是 Take。你会回到 Song，每一行上都有方块：每个方块会播放一个片段，持续几小节。各个段落的顺序和长度，就叫编排。",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "按 Play。Song 会从光标开始，一段接一段地播放你的歌。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "按 Stop，停止播放。"
+        },
+        {
+          "geste": "EDIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "转轮每次把光标移动一小节。光标在片段上时，B3 会在它后面复制一份，让这个段落变长，Erase 会删掉它。Shift 加减号键可以撤销。试一试，然后按 Sample 返回，再按下转轮继续。",
+          "plus": "加号键和减号键会从一个标记跳到另一个。Pad Bank 会同时显示全部 16 条音轨。B2 会在光标处切开片段。"
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "titre": "保存和导出",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15,
+            "avec": "Shift"
+          },
+          "voix": "你的作品放在一个工程里，保存在卡上。按住 Shift，敲 16 号打击垫：Project 页面会显示 Saved，表示已经保存，或者 Unsaved，表示还没保存。",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "这里的练习工程不会保留。在你自己的工程里，按 B1，也就是 Save As，像老式手机那样用打击垫输入名字，然后按 B3，也就是 Save。现在，先按 Sample 返回。",
+          "plus": "每个字母按一下就够了，1 号和 3 号打击垫会给出其他单词。2 号打击垫输入空格，12 号切换到数字，16 号删除，B2 切换大小写。工程保存在 PerfectOS、Projects 里。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "好消息：Perfect O.S. 也会自己保存，这叫自动保存。停止播放时，在你最后一次操作的三秒后，它就会保存。给工程起名字，主要是为了方便你以后找到它。按下转轮继续。",
+          "plus": "如果在设置里关掉了自动保存，B1 会显示 Save：每次想保存时，按一下它。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "导出，就是把你的歌写成一个音频文件，任何电脑都能播放。在 Song 页面上，按 B1，也就是 Export，把转轮转到 Mixdown，再按 B2 给文件起名，按 B3 写出文件。按下转轮继续。",
+          "plus": "WAV 文件会放到 PerfectOS、Mixdowns 里。32 位浮点音质最好；16 位是 CD 的格式，兼容性最好。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "有一个词容易弄混，要小心。在导出的时候，Stems 的意思是每条音轨一个文件，方便你在电脑上完成混音。这里没有分离任何东西：每个部分在你的工程里本来就是分开的。按下转轮继续。",
+          "plus": "导出 Stems 时，每条音轨、每条总线、每个用到的子混音、每个演奏过的鼓组打击垫，都会写成一个 WAV，再加上完整的混音，全部放到 PerfectOS、Stems 里。",
+          "termes": [
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinateur",
+      "titre": "传到电脑",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "要取出你的文件，就用 USB C 线把 MPC 连到电脑。在网页浏览器里，打开 perfectos 点 local，再打开 Files 标签页。你可以试听和下载你的 WAV 文件，MPC 照样继续运行。按下转轮继续。",
+          "plus": "如果这个地址打不开，试试 http://192.168.155.1。还可以用文件共享：以访客身份连接，然后打开 SD Card。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "还有一个办法：在 Project 页面上，按 B2，也就是 Open，再选列表最上面的 SD card access。卡会像一个磁盘一样出现在电脑上。复制你的文件，在电脑上弹出磁盘，然后在 MPC 上按 B1，也就是 Eject。按下转轮继续。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "要结束的时候，短按 Power 键。在退出画面上，B2，也就是 Power Off，会保存工程并关闭 MPC。下次开机时，Perfect O.S. 会重新打开你的工程。按下转轮继续。"
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "太棒了！从第一次敲打击垫，到导出一首歌，你走完了整条路。MPC 制作人走的正是这条路。想复习的时候，随时可以再上这些课。最重要的是，去做音乐吧。恭喜你！按下转轮结束。"
+        }
+      ]
+    }
+  ]
+}

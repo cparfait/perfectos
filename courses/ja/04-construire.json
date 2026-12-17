@@ -1,0 +1,336 @@
+{
+  "id": "04-construire",
+  "titre": "ビートを展開",
+  "minutes": 14,
+  "intro": "音をいくつかのトラックに分け、Aメロとサビを作って、ライブで切りかえます。トラックのミュートと、ふたつのハイハットが互いに音を止め合う設定も学びます。",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "音の種類ごとに1トラック",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "トラック1に、ドラムキットを読み込んでいます。小さなバンドを思い浮かべてください。メンバーがそれぞれ自分の楽器を持っています。それがトラックです。音の種類ごとにトラックを分けておくと、ほかのトラックにさわらずに、ひとつずつ調整したりミュートしたりできます。",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "まず、ドラムのループが必要です。前のレッスンと同じように、Seq Record、次にPlayを押して、キックとスネアを演奏してください。Seq Recordで録音を止め、Stopを押します。それから、エンコーダーを押してください。",
+          "plus": "2小節のループにするには、録音の前にSeqを押しながらK1を回します。",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "Pad Bankを押しながらパッド2を押して、トラック2を選んでください。まだからなので、画面にトラックの種類が出ます。Drum、Keygroup、Plugin、MIDI、Audioです。最後のカード、Learnを選ぶと、レッスンに戻ります。"
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "エンコーダーを回してDrumに合わせてください。別の種類の音を入れるための、キットのトラックです。それから、エンコーダーを押してください。",
+          "plus": "B1のCancelを押すと、からではない、いちばん近いトラックに戻ります。"
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "今度は、キットをどこから作るかを選びます。エンコーダーを回してCardに合わせ、押してください。サンプルブラウザーが開きます。",
+          "plus": "Emptyは音がひとつもないキットを作ります。Inputは最初のサンプルを録音する画面を開きます。B1のBackで種類の選択に戻ります。"
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "エンコーダーを回して、リストを見ていきましょう。カードがからのときは、B3を押して、最初から入っている音に切りかえてください。パーカッションのフォルダーに合わせたら、エンコーダーを押して開きます。",
+          "plus": "B1でひとつ上のフォルダーに戻ります。B2をオンにすると、ファイルに合わせるたびに音が鳴ります。"
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "シェイカー、タンバリン、コンガなどの音に合わせて、Shiftを押しながらパッドをたたいてください。次のあいているパッドに、その音が読み込まれます。2個か3個、読み込みましょう。Sample Selectを押してブラウザーを閉じ、それからエンコーダーを押してください。"
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Play、次にSeq Recordを押して、ドラムに重ねてパーカッションを演奏しましょう。Seq Recordで録音を止めて、Stopを押します。トラックはそれぞれ、自分のクリップに録音されました。それから、エンコーダーを押してください。",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "Aメロとサビ",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "バンドのメンバーは、それぞれ楽譜のファイルを持っています。1枚の楽譜がクリップで、ひとつのトラックの音が書いてあります。シーンは、どのトラックでどのクリップを鳴らすかを決めるカードです。Seqを押してください。Scenesのページに、16個のシーンがパッドと同じ並びで表示されます。",
+          "plus": "別のシーンのページが開いたときは、もう一度Seqを押してScenesに移ってください。",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "画面の上の左のボタン、B1を押してください。選んだトラックのClipsページが開き、画面のいちばん上にScene 1と出ます。右側には、それぞれのトラックと、そこで鳴るクリップが並びます。色のついたマスには、音が入っています。"
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "もう一度B1を押して、Scenesに戻りましょう。"
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "Shiftを押しながら、B2のCaptureを押してください。このあとに選ぶシーンに、今鳴っているクリップの組み合わせが保存されます。",
+          "plus": "B1のCancelで、パッドを選ぶ前にやめられます。音はコピーされず、1回の取り消しで元に戻せます。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "パッド1をたたいてください。シーン1のマスに色がつきました。ここにAメロが保存されました。"
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "パッド2をたたいてください。何も変わって聞こえませんが、それで正解です。新しいシーンには、まだ何も保存されていません。でも、今はこのシーンが選ばれているので、次の変更はここに入ります。"
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "このページでは、マイナスとプラスでトラックを選びます。マイナスを押して、トラック1、ドラムに戻りましょう。",
+          "plus": "ほかのページでは、Pad Bankを押しながらパッドでもトラックを選べます。"
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "サビのために、ドラムのクリップをコピーしましょう。Seqを押したまま、Shiftを押しながらEraseを押し、続けてパッド1、パッド2の順に押します。全部のボタンから指をはなしてください。それから、Seqを押しながらパッド2を押すと、コピーしたクリップが始まります。それから、エンコーダーを押してください。",
+          "plus": "Seqを押しているあいだ、うすく光るパッドには音が入っていて、明るく光るパッドが再生中のクリップです。クリップはシーンのあいだで共有されるので、コピーを使えばAメロはそのまま残ります。"
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Sampleを押して、パッドでドラムを演奏できるStageに戻りましょう。Play、次にSeq Recordを押して、スネアやクラッシュの音を足してください。Seq Recordで録音を止めて、再生はそのまま続けます。それから、エンコーダーを押してください。"
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "これがサビです。コピーを使ったので、Aメロは変わっていません。Seqを押して、Scenesのページに戻りましょう。",
+          "plus": "Clipsが開いたときは、もう一度Seqを押してください。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "再生中にパッド1をたたいて、Aメロを始めましょう。パッドが点滅し、次の小節で切りかわります。だから、リズムがずれません。"
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "少し聞いてから、パッド2をたたいてください。次の小節で、サビに戻ります。これで、ライブでパートを切りかえられるようになりました。",
+          "plus": "ほかのどのページからでも、SeqとShiftを押しながらパッドを押すとシーンを始められます。"
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "ミュートとソロ",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "ミキサーを開きましょう。Pad FXを押しながら、Knob FXを押してください。ミキサーでは、パッドひとつがトラック1本を表します。",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Muteを押してください。トラックのミュートは、演奏者が手をひざに置いて休むようなものです。音は止まりますが、消えてなくなるわけではありません。",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "パッド2をたたいてください。赤くなって、パーカッションが聞こえなくなります。ミュートモードでは、パッドをたたくたびに、そのトラックのミュートがオンになったりオフになったりします。",
+          "plus": "設定でMute quantizeがオンのときは、グリッドの次のステップまで待ってからミュートされ、そのあいだパッドが点滅します。"
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "Shiftを押しながら、パッド1をたたいてください。白くなります。これがソロで、ドラムだけが聞こえます。"
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "Shiftを押しながら、Muteを押してください。ソロが解除されて、全部のトラックが一度に戻ります。"
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "もう一度Muteを押して、ミュートモードを終わりましょう。パッドは、また普通に音を鳴らします。"
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "音が止まるハイハット",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "ドラマーがハイハットを閉じると、オープンハイハットの音はぴたりと止まります。これをまねするのが、ミュートグループです。Sampleを押して、トラック1のStageページに戻りましょう。",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "パッド3、クローズハイハットをたたいてください。Stageに、このパッドのページが表示されます。"
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "画面の上の真ん中のボタン、B2を押して、Playのページを開いてください。ここでは、K1でMonoかPolyを選び、K2でミュートグループを決めます。"
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "K2を回して、グループ1に合わせてください。グループ0は、グループなしという意味です。",
+          "plus": "ミュートグループは、同じグループのほかのパッドの音を止めます。たたいたパッド自身の音は止めません。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "次に、オープンハイハットか、長く鳴るシンバルのパッドをたたいて、K2で同じグループ1に入れてください。オープンハイハットをたたき、すぐにクローズハイハットをたたきます。オープンの音が、ぴたりと止まります。エンコーダーを押して、終わりましょう。",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

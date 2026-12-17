@@ -1,0 +1,301 @@
+{
+  "id": "07-mixer",
+  "titre": "Miksowanie",
+  "minutes": 15,
+  "intro": "Otworzysz mikser, ustawisz głośność i panoramę, użyjesz wspólnego pogłosu, dodasz efekt do ścieżki i zagrasz efektami na żywo.",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "Beat do miksu",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Pomyśl o chórze. Jeśli basy śpiewają dwa razy za głośno, nie słychać już sopranów. Miksowanie polega na tym, żeby każda ścieżka znalazła swoje miejsce, a całość brzmiała czysto. Najpierw potrzebujemy beatu, który gra w pętli.",
+          "termes": [
+            "mixer",
+            "piste"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Naciśnij Seq Record, żeby przygotować nagrywanie.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Naciśnij Play. Jeden takt metronomu daje ci czas na przygotowanie: to odliczanie.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Poczekaj na koniec odliczania."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Zagraj krótki beat: stopa na padzie 1, werbel na padzie 2, hi-hat na padzie 3. Gdy ci się spodoba, wciśnij enkoder."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Naciśnij jeszcze raz Seq Record, żeby skończyć nagrywanie. Odtwarzanie trwa dalej: niech gra przez cały miks."
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "Głośność i panorama",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Przytrzymaj Pad FX i naciśnij Knob FX. Oto mikser. Każda ścieżka to pionowy pasek, jak na stole mikserskim, z numerem, wskaźnikiem poziomu, który rusza się razem z dźwiękiem, i faderem.",
+          "plus": "Mikser jest też na padzie 9, Mixer, na stronie Go w Menu."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "W mikserze pady nie grają dźwięków: wybierają kanał. Uderz w pad 1, żeby wybrać ścieżkę 1, twoją perkusję. Jej pasek się zapala.",
+          "plus": "Obracanie enkodera też przechodzi ze ścieżki na ścieżkę. Pad pustej ścieżki otwiera kafelki nowej ścieżki."
+        },
+        {
+          "geste": "FADER, PLUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Rusz faderem, czyli suwakiem na samplerze: ścieżka robi się w miksie głośniejsza albo cichsza. Potem przytrzymaj przycisk plus. Otwiera się widok ścieżki, z jej faderem, panoramą i wysyłkami. Przytrzymaj minus, żeby wrócić do pasków, a potem wciśnij enkoder.",
+          "plus": "W prawdziwym utworze ustaw każdą ścieżkę faderem tak, żeby żadna nie zagłuszała innych. Widok ścieżki pokazuje też mute i solo."
+        },
+        {
+          "geste": "SHIFT + K1",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Panorama umieszcza dźwięk między lewym a prawym głośnikiem. Jeśli etykieta Sends nie świeci, naciśnij B1. Potem przytrzymaj Shift i obróć gałkę K1: perkusja przesuwa się w lewo albo w prawo. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Z Shift dolny rząd pokazuje panoramę, wyjście i wysyłkę D.",
+          "termes": [
+            "panoramique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "Wspólny pogłos",
+      "etapes": [
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Wysyłka kieruje część dźwięku ścieżki na bus, czyli osobny kanał ze wspólnym efektem, jak jedna sala koncertowa dla całego chóru. Naciśnij Pad Bank: pady wybierają teraz busy i master.",
+          "termes": [
+            "envoi",
+            "bus"
+          ]
+        },
+        {
+          "geste": "TAP PAD 9",
+          "controle": {
+            "type": "Pad",
+            "id": 8
+          },
+          "voix": "Uderz w pad 9. Wybrany jest bus A.",
+          "plus": "Po Pad Bank pady 1 do 8 to submiksy, 9 do 12 to busy A do D, pad 15 to wejście, a pad 16 to master."
+        },
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Naciśnij B1, żeby pokazać FX, łańcuch efektów busa. Przyciskiem plus przejdź na znak plus na ekranie, a potem wciśnij enkoder, żeby otworzyć wybór efektu."
+        },
+        {
+          "geste": "PICK SPACE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obróć enkoder do rodziny Space, czyli pogłosów, i wciśnij go."
+        },
+        {
+          "geste": "PICK REVERB",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obróć do Reverb i wciśnij enkoder. Mikser wraca, z pogłosem na busie A. Fader ustawia teraz powrót z busa, czyli przetworzony dźwięk, który wraca do miksu.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "SEND A, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Naciśnij Pad Bank, żeby wrócić do ścieżek, i uderz w pad 1. Naciskaj B1, aż zaświeci się Sends, a potem obróć K1 mniej więcej na trzydzieści procent: perkusja brzmi teraz jak w dużej sali. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Wysyłka ścieżki z zestawem wysyła cały zestaw. Dla jednego pada użyj wysyłek pada na stronie Sample."
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "Efekt i master",
+      "etapes": [
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Insert siedzi bezpośrednio na drodze dźwięku ścieżki, jak filtr na obiektywie aparatu. Naciśnij B1, żeby pokazać FX, przyciskiem plus przejdź na znak plus na ekranie, a potem wciśnij enkoder.",
+          "termes": [
+            "insert"
+          ]
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obróć enkoder do Dirt, rodziny, która brudzi dźwięk, i wciśnij go."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Wybierz Drive i wciśnij enkoder. Tylko perkusja robi się brudniejsza i bardziej przesterowana. Gałki od K1 do K3 ustawiają efekt."
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Naciśnij krótko Mute. Efekt robi się szary: jest pominięty. Naciśnij jeszcze raz, żeby go włączyć. Takie przełączanie to najlepszy sposób, żeby ocenić efekt. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "MASTER COMP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            16
+          ],
+          "voix": "Cały miks spotyka się na masterze, czyli wyjściu końcowym. Naciśnij Pad Bank, uderz w pad 16, a potem naciśnij B3. To kompresor mastera, który wyrównuje poziom. Wciśnij enkoder, żeby go włączyć.",
+          "plus": "K1 ustawia ilość kompresji, K2 ratio, a K3 szybkość. Lampki po prawej stronie ekranu: czerwona oznacza, że jesteś blisko przesterowania.",
+          "termes": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "Efekty na żywo",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Naciśnij Sample, żeby wyjść z miksera. Pady znów grają twoje dźwięki."
+        },
+        {
+          "geste": "PRESS KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx"
+          },
+          "voix": "Naciśnij Knob FX. Gałki sterują teraz efektem, którym możesz grać na żywo, na każdej stronie."
+        },
+        {
+          "geste": "PICK, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obróć enkoder, żeby wybrać efekt, a potem go wciśnij, żeby wczytać."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Uderzaj w pady, żeby przepuścić je przez efekt, a potem obracaj K1, K2 i K3: dźwięk zmienia się na żywo. Naciśnij jeszcze raz Knob FX, żeby wyjść, a potem wciśnij enkoder, żeby przejść dalej.",
+          "plus": "B1 i B2 pamiętają dwa ustawienia, A i B, a fader przechodzi od jednego do drugiego. B3 pomija efekt."
+        },
+        {
+          "geste": "PAD FX, PUNCH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Naciśnij Pad FX. Każdy pad staje się chwilowym efektem, czyli punch. Przytrzymaj pad: efekt gra, dopóki go trzymasz, i jest głębszy, gdy naciskasz mocno. Potem naciśnij Sample, żeby pady znów grały twoje dźwięki, i wciśnij enkoder.",
+          "plus": "B2 wybiera między masterem a wybraną ścieżką. B3, Keep, zachowuje w klipie efekty punch z ostatniego przebiegu."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Naciśnij Stop. Żeby ocenić miks, zadaj sobie trzy pytania. Czy słyszę każdą ścieżkę? Czy jedna ścieżka zajmuje całe miejsce? Czy lampki dochodzą do czerwonego? Posłuchaj też bardzo cicho: dobry miks pozostaje czysty."
+        }
+      ]
+    }
+  ]
+}

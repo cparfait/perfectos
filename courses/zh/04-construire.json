@@ -1,0 +1,336 @@
+{
+  "id": "04-construire",
+  "titre": "搭建",
+  "minutes": 14,
+  "intro": "你会把声音分到几条音轨上，做出主歌和副歌，现场来回切换，给音轨静音，再让两个踩镲互相切断。",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "一类声音一条音轨",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "我正在把一套鼓组加载到 1 号音轨。想象一个小乐队：每个乐手都有自己的乐器，这就是一条音轨。每条音轨放一类声音，这样你就能单独调整它，或者让它静音，不影响其他的。",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "首先需要一段鼓的循环。像上一课那样做：按 Seq Record，再按 Play，敲底鼓和军鼓，然后按 Seq Record 停止录音，再按 Stop。最后按下转轮。",
+          "plus": "想要两小节的循环，录音之前先按住 Seq，再转动 K1。",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "按住 Pad Bank，再按 2 号打击垫，选择 2 号音轨。它是空的，所以屏幕会列出音轨的类型：Drum、Keygroup、Plugin、MIDI 和 Audio。最后一张卡片 Learn，会带你回到课程。"
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "把转轮转到 Drum，这是鼓组音轨，用来放另一类声音，然后按下转轮。",
+          "plus": "B1，也就是 Cancel，会回到最近的一条非空音轨。"
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "屏幕现在会列出鼓组的来源。把转轮转到 Card，然后按下去。采样浏览器打开了。",
+          "plus": "Empty 会新建一套没有声音的鼓组，Input 会打开录音，录它的第一个采样。B1，也就是 Back，回到类型列表。"
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "转动转轮，浏览列表。如果你的卡是空的，就按 B3 切换到原厂声音。选到一个打击乐文件夹时，按下转轮打开它。",
+          "plus": "B1 返回上一层文件夹。打开 B2 后，选到哪个文件就会播放哪个文件。"
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "选一个沙锤、铃鼓或者康加鼓的声音，按住 Shift，敲一个打击垫：声音会加载到下一个空的打击垫上。加载两三个声音。按 Sample Select 关闭浏览器，然后按下转轮。"
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "按 Play，再按 Seq Record，跟着鼓敲你的打击乐。按 Seq Record 停止录音，再按 Stop。每条音轨都录进了自己的片段里。然后按下转轮。",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "主歌和副歌",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "每个乐手都有一个乐谱夹：每张乐谱就是一个片段，里面是一条音轨的音符。场景就是一张单子，写着每条音轨播放哪个片段。按 Seq：Scenes 页面会显示 16 个场景，排列和打击垫一样。",
+          "plus": "如果打开的是另一个场景页面，就再按 Seq，直到进入 Scenes。",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "按 B1，屏幕上方左边的按键。你会看到所选音轨的 Clips 页面，顶部栏显示场景 1。右边是每条音轨，还有它正在播放的片段。有颜色的格子里有音符。"
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "再按一次 B1，回到 Scenes。"
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，再按 B2，也就是 Capture。接下来你选的场景，会记住现在正在播放的片段。",
+          "plus": "在选打击垫之前，按 B1，也就是 Cancel，可以放弃。音符不会被复制，撤销一次就能还原。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "敲 1 号打击垫。场景 1 的格子有了颜色：它记住了你的主歌。"
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "敲 2 号打击垫。你听不出变化，这很正常：新场景里什么都没有记。但它现在是当前场景，下一次改动就会记到它里面。"
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "在这个页面上，减号键和加号键用来选音轨。按减号键，回到 1 号音轨，也就是鼓。",
+          "plus": "在其他地方，按住 Pad Bank 再按一个打击垫，也能选音轨。"
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "我们把鼓的片段复制一份，用来做副歌。按住 Seq，再按 Shift 加 Erase，接着按 1 号打击垫，再按 2 号打击垫。全部松开。然后按住 Seq，按 2 号打击垫：复制出来的片段就启动了。最后按下转轮。",
+          "plus": "按住 Seq 时，微亮的打击垫里有音符，很亮的那个是正在播放的片段。片段是各个场景共用的：在副本上改，主歌就不会受影响。"
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "按 Sample 回到 Stage，在这里打击垫演奏的是鼓。按 Play，再按 Seq Record，加上几下军鼓或者碎音镲。按 Seq Record 停止录音，让播放继续。然后按下转轮。"
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "这就是你的副歌。主歌没有变，因为你改的是副本。按 Seq，回到 Scenes 页面。",
+          "plus": "如果打开的是 Clips，就再按一次 Seq。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "播放的时候，敲 1 号打击垫，启动主歌。打击垫会闪烁，到下一小节才切换，这样节奏不会乱。"
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "听一会儿，再敲 2 号打击垫：副歌会在下一小节回来。你正在现场切换段落。",
+          "plus": "在其他任何页面，按住 Seq 和 Shift，再按一个打击垫，也能启动场景。"
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "静音和独奏",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "打开混音台：按住 Pad FX，再按 Knob FX。在混音台上，每个打击垫代表一条音轨。",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "按 Mute。让一条音轨静音，就像一个乐手把手放在膝盖上：它不出声了，但没有被删掉。",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "敲 2 号打击垫。它变成红色，你就听不到打击乐了。在静音模式下，敲打击垫会让它的音轨静音，或者恢复声音。",
+          "plus": "如果在设置里打开了 Mute quantize，静音会等到网格的下一步才生效，这时打击垫会闪烁。"
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，敲 1 号打击垫。它变成白色：这叫独奏，你只能听到鼓。"
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，再按 Mute：所有音轨一下子都回来了，独奏也取消了。"
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "再按一次 Mute，退出静音模式。打击垫又能正常演奏了。"
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "互相切断的踩镲",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "鼓手合上踩镲的时候，打开的镲声会马上停住。我们用静音组来模仿这个效果。按 Sample，回到 1 号音轨的 Stage 页面。",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "敲 3 号打击垫，也就是闭合的踩镲。Stage 现在显示的是这个打击垫的页面。"
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "按 B2，屏幕上方中间的按键，打开 Play 页面。在这里，K1 设置 Mono 或者 Poly，K2 设置静音组。"
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "把 K2 转到第 1 组。第 0 组表示不分组。",
+          "plus": "静音组会切断同组的其他打击垫，但不会切断打击垫自己。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "现在敲打开的踩镲，或者一个很长的镲声，用 K2 把它也放进第 1 组。敲打开的踩镲，再马上敲闭合的：打开的声音立刻停住。按下转轮结束。",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

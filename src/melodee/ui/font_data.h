@@ -13,6 +13,7 @@ extern "C" const unsigned char melodee_rubik_start[], melodee_rubik_end[], melod
     melodee_plex_start[], melodee_plex_end[], melodee_manrope_start[], melodee_manrope_end[],
     melodee_pixel_start[], melodee_pixel_end[],
     melodee_vt323_start[], melodee_vt323_end[], melodee_pixelnarrow_start[], melodee_pixelnarrow_end[],
+    perfect_zh_start[], perfect_zh_end[], perfect_ja_start[], perfect_ja_end[], perfect_ko_start[], perfect_ko_end[],
     melodee_nationalpark_start[], melodee_nationalpark_end[]; // the built-in MIDI FX's screens (note_fx_screens/), not offered
 
 namespace melodee::ui {
@@ -27,5 +28,8 @@ inline const std::array<FaceData, faces.size()> face_data {{
     {melodee_pixel_start, melodee_pixel_end},
     {melodee_vt323_start, melodee_vt323_end},
     {melodee_pixelnarrow_start, melodee_pixelnarrow_end},
+    {perfect_zh_start, perfect_zh_end},
+    {perfect_ja_start, perfect_ja_end},
+    {perfect_ko_start, perfect_ko_end},
 }};
 }

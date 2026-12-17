@@ -14,7 +14,8 @@
 namespace melodee::ui {
 struct Face { const char* name; float em, cap; int narrow = -1; float scale = 1; }; // scale: an outline face's size against Rubik's, so its capitals match
 constexpr unsigned face_choices = 8; // the first eight: Settings' Font
-constexpr std::array<Face, 9> faces {{
+constexpr unsigned chinese_face = 9, japanese_face = 10, korean_face = 11; // Perfect'OS: a string with their letters, whatever the face (paint.cpp)
+constexpr std::array<Face, 12> faces {{
     {"Rubik", 0, 0},
     {"Inter Tight", 0, 0},
     {"Atkinson", 0, 0},
@@ -24,5 +25,8 @@ constexpr std::array<Face, 9> faces {{
     {"Melodee Pixel", 10, 7, 8},       // tools/gen_pixel_font.py: 100 units a pixel, 1000 to the em
     {"VT323", 0, 0, -1, 1.25f},        // a terminal's pixel letters, narrow; capitals 0.56 em
     {"Melodee Pixel Narrow", 10, 7},   // FM-1's narrow letters (tools/gen_pixel_font.py)
+    {"Perfect ZH", 0, 0, -1, 0.95f},   // tools/gen_cjk_fonts.py: the first start's words and the courses' titles alone
+    {"Perfect JA", 0, 0, -1, 0.95f},
+    {"Perfect KO", 0, 0, -1, 0.95f},
 }};
 }

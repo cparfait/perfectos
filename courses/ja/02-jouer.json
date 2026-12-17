@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "演奏しよう",
+  "minutes": 12,
+  "intro": "キットを演奏し、たたく強さを感じ、バンクとキットを切りかえ、16 Levelsで音を広げます。最後に、パッドの音の高さと音量を調整します。",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "パッド",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "キットとは、箱に入ったドラムセットのようなものです。パッドひとつに音がひとつずつ、セットになっています。今、MPCに最初から入っているキットを、トラック1に読み込んでいます。",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "左下のパッド1をたたいてください。たいていはキック、ドンという低い音です。音が小さいときは、Main Volumeを上げてください。",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "ほかのパッドも、ひとつずつたたいてみましょう。パッド2は、たいていスネア、タンという音です。パッドごとに違う音が鳴ります。エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "パッドは、ピアノの鍵盤のように、たたく強さを感じ取ります。これをベロシティと言います。軽くふれたときの1から、強くたたいたときの127まであります。パッド1を、まずとても弱く、次にしっかりたたいてください。",
+          "plus": "どうたたいても同じ大きさで鳴るときは、Full Levelがオンになっているかもしれません。Shiftを押しながらパッド1で、オンとオフを切りかえます。",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "バンク",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Sampleを長押ししてください。Padsのページが見えます。バンクにある16個のパッドが、名前と波形つきで並んでいます。画面のいちばん上には、Bank Aと出ています。Sampleから指をはなして、元に戻りましょう。"
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "16個のパッドだけでは、ドラムキットには少し足りません。キットには128個のパッドがあり、16個ずつ、AからHまでの8個のバンクに分かれています。Pad Bankを短く押して、バンクBに移りましょう。",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "パッド1をたたいてください。バンクBでは、違う音が鳴ります。バンクがからのときは、何も鳴りません。Main Volumeの近くにあるAからHの文字が、今選ばれているバンクを示します。"
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "バンクAに戻るには、Shiftを押しながら、Pad Bankを短く押します。気をつけてください。Pad Bankの長押しはトラックを選ぶためのもので、バンクは変わりません。",
+          "plus": "キットのページでは、マイナスとプラスでもバンクが変わります。"
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "キットを変える",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "最初から入っている、別のキットを選んでみましょう。Sample Selectを押してください。サンプルブラウザーが開き、画面のいちばん上に、ファイルを読み込む先のパッドが出ます。",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B3 THEN B2",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "画面の上の右のボタン、B3を、Internalと出るまで押してください。MPCに最初から入っている音です。次に、B2のPreviewを押します。これで、ファイルを選ぶたびに音が鳴ります。そのあと、エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "エンコーダーを回して、リストを動かします。フォルダーに合わせて、エンコーダーを押すと開きます。フォルダーをまちがえたら、B1でひとつ上に戻れます。"
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "フォルダーのなかでは、キットが最初に並んでいます。パッドの絵がついているのがキットです。エンコーダーを回してキットに合わせ、エンコーダーを押してください。Load Kitのウィンドウが開きます。"
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "エンコーダーを回してWhole Kitに合わせ、エンコーダーを押してください。キット全体が、色もいっしょに、今のパッドと入れかわります。B1のBackを押すと、何も読み込まずにウィンドウが閉じます。"
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "もう一度Sample Selectを押して、ブラウザーを閉じてください。"
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "新しいキットをパッドで演奏してみましょう。前のキットのほうがよかったですか。そのときは、Shiftを押しながらマイナスを押すと、読み込みを取り消せます。エンコーダーを押して、次に進みましょう。"
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sixteen Levelsは、最後にたたいたパッドの音を、16個のパッド全部に広げる機能です。まず、パッド2をたたいてください。"
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Sixteen Levelsを短く押してください。画面のいちばん上に、Levelsと出ます。これで、どのパッドもパッド2の音を、それぞれ違う強さで鳴らします。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "パッド1をたたいて、次にパッド16をたたいてください。パッド1からパッド16に向かって、同じ音がだんだん大きくなります。指の下に、音量の階段ができました。"
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Sixteen Levelsを押しながらK1を回してTuneに合わせ、指をはなして演奏してください。パッドひとつごとに半音ずつ上がり、小さな鍵盤のようになります。同じやり方でVelocityに戻してから、エンコーダーを押して、次に進みましょう。",
+          "plus": "Sixteen Levelsを押しているあいだ、K2にLow、K3にHighも表示されます。"
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Sixteen Levelsを短く押して、普通のキットに戻りましょう。どのパッドも、また自分の音を鳴らします。"
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "音の高さと音量",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "パッドの音を調整してみましょう。パッド1をたたいて選んでください。"
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Sampleを押してください。パッド1のTrimページが、波形といっしょに表示されます。",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "画面の上の左のボタン、B1を押してください。ラベルがTuneに変わります。K1で音の高さを半音ずつ、K2で細かいチューニングを調整します。",
+          "plus": "レッスンの外のFullモードでは、B1を押すとTuneの前にLayersが出ます。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "ノブK1を、左に少しだけ、数段階回してください。",
+          "plus": "Eraseを押しながらK1を回すと、値が初期設定に戻ります。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "パッド1をたたいてください。キックの音が低くなりました。右に回すと、高くなります。"
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "画面の上の右のボタン、B3のMixを押してください。このページでは、パッドの音量とパンを調整します。",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "K1を回してパッドの音量を変え、パッド1をたたいて、大きくなったか小さくなったか聞いてみましょう。K3で、音を左や右に動かせます。"
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "最後に、ショートカットをひとつ紹介します。Sampleを押しながら、K1とK2を回してください。最後にたたいたパッドの、音の高さと音量が変わります。Sampleを押しているあいだは、パッドをたたいても音は鳴らず、選ぶだけになります。エンコーダーを押して、終わりましょう。"
+        }
+      ]
+    }
+  ]
+}

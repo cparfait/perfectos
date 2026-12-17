@@ -1,0 +1,299 @@
+{
+  "id": "03-enregistrer",
+  "titre": "Nagrywanie",
+  "minutes": 12,
+  "intro": "Ustawisz tempo, nagrasz beat w pętli, poprawisz go, wyrównasz do siatki i ustawisz nuty jedna po drugiej w Step Edit.",
+  "lecons": [
+    {
+      "id": "tempo",
+      "titre": "Tempo i metronom",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Wczytuję zestaw perkusyjny. Wyobraź sobie karuzelę, która ciągle przejeżdża przed tobą. Przy każdym okrążeniu coś na niej kładziesz, a przy następnym wszystko wraca. Tak działa sekwencer w MPC: klip gra w pętli i zachowuje wszystko, co grasz.",
+          "termes": [
+            "sequence",
+            "boucle",
+            "kit"
+          ]
+        },
+        {
+          "geste": "HOLD TAP TEMPO",
+          "controle": {
+            "type": "Button",
+            "id": "TapTempo"
+          },
+          "voix": "Żeby grać razem, potrzebna jest wspólna prędkość: tempo, liczone w uderzeniach na minutę. Przytrzymaj Tap Tempo przez pół sekundy i niczego nie obracaj. Strona Tempo otwiera się i zostaje otwarta.",
+          "plus": "Tempo ustawisz też, stukając w Tap Tempo w rytmie. Gdy go trzymasz i obracasz enkoder, tempo zmienia się o pełne BPM, a strona zamyka się po puszczeniu."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Obróć gałkę K1 mniej więcej na 90. Wolne tempo daje ci czas, żeby dobrze trafiać z uderzeniami. Patrz, jak na kafelku K1 zmienia się liczba.",
+          "plus": "Enkoder zmienia tempo o 0,1 BPM, minus i plus o 1 BPM. K3 ustawia głośność metronomu, B1 zmniejsza tempo o połowę, a B3 je podwaja."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Naciśnij Sample, żeby wrócić na stronę Stage, główną stronę twojej ścieżki.",
+          "plus": "Ponowne przytrzymanie Tap Tempo na stronie Tempo też ją zamyka."
+        },
+        {
+          "geste": "CLICK ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Metronom tyka na każdą miarę, żeby cię prowadzić. Przytrzymaj Shift i naciskaj Tap Tempo, aż na ekranie zobaczysz On. Potem wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Metronom przechodzi przez Off, On i Rec, czyli tylko podczas nagrywania. Na stronie Tempo to samo robi B2, Click."
+        },
+        {
+          "geste": "SEQ + K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0,
+            "avec": "Seq"
+          },
+          "voix": "Nuty twojej ścieżki są w klipie. Nowy klip jest ustawiony na Free: jego długość ustala pierwsze nagranie. Na początek przytrzymaj Seq i obróć K1 na dwa takty. Takt trwa cztery miary.",
+          "termes": [
+            "pattern",
+            "mesure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Nagrywanie w pętli",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Naciśnij Seq Record. Odtwarzanie stoi, więc nagrywanie jest tylko uzbrojone: przycisk miga i czeka.",
+          "plus": "Shift plus pad 4 włącza i wyłącza odliczanie, a twój wybór zostaje zapamiętany. Jeśli odtwarzanie już trwa, Seq Record nagrywa od razu, bez odliczania.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Naciśnij Play. Najpierw słyszysz jeden takt samego metronomu. To odliczanie, tak jak perkusista liczy: raz, dwa, trzy, cztery.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Poczekaj na koniec odliczania. Uderzenia zagrane podczas odliczania nie są zachowywane.",
+          "plus": "Wyjątek: uderzenie w ostatniej szesnastce odliczania trafia na początek nagrania."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Zagraj stopę na padzie 1, w lewym dolnym rogu, na raz i na trzy, razem z metronomem."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Niech pętla gra dalej. Twoja stopa wraca automatycznie. Dodaj werbel na padzie 2, na dwa i na cztery. Każde okrążenie dogrywa kolejne dźwięki i niczego nie kasuje. To właśnie overdub.",
+          "termes": [
+            "overdub"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Przy następnym okrążeniu dodaj hi-hat na padzie 3, na każdą miarę."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Naciśnij jeszcze raz Seq Record. Nagrywanie się kończy, ale pętla gra dalej. Posłuchaj swojego beatu."
+        },
+        {
+          "geste": "ERASE + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            3
+          ],
+          "voix": "Jedno uderzenie hi-hatu za dużo? Podczas odtwarzania przytrzymaj Erase i pad 3 w chwili, gdy przechodzą uderzenia do usunięcia. Te przed nimi i po nich zostają. Potem naciśnij Stop i wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Żeby skasować wszystkie nuty pada: uderz w niego, potem Erase plus Seq Record. Działa od razu, a Shift plus minus je przywraca."
+        }
+      ]
+    },
+    {
+      "id": "recaler",
+      "titre": "Kwantyzacja i swing",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 10",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            10
+          ],
+          "voix": "Nikt nie gra idealnie równo. Kwantyzacja przyciąga każde uderzenie do siatki, jak linijka z magnesem. Rec Quantize robi to podczas nagrywania i na początku jest włączone. Shift razem z padem 10 włącza je i wyłącza. Zostaw je włączone, a potem wciśnij enkoder.",
+          "plus": "Na stronie Clips nagłówek pokazuje magnes z On lub Off. Nuty przyciągają się do Q, siatki klipu.",
+          "termes": [
+            "quantification"
+          ]
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Time Correct wyrównuje nagrany już klip. Przytrzymaj Shift i uderz w pad 14. Otwiera się strona Time Correct: K1 ustawia siłę, K2 siatkę, a K3 swing."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Naciśnij Play, żeby słyszeć pętlę podczas ustawiania."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Obróć K1, siłę, w stronę 100 procent. Przy tej sile nuty trafiają dokładnie w siatkę. Nic jeszcze nie zostało przesunięte: Time Correct zmienia tylko to, jak klip gra.",
+          "plus": "Przy niższej wartości nuty zachowują część twojego wyczucia. Shift plus K1 i Shift plus K2 dodają humanize."
+        },
+        {
+          "geste": "COMPARE WITH B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Naciśnij kilka razy B3, Quantize, prawy przycisk nad ekranem. Porównujesz oryginalną grę z wyrównaną. Zakończ na wyrównanej, a potem wciśnij enkoder."
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "Swing opóźnia co drugie uderzenie, żeby beat bujał, zamiast maszerować. Obróć K3 w stronę 60 procent. Przy 50 jest prosto. Powyżej zaczyna bujać.",
+          "plus": "Swing potrzebuje trochę siły: przy sile 0 procent jego kafelek jest wyszarzony.",
+          "termes": [
+            "swing"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Naciśnij B1, Apply, lewy przycisk nad ekranem. Brzmienie się nie zmienia, ale nuty są teraz naprawdę przesunięte na siatkę.",
+          "plus": "Shift plus minus to cofa. Shift plus B2, All, stosuje te same ustawienia do pozostałych klipów ścieżki."
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i jeszcze raz uderz w pad 14, żeby zamknąć Time Correct."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Naciśnij Stop."
+        }
+      ]
+    },
+    {
+      "id": "step-edit",
+      "titre": "Nuta po nucie",
+      "etapes": [
+        {
+          "geste": "SHIFT + SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "avec": "Shift"
+          },
+          "voix": "Nie musisz grać na żywo. Przytrzymaj Shift i naciśnij Seq, żeby otworzyć Step Edit. Widzisz takt podzielony na kroki, a na nich twoje nuty.",
+          "termes": [
+            "step-edit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 5",
+          "controle": {
+            "type": "Pad",
+            "id": 4
+          },
+          "voix": "Uderz w pad 5, dźwięk, którego jeszcze tu nie było. Zostaje wpisany w miejscu kursora i to jego będziesz ustawiać.",
+          "plus": "W tym trybie B2 idzie do przodu i nic nie wpisuje, a B3 cofa się i usuwa krok. Enkoder przesuwa kursor."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij B1. Nagłówek pokazuje Steps i nazwę dźwięku. Szesnaście padów to teraz szesnaście kroków taktu, tylko dla tego dźwięku.",
+          "plus": "Przytrzymaj Sample i uderz w pad, żeby wybrać inny dźwięk bez wychodzenia z tego trybu."
+        },
+        {
+          "geste": "TAP, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Uderz w pad: jego krok zapala się na ekranie i na padzie. Uderz jeszcze raz, żeby go usunąć. Ustaw kilka kroków, potem naciśnij Play, żeby ich posłuchać, i Stop. Shift razem z B1 wraca do zwykłego trybu, Shift razem z Seq zamyka Step Edit. Na koniec wciśnij enkoder, żeby zakończyć.",
+          "plus": "Przytrzymaj krok i obróć K1 do K3, żeby przypisać ustawienie tylko do tego kroku."
+        }
+      ]
+    }
+  ]
+}

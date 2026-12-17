@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "Granie",
+  "minutes": 12,
+  "intro": "Zagraj na zestawie, poczuj siłę uderzeń, zmień bank i zestaw, rozłóż dźwięk z 16 Levels, a potem ustaw wysokość i głośność pada.",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "Pady",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Zestaw to perkusja spakowana do pudełka: komplet dźwięków, po jednym na pad. Wczytuję fabryczny zestaw z MPC na ścieżkę 1.",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Uderz w pad 1, w lewym dolnym rogu. Często jest to stopa, głębokie bum. Podkręć Main Volume, jeśli jest za cicho.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Uderzaj w pozostałe pady, jeden po drugim. Pad 2 to często werbel, czyli klap. Każdy pad gra inny dźwięk. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Pady czują siłę uderzenia, jak klawisze pianina. Ta siła to velocity, od 1 przy lekkim dotknięciu do 127 przy mocnym uderzeniu. Uderz w pad 1 bardzo delikatnie, a potem zdecydowanie.",
+          "plus": "Jeśli każde uderzenie brzmi tak samo głośno, może być włączone Full Level: Shift plus pad 1 włącza je i wyłącza.",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "Banki",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Przytrzymaj Sample. Widzisz stronę Pads: szesnaście padów banku, każdy ze swoją nazwą i kształtem fali. Nagłówek pokazuje Bank A. Puść Sample, żeby wrócić."
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Szesnaście padów to mało jak na perkusję. Zestaw ma ich sto dwadzieścia osiem, w ośmiu bankach po szesnaście, od A do H. Naciśnij krótko Pad Bank, żeby przejść do banku B.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Uderz w pad 1: w banku B to inny dźwięk albo cisza, jeśli bank jest pusty. Litery od A do H, obok Main Volume, pokazują wybrany bank."
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "Żeby wrócić do banku A, przytrzymaj Shift i naciśnij krótko Pad Bank. Uwaga: przytrzymanie Pad Bank służy do wyboru ścieżki i nigdy nie zmienia banku.",
+          "plus": "Na stronach zestawu minus i plus też zmieniają bank."
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "Zmiana zestawu",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Wybierzmy inny zestaw fabryczny. Naciśnij Sample Select. Otwiera się przeglądarka sampli, a nagłówek pokazuje pad, na który trafi plik.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B3 THEN B2",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Naciskaj B3, prawy przycisk nad ekranem, aż zobaczysz Internal, czyli fabryczne dźwięki MPC. Potem naciśnij B2, Preview: każdy plik zagra, gdy na niego wejdziesz. Następnie wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obracaj enkoder, żeby przewijać listę. Ustaw się na folderze i wciśnij enkoder, żeby go otworzyć. Jeśli to nie ten folder, B1 prowadzi z powrotem wyżej."
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "W folderze najpierw są zestawy: linia z ikoną padów. Obracaj enkoder, aż trafisz na zestaw, i wciśnij go. Otwiera się okno Load Kit."
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obróć enkoder do Whole Kit i wciśnij go: cały zestaw zastępuje twoje pady, razem z kolorami. B1, Back, zamyka okno i nic nie wczytuje."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Naciśnij jeszcze raz Sample Select, żeby zamknąć przeglądarkę."
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Zagraj na padach na nowym zestawie. Wolisz poprzedni? Przytrzymaj Shift i naciśnij minus, żeby cofnąć wczytanie. Wciśnij enkoder, żeby przejść dalej."
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sixteen Levels bierze ostatnio uderzony pad i rozkłada go na szesnaście padów. Najpierw uderz w pad 2."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Naciśnij krótko Sixteen Levels. Nagłówek pokazuje Levels: każdy pad gra teraz dźwięk pada 2, ale z inną siłą."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Uderz w pad 1, potem w pad 16. Od pada 1 do pada 16 ten sam dźwięk gra coraz głośniej: schody głośności pod twoimi palcami."
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Przytrzymaj Sixteen Levels i obróć K1 do Tune, potem puść i graj: każdy kolejny pad jest o pół tonu wyżej, jak na małej klawiaturze. W ten sam sposób przywróć Velocity, a potem wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Przytrzymane 16 Levels pokazuje też Low i High, na K2 i K3."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Naciśnij krótko Sixteen Levels, żeby wrócić do zwykłego zestawu: każdy pad znów gra własny dźwięk."
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "Wysokość i głośność",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Ustawmy jeden pad. Uderz w pad 1, żeby go wybrać."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Naciśnij Sample. Widzisz stronę Trim pada 1, z kształtem fali.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Naciśnij B1, lewy przycisk nad ekranem. Etykieta zmienia się na Tune: K1 ustawia wysokość dźwięku w półtonach, a K2 dokładne strojenie.",
+          "plus": "W trybie Full, poza lekcjami, B1 przechodzi najpierw przez Layers, a potem do Tune."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Obróć gałkę K1 o kilka kroków w lewo.",
+          "plus": "Przytrzymaj Erase i obróć K1: wartość wraca do ustawienia domyślnego."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Uderz w pad 1: stopa brzmi niżej. Po obrocie w prawo brzmiałaby wyżej."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Naciśnij B3, Mix, prawy przycisk nad ekranem. Ta strona ustawia głośność i panoramę pada.",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Obróć K1, głośność pada, a potem uderz w pad 1, żeby usłyszeć go głośniej albo ciszej. K3 ustawia go z lewej albo z prawej strony."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Na koniec jeszcze jeden skrót: przytrzymaj Sample i obracaj K1 i K2. Ustawiają wysokość i głośność ostatniego pada. Dopóki trzymasz Sample, uderzenie w pad wybiera go, ale nie gra. Wciśnij enkoder, żeby zakończyć."
+        }
+      ]
+    }
+  ]
+}

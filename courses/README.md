@@ -16,7 +16,8 @@ entry it relies on in `termes`, so every lesson explains a word the same way.
 ## Files
 
 - `fr/00-bienvenue.json` to `fr/08-morceau.json`: the « Premiers pas » course (docs/fr/premiers-pas) as nine voiced lessons on the device, the first opened by itself at the first start.
-- `make_voice.py`: makes the voice's WAV files from the `voix` texts with Piper.
+- `en`, `de`, `it`, `es`, `pl`, `zh`, `ja`, `ko`: the same courses, step for step, in the other languages.
+- `make_voice.py`: makes the voice's WAV files from the `voix` texts.
 
 ## A step
 
@@ -64,3 +65,7 @@ not in the repository: pick one, check its licence (each Piper voice has its own
 from the dataset it was trained on), and pass its path. `./release.sh` ships what is
 in `build/voice/` as `autorun/perfectos/lessons/<course>/NN.wav`; a step without its
 file is silent. On a host, `$PERFECTOS_LESSONS` names the folder instead.
+
+Chinese and Japanese are spoken by Kokoro and Korean by Supertonic (`--engine`, `--voice`; `VOICE.txt` says which):
+Piper's voices for them may not be shipped (non-commercial or unknown licences).
+`prononciation/<language>.json` spells the names printed on the MPC for a voice that would misread them.

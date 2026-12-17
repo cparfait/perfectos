@@ -67,7 +67,8 @@ void draw_menu(Paint& p, const Snapshot& s) {
         m.chip = "WELCOME"; m.title = "LANGUAGE";
         static const char* const own[language_count][2] { // each language in its own words, UTF-8
             {"English", "LESSONS IN ENGLISH"}, {"Fran\xc3\xa7" "ais", "LE\xc3\x87ONS EN FRAN\xc3\x87" "AIS"},
-            {"Deutsch", "LEKTIONEN AUF DEUTSCH"}, {"Italiano", "LEZIONI IN ITALIANO"}, {"Espa\xc3\xb1" "ol", "LECCIONES EN ESPA\xc3\x91" "OL"}};
+            {"Deutsch", "LEKTIONEN AUF DEUTSCH"}, {"Italiano", "LEZIONI IN ITALIANO"}, {"Espa\xc3\xb1" "ol", "LECCIONES EN ESPA\xc3\x91" "OL"},
+            {"Polski", "LEKCJE PO POLSKU"}, {"简体中文", "中文课程"}, {"日本語", "日本語のレッスン"}, {"한국어", "한국어 레슨"}};
         for (unsigned n = 0; n < language_count; ++n)
             m.items[n] = card_item(Icon::Play, juce::String::fromUTF8(own[n][0]), juce::String::fromUTF8(own[n][1]));
         m.detail = "TURN, THEN PUSH"; m.detail_colour = colour::mid;
@@ -84,7 +85,11 @@ void draw_menu(Paint& p, const Snapshot& s) {
             {{"Jouer la démo", "LE CERCLE, KIT SUR LES PADS"}, {"Premier cours", "LES BASES, PAS À PAS"}, {"Faire un kit", "SUR LE PC : perfectos.local"}},
             {{"Demo spielen", "LE CERCLE, KIT AUF DEN PADS"}, {"Erste Lektion", "DIE GRUNDLAGEN"}, {"Kit machen", "AM PC: perfectos.local"}},
             {{"Suona la demo", "LE CERCLE, KIT SUI PAD"}, {"Prima lezione", "LE BASI, PASSO PASSO"}, {"Fai un kit", "SUL PC: perfectos.local"}},
-            {{"Toca la demo", "LE CERCLE, KIT EN LOS PADS"}, {"Primera clase", "LO BÁSICO, PASO A PASO"}, {"Haz un kit", "EN EL PC: perfectos.local"}}};
+            {{"Toca la demo", "LE CERCLE, KIT EN LOS PADS"}, {"Primera clase", "LO BÁSICO, PASO A PASO"}, {"Haz un kit", "EN EL PC: perfectos.local"}},
+            {{"Zagraj demo", "LE CERCLE NA PADACH"}, {"Pierwsza lekcja", "PODSTAWY"}, {"Zrób zestaw", "NA PC: perfectos.local"}},
+            {{"播放演示", "LE CERCLE 鼓组"}, {"第一课", "一步一步学基础"}, {"制作鼓组", "在电脑上：perfectos.local"}},
+            {{"デモを鳴らす", "LE CERCLE のキット"}, {"最初のレッスン", "基本を一歩ずつ"}, {"キットを作る", "PC で：perfectos.local"}},
+            {{"데모 연주", "LE CERCLE 킷"}, {"첫 레슨", "기초를 차근차근"}, {"킷 만들기", "PC에서: perfectos.local"}}};
         static const Icon icons[3] {Icon::Play, Icon::Check, Icon::Pads};
         const auto& here = ways[ui.settings.language % language_count];
         for (unsigned n = 0; n < 3; ++n) m.items[n] = card_item(icons[n], juce::String::fromUTF8(here[n][0]), juce::String::fromUTF8(here[n][1]));
@@ -111,7 +116,7 @@ void draw_menu(Paint& p, const Snapshot& s) {
     }
     if (ui.menu == menu_help_view && !ui.lesson) { // Perfect'OS: HELP, the page's first four things (shell/page_help.h)
         soft_keys(p, SoftKeys {{"BACK", n ? "HERE" : "HELP", "GO"}, 1, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}});
-        const auto& help = page_help(ui.page, ui.settings.language % language_count == 1);
+        const auto& help = page_help(ui.page, ui.settings.language);
         CardSheet m;
         m.chip = "HELP"; m.title = juce::String(menu_page_name(ui.page)).isEmpty() ? juce::String("PERFECT'OS") : juce::String(menu_page_name(ui.page));
         for (unsigned k = 0; k < help_cards; ++k) m.items[k] = card_item(Icon::Check, juce::String::fromUTF8(help[k].name), juce::String::fromUTF8(help[k].line));

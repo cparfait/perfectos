@@ -1350,6 +1350,21 @@ void stems_scene(Snapshot& s) {
     sheet.frames = 13 * 44100;
 }
 
+// HELP's eleven sets of cards in one language (shell/page_help.h), Perfect'OS.
+#define HELP_PREVIEW(name, page_id, code, n) {"help" name code, [](Shell&, Snapshot& s) { s.ui.page = PageId::page_id; s.ui.menu = menu_help_view; s.ui.settings.language = n; }}
+#define HELP_PREVIEWS(code, n) \
+    HELP_PREVIEW("stage", Stage, code, n), \
+    HELP_PREVIEW("samples", Samples, code, n), \
+    HELP_PREVIEW("record", Record, code, n), \
+    HELP_PREVIEW("chop", Chop, code, n), \
+    HELP_PREVIEW("scenes", Scenes, code, n), \
+    HELP_PREVIEW("patterns", Patterns, code, n), \
+    HELP_PREVIEW("mixer", Mixer, code, n), \
+    HELP_PREVIEW("song", Song, code, n), \
+    HELP_PREVIEW("project", Project, code, n), \
+    HELP_PREVIEW("settingspage", SettingsPage, code, n), \
+    HELP_PREVIEW("tempo", Tempo, code, n)
+
 struct Preview {
     const char* name;
     void (*set)(Shell&, Snapshot&);
@@ -1589,6 +1604,20 @@ const Preview previews[] {
     {"welcomede", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 2; }},
     {"welcomeit", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 3; }},
     {"welcomees", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 4; }},
+    {"welcomepl", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 5; }},
+    {"learnpl", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 0; s.ui.settings.language = 5; }},
+    {"learnendpl", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 8; s.ui.settings.language = 5; }},
+    {"welcomezh", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 6; }},
+    {"learnzh", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 0; s.ui.settings.language = 6; }},
+    {"learnendzh", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 8; s.ui.settings.language = 6; }},
+    {"welcomeja", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 7; }},
+    {"learnja", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 0; s.ui.settings.language = 7; }},
+    {"learnendja", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 8; s.ui.settings.language = 7; }},
+    {"welcomeko", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 2; s.ui.settings.language = 8; }},
+    {"learnko", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 0; s.ui.settings.language = 8; }},
+    {"learnendko", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 8; s.ui.settings.language = 8; }},
+    HELP_PREVIEWS("de", 2), HELP_PREVIEWS("it", 3), HELP_PREVIEWS("es", 4), HELP_PREVIEWS("pl", 5), HELP_PREVIEWS("zh", 6), HELP_PREVIEWS("ja", 7), HELP_PREVIEWS("ko", 8),
+    {"menulanguageend", [](Shell&, Snapshot& s) { s.ui.menu = menu_language_view; s.ui.menu_row = 8; }},
     {"menuwelcomefr", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // Perfect'OS: after the language
     {"menuhelpfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Stage; s.ui.menu = menu_help_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // HELP on Stage
     {"menulearnfr", [](Shell&, Snapshot& s) { s.ui.menu = menu_learn_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }},

@@ -1,0 +1,150 @@
+{
+  "id": "00-bienvenue",
+  "titre": "Witaj",
+  "minutes": 5,
+  "intro": "Dowiedz się, czym jest MPC, co dodaje do niego Perfect'OS, zagraj pierwsze dźwięki na padach i zobacz, jak działają lekcje.",
+  "lecons": [
+    {
+      "id": "lecons",
+      "titre": "Lekcje",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Witaj w systemie Perfect O.S. i rozgość się. Ja w tym czasie wczytuję zestaw perkusyjny. Podłącz słuchawki albo głośniki i ustaw dużą gałkę Main Volume, po lewej stronie ekranu, mniej więcej na jedną czwartą.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Oto jak działają lekcje. Na górze ekranu kilka słów mówi, co zrobić, a przycisk lub pad, którego trzeba użyć, miga. W tym czasie inne przyciski nie działają. Żeby jeszcze raz usłyszeć objaśnienie, obróć enkoder, czyli duże pokrętło, w lewo. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "B1 do B3, Shift, minus i plus, gałki i enkoder nie mają podświetlenia: ich krok widać na ekranie."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Nic, co robisz podczas lekcji, nie jest zapisywane, więc możesz próbować wszystkiego. Żeby wyjść, przytrzymaj przez chwilę wciśnięty enkoder: otworzy się Menu. Pad 16, Leave, kończy lekcję, a B1 zamyka Menu. Wciśnij enkoder, żeby przejść dalej."
+        }
+      ]
+    },
+    {
+      "id": "mpc",
+      "titre": "MPC i Perfect'OS",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "MPC to trzy urządzenia w jednym pudełku. Sampler, do przechowywania nagranych dźwięków, czyli sampli. Automat perkusyjny, żeby grać te dźwięki na szesnastu padach. I sekwencer, który odtwarza w pętli to, co grasz. Wciśnij enkoder, żeby przejść dalej.",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Firma Akai wypuściła pierwsze MPC pod koniec lat osiemdziesiątych. Producenci hip-hopu zaczęli na nim ciąć płyty i grać ich kawałki na padach. Dziś można je spotkać w prawie każdym gatunku. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. działa z karty microSD, zamiast oryginalnej aplikacji. To wersja oparta na Melodee, aplikacji, którą stworzył Kerem Kiliç z Ellic Studio. Niczego nie zmienia w samym MPC: wyjmij kartę, a wszystko będzie jak dawniej. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. dodaje szesnaście ścieżek na projekt, instrumenty plug-in, mikser, efekty, looper i tryb Song do układania utworu. Potrafi też rozdzielić utwór na perkusję, bas, muzykę i wokal. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Gdy MPC jest podłączone przez USB-C, strona http://perfectos.local przesyła pliki i pokazuje instrukcję.",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "titre": "Pierwsze dźwięki",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Spróbujmy od razu. Uderz w pad 1, gumowy kwadrat w lewym dolnym rogu. Słyszysz stopę, czyli bęben basowy. Jeśli jest za cicho, powoli podkręć Main Volume.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Teraz uderz w pad 2, zaraz po prawej. To werbel. Uderz mocniej, potem lżej: pad czuje siłę uderzenia, jak klawisz pianina.",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "Pad 16 jest w prawym górnym rogu. Uderz w niego. Każdy pad gra własny dźwięk, a wszystkie szesnaście tworzy razem zestaw, po angielsku kit.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Graj swobodnie na padach, jak długo chcesz. Spróbuj na zmianę: bum na padzie 1 i klap na padzie 2. Na koniec wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "W następnych lekcjach poznasz sampler, zagrasz na zestawie, nagrasz beat, wczytasz własne dźwięki, potniesz je i zmiksujesz swoje ścieżki. Rób je po kolei. Znajdziesz je w Menu: naciśnij B3, Go, a potem uderz w pad 16, Learn. Wciśnij enkoder, żeby zakończyć."
+        }
+      ]
+    }
+  ]
+}

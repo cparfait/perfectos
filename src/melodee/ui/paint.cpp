@@ -21,6 +21,11 @@ struct AppFace {
     bool set() const { return !files.empty(); }
 } app_face;
 
+// Perfect'OS: a letter only its own faces have (ui/faces.h chinese_face and the next two, tools/gen_cjk_fonts.py).
+bool hangul(juce::juce_wchar c) { return (c >= 0x1100 && c <= 0x11ff) || (c >= 0x3130 && c <= 0x318f) || (c >= 0xac00 && c <= 0xd7ff); }
+bool kana(juce::juce_wchar c) { return c >= 0x3040 && c <= 0x30ff; }
+bool eastern(juce::juce_wchar c) { return (c >= 0x1100 && c <= 0x11ff) || (c >= 0x2e80 && c <= 0xd7ff) || (c >= 0xf900 && c <= 0xfaff) || (c >= 0xff00 && c <= 0xffef); }
+
 // The four weights of a variable font, cloned from its wght axis.
 void load_weights(std::array<juce::Typeface::Ptr, 4>& out, const unsigned char* data, size_t size, const char* name) {
     auto base = juce::Typeface::createSystemTypefaceFor(data, size);
@@ -88,6 +93,30 @@ juce::Font make_font(float size, Weight weight, bool caps) {
     if (tracking != 0) options = options.withKerningFactor(tracking / 1.185f);
     return juce::Font(options);
 }
+
+// The face `value` is set in: the one in use, unless it has Chinese, Japanese or Korean letters, or letters a pixel
+// face lacks (Polish), which Rubik draws. The face in use is put back when this goes. Not for an app's own face.
+struct FaceOf {
+    unsigned was = face_in_use;
+    explicit FaceOf(const juce::String& value) {
+        if (app_face.set() || face_in_use >= chinese_face) return;
+        bool east = false, latin = false;
+        for (auto c : value) {
+            if (c <= 0x7e) continue;
+            if (hangul(c)) { face_in_use = korean_face; return; }
+            if (kana(c)) { face_in_use = japanese_face; return; }
+            if (c >= 0x100 && c <= 0x17f) latin = true;
+            if (eastern(c)) east = true;
+        }
+        if (east) { // Han letters alone: Chinese, unless one is Japanese only
+            face_in_use = chinese_face;
+            for (auto c : value) if (c >= 0x3400 && c <= 0x9fff && !typefaces()[0]->getNominalGlyphForCodepoint(c)) { face_in_use = japanese_face; break; }
+        } else if (latin && pixel_face()) {
+            for (auto c : value) if (c > 0x7e && !typefaces()[0]->getNominalGlyphForCodepoint(c)) { face_in_use = 0; break; }
+        }
+    }
+    ~FaceOf() { face_in_use = was; }
+};
 
 // `value` with each character the face in use has no glyph for put as plain
 // text it has (most faces lack the arrow; the pixel faces some signs).
@@ -278,6 +307,7 @@ ControlsSeen* controls_sink() { return seen_controls; }
 void report_text_issue(const TextIssue& issue) { if (audit) audit->push_back(issue); }
 
 float Paint::width(const juce::String& asked, const Text& style) const {
+    const FaceOf face(asked);
     auto value = shown(asked);
     if (audit && value.isNotEmpty()) { // a string measured: a shorter one drawn after it may be it cut to fit
         if (measured.size() >= measured_kept) measured.erase(measured.begin(), measured.begin() + measured_kept / 2);
@@ -295,7 +325,7 @@ unsigned Paint::narrow_for(const juce::String& value, const Text& style, float w
     if (width(value, style) <= w + 0.5f) return was;
     int narrow = app_face.set() ? -1 : faces[face_in_use].narrow;
     if (narrow >= 0) face_in_use = unsigned(narrow);
-    else if ((face_in_use != 0 || app_face.set()) && !pixel_face()) tight = true;
+    else if (((face_in_use != 0 && face_in_use < chinese_face) || app_face.set()) && !pixel_face()) tight = true;
     return was;
 }
 
@@ -310,12 +340,28 @@ juce::StringArray Paint::wrap(const juce::String& value, Text& style, float w, i
     juce::StringArray words;
     words.addTokens(value, " ", "");
     words.removeEmptyStrings();
+    // Chinese and Japanese put no spaces between words: a line may end before any of their letters, but not before a
+    // mark that closes (no space is added there when lines are joined).
+    std::vector<bool> spaced(size_t(words.size()), true);
+    for (int n = 0; n < words.size(); ++n) {
+        const auto word = words[n];
+        for (int k = 1; k < word.length(); ++k) {
+            const auto c = word[k], before = word[k - 1];
+            if (hangul(c) || !(eastern(c) || (eastern(before) && !hangul(before)))) continue;
+            if (c == 0x3001 || c == 0x3002 || c == 0x30fc || (c >= 0xff00 && c <= 0xff1f && !juce::CharacterFunctions::isLetterOrDigit(c))) continue;
+            words.set(n, word.substring(0, k));
+            words.insert(n + 1, word.substring(k));
+            spaced.insert(spaced.begin() + n + 1, false);
+            break;
+        }
+    }
     style.size = std::max(style.size, type::floor);
     for (;;) {
         juce::StringArray lines;
-        for (const auto& word : words) {
+        for (int n = 0; n < words.size(); ++n) {
+            const auto& word = words[n];
             if (lines.isEmpty()) { lines.add(word); continue; }
-            auto joined = lines[lines.size() - 1] + " " + word;
+            auto joined = lines[lines.size() - 1] + (spaced[size_t(n)] ? " " : "") + word;
             if (width(joined, style) <= w || lines.size() >= most) lines.set(lines.size() - 1, joined);
             else lines.add(word);
         }
@@ -328,6 +374,7 @@ juce::StringArray Paint::wrap(const juce::String& value, Text& style, float w, i
 
 float Paint::text(const juce::String& original, float x, float y, float w, float h, const Text& asked,
                   juce::Justification justify) {
+    const FaceOf face(original);
     auto value = shown(original);
     Text style = asked;
     style.size = std::max(style.size, type::floor);

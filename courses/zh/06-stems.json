@@ -1,0 +1,267 @@
+{
+  "id": "06-stems",
+  "titre": "分轨",
+  "minutes": 15,
+  "intro": "你会把一段循环分离成鼓、贝斯、音乐和人声，演奏这些部分，给它们静音，再把一个打击垫的声音连同效果一起冻结。",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "加载循环",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "想象一个刚出炉的蛋糕：所有材料都混在一起。从唱片上取来的循环也是这样。Stems 功能会把它拆开，把原料还给你：鼓、贝斯、音乐和人声。全部在 MPC 上完成，不用电脑。我们先加载一段循环。",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "敲 13 号打击垫，它在左上角：循环就要放到这里。"
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "按 Sample Select。采样浏览器打开了，顶部栏显示哪个打击垫会收到文件。",
+          "plus": "B3 在 SD 卡和 MPC 的原厂声音之间切换。B2 打开试听：选到哪个文件，就播放哪个文件。",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. 在你的卡上放了一段练习用的循环，就在 Samples 里：鼓、贝斯、和弦和人声，全部混在一起。转动转轮，找到文件 Lesson Stems Loop。如果你在某个文件夹里面，按 B1 返回上一层。选中它以后，按下转轮。"
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "按下转轮，把循环加载到 13 号打击垫上。敲一下打击垫：你就能听到它。"
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "分离循环",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "按 B1，屏幕上方左边的按键。Trim 页面打开了，上面是这段循环的波形。",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "按住 Shift，再按 B3，右边的按键。Stems 窗口会显示四个格子：Drums、Bass、Music 和 Vocals，还会显示每个部分要放到哪个空的打击垫上，以及需要多长时间。",
+          "plus": "B2，也就是 Best，一开始是亮的：分两遍处理，最高分离到 16 kHz。关掉它，速度大约快三倍，但最高只到 11 kHz。采样至少要有一秒长，还需要四个空的打击垫。"
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "记住显示的打击垫编号，然后按 B3，也就是 Separate。分离会在后台进行。一段大约 15 秒的循环，用不了一分钟。",
+          "plus": "想中途停止，就回到 Stems 窗口，按 B1，也就是 Cancel。"
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "请等一下。MPC 正在运行一个小型神经网络，不需要联网。这段时间里，你可以继续演奏。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "好了。四个部分放在循环后面那些空的打击垫上，通常在下一个库里。按加号键换到下一个库，按减号键回来。一个一个敲：鼓、贝斯、音乐，然后是人声。按下转轮继续。",
+          "plus": "每个分轨的播放方式都和原来的打击垫一样：开头一样，结尾一样，音高也一样。文件保存在 PerfectOS、Samples、Stems 里。",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "现在，同时敲这四个打击垫。你会听到原来的循环，又拼回来了。分开以后，你可以只留人声、不要鼓，也可以单独拿鼓来切。按下转轮继续。",
+          "plus": "只要按一次 Shift 加减号键，也就是撤销，就能一下子去掉这四个打击垫。"
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "静音和独奏",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "按 Mute。现在敲打击垫，不会播放它的声音，而是让它静音或者恢复。什么都不会被删掉。",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "敲人声的打击垫：它亮起红灯，已经静音了。然后按住 Shift，敲贝斯的打击垫：这叫独奏，你只能听到贝斯。按下转轮继续。"
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "按住 Shift，再按 Mute，恢复所有声音，然后按 Mute，退出静音模式。接着敲鼓的打击垫，选中它，再按下转轮。"
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "冻结打击垫",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "第二个思路：这次不是分离，而是冻结。当一个打击垫加上效果，声音正合你意的时候，你可以把它变成一个新的采样，就像给摆好盘的菜拍一张照片。对单个打击垫来说，这叫 Flatten。按下转轮继续。",
+          "plus": "冻结可以腾出效果器的插槽和处理器的性能，还能让你把加工过的声音当成全新的采样，继续加工。",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "按住 Shift，再按 Knob FX。你会看到一条效果链，也就是一排插槽，声音从一个效果器走到下一个效果器。",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "反复按 B3，直到顶部栏显示你的打击垫，比如 PAD B01：这是这个打击垫自己的效果链，有四个插槽。然后用加号键移到加号插槽，再按下转轮。",
+          "plus": "B3 会在各条效果链之间切换：音轨、总线、总输出，然后是你最后敲的打击垫。"
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "效果器列表打开了。效果器是按类别排列的。把转轮转到 Dirt，这一类会把声音弄脏，然后按下转轮。"
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "把转轮转到 Drive，然后按下转轮。敲一下打击垫：它的声音现在失真了。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "转动屏幕下方的旋钮 K1，调整效果。敲打击垫听一听。",
+          "plus": "K2 和 K3 调整这个效果器的其他数值。"
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，再按 B1，也就是 Flatten。MPC 会把打击垫播放一遍，把声音连同效果一起录成新的采样，放在同一个打击垫上。效果链会清空。",
+          "plus": "冻结的声音保存在 Samples、Flattened 里。打击垫的音量、声像和发送都不变。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "敲一下打击垫：声音一样，但效果已经刻在里面了。如果你不喜欢这个结果，就按住 Shift，再按减号键撤销。按下转轮继续。"
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "重采样",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            11
+          ],
+          "voix": "最后一个工具，重采样：把 MPC 正在播放的声音录下来，变成采样。在你自己的工程里，按住 Shift，敲 11 号打击垫，再敲一个空的打击垫。整个片段就会放到这个打击垫上，可以用 Chop 来切了。按下转轮结束。",
+          "plus": "重采样会录下所选的片段，以及所有正在播放的音轨。在 Song 页面上，它会录下整首歌。",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}

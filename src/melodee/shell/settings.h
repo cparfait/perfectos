@@ -29,9 +29,9 @@
 namespace melodee {
 
 // Perfect'OS's lesson languages, Settings::language's order: the voice folder (lessons/<code>), the name.
-constexpr unsigned language_count = 5;
-inline constexpr const char* language_codes[language_count] {"en", "fr", "de", "it", "es"};
-inline constexpr const char* language_names[language_count] {"English", "Francais", "Deutsch", "Italiano", "Espanol"};
+constexpr unsigned language_count = 9;
+inline constexpr const char* language_codes[language_count] {"en", "fr", "de", "it", "es", "pl", "zh", "ja", "ko"};
+inline constexpr const char* language_names[language_count] {"English", "Francais", "Deutsch", "Italiano", "Espanol", "Polski", "Chinese", "Japanese", "Korean"}; // plain ASCII: Settings and the soft keys
 
 // How a knob or the fader takes over a value it does not sit at (the MPC's
 // MIDI Config): Pickup waits until it reaches the value, Scaled moves the

@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "本体を知ろう",
+  "minutes": 12,
+  "intro": "MPC Sampleの操作をひと回りします。ページ、画面の上のB1からB3、下のK1からK3、Shift、Menu、そして取り消しです。",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "操作をひと回り",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "本体をひと回りしてみましょう。車の運転席を思い浮かべてください。スイッチはたくさんありますが、一度に使うのは少しだけで、それぞれに決まった場所があります。音を鳴らせるように、今キットを読み込んでいます。",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "真ん中にあるのが、演奏するための16個のパッドです。左下のパッド1をたたいてください。",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "画面の左にあるのが、大きなノブ、Main Volumeです。パッドの左にある、縦に動くつまみがフェーダーで、そのすぐ上にShiftボタンがあります。パッドの右にある大きなダイヤルがエンコーダーです。回すことも、押しこむこともできます。エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "右下にあるのが、再生と停止のボタンです。三角がPlayで、再生を始めます。四角がStopです。Playのすぐ上に、Seq Recordがあります。四角いボタン、Stopを押してください。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Sample、Seq、Pad Bank、Erase、それからマイナスボタンとプラスボタンの場所も見ておきましょう。全部おぼえなくても大丈夫です。あとでひとつずつ使います。エンコーダーを押して、次に進みましょう。"
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "画面とページ",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "画面には、ページがひとつ表示されます。目の前に置かれた1枚のカードのようなものです。上にある3つのラベルは、画面のすぐ上のボタン、B1、B2、B3に対応しています。下にある3つのカードは、画面のすぐ下のノブ、K1、K2、K3に対応しています。エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "ルールは簡単です。画面の上に書いてあるものは、B1からB3で選びます。画面の下に書いてあるものは、K1からK3で調整します。今いるのは、音のページ、Stageです。上にTrim、Play、Mixと出ています。エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "画面の上の真ん中のボタン、B2を押してください。ページが変わります。上のラベルのうち、下線がついているのが、今開いているページです。"
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "右のボタン、B3を押してください。また別のページになります。ラベルの下に小さな点が並んでいたら、そのボタンには複数のページがあるというしるしです。もう一度押すと、次のページに変わります。"
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "左のボタン、B1を押して、最初のページ、Trimに戻りましょう。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "画面の下の左にあるノブ、K1を、ゆっくり回してください。左のカードの値が変わります。",
+          "plus": "値が灰色になって小さな線が出たら、ノブの位置と値がずれているというしるしです。そのまま回し続けると、値が追いつきます。"
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shiftと取り消し",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "ボタンによっては、小さな文字で書かれた、ふたつ目の機能があります。キーボードのシフトキーのように、Shiftを押しながら使います。Shiftを押しながら、マイナスを押してください。今した操作が取り消されて、値が元に戻ります。"
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Shiftを押しながら、プラスを押してください。取り消した変更が、もう一度戻ってきます。Perfect O.S.は、最後の512回分の操作をおぼえています。まちがえても、あわてなくて大丈夫です。",
+          "plus": "Shiftを押しながらマイナスを少し長押しすると、取り消しのリストが出ます。B1のBackで閉じます。"
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shiftは、パッドとも組み合わせて使えます。Shiftを押しながら、パッド8をたたいてください。設定のページが開きます。画面の下に、Featuresのカードがあります。"
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Featuresでは、元のアプリと同じページのBasicと、すべてを表示するFullのどちらかを選べます。レッスン中はいつもBasicなので、今はそのままにしておきましょう。Shiftを押しながら、もう一度パッド8をたたいて、設定を閉じてください。",
+          "plus": "レッスンの外では、コースに沿って進められるようにFullのままにしておきましょう。切りかえても何も消えません。ほかのページでは、Shiftを押しながらエンコーダーを押すと、ひとつ前のページに戻ります。"
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "押しているあいだだけ、パッドの役割を変えるボタンもあります。Pad Bankを長押ししてください。画面の上に、Tracks、Move、Copyと出ます。押しているあいだは、パッドでトラックを選べます。指をはなすと、元のページに戻ります。",
+          "plus": "Pad Bankを短く押すとバンクが変わり、長押しするとトラックを選べます。",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "Menuと終わり方",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Menuからは、どこへでも行けます。エンコーダーを少し長押ししてください。ページの上に重なってMenuが開き、上にBack、Here、Goと出ます。レッスン中にMenuで使えるのは、B1とパッド16だけです。B1を押してMenuを閉じてから、エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "レッスンの外では、B3のGoを押すと、16個の行き先がパッドと同じ並びで表示されます。パッド1はStage、パッド14はProject、パッド15はSettings、そしてパッド16は、レッスンのLearnです。いちばん下には、それぞれの行き先のショートカットが出ます。エンコーダーを押して、次に進みましょう。",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "どのページにいるのか、わからなくなりましたか。Sampleを押せば、いつでも音のページ、Stageに戻れます。Sampleを押してください。"
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "最後は、Powerです。短く押すと、終了の画面が開きます。B1でそのまま続け、B2で電源を切り、B3でプロジェクトを保存して元のアプリに戻ります。レッスン中は試さないでください。エンコーダーを押して、終わりましょう。",
+          "plus": "MPC Appに移ったあとは、MPCの電源を切って入れ直すとPerfect'OSに戻ります。ファームウェア1.4では、起動時の質問にYesと答えてください。プロジェクトがもう一度開きます。"
+        }
+      ]
+    }
+  ]
+}

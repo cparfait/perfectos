@@ -23,12 +23,13 @@ their authors may use, are not in this fork.
 ## Lesson voice
 
 The lessons' spoken steps (made by `courses/make_voice.py` into `build/voice/`,
-shipped in release zips as `autorun/perfectos/lessons/`) use Piper's "tom" French
-voice by Tjiho (https://git.bksp.space/Tjiho/French-tts-model-piper, AGPL-3.0),
-and for English lessons "cori" by Bryce Beattie (LibriVox recordings, public
-domain). Piper itself (GPL-3.0) only makes the files. `courses/VOICE.txt`
-travels with them as `licenses/voice/README.txt`. The voice models are not in
-this repository.
+shipped in release zips as `autorun/perfectos/lessons/`) are synthetic:
+a text-to-speech service for French and English; Piper (GPL-3.0) for German, Italian,
+Spanish and Polish; Kokoro-82M (Apache-2.0) for Chinese and Japanese;
+Supertonic 3 (Open RAIL-M) for Korean. The programs only make the files, and
+neither they nor the voice models are in this repository. `courses/VOICE.txt`
+names each voice, with its licence, and travels with the files as
+`licenses/voice/README.txt`.
 
 ## sample-base
 
@@ -193,6 +194,14 @@ commit, is not offered there: the built-in MIDI FX's screens are set in it.
 `build/deps/fonts/` against pinned SHA-256 digests. Release zips include
 each `OFL.txt`. Melodee Pixel is Melodee's own (`src/melodee/ui/fonts/`,
 `tools/gen_pixel_font.py`).
+
+Chinese, Japanese and Korean: `src/melodee/ui/fonts/perfect_zh.ttf`,
+`perfect_ja.ttf` and `perfect_ko.ttf` are the few letters Perfect'OS shows,
+cut by `tools/gen_cjk_fonts.py` from Noto Sans SC, JP and KR, Copyright
+2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source',
+under the SIL Open Font License 1.1, from the same google/fonts commit. They
+are tracked here, with their licence (`perfect_cjk-OFL.txt`), which release
+zips include.
 
 ## Engines
 

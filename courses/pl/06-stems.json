@@ -1,0 +1,267 @@
+{
+  "id": "06-stems",
+  "titre": "Stemy",
+  "minutes": 15,
+  "intro": "Rozdzielisz pętlę na perkusję, bas, muzykę i wokal, zagrasz i wyciszysz te części, a potem zamrozisz dźwięk pada razem z efektami.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Wczytaj pętlę",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Wyobraź sobie ciasto prosto z pieca: wszystko jest wymieszane. Tak samo jest z pętlą znalezioną na płycie. Funkcja Stems rozdziela ją i oddaje ci składniki: perkusję, bas, muzykę i wokal. Wszystko dzieje się w MPC, bez komputera. Zacznijmy od wczytania pętli.",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Uderz w pad 13, w lewym górnym rogu. Tam trafi pętla."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Naciśnij Sample Select. Otwiera się przeglądarka sampli, a nagłówek pokazuje pad, na który trafi plik.",
+          "plus": "B3 przełącza z karty SD na fabryczne dźwięki MPC. B2 włącza odsłuch: każdy plik gra, gdy na niego wchodzisz.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. ma dla ciebie na karcie, w folderze Samples, pętlę próbną: perkusja, bas, akordy i głos, wszystko zmieszane. Obróć enkoder do pliku Lesson Stems Loop. Jeśli jesteś w innym folderze, B1 prowadzi wyżej. Gdy plik jest zaznaczony, wciśnij enkoder."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Wciśnij enkoder, żeby wczytać pętlę na pad 13. Uderz w pad: słyszysz ją."
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "Rozdziel pętlę",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Naciśnij B1, lewy przycisk nad ekranem. Otwiera się strona Trim, z kształtem fali twojej pętli.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij B3, prawy przycisk. Okno Stems pokazuje cztery pola, Drums, Bass, Music i Vocals. Widać tam pusty pad, na który trafi każda część, i to, ile czasu to zajmie.",
+          "plus": "B2, Best, jest na początku włączone: rozdzielanie do 16 kiloherców w dwóch przebiegach. Wyłączone działa około trzech razy szybciej, ale tylko do 11 kiloherców. Potrzebny jest sampel o długości co najmniej jednej sekundy i cztery puste pady."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Zapamiętaj pokazane numery padów, a potem naciśnij B3, Separate. Praca toczy się w tle. Przy pętli trwającej około piętnastu sekund zajmie to niecałą minutę.",
+          "plus": "Żeby przerwać w trakcie, wróć do okna Stems i naciśnij B1, Cancel."
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "Poczekaj chwilę. W MPC pracuje mała sieć neuronowa, bez internetu. W tym czasie możesz dalej grać."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Gotowe. Cztery części są na pustych padach za twoją pętlą, często w następnym banku. Naciśnij przycisk plus, żeby zmienić bank, a minus, żeby wrócić. Uderzaj w nie po kolei: perkusja, bas, muzyka, a potem wokal. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Każdy stem gra jak oryginalny pad: ten sam początek, ten sam koniec, to samo strojenie. Pliki są w PerfectOS, Samples, Stems.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Teraz uderz we wszystkie cztery pady naraz. Słyszysz swoją oryginalną pętlę, złożoną z powrotem. Osobno pozwalają ci zostawić wokal bez perkusji albo samą perkusję, żeby ją pociąć. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Jedno Shift plus minus, czyli cofnięcie, usuwa wszystkie cztery pady naraz."
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "Mute i solo",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Naciśnij Mute. Teraz uderzenie w pad wycisza go albo przywraca, zamiast na nim grać. Nic nie jest kasowane.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Uderz w pad z wokalem. Zapala się na czerwono: jest wyciszony. Potem przytrzymaj Shift i uderz w pad z basem. To solo: słychać tylko bas. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij Mute, żeby wszystko przywrócić, a potem naciśnij Mute, żeby wyjść z trybu mute. Następnie uderz w pad z perkusją, żeby go wybrać, i wciśnij enkoder."
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "Zamroź pad",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Drugi pomysł: zamiast rozdzielać, zamrażamy. Gdy pad razem z efektami brzmi tak, jak chcesz, możesz zrobić z niego nowy sampel, jak zdjęcie pięknie podanego dania. Dla jednego pada nazywa się to Flatten. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Zamrażanie zwalnia miejsca na efekty i moc procesora, a przetworzony dźwięk możesz dalej obrabiać jak całkiem nowy sampel.",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij Knob FX. Widzisz łańcuch efektów, rząd miejsc, w którym dźwięk przechodzi z jednego efektu do następnego.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Naciskaj B3, aż nagłówek pokaże nazwę twojego pada, na przykład PAD B01. To własny łańcuch pada, cztery miejsca. Potem przyciskiem plus przejdź na znak plus na ekranie i wciśnij enkoder.",
+          "plus": "B3 przechodzi z łańcucha na łańcuch: ścieżka, bus, master, potem ostatnio uderzony pad."
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Wybór efektu jest otwarty. Efekty są ułożone rodzinami. Obróć enkoder do Dirt, rodziny, która brudzi dźwięk, i wciśnij go."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obróć enkoder do Drive i wciśnij go. Uderz w pad: jego dźwięk jest teraz przesterowany."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Obróć gałkę K1, pod ekranem, żeby ustawić efekt. Uderz w pad, żeby posłuchać.",
+          "plus": "K2 i K3 ustawiają pozostałe wartości efektu."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij B1, Flatten. MPC gra pad jeden raz i nagrywa dźwięk razem z efektem jako nowy sampel na tym samym padzie. Łańcuch zostaje opróżniony.",
+          "plus": "Zamrożony dźwięk jest w Samples, Flattened. Głośność, panorama i wysyłki pada się nie zmieniają."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Uderz w pad. To ten sam dźwięk, ale efekt jest w nim zapisany na stałe. Jeśli wynik ci się nie podoba, przytrzymaj Shift i naciśnij minus, żeby cofnąć. Wciśnij enkoder, żeby przejść dalej."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "Resampling",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            11
+          ],
+          "voix": "Ostatnie narzędzie to resampling: nagrywanie tego, co gra MPC, żeby zrobić z tego sampel. W swoim projekcie przytrzymaj Shift, uderz w pad 11, a potem w pusty pad. Cały twój klip trafia na ten pad, gotowy do pocięcia w Chop. Wciśnij enkoder, żeby zakończyć.",
+          "plus": "Resampling bierze wybrany klip ze wszystkimi grającymi ścieżkami. Na stronie Song nagrywa cały utwór.",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}
