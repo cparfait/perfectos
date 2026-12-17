@@ -131,7 +131,7 @@ void Context::song_to_pattern() {
         for (unsigned n = 0; n < song.count && free; ++n) free = song.clips[n].pattern != p;
         if (free) column = int(p);
     }
-    if (column < 0) { notice(ui::Icon::Ban, "No empty pattern"); return; }
+    if (column < 0) { notice(ui::Icon::Ban, "No empty clip"); return; }
     Edit edit;
     edit.what = "Song to " + pattern_name(unsigned(column));
     edit.track = ui.track;
@@ -147,7 +147,7 @@ void Context::song_to_pattern() {
     if (edit.column_after.empty()) { notice(ui::Icon::Ban, "No notes"); return; }
     for (const auto& [t, value] : edit.column_after) restore_pattern(t, unsigned(column), value);
     std::string what = edit.what;
-    edits.push(std::move(edit));
+    if (!edits.push(std::move(edit))) return;
     dirty = true;
     const std::string to = pattern_name(unsigned(column)); // "B5 · 128 bars": the song was longer; "notes full": some left out
     notice(ui::Icon::Pattern, cut ? to + " \xc2\xb7 128 bars" : full ? to + " \xc2\xb7 notes full" : what);

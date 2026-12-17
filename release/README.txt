@@ -5,14 +5,14 @@ Perfect'OS is a groovebox that runs on the MPC Sample in place of the
 stock app. It is a fork of Melodee by Kerem Kilic (Ellic Studio): 16
 tracks, one per pad, each a kit of samples, a sampled instrument
 (keygroup), a VST3, LV2, CLAP or VST2 instrument, a MIDI track or an audio
-track. Patterns, sequences and a song, a looper, a mixer and effect chains
+track. Clips, scenes and a song, a looper, a mixer and effect chains
 that take plug-in effects.
 
 Perfect'OS changes nothing on the MPC itself, only files on the microSD
 card. If it fails to start, or crashes, the stock MPC app comes back. Back
 up the card before you install it.
 
-Perfect'OS is Melodee 0.14.2 with its own name, boot art, boot sound, page,
+Perfect'OS is Melodee 0.18.1 with its own name, boot art, boot sound, page,
 lessons, Song to Kit and Beat-Train. What each version changed is in
 CHANGELOG-PERFECTOS.md, beside this file; what Melodee changed is Melodee's,
 in CHANGELOG.md.

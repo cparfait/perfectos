@@ -2,7 +2,8 @@
 
 Précédent : [MIDI et synchronisation](midi-and-sync.md) · [Sommaire](../GUIDE.md) · Suivant : [Beat-Train](beat-train.md)
 
-**En bref :** un projet, c'est tout ton travail (séquences, sons et réglages)
+**En bref :** un projet, c'est tout ton travail (clips, scènes, sons et
+réglages)
 rangé dans un fichier sur la carte SD, la petite carte mémoire glissée dans
 le MPC. Perfect'OS enregistre ton projet tout seul pendant que tu travailles
 (c'est l'autosave). Ce chapitre explique comment ouvrir, enregistrer et
@@ -21,7 +22,8 @@ Appuie sur **SHIFT** + **Pad 16**.
 - **B1** (**SAVE**) : enregistre tout de suite le projet dans son fichier.
   Un projet qui n'a pas encore de fichier affiche **SAVE AS**. **SHIFT** +
   **B1** (**SAVE AS**) l'enregistre sous un nouveau nom ; l'ancien fichier
-  reste tel qu'il était.
+  reste tel qu'il était. **K3** (**FOLDER**) règle le dossier où il va (voir
+  [Choisir le dossier](#choisir-le-dossier)).
 - **B2** (**OPEN**) : la liste des projets.
 - **B3** (**NEW**) : commence un nouveau projet (Perfect'OS demande
   d'abord). La question indique si le projet ouvert est d'abord enregistré
@@ -31,6 +33,32 @@ Appuie sur **SHIFT** + **Pad 16**.
   pads jouent tout de suite. **B1** annule.
 
 Tu peux aussi tourner l'encodeur pour en choisir une et appuyer dessus.
+
+### Choisir le dossier
+
+Quand tu donnes un nom à un projet pour l'enregistrer, **K3** (**FOLDER**)
+règle où il va : **Projects** (tout en haut de `PerfectOS/Projects`), un
+dossier qui s'y trouve, ou **New folder** (nouveau dossier). Il démarre sur le
+dossier que montre la liste des projets. Si tu n'as pas encore ouvert la liste,
+il démarre sur le dossier du projet ouvert.
+
+![SAVE AS avec le dossier sur K3](../../images/screens/saveas.png)
+
+Avec **New folder**, **B3** (**SAVE**) demande ensuite le nom du dossier, et y
+enregistre le projet. Là, **B1** (**CANCEL**) n'enregistre rien.
+
+### Un nom déjà pris
+
+Quand un projet de ce dossier porte déjà ce nom, Perfect'OS demande :
+
+![SAVE AS demande avant de remplacer un projet](../../images/screens/askreplace.png)
+
+- **B1** (**CANCEL**) : revient au nom, pour le changer. Rien n'est enregistré.
+- **B2** (**KEEP BOTH**) : enregistre avec un numéro après le nom (**Song 2**).
+- **B3** (**REPLACE**) : enregistre par-dessus l'autre projet. Ses propres
+  samples et boucles disparaissent aussi, et l'annulation (undo) ne peut pas
+  les ramener. Pour le nom du projet ouvert lui-même, la touche affiche
+  **SAVE**.
 
 ### Enregistrer
 
@@ -60,8 +88,14 @@ son propre fichier la première fois : **Project 1**, **Project 2**, etc.
   avant de continuer.
 
 Pour n'enregistrer que quand tu le décides, désactive **Autosave** : sur la
-page Project, appuie sur **SHIFT** + **B2** (**AUTOSAVE**). Il s'active ou se
-désactive, et le reste pour tous les projets. Alors :
+page Project, appuie sur **SHIFT** + **B2** (**AUTOSAVE**). Avec **SHIFT**
+maintenu, la lumière de la touche est allumée tant que l'autosave est actif.
+Le réglage est le même pour tous les projets. Un projet s'ouvre sur la piste
+et la scène qui étaient sélectionnées à son dernier enregistrement.
+Sélectionner une autre piste n'est pas une modification que l'autosave
+enregistre.
+
+Avec **Autosave** désactivé :
 
 - **B1** (**SAVE**) est le seul moyen d'écrire le projet dans son fichier.
 - Pour revenir au dernier état enregistré, ouvre la liste, appuie sur le
@@ -97,7 +131,9 @@ modifications.
   Rename, Duplicate, Move to folder, New folder here, Open at start (une
   lumière après le mot est allumée quand il s'ouvre au démarrage) et
   Delete. Un autre projet propose d'abord Load et **Load kit** (sans les
-  patterns), qui charge son premier kit sur la piste sélectionnée. Le
+  clips), qui charge son premier kit sur la piste sélectionnée, avec
+  les [effets d'envoi](kits-and-sampling.md#les-effets-denvoi-dun-kit) que ses
+  pads utilisent. Le
   tempo du projet prend alors celui du kit (voir
   [Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).
 - Save (ou Load) est déjà choisi quand la fiche s'ouvre. Tourne l'encodeur
@@ -105,12 +141,15 @@ modifications.
   Delete demande d'abord : **B3** (**DELETE**) supprime le fichier, **B1**
   annule. L'annulation (undo) ne peut pas le ramener.
 - **ERASE** sur un projet demande de le supprimer, comme Delete. **SHIFT** +
-  **ERASE** le duplique.
+  **ERASE** le duplique. Dans **STARRED** ou **RECENT**, **ERASE** retire le
+  projet de la liste et garde son fichier.
+- **SHIFT** + **B2** (**FIND**) trouve un projet par son nom (voir
+  [Trouver un projet](#trouver-un-projet)).
 
 > **Pour aller plus loin :** la liste s'ouvre sur le projet ouvert la
-> première fois, puis là où tu l'as laissée. Un projet pas encore enregistré
-> sur la carte l'ouvre tout en haut de la carte. Chaque disque garde son
-> propre dossier et sa propre ligne.
+> première fois et après le chargement d'un projet, sinon là où tu l'as
+> laissée. Un projet pas encore enregistré sur la carte l'ouvre tout en haut
+> de la carte. Chaque disque garde son propre dossier et sa propre ligne.
 
 ![La fiche d'un projet](../../images/screens/filesheetscroll.png)
 
@@ -118,6 +157,48 @@ modifications.
 
 Pendant le chargement d'un projet, une fiche Loading montre la progression.
 Le son baisse en fondu puis revient.
+
+### Projets favoris et récents
+
+Les deux premières lignes de `PerfectOS/Projects`, et du dossier racine de la
+carte (après **SD card access**), sont **STARRED** et **RECENT**. Chacune
+indique combien de projets elle contient. Un appui sur l'encodeur l'ouvre comme
+un dossier ; **B1** revient en arrière.
+
+![STARRED et RECENT en haut de la liste](../../images/screens/projectlisttop.png)
+
+- **STARRED** : les projets marqués d'une étoile. **SHIFT** + **B3**
+  (**STAR**) met une étoile au projet sous le curseur, ou la retire. La lumière
+  de la touche est allumée sur un projet étoilé, et un projet étoilé montre une
+  étoile dans tous les dossiers.
+- **RECENT** : les 16 derniers projets ouverts ou enregistrés, du plus récent
+  au plus ancien.
+
+Un projet rangé dans un autre dossier affiche le nom de ce dossier. Un projet
+que tu renommes ou déplaces reste dans les listes. Perfect'OS les garde dans
+`PerfectOS/StarredProjects.txt` et `PerfectOS/RecentProjects.txt`.
+
+### Trouver un projet
+
+1. Dans la liste, appuie sur **SHIFT** + **B2** (**FIND**).
+2. Tape une touche pour chaque lettre d'une partie du nom, comme sur la fiche
+   Name : **3** **7** trouve Drive home et Night Drive. Les lettres trouvées
+   sont soulignées dans la liste, et la liste raccourcit pendant que tu tapes.
+   Les touches cherchent le début d'un mot. Si aucun mot ne commence ainsi,
+   trois touches ou plus cherchent aussi à l'intérieur des mots. Les noms qui
+   commencent par ces lettres viennent en premier. Si tu n'as rien tapé, le
+   projet le plus récent est en premier.
+3. Tourne l'encodeur, ou appuie sur le pad 1 ou 3, pour en choisir un.
+   **FOLDER** montre où il se trouve. **−** et **+** avancent de cinq en cinq.
+4. Appuie sur l'encodeur ou sur **B3** (**OPEN**). La fiche du projet s'ouvre
+   avec Load déjà choisi : appuie encore pour le charger.
+
+![FIND avec DR tapé](../../images/screens/projectfind.png)
+
+Sur la carte, FIND cherche dans `PerfectOS/Projects` et dans le dossier
+`MPC-Sample/Projects` de l'appli d'origine, sous-dossiers compris. Sur le
+disque interne, il cherche là. **ERASE** efface une lettre, **SHIFT** +
+**ERASE** les efface toutes, et **B1** (**CANCEL**) revient à la liste.
 
 ### Supprimer un projet
 
@@ -135,18 +216,41 @@ projet. Depuis l'ordinateur, c'est aussi possible sur la page web : onglet
 ## Nommer
 
 La fiche Name s'ouvre quand tu enregistres ou renommes un projet, un sample,
-un son, une banque, un marqueur, une séquence ou une piste.
+un son, une banque, un marqueur, une scène ou une piste.
 
 ![La fiche Name](../../images/screens/nameproject.png)
 
-- Les pads tapent comme les touches d'un téléphone. Chaque pad affiche la
-  lettre qu'il tapera ensuite. Le pad 14 tape une espace, le pad 15 passe aux
-  chiffres, le pad 16 efface.
-- Tourne l'encodeur pour déplacer le curseur. **K1** choisit un nom
-  suggéré.
+- Les pads sont le clavier d'un téléphone : **1** **2** **3** sur les pads 13 à
+  15, **4** **5** **6** sur les pads 9 à 11, **7** **8** **9** sur les pads 5 à
+  7 et **0** sur le pad 2. Tape chaque touche une seule fois par lettre : **3**
+  **7** **8** **6** écrit Drum. Tu n'as pas besoin d'attendre entre deux
+  touches.
+- Le mot que tu tapes est souligné. `1/4` à droite du nom veut dire : le
+  premier de quatre choix, c'est-à-dire les mots que donnent les mêmes touches,
+  puis les autres lettres de la dernière touche. Le pad 3 (**›**) montre le
+  suivant, le pad 1 (**‹**) le précédent.
+- Si aucun mot ne convient, seule la dernière lettre est soulignée. Le pad 3 la
+  change pour la lettre suivante de sa touche, le chiffre venant en dernier. Tu
+  peux taper n'importe quel nom de cette façon.
+- **0** tape une espace et termine le mot. **1** porte les signes `-` `_` `.`
+  `&` `'` `(` `)` : tape-le, puis le pad 3 pour le signe suivant.
+- Maintiens une touche pour son chiffre. Le pad 12 (**123**) passe aux
+  chiffres, un par appui. Appuie de nouveau dessus (**ABC**) pour les lettres.
+- Le pad 16 efface une lettre. Maintiens-le pour en effacer d'autres, puis des
+  mots entiers. Reviens ainsi jusqu'à un mot pour le changer avec les pads 1
+  et 3.
+- Tant qu'un mot est souligné, **K1** (**WORD**) choisit parmi les mêmes mots,
+  puis parmi des mots plus longs qui commencent pareil. Le reste du temps,
+  **K1** (**SUGGEST**) choisit un nom tout prêt, par exemple le même nom avec
+  le numéro suivant.
+- Perfect'OS garde les mots des noms que tu enregistres et les propose en
+  premier la fois d'après. Il trouve aussi des mots dans les noms de ton
+  projet, de tes pistes, scènes, marqueurs et sons.
+- Tourne l'encodeur pour déplacer le curseur.
 - **K2**, ou **SHIFT** + encodeur, change le caractère sous le curseur.
 - **ERASE** efface. **SHIFT** + **ERASE** vide le nom.
-- **B2** passe des majuscules aux minuscules.
+- **B2** change les majuscules : **Abc** (une majuscule au début de chaque mot),
+  **ABC** ou **abc**. Le mot souligné change avec.
 - **B3** (**SAVE**) ou Push sur l'encodeur enregistre. **B1** annule.
 
 ## Projets MPC Sample
@@ -162,25 +266,29 @@ d'origine n'est pas modifié. **SAVE AS** sur la page Project crée un projet
 Perfect'OS (`.mldp`) avec ses propres copies des samples (voir
 [Les samples d'un projet](#les-samples-dun-projet)).
 
-- Chaque piste Drum devient une piste de kit. Chaque séquence devient le
-  pattern du même numéro, avec son tempo. Le nom d'une séquence devient son
-  nom sur **Sequences** (un nom par défaut, comme *Sequence 01*, reste
-  vide).
+- Chaque piste Drum devient une piste de kit. Chaque séquence du MPC
+  devient le clip du même numéro, avec son tempo. Le nom d'une séquence devient
+  le nom de la scène sur **Scenes** (un nom par défaut, comme *Sequence 01*,
+  reste vide).
+- Chaque clip garde la signature rythmique de sa séquence. Quand les séquences
+  en ont des différentes, **BPM per clip** est activé, et avec un seul tempo
+  global chaque clip a ce tempo.
 - Le morceau (song) devient **Song** (voir [Song](song.md)) :
   - Chaque étape devient un clip sur chaque piste qui a des notes dans sa
     séquence. Une piste sans notes dans cette séquence n'y reçoit pas de
     clip.
   - Un clip dure la longueur de la séquence multipliée par ses répétitions.
     Les étapes se suivent à partir de la mesure 1.
-  - Chaque étape reçoit un marqueur avec le nom de sa séquence, ou **SEQ** et
+  - Chaque étape reçoit un marqueur avec le nom de sa séquence, ou **SCENE** et
     son numéro.
 - Les projets MPC 3 s'ouvrent de la même façon. Leurs pistes Keygroup
   deviennent des pistes keygroup, et leurs pistes Audio deviennent des
   pistes audio (voir [Pistes audio](audio-tracks.md)).
 - Un projet MPC en mode Clip Matrix ouvre chaque rangée Clip Matrix comme une
-  séquence, avec son nom et ses clips : les clips audio deviennent des prises
-  sur une piste audio, les clips drum et keygroup des patterns, chacun à sa
-  longueur. Les pistes sur des plug-ins AIR sont toujours laissées de côté.
+  scène, avec son nom et ses clips : les clips audio deviennent des prises
+  sur une piste audio, les clips drum et keygroup des clips Perfect'OS, chacun
+  à sa longueur. Les pistes sur des plug-ins AIR sont toujours laissées de
+  côté.
 - Repris : zones des pads (regions), accordage (tune), volume, panoramique,
   type de lecture (play type), mono, mute group, enveloppe, boucle, Warp,
   filtre, et les pads à plusieurs couches (layers).
@@ -201,6 +309,12 @@ d'origine. Chaque enregistrement copie les samples du projet dans un dossier
 `<nom> Samples` à côté de son fichier `.mldp`, et le projet joue ces copies :
 déplacer, renommer ou supprimer un pack de samples ne casse donc plus le
 projet. Renommer, déplacer ou dupliquer un projet emmène ce dossier avec lui.
+
+Un sample qu'aucun pad n'utilise plus est retiré du dossier à l'enregistrement
+suivant. Après **Trim Sample**, le dossier ne contient que le fichier raccourci.
+Si le fichier plus long était déjà dans le dossier, il y reste jusqu'au premier
+enregistrement après la réouverture du projet, pour que **UNDO** puisse le
+ramener.
 
 Les instruments (`.sfz`, `.xpm`, `.sf2`) restent où ils sont : un projet les
 lit sur la carte et ne les copie pas.
@@ -235,6 +349,11 @@ depuis la carte, sans la sortir.
 4. Éjecte le disque sur l'ordinateur. La carte revient toute seule au MPC
    (l'écran affiche **Ejected: it comes back now.**) et Perfect'OS relit
    ses projets et ses samples. Tu n'as rien à presser sur le MPC.
+
+Perfect'OS ferme d'abord ses propres fichiers sur la carte : les pistes audio
+et les pistes gelées sont donc muettes jusqu'au retour de la carte. Si autre
+chose garde encore un fichier ouvert après 5 secondes, la page affiche
+**IN USE**. Appuie sur **B1** et réessaie.
 
 ![SD card access](../../images/screens/cardaccess.png)
 

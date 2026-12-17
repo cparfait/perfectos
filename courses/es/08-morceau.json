@@ -2,7 +2,7 @@
   "id": "08-morceau",
   "titre": "Hacer un tema",
   "minutes": 15,
-  "intro": "Tocarás tus secuencias en directo, las convertirás en un tema en la página Song, y luego aprenderás a guardarlo, exportarlo y pasarlo a un ordenador.",
+  "intro": "Tocarás tus escenas en directo, las convertirás en un tema en la página Song, y luego aprenderás a guardarlo, exportarlo y pasarlo a un ordenador.",
   "lecons": [
     {
       "id": "jouer",
@@ -13,7 +13,7 @@
           "controle": {
             "type": "Wait"
           },
-          "voix": "Una secuencia suena en bucle sin fin. Un tema tiene un principio, una parte central y un final. Piensa en una lista de reproducción: tus secuencias son las canciones, y el tema es el orden en que las pones. Empecemos grabando una secuencia.",
+          "voix": "Una escena suena en bucle sin fin. Un tema tiene un principio, una parte central y un final. Piensa en una lista de reproducción: tus escenas son las canciones, y el tema es el orden en que las pones. Empecemos grabando una escena.",
           "termes": [
             "sequence"
           ]
@@ -72,7 +72,7 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Pulsa Seq. La página de secuencias muestra tus dieciséis secuencias colocadas como los pads, con la número 1 abajo a la izquierda. Una casilla coloreada contiene notas."
+          "voix": "Pulsa Seq. La página de escenas muestra tus dieciséis escenas colocadas como los pads, con la número 1 abajo a la izquierda. Una casilla coloreada contiene notas."
         },
         {
           "geste": "TAP PAD 2",
@@ -80,7 +80,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Toca el pad 2 para lanzar la secuencia 2. Empieza en el compás siguiente, a tempo. Está vacía: en tu tema, será una pausa, un break."
+          "voix": "Toca el pad 2 para lanzar la escena 2. Empieza en el compás siguiente, a tempo. Está vacía: en tu tema, será una pausa, un break."
         },
         {
           "geste": "TAP PAD 1",
@@ -124,7 +124,7 @@
             "id": "TopLeft",
             "avec": "Shift"
           },
-          "voix": "Mantén Shift y pulsa B1, Jams. Tu jam aparece entera, con las secuencias que lanzaste y los compases de cada pista.",
+          "voix": "Mantén Shift y pulsa B1, Jams. Tu jam aparece entera, con las escenas que lanzaste y los compases de cada pista.",
           "plus": "La más reciente aparece primero; la rueda elige otra. B2 la reproduce, y K1 y K2 eligen el primer y el último compás que se conservan."
         },
         {
@@ -133,7 +133,7 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Pulsa B3, Take. Vuelves a Song, con bloques en las filas. Son clips: cada uno toca un patrón durante unos compases. El orden y la duración de las partes forman el arreglo.",
+          "voix": "Pulsa B3, Take. Vuelves a Song, con bloques en las filas. Cada uno toca un clip durante unos compases. El orden y la duración de las partes forman el arreglo.",
           "termes": [
             "pattern"
           ]
@@ -189,7 +189,7 @@
             "page": "Stage"
           },
           "voix": "Aquí, este proyecto de práctica no se conserva. En tu propio proyecto, pulsa B1, Save As, escribe un nombre con los pads como en un teléfono, y luego pulsa B3, Save. Por ahora, pulsa Sample para volver.",
-          "plus": "El pad 14 escribe un espacio, el pad 15 cambia a números, el pad 16 borra, B2 cambia entre mayúsculas y minúsculas. El proyecto se guarda en PerfectOS, Projects."
+          "plus": "Basta un toque por letra, los pads 1 y 3 proponen otras palabras. El pad 2 escribe un espacio, el pad 12 cambia a números, el pad 16 borra, B2 cambia entre mayúsculas y minúsculas. El proyecto se guarda en PerfectOS, Projects."
         },
         {
           "geste": "PUSH TO GO ON",

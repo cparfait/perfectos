@@ -285,7 +285,7 @@
             "quoi": "libre"
           },
           "voix": "Premi Pad FX. Ogni pad diventa un effetto istantaneo, un punch. Tieni premuto un pad: l'effetto suona finché lo tieni, più profondo se premi forte. Poi premi Sample perché i pad suonino di nuovo i tuoi suoni, poi premi la manopola.",
-          "plus": "B2 sceglie tra il master e la traccia selezionata. B3, Keep, conserva nel pattern i punch dell'ultimo passaggio."
+          "plus": "B2 sceglie tra il master e la traccia selezionata. B3, Keep, conserva nel clip i punch dell'ultimo passaggio."
         },
         {
           "geste": "PRESS STOP",

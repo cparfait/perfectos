@@ -5,7 +5,7 @@
 ## Ce que tu vas apprendre
 
 - Régler le tempo et faire jouer le métronome.
-- Enregistrer en jouant sur les pads pendant que la séquence tourne en boucle.
+- Enregistrer en jouant sur les pads pendant que le clip tourne en boucle.
 - Ajouter des coups à chaque tour, et effacer ceux d'un pad qui ne te plaît
   pas.
 - Remettre ton jeu en place avec Rec Quantize et Time Correct, puis lui
@@ -24,11 +24,10 @@
 Imagine un manège. Il tourne toujours sur le même cercle et repasse sans
 cesse devant toi. À chaque tour, tu peux lancer un objet dans une nacelle.
 Au bout de quelques tours, le manège est plein, et tout ce que tu y as mis
-revient à chaque passage. Le séquenceur du MPC marche comme ça : une
-**séquence** tourne en boucle, quelques mesures à la fois, et tout ce que tu
-joues pendant l'enregistrement reste dedans. Les notes de la piste sont
-rangées dans un **pattern**. Voir le [glossaire](../glossaire.md) pour ces
-deux mots.
+revient à chaque passage. Le séquenceur du MPC marche comme ça : un
+**clip** tourne en boucle, quelques mesures à la fois, et tout ce que tu
+joues pendant l'enregistrement reste dedans. C'est là que sont rangées les
+notes de la piste. Voir le [glossaire](../glossaire.md) pour ce mot.
 
 Pour jouer ensemble, il faut une vitesse commune : le **tempo**, compté en
 BPM (battements par minute). Le **métronome** fait « tic » sur chaque temps
@@ -67,7 +66,7 @@ dans un tableau.
    fera la même chose depuis n'importe quelle page : Off, On, ou Rec
    (seulement pendant l'enregistrement).
 
-4. **Maintiens SEQ et tourne K1 jusqu'à 2 mesures.** Un pattern neuf est sur
+4. **Maintiens SEQ et tourne K1 jusqu'à 2 mesures.** Un clip neuf est sur
    **Free** : sa première prise fixe sa longueur. Ici, on choisit une boucle
    de 2 mesures à l'avance, c'est plus simple pour débuter.
    Tu dois voir : la carte de longueur passer de **Free** à 2 mesures.
@@ -114,12 +113,12 @@ dans un tableau.
 
 11. **Écoute ton timing. Si un coup traîne, appuie sur SHIFT + Pad 10.**
     C'est **Rec Quantize**. Il est activé au départ : tes notes se calent
-    sur la grille (le Q) du pattern pendant l'enregistrement. Ce geste
+    sur la grille (le Q) du clip pendant l'enregistrement. Ce geste
     l'active ou le coupe.
-    Tu dois voir : sur la page Patterns, un aimant avec **ON** ou **OFF**
+    Tu dois voir : sur la page Clips, un aimant avec **ON** ou **OFF**
     dans l'en-tête.
 
-12. **Pour recaler un pattern déjà enregistré, appuie sur SHIFT + Pad 14 :
+12. **Pour recaler un clip déjà enregistré, appuie sur SHIFT + Pad 14 :
     c'est Time Correct.**
     Tu dois voir : la page **Time Correct**. **K1** règle la force (à
     100 %, les notes tombent pile sur la grille), **K2** la grille, **K3** le
@@ -131,12 +130,12 @@ dans un tableau.
     pendant la lecture.**
     Tu dois entendre : la différence entre ton jeu d'origine et le jeu
     recalé. Rien n'est encore déplacé : Time Correct change seulement la
-    façon dont le pattern joue.
+    façon dont le clip joue.
 
 14. **Tourne K3 (swing) vers 60 %.**
     Tu dois entendre : le rythme se mettre à balancer. Le swing joue quelle
     que soit la force. À 50 %, c'est droit ; au-delà, ça balance. C'est le
-    même swing que **K3** sur Patterns.
+    même swing que **K3** sur Clips.
 
 15. **Appuie sur B1 (APPLY), puis sur SHIFT + Pad 14 pour fermer.**
     Tu dois entendre : le même son qu'avant. Les notes sont maintenant
@@ -171,10 +170,10 @@ dans un tableau.
   suite, sans décompte.
 - **Je n'entends pas le métronome.** Appuie sur **SHIFT** + **TAP TEMPO**
   jusqu'à **On**. Monte son niveau avec **K3** sur la page Tempo.
-- **La boucle n'a pas la longueur voulue.** Le pattern était peut-être sur
+- **La boucle n'a pas la longueur voulue.** Le clip était peut-être sur
   **Free** : la prise s'allonge d'une mesure à la fois jusqu'à ce que tu
   appuies sur **SEQ RECORD** ou **STOP**. Annule (**SHIFT** + **−**) : une
-  seule annulation retire la prise et remet le pattern en Free. Règle
+  seule annulation retire la prise et remet le clip en Free. Règle
   ensuite la longueur avec **SEQ** maintenu + **K1**.
 - **Mes coups sonnent raides, comme une machine.** Coupe Rec Quantize
   (**SHIFT** + **Pad 10**) pour garder ton jeu, ou baisse la force (**K2**)

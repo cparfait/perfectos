@@ -15,7 +15,7 @@
 namespace melodee {
 
 struct Binding {
-    enum class Kind : uint8_t {
+    enum class Kind : uint16_t {
         None, Param, Level, Pan, Send, Root, Scale, Layout, Engine, Jump, Audition, StepLength, StepVelocity, StepChance,
         // StepLength / StepVelocity / StepChance with id 1: step entry's note a pad wrote last (UiState::entry_note), its
         // own values; what pads write next keeps the Entry values (issue 125).
@@ -40,6 +40,8 @@ struct Binding {
         ChordType, ChordVoicing, ChordInvert, // Chord
         PadFine, PadPlayMode, PadGroup, PadReverse, PadAttack, PadDecay, PadRelease, PadSustain, // sampler pages
         PunchDepth, PunchSnap, PunchTail,          // Punch
+        StemsMake,                                 // the STEMS sheet: what the job makes (issue 144)
+        NameFolder,                                // ... and the folder SAVE AS saves into (issue 168)
         NameSuggest, NameChar,                     // the Name sheet
         Transpose,                                 // Keys, Shift + K3: the pads by semitones
         EventVelocity, EventLength,                // Step Edit: the selected event (length in steps of Q)
@@ -130,8 +132,9 @@ struct Binding {
         // WARP (B1's third page): K1 0 Off, 1 Stretch, 2 Repitch; K2 the tempo it was recorded at (tenths of a BPM); K3
         // its semitones, Shift + K3 its cents (Stretch moves its pitch by them).
         RegionWarp, RegionBpm, RegionSemi, RegionFine,
-        SceneColour, // Patterns' SEQUENCE K2 (issue 19): the sequence in view's colour, 0 none, 1-16 a track colour
+        SceneColour, // Patterns' SCENE K2 (issue 19): the sequence in view's colour, 0 none, 1-16 a track colour
         JamFrom, JamTo, // JAMS on Song (shell/jam_jobs.cpp): the first and last bar of the picked jam to play or take
+        TrackMute, // issue 179, Motion's card of the track's own mute lane
         PadMute, // issue 32, Motion's card of a kit pad's mute lane: pad id muted (1) or not, as Mute + pad
         // The mixer (docs/MIXER_PLAN.md): one value of a strip, id = strip number << 8 | StripPart (model/strip.h); a
         // track's output, id the track, 0 the master or out_sub(s); a submix's level, pan or send, id = submix << 8 |
@@ -158,6 +161,7 @@ struct Binding {
         // time signature, one of the stock app's thirteen (model/project.h stock_signatures); RT Swing 0-100 %.
         StockLength, StockBars, StockDivision, StockSignature, RtSwing,
         RollZoom, // Roll's Shift + K3: the view's width, a stop of roll_zoom_stops() (shell/roll.h)
+        NoteFxValue, // MIDI FX: a value of an effect on the selected track, id note_fx_binding() (shell/note_fx_view.h). The last: key() checks it
     };
     Kind kind = Kind::None;
     int32_t id = 0;      // Param: the parameter
@@ -165,7 +169,9 @@ struct Binding {
     // Which control this is, for pickup; a song clip's index may move as clips change, so it is left out.
     uint32_t key(unsigned track) const {
         bool clip = kind == Kind::SongPattern || kind == Kind::SongLength;
-        return uint32_t(kind) << 24 | uint32_t(clip ? 0 : uint16_t(id)) << 8 | track;
+        // The kind's low eight bits at the top, its next four over the track's: never kept in a file, so free to change.
+        static_assert(unsigned(Kind::NoteFxValue) < 4096 && track_count <= 16, "a kind and a track have their own bits in a key");
+        return uint32_t(uint8_t(kind)) << 24 | uint32_t(clip ? 0 : uint16_t(id)) << 8 | (uint32_t(kind) >> 8) << 4 | track;
     }
     bool bound() const { return kind != Kind::None && max > min; }
     float fraction() const { return max > min ? float(value - min) / float(max - min) : 0; }
@@ -272,6 +278,9 @@ inline void fx_door_step(UiState& ui, const Chain& chain, unsigned n, int way) {
 // The effect in hand's three on K1-K3 on any door, its FX page's row (fx_row); `shift_row` its other one. A plug-in's
 // own three (none on Shift); none on the plus.
 std::array<Binding, 3> door_effect_cards(const Project& project, const UiState& ui, unsigned chain, bool shift_row);
+// A plug-in's row of three, as the shell last read it into the panel (plugin/plugin_panel.h), or the three its own
+// screen names; none while another plug-in's panel is up or it is still loading.
+std::array<Binding, 3> plugin_cards(const UiState& ui, unsigned entry);
 // The parameter a knob position of an effect holds (row * 3 + knob): as stored, but the Compressor's knobs keep the
 // mixer strip COMP's order ((b) step 7): THRESH, RATIO, ATTACK; Shift RELEASE, MIX, MAKEUP (KEY its own row after).
 unsigned fx_knob_param(uint8_t kind, unsigned position);

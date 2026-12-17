@@ -13,7 +13,7 @@
           "controle": {
             "type": "Wait"
           },
-          "voix": "Ich lade ein Drumkit. Stell dir ein Karussell vor, das immer wieder an dir vorbeifährt. Bei jeder Runde legst du etwas darauf, und alles kommt in der nächsten Runde wieder. Der Sequencer der MPC funktioniert so: eine Sequenz spielt in einer Schleife und behält alles, was du spielst.",
+          "voix": "Ich lade ein Drumkit. Stell dir ein Karussell vor, das immer wieder an dir vorbeifährt. Bei jeder Runde legst du etwas darauf, und alles kommt in der nächsten Runde wieder. Der Sequencer der MPC funktioniert so: ein Clip spielt in einer Schleife und behält alles, was du spielst.",
           "termes": [
             "sequence",
             "boucle",
@@ -64,7 +64,7 @@
             "id": 0,
             "avec": "Seq"
           },
-          "voix": "Die Noten deiner Spur werden in einem Pattern gespeichert. Ein neues Pattern steht auf Free: seine erste Aufnahme legt seine Länge fest. Halte zum Start Seq und dreh K1 auf zwei Takte. Ein Takt dauert vier Schläge.",
+          "voix": "Die Noten deiner Spur werden in einem Clip gespeichert. Ein neuer Clip steht auf Free: seine erste Aufnahme legt seine Länge fest. Halte zum Start Seq und dreh K1 auf zwei Takte. Ein Takt dauert vier Schläge.",
           "termes": [
             "pattern",
             "mesure"
@@ -170,7 +170,7 @@
             10
           ],
           "voix": "Niemand spielt perfekt im Takt. Quantisieren rückt jeden Schlag aufs Raster, wie ein magnetisches Lineal. Rec Quantize macht das während der Aufnahme, und es ist am Anfang eingeschaltet. Shift plus Pad 10 schaltet es ein oder aus. Lass es an, dann drück den Drehregler.",
-          "plus": "Auf der Seite Patterns zeigt die Kopfzeile einen Magneten mit On oder Off. Die Noten rasten auf Q ein, dem Raster des Patterns.",
+          "plus": "Auf der Seite Clips zeigt die Kopfzeile einen Magneten mit On oder Off. Die Noten rasten auf Q ein, dem Raster des Clips.",
           "termes": [
             "quantification"
           ]
@@ -182,7 +182,7 @@
             "id": 13,
             "avec": "Shift"
           },
-          "voix": "Time Correct korrigiert das Timing eines Patterns, das du schon aufgenommen hast. Halte Shift und schlag auf Pad 14. Die Seite Time Correct öffnet sich: K1 stellt die Stärke ein, K2 das Raster, K3 den Swing."
+          "voix": "Time Correct korrigiert das Timing eines Clips, den du schon aufgenommen hast. Halte Shift und schlag auf Pad 14. Die Seite Time Correct öffnet sich: K1 stellt die Stärke ein, K2 das Raster, K3 den Swing."
         },
         {
           "geste": "PRESS PLAY",
@@ -198,7 +198,7 @@
             "type": "Knob",
             "id": 0
           },
-          "voix": "Dreh K1, die Stärke, in Richtung 100 Prozent. Bei dieser Stärke landen die Noten genau auf dem Raster. Noch hat sich nichts verschoben: Time Correct ändert nur, wie das Pattern spielt.",
+          "voix": "Dreh K1, die Stärke, in Richtung 100 Prozent. Bei dieser Stärke landen die Noten genau auf dem Raster. Noch hat sich nichts verschoben: Time Correct ändert nur, wie der Clip spielt.",
           "plus": "Weiter unten behalten die Noten etwas von deinem Gefühl. Shift plus K1 und Shift plus K2 fügen Humanize hinzu."
         },
         {
@@ -228,7 +228,7 @@
             "id": "TopLeft"
           },
           "voix": "Drück B1, Apply, die linke Taste über dem Display. Der Klang ändert sich nicht, aber die Noten sind jetzt wirklich aufs Raster verschoben.",
-          "plus": "Shift plus Minus macht es rückgängig. Shift plus B2, All, wendet dieselben Einstellungen auf die anderen Patterns der Spur an."
+          "plus": "Shift plus Minus macht es rückgängig. Shift plus B2, All, wendet dieselben Einstellungen auf die anderen Clips der Spur an."
         },
         {
           "geste": "SHIFT + PAD 14",

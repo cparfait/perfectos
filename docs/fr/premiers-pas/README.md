@@ -22,8 +22,8 @@ le tour en une seule page, du zip à un beat enregistré.
    changer de banque, jouer avec la force de ta frappe.
 3. [Enregistrer ton premier rythme](03-enregistrer.md) : le tempo, le
    métronome, l'enregistrement en boucle et la quantification.
-4. [Construire un morceau en boucles](04-construire.md) : pistes, patterns,
-   séquences, et couper ou isoler des pistes.
+4. [Construire un morceau en boucles](04-construire.md) : pistes, clips,
+   scènes, et couper ou isoler des pistes.
 5. [Sampler : capturer et découper](05-sampler.md) : charger, enregistrer,
    trimer et découper tes propres sons.
 6. [Séparer en stems et rééchantillonner](06-stems.md) : démêler une boucle

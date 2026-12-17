@@ -44,14 +44,14 @@ void do_asked(Context& c, UiState::Ask kind) {
     else if (kind == UiState::Ask::LooperOff) set_looper(c, false);
     else if (kind == UiState::Ask::ClearPattern) { // Seq held + Erase + pad: that pattern of the selected track
         unsigned n = unsigned(ui.ask_target) % pattern_count;
-        c.edit_pattern(ui.track, n, "Clear pattern", [&] { c.clear_pattern(ui.track, n); });
+        c.edit_pattern(ui.track, n, "Clear clip", [&] { c.clear_pattern(ui.track, n); });
         c.notice(ui::Icon::Trash, pattern_name(n) + " cleared");
     } else if (kind == UiState::Ask::ErasePunches) c.erase_punches(); // Erase + KEEP on Pad FX (pad-fx C)
     else if (kind == UiState::Ask::ClearTrack) clear_track(c, unsigned(ui.ask_target)); // Pad Bank held + Erase + pad
     else if (kind == UiState::Ask::DeleteFile) delete_asked(c);    // shell/delete_jobs.h: Erase in a browser
     else if (kind == UiState::Ask::ReplacePlugin && c.plugins) { // the picker's row asked about, picked again
         auto view = c.plugins->view();
-        if (unsigned(ui.ask_target) < view.files.size()) { ui.plugin_replace = true; c.choose_plugin(view.files[size_t(ui.ask_target)]); }
+        if (const int row = c.plugin_row_seen(view.files, view.note_fx); row >= 0) { ui.plugin_replace = true; c.choose_plugin(view.files[size_t(row)]); }
         ui.plugin_replace = false;
     }
     else if (kind == UiState::Ask::InstallUpdate) begin_update(c); // shell/update.h
@@ -76,6 +76,7 @@ void do_asked(Context& c, UiState::Ask kind) {
     }
     else if (kind == UiState::Ask::DeleteProject || kind == UiState::Ask::RevertProject || kind == UiState::Ask::LoadLoses)
         project_ask_yes(c, kind); // the Project list's DELETE, REVERT, LOAD (pages/project_page.cpp)
+    else if (kind == UiState::Ask::ReplaceProject) c.save_named(Context::NamedSave(c.save_asked), Context::NameTaken::Replace); // issue 183
     else if (kind == UiState::Ask::Unfreeze) { // freeze plan F2c: live again at once; its prints stay for the next freeze
         unsigned t = unsigned(ui.ask_target) % track_count;
         bool thaw = c.deep(t) && !((c.deep_hold >> t) & 1); // freeze plan F2d: its plug-ins load first
@@ -139,7 +140,13 @@ bool ask_button(Context& c, SurfaceButton button) {
             stock_song_rename(c, ui.ask_name.data());
             return true;
         }
+        if (ui.ask == UiState::Ask::ReplaceProject) ui.name.target = c.save_asked.sheet; // the name as typed, to change
         ui.ask = UiState::Ask::None;
+        return true;
+    }
+    if (button == B::TopMiddle && ui.ask == UiState::Ask::ReplaceProject) { // KEEP BOTH: a number after the name
+        ui.ask = UiState::Ask::None;
+        c.save_named(Context::NamedSave(c.save_asked), Context::NameTaken::KeepBoth);
         return true;
     }
     if (button == B::TopMiddle && ui.ask == UiState::Ask::NewProject && !app_profile().stock_projects) { // KIT: a new project with the factory kit on track 1 (the stock app has No and Yes only)
@@ -185,6 +192,7 @@ std::string ask_title(const Project& project, const UiState& ui) {
     case UiState::Ask::DeleteProject: return std::string("Delete ") + ui.ask_name.data() + "?";
     case UiState::Ask::RevertProject: return std::string("Revert ") + ui.ask_name.data() + "?";
     case UiState::Ask::LoadLoses: return std::string("Load ") + ui.ask_name.data() + "?";
+    case UiState::Ask::ReplaceProject: return std::string(ui.ask_target ? "Save over " : "Replace ") + ui.ask_name.data() + "?";
     case UiState::Ask::Rechop: return std::string("Rechop ") + (ui.chop_sample < sample_slots ? project.samples[ui.chop_sample].name : "") + "?";
     case UiState::Ask::MissingSamples: return ui.ask_target == 1 ? "Sample not found" : std::to_string(ui.ask_target) + " samples not found.";
     default: return {};
@@ -212,7 +220,7 @@ std::string ask_detail(const Project& project, const UiState& ui, const Pattern&
     if (ui.ask == UiState::Ask::ClearLoop) return "Its audio and its undo go.";
     if (ui.ask == UiState::Ask::LooperOff) return "Every loop goes, and L1-L4 with them.";
     if (ui.ask == UiState::Ask::ClearPattern) return "Its notes, audio and motion go; Shift + Minus brings them back.";
-    if (ui.ask == UiState::Ask::ClearTrack) return "Its sound and patterns go; Shift + Minus brings them back.";
+    if (ui.ask == UiState::Ask::ClearTrack) return "Its sound and clips go; Shift + Minus brings them back.";
     if (ui.ask == UiState::Ask::InstallUpdate) return "The project is saved first, then Perfect'OS restarts.";
     if (ui.ask == UiState::Ask::OtherOs) return "The project is saved first; pick another OS on the card.";
     if (ui.ask == UiState::Ask::Unfreeze) return "Its sound plays live again; prints stay until what made them changes.";
@@ -220,6 +228,7 @@ std::string ask_detail(const Project& project, const UiState& ui, const Pattern&
     if (ui.ask == UiState::Ask::DeleteProject) return "Its file goes from the card. Undo can't bring it back.";
     if (ui.ask == UiState::Ask::RevertProject) return "Changes since the last save go. Undo can't bring them back.";
     if (ui.ask == UiState::Ask::LoadLoses) return ui.ask_target == 2 ? "This project was never saved. Its changes are lost." : "This project stays as last saved. Its changes are lost.";
+    if (ui.ask == UiState::Ask::ReplaceProject) return ui.ask_target ? "It is the open project." : "The project with that name goes. Undo can't bring it back.";
     if (ui.ask == UiState::Ask::ReplacePlugin) return "Its sound and settings go. Undo brings them back.";
     if (ui.ask == UiState::Ask::Rechop)
         return std::to_string(ui.ask_target) + (ui.ask_target == 1 ? " slice hit changes" : " slice hits change") + " sound. Undo brings them back.";

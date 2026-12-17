@@ -253,8 +253,8 @@
           "pads": [
             11
           ],
-          "voix": "One last tool, resampling: recording what the MPC plays to turn it into a sample. In your project, hold Shift, hit pad 11, then an empty pad. Your whole pattern lands on that pad, ready to chop up with Chop. Push the encoder to finish.",
-          "plus": "Resample takes the selected pattern with all the tracks that are playing. On the Song page, it records the whole song.",
+          "voix": "One last tool, resampling: recording what the MPC plays to turn it into a sample. In your project, hold Shift, hit pad 11, then an empty pad. Your whole clip lands on that pad, ready to chop up with Chop. Push the encoder to finish.",
+          "plus": "Resample takes the selected clip with all the tracks that are playing. On the Song page, it records the whole song.",
           "termes": [
             "resample",
             "pattern",

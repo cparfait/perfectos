@@ -9,7 +9,8 @@ dans une chaîne d'effets. Ce chapitre explique quels plug-ins marchent, comment
 les installer, les jouer, régler leurs paramètres et charger leurs presets.
 
 Perfect'OS accueille des plug-ins aux formats VST3, LV2, CLAP et VST2, qu'il
-s'agisse d'instruments ou d'effets.
+s'agisse d'instruments ou d'effets. Les plug-ins CLAP et VST2 64 bits peuvent
+aussi être des [MIDI FX](#plug-ins-midi-fx).
 
 - Un **plug-in** est un module de son qu'on ajoute au système, comme une
   application qu'on installe.
@@ -151,7 +152,14 @@ plug-ins tient sur une seule ligne, avec leur nombre : appuie pour l'ouvrir.
 Perfect'OS demande d'abord confirmation (**B3 DELETE**, **B1 CANCEL**), et
 l'annulation ne le ramène pas. Un plug-in utilisé par le projet ouvert n'est
 pas supprimé. Pour retirer un plug-in avec ses données (Surge XT avec ses
-patches), supprime son dossier.
+patches), supprime son dossier. Dans la liste MIDI FX, **ERASE** sur une ligne
+marquée d'une épingle retire seulement le plug-in de la liste (voir
+[Plug-ins MIDI FX](#plug-ins-midi-fx)).
+
+**Stopped Perfect'OS** sur une ligne : Perfect'OS s'est arrêté pendant que le
+sélecteur examinait ce plug-in. Le sélecteur ne l'ouvre plus de lui-même. Un
+appui sur l'encodeur le charge quand même. S'il s'ouvre, la ligne redevient
+comme avant.
 
 ![Un bundle de plug-ins, ouvert](../../images/screens/pluginsbundle.png)
 
@@ -263,9 +271,10 @@ Pour tout autre plug-in de batterie, règle **K3** sur Drums dans **Keys**.
 
 ## Effets plug-ins
 
-Sur une chaîne d'effets (voir [Mixer et effets](mixer-and-effects.md)),
-ouvre le sélecteur d'effets et choisis la dernière famille, **Plug-ins**. Les
-chaînes de piste, de bus, master et de boucle acceptent des plug-ins.
+Sur une chaîne d'effets (voir
+[Chaînes d'effets](mixer-and-effects.md#chaînes-deffets)), ouvre le sélecteur
+d'effets et choisis la dernière famille, **Plug-ins**. Les chaînes de piste,
+de submix, de bus, d'entrée, du master et de boucle acceptent des plug-ins.
 
 ![Un effet plug-in sur la chaîne d'une piste](../../images/screens/rackplugin.png)
 
@@ -280,7 +289,82 @@ emplacements à la place (voir
 
 ![La fiche d'un effet plug-in](../../images/screens/rackpluginsheet.png)
 
-### Les plug-ins fournis
+## Plug-ins MIDI FX
+
+Un plug-in peut être un des [MIDI FX](instrument-and-midi-tracks.md#midi-fx)
+d'une piste. Il reçoit les notes de la piste et envoie les notes à jouer. Il
+peut les changer, en ajouter ou jouer ses propres notes.
+
+1. Sur le Stage d'un kit ou d'une piste plug-in, keygroup ou MIDI, appuie sur
+   **B2** jusqu'à **MIDI FX**.
+2. Appuie sur l'encodeur sur le **+**.
+3. Tourne l'encodeur jusqu'à **Plug-ins** et appuie. La liste MIDI FX s'ouvre.
+4. Tourne l'encodeur jusqu'à un plug-in et appuie pour le charger. **B1**
+   (**CANCEL**) ferme la liste.
+
+![La liste MIDI FX](../../images/screens/pluginsmidifx.png)
+
+La liste contient les plug-ins de `PerfectOS/Plugins` qui se déclarent comme
+MIDI FX. La première fois, Perfect'OS ouvre les plug-ins de la carte pour les
+trouver, ce qui prend environ 5 secondes. Les lignes arrivent à mesure qu'il
+les trouve. Ensuite, il n'ouvre que les plug-ins nouveaux ou modifiés.
+
+**ALL PLUG-INS**, la dernière ligne, ouvre le dossier `Plugins`, pour un MIDI
+FX qui n'est pas dans la liste. Celui que tu y choisis est ajouté à la liste,
+avec une épingle. **ERASE** sur une ligne avec une épingle retire le plug-in de
+la liste. Le fichier reste sur la carte. **ERASE** sur une ligne sans épingle
+supprime le plug-in de la carte, après confirmation. Un plug-in utilisé par le
+projet n'est pas supprimé, ni un plug-in qui est dans un bundle avec d'autres.
+
+Les plug-ins CLAP et VST2 64 bits marchent comme MIDI FX. Les plug-ins VST3,
+LV2 et VST2 32 bits, pas encore. **ALL PLUG-INS** les affiche en grisé.
+
+![L'écran propre d'un plug-in MIDI FX, sous les emplacements](../../images/screens/stagemidifxplugin.png)
+
+Un plug-in qui dessine son propre écran le dessine sous les emplacements. Les
+autres montrent leurs paramètres, trois à la fois. Tourne l'encodeur pour les
+trois suivants.
+
+| Commande | Action |
+| --- | --- |
+| **K1**–**K3** | Les trois paramètres à l'écran |
+| **SHIFT** + **K1**–**K3** | Les deuxièmes valeurs du plug-in, si son écran en a ; sinon les trois mêmes |
+| Appui sur l'encodeur | La page entière du plug-in. Appuie sur **B2** pour la fermer. |
+| **SHIFT** + appui sur l'encodeur | La fiche : **CHANGE**, **PRESETS** (si le plug-in en a), **BYPASS**, **TRANSPORT**, **MOVE LEFT**, **MOVE RIGHT**, **REMOVE** |
+| **MUTE**, appui bref | Coupe ou remet le plug-in |
+| **ERASE**, appui bref | Retire le plug-in de la chaîne |
+
+Sur sa page entière, l'encodeur, son appui et **−** / **+** sont ceux du
+plug-in. Une page peut aussi prendre les appuis brefs sur **MUTE** et
+**ERASE**, et allumer les pads (les pads d'un kit gardent leurs propres
+lumières). Les pads jouent toujours la piste. Un plug-in sans écran propre y
+montre ses pages de paramètres, et un appui sur l'encodeur ferme la page.
+
+**TRANSPORT** règle si le plug-in entend Play et Stop, comme **SHIFT** +
+**B3** sur une piste plug-in.
+
+- Un plug-in peut jouer ses propres notes, même quand Perfect'OS est arrêté.
+  Stop arrête les notes qui sonnent ; un plug-in qui ne suit pas Stop peut en
+  lancer d'autres après. **BYPASS**, **REMOVE** ou couper la piste les fait
+  taire.
+- Sur un kit, un plug-in joue les pads (voir
+  [MIDI FX sur un kit](instrument-and-midi-tracks.md#midi-fx-sur-un-kit)).
+- Sur une piste MIDI avec un **DELAY** négatif (−), les notes propres d'un
+  plug-in peuvent sortir moins en avance que celles du clip.
+- Un plug-in qui n'envoie aucune note rend la piste muette. C'est ce que fait
+  un instrument ou un effet audio choisi dans **ALL PLUG-INS**.
+- Un plug-in absent de la carte, ou qui ne s'ouvre pas, laisse passer les notes
+  telles quelles. Le projet garde ses réglages.
+- Un plug-in MIDI FX tourne à la fréquence d'échantillonnage de Perfect'OS. Un
+  plug-in MPC qui compte son temps à 44,1 kHz va trop vite à 48 ou 96 kHz.
+  Règle Settings > AUDIO > **Sample rate** sur 44,1 kHz.
+
+Fabricants de plug-ins : [MIDI
+FX](https://github.com/keremimo/sample-plugin-sdk/blob/main/docs/midi-fx.md),
+dans le Sample Plugin SDK (en anglais), a trois exemples : Octaver, Pulse et
+Drum Euclid, qui joue un kit.
+
+## Les plug-ins fournis
 
 Au premier démarrage avec une carte, Perfect'OS installe ces plug-ins gratuits
 dans `PerfectOS/Plugins`. Tu n'as rien à télécharger.
@@ -371,8 +455,9 @@ désigne.
 
 - **Comme effet** : sur une chaîne, le plug-in dessine tout sous les
   emplacements, sans cartes. Appuyer sur l'encodeur ouvre sa page entière ;
-  **B3** ou **SHIFT** + appui revient en arrière. **SHIFT** + **B3** ouvre la
-  fiche de l'emplacement (sur n'importe quel effet).
+  **B3** ou **SHIFT** + appui revient en arrière. **SHIFT** + **B3** (**OPTIONS**)
+  ouvre la fiche de l'emplacement, comme sur tous les effets d'une piste, d'un
+  submix, d'un bus, d'une boucle ou du master.
 
 ![La bande propre d'un effet plug-in](../../images/screens/rackpluginscreen.png)
 
@@ -386,8 +471,11 @@ Fabricants de plug-ins : [Plug-in screens](../../PLUGIN_SCREENS.md).
 ### Un écran installé à part du plug-in
 
 Un écran compagnon donne une page à un plug-in VST2 sans modifier le plug-in.
-Copie le dossier de l'écran dans `PerfectOS/Plugin Screens/` sur la carte ; le
-plug-in reste tel quel dans `PerfectOS/Plugins/`.
+Installe le zip de l'écran comme celui d'un plug-in : sur **Plug-ins** à
+l'adresse **http://perfectos.local**, ou copié dans `PerfectOS/Plugins/`.
+Perfect'OS met le dossier de l'écran dans `PerfectOS/Plugin Screens/` sur la
+carte. Un zip qui contient le plug-in et son écran installe les deux. Tu peux
+aussi y copier les dossiers toi-même.
 
 - Il s'affiche sur **PANEL** comme l'écran propre d'un plug-in, quand le
   plug-in n'en a pas lui-même.
@@ -449,7 +537,8 @@ appuie sur Cmd-Maj-. dans le Finder pour l'afficher.
 > lent. Le MIDI que tu joues sort immédiatement. La page **AUDIO** de Settings
 > affiche la compensation (**PDC**). Les plug-ins Open MPC tournent à
 > 44,1 kHz. À 48 ou 96 kHz, Perfect'OS convertit leur audio : ils jouent juste
-> à toutes les fréquences.
+> à toutes les fréquences. Comme MIDI FX, ils tournent à la fréquence de
+> Perfect'OS (voir [Plug-ins MIDI FX](#plug-ins-midi-fx)).
 
 ---
 

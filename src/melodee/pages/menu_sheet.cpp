@@ -36,10 +36,13 @@ Icon job_icon(MenuJob job) {
     case J::TrackMove: return Icon::Swap;
     case J::TrackCopy: return Icon::Copy;
     case J::TrackColour: case J::SequenceColour: return Icon::Pads;
+    case J::RollTrig: return Icon::Knob; // the cards K1-K3 turn
     case J::Looper: return Icon::Loop;
     case J::Freeze: return Icon::Snow;
     case J::Stems: return Icon::Layers;
     case J::Flatten: return Icon::Wav;
+    case J::SequenceToSong: return Icon::Flag; // as SONG on GO
+    case J::SongCopyPart: return Icon::Copy;
     default: return Icon::None;
     }
 }
@@ -123,7 +126,8 @@ void draw_menu(Paint& p, const Snapshot& s) {
         CardSheet m;
         m.chip = "MENU"; m.title = menu_page_name(ui.page);
         m.detail = "HERE"; m.detail_colour = colour::mid;
-        for (unsigned k = 0; k < n; ++k) m.items[k] = card_item(job_icon(items[k].job), items[k].name, items[k].key, false, items[k].danger);
+        for (unsigned k = 0; k < n; ++k) // a game controller has none of the MPC's shortcuts (melodee/console/): left out
+            m.items[k] = card_item(job_icon(items[k].job), items[k].name, s.ui.console ? "" : items[k].key, false, items[k].danger);
         m.count = n; m.current = ui.menu_row % n;
         card_sheet(p, m);
         return;
@@ -170,7 +174,7 @@ void draw_menu(Paint& p, const Snapshot& s) {
     p.fill(zone::pad, fy, fw, 20, colour::panel, 4);
     juce::String name(ui.lesson && lit == 15 ? "LEAVE THE LESSON" : places[lit].name);
     float nw = p.text(name, zone::pad + 6, fy + 3, fw - 12, 14, caps_text(colour::text));
-    juce::String key = places[lit].key[0] ? juce::String::fromUTF8("\xc2\xb7 ") + places[lit].key : juce::String();
+    juce::String key = places[lit].key[0] && !s.ui.console ? juce::String::fromUTF8("\xc2\xb7 ") + places[lit].key : juce::String();
     if (lit == 15 && !ui.lesson) key = juce::String::fromUTF8("\xc2\xb7 ") + juce::String(lesson_shown) + " LESSONS";
     p.text(key, zone::pad + 6 + nw + 5, fy + 3, fw - 17 - nw, 14, p.fit(key, caps_text(colour::mid), fw - 17 - nw, type::floor));
 }

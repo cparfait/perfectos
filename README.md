@@ -87,7 +87,7 @@ separation runs in your browser or on the MPC.
 <table>
   <tr>
     <td width="33%"><img src="docs/images/screens/chop.png" alt="Chop"><br><b>Chop</b>: up to 128 slices</td>
-    <td width="33%"><img src="docs/images/screens/patterns.png" alt="Patterns"><br><b>Patterns</b>: 128 per track</td>
+    <td width="33%"><img src="docs/images/screens/patterns.png" alt="Clips"><br><b>Clips</b>: 128 per track</td>
     <td width="33%"><img src="docs/images/screens/roll.png" alt="Piano roll"><br><b>Piano roll</b>: edit every note</td>
   </tr>
   <tr>
@@ -106,7 +106,7 @@ separation runs in your browser or on the MPC.
 - **Sampling**: WAV, MP3, FLAC, Ogg Vorbis and AIFF; trim, chop, warp,
   resample and 16 Levels.
 - **Sequencing**: steps, piano roll, parameter locks, ratchets, trig
-  conditions, sequences and scenes.
+  conditions, scenes and a song.
 - **Plug-ins**: VST3, LV2, CLAP and VST2 built for ARM Linux, and Open MPC
   plug-ins. HS Effects and ten more come with the release (see
   [Plug-ins](docs/guide/plug-ins.md)).

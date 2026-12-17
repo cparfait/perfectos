@@ -28,9 +28,9 @@ Quelques mots à connaître avant de commencer :
   une position en heures, minutes, secondes et images, comme un code
   temporel vidéo.
 - **Program change** : un message MIDI qui demande de changer de son
-  (preset) ou de séquence.
+  (preset) ou de scène (une scène dit quel clip joue sur chaque piste).
 
-D'autres mots (piste, séquence, pattern…) sont expliqués dans le
+D'autres mots (piste, scène, clip…) sont expliqués dans le
 [glossaire](../glossaire.md).
 
 ## La page MIDI Config
@@ -50,7 +50,7 @@ sort.
 | --- | --- |
 | MIDI port | External (les prises MIDI) ou USB |
 | MIDI in channel | All (tous) ou 1–16. Les notes reçues sur ce canal jouent la piste sélectionnée. |
-| MIDI out channel | Le canal sur lequel sortent les pads et les patterns |
+| MIDI out channel | Le canal sur lequel sortent les pads et les clips |
 | Track channel | Off ou 1–16 : le canal propre à la piste sélectionnée. Il joue cette piste quelle que soit la piste sélectionnée, et les notes de la piste sortent sur ce canal. |
 | Track MIDI in | Par où le canal propre de la piste est écouté : Any (n'importe où), External ou USB |
 | Pad MIDI in | On ou off : si les notes et la pression reçues jouent les pistes |
@@ -58,14 +58,18 @@ sort.
 | Pad MIDI out | Never (jamais), Always (toujours) ou Empty (seuls les pads et les pistes sans son à eux envoient des notes) |
 | MIDI sync in / out | Off, MIDI Clock ou MTC |
 | MIDI thru | On ou off |
-| Receive program change | Off, Sequence ou Plug-in. Sequence : un program change lance cette séquence, comme un pad sur Sequences. Plug-in : il charge ce preset dans le plug-in de la piste qu'il joue. Voir [Exemple 5](#exemple-5--changer-les-presets-dun-plug-in-depuis-un-contrôleur). |
+| Receive program change | Off, Scene ou Plug-in. Scene : un program change lance cette scène, comme un pad sur Scenes. Plug-in : il charge ce preset dans le plug-in de la piste qu'il joue. Voir [Exemple 5](#exemple-5--changer-les-presets-dun-plug-in-depuis-un-contrôleur). |
 | Send program change | On ou off. On : quand tu choisis un preset sur une piste de plug-in, il sort en program change. Voir [Envoyer des program changes](#envoyer-des-program-changes). |
 | Remote channel | Off ou 1–16 : le canal des Remote CC |
 | Remote track CC | Sélectionne une piste. La valeur 0 est la piste 1. CC 102 par défaut. |
-| Remote pattern CC | Lance un pattern sur la piste sélectionnée. La valeur 0 est A1. CC 103 par défaut. |
-| Remote sequence CC | Lance une séquence. La valeur 0 est la première séquence. CC 104 par défaut. |
+| Remote clip CC | Lance un clip sur la piste sélectionnée. La valeur 0 est A1. CC 103 par défaut. |
+| Remote scene CC | Lance une scène. La valeur 0 est la première scène. CC 104 par défaut. |
 | Remote play CC | Off ou un CC : un appui lance la lecture, et l'arrête pendant la lecture. Voir [Exemple 7](#exemple-7--démarrer-et-arrêter-avec-une-pédale). |
 | Remote record CC | Off ou un CC : un appui fait ce que fait **SEQ RECORD** |
+| Remote loop record CC | Off ou un CC : un appui enregistre, ferme, superpose (overdub) ou lance la boucle en main, comme son pad du haut sur **LOOPER**. Si le Looper est éteint, le premier appui l'allume. Voir [Exemple 8](#exemple-8--piloter-le-looper-avec-des-pédales). |
+| Remote loop play CC | Off ou un CC : un appui lance ou arrête la boucle en main à la prochaine limite |
+| Remote loop undo CC | Off ou un CC : un appui annule le dernier overdub, et l'appui suivant le ramène |
+| Remote next loop CC | Off ou un CC : un appui prend la boucle suivante en main, de L1 à L4, puis recommence |
 | Remote preset CC | Off ou un CC : un bouton rotatif qui fait défiler les presets de la piste sélectionnée. Voir [Exemple 6](#exemple-6--faire-défiler-les-presets-avec-un-bouton-rotatif). |
 | Remote preset knob | Comment ce bouton envoie ses valeurs : Absolute, Binary offset, 2's complement, Signed bit ou Signed bit 2 |
 | CV/sync out | On ou off : des impulsions d'horloge sur la sortie sync pendant la lecture, et la sortie reste basse à **STOP**. **CV/sync base** (1–8) × **CV/sync division** (1–24) donnent le nombre d'impulsions par noire ; chaque impulsion reste haute la moitié de sa durée. À cadence élevée, le panneau du MPC peut laisser passer des impulsions. |
@@ -88,23 +92,25 @@ factory settings** dans Settings, **SYSTEM**.
     de plug-in ou une piste MIDI.
   - La pédale de sustain (CC 64) tient les notes d'un kit. Les pistes de
     plug-in reçoivent tous les CC tels qu'ils arrivent. Les pistes MIDI
-    renvoient les CC sur leur propre port et leur propre canal.
+    renvoient les CC et les program changes sur leur propre port et leur propre
+    canal. Avec **Receive program change** sur **Scene**, les program changes
+    qui lancent des scènes ne sont pas renvoyés.
   - Chaque piste peut avoir son propre contrôleur. Sélectionne la piste
     (**PAD BANK** + pad), règle **Track channel**, puis **Track MIDI in**.
 
 > **Pour aller plus loin :** la piste sélectionnée, la synchronisation, le
-> Thru et les program changes de séquences écoutent sur **MIDI port** ; le
+> Thru et les program changes de scènes écoutent sur **MIDI port** ; le
 > canal propre d'une piste utilise son Track MIDI in. Seq Record enregistre
 > en même temps toutes les pistes jouées par un canal.
 >
 > Les Remote CC sont écoutés sur tous les ports et ne sont pas transmis aux
-> pistes. Une valeur au-delà de la dernière piste, du dernier pattern ou de
-> la dernière séquence ne fait rien.
+> pistes. Une valeur au-delà de la dernière piste, du dernier clip ou de
+> la dernière scène ne fait rien.
 >
 > Sur **Step Edit** et **Roll**, les touches écrivent des notes comme les
-> pads. Step Edit écrit au curseur (caret) et avance quand toutes les
-> touches sont relâchées. Si tu tiens un pas sur les pads de Step Edit, les
-> touches jouées vont dans ce pas.
+> pads (sur Roll, avec **SEQ RECORD** armé). Step Edit écrit au curseur
+> (caret) et avance quand toutes les touches sont relâchées. Si tu tiens un
+> pas sur les pads de Step Edit, les touches jouées vont dans ce pas.
 
 - **Horloge MIDI en entrée** (MIDI clock in) : Start, Continue, Stop, Song
   Position et tempo. L'en-tête affiche **EXT CLOCK**. Tant que l'horloge
@@ -118,18 +124,21 @@ factory settings** dans Settings, **SYSTEM**.
 > **PLAY**.
 
 - **MTC en entrée** (24, 25, 29,97 drop-frame et 30 images/s) : Perfect'OS
-  suit le code temporel : le morceau sur Song, sinon les patterns.
+  suit le code temporel : le morceau sur Song, sinon les clips.
   L'en-tête affiche **EXT MTC**.
 
 > **Pour aller plus loin :** un repère (cue) reçu à l'arrêt déplace la tête
 > de lecture à cet endroit, comptée de la même façon.
 
-- **Sortie MIDI** (MIDI out) : les pads, les patterns, l'arpégiateur,
+- **Sortie MIDI** (MIDI out) : les pads, les clips, l'arpégiateur,
   l'horloge MIDI (avec Start, Continue, Stop et Song Position), le MTC et
   l'horloge CV. Ce que tu joues (pads, touches, entrée MIDI, fader, boutons)
-  sort tout de suite. Les patterns, l'arpégiateur et les horloges sortent au
+  sort tout de suite. Les clips, l'arpégiateur et les horloges sortent au
   moment où leur son est entendu : les machines externes jouent donc en
   rythme avec les pistes de Perfect'OS.
+  - Une piste avec des [MIDI FX](instrument-and-midi-tracks.md#midi-fx) envoie
+    le résultat de sa chaîne. Les notes que tu y joues sortent jusqu'à 3 ms
+    plus tard.
 
 ## Utiliser un contrôleur MIDI
 
@@ -175,7 +184,8 @@ brancher un contrôleur.
    et la bande de modulation s'enregistrent comme des lignes Motion.
 
 Sur **Step Edit**, chaque touche écrit une note au curseur (caret). Sur
-**Roll**, une touche écrit au curseur.
+**Roll**, arrête la lecture et appuie sur **SEQ RECORD** : une touche écrit
+alors au curseur. Avec **SEQ RECORD** éteint, les touches jouent seulement.
 
 #### Jouer la gamme sur les touches blanches
 
@@ -227,10 +237,10 @@ basse.
 > d'un ordinateur branché en USB-C : une piste réglée sur **External**
 > n'entend pas les notes de son canal venant de l'ordinateur, et une piste
 > réglée sur **USB** n'entend pas la prise. La piste sélectionnée, la
-> synchronisation, le Thru et les program changes de séquences écoutent
+> synchronisation, le Thru et les program changes de scènes écoutent
 > uniquement sur **MIDI port**.
 
-### Exemple 4 : changer de piste, de pattern et de séquence depuis le MiniLab 3
+### Exemple 4 : changer de piste, de clip et de scène depuis le MiniLab 3
 
 Crée un programme User dans le logiciel MIDI Control Center d'Arturia et
 envoie-le au MiniLab 3. Pour le choisir, tiens le Shift du MiniLab 3 et
@@ -241,22 +251,22 @@ selon la version de MIDI Control Center.
 | Commande du MiniLab 3 | Règle-la pour envoyer | Dans Perfect'OS |
 | --- | --- | --- |
 | Fader 1 | CC 102, canal 16, plage 0–15 | Sélectionne les pistes 1–16 |
-| Pads 1–8, banque A | CC 103, canal 16, valeurs 0–7 | Lance les patterns A1–A8 sur la piste sélectionnée |
-| Pads 1–8, banque B | CC 104, canal 16, valeurs 0–7 | Lance les séquences 1–8 |
+| Pads 1–8, banque A | CC 103, canal 16, valeurs 0–7 | Lance les clips A1–A8 sur la piste sélectionnée |
+| Pads 1–8, banque B | CC 104, canal 16, valeurs 0–7 | Lance les scènes 1–8 |
 
 1. Dans Perfect'OS, règle **Remote channel** sur **16**. **Remote track
-   CC**, **Remote pattern CC** et **Remote sequence CC** sont déjà sur 102,
+   CC**, **Remote clip CC** et **Remote scene CC** sont déjà sur 102,
    103 et 104.
 2. Bouge le fader 1 pour choisir une piste. Appuie sur un pad de la banque A
-   pour lancer le pattern de cette piste, ou sur un pad de la banque B pour
-   lancer une séquence. Les deux démarrent comme le dit Settings > **SEQ** >
+   pour lancer le clip de cette piste, ou sur un pad de la banque B pour
+   lancer une scène. Les deux démarrent comme le dit Settings > **SEQ** >
    **Launch** (tout de suite à l'arrêt).
 
 Utilise pour Remote un canal sur lequel aucune piste ne joue. Les Remote CC
 n'arrivent pas jusqu'aux pistes.
 
 > **Pour aller plus loin :** avec **Receive program change** activé, un pad
-> réglé pour envoyer un Program Change lance cette séquence.
+> réglé pour envoyer un Program Change lance cette scène.
 
 ### Exemple 5 : changer les presets d'un plug-in depuis un contrôleur
 
@@ -353,6 +363,27 @@ l'enregistrement, comme **SEQ RECORD**.
 > donc qu'un appui sur deux. Règle-la en mode momentané (momentary). Les
 > Remote CC n'arrivent pas aux pistes : utilise une autre pédale que celle de
 > sustain, ou un autre canal.
+
+### Exemple 8 : piloter le Looper avec des pédales
+
+1. Ouvre **MIDI** (**SHIFT** + **Pad 8**). Tourne l'encodeur jusqu'à
+   **Remote loop record CC**.
+2. Appuie sur **Push**, puis sur la pédale. La ligne affiche son CC.
+3. Fais de même pour **Remote loop play CC**, **Remote loop undo CC** et
+   **Remote next loop CC**, si tu as d'autres pédales. Elles doivent toutes
+   envoyer sur le même canal.
+4. Appuie sur la pédale d'enregistrement. Si le Looper est éteint, cela
+   l'allume ; appuie encore pour enregistrer. Les appuis suivants ferment la
+   boucle, superposent une couche (overdub) et la jouent.
+
+Une boucle attend **PLAY** tant que la lecture est arrêtée, comme depuis les
+pads : lance donc la lecture d'abord, ou fais apprendre aussi **Remote play
+CC**.
+
+> **Pour aller plus loin :** les pédales marchent sur toutes les pages, sur la
+> dernière boucle utilisée (L1 au départ). Aucune pédale ne vide une boucle :
+> pour ça, maintiens son pad du bas sur **LOOPER**. Un CC n'a qu'un seul
+> rôle : une ligne qui l'apprend le retire à la ligne qui l'avait.
 
 ### Envoyer des program changes
 

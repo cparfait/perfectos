@@ -85,7 +85,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Drück Play, dann Seq Record, und spiel deine Percussion über die Drums. Drück Seq Record zum Stoppen, dann Stop. Jede Spur hat in ihr eigenes Pattern aufgenommen. Dann drück den Drehregler.",
+          "voix": "Drück Play, dann Seq Record, und spiel deine Percussion über die Drums. Drück Seq Record zum Stoppen, dann Stop. Jede Spur hat in ihren eigenen Clip aufgenommen. Dann drück den Drehregler.",
           "termes": [
             "pattern"
           ]
@@ -103,8 +103,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Jeder Musiker hat eine Mappe mit Notenblättern: jedes Blatt ist ein Pattern, die Noten einer einzigen Spur. Die Sequenz ist die Karte, die sagt, welches Pattern auf jeder Spur spielt. Drück Seq: die Seite Sequences zeigt die sechzehn Sequenzen, angeordnet wie die Pads.",
-          "plus": "Wenn sich eine andere Sequenz-Seite öffnet, drück noch einmal Seq, um zu Sequences zu gehen.",
+          "voix": "Jeder Musiker hat eine Mappe mit Notenblättern: jedes Blatt ist ein Clip, die Noten einer einzigen Spur. Die Szene ist die Karte, die sagt, welcher Clip auf jeder Spur spielt. Drück Seq: die Seite Scenes zeigt die sechzehn Szenen, angeordnet wie die Pads.",
+          "plus": "Wenn sich eine andere Szenen-Seite öffnet, drück noch einmal Seq, um zu Scenes zu gehen.",
           "termes": [
             "sequence"
           ]
@@ -115,7 +115,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Drück B1, die linke Taste über dem Display. Du siehst die Seite Patterns der gewählten Spur, mit Seq 1 oben. Rechts jede Spur und das Pattern, das sie spielt. Gefärbte Kästchen enthalten Noten."
+          "voix": "Drück B1, die linke Taste über dem Display. Du siehst die Seite Clips der gewählten Spur, mit Scene 1 oben. Rechts jede Spur und der Clip, den sie spielt. Gefärbte Kästchen enthalten Noten."
         },
         {
           "geste": "PRESS B1",
@@ -123,7 +123,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Drück noch einmal B1, um zu Sequences zurückzukehren."
+          "voix": "Drück noch einmal B1, um zu Scenes zurückzukehren."
         },
         {
           "geste": "SHIFT + B2",
@@ -132,7 +132,7 @@
             "id": "TopMiddle",
             "avec": "Shift"
           },
-          "voix": "Halte Shift und drück B2, Capture. Die Sequenz, die du als Nächstes wählst, behält die Patterns, die gerade spielen.",
+          "voix": "Halte Shift und drück B2, Capture. Die Szene, die du als Nächstes wählst, behält die Clips, die gerade spielen.",
           "plus": "B1, Cancel, bricht ab, bevor du das Pad wählst. Es werden keine Noten kopiert, und ein einziges Rückgängig reicht."
         },
         {
@@ -141,7 +141,7 @@
             "type": "Pad",
             "id": 0
           },
-          "voix": "Schlag auf Pad 1. Das Kästchen von Sequenz 1 ist gefärbt: es behält deine Strophe."
+          "voix": "Schlag auf Pad 1. Das Kästchen von Szene 1 ist gefärbt: es behält deine Strophe."
         },
         {
           "geste": "TAP PAD 2",
@@ -149,7 +149,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Schlag auf Pad 2. Du hörst keine Änderung, und das ist normal: eine neue Sequenz behält nichts. Aber sie ist jetzt die aktuelle Sequenz, also geht die nächste Änderung in sie."
+          "voix": "Schlag auf Pad 2. Du hörst keine Änderung, und das ist normal: eine neue Szene behält nichts. Aber sie ist jetzt die aktuelle Szene, also geht die nächste Änderung in sie."
         },
         {
           "geste": "PRESS MINUS",
@@ -170,8 +170,8 @@
             1,
             2
           ],
-          "voix": "Wir kopieren das Drum-Pattern für den Refrain. Halte Seq, drück Shift plus Erase, dann Pad 1 und Pad 2. Lass alles los. Dann halte Seq und drück Pad 2: die Kopie ist gestartet. Drück danach den Drehregler.",
-          "plus": "Mit gehaltenem Seq enthält ein schwach leuchtendes Pad Noten, und ein hell leuchtendes Pad ist das Pattern, das spielt. Patterns werden von den Sequenzen geteilt: an einer Kopie zu arbeiten schützt die Strophe."
+          "voix": "Wir kopieren den Drum-Clip für den Refrain. Halte Seq, drück Shift plus Erase, dann Pad 1 und Pad 2. Lass alles los. Dann halte Seq und drück Pad 2: die Kopie ist gestartet. Drück danach den Drehregler.",
+          "plus": "Mit gehaltenem Seq enthält ein schwach leuchtendes Pad Noten, und ein hell leuchtendes Pad ist der Clip, der spielt. Clips werden von den Szenen geteilt: an einer Kopie zu arbeiten schützt die Strophe."
         },
         {
           "geste": "RECORD CHORUS",
@@ -191,8 +191,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Das ist dein Refrain. Die Strophe hat sich nicht verändert, weil du an einer Kopie gearbeitet hast. Drück Seq, um zur Seite Sequences zurückzukommen.",
-          "plus": "Wenn sich Patterns öffnet, drück noch einmal Seq."
+          "voix": "Das ist dein Refrain. Die Strophe hat sich nicht verändert, weil du an einer Kopie gearbeitet hast. Drück Seq, um zur Seite Scenes zurückzukommen.",
+          "plus": "Wenn sich Clips öffnet, drück noch einmal Seq."
         },
         {
           "geste": "TAP PAD 1",
@@ -209,7 +209,7 @@
             "id": 1
           },
           "voix": "Hör einen Moment zu, dann schlag auf Pad 2: der Refrain kommt im nächsten Takt zurück. Du wechselst live zwischen den Teilen.",
-          "plus": "Von jeder anderen Seite aus startet auch Seq plus Shift gehalten plus ein Pad eine Sequenz."
+          "plus": "Von jeder anderen Seite aus startet auch Seq plus Shift gehalten plus ein Pad eine Szene."
         }
       ]
     },

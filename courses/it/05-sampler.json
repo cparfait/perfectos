@@ -128,7 +128,7 @@
             "type": "Etat",
             "quoi": "explication"
           },
-          "voix": "La pagina Record mostra anche gli ingressi. Prima di una ripresa li disegna come prese, e quella che ascolti si illumina. B2, Input FX, farebbe passare l'ingresso negli effetti di Knob FX: per ora lascialo stare. Premi la manopola per continuare."
+          "voix": "La pagina Record mostra anche gli ingressi. Prima di una ripresa li disegna come prese, e quella che ascolti si illumina. B2, FX, apre gli effetti dell'ingresso: per ora lascialo stare. Premi la manopola per continuare."
         },
         {
           "geste": "TURN K1",
@@ -257,7 +257,7 @@
             "quoi": "explication"
           },
           "voix": "All'inizio le fette sono in Poly: si possono sovrapporre. Per scegliere altro, Mono, Kit o un altro banco, tieni premuto B3 sulla pagina Chop: si apre la finestra To Pads. Shift più meno annulla. Premi la manopola per continuare.",
-          "plus": "Mono suona una fetta alla volta. Kit raggruppa i suoni simili. Quando il riquadro Pattern è acceso, scrive anche un pattern che suona il loop originale."
+          "plus": "Mono suona una fetta alla volta. Kit raggruppa i suoni simili. Quando il riquadro Clip è acceso, scrive anche un clip che suona il loop originale."
         }
       ]
     },
@@ -272,8 +272,8 @@
             "id": 1,
             "avec": "Seq"
           },
-          "voix": "Un loop tagliato diventa uno strumento. Inizia un pattern vuoto: tieni premuto Seq e premi il pad 2. Il pad si accende forte, e il pattern 2 è in corso.",
-          "plus": "Un pattern vuoto parte con la lunghezza di quello che stava suonando.",
+          "voix": "Un loop tagliato diventa uno strumento. Inizia un clip vuoto: tieni premuto Seq e premi il pad 2. Il pad si accende forte, e il clip 2 è in corso.",
+          "plus": "Un clip vuoto parte con la lunghezza di quello che stava suonando.",
           "termes": [
             "pattern"
           ]

@@ -2,8 +2,11 @@
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #include "melodee/shell/track_copy.h"
 #include "melodee/engine/engine_host.h"
+#include "melodee/shell/chain_notes.h"
 #include "melodee/shell/context.h"
 #include "melodee/shell/mod_jobs.h"
+#include "melodee/shell/note_fx_jobs.h"
+#include "melodee/shell/note_fx_view.h"
 #include "melodee/shell/track_swap.h"
 #include <cstring>
 
@@ -17,6 +20,7 @@ void send_track(Context& c, unsigned t) {
     Command load {Command::Type::TrackLoad, uint8_t(t)};
     load.track_pack = pack;
     if (!c.host.send(load)) delete pack;
+    c.note_key_sent.reset(); // the pack brings the track's pad layout as it is now: told again (note_key_tick())
     c.refreeze(t); // freeze plan F2b: the audio thread's new track plays live until its prints are checked again
     c.audio_stale |= 1u << (t % track_count); // freeze plan F3: and an audio track's takes are sent again
 }
@@ -31,8 +35,13 @@ void restore_track(Context& c, unsigned t, const TrackState& state) {
     t %= track_count;
     c.project.tracks[t] = state.track;
     c.patterns.at[t] = state.patterns;
+    if (t == c.ui.track % track_count) { close_note_fx(c.ui); release_pots(c.ui); } // what was open on its MIDI FX; its values are picked up again
+    keep_note_fx_cursors(c.ui, c.project); // its MIDI FX came with it
+    c.added_prints[t] = {}; // the clips that failed to print were the last content's
     c.free_retired();
+    freeze_takes(c.prints.freeze[t], c.project, c.patterns, t);
     send_track(c, t);
+    if (c.frozen(t) && !can_freeze(c.project.tracks[t])) c.go_live(t);
     c.dirty = true;
 }
 
@@ -69,11 +78,13 @@ std::string swap_waits(const Context& c, unsigned a, unsigned b) {
 void trade_tracks(Context& c, unsigned a, unsigned b) {
     a %= track_count; b %= track_count;
     if (a == b) return;
+    if (c.ui.copying == UiState::Copying::Bars) c.ui.stop_copying(); // a section in hand on Song names its tracks by number
     c.stage_tick(UINT32_MAX); // a sound still waiting to load lands on the track it was turned on first
     auto changed = swap_tracks(c.project, c.patterns, a, b);
     swap_track_views(c.ui, a, b);
     { // freeze plan F2b: a frozen track stays frozen where it goes; its prints are made again under its new number
         std::swap(c.prints.freeze[a], c.prints.freeze[b]);
+        std::swap(c.added_prints[a], c.added_prints[b]);
         auto& records = c.prints.records;
         records.erase(std::remove_if(records.begin(), records.end(), [&](const PrintRecord& r) { return r.track == a || r.track == b; }),
                       records.end());
@@ -150,6 +161,19 @@ void clear_track(Context& c, unsigned t) {
     edit.track_after = std::move(next);
     c.notice(ui::Icon::Trash, name + " cleared");
     c.edits.push(std::move(edit));
+}
+
+void remove_sound(Context& c, unsigned t) {
+    t %= track_count;
+    if (c.project.tracks[t].engine == EngineKind::None) return;
+    c.close_gesture();
+    std::string what = "Remove T" + std::to_string(t + 1) + " sound";
+    Edit edit = c.begin_edit(what.c_str(), t, -1, false);
+    edit.track_before = std::make_unique<TrackState>(track_state(c, t));
+    c.load_sound(t, EngineKind::None, 0);
+    edit.track_after = std::make_unique<TrackState>(track_state(c, t));
+    c.edits.push(std::move(edit));
+    c.dirty = true;
 }
 
 } // namespace melodee

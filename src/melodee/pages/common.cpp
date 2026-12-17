@@ -4,11 +4,15 @@
 #include "melodee/shell/levels_keys.h"
 #include "melodee/shell/mix_hub.h"
 #include "melodee/shell/mixer_channels.h"
+#include "melodee/shell/note_fx_view.h"
+#include "melodee/shell/note_repeat.h"
 #include "melodee/shell/features.h"
+#include "melodee/shell/key_marks.h"
 #include "melodee/shell/pad_bank.h"
 #include "melodee/shell/pad_job.h"
 #include "melodee/shell/roll.h"
 #include "melodee/pages/common.h"
+#include "melodee/shell/stems.h"
 #include "melodee/shell/stock_seq.h"
 #include "melodee/shell/sequences.h"
 #include "melodee/shell/song_range.h"
@@ -27,6 +31,7 @@
 #include "melodee/engine/macros.h"
 #include "melodee/engine/take_recorder.h"
 #include "melodee/engine/pad_fx_info.h"
+#include "melodee/ui/app_look.h"
 #include "melodee/engine/stock_knob_fx.h"
 #include "melodee/engine/sampler.h"
 #include "melodee/model/chords.h"
@@ -215,9 +220,9 @@ std::array<ui::KnobCard, 3> cards_of(const Snapshot& s) {
         c.knob_fx = b.kind == Binding::Kind::KnobParam; // Knob FX owns the pot: white, never the track's colours
         c.shade = neutral || c.knob_fx ? ui::colour::text : loop ? ui::loop_shade(l, n) : ui::knob_shade(s.ui.track, n);
         c.track = neutral || c.knob_fx ? ui::colour::text : loop ? ui::loop_colour(l) : colour_of(s);
-        if (s.ui.page == PageId::Rack && s.ui.fx_sub >= 0) { // a submix's chain: its colours
-            c.shade = channel_shade(strip_sub(unsigned(s.ui.fx_sub)), n);
-            c.track = channel_shade(strip_sub(unsigned(s.ui.fx_sub)), 0);
+        if (s.ui.page == PageId::Rack && s.ui.fx_sub >= 0) { // a submix's chain or the input's: its colours
+            c.shade = channel_shade(fx_sub_strip(s.ui), n);
+            c.track = channel_shade(fx_sub_strip(s.ui), 0);
         }
         if (s.ui.page == PageId::Mixer && s.ui.mixer_bank == 1) { // the mixer's second row: the channel in hand's colours
             c.shade = channel_shade(mixer_strip(s.ui), n);
@@ -352,7 +357,7 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
     case Kind::VaryAmount: c.label = "AMOUNT"; c.value = juce::String(b.value); c.unit = "%"; break;
     case Kind::TrackSpeed: c.label = "SPEED"; c.value = juce::String::fromUTF8(speed_name(unsigned(b.value))); break; // roadmap P1
     case Kind::FollowAction: case Kind::FollowOther: { // roadmap P5: a follow action, the first or the second
-        static const char* const names[] {"Off", "Next", "Previous", "Any", "Again", "Stop"};
+        static const char* const names[] {"Off", "Next", "Previous", "Any", "Again", "Stop", "Return"};
         c.label = b.kind == Kind::FollowAction ? "FOLLOW" : "OR";
         c.value = names[unsigned(b.value) % unsigned(FollowAction::Count)];
         break;
@@ -388,7 +393,7 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
     case Kind::FollowAfter: c.label = "AFTER"; c.value = juce::String(b.value % 64 + 1); c.unit = b.value >= 64 ? (b.value == 64 ? "play" : "plays") : (b.value == 0 ? "bar" : "bars"); break;
     case Kind::FollowChance: c.label = "CHANCE"; c.value = juce::String(b.value); c.unit = "%"; break;
     case Kind::SceneColour: c.label = "COLOUR"; c.value = b.value ? juce::String(ui::track_colour_names[size_t(b.value - 1) % 16]) : juce::String("None"); break;
-    case Kind::SceneTempo: c.label = "SEQ " + juce::String(b.id + 1) + " TEMPO"; c.label_mixed = "Seq " + juce::String(b.id + 1) + " tempo"; c.value = b.value < 30 ? juce::String("None") : juce::String(b.value); c.unit = b.value < 30 ? "" : "BPM"; break;
+    case Kind::SceneTempo: c.label = "SCENE " + juce::String(b.id + 1) + " TEMPO"; c.label_mixed = "Scene " + juce::String(b.id + 1) + " tempo"; c.value = b.value < 30 ? juce::String("None") : juce::String(b.value); c.unit = b.value < 30 ? "" : "BPM"; break;
     case Kind::PatternProgram: { // the pattern in hand's own program, as PROGRAM shows one
         const auto& p = engine_info(EngineKind::Midi).params[midi_track::PatternProgram0];
         auto shown = show(p, b.value);
@@ -520,6 +525,7 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
     case Kind::Swing: c.label = "SWING"; c.value = juce::String(b.value); c.unit = "%"; break;
     case Kind::JamFrom: c.label = "FROM"; c.value = juce::String(b.value); c.unit = "bar"; break;
     case Kind::JamTo: c.label = "TO"; c.value = juce::String(b.value); c.unit = "bar"; break;
+    case Kind::TrackMute: c.label = "TRACK MUTE"; c.value = b.value ? "On" : "Off"; break; // issue 179
     case Kind::PadMute: { // issue 32: a kit pad's mute lane on Motion
         char label[4];
         pad_label(unsigned(b.id), label);
@@ -594,7 +600,7 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
         const int clip = s.project.song.clip_at(s.ui.track, s.ui.song_cursor);
         const unsigned now = clip >= 0 ? s.project.song.clips[size_t(clip)].pattern : s.ui.song_pattern;
         const auto list = song_pattern_list(s.ui.song_used, now);
-        c.label = "PATTERN";
+        c.label = "CLIP";
         c.value = juce::String(print_pattern_name(list[size_t(std::clamp(b.value, 0, int(list.size()) - 1))]));
         break;
     }
@@ -625,6 +631,13 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
         c.label = pi.label; c.value = shown.value; c.unit = shown.unit; c.bipolar = bipolar(pi); c.fill = gauge_of(pi, b.value);
         int sync = delay_sync_param(EffectKind(slot.kind)); // roadmap P4: a delay on the clock shows its note value as its TIME
         if (sync >= 0 && unsigned(b.id) % 8 == 0 && slot.params[size_t(sync)] > 0) { c.value = delay_sync_name(slot.params[size_t(sync)]); c.unit = "sync"; }
+        break;
+    }
+    case Kind::NoteFxValue: {
+        const auto kind = note_fx_binding_kind(b.id);
+        const unsigned param = note_fx_binding_param(b.id);
+        c.label = note_fx_info(kind).params[param].label; c.value = juce::String::fromUTF8(note_fx_value(kind, param, b.value, s.project.root).c_str());
+        c.bipolar = b.min < 0 && b.min == -b.max; // not SCALE's HOME
         break;
     }
     case Kind::SendBus: c.label = "BUS"; c.value = juce::String::charToString(juce::juce_wchar('A' + b.value)); break;
@@ -829,6 +842,12 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
         c.label = "JUMP"; c.value = juce::String(b.value + 1); c.unit = "/ " + juce::String(b.max + 1);
         break;
     case Kind::ProjectSort: c.label = "SORT"; c.value = b.value ? "Name" : "Newest"; break;
+    case Kind::StemsMake: {
+        static const char* const makes[] {"4 stems", "Vocals + instr.", "Vocals", "Instrumental", "Drums + rest"};
+        static_assert(std::size(makes) == size_t(StemsMake::Count));
+        c.label = "MAKE"; c.value = makes[std::clamp(b.value, 0, int(StemsMake::Count) - 1)];
+        break;
+    }
     case Kind::PadFine: c.label = "FINE"; c.value = juce::String(b.value); c.unit = "ct"; c.bipolar = true; break;
     // An app's Sample mode at the stock app's steps (app_profile stock_steps; core model/sampler.h StockValue): its
     // own pages word them; here the value as a number, Volume and the kit's in dB (40 log10 v + 6).
@@ -860,6 +879,11 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
     case Kind::PadSustain: c.label = "SUSTAIN"; c.value = juce::String(b.value); c.unit = "%"; break;
     case Kind::Tempo: c.label = "TEMPO"; c.value = juce::String(int(s.tempo) / 10); c.unit = "BPM"; break;
     case Kind::NameSuggest: {
+        if (s.ui.name.choices) { // the open word's readings, then longer words
+            const size_t at = size_t(std::max(b.value, 0));
+            c.label = "WORD"; c.value = at >= s.name_choices.size() ? juce::String("None") : s.name_choices[at] == " " ? juce::String("Space") : juce::String(s.name_choices[at]);
+            break;
+        }
         std::array<const char*, max_suggestions> names {};
         unsigned count = name_suggestions(s.ui.name, names);
         c.label = "SUGGEST"; c.value = count ? juce::String(names[std::min<unsigned>(unsigned(b.value), count - 1)]) : juce::String("None");
@@ -868,6 +892,14 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
     case Kind::NameChar: {
         char ch = NameEntry::charset[unsigned(b.value) % NameEntry::charset_size()];
         c.label = "CHARACTER"; c.value = ch == ' ' ? juce::String("Space") : juce::String::charToString(juce::juce_wchar(ch));
+        break;
+    }
+    case Kind::NameFolder: { // the folder's own name; the header has the way to it
+        const auto& folders = s.save_folders.names;
+        c.label = "FOLDER";
+        if (size_t(b.value) >= folders.size()) { c.value = "New folder"; break; }
+        const auto& f = folders[size_t(b.value)];
+        c.value = f.empty() ? juce::String("Projects") : juce::String::fromUTF8(f.substr(f.find_last_of('/') + 1).c_str());
         break;
     }
     case Kind::NamePlace: c.label = "PLACE"; c.value = b.value ? "External" : "Internal"; break; // the stock app's words
@@ -881,7 +913,8 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
     case Kind::SettingRow: { // Settings: the row under the cursor, at the card's value (one that waits for K1 to rest too)
         Settings shown = s.ui.settings;
         shown.set_choice(unsigned(b.id), unsigned(b.value));
-        c.label = "VALUE"; // the row in hand names the setting: the card does not restate it (no mixed case, no second line)
+        // the row in hand names the setting: the card does not restate it; USB DEVICE has no rows, its cards say theirs
+        c.label = s.ui.page == PageId::UsbDevice ? juce::String(Settings::row_name(unsigned(b.id))).toUpperCase() : juce::String("VALUE");
         c.value = shown.value_text(unsigned(b.id));
         break;
     }
@@ -1032,7 +1065,7 @@ void describe_card(const Snapshot& s, const Binding& b, ui::KnobCard& c) {
         std::snprintf(text, sizeof(text), "%02d", b.value + 1);
         c.label = "TRACK"; c.value = text;
         break;
-    case Kind::TrackPattern: c.label = "PATTERN"; c.value = juce::String(pattern_name(unsigned(b.value))); break;
+    case Kind::TrackPattern: c.label = "CLIP"; c.value = juce::String(pattern_name(unsigned(b.value))); break;
     case Kind::None: break;
     }
 }
@@ -1129,6 +1162,7 @@ void frame(ui::Paint& p, const Snapshot& s, const ui::SoftKeys& keys, const ui::
 void frame_keys(ui::Paint& p, const Snapshot& s, const ui::SoftKeys& keys) {
     if (s.ui.pad_bank && !track_overlay_shown(s.ui) && !stock_controls()) { // Pad Bank held: its keys over the page's (shell/pad_bank.h; the stock app: the page's)
         ui::SoftKeys held {{"TRACKS", "MOVE", "COPY"}, -1, colour_of(s)};
+        held.glyphs[0] = ui::Icon::ArrowRight; // the mixer
         held.glyphs[1] = ui::Icon::Swap; held.glyphs[2] = ui::Icon::Copy;
         ui::soft_keys(p, held);
     } else if (auto k = levels_keys(s.track()); levels_held_cards(s.project, s.ui) && k.key[0] != LevelsKey::None
@@ -1168,9 +1202,10 @@ unsigned key_pages(const Snapshot& s, unsigned key, std::array<juce::String, 6>&
             if (here.group == key && here.sub == sub) at = n;
             names[n++] = g.groups[key].pages[sub].key;
         }
-    } else if (s.ui.page == PageId::Mixer) { // B1: SENDS and FX on a track or submix; B2: the EQ's three groups (pages/mixer_page.cpp)
-        if (key == 0 && full_features(s.ui) && channel_sends(channel_kind(mixer_strip(s.ui)))) {
-            names[0] = "SENDS"; names[1] = "FX"; n = 2;
+    } else if (s.ui.page == PageId::Mixer) { // B1: SENDS (the input: INPUT) and FX; B2: the EQ's three groups (pages/mixer_page.cpp)
+        const auto kind = channel_kind(mixer_strip(s.ui));
+        if (key == 0 && full_features(s.ui) && channel_two_pages(kind)) {
+            names[0] = channel_sends(kind) ? "SENDS" : "INPUT"; names[1] = "FX"; n = 2;
             at = s.ui.mixer_b1 ? 1 : 0;
         }
         if (key == 1 && full_features(s.ui)) {
@@ -1188,9 +1223,21 @@ unsigned key_pages(const Snapshot& s, unsigned key, std::array<juce::String, 6>&
         names[0] = "MOTION"; names[1] = "MOD"; names[2] = "MACRO"; n = 3;
         at = s.ui.page == PageId::Motion ? 0 : s.ui.mod_view == 1 ? 2 : 1;
     } else if ((s.ui.page == PageId::Patterns || s.ui.page == PageId::Scenes) && key == 0 && sequences_on(s.ui)) { // Seq's B1: its two pages
-        names[0] = "SEQUENCES"; names[1] = "PATTERNS"; n = 2; at = s.ui.page == PageId::Patterns ? 1 : 0;
+        names[0] = "SCENES"; names[1] = "CLIPS"; n = 2; at = s.ui.page == PageId::Patterns ? 1 : 0;
+    } else if (s.ui.page == PageId::Roll && key == 1 && !s.ui.sheet_open && !repeat_keys(s.project, s.ui)) { // Seq's B2: its two sets of cards (not while B2 is Note Repeat's rate)
+        names[0] = "ROLL"; names[1] = "TRIG"; n = 2; at = s.ui.trig_cards ? 1 : 0;
     }
     return n > 1 ? n : 0;
+}
+
+ui::SoftKeys key_rows(const Snapshot& s, ui::SoftKeys now, ui::SoftKeys shift) {
+    std::array<std::string, 3> own, held;
+    for (size_t k = 0; k < 3; ++k) { own[k] = now.labels[k].toStdString(); held[k] = shift.labels[k].toStdString(); }
+    const uint8_t jobs = shift_jobs(own, held, shift.same_name);
+    ui::SoftKeys keys = s.ui.shift ? std::move(shift) : std::move(now);
+    keys.shift = jobs;
+    keys.shift_held = s.ui.shift;
+    return keys;
 }
 
 ui::SoftKeys mix_keys(const Snapshot& s) {
@@ -1198,9 +1245,10 @@ ui::SoftKeys mix_keys(const Snapshot& s) {
     auto here = mix_section(s.ui.page);
     std::array<PageId, 4> fx {};
     unsigned count = mix_fx_pages(kit, fx);
-    ui::SoftKeys keys {{"MIXER", "", "FX"}, here == MixSection::None ? -1 : int(here), colour_of(s)}; // decision 8
+    const int bar = here == MixSection::None ? -1 : here == MixSection::Fx && ui::own_marks() ? 2 : int(here); // an app's own row: as it was
+    ui::SoftKeys keys {{"MIXER", "", "FX"}, bar, colour_of(s)}; // decision 8
     keys.dots[2] = uint8_t(count);
-    keys.dot_at[2] = uint8_t(here == MixSection::Fx ? mix_fx_at(s.ui.page, kit) : 0);
+    keys.dot_at[2] = uint8_t(here == MixSection::Fx ? mix_fx_at(s.ui.page, kit) : no_dot);
     return keys;
 }
 void mix_soft(Context& c, int key) {
@@ -1216,8 +1264,17 @@ void mix_soft(Context& c, int key) {
     if (next != c.ui.page) c.open(next);
 }
 
-const char* seq_b1_key(const Snapshot& s) { return sequences_on(s.ui) ? "SEQUENCES" : "PATTERNS"; }
-const char* motion_key(const Snapshot& s) { return motion_shown(s.ui, s.pattern) ? "MOTION" : ""; }
+ui::SoftKeys seq_keys(const Snapshot& s, bool held) {
+    const SeqRow row = seq_row(s.ui, s.pattern, held);
+    ui::SoftKeys keys {{row.labels[0], row.labels[1], row.labels[2]}, row.active, colour_of(s)};
+    keys.dots = row.dots; keys.dot_at = row.dot_at;
+    if (!ui::own_marks()) {
+        keys.labels[1] = "ROLL";
+        for (int k = 0; k < 3; ++k)
+            if (k != row.active || row.dots[size_t(k)] < 2) keys.dots[size_t(k)] = keys.dot_at[size_t(k)] = 0;
+    }
+    return keys;
+}
 
 void seq_hub_soft(Context& c, int key) {
     const PageId pages[] {seq_home(c.ui), PageId::Roll, PageId::Motion}; // B1: Sequences (again there: Patterns; Sequences Off: Patterns)

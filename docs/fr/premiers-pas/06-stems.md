@@ -9,7 +9,7 @@
   MPC.
 - Retrouver les quatre parties sur les pads, les jouer et les couper.
 - Figer le son d'un pad, effets compris, avec **FLATTEN**.
-- Enregistrer tout ton pattern sur un pad avec le resample.
+- Enregistrer tout ton clip sur un pad avec le resample.
 
 ## Avant de commencer
 
@@ -71,6 +71,7 @@ s'agissait d'un sample tout neuf.
    passes. Si tu appuies sur **B2** pour l'éteindre, le travail va environ
    trois fois plus vite, mais s'arrête à 11 kHz (les aigus les plus hauts sont
    moins bien répartis). Pour ce premier essai, laisse **BEST** allumé.
+   **K1** (**MAKE**) choisit les parties à créer : laisse-le sur **4 stems**.
 
 4. **Appuie sur B3** (**SEPARATE**), ou appuie sur l'encodeur.
    Tu dois voir : le travail démarrer. Compte environ 40 secondes pour une
@@ -98,7 +99,7 @@ s'agissait d'un sample tout neuf.
 
 8. **Appuie sur SHIFT + le pad BASS.**
    Tu dois voir : le pad s'allume en blanc. C'est le solo : tu n'entends plus
-   que la basse quand tu joues ou que la séquence tourne. Appuie sur
+   que la basse quand tu joues ou que le clip tourne. Appuie sur
    **SHIFT** + **MUTE** pour tout réactiver, puis appuie sur **MUTE** pour
    sortir du mode mute.
 
@@ -136,12 +137,12 @@ s'agissait d'un sample tout neuf.
 12. **Si le résultat ne te plaît pas, appuie sur SHIFT + −.**
     Tu dois voir : le pad retrouve son ancien sample et ses effets.
 
-### Rééchantillonner tout un pattern
+### Rééchantillonner tout un clip
 
 13. **Appuie sur SHIFT + Pad 11, puis sur un pad vide.**
-    Le resample enregistre le pattern sélectionné, avec toutes les pistes qui
+    Le resample enregistre le clip sélectionné, avec toutes les pistes qui
     jouent, sur le pad sur lequel tu appuies.
-    Tu dois entendre : en frappant ce pad, tout ton pattern joué d'un seul
+    Tu dois entendre : en frappant ce pad, tout ton clip joué d'un seul
     coup, comme un seul sample. Tu peux maintenant le découper avec **CHOP**,
     comme au module 5.
 
@@ -173,13 +174,13 @@ s'agissait d'un sample tout neuf.
 - Les quatre parties arrivent sur les quatre pads vides suivants, et sur la
   carte dans `PerfectOS/Samples/Stems`.
 - **FLATTEN** (**SHIFT** + **B1** sur la chaîne d'un pad) fige un pad avec ses
-  effets ; **SHIFT** + **Pad 11** rééchantillonne tout un pattern.
+  effets ; **SHIFT** + **Pad 11** rééchantillonne tout un clip.
 
 ## Petit défi
 
 Sépare une boucle en stems, puis fais un nouveau rythme rien qu'avec le pad
 **DRUMS** : ouvre-le dans **CHOP**, découpe-le en tranches et enregistre un
-pattern avec. Ajoute par-dessus le pad **VOCALS** joué de temps en temps.
+clip avec. Ajoute par-dessus le pad **VOCALS** joué de temps en temps.
 Astuce : sur la page **CHOP**, le type **Auto** a un bouton **B2**
 (**CLEAN**) qui cherche les coupes sur la batterie seule, en séparant le
 sample de la même façon.

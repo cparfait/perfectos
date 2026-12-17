@@ -13,6 +13,7 @@
 // crossing (Zero Snap is always on).
 #include "melodee/shell/app_profile.h"
 #include "melodee/shell/context.h"
+#include "melodee/shell/device_places.h"
 #include "melodee/engine/engine_host.h"
 #include "melodee/shell/ask.h"
 #include "melodee/shell/project_store.h"
@@ -27,6 +28,20 @@
 #include <thread>
 
 namespace melodee {
+
+// The region in sixteen parts (Ableton Move's steps on Chop): part `part` on to the region's end, at the kit pad's
+// speed as a slice is heard; a take under way is left alone.
+void Context::chop_play_part(unsigned part) {
+    const uint32_t frames = chop_frames(project, ui);
+    if (!frames || chop_take_playing(project, ui, now)) return;
+    const uint32_t from = std::min(ui.chop_from, frames), to = ui.chop_to && ui.chop_to <= frames ? ui.chop_to : frames;
+    if (to <= from) return;
+    Command c {Command::Type::Audition, ui.track, 0, uint16_t(chop_kit_pad() + 1), 100};
+    c.pad.sample = ui.chop_sample;
+    c.pad.start = from + uint32_t(uint64_t(to - from) * (part % 16) / 16);
+    c.pad.end = to;
+    send(c);
+}
 
 void Context::chop_tap(unsigned pad, uint8_t velocity) {
     auto& sl = ui.slices;
@@ -362,6 +377,7 @@ void Context::write_chops() {
 // the project open (its copy there has its name); none for a file put on a pad from elsewhere until it has a copy there
 // under a name of the project's (the store gives it one), nor for a file the temp project's folder does not have.
 std::string Context::chop_file(const std::string& path) const {
+    if (library && in_read_only_place(path, library->card())) return {}; // the device's own sounds: never written
     if (!app_profile().stock_projects) return path;
     namespace fs = std::filesystem;
     const fs::path file(path), temp(stock_temp_data());

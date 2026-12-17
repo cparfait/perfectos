@@ -30,7 +30,7 @@ Quelques mots utiles pour ce chapitre :
 | Touche | Pages |
 | --- | --- |
 | **B1** | **PANEL** (un plug-in qui dessine son propre écran), **PRESETS** (ou **PLUG-IN**), **EDIT** |
-| **B2** | **ARP**, **CHORD** |
+| **B2** | **ARP**, **CHORD**, [**MIDI FX**](#midi-fx) |
 | **B3** | **FX** |
 
 Maintiens **SHIFT** sur une page de **B1** pour les touches propres au
@@ -94,6 +94,161 @@ accords sont actifs.
 
 ![CHORD](../../images/screens/stagechord.png)
 
+### MIDI FX
+
+**MIDI FX** est la dernière page sous **B2** d'une piste plug-in, keygroup ou
+MIDI. Un **effet MIDI** ne traite pas le son : il change les notes de la piste
+avant qu'elles arrivent à son instrument ou à sa sortie MIDI. La page contient
+une chaîne de quatre effets au plus. Les notes les traversent de gauche à
+droite, après **CHORD**, **ARP** et **NOTE REPEAT**. Les clips, les pads et
+l'entrée MIDI passent tous par la chaîne. Un kit a aussi cette page, avec
+quelques différences (voir [MIDI FX sur un kit](#midi-fx-sur-un-kit)).
+
+Un effet est soit un des quatre effets intégrés ci-dessous, soit un plug-in
+(voir [Plug-ins MIDI FX](plug-ins.md#plug-ins-midi-fx)).
+
+La lumière de la touche de la page est allumée tant qu'un effet de la chaîne
+est actif.
+
+1. Appuie sur **B2** jusqu'à **MIDI FX**.
+2. Appuie sur l'encodeur sur le **+**.
+3. Tourne l'encodeur jusqu'à un effet et appuie sur **B3** (**ADD**) ou sur
+   l'encodeur. **Plug-ins** ouvre la liste des plug-ins MIDI FX. **B1**
+   (**BACK**) ferme la liste.
+4. Règle l'effet avec **K1**–**K3**.
+
+| Commande | Action |
+| --- | --- |
+| **K1**–**K3** | Les valeurs de l'effet. **SHIFT** : sa deuxième rangée. |
+| **ERASE** + bouton | Remet la valeur par défaut |
+| **−** / **+** | L'effet d'avant ou d'après, et le **+** |
+| Appui sur l'encodeur | La page entière de l'effet. Appuie de nouveau, ou sur **B2**, pour la fermer. |
+| **SHIFT** + appui sur l'encodeur | La fiche de l'effet : **CHANGE**, **BYPASS**, **MOVE LEFT**, **MOVE RIGHT**, **REMOVE**. Un plug-in a aussi **TRANSPORT**, et **PRESETS** s'il en a. |
+| **MUTE**, appui bref | Coupe ou remet l'effet |
+| **ERASE**, appui bref | Retire l'effet |
+| **SHIFT** + **ERASE** | Copie l'effet, placé juste après lui |
+
+| Effet | K1 | K2 | K3 | Avec **SHIFT** |
+| --- | --- | --- | --- | --- |
+| **STRUM** | **TIME** : 0 à 120 ms entre les notes | **DIR** : Up, Down ou Alternate | **TILT** : changement de vélocité de la première note à la dernière, −100 à 100 % | Rien |
+| **ECHO** | **TIME** : 1/32 à 1/1, avec triolets et pointées | **REPEATS** : 1 à 8 répétitions | **DECAY** : vélocité perdue à chaque répétition, 0 à 100 % | **K1** **PITCH** : −12 à +12 demi-tons à chaque répétition. **K2** **GATE** : durée maximale d'une répétition, 10 à 100 % de **TIME** |
+| **SCALE** | **MODE** : Steps, Convert, Nearest, Up, Down ou Drop | **KEY** : Project ou C à B | **SCALE** : Project ou une gamme | **K1** **MOVE** : −14 à +14 degrés le long de la gamme, après **MODE**. **K2** **HOME** : la touche qui joue la fondamentale en **Steps** |
+| **RANDOM** | **VELOCITY** : changement maximal, vers le haut ou le bas, 0 à 100 % | **CHANCE** : la chance qu'une note joue, 0 à 100 % | **OCTAVE** : la chance qu'une note change d'octave, 0 à 100 % | **K1** **RANGE** : jusqu'où elle bouge, 1 à 3 octaves vers le haut ou le bas |
+
+**STRUM** joue les notes d'un accord l'une après l'autre, dans l'ordre des
+hauteurs, comme une main qui gratte une guitare. La première note n'est pas
+retardée. Une note jouée jusqu'à 30 ms après la première fait partie de
+l'accord. Avec **DIR** sur **Alternate**, le sens change à chaque accord. Une
+note seule compte comme un accord : elle inverse donc aussi le sens.
+
+![STRUM](../../images/screens/stagemidifxstrum.png)
+
+**ECHO** répète chaque note au tempo. Chaque répétition dure autant que la
+note, dans la limite de **GATE**. L'image montre sa page entière.
+
+![La page entière d'ECHO](../../images/screens/stagemidifxechopage.png)
+
+**SCALE** joue la piste dans une autre tonalité et une autre gamme. **KEY** et
+**SCALE** règlent celles que tu entends. **Project** est la tonalité et la
+gamme réglées dans [Keys](#keys). L'image montre quelle touche joue quelle
+note.
+
+- **Steps** : chaque touche joue la note suivante de la gamme, touches noires
+  comprises. Utilise-le quand les pads ou le clavier jouent les douze notes.
+  Douze touches couvrent plus d'une octave : avec une gamme de sept notes, une
+  octave de touches donne une octave et cinq notes de la gamme. **HOME** est la
+  touche qui joue la fondamentale. Les touches très loin de **HOME** sont
+  muettes, parce que leurs notes sortiraient de la plage du MIDI. Dans un
+  nouveau **SCALE**, le pad 1 joue la fondamentale. Après avoir changé l'octave
+  de la piste avec **−** / **+**, ou sa transposition, règle de nouveau
+  **HOME** ou **MOVE**.
+- **Convert** : pour des pads et des clips qui sont déjà dans la tonalité et la
+  gamme du projet. Chaque note devient le même degré de la nouvelle tonalité et
+  de la nouvelle gamme : une mélodie en C Major joue en C Minor. Il lit les
+  notes dans la tonalité du projet : laisse donc la transposition de la piste à
+  0. Deux touches peuvent jouer la même note quand l'une n'est pas dans la
+  gamme du projet, ou quand les deux gammes n'ont pas le même nombre de notes.
+- **Nearest**, **Up** et **Down** ne déplacent que les notes qui ne sont pas
+  dans la gamme, vers une note qui y est. Deux touches peuvent alors jouer la
+  même note. **Nearest** descend quand deux notes sont aussi proches. **Drop**
+  supprime la note.
+
+**MOVE** déplace le résultat le long de la gamme : +2 monte d'une tierce dans
+une gamme de sept notes. Un nouveau **SCALE** démarre en **Steps** si la gamme
+du projet est Chromatic, sinon en **Convert**. En disposition Drums, **SCALE**
+ne fait rien, et à lui seul il n'allume pas la touche de la page.
+
+![SCALE en Steps](../../images/screens/stagemidifxscale.png)
+
+![SCALE en Convert](../../images/screens/stagemidifxconvert.png)
+
+**RANDOM** ajoute du hasard. Il change chaque note d'un accord séparément.
+
+![RANDOM](../../images/screens/stagemidifxrandom.png)
+
+- Les MIDI FX ne modifient jamais un clip. Effets coupés ou retirés, la piste
+  joue les notes du clip telles quelles.
+- **SEQ RECORD** écrit les notes d'avant les MIDI FX, avec celles d'**ARP** et
+  de **NOTE REPEAT**.
+- Les exports en fichier MIDI, Live Set et MPC écrivent les notes sans les MIDI
+  FX. Les rendus (prints) d'une piste plug-in dans un export Live Set ou MPC
+  ont le son avec les MIDI FX.
+- Une piste gelée a le son avec les MIDI FX. Changer la chaîne demande d'abord
+  **Unfreeze track N?** (voir [Geler une piste](tracks.md#geler-une-piste)).
+- Sur une piste avec des MIDI FX, une note que tu joues à la main sort en MIDI
+  jusqu'à 3 ms plus tard.
+- Tant qu'un effet est actif, **STOP** arrête aussi une note que tu tiens à la
+  main ; sur un kit, un pad en Note On.
+
+### MIDI FX sur un kit
+
+La page **MIDI FX** d'un kit est la cinquième sous **B2**, après **CLOUD**. En
+mode Basic, elle vient juste après **PLAY**. Ses effets valent pour tout le
+kit, pas pour un seul pad. Sur cette page, **−** / **+** passent d'un effet à
+l'autre et ne changent pas de banque.
+
+![STRUM sur un kit, suivi d'un plug-in](../../images/screens/stagekitmidifx.png)
+
+- Les pads A01 à F12 passent par les effets. Les pads F13 à H16 jouent sans
+  passer par eux, inchangés.
+- **STRUM** joue l'un après l'autre les pads frappés ensemble, dans l'ordre des
+  pads : **DIR** sur **Up** commence par le pad le plus bas, **Down** par le
+  plus haut, et **Alternate** change de sens à chaque fois.
+- **ECHO** n'a pas de **PITCH**, **RANDOM** n'a ni **OCTAVE** ni **RANGE**, et
+  **SCALE** n'est pas dans la liste. Sur un kit, une autre note est un autre
+  pad.
+- Un coup garde sa hauteur, son filtre et sa slice, et le son propre à son pas.
+  Les répétitions d'**ECHO** les ont aussi.
+- Un pad One Shot en boucle s'arrête au coup suivant : chaque répétition
+  d'**ECHO** l'arrête ou le relance donc.
+- Un plug-in joue les pads A01 à F12 avec les notes 36 à 127 : 36 est A01, 52
+  est B01. Ses propres notes jouent les pads tels qu'ils sont réglés. Un coup
+  qu'il renvoie avec la même note et au même moment garde sa hauteur, son
+  filtre, sa slice et le son de son pas ; un coup qu'il retarde joue le pad tel
+  qu'il est réglé.
+- Les notes propres d'un plug-in sont dans le mixdown et les stems du morceau.
+  Elles ne sont pas dans les exports en fichier MIDI, Live Set et MPC.
+- Une piste qui devient un kit perd ses MIDI FX, par exemple une piste keygroup
+  sur laquelle tu charges un kit MPC.
+
+![RANDOM sur un kit](../../images/screens/stagekitmidifxrandom.png)
+
+> **Pour aller plus loin :** les limites tant que les MIDI FX d'un kit sont
+> actifs :
+>
+> - Quand deux pads d'un même mute group jouent sur le même pas et que l'un
+>   d'eux est après F12, tu entends celui qui va jusqu'à F12.
+> - Tant qu'un plug-in de la chaîne est actif et envoie des notes, un pad en
+>   Note On ne tient qu'une hauteur à la fois. En **16 LEVELS**, une deuxième
+>   hauteur arrête la première.
+> - Un plug-in qui ne termine pas une note laisse sonner un pad en Note On.
+>   Appuie sur **STOP**, coupe la piste ou mets le plug-in en bypass pour
+>   l'arrêter.
+> - Tant qu'un plug-in qui a de la latence est actif, les pads F13 à H16
+>   sonnent plus tôt que les autres.
+
+### FX
+
 **FX** : la chaîne d'effets de la piste. **K1**–**K3** règlent l'effet
 affiché ; maintiens **SHIFT** pour sa deuxième rangée. **−** / **+** passent
 à l'effet d'avant ou d'après, et au **+**. Un appui sur l'encodeur sur un
@@ -123,7 +278,7 @@ garde ces deux réglages au redémarrage.
 | Touche | Pages |
 | --- | --- |
 | **B1** | **TRIM** (**ZONES** sur un instrument), **TUNE**, **AMP ENV**, **FILTER**, **FILT ENV** |
-| **B2** | **PLAY**, **ARP**, **CHORD** |
+| **B2** | **PLAY**, **ARP**, **CHORD**, [**MIDI FX**](#midi-fx) |
 | **B3** | **FX** |
 
 ![ZONES sur une piste keygroup](../../images/screens/keygroupzones.png)
@@ -228,9 +383,9 @@ Une fois terminé, le programme est dans **PerfectOS/Samples/Keygroups/<nom>/** 
 > deux couches (pour 8 couches : les couches 2, 4, 6 et 8). Le .xty et la
 > piste keygroup dans Perfect'OS les ont toutes.
 
-La première piste vide devient une piste keygroup, avec les patterns, les
-clips du Song, le mixage et le pitch bend de la piste plug-in. Avec **TAP** sur
-Pre FX, elle reçoit aussi les effets de la piste plug-in (pas les effets
+La première piste vide devient une piste keygroup, avec les clips, les clips
+du Song, le mixage et le pitch bend de la piste plug-in. Avec **TAP** sur Pre
+FX, elle reçoit aussi les effets de la piste plug-in (pas les effets
 plug-ins) ; sur Post FX, les effets sont dans les samples. La piste plug-in
 reste telle quelle. **SHIFT** + **−** annule la nouvelle piste ; les fichiers
 restent sur la carte.
@@ -351,7 +506,7 @@ l'entrée. Chaque sample commence là où son son commence.
   ambre, avec la touche où il s'est arrêté en ambre sur les touches, jusqu'à
   ce que tu appuies à nouveau sur **SAMPLE**.
 - Le programme va sur la première piste vide, comme piste keygroup, avec les
-  patterns, les clips du Song et le mixage de la piste MIDI. La piste MIDI
+  clips, les clips du Song et le mixage de la piste MIDI. La piste MIDI
   reste telle quelle.
 
 ## Keys
@@ -441,7 +596,7 @@ Le projet garde la progression de chaque piste, sa tonalité et son voicing.
 
 ## Pistes MIDI
 
-Une piste MIDI envoie ses pads, ses patterns et son arpégiateur à un
+Une piste MIDI envoie ses pads, ses clips et son arpégiateur à un
 instrument externe, sur son propre port et son propre canal. Un **canal
 MIDI** (1 à 16) est comme une adresse : un instrument réglé sur le canal 2
 n'écoute que les messages du canal 2.
@@ -453,7 +608,7 @@ et appuie à nouveau.
 | Touche | Pages |
 | --- | --- |
 | **B1** | **DEVICE**, **PROGRAM**, **CC** |
-| **B2** | **ARP**, **CHORD** |
+| **B2** | **ARP**, **CHORD**, [**MIDI FX**](#midi-fx) |
 | **B3** | **EDIT** : ouvre les pages Edit. |
 
 **DEVICE** : **K1** port (la prise MIDI Out, l'USB-C, tous les appareils USB,
@@ -498,8 +653,8 @@ rangées de cartes, tourne l'encodeur pour changer de rangée.
 
 | Page | K1 | K2 | K3 |
 | --- | --- | --- | --- |
-| **DEVICE** | **PORT** | **CHANNEL** | **DELAY** : −50 à +50 ms. − envoie les notes du pattern autant en avance, pour un instrument entendu en retard (un instrument sur ordinateur : environ −12 ms) ; + les retarde. Ce que tu joues sort tout de suite, retardé seulement par un délai + |
-| **PROGRAM** | **BANK MSB** | **BANK LSB** | **PROGRAM**. Deuxième rangée : le programme propre à ce pattern, envoyé quand le pattern démarre |
+| **DEVICE** | **PORT** | **CHANNEL** | **DELAY** : −50 à +50 ms. − envoie les notes du clip autant en avance, pour un instrument entendu en retard (un instrument sur ordinateur : environ −12 ms) ; + les retarde. Ce que tu joues sort tout de suite (jusqu'à 3 ms plus tard avec des MIDI FX), retardé seulement par un délai + |
+| **PROGRAM** | **BANK MSB** | **BANK LSB** | **PROGRAM**. Deuxième rangée : le programme propre à ce clip, envoyé quand le clip démarre |
 | **SLOTS 1**–**8** | Trois boutons par page, 24 en tout. Deuxième rangée : ce que chacun envoie (CC, CC 14 bits, pitch bend, pression de canal ou NRPN). | | |
 | **PADS** | **LAYOUT**, comme dans Keys | **NOTE** : en Drums, la note du dernier pad joué, avec son nom de batterie General MIDI | |
 | **EXPRESS** | **BEND** | **PRESSURE** : comment la pression des pads est envoyée (Poly, Channel ou Off) | |

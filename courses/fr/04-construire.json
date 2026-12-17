@@ -85,7 +85,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Appuie sur Play, puis sur Seq Record, et joue tes percussions par-dessus la batterie. Appuie sur Seq Record pour arrêter, puis sur Stop. Chaque piste a enregistré dans son propre pattern. Appuie ensuite sur la molette.",
+          "voix": "Appuie sur Play, puis sur Seq Record, et joue tes percussions par-dessus la batterie. Appuie sur Seq Record pour arrêter, puis sur Stop. Chaque piste a enregistré dans son propre clip. Appuie ensuite sur la molette.",
           "termes": [
             "pattern"
           ]
@@ -103,8 +103,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Chaque musicien a un classeur de partitions : chaque partition est un pattern, les notes d'une seule piste. La séquence, c'est la fiche qui dit quel pattern joue sur chaque piste. Appuie sur Seq : la page Sequences montre les seize séquences, comme les pads.",
-          "plus": "Si une autre page de séquence s'ouvre, appuie encore sur Seq pour aller à Sequences.",
+          "voix": "Chaque musicien a un classeur de partitions : chaque partition est un clip, les notes d'une seule piste. La scène, c'est la fiche qui dit quel clip joue sur chaque piste. Appuie sur Seq : la page Scenes montre les seize scènes, comme les pads.",
+          "plus": "Si une autre page de scène s'ouvre, appuie encore sur Seq pour aller à Scenes.",
           "termes": [
             "sequence"
           ]
@@ -115,7 +115,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Appuie sur B1, la touche de gauche au-dessus de l'écran. Tu vois la page Patterns de la piste choisie, avec Seq 1 dans l'en-tête. À droite, chaque piste et le pattern qu'elle joue. Les cases teintées contiennent des notes."
+          "voix": "Appuie sur B1, la touche de gauche au-dessus de l'écran. Tu vois la page Clips de la piste choisie, avec Scène 1 dans l'en-tête. À droite, chaque piste et le clip qu'elle joue. Les cases teintées contiennent des notes."
         },
         {
           "geste": "PRESS B1",
@@ -123,7 +123,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Appuie de nouveau sur B1 pour revenir à Sequences."
+          "voix": "Appuie de nouveau sur B1 pour revenir à Scenes."
         },
         {
           "geste": "SHIFT + B2",
@@ -132,7 +132,7 @@
             "id": "TopMiddle",
             "avec": "Shift"
           },
-          "voix": "Maintiens Shift et appuie sur B2, Capture. La séquence que tu vas choisir gardera les patterns qui jouent maintenant.",
+          "voix": "Maintiens Shift et appuie sur B2, Capture. La scène que tu vas choisir gardera les clips qui jouent maintenant.",
           "plus": "B1, Cancel, abandonne avant le choix du pad. Aucune note n'est copiée, et une seule annulation suffit."
         },
         {
@@ -141,7 +141,7 @@
             "type": "Pad",
             "id": 0
           },
-          "voix": "Frappe le pad 1. La case de la séquence 1 se teinte : elle garde ton couplet."
+          "voix": "Frappe le pad 1. La case de la scène 1 se teinte : elle garde ton couplet."
         },
         {
           "geste": "TAP PAD 2",
@@ -149,7 +149,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Frappe le pad 2. Tu n'entends rien de changé, c'est normal : une séquence neuve ne garde rien. Mais c'est maintenant la séquence en main, la prochaine modification sera pour elle."
+          "voix": "Frappe le pad 2. Tu n'entends rien de changé, c'est normal : une scène neuve ne garde rien. Mais c'est maintenant la scène en main, la prochaine modification sera pour elle."
         },
         {
           "geste": "PRESS MINUS",
@@ -170,8 +170,8 @@
             1,
             2
           ],
-          "voix": "On copie le pattern de batterie pour le refrain. Maintiens Seq, appuie sur Shift plus Erase, puis sur le pad 1 et sur le pad 2. Relâche tout. Puis maintiens Seq et appuie sur le pad 2 : la copie est lancée. Appuie ensuite sur la molette.",
-          "plus": "Seq maintenu, un pad faiblement allumé contient des notes, un pad vif est le pattern qui joue. Les patterns sont partagés entre séquences : travailler sur une copie protège le couplet."
+          "voix": "On copie le clip de batterie pour le refrain. Maintiens Seq, appuie sur Shift plus Erase, puis sur le pad 1 et sur le pad 2. Relâche tout. Puis maintiens Seq et appuie sur le pad 2 : la copie est lancée. Appuie ensuite sur la molette.",
+          "plus": "Seq maintenu, un pad faiblement allumé contient des notes, un pad vif est le clip qui joue. Les clips sont partagés entre scènes : travailler sur une copie protège le couplet."
         },
         {
           "geste": "RECORD CHORUS",
@@ -191,8 +191,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "C'est ton refrain. Le couplet n'a pas bougé, puisque tu as travaillé sur une copie. Appuie sur Seq pour retrouver la page Sequences.",
-          "plus": "Si c'est Patterns qui s'ouvre, appuie encore sur Seq."
+          "voix": "C'est ton refrain. Le couplet n'a pas bougé, puisque tu as travaillé sur une copie. Appuie sur Seq pour retrouver la page Scenes.",
+          "plus": "Si c'est Clips qui s'ouvre, appuie encore sur Seq."
         },
         {
           "geste": "TAP PAD 1",
@@ -209,7 +209,7 @@
             "id": 1
           },
           "voix": "Écoute un peu, puis frappe le pad 2 : le refrain revient à la mesure suivante. Tu passes d'une partie à l'autre en direct.",
-          "plus": "Depuis n'importe quelle autre page, Seq maintenu plus Shift plus un pad lance aussi une séquence."
+          "plus": "Depuis n'importe quelle autre page, Seq maintenu plus Shift plus un pad lance aussi une scène."
         }
       ]
     },

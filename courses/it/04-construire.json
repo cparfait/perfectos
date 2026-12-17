@@ -85,7 +85,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Premi Play, poi Seq Record, e suona le tue percussioni sopra la batteria. Premi Seq Record per fermare, poi Stop. Ogni traccia ha registrato nel suo pattern. Poi premi la manopola.",
+          "voix": "Premi Play, poi Seq Record, e suona le tue percussioni sopra la batteria. Premi Seq Record per fermare, poi Stop. Ogni traccia ha registrato nel suo clip. Poi premi la manopola.",
           "termes": [
             "pattern"
           ]
@@ -103,8 +103,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Ogni musicista ha una cartella di spartiti: ogni foglio è un pattern, le note di una sola traccia. La sequenza è il foglio che dice quale pattern suona su ogni traccia. Premi Seq: la pagina Sequences mostra le sedici sequenze, disposte come i pad.",
-          "plus": "Se si apre un'altra pagina delle sequenze, premi di nuovo Seq per andare a Sequences.",
+          "voix": "Ogni musicista ha una cartella di spartiti: ogni foglio è un clip, le note di una sola traccia. La scena è il foglio che dice quale clip suona su ogni traccia. Premi Seq: la pagina Scenes mostra le sedici scene, disposte come i pad.",
+          "plus": "Se si apre un'altra pagina delle scene, premi di nuovo Seq per andare a Scenes.",
           "termes": [
             "sequence"
           ]
@@ -115,7 +115,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Premi B1, il tasto di sinistra sopra lo schermo. Vedi la pagina Patterns della traccia scelta, con Seq 1 nell'intestazione. A destra, ogni traccia e il pattern che suona. Le caselle colorate contengono note."
+          "voix": "Premi B1, il tasto di sinistra sopra lo schermo. Vedi la pagina Clips della traccia scelta, con Scene 1 nell'intestazione. A destra, ogni traccia e il clip che suona. Le caselle colorate contengono note."
         },
         {
           "geste": "PRESS B1",
@@ -123,7 +123,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Premi di nuovo B1 per tornare a Sequences."
+          "voix": "Premi di nuovo B1 per tornare a Scenes."
         },
         {
           "geste": "SHIFT + B2",
@@ -132,7 +132,7 @@
             "id": "TopMiddle",
             "avec": "Shift"
           },
-          "voix": "Tieni premuto Shift e premi B2, Capture. La sequenza che sceglierai adesso conserverà i pattern che stanno suonando ora.",
+          "voix": "Tieni premuto Shift e premi B2, Capture. La scena che sceglierai adesso conserverà i clip che stanno suonando ora.",
           "plus": "B1, Cancel, rinuncia prima che tu scelga il pad. Nessuna nota viene copiata, e basta un solo annullamento."
         },
         {
@@ -141,7 +141,7 @@
             "type": "Pad",
             "id": 0
           },
-          "voix": "Colpisci il pad 1. La casella della sequenza 1 è colorata: conserva la tua strofa."
+          "voix": "Colpisci il pad 1. La casella della scena 1 è colorata: conserva la tua strofa."
         },
         {
           "geste": "TAP PAD 2",
@@ -149,7 +149,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Colpisci il pad 2. Non senti cambiare niente, ed è normale: una sequenza nuova non conserva niente. Ma ora è la sequenza corrente, quindi la prossima modifica andrà lì."
+          "voix": "Colpisci il pad 2. Non senti cambiare niente, ed è normale: una scena nuova non conserva niente. Ma ora è la scena corrente, quindi la prossima modifica andrà lì."
         },
         {
           "geste": "PRESS MINUS",
@@ -170,8 +170,8 @@
             1,
             2
           ],
-          "voix": "Copiamo il pattern di batteria per il ritornello. Tieni premuto Seq, premi Shift più Erase, poi il pad 1 e il pad 2. Lascia tutto. Poi tieni premuto Seq e premi il pad 2: la copia parte. Poi premi la manopola.",
-          "plus": "Con Seq premuto, un pad poco illuminato contiene note, e un pad acceso forte è il pattern che sta suonando. I pattern sono condivisi tra le sequenze: lavorare su una copia protegge la strofa."
+          "voix": "Copiamo il clip di batteria per il ritornello. Tieni premuto Seq, premi Shift più Erase, poi il pad 1 e il pad 2. Lascia tutto. Poi tieni premuto Seq e premi il pad 2: la copia parte. Poi premi la manopola.",
+          "plus": "Con Seq premuto, un pad poco illuminato contiene note, e un pad acceso forte è il clip che sta suonando. I clip sono condivisi tra le scene: lavorare su una copia protegge la strofa."
         },
         {
           "geste": "RECORD CHORUS",
@@ -191,8 +191,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Ecco il tuo ritornello. La strofa non è cambiata, perché hai lavorato su una copia. Premi Seq per tornare alla pagina Sequences.",
-          "plus": "Se si apre Patterns, premi di nuovo Seq."
+          "voix": "Ecco il tuo ritornello. La strofa non è cambiata, perché hai lavorato su una copia. Premi Seq per tornare alla pagina Scenes.",
+          "plus": "Se si apre Clips, premi di nuovo Seq."
         },
         {
           "geste": "TAP PAD 1",
@@ -209,7 +209,7 @@
             "id": 1
           },
           "voix": "Ascolta per un momento, poi colpisci il pad 2: il ritornello ritorna alla battuta successiva. Stai passando da una parte all'altra dal vivo.",
-          "plus": "Da qualsiasi altra pagina, anche tenere premuti Seq più Shift più un pad lancia una sequenza."
+          "plus": "Da qualsiasi altra pagina, anche tenere premuti Seq più Shift più un pad lancia una scena."
         }
       ]
     },

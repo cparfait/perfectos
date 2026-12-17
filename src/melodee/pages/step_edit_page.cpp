@@ -30,6 +30,7 @@
 #include "melodee/shell/step_edit.h"
 #include "melodee/shell/step_lane.h"
 #include "melodee/shell/step_sounds.h"
+#include "melodee/ui/app_look.h"
 #include "melodee/ui/widgets.h"
 #include "melodee/ui/waveform.h"
 #include "melodee/pages/sampler_common.h"
@@ -267,6 +268,14 @@ void draw_sound_panel(Paint& p, const Snapshot& s, juce::Colour c, float px, flo
     for (unsigned k2 = 1; k2 < chop.count; ++k2) p.fill(wx + ww * float(chop.start[k2]) / frames, wy, 1, wh, colour::dim, 0);
 }
 
+// B1-B3 with Shift held, with the sounds on the pads too. PADS: its LED lit while the pads are the steps.
+SoftKeys shift_keys(const Snapshot& s, juce::Colour c) {
+    SoftKeys keys {{"PADS", "TIE", "INSERT"}, -1, c};
+    keys.toggles = 1; keys.lit = s.ui.step_pads() ? 1 : 0;
+    keys.glyphs = {Icon::Pads, Icon::Tie, Icon::Plus};
+    return keys;
+}
+
 // Step SOUND's sounds on the pads (SAMPLE SELECT with a step held): the shown track's bank as the pads sit, each its
 // waveform and name, the one the step plays lit; on SLICES the step's sample with its slices numbered.
 void draw_sounds(Paint& p, const Snapshot& s, juce::Colour c) {
@@ -282,6 +291,7 @@ void draw_sounds(Paint& p, const Snapshot& s, juce::Colour c) {
     h.right.push_back(tag_of(s, ui.sounds_slices ? ui.track : ui.sounds_track % track_count));
     SoftKeys keys {{"CLEAR", "SLICES", ""}, -1, c};
     keys.toggles = 2; keys.lit = ui.sounds_slices ? 2 : 0;
+    if (own_marks()) keys = key_rows(s, std::move(keys), shift_keys(s, c));
     frame(p, s, keys, h);
     if (n < 0) return;
     const auto& e = s.pattern.events[size_t(n)];
@@ -369,15 +379,10 @@ void draw(Paint& p, const Snapshot& s) {
     std::array<uint8_t, cards_count> card_sets {};
     const unsigned sets = step_card_sets(s.track(), card_sets);
     SoftKeys keys {{step_cards_name(set), "REST", "BACKSPACE"}, -1, c}; // Shift + Seq (or Seq, or Push) closes (T-a)
-    keys.glyphs = {Icon::None, Icon::ArrowRight, Icon::Trash};
+    keys.glyphs[2] = Icon::Trash;
     keys.tints[0] = c; keys.tints[2] = colour::rec;
     keys.dots[0] = uint8_t(sets); keys.dot_at[0] = uint8_t(step_set_place(s.track(), s.ui.step_cards));
-    if (s.ui.shift) { // PADS (STEPS lit), TIE, INSERT
-        keys = SoftKeys {{"PADS", "TIE", "INSERT"}, -1, c};
-        keys.toggles = 1; keys.lit = s.ui.step_pads() ? 1 : 0;
-        keys.glyphs = {Icon::Pads, Icon::Tie, Icon::Plus};
-    }
-    frame(p, s, keys, h);
+    frame(p, s, key_rows(s, std::move(keys), shift_keys(s, c)), h);
     draw_bar(p, s, caret, c);
 
     // The panel: the pads held (bright), else what the caret's step holds (quiet); and where the caret goes next.
@@ -453,6 +458,7 @@ void steps_pad(Context& c, unsigned pad, uint8_t velocity, bool down) {
     }
     if (down) {
         if (ui.erase) { c.edit_pattern(ui.track, c.track().pattern, "Erase step", [&] { clear_step(c, st, lane); }); return; }
+        ui.held_step_button = false; // Step Edit's pads (step_button() sets it after, for a device's step button)
         ui.step_cursor = int16_t(st);
         ui.held_step = int16_t(st);
         ui.held_since = c.now;
@@ -462,7 +468,7 @@ void steps_pad(Context& c, unsigned pad, uint8_t velocity, bool down) {
             uint8_t v = uint8_t(std::max<int>(velocity, 64));
             if (lane >= 0) {
                 if (add_lane_note(pattern, st, uint8_t(lane), v)) c.sync_pattern(ui.track, c.track().pattern);
-                else c.notice(ui::Icon::Pattern, "Pattern full");
+                else c.notice(ui::Icon::Pattern, "Clip full");
             } else {
                 Step step;
                 step.notes[0] = {c.track().step_note(), v};
@@ -476,6 +482,8 @@ void steps_pad(Context& c, unsigned pad, uint8_t velocity, bool down) {
     bool tap = c.now - ui.held_since < tap_ms;
     if (!ui.held_created && !ui.held_edited && tap) clear_step(c, st, lane);
     ui.held_step = -1;
+    ui.held_trig = false;
+    ui.held_step_button = false;
 }
 
 // A step held: its pitch (a kit: the lane's note to the next pad, not onto one already there). False when none is.
@@ -535,7 +543,7 @@ void tie(Context& c) {
 void insert(Context& c) {
     auto& ui = c.ui;
     unsigned q = c.pattern().q(), caret = edit_caret(ui, c.pattern());
-    if (in_spare(ui, c.pattern())) { c.notice(ui::Icon::Ban, "Past pattern end"); return; }
+    if (in_spare(ui, c.pattern())) { c.notice(ui::Icon::Ban, "Past clip end"); return; }
     uint32_t at = caret * q;
     c.edit_pattern(ui.track, c.track().pattern, "Insert step", [&] {
         auto& p = c.pattern();
@@ -607,5 +615,12 @@ void nudge(Context& c, int way) {
 } // namespace
 
 const PageSpec step_edit_page {draw, pad, wheel, push, soft, nudge};
+
+void step_button(Context& c, unsigned step, uint8_t velocity, bool down) {
+    steps_pad(c, step, velocity, down);
+    if (down && !c.ui.erase && c.ui.held_step >= 0) c.ui.held_step_button = true; // held by the button: its locks anywhere
+    else if (c.ui.held_step < 0) c.ui.held_step_button = false;
+}
+bool step_held_wheel(Context& c, int delta) { return held_wheel(c, delta); }
 
 } // namespace melodee

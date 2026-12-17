@@ -280,7 +280,7 @@ void held_step_key(Context& c, int key, uint8_t velocity) {
         if (key < 0 || key > 255) return;
         if (!step_velocity(pattern, st, key)) {
             if (add_lane_note(pattern, st, uint8_t(key), v)) c.sync_pattern(ui.track, t.pattern);
-            else c.notice(ui::Icon::Pattern, "Pattern full");
+            else c.notice(ui::Icon::Pattern, "Clip full");
         }
     } else {
         Step step = pattern.step(st);
@@ -336,11 +336,11 @@ void midi_entry(Context& c, int key, int pitch, uint8_t velocity, bool down) {
     if (ui.exit_open || ui.ask != UiState::Ask::None || ui.name.open() || ui.erase || ui.seq_held || ui.copying != UiState::Copying::Off) return;
     if (ui.recording && c.host.playing()) return; // played in live by Seq Record
     if (ui.page == PageId::Roll) {
-        ui.sheet_open = false; // a key leaves the sheet and writes, as a pad does
+        ui.sheet_open = false; // a key leaves the sheet and does as a pad does: writes with Seq Record armed
         const int lane = roll_lane(t);
-        c.touch_scope(pattern_scope(c.project, ui), roll_midi_gesture | uint32_t(key & 0xffff));
-        if (lane >= 0) roll_write(c, lane, velocity, pitch);
-        else roll_write(c, key, velocity);
+        if (ui.rec_armed) c.touch_scope(pattern_scope(c.project, ui), roll_midi_gesture | uint32_t(key & 0xffff));
+        if (lane >= 0) roll_play(c, lane, velocity, pitch);
+        else roll_play(c, key, velocity);
         return;
     }
     if (ui.step_pads() && ui.held_step >= 0) { held_step_key(c, key, velocity); return; }
@@ -386,7 +386,7 @@ void set_event_nudge(Context& c, int offset) {
         const auto& e = pattern.events[size_t(lead)];
         const int64_t to = std::clamp<int64_t>(int64_t(nudge_base(pattern, e)) + offset, 0, int64_t(pattern.length) - 1);
         if (to == int64_t(e.tick)) return;
-        if (!roll_marks_shift(pattern, c.ui, to - int64_t(e.tick))) { c.notice(ui::Icon::Ban, "No room"); return; }
+        if (!roll_marks_shift(pattern, c.ui, to - int64_t(e.tick))) { c.notice(ui::Icon::Ban, "No room here"); return; }
         c.sync_pattern(c.ui.track, c.track().pattern);
         roll_follow(pattern, c.ui, lane);
         roll_select(pattern, c.ui, lane);

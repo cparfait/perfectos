@@ -2,7 +2,7 @@
   "id": "08-morceau",
   "titre": "Make a song",
   "minutes": 15,
-  "intro": "You will play your sequences live, turn them into a song on the Song page, then learn how to save it, export it and get it onto a computer.",
+  "intro": "You will play your scenes live, turn them into a song on the Song page, then learn how to save it, export it and get it onto a computer.",
   "lecons": [
     {
       "id": "jouer",
@@ -13,7 +13,7 @@
           "controle": {
             "type": "Wait"
           },
-          "voix": "A sequence loops forever. A song has a beginning, a middle and an end. Think of a playlist: your sequences are the tracks, and the song is the order you play them in. Let's start by recording a sequence.",
+          "voix": "A scene loops forever. A song has a beginning, a middle and an end. Think of a playlist: your scenes are the tracks, and the song is the order you play them in. Let's start by recording a scene.",
           "termes": [
             "sequence"
           ]
@@ -72,7 +72,7 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Press Seq. The sequence page shows your sixteen sequences laid out like the pads, with number 1 at the bottom left. A tinted box contains notes."
+          "voix": "Press Seq. The scene page shows your sixteen scenes laid out like the pads, with number 1 at the bottom left. A tinted box contains notes."
         },
         {
           "geste": "TAP PAD 2",
@@ -80,7 +80,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Hit pad 2 to launch sequence 2. It starts on the next bar, in time. It is empty: in your song, it will be a pause, a break."
+          "voix": "Hit pad 2 to launch scene 2. It starts on the next bar, in time. It is empty: in your song, it will be a pause, a break."
         },
         {
           "geste": "TAP PAD 1",
@@ -124,7 +124,7 @@
             "id": "TopLeft",
             "avec": "Shift"
           },
-          "voix": "Hold Shift and press B1, Jams. Your jam is shown in full, with the sequences you launched and the bars of each track.",
+          "voix": "Hold Shift and press B1, Jams. Your jam is shown in full, with the scenes you launched and the bars of each track.",
           "plus": "The most recent one comes first; the encoder picks another one. B2 plays it, and K1 and K2 pick the first and last bar to keep."
         },
         {
@@ -133,7 +133,7 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Press B3, Take. You come back to Song, with blocks on the rows. These are clips: each one plays a pattern for a few bars. The order and length of the parts is the arrangement.",
+          "voix": "Press B3, Take. You come back to Song, with blocks on the rows. Each one plays a clip for a few bars. The order and length of the parts is the arrangement.",
           "termes": [
             "pattern"
           ]
@@ -189,7 +189,7 @@
             "page": "Stage"
           },
           "voix": "Here, this practice project is not kept. In your own project, press B1, Save As, type a name with the pads like on a phone, then press B3, Save. For now, press Sample to go back.",
-          "plus": "Pad 14 types a space, pad 15 switches to numbers, pad 16 deletes, B2 changes the case. The project is stored in PerfectOS, Projects."
+          "plus": "One tap per letter is enough, pads 1 and 3 offer other words. Pad 2 types a space, pad 12 switches to numbers, pad 16 deletes, B2 changes the case. The project is stored in PerfectOS, Projects."
         },
         {
           "geste": "PUSH TO GO ON",

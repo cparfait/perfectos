@@ -253,8 +253,8 @@
           "pads": [
             11
           ],
-          "voix": "Dernier outil, le resample : enregistrer ce que le MPC joue pour en faire un sample. Dans ton projet, maintiens Shift, frappe le pad 11, puis un pad vide. Tout ton pattern arrive sur ce pad, prêt à découper avec Chop. Appuie sur la molette pour terminer.",
-          "plus": "Le resample prend le pattern sélectionné avec toutes les pistes qui jouent. Sur la page Song, il enregistre le morceau entier.",
+          "voix": "Dernier outil, le resample : enregistrer ce que le MPC joue pour en faire un sample. Dans ton projet, maintiens Shift, frappe le pad 11, puis un pad vide. Tout ton clip arrive sur ce pad, prêt à découper avec Chop. Appuie sur la molette pour terminer.",
+          "plus": "Le resample prend le clip sélectionné avec toutes les pistes qui jouent. Sur la page Song, il enregistre le morceau entier.",
           "termes": [
             "resample",
             "pattern",

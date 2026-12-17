@@ -128,7 +128,7 @@
             "type": "Etat",
             "quoi": "explication"
           },
-          "voix": "La página Record también muestra las entradas. Antes de una toma las dibuja como conectores, y la que escuchas se ilumina. B2, Input FX, pasaría la entrada por los efectos de Knob FX: de momento no lo toques. Pulsa la rueda para continuar."
+          "voix": "La página Record también muestra las entradas. Antes de una toma las dibuja como conectores, y la que escuchas se ilumina. B2, FX, abre los efectos de la entrada: de momento no lo toques. Pulsa la rueda para continuar."
         },
         {
           "geste": "TURN K1",
@@ -257,7 +257,7 @@
             "quoi": "explication"
           },
           "voix": "Al principio los slices están en Poly: pueden solaparse. Para elegir otra cosa, Mono, Kit u otro banco, mantén B3 en la página Chop: se abre la ventana To Pads. Shift más menos deshace. Pulsa la rueda para continuar.",
-          "plus": "Mono toca un slice cada vez. Kit agrupa los sonidos parecidos. Cuando el recuadro Pattern está iluminado, también escribe un patrón que toca el bucle original."
+          "plus": "Mono toca un slice cada vez. Kit agrupa los sonidos parecidos. Cuando el recuadro Clip está iluminado, también escribe un clip que toca el bucle original."
         }
       ]
     },
@@ -272,8 +272,8 @@
             "id": 1,
             "avec": "Seq"
           },
-          "voix": "Un bucle troceado se convierte en un instrumento. Empieza un patrón vacío: mantén Seq y pulsa el pad 2. El pad brilla, y suena el patrón 2.",
-          "plus": "Un patrón vacío empieza con la duración del que estaba sonando.",
+          "voix": "Un bucle troceado se convierte en un instrumento. Empieza un clip vacío: mantén Seq y pulsa el pad 2. El pad brilla, y suena el clip 2.",
+          "plus": "Un clip vacío empieza con la duración del que estaba sonando.",
           "termes": [
             "pattern"
           ]

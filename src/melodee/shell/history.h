@@ -80,6 +80,12 @@ struct MixState {
         return true;
     }
 };
+// The mixer's buses and submixes, for a kit loaded with the ones its pads use (issue 109): their effects, strips,
+// levels and names. Mutes and solos are performance, as in MixState.
+struct MixEffects {
+    std::array<Bus, bus_count> buses {};
+    std::array<Submix, sub_count> subs {};
+};
 // A track's name and whether it is one of its own (Tracks, Shift + Push): nothing else of the track changes with it.
 struct TrackName {
     char text[name_length] {};
@@ -195,6 +201,7 @@ struct Edit {
     std::unique_ptr<Pattern> pattern_before, pattern_after;
     int16_t pattern_was = -1;     // the track's pattern before the edit made `pattern` the one it plays (Chop's TO PADS), or -1
     std::unique_ptr<Song> song_before, song_after;       // a take into the song
+    int16_t song_from = -1, song_to = -1; // a section placed on Song (issue 129): the cursor before and after, or -1
     std::unique_ptr<TrackMotion> motion_before, motion_after; // a track's patterns' motion (an effect moved or removed)
     std::unique_ptr<TrackState> track_before, track_after; // a track copied onto this one (`track`)
     int8_t swap_a = -1, swap_b = -1; // a track move: the two that traded places; undo and redo trade them again
@@ -208,7 +215,9 @@ struct Edit {
     // (`track`), the master's effects, Chop's slices.
     int16_t chain = -1;
     std::unique_ptr<Chain> chain_before, chain_after;
+    std::unique_ptr<NoteFxChain> note_fx_before, note_fx_after; // a track's MIDI FX (`track`)
     std::unique_ptr<MixState> mix_before, mix_after;
+    std::unique_ptr<MixEffects> effects_before, effects_after; // a kit loaded with its send effects (issue 109)
     std::unique_ptr<SoundState> sound_before, sound_after;
     std::unique_ptr<TrackName> name_before, name_after; // a track named (`track`)
     int16_t colour_before = -1, colour_after = -1;        // a track's colour picked (`track`, issue 69): Track::colour
@@ -260,6 +269,8 @@ inline size_t edit_bytes(const Edit& e) {
        + (e.mix_after ? sizeof(MixState) : 0) + (e.sound_before ? sizeof(SoundState) : 0) + (e.sound_after ? sizeof(SoundState) : 0)
        + (e.master_before ? sizeof(MasterState) : 0) + (e.master_after ? sizeof(MasterState) : 0)
        + (e.chop_before ? sizeof(ChopState) : 0) + (e.chop_after ? sizeof(ChopState) : 0);
+    n += (e.note_fx_before ? sizeof(NoteFxChain) : 0) + (e.note_fx_after ? sizeof(NoteFxChain) : 0);
+    n += (e.effects_before ? sizeof(MixEffects) : 0) + (e.effects_after ? sizeof(MixEffects) : 0);
     if (e.plugin) n += sizeof(PluginSwap) + e.plugin->state_before.size() + e.plugin->state_after.size();
     for (const auto& k : e.kept_plugins) n += sizeof(KeptPlugin) + k.state.size();
     for (const auto* j : {e.jams_before.get(), e.jams_after.get()})
@@ -275,9 +286,10 @@ public:
     // Freeze plan F2c: asked before an edit is kept; false: it is not (the owner put back what it changed).
     bool (*gate)(void* owner, Edit& edit) = nullptr;
     void* gate_owner = nullptr;
-    void push(Edit&& edit) {
+    // False: the gate refused it, and what it changed is as it was.
+    bool push(Edit&& edit) {
         ++pushes;
-        if (gate && !gate(gate_owner, edit)) return;
+        if (gate && !gate(gate_owner, edit)) return false;
         edit.at = clock ? *clock : 0;
         edit.bytes = edit_bytes(edit);
         for (const auto& e : redo_) bytes_ -= e.bytes;
@@ -285,6 +297,7 @@ public:
         bytes_ += edit.bytes;
         undo_.push_back(std::move(edit));
         while (undo_.size() > depth || (bytes_ > budget && undo_.size() > 1)) { bytes_ -= undo_.front().bytes; undo_.pop_front(); }
+        return true;
     }
     // The edit to take back (or do again), moved to the other list; nullptr when there is none.
     Edit* undo() { return step(undo_, redo_); }

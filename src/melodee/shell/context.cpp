@@ -1,15 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
+#include "melodee/shell/ask.h"
+#include "melodee/shell/selected_track.h"
 #include "melodee/shell/note_jobs.h"
+#include "melodee/shell/stems.h"
 #include "melodee/shell/stock_seq.h"
 #include "melodee/shell/stock_song.h"
 #include "melodee/shell/app_profile.h"
 #include "melodee/shell/packs.h"
 #include "melodee/shell/motion_points.h"
+#include "melodee/shell/note_fx_jobs.h"
+#include "melodee/shell/note_fx_view.h"
 #include "melodee/shell/levels_keys.h"
 #include "melodee/shell/mod_jobs.h"
 #include "melodee/shell/midi_track_jobs.h"
 #include "melodee/shell/context.h"
+#include "melodee/shell/pads_in_view.h"
 #include "melodee/shell/project_samples.h"
 #include "melodee/shell/motion_cursor.h"
 #include "melodee/shell/mixer_channels.h"
@@ -94,8 +100,10 @@ void Context::send(const Command& command) {
     }
 }
 
-void Context::save_project_to(const std::string& path) {
+void Context::save_project_to(const std::string& path, bool replace) {
     if (!store || path.empty()) return;
+    const int new_pad = project_path.empty() ? ui.overview_new : -1; // the Set Overview's empty pad, at its first save
+    if (project_path.empty()) ui.overview_new = -1;
     auto name = std::filesystem::path(path).stem().string();
     std::snprintf(project.name, sizeof(project.name), "%s", name.c_str());
     save_loop_files(*this, path); // the loops' lengths into the project, their audio beside it (docs/LOOPER.md)
@@ -107,22 +115,31 @@ void Context::save_project_to(const std::string& path) {
     const std::string from = project_path.empty() ? audio_staging_from : project_path;
     auto bytes = melodee::save_project(project, patterns, &states, &prints);
     write_jams(bytes, jams); // jam capture: the jams kept (a JAMS section)
+    write_selected_track(bytes, ui.track); // issue 187: it opens on this track again
     if (app_profile().stock_projects) store->save(path, bytes, from);
     else { // issue 90: the file names the project's own copies of its samples (shell/project_samples.h), made first
         auto plan = plan_collect(project, path, [this](unsigned slot) {
             for (const auto& f : pending_files) if (f.slot == int(slot)) return true; // still being written: the next save
             return false;
         });
+        auto played = samples_in_use(project, History {}); // what plays, not what only an undo could bring back (issue 185)
+        if (ui.chop_sample < sample_slots) played[ui.chop_sample] = true;
+        for (const auto& f : pending_files) if (f.slot >= 0) played[size_t(f.slot) % sample_slots] = true;
+        leave_unplayed(plan, played);
         std::vector<std::pair<std::string, SampleChop>> chops;
         for (const auto& [slot, chop] : chops_due)
             for (const auto& c : plan) if (c.slot == slot && c.from != c.to) chops.emplace_back(c.to, chop);
         chops_due.clear();
         name_copies(project, plan);
+        const auto left = take_unplayed(project, played);
         auto collected = melodee::save_project(project, patterns, &states, &prints);
+        give_back(project, left);
         name_copies(project, plan, true); // the open project plays on from the files it has
         write_jams(collected, jams);
-        store->save_collected(path, std::move(collected), std::move(bytes), std::move(plan), std::move(chops), from);
+        write_selected_track(collected, ui.track);
+        store->save_collected(path, std::move(collected), std::move(bytes), std::move(plan), std::move(chops), from, replace);
     }
+    if (new_pad >= 0) store->claim_pad(path, new_pad);
     if (project_path.empty() && !audio_staging_from.empty()) audio_sent_path = path; // its takes play on from where they are
     project_path = path;
     dirty = false;
@@ -185,11 +202,13 @@ void Context::new_project(bool kit) {
 void Context::switch_to(const Project& next, const PatternBank& bank, const std::string& path,
                         const std::array<std::vector<uint8_t>, max_plugins>* plugin_states, const PrintTable* next_prints) {
     send({Type::AllNotesOff, 255});
+    if (printer) printer->leave_project();
     import_unsaved = false; // an MPC project's load sets it again once this is done (Shell::lights)
     prints = next_prints ? *next_prints : PrintTable {}; // a print still under way for the last project is dropped (print_tick)
     freeze_waiting = 0; // freeze plan F2b: its frozen tracks play live until their prints are checked and mapped again
     deep_hold = thawing = 0; // freeze plan F2d: its deep-frozen tracks' plug-ins are never loaded (plugins_asleep())
     deep_sent.fill(0);
+    added_prints.fill({});
     for (unsigned t = 0; t < track_count; ++t) { ++freeze_serial[t]; if (frozen(t)) freeze_waiting |= 1u << t; }
     audio_stale = 0xffff; // freeze plan F3: its audio tracks' regions mapped again (the audio thread lets the last go)
     audio_peaks.reset();  // and their takes' overviews read again (another folder's)
@@ -211,11 +230,14 @@ void Context::switch_to(const Project& next, const PatternBank& bank, const std:
     // copies them in only when the listing changes, so a new UiState would show an empty folder until then.
     const auto files_cursor = ui.files_cursor, files_count = ui.files_count;
     const auto files_drive = ui.files_drive;
+    const auto project_cursor = ui.project_cursor, project_rows = ui.project_rows; // the Project list's, as it was left
     ui = UiState {};
     ui.pots = keep;
     ui.held_pads = pads_down;
     ui.settings = settings;
     ui.files_cursor = files_cursor; ui.files_count = files_count; ui.files_drive = files_drive;
+    ui.project_cursor = project_cursor; ui.project_rows = project_rows;
+    if (!path.empty()) project_list_opened = false; // it opens next on the project loaded (issue 178)
     for (auto& pot : ui.pots) pot.bound = 0; // pick the new values up again
     edits.clear();                            // its edits were made to another project
     chain_lead = -1;                          // and its chain of sequences
@@ -275,6 +297,7 @@ bool Context::send_reload(ProjectPack* pack, bool keep_loops) {
     Command c {Type::Reload};
     c.pack = pack;
     c.value = keep_loops;
+    note_key_sent.reset(); // the pack's key is this moment's: told again as it is after it
     if (host.send(c)) return true;
     delete pack;
     return false;
@@ -290,6 +313,7 @@ void Context::reload_tick() {
             load_us = uint32_t(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - t0).count());
             delete reloading.pack; // the last project's patterns go with it
             reloading = {};
+            note_key_sent.reset(); // the project came with its own key: told again as it is now
             free_retired();
         } else {
             // Not parked yet. The audio thread not running (no block since the park was asked for: the device closing
@@ -303,6 +327,7 @@ void Context::reload_tick() {
             c.value = reloading.keep_loops;
             if (!host.send(c)) delete reloading.pack;
             reloading = {};
+            note_key_sent.reset();
         }
     }
     if (!ui.loading) return;
@@ -410,13 +435,16 @@ void Context::open(PageId page) {
     auto chain_side = [](PageId p) { return p == PageId::Rack || p == PageId::Plugins || p == PageId::PluginPresets; };
     if (!(chain_side(page) && chain_side(ui.page))) { ui.fx_loop = -1; ui.fx_sub = -1; ui.picker_door = UiState::PickerDoor::None; }
     ui.picker_open = false;
-    ui.fx_panel = false; // an effect's full page closes with the page
+    ui.fx_panel = ui.fx_panel_device = false; // an effect's full page closes with the page
+    ui.note_fx_panel = false;                 // and a MIDI FX's
     ui.song_export = false;
     if (ui.jam_sheet) open_jams(false); // JAMS closes (what it plays stops)
     if (ui.page == PageId::Sounds && page != PageId::Sounds) audition(-1);
     if (page != ui.page) {
+        if (ui.copying == UiState::Copying::Bars) ui.stop_copying(); // Song left, by any key or pad: what was in hand there is put down (issue 129)
         push_back_stack(ui, page);
         ui.page = page;
+        if (page == PageId::Roll) ui.roll_arm_told = false;
     }
     remember_editor(ui, page); // Seq on Patterns comes back to it (shell/page_stack.h)
     if (page == PageId::Roll) { // a kit's Roll opens on its pads' rows: the bank in view, the last pad's row
@@ -436,8 +464,8 @@ void Context::open(PageId page) {
 }
 
 void Context::back() {
-    if (ui.sheet_open || ui.map_open || ui.picker_open || ui.move_open || ui.fx_panel) { // a sheet, map, picker or an effect's page first
-        ui.sheet_open = ui.map_open = ui.picker_open = ui.move_open = ui.fx_panel = false;
+    if (ui.sheet_open || ui.map_open || ui.picker_open || ui.move_open || ui.fx_panel || ui.note_fx_panel) { // a sheet, map, picker or an effect's page first
+        ui.sheet_open = ui.map_open = ui.picker_open = ui.move_open = ui.fx_panel = ui.note_fx_panel = false;
         return;
     }
     open(back_target(ui)); // open() finds it on the stack and drops it and what came after
@@ -446,8 +474,11 @@ void Context::back() {
 void Context::select_track(unsigned t) {
     if (ui.page == PageId::Sounds) audition(-1);
     stage_tick(UINT32_MAX); // a sound still waiting to load lands on the track it was turned on
+    if (t % track_count != ui.track) close_note_fx(ui); // a MIDI FX's full page, sheet or picker is its track's
     ui.track = uint8_t(t % track_count);
     ui.held_step = -1;
+    ui.held_trig = false;
+    ui.held_step_button = false;
     if (ui.page == PageId::Sounds) ui.sounds_cursor = uint16_t(sound_lead(ui) + track().preset);
     if (ui.page == PageId::Edit && track().engine == EngineKind::Plugin) open(PageId::Edit); // to Stage's B1 EDIT
 }
@@ -493,7 +524,7 @@ void Context::key(int k, int velocity, bool down, int cutoff) {
 // Let go of whatever this pad started, on the track it played (as record_key() plays its source track).
 // A latched arp plays on, without the pad's pressure.
 void Context::release_pad(unsigned pad) {
-    pad %= 16;
+    pad %= surface_pads;
     auto& keys = pad_keys[pad];
     if (std::none_of(keys.begin(), keys.end(), [](int32_t k) { return k >= 0; })) return;
     uint8_t selected = ui.track;
@@ -507,8 +538,20 @@ void Context::release_pad(unsigned pad) {
     ui.track = selected;
 }
 
+namespace {
+// 16 Pitches (UiState::pitches, a device with 32 pads): pitch pad n (0-15) of the kit's pad `pad`, in semitones
+// from its sample, up the key from the key's root, the sample its own note (as 16 Levels' Scale, kit_root_shift()).
+int pitch_pad_semitones(const Project& project, const Track& track, unsigned pad, unsigned n, int octave) {
+    const auto& sound = track.pads[pad % sampler_pads];
+    const int own = root_shift(project, sound);
+    int root = ((int(project.root) + track.transpose - own) % 12 + 12) % 12;
+    if (root > 6) root -= 12;
+    return root + level_scale_step(project, n % 16) + 12 * octave;
+}
+} // namespace
+
 void Context::play_pad(unsigned pad, uint8_t velocity, bool down) {
-    pad %= 16;
+    pad %= surface_pads;
     release_pad(pad);
     if (!down) return;
     pad_track[pad] = ui.track;
@@ -548,7 +591,13 @@ void Context::play_pad(unsigned pad, uint8_t velocity, bool down) {
             record(pad_keys[pad][0], v, level.cutoff, tuned ? step_tuned : 0); // with its cutoff (roadmap P3), the stock app's Tune marked
             return;
         }
-        unsigned kit = t.bank % sampler_banks * 16 + pad;
+        if (ui.pitches && pad >= 16) { // 16 Pitches: the last pad up the key (a 32-pad device's right 16)
+            const int semitones = std::clamp(pitch_pad_semitones(project, t, t.last_pad, pad - 16, ui.pitches_octave), -64, 63);
+            pad_keys[pad][0] = pad_note(int(sampler_first_note + t.last_pad % sampler_pads), semitones);
+            key(pad_keys[pad][0], velocity, true);
+            return;
+        }
+        unsigned kit = view_kit_pad(t, ui, pad); // past 15: the next bank (the Move's right 16), its rows moved (shell/pads_in_view.h)
         t.last_pad = uint8_t(kit);
         if (ui.page == PageId::Motion) motion_pad_take(project, ui, pattern(), kit); // Motion: the pad's first lane in hand (pick Q3 a)
         pad_keys[pad][0] = int16_t(sampler_first_note + kit);
@@ -578,7 +627,7 @@ void Context::play_pad(unsigned pad, uint8_t velocity, bool down) {
     if (ui.page == PageId::Sounds) v = ui.audition_velocity;
     std::array<int, notes_per_step> keys {};
     unsigned count = 1;
-    keys[0] = pad_note(project, t, pad).key;
+    keys[0] = shifted_pad_note(project, t, pad, ui.pad_shift).key;
     if (drum_pads(t) && t.engine == EngineKind::Midi) t.last_pad = uint8_t(16 * drum_bank(t) + pad % 16); // the drum PADS' K2 maps (roadmap P4)
     if ((t.chord || t.layout == PadLayout::Prog) && t.layout != PadLayout::Levels) count = chord_notes(project, t, pad, keys); // Prog: the pad's chord
     if (!count) return; // a Prog pad with no chord on it
@@ -636,7 +685,7 @@ void Context::record(int key, int velocity, int cutoff, uint8_t flags) {
     if (cutoff >= 0 && track().engine == EngineKind::Sampler) e.cutoff = uint8_t(std::min(cutoff, stock_level_cutoff_base + 15) + 1); // roadmap P3 (the stock app's levels past 100)
     e.flags = flags; // the stock app's 16 Levels Tune (step_tuned)
     if (note_slice(key) >= 0 && track().engine == EngineKind::Sampler) e.slice = uint8_t(note_slice(key) + 1); // issue 24: a slice hit
-    if (!p.add(e)) { notice(ui::Icon::Pattern, "Pattern full"); return; }
+    if (!p.add(e)) { notice(ui::Icon::Pattern, "Clip full"); return; }
     sync_pattern(ui.track, track().pattern);
     if (ahead) { Command c {Type::Recorded, ui.track, track().pattern, uint16_t(key)}; c.position = at; send(c); }
     for (auto& h : held_notes)
@@ -696,6 +745,7 @@ void Context::set_param(unsigned t, int id, int value) {
 
 void Context::load_sound(unsigned t, EngineKind kind, unsigned sound) {
     auto& tr = project.tracks[t % track_count];
+    const NoteFxChain note_fx = tr.note_fx;
     bool engine_changed = tr.engine != kind;
     const auto& info = engine_info(kind);
     const UserSound* own = sound >= info.sound_count ? user_sound(kind, sound - info.sound_count) : nullptr;
@@ -708,6 +758,10 @@ void Context::load_sound(unsigned t, EngineKind kind, unsigned sound) {
         melodee::load_sound(tr, kind, sound);
         if (engine_changed) send({Type::Engine, uint8_t(t), 0, uint16_t(kind), 0});
         send({Type::Sound, uint8_t(t), 0, uint16_t(tr.preset), 0});
+    }
+    if (const NoteFxChain next = tr.note_fx; !same_note_fx(note_fx, next)) { // made a kit: without its MIDI FX, told to the audio thread
+        tr.note_fx = note_fx;
+        restore_note_fx(t, next);
     }
     if (t == ui.track) {
         // Keep it at the top of the recent list.
@@ -751,6 +805,11 @@ void Context::apply(const Binding& b, int value) {
     using Kind = Binding::Kind;
     value = std::clamp(value, b.min, b.max);
     if (motion_point_take(*this, b, value)) return; // drawing on Motion: the point under the cursor (shell/motion_points.h)
+    if (b.kind == Kind::NoteFxValue) { // a MIDI FX: the job asks on a frozen track and keeps the turn's undo step itself
+        const unsigned slot = note_fx_binding_slot(b.id);
+        if (slot < note_fx_slots && track().note_fx.slots[slot].kind == note_fx_binding_kind(b.id)) set_note_fx(slot, note_fx_binding_param(b.id), value);
+        return;
+    }
     if (b.kind == Kind::MotionLane) { // Motion's card: the lane's own card turns (a kit pad's lane: that pad selected first)
         auto& t = track();
         const int lane = int(b.id);
@@ -760,6 +819,7 @@ void Context::apply(const Binding& b, int value) {
         if (own.bound()) apply(own, value); // none: the lane's parameter is gone (or a CC): nothing to turn
         return;
     }
+    if ((b.kind == Kind::Root || b.kind == Kind::Scale) && frozen_key_edit(b.kind == Kind::Root, value)) return;
     if (frozen_edit(freeze_scope(project, ui, b))) return; // freeze plan F2c: what a frozen track's prints hold asks "Unfreeze track N?" first
     touch_gesture(b); // one undo step per control's turns (shell/undo_scope.cpp)
     learn_lane(*this, b); // roadmap P4: what ADD on the MOD page takes
@@ -1013,7 +1073,9 @@ void Context::apply(const Binding& b, int value) {
     }
     case Kind::PadStart: { // Trim's handles, in frames
         auto was = trim_view(project, ui);
-        pad().start = uint32_t(value); send_pad(ui.track, t.last_pad);
+        pad().start = uint32_t(value);
+        if (!stock_sample_mode()) pad().part_moved();
+        send_pad(ui.track, t.last_pad);
         trim_moved(was);
         break;
     }
@@ -1021,6 +1083,7 @@ void Context::apply(const Binding& b, int value) {
         auto was = trim_view(project, ui);
         uint32_t frames = project.samples[pad().sample % sample_slots].frames, at = uint32_t(value);
         pad().end = at >= frames ? 0 : at; // the sample's end is kept as 0, so it follows a longer reload
+        if (!stock_sample_mode()) pad().part_moved();
         send_pad(ui.track, t.last_pad);
         trim_moved(was);
         break;
@@ -1151,6 +1214,11 @@ void Context::apply(const Binding& b, int value) {
         ui.settings.project_sort = uint8_t(std::clamp(value, 0, 1));
         settings_save_at = std::max<uint32_t>(now, 1) + 1000;
         break;
+    case Kind::StemsMake: // kept in the settings file, as BEST is
+        if (ui.settings.stems_make == value) break;
+        ui.settings.stems_make = uint8_t(std::clamp(value, 0, int(StemsMake::Count) - 1));
+        settings_save_at = std::max<uint32_t>(now, 1) + 1000;
+        break;
     case Kind::PadFine: pad().fine = int8_t(value); send_pad(ui.track, t.last_pad); record_pad_motion(PadParam::Fine, value); break;
     case Kind::PadPlayMode: pad().play = PadPlay(value); send_pad(ui.track, t.last_pad); break;
     case Kind::PadGroup: pad().group = uint8_t(value); send_pad(ui.track, t.last_pad); break; // 0 none, 1..16
@@ -1188,12 +1256,14 @@ void Context::apply(const Binding& b, int value) {
         break;
     case Kind::Tempo: set_tempo(value * 10); break;
     case Kind::NameSuggest: {
+        if (ui.name.choices) { if (value != ui.name.reading) typer.choose(ui.name, unsigned(value)); break; } // the open word's readings
         std::array<const char*, max_suggestions> names {};
         unsigned count = name_suggestions(ui.name, names);
         if (unsigned(value) < count) { ui.name.suggestion = uint8_t(value); ui.name.set(names[value]); }
         break;
     }
     case Kind::NameChar: ui.name.set_char(unsigned(value)); break;
+    case Kind::NameFolder: ui.name.folder = uint16_t(std::clamp(value, 0, int(ui.name.folder_count()) - 1)); break;
     case Kind::NamePlace: ui.name.internal = value == 0; break;
     case Kind::PunchDepth:
         project.punch_depth = uint8_t(value);
@@ -1234,6 +1304,7 @@ void Context::apply(const Binding& b, int value) {
         settings_save_at = std::max<uint32_t>(now, 1) + 1000; // the fader moves in many steps: the file gets the last
         break;
     case Kind::MotionLane: break; // turned above, through the lane's own card
+    case Kind::NoteFxValue: break; // above too
     case Kind::ArpMode: t.arp_mode = uint8_t(value); send({Type::Arp, ui.track, 0, 1, int16_t(value)}); break;
     case Kind::ArpRate: t.arp_rate = uint8_t(value); send({Type::Arp, ui.track, 0, 2, int16_t(value)}); break;
     case Kind::ArpOctaves: t.arp_octaves = uint8_t(value); send({Type::Arp, ui.track, 0, 3, int16_t(value)}); break;
@@ -1281,6 +1352,7 @@ void Context::apply(const Binding& b, int value) {
     case Kind::FollowAction: case Kind::FollowOther: case Kind::FollowAfter: case Kind::FollowChance: set_follow(b.kind, value); break; // roadmap P5
     case Kind::SceneTempo: set_scene_tempo(unsigned(b.id), value * 10); break; // Patterns' SCENE: below 30, none of its own
     case Kind::SceneColour: set_scene_colour(unsigned(b.id), value); break;
+    case Kind::TrackMute: set_mute(ui.track, value != 0); break; // issue 179: Motion's card, likewise
     case Kind::PadMute: set_pad_mute(*this, ui.track, unsigned(b.id), value != 0); break; // issue 32: Motion's card, kept while Seq Record runs
     case Kind::AutoLow: case Kind::AutoHigh: case Kind::AutoStep: case Kind::AutoLayers: case Kind::AutoHold: case Kind::AutoTail:
     case Kind::AutoTap: case Kind::AutoLoop: case Kind::AutoLevel: auto_sheet_set(b.kind, value); break; // shell/auto_sample.cpp
@@ -1370,13 +1442,14 @@ void Context::change_setting(unsigned row, int way) {
     if (row == Settings::RepeatVelocity || row == Settings::PadResponse || row == Settings::PadPressure) send_repeat_velocity();
     if (row == Settings::MuteKind) send_mute_kind();
     if (row == Settings::SliceFade) send_slice_fade();
+    if (row == Settings::MetronomeSound) send_click(true); // heard as it is picked
     if (row == Settings::UsbPort) apply_usb_port();
     if (row == Settings::UsbDevOut || row == Settings::UsbDevLevel || row == Settings::UsbDevGain) ui.settings.keep_usb_device();
     if (store) store->save_settings(ui.settings.text());
 }
 
 // Settings' SYSTEM page, USB HOST row: the row shows the role asked for at once; the service thread switches the port
-// (MelodeeApp::service) and usb_host_answer() puts the row right if it did not take.
+// once the presses rest (MelodeeApp::service) and usb_host_answer() puts the row right if it did not take.
 void Context::apply_usb_port() {
     usb_host.want(ui.settings.usb_port % ui.settings.choices(Settings::UsbPort) == 1);
 }
@@ -1400,6 +1473,7 @@ void Context::set_usb_card(unsigned at) {
 }
 
 void Context::usb_host_answer(UsbHost::Answer answer) {
+    if (usb_host.waiting()) return; // the row was pressed again since: that press's answer comes
     bool on = answer == UsbHost::HostOn || answer == UsbHost::FailedOn;
     ui.settings.usb_port = on ? 1 : 0;
     if (answer == UsbHost::FailedOn || answer == UsbHost::FailedOff) notice(ui::Icon::Warn, "USB host failed"); // the port did not switch
@@ -1420,6 +1494,7 @@ void Context::set_setting(unsigned row, unsigned value) {
     if (row == Settings::RepeatVelocity || row == Settings::PadResponse || row == Settings::PadPressure) send_repeat_velocity();
     if (row == Settings::MuteKind) send_mute_kind();
     if (row == Settings::SliceFade) send_slice_fade();
+    if (row == Settings::MetronomeSound) send_click(true); // heard as it is picked
     if (row == Settings::UsbPort) apply_usb_port();
     if (row == Settings::UsbDevOut || row == Settings::UsbDevLevel || row == Settings::UsbDevGain) ui.settings.keep_usb_device();
     settings_save_at = std::max<uint32_t>(now, 1) + 1000; // pots move in many steps: the card gets the last
@@ -1444,6 +1519,8 @@ unsigned Context::user_sound_count(EngineKind engine) const {
 
 void Context::open_name(NameTarget target, const std::string& initial, unsigned limit, bool capitals) {
     ui.name.start(target, initial.c_str(), limit, capitals);
+    typer.choices.clear();
+    name_words();
     ui.sheet_open = false;
 }
 
@@ -1459,11 +1536,56 @@ void Context::name_project(bool as_new) {
     }
     std::string suggestion = as_new ? std::string(project.name) : std::filesystem::path(store->free_path("")).stem().string();
     open_name(as_new ? NameTarget::ProjectSaveAs : NameTarget::ProjectSave, suggestion, sizeof(project.name) - 1, false);
+    // Issue 168: K3 the folder it goes into. At first the one in the list; until the list has been opened, the open project's.
+    ProjectStore::View v;
+    store->view(v);
+    if (v.root.empty()) return;
+    std::string here = project_list_opened && !project_list_folder(project_folder) ? project_folder : std::string();
+    if (!project_list_opened && project_path.rfind(v.root + "/", 0) == 0) {
+        const std::string dir = std::filesystem::path(project_path).parent_path().string();
+        if (dir.size() > v.root.size()) here = dir.substr(v.root.size() + 1);
+    }
+    save_folders.offer(ui.name, v.folders, here);
+}
+
+// A project saved under a typed name in `folder` of the projects' ("" their own), which the list then shows, on it.
+void Context::save_named(const NamedSave& to, NameTaken answer) {
+    if (!store) return;
+    namespace fs = std::filesystem;
+    std::string path = to.in_folder ? store->path_in(to.folder, to.name) : store->named_path(to.name); // numbered when taken
+    const std::string typed = path.empty() ? std::string() : (fs::path(path).parent_path() / (to.name + fs::path(path).extension().string())).string();
+    std::error_code error;
+    bool replace = false;
+    if (answer != NameTaken::KeepBoth && path != typed && fs::exists(typed, error)) { // a project has it (not one only on its way there)
+        const bool own = !project_path.empty() && fs::equivalent(typed, project_path, error);
+        if (answer == NameTaken::Ask) {
+            save_asked = to;
+            std::snprintf(ui.ask_name.data(), ui.ask_name.size(), "%s", to.name.c_str());
+            ask(*this, UiState::Ask::ReplaceProject, own);
+            return;
+        }
+        path = own ? project_path : typed;
+        replace = !own;
+    }
+    save_project_to(path, replace);
+    if (to.in_folder) {
+        project_folder = to.folder;
+        project_row_path = project_path;
+        project_list_opened = true;
+    }
+    store->list(project_folder);
 }
 
 void Context::rename_project(const std::string& path, const std::string& name) {
     name_path = path;
     open_name(NameTarget::ProjectRename, name, sizeof(project.name) - 1, false);
+}
+
+// The open project's file was renamed or moved on the card: its path, name and samples folder (issue 90) go with it.
+void Context::file_moved(const std::string& path) {
+    samples_follow_project(project, project_path, path);
+    project_path = path;
+    std::snprintf(project.name, sizeof(project.name), "%s", std::filesystem::path(path).stem().string().c_str());
 }
 
 void Context::name_marker(unsigned bar) {
@@ -1556,14 +1678,27 @@ void Context::save_bank_name(bool whole) {
     open_name(NameTarget::Bank, name, name_length - 1, true);
 }
 
+// The selected kit, every bank, as a project of its own in the projects' Kits folder (Load Kit takes it from there),
+// named on the Name sheet (finish_name()).
+void Context::save_kit() {
+    auto& t = track();
+    if (t.engine != EngineKind::Sampler || !store) { notice(ui::Icon::Ban, "Not a kit"); return; }
+    bool any = false;
+    for (const auto& pad : t.pads) any |= pad.used();
+    if (!any) { notice(ui::Icon::Ban, "Empty kit"); return; }
+    open_name(NameTarget::Kit, t.name[0] ? t.name : "KIT", name_length - 1, true);
+}
+
 void Context::finish_name() {
     auto& e = ui.name;
+    if (e.target == NameTarget::ProjectFind) { if (find_go()) cancel_name(); return; } // nothing found: the sheet stays
     std::string text(e.text, e.length);
     while (!text.empty() && text.back() == ' ') text.pop_back();
     while (!text.empty() && text.front() == ' ') text.erase(text.begin());
     NameTarget target = e.target;
     e.target = NameTarget::None;
     if (text.empty()) return; // an empty name changes nothing
+    if (text != e.first_suggestion) keep_name_words(text);
     switch (target) {
     case NameTarget::ProjectSave: case NameTarget::ProjectSaveAs:
         if (store && e.place) { // stock_projects: where the stock app's Save puts it, the place kept for the next
@@ -1576,17 +1711,27 @@ void Context::finish_name() {
             save_project_to(path);
             store->list(project_folder);
             if (ui.page == PageId::Project) back(); // from Project: the page before it, as the stock app's Save Project
-        } else if (store) { save_project_to(store->named_path(text)); store->list(project_folder); }
+        } else if (store && e.new_folder()) { // its folder's name next; CANCEL there saves nothing
+            name_project_text = text;
+            const auto& names = save_folders.names;
+            std::string ready;
+            for (unsigned n = 1; ready.empty() && n < 1000; ++n)
+                if (std::find(names.begin(), names.end(), "Folder " + std::to_string(n)) == names.end()) ready = "Folder " + std::to_string(n);
+            open_name(NameTarget::ProjectFolder, ready, NameEntry::capacity - 1, false);
+        } else if (store && e.picks_folder()) save_named({save_folders.picked(e), text, true, target});
+        else if (store) save_named({{}, text, false, target});
         break;
+    case NameTarget::ProjectFolder: {
+        const std::string folder = folder_name(text);
+        if (folder.empty()) { notice(ui::Icon::Ban, "No name"); break; }
+        save_named({folder, name_project_text, true, target});
+        break;
+    }
+    case NameTarget::ProjectFind: break; // above
     case NameTarget::ProjectRename:
-        if (name_path.empty() || name_path == project_path) std::snprintf(project.name, sizeof(project.name), "%s", text.c_str());
-        if (!name_path.empty() && store) {
-            store->rename(name_path, text);
-            if (name_path == project_path) {
-                auto p = std::filesystem::path(name_path);
-                project_path = (p.parent_path() / (text + p.extension().string())).string();
-                samples_follow_project(project, name_path, project_path); // issue 90: its samples folder went with it
-            }
+        if (name_path.empty()) std::snprintf(project.name, sizeof(project.name), "%s", text.c_str());
+        else if (store) {
+            store->rename(name_path, text); // the open project takes the name once its file has it (file_moved)
             store->list(project_folder);
         }
         break;
@@ -1618,6 +1763,19 @@ void Context::finish_name() {
         auto set = banks_of(project, ui.track, picked, text.c_str());
         if (set.banks.empty()) { notice(ui::Icon::Ban, "Banks empty"); break; }
         library->write_bank(text, set.banks.size() == 1 ? melodee::save_bank(set.banks[0].bank) : save_banks(set));
+        break;
+    }
+    case NameTarget::Kit: { // the kit alone: the other tracks, the song and every pattern left out
+        if (!store || track().engine != EngineKind::Sampler) break;
+        auto kit = std::make_unique<Project>(project);
+        for (unsigned n = 0; n < track_count; ++n) if (n != ui.track) kit->tracks[n] = Track {};
+        kit->song = Song {};
+        std::snprintf(kit->name, sizeof(kit->name), "%s", text.c_str());
+        auto none = std::make_unique<PatternBank>();
+        const std::string path = store->kit_path(text);
+        if (path.empty()) { notice(ui::Icon::Card, "No card"); break; }
+        store->save_copy(path, melodee::save_project(*kit, *none));
+        notice(ui::Icon::Save, notice_name(text) + " saved");
         break;
     }
     case NameTarget::Mixdown:
@@ -1656,8 +1814,8 @@ void Context::toggle_favourite() {
 }
 
 void Context::pressure(unsigned pad, uint8_t value) {
-    if (pad >= 16 || !ui.settings.pressure) return; // Settings: Pad pressure off
-    if (punch_pressure(pad, value)) return;         // Pad FX: a held punch's depth
+    if (pad >= surface_pads || !ui.settings.pressure) return; // Settings: Pad pressure off
+    if (pad < 16 && punch_pressure(pad, value)) return;          // Pad FX: a held punch's depth
     // Every note of a chord, on the track the pad played (a Record take's source track presses that track's notes).
     unsigned to = pad_track[pad] % track_count;
     for (auto k : pad_keys[pad])
@@ -1673,12 +1831,31 @@ uint32_t Context::mute_grid(unsigned t) const {
     const auto& p = patterns.at[t][host.pattern_of(t) % pattern_count];
     return uint32_t(std::max<uint64_t>(played_ticks(p.q(), project.tracks[t].speed), 1));
 }
+bool Context::track_muted(unsigned t) const { return track_muted_now(project, host, t); }
 void Context::set_mute(unsigned t, bool on) {
     project.tracks[t % track_count].mix.mute = on;
     Command c {Type::Mute, uint8_t(t), 0, 0, int16_t(on)};
     c.position = mute_grid(t); // issue 40: on the next step of Q while Mute quantize is on
     send(c);
     keep_mute(t, on); // kept in the sequence in hand (model/scene_links.h)
+    record_mute(t % track_count, on, c.position ? patterns.at[t % track_count][host.pattern_of(t) % pattern_count].q() : 0);
+}
+
+// Issue 179: Seq Record on, a track's mute is a point of the clip that track plays, whichever track is selected. The
+// take's undo takes it back too: a clip that is not the take's own is kept there as it was before its first mute.
+void Context::record_mute(unsigned t, bool on, uint32_t snap) {
+    const int position = host.position_of(t);
+    if (!ui.recording || !host.playing() || host.count_in() || position < 0 || !project.tracks[t].used() || frozen(t)) return;
+    const unsigned n = host.pattern_of(t) % pattern_count;
+    auto& p = patterns.at[t][n];
+    if (p.empty() && t != ui.track % track_count) return; // nothing plays there to mute
+    if (!in_take(t, n)) {
+        if (!take_edit) { take_edit = std::make_unique<Edit>(begin_edit("Take", t, -1, false)); take_track = -1; } // an audio track's take
+        auto& kept = take_edit->patterns_before;
+        if (std::none_of(kept.begin(), kept.end(), [&](const Edit::PatternAt& k) { return k.track == t && k.pattern == n; }))
+            kept.push_back({uint8_t(t), uint8_t(n), p});
+    }
+    write_moved(t, n, uint32_t(position), motion_lane(motion_track_mute), on, snap);
 }
 void Context::set_solo(unsigned t, bool on) {
     project.tracks[t % track_count].mix.solo = on;
@@ -1703,13 +1880,23 @@ void Context::set_channel_solo(unsigned n, bool on) {
     }
 }
 
+void Context::open_input_chain(bool from_record) {
+    open(PageId::Rack);
+    ui.fx_sub = UiState::fx_sub_input;
+    ui.fx_from_record = from_record;
+    // Back goes to Record as B1 does, also where a track's chain was open under Record (open() went back to that one).
+    if (from_record && back_target(ui) != PageId::Record && ui.back_depth < UiState::back_capacity) ui.back_stack[ui.back_depth++] = PageId::Record;
+}
+
 void Context::open_mixer_chain(bool picker) {
     const unsigned n = mixer_strip(ui);
     switch (channel_kind(n)) {
     case ChannelKind::Submix: open(PageId::Rack); ui.fx_sub = int8_t(channel_sub(n)); break;
     case ChannelKind::Bus: open(PageId::Bus); ui.sends_bus = uint8_t(channel_bus(n)); break;
     case ChannelKind::Master: open(PageId::Master); break;
-    case ChannelKind::Input: open(stock_record() ? PageId::InputConfig : PageId::Record); return; // Melodee's Input Config is on Record (R8-A)
+    case ChannelKind::Input:
+        if (stock_record()) { open(PageId::InputConfig); return; } // the stock app's: no chain
+        open_input_chain(false); break;
     default: open(PageId::Rack); break;
     }
     if (picker) door_picker(unsigned(channel_chain(n)), UiState::PickerDoor::Mixer);
@@ -1769,9 +1956,15 @@ void Context::record_motion(int lane, int value, uint32_t snap) {
     if (frozen(ui.track)) return; // freeze plan F2b
     auto& t = track();
     auto& p = pattern();
-    MotionPoint m;
     uint32_t at = uint32_t(std::max(host.position_of(ui.track), 0));
     if (int before = 0; launch_waits(host.ticks(), before)) at = wrap_tick(before, p.length); // the launched pattern's last bars
+    write_moved(ui.track % track_count, t.pattern % pattern_count, at, lane, value, snap);
+}
+
+// A control moved at tick `at` of a track's pattern: its point there.
+void Context::write_moved(unsigned t, unsigned pattern, uint32_t at, int lane, int value, uint32_t snap) {
+    auto& p = patterns.at[t][pattern];
+    MotionPoint m;
     if (snap) at = (at / snap + 1) * snap; // where it is heard (issue 40: a quantized mute)
     m.tick = at % std::max<uint32_t>(p.length, 1);
     m.param = uint8_t(lane_param(lane)); m.pad = uint8_t(lane_pad(lane) % sampler_pads); m.value = int16_t(value);
@@ -1780,8 +1973,9 @@ void Context::record_motion(int lane, int value, uint32_t snap) {
     constexpr uint32_t thin = ticks_per_quarter / 96;
     for (size_t n = p.motion_lower(m.tick); n-- > 0 && p.motion[n].tick + thin > m.tick;)
         if (p.motion[n].on(m.param, m.pad) && !p.motion[n].lock()) { p.motion.erase(p.motion.begin() + long(n)); break; }
+    if (!snap) motion_sweep.pass(p, int(t << 8 | pattern), lane, m.param, m.pad, m.tick, now); // issue 123
     if (!p.write_motion(m)) return; // full: the move still sounds, it is just not kept
-    sync_motion(ui.track, t.pattern);
+    sync_motion(t, pattern);
 }
 
 // Seq Record: a held key's pressure, from a pad or MIDI in, as that key's PRESSURE lane on the selected track, when
@@ -1849,7 +2043,7 @@ void Context::take_arp_notes() {
         e.tick = w.tick % std::max<uint32_t>(p.length, 1); e.length = note_ticks(w.length);
         e.key = uint8_t(w.key & 0xff); e.pitch = int8_t(w.key >> 8); e.velocity = uint8_t(std::clamp<int>(w.velocity, 1, 127));
         e.cutoff = w.cutoff; // a 16 Levels Filter repeat's cutoff + 1 (roadmap P3)
-        if (!p.add(e)) { notice(ui::Icon::Pattern, "Pattern full"); continue; }
+        if (!p.add(e)) { notice(ui::Icon::Pattern, "Clip full"); continue; }
         int which = int(w.track % track_count) << 8 | int(w.pattern % pattern_count);
         if (synced >= 0 && synced != which) sync_pattern(unsigned(synced) >> 8, unsigned(synced) & 0xff);
         synced = which;
@@ -2143,7 +2337,7 @@ Edit Context::begin_edit(const char* what, unsigned t, int p, bool song) {
 }
 
 // Keeps what changed since begin_edit(); an edit that changed nothing is dropped.
-void Context::commit_edit(Edit&& edit) {
+bool Context::commit_edit(Edit&& edit) {
     bool changed = false;
     if (edit.pattern_before) {
         const auto& now = patterns.at[edit.track][unsigned(edit.pattern)];
@@ -2162,7 +2356,13 @@ void Context::commit_edit(Edit&& edit) {
         if (!(now_motion == *edit.motion_before)) { edit.motion_after = std::make_unique<TrackMotion>(std::move(now_motion)); changed = true; }
         else edit.motion_before.reset();
     }
-    if (changed) edits.push(std::move(edit));
+    if (edit.patterns_after.empty() && !edit.patterns_before.empty()) { // other tracks' clips a take muted (issue 179)
+        auto& was = edit.patterns_before;
+        was.erase(std::remove_if(was.begin(), was.end(), [&](const Edit::PatternAt& k) { return patterns.at[k.track][k.pattern] == k.value; }), was.end());
+        for (const auto& k : was) edit.patterns_after.push_back({k.track, k.pattern, patterns.at[k.track][k.pattern]});
+        changed |= !was.empty();
+    }
+    return !changed || edits.push(std::move(edit));
 }
 
 void Context::restore_song(const Song& value) {
@@ -2195,6 +2395,7 @@ void Context::apply_edit(const Edit& e, bool after) {
     if (e.pattern >= 0 && pattern) restore_pattern(e.track, unsigned(e.pattern), *pattern);
     const auto& song = after ? e.song_after : e.song_before;
     if (song) restore_song(*song);
+    if (e.song_from >= 0 && ui.copying == UiState::Copying::Bars) ui.song_cursor = uint16_t(after ? e.song_to : e.song_from); // a placing, its part in hand: placed again from there
     const auto& motion = after ? e.motion_after : e.motion_before;
     if (motion) restore_motion(*motion);
     const auto& whole = after ? e.track_after : e.track_before;
@@ -2205,7 +2406,9 @@ void Context::apply_edit(const Edit& e, bool after) {
     for (const auto& p : after ? e.patterns_after : e.patterns_before) restore_pattern(p.track, p.pattern, p.value); // roadmap P5
     const auto& chain = after ? e.chain_after : e.chain_before;
     if (e.chain >= 0 && chain) restore_chain(unsigned(e.chain), *chain);
+    if (const auto& m = after ? e.note_fx_after : e.note_fx_before) restore_note_fx(e.track, *m);
     if (const auto& m = after ? e.mix_after : e.mix_before) restore_mix(*m);
+    if (const auto& m = after ? e.effects_after : e.effects_before) restore_effects(*m);
     if (const auto& m = after ? e.sound_after : e.sound_before) restore_sound(e.track, *m);
     if (const auto& m = after ? e.name_after : e.name_before) { auto& tr = project.tracks[e.track % track_count]; tr.set_name(m->text); tr.named = m->named; }
     if (e.colour_before >= 0) project.tracks[e.track % track_count].colour = uint8_t(after ? e.colour_after : e.colour_before); // issue 69
@@ -2427,7 +2630,7 @@ void Context::set_seq_tempo(bool on) {
     touch_tempo(*this);
     project.seq_tempo = on;
     send({Type::SeqTempo, 0, 0, ui.lead_pattern, int16_t(on)});
-    notice(ui::Icon::Metro, on ? "BPM per pattern" : "BPM global", on ? "BPM per pattern" : "BPM global");
+    notice(ui::Icon::Metro, on ? "BPM per clip" : "BPM global", on ? "BPM per clip" : "BPM global");
 }
 
 // The wheel on Patterns: the playhead by a beat, or with Shift by Q. Stopped,
@@ -2641,7 +2844,7 @@ unsigned Context::chop_to_pads(SlicePlay play, bool with_pattern, unsigned bank,
             if (target != t.pattern % pattern_count) { edit.pattern_was = int16_t(t.pattern % pattern_count); pick(ui.track, target, LaunchAt::NextBar); }
             glyph = ui::Icon::Pattern;
             said = pattern_name(target) + " \xc2\xb7 " + std::to_string(made.events.size()) + (made.events.size() == 1 ? " note" : " notes");
-        } else { glyph = ui::Icon::Ban; said = "No empty pattern"; }
+        } else { glyph = ui::Icon::Ban; said = "No empty clip"; }
     }
     if (laid) edits.push(std::move(edit));
     if (tapped && laid) { // where it was laid, how many, and the way picked last, "B01 · 12 POLY", or the pattern written, "B01 · 12 · A2" (N9-A)
@@ -2817,10 +3020,18 @@ void Context::send_repeat_velocity() {
 void Context::send_mute_kind() { send({Type::MuteMode, 0, 0, 0, int16_t(ui.settings.note_mutes)}); }
 void Context::send_slice_fade() { send({Type::SliceFade, 0, 0, 0, int16_t(ui.settings.slice_fade_ms())}); }
 
-void Context::send_click() {
+void Context::send_click(bool hear) {
     const auto& set = ui.settings;
     bool on = set.click == 1 || (set.click == 2 && (ui.recording || loop_click)); // a loop recording counts (docs/LOOPER.md)
-    send({Type::Click, 0, 0, set.click_level, int16_t(on)});
+    send({Type::Click, set.click_sound, uint8_t(hear), set.click_level, int16_t(on)});
+}
+
+// Play with Seq Record armed: the take begins. Not on a frozen track, selected or frozen since it was armed: it plays, and
+// "Unfreeze track N?" says why nothing is recorded.
+void Context::start_armed() {
+    if (!ui.rec_armed) return;
+    ui.rec_armed = false;
+    if (!frozen_edit(ui.track)) set_recording(true);
 }
 
 // Play: from the start (on Song, the arrangement from the cursor). Seq Record
@@ -2836,7 +3047,7 @@ void Context::play(bool external) {
     played_song = ui.page == PageId::Song && !stock_song();
     if (played_song) song_started = ui.song_cursor;
     ui.span_count = 0; // the punches heard (pad-fx C) counted from this Play
-    if (ui.rec_armed) { ui.rec_armed = false; set_recording(true); }
+    start_armed();
     // A loop armed while stopped counts in as a recording does (docs/LOOPER.md).
     bool count = (ui.recording || host.looper().armed()) && ui.settings.count_in && !external;
     if (played_song) send({Type::Play, uint8_t(count), 0, ui.song_cursor, 1});
@@ -2866,7 +3077,7 @@ void Context::play_continue(bool external) {
         if (song_started >= std::max(project.song.length(), 1u)) song_started = 0;
     }
     ui.span_count = 0; // the punches heard (pad-fx C) counted from this Play
-    if (ui.rec_armed) { ui.rec_armed = false; set_recording(true); }
+    start_armed();
     bool count = (ui.recording || host.looper().armed()) && ui.settings.count_in && !external;
     if (played_song) send({Type::Play, uint8_t(count), 0, uint16_t(song_started), 1});
     else { Command c {Type::Play, uint8_t(count)}; c.position = uint32_t(played_ticks(ui.locate, track().speed)); send(c); } // as the track plays it
@@ -2912,21 +3123,29 @@ void Context::half_length() {
     notice(ui::Icon::Pattern, "Half Seq");
 }
 
-void Context::half_speed() {
-    edit_pattern(ui.track, track().pattern, "Half Speed", [&] { scale_notes(true); });
+void Context::half_speed(bool resize) {
+    if (resize && pattern().length * 2 > project.max_length(track().pattern)) { notice(ui::Icon::Pattern, std::to_string(max_bars) + " bars max"); return; }
+    edit_pattern(ui.track, track().pattern, "Half Speed", [&] { scale_notes(true, resize); });
     notice(ui::Icon::Pattern, "Half Speed");
 }
 
-void Context::double_speed() {
-    edit_pattern(ui.track, track().pattern, "Double Speed", [&] { scale_notes(false); });
+void Context::double_speed(bool resize) {
+    edit_pattern(ui.track, track().pattern, "Double Speed", [&] { scale_notes(false, resize); });
     notice(ui::Icon::Pattern, "Double Speed");
 }
 
 // Every note (and its motion) twice as far from the start and twice as long,
 // or half; the pattern keeps its length, and what falls past its end goes.
-void Context::scale_notes(bool slower) {
+// `resize`: the length twice (first, so nothing falls past it) or half (after).
+void Context::scale_notes(bool slower, bool resize) {
     auto& p = pattern();
+    if (resize) {
+        stop_growing(ui.track, track().pattern);
+        p.free = false; // a length set by hand
+        if (slower) { p.cut(p.length); p.length *= 2; } // nothing hidden past the end comes back
+    }
     scale_pattern(p, slower); // its motion with the notes
+    if (resize && !slower) half_pattern(p);
     sync_pattern(ui.track, track().pattern);
 }
 
@@ -2964,6 +3183,8 @@ void Context::set_recording(bool on) {
         } else {
             end_song_take(); // first: the bar the take is on, before it ends
             if (!close_audio_free()) end_audio(true); // a Free take ends where its pattern now comes round
+            if (take_edit) commit_edit(std::move(*take_edit)); // the tracks muted meanwhile (issue 179)
+            take_edit.reset();
         }
         ui.recording = on;
         if (ui.settings.click == 2) send_click();
@@ -2990,12 +3211,13 @@ void Context::set_recording(bool on) {
 // it records at once; recording, it stops recording and playback goes on.
 void Context::seq_record() {
     if (ui.recording) { set_recording(false); return; }
+    if (ui.rec_armed && frozen(ui.track)) { ui.rec_armed = false; return; } // armed on another track: let go
     if (frozen_edit(ui.track)) return; // freeze plan F2c: "Unfreeze track N?" first
     const bool song_audio = track().is_audio() && (host.playing() ? host.song_playing() : ui.page == PageId::Song); // a clip of its own
     if (track().used() && track().off && !host.song_playing() && !song_audio) { // off in its sequence: a new take in its first empty pattern, kept
         int empty = -1;
         for (unsigned n = 0; n < pattern_count && empty < 0; ++n) if (patterns.at[ui.track % track_count][n].empty()) empty = int(n);
-        if (empty < 0) { notice(ui::Icon::Ban, "No empty pattern"); return; }
+        if (empty < 0) { notice(ui::Icon::Ban, "No empty clip"); return; }
         pick(ui.track, unsigned(empty), LaunchAt::NextBar);
         notice(ui::Icon::Rec, "New take " + pattern_name(unsigned(empty))); // as SEQ + SEQ RECORD says it (shell/seq_layer.cpp)
     }

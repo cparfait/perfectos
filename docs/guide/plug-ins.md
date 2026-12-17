@@ -3,6 +3,7 @@
 Previous: [Kits and sampling](kits-and-sampling.md) · [Contents](../GUIDE.md) · Next: [Instrument and MIDI tracks](instrument-and-midi-tracks.md)
 
 Perfect'OS hosts VST3, LV2, CLAP and VST2 plug-ins, instruments and effects.
+CLAP and 64-bit VST2 plug-ins can also be [MIDI FX](#midi-fx-plug-ins).
 
 ## What runs
 
@@ -99,7 +100,13 @@ open it. **K1** jumps through the list.
 **ERASE** deletes the plug-in or the folder under the cursor from the card.
 Perfect'OS asks first (**B3 DELETE**, **B1 CANCEL**) and undo does not bring it
 back. A plug-in the open project uses is not deleted. To remove a plug-in
-with its data (Surge XT with its patches), delete its folder.
+with its data (Surge XT with its patches), delete its folder. In the MIDI FX
+list, **ERASE** on a row with a pin only takes the plug-in off the list (see
+[MIDI FX plug-ins](#midi-fx-plug-ins)).
+
+**Stopped Perfect'OS** on a row: Perfect'OS stopped while the picker looked at that
+plug-in. The picker does not open it by itself again. Push still loads it. If
+it opens, the row shows as before.
 
 ![A bundle of plug-ins, opened](../images/screens/pluginsbundle.png)
 
@@ -195,7 +202,7 @@ plays. For any other drum plug-in, set **K3** to Drums on **Keys**.
 ## Plug-in effects
 
 On an effect chain (see [Effect chains](mixer-and-effects.md#effect-chains)), open the effect
-picker and choose the last family, **Plug-ins**. Track, bus, master and
+picker and choose the last family, **Plug-ins**. Track, submix, bus, input, master and
 loop chains take plug-ins.
 
 ![A plug-in effect on a track chain](../images/screens/rackplugin.png)
@@ -209,6 +216,78 @@ A plug-in effect that draws its own screen draws under the slots instead (see
 [A plug-in's own screen](#a-plug-ins-own-screen)).
 
 ![A plug-in effect's sheet](../images/screens/rackpluginsheet.png)
+
+## MIDI FX plug-ins
+
+A plug-in can be one of a track's [MIDI FX](instrument-and-midi-tracks.md#midi-fx).
+It gets the track's notes and sends on the notes to play. It can change them,
+add to them or play notes of its own.
+
+1. On Stage of a kit or a plug-in, keygroup or MIDI track, press **B2** until
+   **MIDI FX** shows.
+2. Push the encoder on the **+**.
+3. Turn the encoder to **Plug-ins** and push. The MIDI FX list opens.
+4. Turn the encoder to a plug-in and push to load it. **B1** (**CANCEL**)
+   closes the list.
+
+![The MIDI FX list](../images/screens/pluginsmidifx.png)
+
+The list has the plug-ins in `PerfectOS/Plugins` that say they are MIDI FX. The
+first time, Perfect'OS opens the card's plug-ins to find them, which takes about
+5 seconds. The rows come in as they are found. Later it opens only new and
+changed ones.
+
+**ALL PLUG-INS**, the last row, opens the `Plugins` folder, for a MIDI FX that
+is not in the list. One you pick there is added to the list, with a pin.
+**ERASE** on a row with a pin takes the plug-in off the list. The file stays on
+the card. **ERASE** on a row without a pin deletes the plug-in from the card,
+and asks first. A plug-in the project uses is not deleted, and neither is one of
+several in a bundle.
+
+CLAP and 64-bit VST2 plug-ins work as MIDI FX. VST3, LV2 and 32-bit VST2
+plug-ins do not yet. **ALL PLUG-INS** shows them dimmed.
+
+![A MIDI FX plug-in's own screen under the slots](../images/screens/stagemidifxplugin.png)
+
+A plug-in that draws its own screen draws it under the slots. Any other shows
+its parameters, three at a time. Turn the encoder for the next three.
+
+| Control | Action |
+| --- | --- |
+| **K1**–**K3** | The three parameters on the screen |
+| **SHIFT** + **K1**–**K3** | The plug-in's second values, when its screen has some; else the same three |
+| Encoder push | The plug-in's full page. Press **B2** to close it. |
+| **SHIFT** + encoder push | The sheet: **CHANGE**, **PRESETS** (when the plug-in has some), **BYPASS**, **TRANSPORT**, **MOVE LEFT**, **MOVE RIGHT**, **REMOVE** |
+| **MUTE** tap | Plug-in off or on |
+| **ERASE** tap | Remove the plug-in from the chain |
+
+On its full page the encoder, its push and **−** / **+** are the plug-in's. A
+page can also take **MUTE** and **ERASE** taps and light the pads (a kit's pads
+keep their own lights). The pads still play the track. A plug-in with no screen
+of its own shows its parameter pages there, and push closes the page.
+
+**TRANSPORT** sets whether the plug-in hears Play and Stop, as **SHIFT** +
+**B3** does on a plug-in track.
+
+- A plug-in can play notes of its own, also while Perfect'OS is stopped.
+  Stop ends the notes that sound; a plug-in that does not follow Stop can
+  start new ones after it. **BYPASS**, **REMOVE** or muting the track silences
+  them.
+- On a kit a plug-in plays the pads (see
+  [MIDI FX on kits](instrument-and-midi-tracks.md#midi-fx-on-kits)).
+- On a MIDI track with a − **DELAY**, a plug-in's own notes can go out less
+  early than the clip's.
+- A plug-in that sends no notes silences the track. An instrument or an audio
+  effect picked from **ALL PLUG-INS** does this.
+- A plug-in that is not on the card, or does not open, lets the notes through
+  unchanged. The project keeps its settings.
+- A MIDI FX plug-in runs at Perfect'OS's sample rate. An MPC plug-in that counts
+  its own time at 44.1 kHz runs fast at 48 or 96 kHz. Set Settings >
+  AUDIO > **Sample rate** to 44.1 kHz.
+
+Plug-in makers: [MIDI FX](https://github.com/keremimo/sample-plugin-sdk/blob/main/docs/midi-fx.md)
+in the Sample Plugin SDK has three examples: Octaver, Pulse and Drum Euclid,
+which plays a kit.
 
 ## The plug-ins Perfect'OS comes with
 
@@ -287,7 +366,8 @@ to show which pads hold a sample; Perfect'OS's own pad jobs (**MUTE** held,
 
 - **As an effect**: on a chain the plug-in draws everything under the slots,
   with no cards. Push opens its full page; **B3** or **SHIFT** + push goes
-  back. **SHIFT** + **B3** opens the slot's sheet (on any effect).
+  back. **SHIFT** + **B3** (**OPTIONS**) opens the slot's sheet, as on every
+  effect of a track, submix, bus, loop or the master.
 
 ![A plug-in effect's own strip](../images/screens/rackpluginscreen.png)
 
@@ -301,8 +381,11 @@ Plug-in makers: [Plug-in screens](../PLUGIN_SCREENS.md).
 ### A screen installed apart from the plug-in
 
 A companion screen gives a VST2 plug-in a page of its own without changing
-the plug-in. Copy the screen's folder into `PerfectOS/Plugin Screens/` on the
-card; the plug-in stays in `PerfectOS/Plugins/` as it is.
+the plug-in. Install the screen's zip as a plug-in's: on **Plug-ins** at
+**http://perfectos.local**, or copied into `PerfectOS/Plugins/`. Perfect'OS puts the
+screen's folder in `PerfectOS/Plugin Screens/` on the card. A zip with both the
+plug-in and its screen installs both. You can also copy the folders there
+yourself.
 
 - It shows on **PANEL** as a plug-in's own screen does, when the plug-in
   has none of its own.
@@ -355,7 +438,8 @@ Perfect'OS compensates for plug-in latency: tracks, buses and sequenced MIDI
 out are delayed to line up with the slowest path. MIDI you play goes out at
 once. Settings' **AUDIO** page shows
 the compensation (**PDC**). Open MPC plug-ins run at 44.1 kHz. At 48 or 96
-kHz Perfect'OS converts their audio, so they play in tune at any rate.
+kHz Perfect'OS converts their audio, so they play in tune at any rate. As MIDI FX
+they run at Perfect'OS's own rate (see [MIDI FX plug-ins](#midi-fx-plug-ins)).
 
 ---
 

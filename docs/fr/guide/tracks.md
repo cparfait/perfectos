@@ -3,7 +3,7 @@
 Précédent : [Les bases](basics.md) · [Sommaire](../GUIDE.md) · Suivant : [Kits et sampling](kits-and-sampling.md)
 
 **En bref :** un projet Perfect'OS a 16 pistes. Une piste est une ligne de
-la séquence, avec son propre son : un kit, un instrument, du MIDI ou de
+ton morceau, avec son propre son : un kit, un instrument, du MIDI ou de
 l'audio (voir le [glossaire](../glossaire.md)). Ce chapitre t'explique
 comment choisir une piste, la déplacer, la copier, changer sa couleur, sa
 vitesse et son sens de lecture, en créer une nouvelle et la geler pour
@@ -35,10 +35,10 @@ touche est maintenue, sur n'importe quelle page.
   kit.
 
 > **Pour aller plus loin :** une piste déplacée emporte son son, ses
-> patterns et sa tranche de mixer, et tout ce qui la désigne : ses clips de
-> Song, les sources du Looper, les pistes de Knob FX, les entrées de
+> clips et sa tranche de mixer, et tout ce qui la désigne : ses clips placés
+> sur Song, les sources du Looper, les pistes de Knob FX, les entrées de
 > sidechain (sidechain keys), les frappes de Pad FX gardées dans n'importe
-> quel pattern, et les lignes **MOD** et **MACRO**.
+> quel clip, et les lignes **MOD** et **MACRO**.
 
 ![Déplacer une piste](../../images/screens/movetrack.png)
 
@@ -59,7 +59,7 @@ un bleu d'eau pour un son de nappe.
    (**DEFAULT**) redonne à la piste la couleur de sa place.
 
 Une piste garde sa couleur quand tu la déplaces ou la copies, et quand tu
-la vides. Ses patterns, ses clips de Song et les pads de kit réglés sur la
+la vides. Ses clips, ses clips placés sur Song et les pads de kit réglés sur la
 couleur de la piste prennent aussi la nouvelle couleur. L'annulation remet
 l'ancienne couleur. Le projet garde la couleur.
 
@@ -68,19 +68,19 @@ l'ancienne couleur. Le projet garde la couleur.
 
 ## La vitesse de piste
 
-Une piste peut jouer ses patterns plus lentement ou plus vite : ×1/64,
-×1/32, ×1/16, ×1/8, ×¼, ×½, ×¾, ×1, ×1½, ×2 ou ×4. Règle-la sur Patterns
-avec **SHIFT** + **K3** (**SPEED**). À ×1/64, une mesure du pattern dure 64
+Une piste peut jouer ses clips plus lentement ou plus vite : ×1/64,
+×1/32, ×1/16, ×1/8, ×¼, ×½, ×¾, ×1, ×1½, ×2 ou ×4. Règle-la sur Clips
+avec **SHIFT** + **K3** (**SPEED**). À ×1/64, une mesure du clip dure 64
 mesures. Les notes restent telles qu'elles sont écrites. L'en-tête de
-Patterns et la liste des pistes affichent la vitesse quand elle n'est pas
+Clips et la liste des pistes affichent la vitesse quand elle n'est pas
 ×1.
 
 ## Le sens de lecture
 
-Une piste peut jouer les pas de ses patterns vers l'avant (**FWD**), à
+Une piste peut jouer les pas de ses clips vers l'avant (**FWD**), à
 l'envers (**REV**) ou dans un nouvel ordre à chaque passage (**RND**).
-Appuie sur **SHIFT** + **LOOP** sur Patterns pour passer de l'un à l'autre.
-Un pas, c'est un pas du Q du pattern (sa grille de quantification) ; chaque
+Appuie sur **SHIFT** + **LOOP** sur Clips pour passer de l'un à l'autre.
+Un pas, c'est un pas du Q du clip (sa grille de quantification) ; chaque
 note garde sa place dans son pas et sa durée.
 
 - **REV** joue le dernier pas en premier.
@@ -90,12 +90,12 @@ note garde sa place dans son pas et sa durée.
 - Une piste audio joue toujours vers l'avant.
 
 > **Pour aller plus loin :** en **RND**, les ordres sont les mêmes à chaque
-> fois que le pattern repart du début. Motion et ses verrous (locks) suivent
+> fois que le clip repart du début. Motion et ses verrous (locks) suivent
 > les pas. Une ligne de kit qui a sa propre longueur tourne sur sa propre
 > longueur.
 
-L'en-tête de Patterns affiche ◀ ou un dé à côté de la vitesse, tout comme
-la case du pattern en lecture.
+L'en-tête de Clips affiche ◀ ou un dé à côté de la vitesse, tout comme
+la case du clip en lecture.
 
 ## Créer une nouvelle piste
 
@@ -121,7 +121,7 @@ bloqués, sauf deux : **SHIFT** + **Pad 8** ouvre Settings et **SHIFT** +
 | **Keygroup** | Crée une [piste keygroup](instrument-and-midi-tracks.md) : un instrument ou un sample joué sur toutes les touches. Le navigateur Samples s'ouvre pour elle. **B1** (**CANCEL**) en haut de Samples laisse la piste vide. |
 | **Plugin** | Crée une piste plug-in. Le sélecteur de plug-ins s'ouvre. La piste reste vide tant que tu n'as pas choisi de plug-in. |
 | **MIDI** | Ouvre les ports MIDI (plus bas). |
-| **Audio** | Crée une [piste audio](audio-tracks.md), qui enregistre l'entrée audio dans ses patterns. Stage s'ouvre sur son **INPUT**. |
+| **Audio** | Crée une [piste audio](audio-tracks.md), qui enregistre l'entrée audio dans ses clips. Stage s'ouvre sur son **INPUT**. |
 | **Learn** | Ne crée pas de piste : ouvre **LEARN**, la liste des leçons guidées à voix haute. **B1** referme la liste. |
 
 Drum et MIDI affichent ensuite leurs sources. Un appui crée la carte du
@@ -154,7 +154,7 @@ piste créée, tu reviens à la page d'où tu l'as choisie.
 
 ## Geler une piste
 
-Geler (freeze) une piste, c'est rendre ses patterns en fichiers audio (des
+Geler (freeze) une piste, c'est rendre ses clips en fichiers audio (des
 prints) sur la carte. La piste gelée joue les prints au lieu de son son et
 de sa chaîne d'effets. Ça économise le processeur (CPU). Les pads, eux,
 jouent toujours le son en direct.
@@ -163,10 +163,10 @@ jouent toujours le son en direct.
 2. Appuie sur **SAMPLE RECORD** pour ouvrir le panneau **PRINT**. Sur un
    kit, appuie sur **SAMPLE RECORD** pour Record, puis sur **B3**
    (**PRINT**).
-3. Les pads sont les patterns de la piste. Les pads allumés seront rendus.
-   Tape sur un pad pour exclure son pattern ou le reprendre. **B2**
-   (**ALL**) allume tous les patterns qui ont des notes. **−** / **+**
-   changent la banque de patterns.
+3. Les pads sont les clips de la piste. Les pads allumés seront rendus.
+   Tape sur un pad pour exclure son clip ou le reprendre. **B2**
+   (**ALL**) allume tous les clips qui ont des notes. **−** / **+**
+   changent la banque de clips.
 4. **K1** (**TAP**) : **Post FX** rend le son avec sa chaîne d'effets ;
    **Pre FX** rend le son seul, et la chaîne tourne en direct.
 5. **K2** (**TAIL**) : **Loop** (la fin revient s'enrouler sur le début),
@@ -183,22 +183,31 @@ que le gel fait gagner en couleur glace et combien (**−22 %**). Pendant la fab
 La piste joue en direct jusqu'à ce que les prints soient prêts, puis
 bascule sur un début de mesure.
 
-Pour geler des patterns un par un, maintiens **SEQ** et appuie sur
-**SAMPLE RECORD** : chaque pad de pattern gèle ou dégèle ce pattern. Les
-prints sont fabriqués quand tu relâches **SEQ**. Les autres patterns jouent
+Pour geler des clips un par un, maintiens **SEQ** et appuie sur
+**SAMPLE RECORD** : chaque pad de clip gèle ou dégèle ce clip. Les
+prints sont fabriqués quand tu relâches **SEQ**. Les autres clips jouent
 en direct.
 
-**SHIFT** + **B3** (**DEEP FREEZE**) gèle tous les patterns qui ont des
+**SHIFT** + **B3** (**DEEP FREEZE**) gèle tous les clips qui ont des
 notes et décharge aussi les plug-ins de la piste pour économiser la
 mémoire ; ses pads ne jouent alors plus rien. Ça marche sur le panneau
 PRINT et sur le Stage d'une piste gelée.
+
+Un plug-in placé dans les **MIDI FX** de la piste (voir
+[Pistes d'instrument et MIDI](instrument-and-midi-tracks.md)) peut jouer dans
+un clip qui n'a pas de notes. Tant qu'un tel plug-in est actif, **ALL** et
+**DEEP FREEZE** prennent aussi les clips sans notes que la piste utilise :
+celui sur lequel elle est, et ceux de sa chaîne de clips, d'une scène ou du
+morceau (un clip coupé sur Song ne compte pas). Si une piste en deep freeze se
+met plus tard à utiliser un autre clip de ce genre, Perfect'OS en fabrique le
+print à ce moment. Le clip est muet jusqu'à ce que son print soit prêt.
 
 Les pistes MIDI ne peuvent pas encore être gelées : leur panneau affiche
 **MIDI TRACKS** Later.
 
 Le niveau, le panoramique, les envois, le mute et le solo restent en direct
 sur une piste gelée. Stage et l'en-tête du Menu affichent un flocon de
-neige sur une piste gelée ; Stage montre le print du pattern en lecture.
+neige sur une piste gelée ; Stage montre le print du clip en lecture.
 Les cartes dont la valeur est figée dans le print sont grisées, avec un
 flocon.
 
@@ -206,14 +215,26 @@ flocon.
 > lui et atteignent toujours les bus.
 
 Modifier quoi que ce soit dont un print est fait (le son, un pad, la
-chaîne, les notes d'un pattern gelé) demande d'abord **Unfreeze track N?** :
+chaîne, les notes d'un clip gelé) demande d'abord **Unfreeze track N?** :
 **B3** (**UNFREEZE**) ou **B1** (**CANCEL**).
 
+- Une piste en deep freeze ne joue rien en direct : modifier n'importe lequel
+  de ses clips pose donc la question, même un clip sans print.
+- Sur les autres pistes gelées, tu peux modifier un clip sans print : il joue
+  en direct.
+- **SEQ RECORD** pose la question sur toutes les pistes gelées. Si tu l'armes
+  sur une autre piste puis que tu appuies sur **PLAY** sur une piste gelée,
+  les clips jouent, Perfect'OS pose la question, et rien n'est enregistré.
+
+Une autre piste copiée sur une piste gelée est rendue de nouveau. Une piste en
+deep freeze prend tous les clips arrivés. Une piste MIDI, ou un kit dont des
+pads sont envoyés vers des submixes, y joue en direct.
+
 Pour dégeler, ouvre le panneau **PRINT** et appuie sur **SHIFT** + **B1**
-(**UNFREEZE**), ou appuie sur **B3** (**UNFREEZE**) sans aucun pattern
+(**UNFREEZE**), ou appuie sur **B3** (**UNFREEZE**) sans aucun clip
 allumé. Une piste en deep freeze affiche **THAWING** pendant que ses
 plug-ins se rechargent ; les prints jouent en attendant. Les prints restent
-sur la carte. Au prochain gel, seuls les patterns que tu as modifiés sont
+sur la carte. Au prochain gel, seuls les clips que tu as modifiés sont
 rendus de nouveau.
 
 ---

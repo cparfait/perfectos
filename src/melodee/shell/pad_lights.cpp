@@ -7,6 +7,7 @@
 // for a wait, a flare for a sound, a pulse for the count.
 #include "melodee/shell/pad_lights.h"
 #include "melodee/shell/bindings.h"
+#include "melodee/shell/chain_notes.h"
 #include "melodee/shell/empty_pad.h"
 #include "melodee/shell/features.h"
 #include "melodee/engine/engine_host.h"
@@ -20,6 +21,7 @@
 #include "melodee/shell/menu.h"
 #include "melodee/shell/mute_mode.h"
 #include "melodee/shell/mixer_channels.h"
+#include "melodee/shell/note_fx_view.h"
 #include "melodee/shell/roll.h"
 #include "melodee/shell/sequences.h"
 #include "melodee/shell/track_colours.h"
@@ -195,7 +197,7 @@ Look note_look(const Project& project, unsigned at, unsigned degree) {
 Look keys_base(const PadScene& s, unsigned pad) {
     const auto& t = selected(s);
     if (!t.used()) return {};
-    if (t.engine == EngineKind::Plugin && s.ui.plugin_pads_on) { // issue 99: the plug-in lights its pads itself
+    if (s.ui.plugin_pads_on && (t.engine == EngineKind::Plugin || (note_fx_full(s.project, s.ui) && note_fx_entry(s.project, s.ui) >= 0))) { // issue 99: the plug-in lights its pads itself
         const uint32_t c = s.ui.plugin_pads[pad % 16];
         return c ? of(c, Hue::Track, 1.0f) : Look {};
     }
@@ -337,7 +339,7 @@ Look tracks_look(const PadScene& s, unsigned pad) {
     }
     if (ui.erase) return track_clearable(t, s.patterns.at[pad]) ? red(faint) : Look {}; // Erase held: the tracks Erase + pad would clear
     if (!t.used()) return {};
-    if (t.mix.mute) return red(faint);
+    if (track_muted_now(s.project, s.host, pad)) return red(faint);
     if (queued(s, pad)) return blink(s.now, blink_ms) ? track(pad, full) : track(pad, faint);
     if (pad == selected_index(s)) return track(pad, full);
     if (any_solo(s.project) && !t.mix.solo) return track(pad, faint); // silenced by a solo
@@ -415,7 +417,7 @@ Look scenes_look(const PadScene& s, unsigned pad) {
 Look song_look(const PadScene& s, unsigned pad) {
     const auto& t = s.project.tracks[pad];
     if (!t.used()) return {};
-    if (t.mix.mute) return red(faint);
+    if (track_muted_now(s.project, s.host, pad)) return red(faint);
     if (pad == selected_index(s)) return track(pad, full);
     const auto& song = s.project.song;
     if (song.clip_at(pad, s.ui.song_cursor) >= 0) return flare(track(pad, mid), s.host.playing() ? 0.6f * meter(s, pad) : 0);
@@ -478,19 +480,19 @@ Look seq_look(const PadScene& s, unsigned pad) {
     if (ui.erase) return !notes ? Look {} : on ? red(mid) : red(dim);   // clears (one undo)
     if (ui.shift) return scenes_look(s, pad);                           // Shift: the pads are sequences
     if (ui.seq_print) // freeze plan F2c, Seq held + Sample Record: frozen ones white, the rest as they are
-        return !notes ? Look {} : ui.seq_frozen_at(n) ? white(on ? full : mid) : track(at, on ? full : dim);
+        return !clip_prints(s.project, at, n, notes) ? Look {} : ui.seq_frozen_at(n) ? white(on ? full : mid) : track(at, on ? full : dim);
     if (ui.pattern_held == int(n)) return white(full); // tap another: a copy there (Seq held: a chain)
-    if (s.freeze && (*s.freeze)[at].frozen() && (*s.freeze)[at].plays(n) && notes) return white(on ? full : dim); // a frozen pattern
+    if (s.freeze && (*s.freeze)[at].frozen() && (*s.freeze)[at].plays(n) && clip_prints(s.project, at, n, notes)) return white(on ? full : dim); // a frozen pattern
     if (on) return track(at, full);
     if (rolling && t.pattern == n) return blink(s.now, blink_ms) ? track(at, full) : track(at, faint); // waits for the bar
     return notes ? track(at, dim) : Look {};
 }
-// Freeze plan F2c, the PRINT sheet: the patterns lit get printed (the track's colour), the rest with notes faint; while
+// Freeze plan F2c, the PRINT sheet: the patterns lit get printed (the track's colour), the rest that can be faint; while
 // printing, those done white, the one printing blinking white.
 Look print_look(const PadScene& s, unsigned pad) {
     const auto& sheet = s.ui.print_sheet;
     unsigned t = sheet.track % track_count, n = s.ui.pad_pattern(pad);
-    if (s.patterns.at[t][n].empty()) return {};
+    if (!clip_prints(s.project, t, n, !s.patterns.at[t][n].empty())) return {};
     bool lit = sheet.picked(n);
     if (!sheet.printing) return lit ? track(t, full) : track(t, faint);
     if (!lit) return {};
@@ -846,9 +848,10 @@ Look key_erase_look(const PadScene& s, const Heard& snd, const std::array<bool, 
 }
 Look name_look(const PadScene& s, unsigned pad) {
     const auto& n = s.ui.name;
-    Look base = pad == 15 ? red(dim) : pad == 14 && n.digits ? white(full) : white(dim); // 16 deletes; 15 the digits
-    if (n.last_pad == int(pad) && s.now - n.last_at < NameEntry::retap_ms) // just typed: again for its other letter
-        base = blend(base, white(full), 1 - float(s.now - n.last_at) / NameEntry::retap_ms);
+    if (!NameEntry::pad_used(pad)) return {};
+    Look base = pad == NameEntry::delete_pad ? red(dim) : pad == NameEntry::digits_pad && n.digits ? white(full) : white(dim);
+    if (n.last_pad == int(pad) && s.now - n.last_at < NameEntry::lit_ms) // just typed
+        base = blend(base, white(full), 1 - float(s.now - n.last_at) / NameEntry::lit_ms);
     return base;
 }
 Look sheet_look(const PadScene& s, unsigned pad) {
@@ -917,7 +920,7 @@ void pad_looks(const PadScene& s, std::array<Look, 16>& out) {
             }
             if (const auto& tr = s.project.tracks[pad]; tr.used()) {
                 float m = meter(s, pad);
-                look = tr.mix.mute ? red(dim) : tr.mix.solo ? white(between(mid, full, m))
+                look = track_muted_now(s.project, s.host, pad) ? red(dim) : tr.mix.solo ? white(between(mid, full, m))
                      : any_solo(s.project) ? track(pad, faint) : track(pad, between(mid, full, m));
                 if ((s.host.mutes_waiting() >> pad & 1) && !blink(s.now, blink_ms)) look = track(pad, faint); // issue 40, as a pad's
             }

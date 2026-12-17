@@ -2,7 +2,7 @@
   "id": "08-morceau",
   "titre": "Fare un brano",
   "minutes": 15,
-  "intro": "Suonerai le tue sequenze dal vivo, le trasformerai in un brano nella pagina Song, poi imparerai a salvarlo, esportarlo e portarlo su un computer.",
+  "intro": "Suonerai le tue scene dal vivo, le trasformerai in un brano nella pagina Song, poi imparerai a salvarlo, esportarlo e portarlo su un computer.",
   "lecons": [
     {
       "id": "jouer",
@@ -13,7 +13,7 @@
           "controle": {
             "type": "Wait"
           },
-          "voix": "Una sequenza gira in loop all'infinito. Un brano ha un inizio, una parte centrale e una fine. Pensa a una playlist: le tue sequenze sono i pezzi, e il brano è l'ordine in cui li suoni. Iniziamo registrando una sequenza.",
+          "voix": "Una scena gira in loop all'infinito. Un brano ha un inizio, una parte centrale e una fine. Pensa a una playlist: le tue scene sono i pezzi, e il brano è l'ordine in cui li suoni. Iniziamo registrando una scena.",
           "termes": [
             "sequence"
           ]
@@ -72,7 +72,7 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Premi Seq. La pagina delle sequenze mostra le tue sedici sequenze disposte come i pad, con il numero 1 in basso a sinistra. Una casella colorata contiene note."
+          "voix": "Premi Seq. La pagina delle scene mostra le tue sedici scene disposte come i pad, con il numero 1 in basso a sinistra. Una casella colorata contiene note."
         },
         {
           "geste": "TAP PAD 2",
@@ -80,7 +80,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Colpisci il pad 2 per lanciare la sequenza 2. Parte alla battuta successiva, a tempo. È vuota: nel tuo brano, sarà una pausa, un break."
+          "voix": "Colpisci il pad 2 per lanciare la scena 2. Parte alla battuta successiva, a tempo. È vuota: nel tuo brano, sarà una pausa, un break."
         },
         {
           "geste": "TAP PAD 1",
@@ -124,7 +124,7 @@
             "id": "TopLeft",
             "avec": "Shift"
           },
-          "voix": "Tieni premuto Shift e premi B1, Jams. La tua jam è mostrata per intero, con le sequenze che hai lanciato e le battute di ogni traccia.",
+          "voix": "Tieni premuto Shift e premi B1, Jams. La tua jam è mostrata per intero, con le scene che hai lanciato e le battute di ogni traccia.",
           "plus": "La più recente viene per prima; la manopola ne sceglie un'altra. B2 la suona, e K1 e K2 scelgono la prima e l'ultima battuta da tenere."
         },
         {
@@ -133,7 +133,7 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Premi B3, Take. Torni su Song, con dei blocchi sulle righe. Sono le clip: ognuna suona un pattern per qualche battuta. L'ordine e la durata delle parti sono l'arrangiamento.",
+          "voix": "Premi B3, Take. Torni su Song, con dei blocchi sulle righe. Ognuno suona un clip per qualche battuta. L'ordine e la durata delle parti sono l'arrangiamento.",
           "termes": [
             "pattern"
           ]
@@ -189,7 +189,7 @@
             "page": "Stage"
           },
           "voix": "Qui, questo progetto di prova non viene conservato. Nel tuo progetto, premi B1, Save As, scrivi un nome con i pad come su un telefono, poi premi B3, Save. Per ora, premi Sample per tornare indietro.",
-          "plus": "Il pad 14 scrive uno spazio, il pad 15 passa ai numeri, il pad 16 cancella, B2 cambia maiuscole e minuscole. Il progetto è conservato in PerfectOS, Projects."
+          "plus": "Basta un tocco per lettera, i pad 1 e 3 propongono altre parole. Il pad 2 scrive uno spazio, il pad 12 passa ai numeri, il pad 16 cancella, B2 cambia maiuscole e minuscole. Il progetto è conservato in PerfectOS, Projects."
         },
         {
           "geste": "PUSH TO GO ON",

@@ -128,7 +128,7 @@
             "type": "Etat",
             "quoi": "explication"
           },
-          "voix": "The Record page shows the inputs too. Before a take it draws them as sockets, and the one you listen to glows. B2, Input FX, would run the input through Knob FX: leave it for now. Push the encoder to go on."
+          "voix": "The Record page shows the inputs too. Before a take it draws them as sockets, and the one you listen to glows. B2, FX, opens the input's effects: leave it for now. Push the encoder to go on."
         },
         {
           "geste": "TURN K1",
@@ -257,7 +257,7 @@
             "quoi": "explication"
           },
           "voix": "At first the slices are Poly: they can overlap. To choose something else, Mono, Kit or another bank, hold B3 on the Chop page: the To Pads window opens. Shift plus minus undoes. Push the encoder to go on.",
-          "plus": "Mono plays one slice at a time. Kit groups sounds that are alike. When the Pattern card is lit, it also writes a pattern that plays the original loop."
+          "plus": "Mono plays one slice at a time. Kit groups sounds that are alike. When the Clip card is lit, it also writes a clip that plays the original loop."
         }
       ]
     },
@@ -272,8 +272,8 @@
             "id": 1,
             "avec": "Seq"
           },
-          "voix": "A chopped loop becomes an instrument. Start an empty pattern: hold Seq and press pad 2. The pad turns bright, and pattern 2 is running.",
-          "plus": "An empty pattern starts with the length of the one that was playing.",
+          "voix": "A chopped loop becomes an instrument. Start an empty clip: hold Seq and press pad 2. The pad turns bright, and clip 2 is running.",
+          "plus": "An empty clip starts with the length of the one that was playing.",
           "termes": [
             "pattern"
           ]

@@ -145,7 +145,7 @@ escalier de volume sous tes doigts.
   pads se règle aussi dans Settings, page **PADS**.
 - **Les pads ne jouent rien du tout.** Tu es peut-être dans une banque vide :
   reviens à la banque A (**SHIFT** + **PAD BANK**). Si l'en-tête affiche
-  une pastille comme **LEVELS** ou **PATTERNS**, les pads font autre chose :
+  une pastille comme **LEVELS** ou **CLIPS**, les pads font autre chose :
   appuie sur **SAMPLE** pour qu'ils jouent de nouveau le kit.
 - **Je ne trouve pas TUNE, LAYERS ou COLOUR.** Tu es en mode Basic : en
   Basic, **B1** passe directement de **TRIM** à **TUNE**. Passe en **Full**

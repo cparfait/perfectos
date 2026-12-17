@@ -117,7 +117,7 @@ quelques vérifications.
 - jouer un kit de batterie et choisir tes sons ;
 - enregistrer un rythme et le recaler sur le tempo ;
 - charger tes propres samples, les couper et les découper en tranches ;
-- enchaîner des séquences, mixer tes pistes et ajouter des effets ;
+- enchaîner des scènes, mixer tes pistes et ajouter des effets ;
 - enregistrer ton projet et retrouver ton travail.
 
 ## Ça ne marche pas ?

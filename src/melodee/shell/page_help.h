@@ -20,17 +20,17 @@ inline const PageHelp& page_help(PageId page, bool french) {
         {{{"Play", "STRIKE THE PADS"}, {"Banks", "PAD BANK: A TO H"}, {"Another kit", "SAMPLE SELECT"}, {"Record", "SEQ RECORD, PLAY"}}},
         {{{"Jouer", "FRAPPE LES PADS"}, {"Banques", "PAD BANK : A À H"}, {"Autre kit", "SAMPLE SELECT"}, {"Enregistrer", "SEQ RECORD, PLAY"}}}};
     static const PageHelp browser[2] {
-        {{{"Browse", "TURN, THEN PUSH"}, {"Card or MPC", "B2: CARD, INTERNAL"}, {"Listen", "B3: PREVIEW"}, {"Close", "SAMPLE SELECT"}}},
-        {{{"Parcourir", "TOURNE, POUSSE"}, {"Carte ou MPC", "B2 : CARTE, INTERNE"}, {"Écouter", "B3 : PREVIEW"}, {"Fermer", "SAMPLE SELECT"}}}};
+        {{{"Browse", "TURN, THEN PUSH"}, {"Card or MPC", "B3: CARD, INTERNAL"}, {"Listen", "B2: PREVIEW"}, {"Close", "SAMPLE SELECT"}}},
+        {{{"Parcourir", "TOURNE, POUSSE"}, {"Carte ou MPC", "B3 : CARTE, INTERNE"}, {"Écouter", "B2 : PREVIEW"}, {"Fermer", "SAMPLE SELECT"}}}};
     static const PageHelp record[2] {
-        {{{"Input", "B2: INPUT CONFIG"}, {"Start", "K2 FREE, A PAD"}, {"Stop", "THE PAD, OR STOP"}, {"Back", "SHIFT + PUSH"}}},
-        {{{"Entrée", "B2 : INPUT CONFIG"}, {"Démarrer", "K2 FREE, UN PAD"}, {"Arrêter", "LE PAD, OU STOP"}, {"Retour", "SHIFT + POUSSER"}}}};
+        {{{"Input", "K1: THE SOURCE"}, {"Start", "K2 FREE, A PAD"}, {"Stop", "THE PAD, OR STOP"}, {"Back", "SHIFT + PUSH"}}},
+        {{{"Entrée", "K1 : LA SOURCE"}, {"Démarrer", "K2 FREE, UN PAD"}, {"Arrêter", "LE PAD, OU STOP"}, {"Retour", "SHIFT + POUSSER"}}}};
     static const PageHelp chop[2] {
         {{{"Slices", "THE PADS PLAY THEM"}, {"Pick", "STRIKE A PAD"}, {"Record", "SEQ RECORD"}, {"Back", "CHOP: BACK TO TRIM"}}},
         {{{"Tranches", "LES PADS LES JOUENT"}, {"Choisir", "FRAPPE UN PAD"}, {"Enregistrer", "SEQ RECORD"}, {"Retour", "CHOP : VERS TRIM"}}}};
     static const PageHelp sequences[2] {
-        {{{"Launch", "A SEQUENCE'S PAD"}, {"Capture", "SHIFT + B2"}, {"Patterns", "B1"}, {"Song", "SHIFT + PAD 12"}}},
-        {{{"Lancer", "LE PAD D'UNE SÉQUENCE"}, {"Capturer", "SHIFT + B2"}, {"Patterns", "B1"}, {"Morceau", "SHIFT + PAD 12"}}}};
+        {{{"Launch", "A SCENE'S PAD"}, {"Capture", "SHIFT + B2"}, {"Clips", "B1"}, {"Song", "SHIFT + PAD 12"}}},
+        {{{"Lancer", "LE PAD D'UNE SCÈNE"}, {"Capturer", "SHIFT + B2"}, {"Clips", "B1"}, {"Morceau", "SHIFT + PAD 12"}}}};
     static const PageHelp pattern[2] {
         {{{"Record", "SEQ RECORD, PLAY"}, {"Length", "SEQ + K1: BARS"}, {"Erase", "ERASE + THE PAD"}, {"Undo", "SHIFT + -"}}},
         {{{"Enregistrer", "SEQ RECORD, PLAY"}, {"Longueur", "SEQ + K1 : MESURES"}, {"Effacer", "ERASE + LE PAD"}, {"Annuler", "SHIFT + -"}}}};

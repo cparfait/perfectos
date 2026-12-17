@@ -12,27 +12,33 @@ fort selon la force de la frappe.
 le volume du coup, et parfois le son lui-même.
 
 **Kit** : un jeu de 16 sons, un par pad, comme une batterie. Une piste de kit
-joue ces sons quand tu frappes les pads ou quand la séquence les rejoue.
+joue ces sons quand tu frappes les pads ou quand un clip les rejoue.
 
 **Sample** (échantillon) : un enregistrement audio, du coup de grosse caisse à
 la boucle de 8 mesures. On le place sur un pad pour le jouer.
 
-**Piste** (track) : une ligne de la séquence, avec son propre son (un kit, un
+**Piste** (track) : une ligne de ta musique, avec son propre son (un kit, un
 instrument, du MIDI ou de l'audio). Perfect'OS en a 16.
 
-**Séquence** : ce que le MPC rejoue en boucle, quelques mesures de toutes tes
-pistes ensemble. On en enchaîne plusieurs pour faire un morceau. Dans
-Perfect'OS, les séquences sont désactivées par défaut : active-les dans
-Settings > **SEQ** > **Sequences**.
+**Clip** : les notes d'une piste, que le sampleur rejoue en boucle. Une piste
+peut avoir plusieurs clips et passer de l'un à l'autre. Un clip est nommé par
+sa banque et son pad, de **A1** à **H16**. Il s'appelait « pattern » dans
+Melodee jusqu'à la 0.14 et dans Perfect'OS jusqu'à la 0.4.5.
 
-**Pattern** : les notes d'une piste, que le sampleur rejoue en boucle. Une
-piste peut avoir plusieurs patterns et passer de l'un à l'autre. Un pattern
-est nommé par sa banque et son pad, de **A1** à **H16**.
+**Scène** : elle dit quel clip joue sur chaque piste : un seul pad change alors
+toutes les pistes. On en enchaîne plusieurs pour faire un morceau. Les scènes
+sont désactivées par défaut : active-les dans Settings > **SEQ** >
+**Scenes**. Une scène s'appelait « séquence » dans Melodee jusqu'à la 0.14 et
+dans Perfect'OS jusqu'à la 0.4.5.
+
+**Pattern** : voir **Clip**.
+
+**Séquence** : voir **Scène**.
 
 **Mesure** et **temps** : une mesure dure le plus souvent 4 temps. Le tempo
 (BPM) dit combien de temps par minute.
 
-**Enregistrement en temps réel** (Seq Record) : la séquence tourne et tout ce
+**Enregistrement en temps réel** (Seq Record) : le clip tourne et tout ce
 que tu joues est enregistré. On peut repasser par-dessus pour ajouter des coups.
 
 **Décompte** (count-in) : une mesure de métronome avant l'enregistrement, pour
@@ -43,8 +49,8 @@ la grille la plus proche (croche, double croche...). Ça rend le jeu net ; trop,
 ça le rend raide.
 
 **Swing** : décale un coup sur deux de la grille pour donner du groove. 50 %
-est droit, au-delà ça balance. Chaque pattern a son swing (**K3** sur
-Patterns) ; la page Tempo en ajoute un pour toutes les pistes.
+est droit, au-delà ça balance. Chaque clip a son swing (**K3** sur
+Clips) ; la page Tempo en ajoute un pour toutes les pistes.
 
 **Mute group** (groupe de coupure, ou « choke ») : des pads qui se coupent
 entre eux. Le cas classique : le charley fermé coupe le charley ouvert, comme
@@ -93,7 +99,7 @@ adoucit ; on le règle avec la fréquence de coupure (cutoff).
 
 **Mixer** : la page des volumes, panoramiques et envois de toutes les pistes.
 
-**Projet** : tout ton travail, séquences, sons et réglages, enregistré sur la
+**Projet** : tout ton travail, clips, scènes, sons et réglages, enregistré sur la
 carte SD.
 
 ## Sons et instruments
@@ -114,6 +120,11 @@ s'éteint (decay, release). Elle règle le volume, ou un filtre, au fil du coup.
 **LFO** : un oscillateur lent qui fait bouger un réglage tout seul, en boucle
 (un filtre qui s'ouvre et se ferme, un volume qui ondule).
 
+**MIDI FX** (effets MIDI) : des effets qui changent les notes d'une piste avant
+qu'elles arrivent à son instrument : les égrener, les répéter, les mettre dans
+une gamme. Ils ne traitent pas le son, seulement les notes (voir
+[MIDI FX](guide/instrument-and-midi-tracks.md#midi-fx)).
+
 **Plug-in** : un instrument ou un effet ajouté à Perfect'OS, sous forme de
 fichier sur la carte (formats VST3, VST2, LV2, CLAP).
 
@@ -124,7 +135,7 @@ d'un geste.
 souvent avec une image de pochette (cover). Le navigateur de samples affiche
 cette pochette (voir [Expansions et pochettes](guide/kits-and-sampling.md#expansions-et-pochettes)).
 
-## Séquence et jeu
+## Séquenceur et jeu
 
 **Step edit** (édition pas à pas) : placer les notes une par une sur une grille,
 sans jouer en direct.
@@ -133,13 +144,13 @@ sans jouer en direct.
 le temps en horizontal, la longueur de la barre est la durée.
 
 **Signature rythmique** (time signature) : combien de temps compte une mesure
-(4/4, 3/4, 6/8...). Chaque pattern peut avoir la sienne, avec un tempo par
-pattern : **SHIFT** + **K2** sur Patterns (voir
-[Signature rythmique d'un pattern](guide/sequencing.md#signature-rythmique-dun-pattern)).
+(4/4, 3/4, 6/8...). Chaque clip peut avoir la sienne, avec un tempo par clip :
+**SHIFT** + **K2** sur Clips (voir
+[Signature rythmique d'un clip](guide/sequencing.md#signature-rythmique-dun-clip)).
 
 **Overdub** : enregistrer par-dessus ce qui existe déjà, sans l'effacer.
 
-**Boucle** (loop) : un passage qui se répète sans fin. Une séquence tourne en
+**Boucle** (loop) : un passage qui se répète sans fin. Un clip tourne en
 boucle tant que tu ne l'arrêtes pas.
 
 **Humanize** : de petits décalages au hasard dans le temps et la vélocité, pour
@@ -158,7 +169,7 @@ ne change que ce coup-là.
 se décalent et se retrouvent, ce qui crée des motifs qui évoluent.
 
 **Automation** (Motion) : l'enregistrement des mouvements d'un bouton ou d'un
-fader, que la séquence rejoue ensuite.
+fader, que le clip rejoue ensuite.
 
 **Prise** (take) : un enregistrement, du début où tu lances jusqu'à l'arrêt.
 

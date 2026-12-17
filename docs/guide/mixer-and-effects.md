@@ -17,8 +17,11 @@ master compressor and **MAIN VOLUME**.
 A kit pad can have its own chain of four effects before the track's chain,
 and its own sends to the four buses (see [Pad sends](#pad-sends)).
 
-The input you monitor goes through its own strip and joins the mix before
-the master chain. Its Rec Input FX are heard while you monitor.
+The input you monitor goes through Knob FX (when Record's **KNOB FX** is
+on), its own chain (six slots) and its own strip. An audio track's input then
+plays through that track, as its takes do: its effects, strip, level, pan and
+sends (see [Hear the track's effects](audio-tracks.md#hear-the-tracks-effects)).
+Any other input joins the mix before the master chain. See [Play a guitar through effects](#play-a-guitar-through-effects).
 
 ### Level meters
 
@@ -48,6 +51,9 @@ with its number, a stereo meter, its fader and **M** or **S** when on. The
 selected channel's strip is lit. Its name shows in its colour next to
 **SELECT**.
 
+The marks left of a meter are 6 dB apart, from 0 dB at the top to -48 dB. The
+mark right of a track's or a submix's fader is 0 dB.
+
 Hold **+** to open the selected channel's card. Hold **−** to go back to the
 strips. The mixer stays on the view you left it on until Perfect'OS restarts.
 
@@ -65,8 +71,8 @@ its pan and one block: the one **B1**–**B3** light. On the strips,
 | **B2** | **EQ**: the nine bands as a curve. **B2** again: the next three bands. | The three bands in hand. **SHIFT**: trim, width. |
 | **B3** | **COMP**: the compressor's curve and its gain reduction. | Amount, ratio, speed. **SHIFT**: key, mix, gain. |
 
-Each key's dots show which page of it is in view. The block you pick stays
-when you pick another channel.
+The dots under a key are its pages; the long dot is the one in view. The
+block you pick stays when you pick another channel.
 
 ### Controls
 
@@ -171,7 +177,7 @@ select a track and see the tracks again.
 | --- | --- | --- | --- |
 | Submix | Its level | **SENDS**, again **FX** | **COMP** |
 | Bus | Its return | **FX** | **COMP** |
-| Input | Input Config's gain | **INPUT** | **COMP** |
+| Input | Input Config's gain | **INPUT**, again **FX** | **COMP** |
 | Master | Its trim | **FX** | The master compressor |
 
 Every channel has **EQ** on **B2**. Submixes have colours of their own;
@@ -181,10 +187,14 @@ buses have the Looper's.
 
 On the input, **INPUT** shows what it plays after its strip, with the peak
 in dB. **K1** trim, **K2** monitor (**OFF**, **AUTO**, **ON**, as on Input
-Config), **K3** record: **DRY** (takes record the input before its strip)
-or **WET** (after it).
+Config), **K3** record: **DRY** (takes record the input before its effects and strip)
+or **WET** (after it). On **FX**, the header shows
+**REC DRY** or **REC WET**. See
+[Play a guitar through effects](#play-a-guitar-through-effects).
 
 ![The input](../images/screens/mixerinput.png)
+
+![The input's effect chain](../images/screens/mixerinputfx.png)
 
 On the master, **B3** is the master compressor (**SHIFT** + **Pad 5**,
 see [Compressor](#compressor)), with the same values: **K1** attack, **K2**
@@ -200,7 +210,7 @@ pad solos a submix. A submix's solo solos the tracks that go to it.
 
 With **SEQ RECORD** on, the selected track's level, pan, sends and strip
 (trim, width, the nine bands and the compressor's values) are recorded as
-Motion lanes in the pattern. Edit or erase them on the Motion page. Submix,
+Motion lanes in the clip. Edit or erase them on the Motion page. Submix,
 bus, input and master moves are not recorded.
 
 ## Pad sends
@@ -247,7 +257,7 @@ the same bus and add up.
 ### Record send moves
 
 With **SEQ RECORD** on, turning a pad's send writes a lane of that pad in
-the pattern, as the pad's volume and pan do. Edit or erase it on the
+the clip, as the pad's volume and pan do. Edit or erase it on the
 Motion page.
 
 ### Freeze
@@ -283,15 +293,18 @@ page shows the submix under the pad's name, in the submix's colour.
 
 ## Effect chains
 
-Each track, submix and bus, and the master, has an effect chain. In the
+Each track, submix and bus, the input and the master has an effect chain. In the
 mixer press **B1** again for the selected channel's chain in the card (see
 [FX](#fx)), or **SHIFT** + **KNOB FX** for its full FX page. **SHIFT** +
-**KNOB FX** opens the selected track's chain from any other page.
+**KNOB FX** opens the selected track's chain from any other page. For the input's
+chain, press **B2** (**FX**) on Record.
 
 On the FX page, **B1** (**MIXER**) goes back to the mixer on that channel.
+The input's chain has its own keys (see
+[A chain on the input](#a-chain-on-the-input)).
 **B3** (**FX**) goes to the next chain: the track's, a bus's (the one last
 in view), the master's and, on a kit, the last pad's own chain (four slots). The header
-names the chain in view, and the dots under **FX** show where you are. A kit
+names the chain in view, and so does the long dot under **FX**. A kit
 pad's chain is also on the kit's Stage: press **SAMPLE**, then **B3** until
 **FX** (see [Kits and sampling](kits-and-sampling.md)). A synth or keygroup
 track's Stage **FX** shows the track's chain.
@@ -315,6 +328,8 @@ track's Stage **FX** shows the track's chain.
   and push it. **B1** closes it. A plug-in effect's sheet also has
   **TRANSPORT**: whether the plug-in hears **PLAY** and **STOP** (see
   [Plug-in effects](plug-ins.md#plug-in-effects)).
+- **SHIFT** + **B3** (**OPTIONS**) opens the selected effect's sheet too.
+  Not on a pad's own chain: push the encoder there.
 - Tap **MUTE** to turn the selected effect off or on (held, it mutes as
   everywhere).
 - **ERASE** pressed alone removes the selected effect. **SHIFT** +
@@ -369,7 +384,8 @@ puts the pad, its effects and its Motion back.
 ## Knob FX
 
 Press **KNOB FX** to turn on Knob FX mode. **K1**–**K3** control one
-performance effect on any page until you press **KNOB FX** again.
+performance effect on any page until you press **KNOB FX** again. An orange
+frame round the cards shows that the knobs are the effect's.
 
 ![Knob FX](../images/screens/knobfx.png)
 
@@ -381,13 +397,61 @@ performance effect on any page until you press **KNOB FX** again.
 - **B1** (**A**) and **B2** (**B**) hold two settings of the knobs. The
   fader moves the effect from A to B.
 - Press pads to send kit pads (on a kit) or tracks through the effect.
-  **SHIFT** + **B2** selects all. **B3** bypasses the effect.
+  **SHIFT** + **B2** (**ALL**) selects all the tracks, or the 16 pads of
+  the kit's bank; again, none. **B3** bypasses the effect.
+
+## Play a guitar through effects
+
+This works for any instrument or microphone on the inputs. The steps use a
+guitar on the rear inputs.
+
+### A chain on the input
+
+1. Press **SHIFT** + **SAMPLE** to open Record. Turn **K1** (**SOURCE**) to
+   the rear input the guitar is on.
+2. Press **B1** (**MONITOR**) until it is On.
+3. Press **B2** (**FX**) to open the input's effects. Push the encoder on the
+   **+** and choose an effect or a [plug-in](plug-ins.md#plug-in-effects). Add
+   up to six.
+4. To record the guitar with the effects, press **B3** (**REC WET**). Its light
+   is on while takes have the effects. With it off, you hear the effects but
+   takes do not have them.
+5. Press **B1** (**RECORD**) to go back and record.
+
+![The input's effects, opened from Record](../images/screens/fxinputrecord.png)
+
+On the input's effects, **B2** (**MONITOR**) steps Off, Auto and On, as on
+Record. With Auto you hear the input on Record and on this page.
+
+The same effects are on the mixer's Input channel: **B1** until **FX** shows.
+**REC WET** is **K3** (**RECORD**) on its **INPUT** page.
+
+A plug-in with latency delays the guitar you hear by that time, and a **WET**
+take is as late. The tracks are not delayed for it. With **WET** the effects
+run all the time; with **DRY**, only while you monitor.
+
+On an audio track, you can put the effects on the track instead. You hear them
+while you play, and its takes stay without them (see
+[Hear the track's effects](audio-tracks.md#hear-the-tracks-effects)).
+
+The chain does not run with **Resample** as the source, or on USB-C while
+**USB-C in** is **Direct**.
+
+### One effect: Knob FX
+
+On Record, press **SHIFT** + **B2** (**KNOB FX**). With **SHIFT** held, its light
+shows that Knob FX is heard on the input. If Knob FX is off, this turns it on with the effect it had last.
+**K1**–**K3** then change the effect, on Record too: press **KNOB FX** to get
+Record's knobs back, which also takes the effect off the input.
+
+Knob FX on the input is recorded with the take, with **DRY** too. It takes no
+plug-ins.
 
 ## Pad FX
 
 Press **PAD FX**. Hold pads to play effect punches: up to four at once. Pad
 pressure sets the depth. Over the pads, the screen draws the bar the
-pattern is in: a row for each punch, where it sounds.
+clip is in: a row for each punch, where it sounds.
 
 ![Pad FX](../images/screens/punch.png)
 
@@ -399,14 +463,14 @@ pattern is in: a row for each punch, where it sounds.
   depth, snap and tail.
 - **B1** (**LATCH**) keeps the last punch on.
 - **B2** switches between the master and the selected track.
-- **B3** (**KEEP**) records the punches of the last pass into the pattern.
-  They play back with it and end where the pattern ends. **ERASE** + pad
+- **B3** (**KEEP**) records the punches of the last pass into the clip.
+  They play back with it and end where the clip ends. **ERASE** + pad
   removes a pad's kept punches.
   **ERASE** + **B3** removes them all (one undo). Punches kept on a track
   go with it when you move the track (see
   [Select a track](tracks.md#select-a-track)).
 - **SHIFT** + **B3** (**QUANTIZE**) turns quantize on or off. On (the
-  default), a punch pressed while the sequence plays starts on the next
+  default), a punch pressed while the scene plays starts on the next
   line of the **SNAP** grid. Off, it starts at once, and the header shows
   a magnet with **OFF**. Punches always stop at once.
 
@@ -415,6 +479,11 @@ pattern is in: a row for each punch, where it sounds.
 **SHIFT** + **PAD FX** opens **Flex Beat**: pad 1 is Empty, pads
 2–16 are 15 time effects on the master. **K1** One Shot or Loop, **K3** mix,
 **B3** quantize.
+
+With **SEQ RECORD** on and the scene playing, the pads you press and the
+mix are recorded as Motion in the selected track's clip, on the lanes
+**FLEX BEAT** and **FLEX MIX**. One Shot, Loop and quantize are not recorded.
+See [Motion](sequencing.md).
 
 ![Flex Beat](../images/screens/flexbeat.png)
 

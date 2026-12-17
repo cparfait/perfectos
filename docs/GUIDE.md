@@ -6,7 +6,7 @@ New to the MPC? Start with the quickstart and the one-page
 [cheat sheet](cheat-sheet.md); this guide is the full reference.
 For the complete control reference, see [MELODEE.md](MELODEE.md).
 
-Perfect'OS is a fork of Melodee 0.14.2 by Kerem Kilic (Ellic Studio), under
+Perfect'OS is a fork of Melodee 0.18.1 by Kerem Kilic (Ellic Studio), under
 the AGPL-3.0. Everything Melodee does, Perfect'OS does too.
 
 ## What Perfect'OS adds
@@ -83,6 +83,7 @@ the overview.
    - [Plug-in effects](guide/plug-ins.md#plug-in-effects)
    - [The plug-ins Perfect'OS comes with](guide/plug-ins.md#the-plug-ins-perfectos-comes-with)
    - [HS Effects](guide/plug-ins.md#hs-effects)
+   - [MIDI FX plug-ins](guide/plug-ins.md#midi-fx-plug-ins)
    - [A plug-in's own screen](guide/plug-ins.md#a-plug-ins-own-screen)
    - [Neural Amp Modeler](guide/plug-ins.md#neural-amp-modeler)
    - [Plugin Data](guide/plug-ins.md#plugin-data)
@@ -99,20 +100,20 @@ the overview.
    - [Input](guide/audio-tracks.md#input)
    - [Record](guide/audio-tracks.md#record)
    - [Edit the take](guide/audio-tracks.md#edit-the-take)
-   - [Patterns and the Song](guide/audio-tracks.md#patterns-and-the-song)
+   - [Clips and the Song](guide/audio-tracks.md#clips-and-the-song)
    - [Warp](guide/audio-tracks.md#warp)
    - [Files](guide/audio-tracks.md#files)
 9. [Sequencing](guide/sequencing.md)
-   - [Sequences](guide/sequencing.md#sequences)
-   - [Patterns](guide/sequencing.md#patterns)
+   - [Scenes](guide/sequencing.md#scenes)
+   - [Clips](guide/sequencing.md#clips)
    - [Hold SEQ](guide/sequencing.md#hold-seq)
    - [Record](guide/sequencing.md#record)
-   - [The pattern editors](guide/sequencing.md#the-pattern-editors)
+   - [The clip editors](guide/sequencing.md#the-clip-editors)
    - [Lanes of their own length](guide/sequencing.md#lanes-of-their-own-length)
-   - [Patterns of odd lengths](guide/sequencing.md#patterns-of-odd-lengths)
+   - [Clips of odd lengths](guide/sequencing.md#clips-of-odd-lengths)
    - [Time Correct](guide/sequencing.md#time-correct)
    - [Half and double](guide/sequencing.md#half-and-double)
-   - [Sequences and follow actions](guide/sequencing.md#sequences-and-follow-actions)
+   - [Scenes and follow actions](guide/sequencing.md#scenes-and-follow-actions)
    - [Tempo](guide/sequencing.md#tempo)
 10. [Song](guide/song.md)
    - [Record into the song](guide/song.md#record-into-the-song)
@@ -130,6 +131,7 @@ the overview.
    - [Pad sends](guide/mixer-and-effects.md#pad-sends)
    - [Effect chains](guide/mixer-and-effects.md#effect-chains)
    - [Knob FX](guide/mixer-and-effects.md#knob-fx)
+   - [Play a guitar through effects](guide/mixer-and-effects.md#play-a-guitar-through-effects)
    - [Pad FX](guide/mixer-and-effects.md#pad-fx)
    - [Compressor](guide/mixer-and-effects.md#compressor)
    - [Fader](guide/mixer-and-effects.md#fader)

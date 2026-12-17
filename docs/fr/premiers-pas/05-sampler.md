@@ -86,9 +86,8 @@ inventer un rythme qui n'existait pas.
 8. **Tourne K1 jusqu'à Mic (ou Rear, si une source est branchée derrière).
    Règle le gain avec SHIFT + K3.**
    Tu dois voir : avant une prise, la page Record dessine les entrées comme
-   des prises jack ; celle que tu écoutes s'allume. **B2** (**INPUT FX**)
-   ferait passer l'entrée dans les effets de Knob FX : n'y touche pas pour
-   l'instant. **B1**
+   des prises jack ; celle que tu écoutes s'allume. **B2** (**FX**)
+   ouvre les effets de l'entrée : n'y touche pas pour l'instant. **B1**
    (**MONITOR**) règle l'écoute de l'entrée : Off, Auto ou On. Avec le
    micro, branche un casque : quand tu choisis Mic pendant que le
    haut-parleur joue, Monitor passe sur Off, et pendant l'écoute du micro le
@@ -141,17 +140,17 @@ inventer un rythme qui n'existait pas.
     à la fois ; **KIT** regroupe les sons qui se ressemblent sur un même pad.
     Pour choisir autre chose (ou une autre banque), maintiens **B3** sur la
     page Chop au lieu d'appuyer : la fenêtre **TO PADS** s'ouvre. Quand sa
-    carte **PATTERN** est allumée, TO PADS écrit aussi un pattern qui rejoue
+    carte **CLIP** est allumée, TO PADS écrit aussi un clip qui rejoue
     la boucle d'origine.
 
 17. **Frappe les pads de tes tranches.**
-    Tu dois entendre : chaque tranche sur son pad. Si **PATTERN** était
+    Tu dois entendre : chaque tranche sur son pad. Si **CLIP** était
     allumé, appuie sur **PLAY** : tu entends ta boucle, rejouée par les
     pads.
 
-18. **Lance un pattern vide : maintiens SEQ et appuie sur un pad de pattern
+18. **Lance un clip vide : maintiens SEQ et appuie sur un pad de clip
     éteint.**
-    Tu dois voir : ce pad vif, le pattern est lancé. Un pattern vide démarre
+    Tu dois voir : ce pad vif, le clip est lancé. Un clip vide démarre
     avec la longueur de celui qui jouait.
 
 19. **Appuie sur SEQ RECORD, puis sur PLAY, et joue les tranches dans un

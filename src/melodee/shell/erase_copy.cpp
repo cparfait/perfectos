@@ -76,7 +76,7 @@ bool erase_tap(Context& c) {
         erase_event(c);
         return true;
     case PageId::Patterns: {
-        if (ui.patterns_cards == 1) { // SEQUENCE: the sequence in hand (one undo)
+        if (ui.patterns_cards == 1) { // SCENE: the sequence in hand (one undo)
             c.clear_scene(c.project.scene % pattern_count);
             return true;
         }
@@ -87,7 +87,7 @@ bool erase_tap(Context& c) {
     }
     case PageId::Scenes: c.clear_scene(c.project.scene % pattern_count); return true; // the sequence in hand (one undo)
     case PageId::Mixer: return mixer_fx_lit(ui) && chain_erase(c); // its FX block: the lit effect out
-    case PageId::Stage: return fx_door_chain(c.project, ui) >= 0 && chain_erase(c); // its FX: the effect in hand out ((b) step 6)
+    case PageId::Stage: return fx_door_chain(c.project, ui) >= 0 ? chain_erase(c) : note_fx_erase(c); // its FX and its MIDI FX: the effect in hand out ((b) step 6)
     case PageId::Looper: {
         unsigned loop = ui.loop % loop_tracks;
         if (c.host.looper().view(loop).state == Looper::State::Empty) c.notice(ui::Icon::Ban, "L" + std::to_string(loop + 1) + " empty");
@@ -108,6 +108,11 @@ bool erase_tap(Context& c) {
     }
 }
 
+void copy_off_notice(Context& c) {
+    if (c.ui.moving) c.notice(ui::Icon::Swap, "Move off");
+    else c.notice(ui::Icon::Copy, "Copy off");
+}
+
 void copy_press(Context& c, bool kit_pads, bool key_pads) {
     auto& ui = c.ui;
     auto arm = [&](UiState::Copying kind) { ui.stop_copying(); ui.copying = kind; ui.copy_from = -1; };
@@ -125,9 +130,9 @@ void copy_press(Context& c, bool kit_pads, bool key_pads) {
     case CopyHere::Steps: arm(UiState::Copying::Steps); ui.sheet_open = false; return;
     case CopyHere::Scenes: arm(UiState::Copying::Scenes); return;
     case CopyHere::Clip: song_copy(c); return;
-    case CopyHere::Bars: if (song_copy_bars(c)) arm(UiState::Copying::Bars); return; // issue 60: Push pastes them
+    case CopyHere::Bars: song_copy_bars(c); return; // issue 60: in hand, Push places them
     case CopyHere::Project: if (!project_copy(c)) c.notice(ui::Icon::Ban, "Projects only"); return; // the cursor on a project
-    case CopyHere::Effect: chain_copy(c); return;
+    case CopyHere::Effect: if (!note_fx_copy(c)) chain_copy(c); return;
     case CopyHere::Slice: c.extract_slice(); return;
     case CopyHere::None: break;
     }
@@ -153,7 +158,7 @@ void key_copy_pad(Context& c, unsigned pad) {
         c.sync_pattern(ui.track, c.track().pattern);
     });
     if (all) c.notice(ui::Icon::Copy, what);
-    else c.notice(ui::Icon::Pattern, "Pattern full");
+    else c.notice(ui::Icon::Pattern, "Clip full");
     ui.stop_copying();
 }
 
@@ -179,7 +184,7 @@ void step_copy_pad(Context& c, unsigned pad) {
     });
     ui.step_cursor = int16_t(st);
     if (all) c.notice(ui::Icon::Copy, "To step " + std::to_string(st + 1)); // the step copied was picked first
-    else c.notice(ui::Icon::Pattern, "Pattern full");
+    else c.notice(ui::Icon::Pattern, "Clip full");
     ui.stop_copying();
 }
 
@@ -187,7 +192,7 @@ void scene_copy_pad(Context& c, unsigned pad) {
     auto& ui = c.ui;
     const unsigned n = ui.pad_pattern(pad); // in the bank in view: Pad Bank between the two takes it to another
     if (ui.copy_from < 0) { // first the sequence to copy
-        if (c.project.scenes[n].plain() && !scene_kept(c.project, n)) { c.notice(ui::Icon::Ban, "SEQ " + std::to_string(n + 1) + " empty"); return; }
+        if (c.project.scenes[n].plain() && !scene_kept(c.project, n)) { c.notice(ui::Icon::Ban, "Scene " + std::to_string(n + 1) + " empty"); return; }
         ui.copy_from = int16_t(n);
         return;
     }

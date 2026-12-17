@@ -52,7 +52,9 @@ Pour enregistrer une boucle :
    ou une entrée à elle (Rear, Rear L, Rear R, USB, USB L, USB R ou Mic). Des
    boucles sur des entrées différentes peuvent enregistrer en même temps. Mic
    et Rear partagent une même entrée : deux boucles ne peuvent pas en prendre
-   une chacune.
+   une chacune. Une boucle n'occupe son entrée que pendant qu'elle attend,
+   enregistre ou fait un overdub. Pendant une prise depuis Mic, une boucle sur
+   Rear ne démarre pas (**Mic in use**), et inversement.
 2. Appuie sur **PLAY**, puis pousse l'encodeur. La boucle commence à
    enregistrer à la mesure suivante, ou là où la plus longue boucle en cours
    de lecture recommence.
@@ -83,14 +85,14 @@ grille jusqu'à ce que tu relâches.
 
 **B3** (**MORE**) ouvre la feuille de la boucle. **B1** (**BACK**) la ferme.
 **B2** (**COMMIT**) place la boucle sur le prochain pad vide du kit
-sélectionné (**TO B01**). Sur une piste audio, il met la boucle dans le
-pattern en main, comme prise (**TO 13 · A1**) : le pattern prend la longueur
-de la boucle en mesures entières, et une annulation le remet comme avant. Le
-projet doit avoir été enregistré une fois (**SAVE FIRST**). **B3** lance ou arrête la boucle à la mesure ou au temps suivant,
-selon la quantification ; appuie de nouveau pour annuler. Avec **SHIFT**
-maintenu : **CLEAR** (vider), **+ NOTE** (kits seulement : fait le commit, ajoute une note à la
-mesure 1 aussi longue que la boucle, et arrête la boucle) et **STOP** /
-**PLAY** tout de suite.
+sélectionné (**TO B01**). Sur une piste audio, il met la boucle dans le clip
+en main, comme prise (**TO 13 · A1**) : le clip prend la longueur de la boucle
+en mesures entières, et une annulation le remet comme avant. Le projet doit
+avoir été enregistré une fois (**SAVE FIRST**). **B3** lance ou arrête la
+boucle à la mesure ou au temps suivant, selon la quantification ; appuie de
+nouveau pour annuler. Avec **SHIFT** maintenu : **CLEAR** (vider), **+ NOTE**
+(kits seulement : fait le commit, ajoute une note à la mesure 1 aussi longue
+que la boucle, et arrête la boucle) et **STOP** / **PLAY** tout de suite.
 
 ![La feuille de la boucle](../../images/screens/loopersheet.png)
 

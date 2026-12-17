@@ -60,9 +60,15 @@ Un pad de kit peut avoir sa propre chaîne de quatre effets avant la chaîne de
 la piste, et ses propres envois vers les quatre bus (voir
 [Envois de pad](#envois-de-pad)).
 
-L'entrée que tu écoutes (le monitoring) passe par sa propre strip et rejoint
-le mix avant la chaîne du master. Ses Rec Input FX s'entendent pendant que tu
-l'écoutes.
+L'entrée que tu écoutes (le monitoring) passe par Knob FX (quand **KNOB FX**
+est actif sur Record), par sa propre chaîne (six emplacements), puis par sa
+propre strip. L'entrée d'une piste audio joue ensuite à travers cette piste,
+comme ses prises : ses effets, sa strip, son niveau, son panoramique et ses
+envois (voir
+[Entendre les effets de la piste](audio-tracks.md#entendre-les-effets-de-la-piste)).
+Toute autre entrée rejoint le mix avant la chaîne du master. Voir
+[Jouer de la guitare à travers des
+effets](#jouer-de-la-guitare-à-travers-des-effets).
 
 ### Vumètres
 
@@ -97,6 +103,9 @@ chacun avec son numéro, un vumètre stéréo, son fader et **M** ou **S** quand
 mute ou solo est actif. La strip du canal sélectionné est allumée. Son nom
 s'affiche dans sa couleur à côté de **SELECT**.
 
+Les repères à gauche d'un vumètre sont espacés de 6 dB, de 0 dB en haut à
+−48 dB. Le repère à droite du fader d'une piste ou d'un submix est 0 dB.
+
 Maintiens **+** pour ouvrir la carte du canal sélectionné. Maintiens **−**
 pour revenir aux strips. Le mixer reste sur la vue que tu as quittée jusqu'au
 prochain redémarrage de Perfect'OS.
@@ -115,8 +124,8 @@ strips, **K1**–**K3** règlent toujours le bloc allumé.
 | **B2** | **EQ** : les neuf bandes sous forme de courbe. **B2** à nouveau : les trois bandes suivantes. | Les trois bandes en main. **SHIFT** : trim, largeur (width). |
 | **B3** | **COMP** : la courbe du compresseur et sa réduction de gain. | Quantité, ratio, vitesse. **SHIFT** : key, mix, gain. |
 
-Les points sous chaque touche montrent quelle page de son bloc est affichée.
-Le bloc que tu choisis reste quand tu choisis un autre canal.
+Les points sous une touche sont ses pages ; le point allongé est celle qui est
+affichée. Le bloc que tu choisis reste quand tu choisis un autre canal.
 
 ### Commandes
 
@@ -239,7 +248,7 @@ revoir les pistes.
 | --- | --- | --- | --- |
 | Submix | Son niveau | **SENDS**, à nouveau **FX** | **COMP** |
 | Bus | Son retour | **FX** | **COMP** |
-| Entrée | Le gain d'Input Config | **INPUT** | **COMP** |
+| Entrée | Le gain d'Input Config | **INPUT**, à nouveau **FX** | **COMP** |
 | Master | Son trim | **FX** | Le compresseur du master |
 
 Chaque canal a l'**EQ** sur **B2**. Les submixes ont leurs propres couleurs ;
@@ -250,9 +259,14 @@ les bus ont celles du Looper.
 Sur l'entrée, **INPUT** montre ce qu'elle joue après sa strip, avec la crête
 (peak) en dB. **K1** trim, **K2** monitor (écoute : **OFF**, **AUTO**, **ON**,
 comme sur Input Config), **K3** record (enregistrement) : **DRY** (les prises
-enregistrent l'entrée avant sa strip) ou **WET** (après).
+enregistrent l'entrée avant ses effets et sa strip) ou **WET** (après). Sur
+**FX**, l'en-tête affiche **REC DRY** ou **REC WET**. Voir
+[Jouer de la guitare à travers des
+effets](#jouer-de-la-guitare-à-travers-des-effets).
 
 ![L'entrée](../../images/screens/mixerinput.png)
+
+![La chaîne d'effets de l'entrée](../../images/screens/mixerinputfx.png)
 
 Sur le master, **B3** est le compresseur du master (**SHIFT** + **Pad 5**,
 voir [Compresseur](#compresseur)), avec les mêmes valeurs : **K1** attaque,
@@ -270,7 +284,7 @@ pistes qui y vont.
 Avec **SEQ RECORD** actif, le niveau, le panoramique, les envois et la strip
 (trim, largeur, les neuf bandes et les valeurs du compresseur) de la piste
 sélectionnée sont enregistrés comme lignes de Motion (automation) dans le
-pattern. Tu les modifies ou les effaces sur la page Motion. Les mouvements des
+clip. Tu les modifies ou les effaces sur la page Motion. Les mouvements des
 submixes, des bus, de l'entrée et du master ne sont pas enregistrés.
 
 ## Envois de pad
@@ -322,14 +336,14 @@ l'espace au son.
 ### Enregistrer les mouvements d'envoi
 
 Avec **SEQ RECORD** actif, tourner l'envoi d'un pad écrit une ligne de ce pad
-dans le pattern, comme le font son volume et son panoramique. Tu la modifies
+dans le clip, comme le font son volume et son panoramique. Tu la modifies
 ou l'effaces sur la page Motion.
 
 ### Freeze
 
 Un kit figé (frozen) garde ses envois de pad. Les rendus (prints) les
 contiennent, et le kit figé les joue vers les bus avec son niveau, son
-panoramique et son mute. Voir [Figer une piste](tracks.md).
+panoramique et son mute. Voir [Figer une piste](tracks.md#geler-une-piste).
 
 ### Programmes MPC
 
@@ -361,17 +375,21 @@ La page affiche le submix sous le nom du pad, dans la couleur du submix.
 
 ## Chaînes d'effets
 
-Chaque piste, submix et bus, ainsi que le master, a une chaîne d'effets. Dans
+Chaque piste, submix et bus, ainsi que l'entrée et le master, a une chaîne
+d'effets. Dans
 le mixer, appuie à nouveau sur **B1** pour voir la chaîne du canal sélectionné
 dans la carte (voir [FX](#fx)), ou sur **SHIFT** + **KNOB FX** pour sa page FX
 complète. **SHIFT** + **KNOB FX** ouvre la chaîne de la piste sélectionnée
-depuis n'importe quelle autre page.
+depuis n'importe quelle autre page. Pour la chaîne de l'entrée, appuie sur
+**B2** (**FX**) sur Record.
 
-Sur la page FX, **B1** (**MIXER**) revient au mixer sur ce canal. **B3**
+Sur la page FX, **B1** (**MIXER**) revient au mixer sur ce canal. La chaîne de
+l'entrée a ses propres touches (voir
+[Une chaîne sur l'entrée](#une-chaîne-sur-lentrée)). **B3**
 (**FX**) passe à la chaîne suivante : celle de la piste, celle d'un bus (le
 dernier affiché), celle du master et, sur un kit, la chaîne propre du dernier
-pad (quatre emplacements). L'en-tête nomme la chaîne affichée, et les points
-sous **FX** montrent où tu es. La chaîne d'un pad de kit est aussi sur le
+pad (quatre emplacements). L'en-tête nomme la chaîne affichée, et le point
+allongé sous **FX** la montre aussi. La chaîne d'un pad de kit est aussi sur le
 Stage du kit : appuie sur **SAMPLE**, puis sur **B3** jusqu'à **FX** (voir
 [Kits et sampling](kits-and-sampling.md)). Le **FX** du Stage d'une piste
 synthé ou keygroup montre la chaîne de la piste.
@@ -397,6 +415,8 @@ synthé ou keygroup montre la chaîne de la piste.
   **B1** la ferme. La fiche d'un effet plug-in a aussi **TRANSPORT** : le
   plug-in entend-il ou non **PLAY** et **STOP** (voir
   [Effets plug-in](plug-ins.md)).
+- **SHIFT** + **B3** (**OPTIONS**) ouvre aussi la fiche de l'effet
+  sélectionné. Pas sur la chaîne propre d'un pad : là, appuie sur l'encodeur.
 - Tape sur **MUTE** pour couper ou remettre l'effet sélectionné (maintenu,
   il coupe comme partout).
 - **ERASE** seul retire l'effet sélectionné. **SHIFT** + **ERASE** le copie,
@@ -459,7 +479,8 @@ Motion enregistrée pour les réglages intégrés au son est effacée.
 
 Appuie sur **KNOB FX** pour activer le mode Knob FX. **K1**–**K3** commandent
 un effet de performance (à jouer en direct) sur n'importe quelle page, jusqu'à
-ce que tu appuies à nouveau sur **KNOB FX**.
+ce que tu appuies à nouveau sur **KNOB FX**. Un cadre orange autour des cartes
+montre que les boutons sont ceux de l'effet.
 
 ![Knob FX](../../images/screens/knobfx.png)
 
@@ -471,15 +492,65 @@ ce que tu appuies à nouveau sur **KNOB FX**.
 - **B1** (**A**) et **B2** (**B**) gardent deux réglages des potentiomètres.
   Le fader fait passer l'effet de A à B.
 - Appuie sur des pads pour faire passer des pads de kit (sur un kit) ou des
-  pistes dans l'effet. **SHIFT** + **B2** sélectionne tout. **B3** contourne
-  (bypass) l'effet.
+  pistes dans l'effet. **SHIFT** + **B2** (**ALL**) sélectionne toutes les
+  pistes, ou les 16 pads de la banque du kit ; à nouveau, aucun. **B3**
+  contourne (bypass) l'effet.
+
+## Jouer de la guitare à travers des effets
+
+Cela marche pour n'importe quel instrument ou micro branché sur les entrées.
+Les étapes prennent l'exemple d'une guitare sur les entrées arrière.
+
+### Une chaîne sur l'entrée
+
+1. Appuie sur **SHIFT** + **SAMPLE** pour ouvrir Record. Tourne **K1**
+   (**SOURCE**) jusqu'à l'entrée arrière où est branchée la guitare.
+2. Appuie sur **B1** (**MONITOR**) jusqu'à On.
+3. Appuie sur **B2** (**FX**) pour ouvrir les effets de l'entrée. Appuie sur
+   l'encodeur sur le **+** et choisis un effet ou un
+   [plug-in](plug-ins.md#effets-plug-ins). Tu peux en mettre jusqu'à six.
+4. Pour enregistrer la guitare avec les effets, appuie sur **B3**
+   (**REC WET**). Sa lumière est allumée tant que les prises ont les effets.
+   Éteinte, tu entends les effets mais les prises ne les ont pas.
+5. Appuie sur **B1** (**RECORD**) pour revenir et enregistrer.
+
+![Les effets de l'entrée, ouverts depuis Record](../../images/screens/fxinputrecord.png)
+
+Sur les effets de l'entrée, **B2** (**MONITOR**) passe par Off, Auto et On,
+comme sur Record. En Auto, tu entends l'entrée sur Record et sur cette page.
+
+Les mêmes effets sont sur le canal Entrée du mixer : appuie sur **B1** jusqu'à
+**FX**. **REC WET** y est le **K3** (**RECORD**) de la page **INPUT**.
+
+Un plug-in qui a de la latence (un petit retard) retarde d'autant la guitare
+que tu entends, et une prise en **WET** est en retard d'autant. Les pistes ne
+sont pas retardées pour lui. En **WET**, les effets tournent tout le temps ; en
+**DRY**, seulement pendant que tu écoutes l'entrée.
+
+Sur une piste audio, tu peux mettre les effets sur la piste à la place. Tu les
+entends pendant que tu joues, et ses prises restent sans eux (voir
+[Entendre les effets de la piste](audio-tracks.md#entendre-les-effets-de-la-piste)).
+
+La chaîne ne tourne pas avec **Resample** comme source, ni sur l'USB-C tant que
+**USB-C in** est sur **Direct**.
+
+### Un seul effet : Knob FX
+
+Sur Record, appuie sur **SHIFT** + **B2** (**KNOB FX**). Avec **SHIFT**
+maintenu, sa lumière montre que Knob FX s'entend sur l'entrée. Si Knob FX est
+éteint, cela l'active avec le dernier effet qu'il avait. **K1**–**K3** règlent
+alors l'effet, sur Record aussi : appuie sur **KNOB FX** pour retrouver les
+boutons de Record, ce qui retire aussi l'effet de l'entrée.
+
+Knob FX sur l'entrée est enregistré avec la prise, en **DRY** aussi. Il
+n'accepte pas de plug-ins.
 
 ## Pad FX
 
 Appuie sur **PAD FX**. Maintiens des pads pour jouer des effets ponctuels
 (punches) : jusqu'à quatre à la fois. La pression sur le pad règle la
 profondeur. Au-dessus des pads, l'écran dessine la mesure où se trouve le
-pattern : une ligne par punch, là où il sonne.
+clip : une ligne par punch, là où il sonne.
 
 ![Pad FX](../../images/screens/punch.png)
 
@@ -491,13 +562,13 @@ pattern : une ligne par punch, là où il sonne.
   propres **K1**–**K3** ; avec **SHIFT**, profondeur, snap et queue.
 - **B1** (**LATCH**) garde le dernier punch actif.
 - **B2** bascule entre le master et la piste sélectionnée.
-- **B3** (**KEEP**) enregistre dans le pattern les punches du dernier passage.
-  Ils sont rejoués avec lui et s'arrêtent là où le pattern finit. **ERASE** +
+- **B3** (**KEEP**) enregistre dans le clip les punches du dernier passage.
+  Ils sont rejoués avec lui et s'arrêtent là où le clip finit. **ERASE** +
   pad retire les punches gardés d'un pad. **ERASE** + **B3** les retire tous
   (une annulation). Les punches gardés sur une piste la suivent quand tu
   déplaces la piste (voir [Sélectionner une piste](tracks.md)).
 - **SHIFT** + **B3** (**QUANTIZE**) active ou coupe la quantification. Activée
-  (par défaut), un punch pressé pendant que la séquence joue démarre sur la
+  (par défaut), un punch pressé pendant que la scène joue démarre sur la
   prochaine ligne de la grille **SNAP**. Coupée, il démarre tout de suite, et
   l'en-tête affiche un aimant avec **OFF**. Les punches s'arrêtent toujours
   tout de suite.
@@ -507,6 +578,11 @@ pattern : une ligne par punch, là où il sonne.
 **SHIFT** + **PAD FX** ouvre **Flex Beat** : le pad 1 est Empty (vide), les
 pads 2–16 sont 15 effets temporels sur le master. **K1** One Shot ou Loop,
 **K3** mix, **B3** quantification.
+
+Avec **SEQ RECORD** actif et la scène en lecture, les pads que tu presses et
+le mix sont enregistrés en Motion dans le clip de la piste sélectionnée, sur
+les lignes **FLEX BEAT** et **FLEX MIX**. One Shot, Loop et la quantification
+ne sont pas enregistrés. Voir [Motion](sequencing.md).
 
 ![Flex Beat](../../images/screens/flexbeat.png)
 

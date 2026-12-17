@@ -36,14 +36,14 @@ reste des lignes de ce côté.
 
 | Page | Réglages |
 | --- | --- |
-| **PADS** | Réponse des pads (soft, medium, hard, full level), pression des pads, Repeat velocity (Strike : chaque répétition aussi forte que la frappe du pad ; Pressure : aussi forte que la pression sur le pad tenu), lumière des pads (couleurs des pistes, blanc, éteint), **Pad fade** (vitesse à laquelle la lumière d'un pad s'éteint après la fin de son son : 60, 100, 150 ou 250 ms), **Slice fade** (durée du fondu d'entrée et de sortie là où une slice ou un sample coupé est coupé : 2 ms, comme avant, 5, 10 ou 20 ms ; allonge-la si les coupes claquent encore dans les basses ou le bruit ; voir [Chop](kits-and-sampling.md#chop)), **Tap Tempo light** (clignote sur le temps pendant la lecture, on ou off) |
-| **SEQ** | **Sequences** (**Off**, par défaut : patterns seulement, pas de page Sequences ; **On** : les séquences, voir [Séquençage](sequencing.md#séquences) ; une leçon le met sur **On** le temps de la leçon), **Rec quantize** (on ou off, comme **SHIFT** + **Pad 10** : les notes enregistrées se calent sur le **Q** du pattern), **Follow** (Step Edit et Roll pendant que le pattern joue : Off, Page ou Step ; voir [Séquençage](sequencing.md)), **Note preview** (on ou off : une note que tu écris ou déplaces sur Step Edit ou Roll sans la jouer est entendue une fois ; voir [Séquençage](sequencing.md)), **Mute** (**Audio** : une piste ou un pad coupé se tait tout de suite ; **Notes** : il ne joue plus de nouvelles notes et ce qu'il joue se termine naturellement ; voir [Les bases](basics.md)), **Mute quantize** (on ou off : pendant qu'un pattern joue, les mutes et les solos attendent le pas suivant de son **Q** ; voir [Les bases](basics.md)), **Launch** (**Pattern end**, par défaut : un pattern ou une séquence que tu lances pendant la lecture démarre quand celui qui joue se termine, comme sur l'app d'origine ; **Next bar** : à la mesure suivante ; une leçon le met sur **Next bar** le temps de la leçon ; voir [Séquençage](sequencing.md#quand-un-lancement-démarre)), **Seq + pad** (**Patterns** : **SEQ** + pad lance un pattern, **SEQ** + **SHIFT** + pad une séquence ; **Sequences** : l'inverse ; voir [Séquençage](sequencing.md)), ce que copie Double Seq, la longueur et la grille de Capture. **Autosave** est sur la page Project (**SHIFT** + **B2** ; voir [Projets et fichiers](projects-and-files.md#enregistrer)) |
+| **PADS** | Réponse des pads (soft, medium, hard, full level), pression des pads, Repeat velocity (Strike : chaque répétition aussi forte que la frappe du pad ; Pressure : aussi forte que la pression sur le pad tenu), lumière des pads (couleurs des pistes, blanc, éteint), **Pad colours** (Normal, ou Vivid : les mêmes seize couleurs sans leur part de blanc, plus faciles à distinguer), **Pad fade** (vitesse à laquelle la lumière d'un pad s'éteint après la fin de son son : 60, 100, 150 ou 250 ms), **Slice fade** (durée du fondu d'entrée et de sortie là où une slice ou un sample coupé est coupé : 2 ms, comme avant, 5, 10 ou 20 ms ; allonge-la si les coupes claquent encore dans les basses ou le bruit ; voir [Chop](kits-and-sampling.md#chop)), **Tap Tempo light** (clignote sur le temps pendant la lecture, on ou off) |
+| **SEQ** | **Metronome** (son bruit : Beep, Woodblock, Claves, Sticks, Side stick, Cowbell, Shaker ou Pendulum, un métronome mécanique avec une cloche sur la mesure ; chacun s'entend une fois quand tu le choisis), **Scenes** (**Off**, par défaut : clips seulement, pas de page Scenes ; **On** : les scènes, voir [Séquençage](sequencing.md#scènes) ; une leçon le met sur **On** le temps de la leçon), **Rec quantize** (on ou off, comme **SHIFT** + **Pad 10** : les notes enregistrées se calent sur le **Q** du clip), **Follow** (Step Edit et Roll pendant que le clip joue : Off, Page ou Step ; voir [Séquençage](sequencing.md)), **Note preview** (on ou off : une note que tu écris ou déplaces sur Step Edit ou Roll sans la jouer est entendue une fois ; voir [Séquençage](sequencing.md)), **Mute** (**Audio** : une piste ou un pad coupé se tait tout de suite ; **Notes** : il ne joue plus de nouvelles notes et ce qu'il joue se termine naturellement ; voir [Les bases](basics.md)), **Mute quantize** (on ou off : pendant qu'un clip joue, les mutes et les solos attendent le pas suivant de son **Q** ; voir [Les bases](basics.md)), **Launch** (**Clip end**, par défaut : un clip ou une scène que tu lances pendant la lecture démarre quand celui qui joue se termine, comme sur l'app d'origine ; **Next bar** : à la mesure suivante ; une leçon le met sur **Next bar** le temps de la leçon ; voir [Séquençage](sequencing.md#quand-un-lancement-démarre)), **Seq + pad** (**Clips** : **SEQ** + pad lance un clip, **SEQ** + **SHIFT** + pad une scène ; **Scenes** : l'inverse ; voir [Séquençage](sequencing.md)), ce que copie Double Seq, la longueur et la grille de Capture. **Autosave** est sur la page Project (**SHIFT** + **B2** ; voir [Projets et fichiers](projects-and-files.md#enregistrer)) |
 | **KNOBS** | Reprise (takeover) des boutons, des boutons Knob FX et du fader : Pickup, Scaled ou Instant. **Fader lock** (on ou off : le fader commande le niveau du dernier pad sur toutes les pages sauf le mixer ; voir [Mixer et effets](mixer-and-effects.md#fader)) |
 | **SCREEN** | **Language** (langue des leçons : English, Français, Deutsch, Italiano ou Español ; un appui sur l'encodeur passe à la suivante ; voir [La langue des leçons](#la-langue-des-leçons)), **Palette** et **Font** (voir plus bas), **Brightness** (20 à 100 %), **Screensaver** (Off, 1, 2, 5, 10 ou 30 min ; voir plus bas), **Screensaver art** (Logo ou Cover), **Expansions** (l'ordre des expansions dans le navigateur : Track type, Name ou Maker ; voir [Kits et sampling](kits-and-sampling.md#expansions-et-pochettes)), barre de position en haut ou en bas, **Plug-in screens** (l'écran propre d'un plug-in et les illustrations des fichiers de pages, on ou off), Screen mirror (on ou off), sa résolution et sa fréquence d'images : l'écran du MPC sur un ordinateur, comme caméra USB ou par le réseau (voir plus bas) |
 | **AUDIO** | Sample rate et audio buffer, **USB volume**, **USB out**, **USB-C in**, **Direct level**, et sous les lignes **DSP** et **PDC** : voir le détail juste après ce tableau |
 | **SAMPLING** | **Recall length** (25 s, 1, 2 ou 4 min : jusqu'où remonte Audio Recall ; voir [Kits et sampling](kits-and-sampling.md#audio-recall-et-resample)), les autres réglages d'Audio Recall, quand une prise Free s'arrête toute seule, et le niveau considéré comme du silence (**Silence below**) |
 | **MIDI** | MIDI Config (voir [MIDI et synchronisation](midi-and-sync.md)) |
-| **SYSTEM** | L'état du MPC : charge du processeur, décrochages audio, place sur la carte, charge des plug-ins. **USB HOST**, **DEVICES** et **USB DEVICE** : le port USB-C en hôte, pour un clavier MIDI ou un appareil audio USB (voir [USB host et appareils USB](#usb-host-et-appareils-usb)). **FILE SHARING** (partage de fichiers) : **−** / **+** activent ou coupent la carte SD vue comme un disque réseau par un ordinateur branché en USB-C (voir [Projets et fichiers](projects-and-files.md#partage-de-fichiers)). **RESET** : **Push**, puis **B3** remet tous les réglages d'usine, **B1** les garde. Les projets, tes sons étoilés et Basic ou Full sont gardés. **B3** affiche la version, le site de Perfect'OS (**WEB** : perfectos.cparfait.ovh), ce sur quoi Perfect'OS est construit et sa licence (AGPL-3.0). |
+| **SYSTEM** | L'état du MPC : charge du processeur, décrochages audio, place sur la carte, charge des plug-ins. **USB HOST**, **DEVICES** et **USB DEVICE** : le port USB-C en hôte, pour un clavier MIDI ou un appareil audio USB (voir [USB host et appareils USB](#usb-host-et-appareils-usb)). **FILE SHARING** (partage de fichiers) : **−** / **+** activent ou coupent la carte SD vue comme un disque réseau par un ordinateur branché en USB-C (voir [Projets et fichiers](projects-and-files.md#partage-de-fichiers)). **RESET** : **Push**, puis **B3** remet tous les réglages d'usine, **B1** les garde. Les projets, tes sons étoilés et Basic ou Full sont gardés. **B3** affiche la version, le site de Perfect'OS (**WEB** : perfectos.cparfait.ovh), ce sur quoi Perfect'OS est basé (Melodee, de Kerem Kilic, Ellic Studio) et construit, et sa licence (AGPL-3.0). |
 
 ![SLICE FADE sur PADS](../../images/screens/settingsslicefade.png)
 
@@ -71,7 +71,8 @@ reste des lignes de ce côté.
 - **USB-C in** : **Direct** (par défaut) envoie ce que l'ordinateur transmet
   directement aux prises jack, environ 3 ms après son arrivée, partout où
   Perfect'OS le jouerait (l'entrée **AUDIO** d'une piste MIDI sur USB avec
-  **MONITOR** activé, le monitoring d'Input Config, une boucle), au niveau et
+  **MONITOR** activé, le monitoring d'Input Config,
+  l'entrée d'une piste audio, une boucle), au niveau et
   au panoramique qu'il aurait là, mais sans les effets ; **Tracks** le fait
   passer par ces chemins, avec leurs effets, environ 8 ms plus tard.
 - **Direct level** : −24 à +6 dB en plus (0 dB : aussi fort qu'en
@@ -95,10 +96,11 @@ redémarre.
 
 **USB HOST** fait du port USB-C un hôte USB, pour un clavier MIDI, une
 surface de contrôle ou un appareil audio USB. **−** / **+** le mettent sur
-On ou Off ; il est **Off** à chaque démarrage. Le port ne fournit pas de
-courant : utilise un hub alimenté, ou un appareil qui a sa propre
-alimentation. Tant qu'il est **On**, l'audio USB, le MIDI USB et l'accès aux
-fichiers d'un ordinateur sont coupés.
+On ou Off ; il est **Off** à chaque démarrage. Le port bascule une seconde
+après ton dernier appui, et au moins deux secondes après la bascule d'avant.
+Le port ne fournit pas de courant : utilise un hub alimenté, ou un appareil
+qui a sa propre alimentation. Tant qu'il est **On**, l'audio USB, le MIDI USB
+et l'accès aux fichiers d'un ordinateur sont coupés.
 
 Un appareil qui fait audio et MIDI à la fois (une M-VAVE FM-1, par exemple)
 marche dans les deux sens : son MIDI est un port **USB** dans MIDI Config
@@ -123,7 +125,7 @@ Ces choix faits en dehors de Settings y sont gardés aussi :
 
 - **Full Level** (**SHIFT** + **Pad 1**), **Count-In** (**SHIFT** +
   **Pad 4**) et **Rec Quantize** (**SHIFT** + **Pad 10**)
-- Le métronome et son niveau
+- Le métronome, activé ou non, et son niveau
 - Input Config
 - Tes sons favoris (étoilés)
 - **PREVIEW** dans le navigateur de samples, on ou off, et son niveau (le
@@ -174,9 +176,9 @@ de jouer, et Full le montre à nouveau.
 | --- | --- |
 | **GO** dans le MENU | **MOTION** et **LOOPER**. Les autres destinations gardent leurs pads. |
 | **HERE** dans le MENU | **LOOPER**, **FREEZE** et **FOLLOW TO ALL** |
-| **SEQ** | **B3** (**MOTION**, **MOD**, **MACRO**), sauf si le pattern contient du Motion. Les Follow actions et **VARY**. |
+| **SEQ** | **B3** (**MOTION**, **MOD**, **MACRO**), sauf si le clip contient du Motion. Les Follow actions et **VARY**. |
 | Le mixer | **EQ**, **COMP**, **FX** et les sous-mix. **SENDS** garde l'envoi A, **SHIFT** + **K1** le panoramique, et le fader le niveau. |
-| Les pages **SAMPLE** d'un pad de kit | **LAYERS**, **COLOUR**, **FOLLOW**, **CLOUD**, **SENDS** et le filtre du kit (**SHIFT** sur **FILTER**). Les sept pages de l'appli d'origine restent : Trim, Tune, Amp Env, Play, Mix, Filter, Filt Env, et les effets du pad (**FX**). |
+| Les pages **SAMPLE** d'un pad de kit | **LAYERS**, **COLOUR**, **FOLLOW**, **CLOUD**, **SENDS** et le filtre du kit (**SHIFT** sur **FILTER**). Les sept pages de l'appli d'origine restent : Trim, Tune, Amp Env, Play, Mix, Filter, Filt Env, avec les effets du pad (**FX**) et les **MIDI FX** du kit. |
 | **LOOP** | Le Looper : **LOOP** tenu et **LOOP** + **16 LEVELS**. Un appui court sur **LOOP** met toujours le dernier pad en boucle. |
 
 En Basic, ces fonctions marchent toujours avec leurs propres touches : tous
