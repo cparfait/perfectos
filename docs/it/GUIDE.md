@@ -29,6 +29,8 @@ licenza AGPL-3.0. Tutto quello che fa Melodee, lo fa anche Perfect'OS.
   [La pagina web](guide/projects-and-files.md#la-pagina-web)
 - Beat-Train, un gioco di batteria sui pad, con un brano dimostrativo:
   [Beat-Train](guide/beat-train.md)
+- MPC Quest, otto giochi di allenamento sull'ultima scheda di **LEARN**:
+  [MPC Quest](guide/basics.md#mpc-quest)
 - Gli effetti di HenrySkillz D.S.B: [HS Effects](guide/plug-ins.md#hs-effects)
 - Aggiornamenti sotto un menu di avvio come SampleBoot:
   [Aggiornamenti e menu di avvio](guide/projects-and-files.md#aggiornamenti-e-menu-di-avvio)

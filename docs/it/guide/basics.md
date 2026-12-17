@@ -234,6 +234,38 @@ Per cambiarla più tardi:
 - Oppure apri Settings > **SCREEN** > **Language** (vedi
   [Lingua](settings.md#lingua)).
 
+## MPC Quest
+
+L'ultima scheda di **LEARN**, **MPC Quest**, apre otto giochi di allenamento
+di mattaereal: esercizi brevi con un punteggio, da fare tra due corsi. Il
+gioco è nella lingua delle lezioni. Non ha voce; i nomi dei giochi, dei tasti
+e degli effetti restano in inglese.
+
+![MPC Quest: i giochi](../../images/screens/quest-it.png)
+
+| Pad | Gioco | Che cosa allena |
+| --- | --- | --- |
+| 1 | Beat Highway | Colpisci a tempo le note che cadono. |
+| 2 | Ear Detective | Ascolta un beat e rifallo. |
+| 3 | Beat Builder | Costruisci un loop, uno strato alla volta. |
+| 4 | Posture Lab | Quale mano e quale dito va su ogni pad. |
+| 5 | Shortcut Dojo | Che cosa fanno i tasti e le scorciatoie dell'app MPC di Akai. |
+| 6 | Knob & FX Lab | Che cosa fanno a un suono filtri, panorama e gate. |
+| 7 | Chop Lab | Taglia un sample in fette pulite e suonale. |
+| 8 | 16-Levels Scale Lab | Suona un basso o una melodia in tonalità. |
+
+- **Inizio**: gira l'encoder su un gioco e premilo, o premi due volte il suo
+  pad. In basso c'è che cosa fanno **B1**, **B2** e **B3**.
+- **Pad**: cassa sul pad 1, rullante sul pad 2, charleston chiuso sul pad 3.
+  **PAD BANK** passa alla disposizione a specchio, per due mani.
+- **Uscire**: **SHIFT** + **STOP**, o **POWER**. In Shortcut Dojo premi prima
+  **B1**, o usa **POWER**.
+- **Il tuo progetto** si ferma, resta caricato e poi è come lo avevi lasciato.
+  Il gioco non si apre durante una registrazione.
+- **Pacchetti**: **B2** nella prima schermata cambia pacchetto; sono tre.
+- **File**: punteggi in `PerfectOS/Quest/progress.json`, esportazioni in
+  `PerfectOS/Samples/Quest`.
+
 ## Ripresa dei potenziometri
 
 **K1**–**K3** sono potenziometri assoluti. Quando un potenziometro non è sul valore

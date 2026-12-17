@@ -15,6 +15,8 @@ Perfect'OS 是 Kerem Kilic（Ellic Studio）的 Melodee 0.18.1 的分支，采�
 - 会自动结束的 SD 卡访问：[SD 卡访问](guide/projects-and-files.md#sd-card-access)
 - 九种语言的网页，带 MPC 的屏幕、鼓组文件夹、鼓组 zip 和扩展包：[网页](guide/projects-and-files.md#网页)
 - Beat-Train，打击垫上的鼓点游戏，带一首演示歌曲：[Beat-Train](guide/beat-train.md)
+- MPC Quest，**LEARN** 最后一张卡片上的八个练习游戏：
+  [MPC Quest](guide/basics.md#mpc-quest)
 - HenrySkillz D.S.B 的效果：[HS Effects](guide/plug-ins.md#hs-effects)
 - 在 SampleBoot 这类启动菜单下更新：[更新和启动菜单](guide/projects-and-files.md#更新和启动菜单)
 

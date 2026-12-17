@@ -721,10 +721,9 @@ MelodeeApp::Shows MelodeeApp::prepare_screen(uint32_t now) {
     shell.set_screen_lead(session().screen.draw_us.load(std::memory_order_relaxed) +
                           session().screen.last_push_us.load(std::memory_order_relaxed)); // issue 128
     shell.snapshot(*frame, now);
-    if (quest.draw(g)) { // MPC Quest, over everything
+    if (quest.open()) { // MPC Quest, over everything
         saver_shows.store(false, std::memory_order_relaxed);
-        web_picture([&](juce::Graphics& shot) { quest.draw(shot); });
-        return;
+        return Shows::Quest;
     }
     speak(now); // a device's screen reader (shell/voice.h): what this frame shows
     { // Settings' Screensaver (shell/screensaver.h): not while the sequencer plays, a take waits or records, or a render runs
@@ -791,6 +790,11 @@ void MelodeeApp::paint_screen(juce::Graphics& g, Shows shows, uint32_t now) {
     using namespace melodee;
     if (shows == Shows::Boot) { boot.draw(g, now); return; }
     if (shows == Shows::Saver) { saver.draw(g, now, saver_cover); return; }
+    if (shows == Shows::Quest) {
+        if (!quest.draw(g)) g.fillAll(juce::Colours::black); // left since prepare_screen()
+        web_picture([&](juce::Graphics& shot) { quest.draw(shot); });
+        return;
+    }
     const bool booting = app_profile().boot_animation;
     ui::Paint p(g);
     g.fillAll(ui::colour::bg);

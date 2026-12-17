@@ -28,6 +28,8 @@ der AGPL-3.0. Alles, was Melodee kann, kann Perfect'OS auch.
   und Expansions: [Die Webseite](guide/projects-and-files.md#die-webseite)
 - Beat-Train, ein Schlagzeugspiel auf den Pads, mit einem Demo-Song:
   [Beat-Train](guide/beat-train.md)
+- MPC Quest, acht Übungsspiele auf der letzten Karte von **LEARN**:
+  [MPC Quest](guide/basics.md#mpc-quest)
 - Die Effekte von HenrySkillz D.S.B: [HS Effects](guide/plug-ins.md#hs-effects)
 - Updates unter einem Boot-Menü wie SampleBoot:
   [Updates und Boot-Menüs](guide/projects-and-files.md#updates-und-boot-menüs)

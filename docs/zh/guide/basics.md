@@ -148,6 +148,30 @@ Sample 和 Stems 两门课用了两段免版税的循环，**Lesson Drum Loop** 
 - 在 LEARN 上，按 **B2**。它显示正在使用的语言；每按一次，换到下一种。
 - 或者打开 Settings > **SCREEN** > **Language**（见[语言](settings.md#语言)）。
 
+## MPC Quest
+
+**LEARN** 的最后一张卡片 **MPC Quest** 会打开 mattaereal 制作的八个练习游戏：带得分的短练习，适合在两门课程之间玩。游戏使用课程的语言，没有语音；游戏、按键和效果的名称保留英文。
+
+![MPC Quest：游戏列表](../../images/screens/quest-zh.png)
+
+| 打击垫 | 游戏 | 练什么 |
+| --- | --- | --- |
+| 1 | Beat Highway | 跟着节拍敲落下的音符。 |
+| 2 | Ear Detective | 听一段节奏，再敲出来。 |
+| 3 | Beat Builder | 一层一层搭出循环。 |
+| 4 | Posture Lab | 哪只手、哪根手指敲哪个打击垫。 |
+| 5 | Shortcut Dojo | Akai 原厂 MPC 应用的按键和快捷键有什么用。 |
+| 6 | Knob & FX Lab | 滤波、声像和 Gate 对声音做了什么。 |
+| 7 | Chop Lab | 把采样切成干净的切片，再演奏它们。 |
+| 8 | 16-Levels Scale Lab | 在调内弹贝斯或旋律。 |
+
+- **开始**：转动转轮选择游戏再按下，或按两次它的打击垫。屏幕底部写着 **B1**、**B2** 和 **B3** 的作用。
+- **打击垫**：底鼓在 1 号，军鼓在 2 号，闭合踩镲在 3 号。**PAD BANK** 切换到适合双手的镜像布局。
+- **离开**：**SHIFT** + **STOP**，或 **POWER**。在 Shortcut Dojo 里先按 **B1**，或用 **POWER**。
+- **你的工程**会停止播放，但一直保持加载，回来时和离开时一样。录音时不能打开游戏。
+- **卡带**：在第一个画面按 **B2** 换卡带，一共三个。
+- **文件**：得分在 `PerfectOS/Quest/progress.json`，导出的内容在 `PerfectOS/Samples/Quest`。
+
 ## 旋钮接管
 
 **K1**–**K3** 是绝对值旋钮。当旋钮不在卡片上的值的位置时，卡片会把这个值显示得暗一些，并在旋钮所在的位置画一个刻度。默认情况下，旋钮使用 **Scaled** 接管：值会朝旋钮的位置移动，直到两者相遇。可以在[设置](settings.md)（**KNOBS**）里改。

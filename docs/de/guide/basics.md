@@ -237,6 +237,38 @@ So änderst du sie später:
 - Oder öffne Settings > **SCREEN** > **Language** (siehe
   [Sprache](settings.md#sprache)).
 
+## MPC Quest
+
+Die letzte Karte auf **LEARN**, **MPC Quest**, öffnet acht Übungsspiele von
+mattaereal: kurze Übungen mit Punkten, für zwischendurch. Das Spiel ist in der
+Sprache der Lektionen. Es hat keine Stimme; die Namen der Spiele, Tasten und
+Effekte bleiben englisch.
+
+![MPC Quest: die Spiele](../../images/screens/quest-de.png)
+
+| Pad | Spiel | Was es übt |
+| --- | --- | --- |
+| 1 | Beat Highway | Triff die fallenden Noten im Takt. |
+| 2 | Ear Detective | Hör einen Beat und spiel ihn nach. |
+| 3 | Beat Builder | Bau einen Loop, Ebene für Ebene. |
+| 4 | Posture Lab | Welche Hand und welcher Finger auf welches Pad gehört. |
+| 5 | Shortcut Dojo | Was die Tasten und Kürzel in der MPC-App von Akai machen. |
+| 6 | Knob & FX Lab | Was Filter, Panorama und Gate mit einem Klang machen. |
+| 7 | Chop Lab | Schneide ein Sample sauber in Slices und spiel sie. |
+| 8 | 16-Levels Scale Lab | Spiel eine Basslinie oder Melodie in der Tonart. |
+
+- **Start**: Dreh den Encoder zu einem Spiel und drück ihn, oder drück zweimal
+  sein Pad. Unten steht, was **B1**, **B2** und **B3** tun.
+- **Pads**: Kick auf Pad 1, Snare auf Pad 2, geschlossene Hi-Hat auf Pad 3.
+  **PAD BANK** spiegelt die Belegung für zwei Hände.
+- **Verlassen**: **SHIFT** + **STOP** oder **POWER**. Im Shortcut Dojo drück
+  zuerst **B1**, oder nimm **POWER**.
+- **Dein Projekt** hält an, bleibt geladen und ist danach genau wie vorher.
+  Während einer Aufnahme öffnet sich das Spiel nicht.
+- **Pakete**: **B2** auf dem ersten Bild wechselt zwischen drei Paketen.
+- **Dateien**: Punkte in `PerfectOS/Quest/progress.json`, Exporte in
+  `PerfectOS/Samples/Quest`.
+
 ## Regler-Übernahme
 
 **K1**–**K3** sind absolute Regler. Steht ein Regler nicht auf dem Wert seiner

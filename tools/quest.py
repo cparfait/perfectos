@@ -116,6 +116,9 @@ WRAP = ("""                size_t sp = end;
                     end -= end > pos + 1 && is_lead(s[end - 1]);
 """)
 
+# Their lines stand further apart: the letters are ten pixels high, not seven.
+PITCH = ("draw_text(x, y + line * 10, buf, col, 1);", "draw_text(x, y + line * (tall ? 12 : 10) - (tall && max_lines == 2), buf, col, 1);")
+
 # The lessons' languages after English, in Settings::language_codes' order.
 LANGUAGES = ("fr", "de", "it", "es", "pl", "zh", "ja", "ko")
 TEXTS = ("title", "subtitle", "tip", "scenario", "what", "when", "label", "cue") # a cartridge's, the exercises'
@@ -323,10 +326,12 @@ const char* tr(const char* text) {{
             text = replaced(text, "    void draw_char(int x, int y, char c, uint32_t col, int scale = 1) {\n",
                             EASTERN + ACCENTS + "    void draw_char(int x, int y, char c, uint32_t col, int scale = 1) {\n"
                             "        if (uint8_t(c) > 0xA0) { draw_accented(x, y, uint8_t(c), col, scale); return; }\n", name)
+            text = replaced(text, "        int line = 0;\n        size_t pos = 0;\n", "        int line = 0;\n        size_t pos = 0;\n"
+                            "        bool tall = false;\n        for (const char* c = s; *c; ++c) tall |= is_lead(*c);\n", name)
             for line in ("        if (!s || !*s) return 0;\n", "        if (!s) return;\n        int cx = x;\n",
                          "        if (!s || max_cols <= 0) return;\n"):
                 text = replaced(text, line, "        s = tr(s);\n" + line, name)
-            for old, new in (DRAW, WRAP):
+            for old, new in (DRAW, WRAP, PITCH):
                 text = replaced(text, old, new, name)
         path.write_text(text, encoding="utf-8", newline="\n")
 

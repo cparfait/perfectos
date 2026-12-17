@@ -15,6 +15,8 @@ Perfect'OSは、Kerem Kilic（Ellic Studio）さんによるMelodee 0.18.1のフ
 - 自動で終わるSDカードアクセス：[SDカードアクセス](guide/projects-and-files.md#sd-card-access)
 - 9か国語に対応したウェブページ。MPCの画面、キットフォルダ、キットのzip、エクスパンションにも対応しています：[ウェブページ](guide/projects-and-files.md#webページ)
 - パッドで遊ぶドラムゲームBeat-Train、デモソングつき：[Beat-Train](guide/beat-train.md)
+- MPC Quest、**LEARN** の最後のカードにある 8 つの練習ゲーム：
+  [MPC Quest](guide/basics.md#mpc-quest)
 - HenrySkillz D.S.Bさんのエフェクト：[HS Effects](guide/plug-ins.md#hs-effects)
 - SampleBootのようなブートメニューでのアップデート：[アップデートとブートメニュー](guide/projects-and-files.md#アップデートとブートメニュー)
 

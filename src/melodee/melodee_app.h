@@ -127,7 +127,7 @@ private:
     std::atomic<unsigned> dropout_track {0}, dropout_load {0}; // tenths of a percent
     void note_dropout();     // service thread
     // Screen thread: the 320 x 240 screen, as the MPC shows it: what it shows (its snapshot taken), then painted.
-    enum class Shows : uint8_t { Boot, Saver, Page };
+    enum class Shows : uint8_t { Boot, Saver, Page, Quest };
     void draw_screen(juce::Graphics& g);
     Shows prepare_screen(uint32_t now);
     void speak(uint32_t now); // screen thread: a device's screen reader (shell/voice.h)

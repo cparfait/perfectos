@@ -15,6 +15,8 @@ Perfect'OS는 Kerem Kilic(Ellic Studio)의 Melodee 0.18.1을 포크한 프로그
 - 저절로 끝나는 SD 카드 접근: [SD 카드 접근](guide/projects-and-files.md#sd-card-access)
 - 아홉 가지 언어의 웹 페이지, MPC 화면, 킷 폴더, 킷 zip, 익스팬션 지원: [웹 페이지](guide/projects-and-files.md#웹-페이지)
 - 패드로 하는 드럼 게임 Beat-Train과 데모 곡: [Beat-Train](guide/beat-train.md)
+- MPC Quest, **LEARN** 마지막 카드의 연습 게임 여덟 개:
+  [MPC Quest](guide/basics.md#mpc-quest)
 - HenrySkillz D.S.B의 이펙트: [HS Effects](guide/plug-ins.md#hs-effects)
 - SampleBoot 같은 부트 메뉴 아래에서 업데이트: [업데이트와 부트 메뉴](guide/projects-and-files.md#업데이트와-부트-메뉴)
 

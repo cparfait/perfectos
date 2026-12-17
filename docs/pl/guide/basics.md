@@ -229,6 +229,38 @@ na **Basic** (zobacz [Basic i Full](settings.md#basic-i-full)).
 - Albo otwórz Settings > **SCREEN** > **Language** (zobacz
   [Język](settings.md#język)).
 
+## MPC Quest
+
+Ostatnia karta w **LEARN**, **MPC Quest**, otwiera osiem gier do ćwiczeń
+autorstwa mattaereal: krótkie ćwiczenia z punktami, dobre między kursami. Gra
+jest w języku lekcji. Nie ma głosu, a nazwy gier, przycisków i efektów zostają
+po angielsku.
+
+![MPC Quest: gry](../../images/screens/quest-pl.png)
+
+| Pad | Gra | Co ćwiczy |
+| --- | --- | --- |
+| 1 | Beat Highway | Uderzaj w rytmie w spadające nuty. |
+| 2 | Ear Detective | Posłuchaj beatu i odtwórz go. |
+| 3 | Beat Builder | Zbuduj pętlę, warstwa po warstwie. |
+| 4 | Posture Lab | Która ręka i który palec na który pad. |
+| 5 | Shortcut Dojo | Co robią przyciski i skróty w aplikacji MPC firmy Akai. |
+| 6 | Knob & FX Lab | Co robią z dźwiękiem filtry, panorama i Gate. |
+| 7 | Chop Lab | Potnij sampel na czyste kawałki i zagraj je. |
+| 8 | 16-Levels Scale Lab | Zagraj bas lub melodię w tonacji. |
+
+- **Start**: obróć enkoder na grę i wciśnij go albo uderz dwa razy w jej pad.
+  Na dole widać, co robią **B1**, **B2** i **B3**.
+- **Pady**: stopa na padzie 1, werbel na padzie 2, zamknięty hi-hat na padzie
+  3. **PAD BANK** włącza układ lustrzany, na dwie ręce.
+- **Wyjście**: **SHIFT** + **STOP** albo **POWER**. W Shortcut Dojo najpierw
+  naciśnij **B1** albo użyj **POWER**.
+- **Twój projekt** zatrzymuje się, zostaje wczytany i po powrocie jest taki
+  sam. Gra nie otworzy się podczas nagrywania.
+- **Pakiety**: **B2** na pierwszym ekranie zmienia pakiet; są trzy.
+- **Pliki**: wyniki w `PerfectOS/Quest/progress.json`, eksport w
+  `PerfectOS/Samples/Quest`.
+
 ## Przejęcie gałek
 
 **K1**–**K3** to gałki absolutne. Gdy gałka nie stoi na wartości z kafelka,
