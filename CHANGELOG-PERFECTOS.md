@@ -31,6 +31,8 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
   with a woman's voice, and the first start, the course titles, the pages'
   help (**HELP**) and the web page are written in them. The MPC's own pages
   stay in English.
+- **The French and English lessons have a new voice, Nina**, and say clip and
+  scene like the screen.
 - **Everything translated that was not**: **HELP** was in English and French
   only, and so were the manual, the quickstart and the cheat sheet of the web
   page. All nine languages have them now.

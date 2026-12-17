@@ -4,11 +4,13 @@ The voice of Perfect'OS's lessons
 The spoken steps in autorun/perfectos/lessons/ were made with the programs and voices
 below. They only made the files: none of their code or models is in Perfect'OS.
 
-French (fr_FR): a synthetic voice, made with a text-to-speech service under the
-Perfect'OS author's subscription and its terms. Before: the Piper "tom" voice (AGPL-3.0, by Tjiho).
-
-English: a synthetic voice, made with a text-to-speech service under the
-Perfect'OS author's subscription and its terms.
+French and English: made with Piper and "Nina", a woman's voice trained by the Perfect'OS author
+on synthetic speech.
+French (fr_FR-nina) was trained from Piper's "siwis" voice, dataset CC BY 4.0: the SIWIS
+French Speech Synthesis Database, Yamagishi, Honnet, Garner and Lazaridis.
+English (en_US-nina) was trained from Piper's "hfc_female" voice, dataset
+Hi-Fi-CAPTAIN by NICT (https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/), CC BY-NC-SA 4.0:
+the English lesson files are under the same licence, for non-commercial use only.
 
 Piper (https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later), with voices from
 https://huggingface.co/rhasspy/piper-voices, made German, Italian, Spanish and Polish:
