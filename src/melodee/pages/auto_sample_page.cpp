@@ -65,12 +65,15 @@ void draw(Paint& p, const Snapshot& s) {
     else if (sheet.error[0]) h.left.push_back(chip(Icon::Warn, juce::String::fromUTF8(sheet.error).toUpperCase(), colour::amber)); // why the last run failed
     else h.left.push_back(chip(kind_icon, !a.found.heard ? "AUTO SAMPLE" : a.found.split ? "SPLIT" : a.found.kind == AutoKind::Mono ? "MONO" : drums ? "DRUMS" : "KEYS", c));
     h.right.push_back(tag_of(s, t));
-    SoftKeys keys {{busy ? "CANCEL" : "BACK", busy ? "" : rows[sheet.row % 3], busy ? "" : s.ui.shift ? "TO PADS" : "SAMPLE"}, -1, c, // Shift: onto pads
+    SoftKeys keys {{busy ? "CANCEL" : "BACK", busy ? "" : rows[sheet.row % 3], busy ? "" : "SAMPLE"}, -1, c,
                    {KeyIcon::Back, KeyIcon::None, KeyIcon::None}};
     if (!busy) {
         keys.dots[1] = 3; keys.dot_at[1] = uint8_t(sheet.row % 3);
         keys.glyphs[2] = Icon::Rec;
         keys.tints[2] = a.low <= a.high ? colour::rec : colour::dim;
+        SoftKeys shift = keys; // Shift: onto pads (Perfect'OS), the arrow on B3 says so
+        shift.labels[2] = "TO PADS";
+        keys = key_rows(s, std::move(keys), std::move(shift));
     }
     frame(p, s, keys, h);
 
