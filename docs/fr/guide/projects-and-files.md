@@ -446,10 +446,10 @@ la carte. Avant de quitter un projet qui a des changements, la page demande :
 **Enregistrer d'abord**, **Continuer sans enregistrer** ou **Annuler**. Le
 lien **Fiche d'une page** ouvre le mémo à imprimer.
 
-La page parle cinq langues : **FR**, **EN**, **DE**, **IT** et **ES**, en
-haut à droite. Clique sur une langue pour changer : le navigateur s'en
-souvient pour la prochaine fois. Le manuel n'existe qu'en français et en
-anglais. Ce guide donne les noms de la page en français, avec les noms
+La page parle neuf langues : **FR**, **EN**, **DE**, **IT**, **ES**, **PL**,
+**中文**, **日本語** et **한국어**, en haut à droite. Clique sur une langue pour changer : le navigateur s'en
+souvient pour la prochaine fois. Le manuel suit la langue choisie ;
+les Premiers pas n'existent qu'en français. Ce guide donne les noms de la page en français, avec les noms
 anglais entre parenthèses.
 
 La page a cinq onglets :

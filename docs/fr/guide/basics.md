@@ -179,7 +179,8 @@ droits dans `PerfectOS/Samples` : **Lesson Drum Loop** et **Lesson Stems
 Loop**. Tu peux les garder pour t'entraîner.
 
 Au premier démarrage, Perfect'OS demande la langue des cours : **English**
-(par défaut), **Français**, **Deutsch**, **Italiano** ou **Español**. Pour la changer ensuite : **B2** dans la liste
+(par défaut), **Français**, **Deutsch**, **Italiano**, **Español**, **Polski**,
+**简体中文** (chinois), **日本語** (japonais) ou **한국어** (coréen). Pour la changer ensuite : **B2** dans la liste
 LEARN (il affiche la langue en cours), ou Settings, **SCREEN**, **Language**
 (voir [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du
 MPC restent en anglais.

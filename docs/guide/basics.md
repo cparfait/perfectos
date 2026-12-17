@@ -124,7 +124,7 @@ empty.
 **The page's help.** In the Menu, press **B2** until **HELP**: four cards
 give the essentials of the open page (what it is for, the basic gestures).
 **B2** goes from **HERE** to **HELP** and back; push the encoder to go back
-to the page. The help is in French when the lessons are, English otherwise.
+to the page. The help is in the lessons' language.
 
 The Menu's header shows how much of the processor the tracks use (**CPU**),
 and the selected track's share (snowflake: frozen).
@@ -207,8 +207,9 @@ be saved first (Project, **B1**).
 
 ### Lesson language
 
-The lessons speak English, Français, Deutsch, Italiano or Español. English
-is the default. The voice and the course titles follow it; the rest of the
+The lessons speak English, Français, Deutsch, Italiano, Español, Polski, 简体中文 (Chinese),
+日本語 (Japanese) or 한국어 (Korean). English is the default.
+The voice, the course titles and the pages' help follow it; the rest of the
 screen stays in English.
 
 At first start, Perfect'OS asks for the language: the **LANGUAGE** cards

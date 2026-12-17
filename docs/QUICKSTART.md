@@ -51,7 +51,8 @@ To install Perfect'OS:
    Yes. A few seconds later Perfect'OS starts, with a new project open on
    track 1.
 5. The first time, Perfect'OS asks for the lessons' language: **English**
-   (the default), **Français**, **Deutsch**, **Italiano** or **Español**.
+   (the default), **Français**, **Deutsch**, **Italiano**, **Español**,
+   **Polski**, **简体中文** (Chinese), **日本語** (Japanese) or **한국어** (Korean).
    Turn the encoder to one and push it (**B1** keeps English). **LEARN**,
    the list of lessons, opens next: push to start the first one, or press
    **B1** twice to go to your project. You can change the language later

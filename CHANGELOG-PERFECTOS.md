@@ -12,6 +12,14 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
 
 ## 0.4.6 (2026-12-17)
 
+- **Four more languages: Polish, Chinese, Japanese and Korean**, nine in all
+  with English, French, German, Italian and Spanish. The lessons speak them
+  with a woman's voice, and the first start, the course titles, the pages'
+  help (**HELP**) and the web page are written in them. The MPC's own pages
+  stay in English.
+- **Everything translated that was not**: **HELP** was in English and French
+  only, and so were the manual, the quickstart and the cheat sheet of the web
+  page. All nine languages have them now.
 - **Melodee 0.18.1**: Melodee's lines 0.15 to 0.18, merged. In use, the
   changes you will notice are:
   - **Patterns are now clips, and sequences are now scenes**, on every page,
@@ -46,7 +54,7 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
   Motion, and saving it there removes them.
 - **A plug-in zip can hold `PerfectOS/Plugins` or `Melodee/Plugins`**: both
   install in the right place, a companion screen with them.
-- **The courses say clip and scene**, in the five languages, and follow
+- **The courses say clip and scene**, in every language, and follow
   Record's new key and the new way to type a name.
 - **Both guides up to date**: the English guide is Melodee's 0.18.1 one with
   Perfect'OS's names, and the French guide, its quick start, its cheat sheet

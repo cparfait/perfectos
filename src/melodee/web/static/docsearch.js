@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Perfect'OS: search in the docs (/docs/search, /en/docs/search). The index, /docs/search.json (tools/web_bundle.py),
+// Perfect'OS: search in the docs (/docs/search, /<language>/docs/search). The index, /docs/search.json (tools/web_bundle.py),
 // is a line per section of every doc page: [address, page, heading, text]. Every word typed must be in the section;
 // accents and case do not count. The results follow the typing, best first, the words lit in a bit of the text.
 (() => {
@@ -8,8 +8,17 @@
   const count = document.getElementById("ds-count");
   if (!input || !list) return;
   const french = document.documentElement.lang === "fr";
-  const index = (location.pathname.startsWith("/en/") ? "/en" : "") + "/docs/search.json";
-  const WORDS = french
+  const index = (/^\/[a-z]{2}(?=\/docs\/)/.exec(location.pathname) || [""])[0] + "/docs/search.json";
+  const OWN = {
+    de: ["Nichts gefunden. Versuch ein anderes Wort (zum Beispiel: Tempo, MIDI).", "1 Treffer", n => n + " Treffer", "Wird geladen…"],
+    it: ["Nessun risultato. Prova un'altra parola (per esempio: tempo, MIDI).", "1 risultato", n => n + " risultati", "Caricamento…"],
+    es: ["No se encontró nada. Prueba otra palabra (por ejemplo: tempo, MIDI).", "1 resultado", n => n + " resultados", "Cargando…"],
+    pl: ["Nic nie znaleziono. Spróbuj innego słowa (na przykład: tempo, MIDI).", "1 wynik", n => "Wyniki: " + n, "Wczytywanie…"],
+    zh: ["没有找到。换一个词试试（例如：速度、MIDI）。", "1 个结果", n => n + " 个结果", "加载中…"],
+    ja: ["見つかりません。別の言葉で試してください（例：テンポ、MIDI）。", "1 件", n => n + " 件", "読み込み中…"],
+    ko: ["결과가 없어요. 다른 단어로 찾아보세요(예: 템포, MIDI).", "결과 1개", n => "결과 " + n + "개", "불러오는 중…"],
+  }[document.documentElement.lang];
+  const WORDS = OWN ? { none: OWN[0], one: OWN[1], many: OWN[2], wait: OWN[3] } : french
     ? { none: "Rien trouvé. Essaie un autre mot (par exemple : effacer, enregistrer, tempo).", one: "1 résultat", many: n => n + " résultats", wait: "Chargement…" }
     : { none: "Nothing found. Try another word (for example: erase, save, tempo).", one: "1 result", many: n => n + " results", wait: "Loading…" };
   // Synonyms a beginner might type: each word also finds the others.
@@ -58,7 +67,7 @@
     list.textContent = "";
     if (!query) { count.textContent = ""; return; }
     if (!entries) { count.textContent = WORDS.wait; return; }
-    const words = fold(query).out.split(/[^\p{L}\p{N}]+/u).filter(w => (w.length > 1 || /\d/.test(w)) && !SMALL.has(w));
+    const words = fold(query).out.split(/[^\p{L}\p{N}]+/u).filter(w => (w.length > 1 || /[\d\u3040-\u9fff\uac00-\ud7a3]/.test(w)) && !SMALL.has(w));
     if (!words.length) { count.textContent = ""; return; }
     const found = [];
     for (const e of entries) {

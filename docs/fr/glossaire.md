@@ -224,4 +224,4 @@ s'affiche à l'allumage et te laisse choisir quel système lancer depuis la cart
 [Passer à un autre système](guide/exit-and-troubleshooting.md#passer-à-un-autre-système-other-os)).
 
 **LEARN** (leçons) : les cours guidés à voix haute de Perfect'OS, sur le MPC, en
-cinq langues. Tu les ouvres depuis le Menu, page **GO**, pad 16.
+neuf langues. Tu les ouvres depuis le Menu, page **GO**, pad 16.

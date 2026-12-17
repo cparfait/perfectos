@@ -47,7 +47,8 @@ Akai app starts as before.
 </table>
 
 The course has **nine modules and 39 short lessons**, about two hours in all.
-It is written and spoken in **English, French, German, Italian and Spanish**.
+It is written and spoken in **English, French, German, Italian, Spanish, Polish,
+Chinese, Japanese and Korean**.
 
 | | Module | What you learn |
 | --- | --- | --- |
@@ -133,7 +134,7 @@ Perfect'OS exists because these people share theirs.
 | [Schwung Stems](https://github.com/charlesvestal/schwung-stems) | Charles Vestal | The idea of running Spleeter on a sampler |
 | [SampleBoot](https://github.com/pxcm/SampleBoot) | pxcm | The boot menu Perfect'OS works with, to keep several systems on one card |
 
-**What Perfect'OS adds**: the spoken course and its five languages, the help
+**What Perfect'OS adds**: the spoken course and its nine languages, the help
 on the device, Beat-Train, Song to Kit, the French documentation, its own web
 pages, boot art and sound, and the demo song "Le Cercle" by Cris Tof.
 
@@ -201,7 +202,7 @@ your own signing key, with its public half in `src/melodee/shell/update.h`.
 
 | Path | Contents |
 | --- | --- |
-| `courses/` | The lessons, in five languages |
+| `courses/` | The lessons, in nine languages |
 | `src/melodee/` | The app: pages, shell, design system and web pages |
 | `base/` | sample-base: drivers, runtime and install scripts |
 | `core/` | ellic-core: the engine, the model and shared files |

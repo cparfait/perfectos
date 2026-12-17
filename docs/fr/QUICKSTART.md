@@ -59,8 +59,8 @@ Pour installer Perfect'OS :
    carte : réponds Yes. Quelques secondes plus tard, Perfect'OS démarre, avec
    un nouveau projet ouvert sur la piste 1.
 5. Au tout premier démarrage, Perfect'OS te demande la langue des leçons
-   (**WELCOME** / **LANGUAGE**) : English, Français, Deutsch, Italiano ou
-   Español. Tourne l'encodeur jusqu'à ta langue et enfonce-le. La liste des
+   (**WELCOME** / **LANGUAGE**) : English, Français, Deutsch, Italiano,
+   Español, Polski, chinois, japonais ou coréen. Tourne l'encodeur jusqu'à ta langue et enfonce-le. La liste des
    leçons (**LEARN**) s'ouvre ensuite : enfonce l'encodeur pour suivre le
    premier cours, ou appuie sur **SAMPLE** pour la fermer et commencer à
    jouer. Les pages du MPC
