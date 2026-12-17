@@ -3,7 +3,7 @@
 // Melodee's web page: the link to the MPC in the header on every page, the
 // device page's update and plug-in uploads, and the docs' side lists.
 "use strict";
-// Perfect'OS: the page in French (/) or English (/en): its own words follow <html lang>, FR · EN switches,
+// Perfect'OS: the page in French (/) or English (/en): its own words follow <html lang>, the list of flags switches,
 // and the choice is kept in this browser.
 const LANGUAGE = document.documentElement.lang || "fr";
 const LANGUAGES = ["fr", "en", "de", "it", "es", "pl", "zh", "ja", "ko"];
@@ -27,8 +27,15 @@ async function goLanguage(language, keep) {
   const shown = here ? here[1] : "fr";
   // a page in French and English only (the manual) is left alone in a language it does not have
   if (want && LANGUAGES.includes(want) && want !== shown && !(shown === "en" && location.pathname.startsWith("/en/docs"))) { goLanguage(want, false); return; }
+  const list = document.getElementById("langs");
+  document.addEventListener("click", e => { if (!list.contains(e.target)) list.open = false; });
+  list.addEventListener("keydown", e => { if (e.key === "Escape") { list.open = false; list.querySelector("summary").focus(); } });
   document.querySelectorAll("#langs a").forEach(a => {
-    if (a.dataset.lang === shown) a.classList.add("here");
+    if (a.dataset.lang === shown) {
+      a.classList.add("here");
+      a.setAttribute("aria-current", "true");
+      document.getElementById("lang-name").textContent = a.textContent;
+    }
     a.addEventListener("click", e => { e.preventDefault(); goLanguage(a.dataset.lang, true); });
   });
 })();

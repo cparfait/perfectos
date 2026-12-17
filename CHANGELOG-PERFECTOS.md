@@ -18,6 +18,8 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
   **SHIFT** + **STOP** or **POWER** comes back to LEARN, with the project as
   you left it. It speaks the lessons' nine languages. Scores are in
   `PerfectOS/Quest`, exported beats in `PerfectOS/Samples/Quest`.
+- **The web page's languages in one list**, each with its flag and its name, in
+  place of nine links across the top.
 
 ## 0.4.6 (2026-12-17)
 

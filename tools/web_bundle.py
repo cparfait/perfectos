@@ -580,7 +580,7 @@ def main():
                        .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                        .replace("{{chapter_count}}", str(len(parts))))
 
-    # Perfect'OS: the same pages in English, under /en (the English guide in docs/), FR | EN at the top switches.
+    # Perfect'OS: the same pages in English, under /en (the English guide in docs/), the list of flags at the top switches.
     if FRENCH:
         MANUAL, L, LANG = DOCS, L_EN, "en"
         english = {}
