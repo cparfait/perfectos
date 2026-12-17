@@ -128,7 +128,7 @@
             "type": "Etat",
             "quoi": "explication"
           },
-          "voix": "Die Seite Record zeigt auch die Eingänge. Vor einer Aufnahme zeichnet sie sie als Buchsen, und die, die du hörst, leuchtet. B2, Input FX, würde den Eingang durch Knob FX schicken: lass das vorerst. Drück den Drehregler, um weiterzumachen."
+          "voix": "Die Seite Record zeigt auch die Eingänge. Vor einer Aufnahme zeichnet sie sie als Buchsen, und die, die du hörst, leuchtet. B2, FX, öffnet die Effekte des Eingangs: lass das vorerst. Drück den Drehregler, um weiterzumachen."
         },
         {
           "geste": "TURN K1",
@@ -257,7 +257,7 @@
             "quoi": "explication"
           },
           "voix": "Am Anfang sind die Slices auf Poly: sie können sich überlappen. Für etwas anderes, Mono, Kit oder eine andere Bank, halte B3 auf der Seite Chop: das Fenster To Pads öffnet sich. Shift plus Minus macht rückgängig. Drück den Drehregler, um weiterzumachen.",
-          "plus": "Mono spielt immer nur einen Slice gleichzeitig. Kit gruppiert ähnliche Sounds. Wenn die Karte Pattern leuchtet, schreibt es auch ein Pattern, das die ursprüngliche Schleife spielt."
+          "plus": "Mono spielt immer nur einen Slice gleichzeitig. Kit gruppiert ähnliche Sounds. Wenn die Karte Clip leuchtet, schreibt es auch einen Clip, der die ursprüngliche Schleife spielt."
         }
       ]
     },
@@ -272,8 +272,8 @@
             "id": 1,
             "avec": "Seq"
           },
-          "voix": "Eine zerschnittene Schleife wird zum Instrument. Starte ein leeres Pattern: halte Seq und drück Pad 2. Das Pad leuchtet hell, und Pattern 2 läuft.",
-          "plus": "Ein leeres Pattern beginnt mit der Länge des Patterns, das gerade gespielt hat.",
+          "voix": "Eine zerschnittene Schleife wird zum Instrument. Starte einen leeren Clip: halte Seq und drück Pad 2. Das Pad leuchtet hell, und Clip 2 läuft.",
+          "plus": "Ein leerer Clip beginnt mit der Länge des Clips, der gerade gespielt hat.",
           "termes": [
             "pattern"
           ]

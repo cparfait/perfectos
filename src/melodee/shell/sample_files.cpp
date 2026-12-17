@@ -26,6 +26,7 @@
 #include "melodee/shell/app_profile.h"
 #include "melodee/shell/card_paths.h"
 #include "melodee/shell/context.h"
+#include "melodee/shell/pad_tuner.h"
 #include "melodee/shell/empty_pad.h"
 #include "melodee/shell/new_track.h"
 #include "melodee/shell/sample_library.h"
@@ -190,7 +191,7 @@ void Context::save_sample_as(const std::string& name) {
     // the header's job pill shows it while it runs (Context::job_tick)
 }
 
-// A file onto layer ui.layer_load (2-4) of the last pad (roadmap P3): its sample and region new, its tune, level
+// A file onto layer ui.layer_load (2-8) of the last pad (roadmap P3): its sample and region new, its tune, level
 // and velocities kept when the layer had a sample; one undo; then back to the page LOAD came from.
 void Context::load_layer(const std::string& path, const std::string& name, uint32_t start, uint32_t end) {
     auto& t = track();
@@ -243,7 +244,7 @@ void Context::load_file(const std::string& path, const std::string& name, bool n
     } else sound = empty_pad(ui.track, unsigned(kit)); // Melodee's new pad; an MPC project's: what its instrument holds
     if (sound.sample != uint16_t(slot)) edit.pad_after.trims.clear(); // round 3: another file's zones are not these
     sound.sample = uint16_t(slot);
-    if (start || end) { sound.start = start; sound.end = end; sound.loop_start = start; } // the trim sheet's (shell/browse_trim.h)
+    if (start || end) { sound.start = start; sound.end = end; sound.loop_start = start; sound.part_moved(); } // the trim sheet's (shell/browse_trim.h)
     if (project.samples[size_t(slot)].instrument()) { // played on keys: held while held, no region of its own
         sound.play = PadPlay::Gate; sound.decay = 100; sound.sustain = 100;
         if (!keep) sound.mono = false; // a fresh instrument pad is Poly (chords on Keys); a kept pad keeps its Mono
@@ -328,11 +329,12 @@ void Context::files_landed() {
         else if (!melodee::load_banks(bank_bytes.bytes, *set)) notice(ui::Icon::Warn, "Not a bank");
         else {
             for (auto& e : set->banks) samples_on_card_now(e.bank, library->card()); // saved on another card: this one's files
-            if (set->banks.size() == 1) load_bank(set->banks[0].bank, name);
+            if (bank_bytes.rack) load_bank(set->banks[0].bank, name, track().last_pad / bank_pads, bank_bytes.missing); // the bank of the pad it loads onto
+            else if (set->banks.size() == 1) load_bank(set->banks[0].bank, name, track().bank);
             else { load_bank_set(std::move(set), name); if (whole) load_kit_banks(true); } // the web page's: no sheet
         }
     }
-    stems_landed(); // a sample's four stems together (shell/stems_jobs.cpp)
+    stems_landed(); // a sample's stems together (shell/stems_jobs.cpp)
     flatten_landed(); // a flattened pad's file (shell/flatten_jobs.cpp)
     for (auto& p : pending_files) {
         if (p.slot < 0 || p.land >= 3) continue; // 3 and up: stems and Flatten, landed above
@@ -345,7 +347,7 @@ void Context::files_landed() {
         std::snprintf(ref.path, sizeof(ref.path), "%s", loaded.path.empty() ? ("(memory) " + loaded.name).c_str() : loaded.path.c_str());
         std::snprintf(ref.name, sizeof(ref.name), "%s", loaded.name.c_str());
         ref.frames = loaded.frames;
-        ref.root = loaded.root;
+        keep_note(ref, loaded.root, loaded.cents);
         dirty = true;
         auto& t = project.tracks[was.track % track_count];
         if (was.land == 2) { take_landed(was.track, unsigned(was.pad) % sampler_pads, unsigned(was.slot), loaded); continue; }
@@ -440,6 +442,7 @@ void Context::take_landed(unsigned t, unsigned kit, unsigned slot, const LoadedS
         } else {
             sound = PadSound {};
             sound.sample = uint16_t(slot); sound.start = start; sound.end = end;
+            sound.part_moved();
         }
         send_pad(t, pad);
         edit.pads_after.emplace_back(uint8_t(pad), pad_state(track, pad));
@@ -497,7 +500,7 @@ void Context::preview_cursor() {
     if (!library) return;
     auto files = library->files();
     const SampleFile* file = ui.files_cursor < files.size() ? &files[ui.files_cursor] : nullptr;
-    std::string path = ui.settings.preview && file &&!file->folder && !file->bank && !file->midi ? file->path : std::string(); // a MIDI file has no sound to preview
+    std::string path = ui.settings.preview && file &&!file->folder && (!file->bank || file->kit) && !file->midi ? file->path : std::string(); // a MIDI file has no sound to preview
     stop_preview(); // what played stops as the cursor moves on
     library->preview(path);
 }

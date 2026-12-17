@@ -3,18 +3,22 @@
 Précédent : [Séquencement](sequencing.md) · [Sommaire](../GUIDE.md) · Suivant : [Looper](looper.md)
 
 **En bref :** la page **Song** sert à construire un morceau entier à partir de
-tes patterns. Tu poses des blocs (des clips) les uns après les autres sur une
-ligne de temps, piste par piste : intro, couplet, refrain... C'est
-l'**arrangement**. Quand le morceau est prêt, tu l'exportes : en un seul
-fichier audio, en pistes séparées, en MIDI ou en projet pour un autre logiciel.
+tes clips. Tu les poses les uns après les autres sur une ligne de temps, piste
+par piste : intro, couplet, refrain... C'est l'**arrangement**. Quand le
+morceau est prêt, tu l'exportes : en un seul fichier audio, en pistes
+séparées, en MIDI ou en projet pour un autre logiciel.
 
 Quelques mots utiles (voir aussi le [glossaire](../glossaire.md)) :
 
-- **Morceau** (song) : tes patterns mis bout à bout dans le temps, du début à
+- **Morceau** (song) : tes clips mis bout à bout dans le temps, du début à
   la fin.
 - **Arrangement** : l'ordre et la durée des parties d'un morceau.
-- **Clip** : un bloc posé sur la ligne d'une piste ; il joue un pattern de
-  cette piste pendant un nombre de mesures donné.
+- **Clip** : sur cette page, un bloc posé sur la ligne d'une piste, pour un
+  nombre de mesures donné.
+- **Clip source** : le clip de la piste (A1 à H16, ceux de la page Clips) que
+  joue ce bloc.
+- **Scène** : un ensemble de clips, un par piste (voir
+  [Séquençage](sequencing.md#scènes)).
 - **Marqueur** : un repère nommé sur la ligne de temps (par exemple
   « Refrain »).
 - **Export** : la création d'un fichier sur la carte à partir de ton morceau.
@@ -28,8 +32,8 @@ Appuie sur **SHIFT** + **Pad 12** pour ouvrir **Song**. Appuie à nouveau
 dessus, sur Song, pour la fermer. Les touches propres à Song restent ses
 actions : **B1** (**EXPORT**), **B2** (**MUTE**) et **B3** (**PLACE**, ou
 **DUPLICATE** sur un clip). Chaque piste a une ligne (lane). Chaque ligne
-contient des clips des patterns de cette piste. L'en-tête montre la mesure et
-le temps du curseur, et la boucle.
+contient des copies des clips de cette piste, placées sur la ligne de temps.
+L'en-tête montre la mesure et le temps du curseur, et la boucle.
 
 ![Song](../../images/screens/song.png)
 
@@ -38,14 +42,15 @@ le temps du curseur, et la boucle.
 | Encodeur | Déplace le curseur d'une mesure. |
 | Pads | Sélectionnent une ligne. Une piste vide ouvre ses [cartes de nouvelle piste](tracks.md), puis revient à Song. |
 | **K1** | Zoom (4–64 mesures). |
-| **K2** / **K3** | Le pattern et la longueur (1–128 mesures) du prochain clip, ou ceux du clip sous le curseur. **K2** parcourt les patterns de la piste qui contiennent des notes, plus le prochain vide (A1, A2 … H16). |
-| **PAD BANK** | Montre les 16 pistes à la fois, ou de nouveau les lignes de la piste sélectionnée. Avec toutes les pistes affichées, copier, coller et effacer une plage de boucle agissent sur toutes les pistes. |
-| **B3** | Place un clip du pattern et de la longueur réglés sur **K2** et **K3**, au curseur. Le curseur va à la fin du clip, là où ira le suivant. Sur un clip : le duplique juste après lui, le curseur sur la copie. |
-| **B2** | Coupe (mute) ou réactive le clip. |
-| **SHIFT** + **B2** (**MOTION**) | Ouvre le pattern du clip sur la page Motion. |
-| **SHIFT** + **B3** (**OWN PATTERN**) | Donne au clip sa propre copie du pattern. |
+| **K2** / **K3** | Le clip source et la longueur (1–128 mesures) du prochain clip, ou ceux du clip sous le curseur. **K2** parcourt les clips sources de la piste qui contiennent des notes, plus le prochain vide (A1, A2 … H16). |
+| **PAD BANK** | Montre les 16 pistes à la fois, ou de nouveau les lignes de la piste sélectionnée. Avec toutes les pistes affichées, copier, placer et effacer une plage de boucle agissent sur toutes les pistes. |
+| **B3** | Place au curseur un clip avec le clip source de **K2** et la longueur de **K3**. Le curseur va à la fin du clip, là où ira le suivant. Sur un clip : le duplique juste après lui, le curseur sur la copie. |
+| **B2** (**MUTE**) | Coupe (mute) ou réactive le clip. La lumière de la touche est allumée quand le clip est coupé. |
+| **SHIFT** + **B2** (**MOTION**) | Ouvre le clip source sur la page Motion. |
+| **SHIFT** + **B3** (**OWN CLIP**) | Donne au clip sa propre copie de son clip source. |
 | **SHIFT** + **B1** (**JAMS**) | Les jams que tu as jouées hors de Song, à placer après la fin du morceau (voir [Capture des jams](#capture-des-jams)). |
-| Appui sur l'encodeur | Ouvre les notes du clip : Roll, ou Step Edit sur un kit. Sur un temps vide, place un clip, comme **B3**. Après une copie de mesures : les colle au curseur. |
+| Appui sur l'encodeur | Ouvre les notes du clip : Roll, ou Step Edit sur un kit. Sur un temps vide, place un clip, comme **B3**. Avec une partie en main : la place au curseur. |
+| Encodeur maintenu | Le Menu, avec **COPY PART** (voir [Sections](#sections)) et, sur un clip, **MOVE CLIP** (voir [Déplacer un clip](#déplacer-un-clip)). |
 | **CHOP** | Coupe le clip en deux au curseur. |
 | **ERASE** | Supprime le clip. Avec une plage de boucle : retire ses mesures (voir [Sections](#sections)). |
 | **SHIFT** + **ERASE** | Copie le clip, placé juste après lui. Avec une plage de boucle : copie ses mesures. |
@@ -57,29 +62,101 @@ le temps du curseur, et la boucle.
 | **SHIFT** + **PLAY** | Après l'arrêt du morceau : le reprend à la mesure où il s'est arrêté. |
 
 Chaque modification de clip est une étape d'annulation. Pendant que la boucle
-joue, à chaque tour, le clip de chaque piste joue son pattern depuis l'endroit
+joue, à chaque tour, le clip de chaque piste joue son clip source depuis l'endroit
 où en est le morceau : une boucle placée au milieu d'un clip plus long reste
 donc en place. Un clip que tu modifies pendant qu'il joue s'entend à partir de
 la mesure suivante.
 
-Un clip qui se termine au milieu de son pattern coupe ses sons à sa fin : les
+Un clip qui se termine au milieu de son clip source coupe ses sons à sa fin : les
 samples one-shot et les notes tenues ne débordent pas sur la mesure suivante.
-Un clip qui se termine à la fin de son pattern les laisse résonner. Un clip
+Un clip qui se termine à la fin de son clip source les laisse résonner. Un clip
 coupé (mute) placé après lui les arrête.
 
 **Ligne de tempo** : **SHIFT** + **K1** (**BAR TEMPO**) règle le tempo à
 partir de la mesure du curseur. Descends sous 30 (**Off**) pour retirer ce
 point. **SHIFT** + **K2** (**SHAPE**) fait du changement un **Step** (un saut
 net à sa mesure) ou une **Ramp** (une montée ou descente progressive depuis le
-point précédent). Avant le premier point, c'est le tempo du projet qui joue.
+point précédent). Avant le premier point, c'est le tempo du projet qui joue :
+appuyer sur une scène qui a son propre tempo le change.
 Dès qu'il y a des points, la ligne s'affiche au-dessus des pistes avec le
 tempo au curseur.
 
 ![La ligne de tempo](../../images/screens/songtempo.png)
 
+## Déplacer un clip
+
+1. Place le curseur sur le clip.
+2. Maintiens l'encodeur pour ouvrir le Menu et choisis **MOVE CLIP**. Le
+   curseur va à la première mesure du clip et l'en-tête affiche **MOVE** avec
+   ses mesures.
+3. Tourne l'encodeur jusqu'à la nouvelle première mesure. **−** et **+**
+   sautent d'un marqueur à l'autre. Le clip montre où il atterrirait.
+4. Pousse l'encodeur ou appuie sur **B3** (**PLACE**).
+
+![Un clip en main sur Song](../../images/screens/songmove.png)
+
+Un clip se déplace sur sa propre piste et rien d'autre ne bouge. Il ne se pose
+que sur des mesures libres : par-dessus un autre clip, il a un contour rouge,
+et le placer affiche **Bars not free**. **B1** (**CANCEL**) ou **ERASE** laisse
+le clip où il était, et le pad d'une autre piste aussi. Le déplacement compte
+pour une seule annulation.
+
+## Insérer une scène
+
+Tu peux mettre une scène entière dans le morceau, sur toutes les pistes à la
+fois. Il faut que Settings > **SEQ** > **Scenes** soit sur **On**.
+
+1. Sur [Scenes](sequencing.md#page-scenes), appuie sur le pad de la scène.
+2. Maintiens l'encodeur pour ouvrir le Menu et pousse **INSERT INTO SONG**.
+   Song s'ouvre avec le curseur à la fin du morceau. L'en-tête montre ce que
+   tu as en main : **VERSE · 4 BARS**.
+3. Tourne l'encodeur jusqu'à la mesure voulue, ou appuie sur **−** / **+**
+   pour sauter d'un marqueur à l'autre. Pour l'ajouter à la fin, laisse le
+   curseur où il est.
+4. Pousse l'encodeur, ou appuie sur **B3** (**PLACE**). Ce qui se trouve au
+   curseur et après se décale pour faire de la place, sur toutes les pistes.
+   Le curseur va à la fin de la partie : pousse encore pour la placer une
+   deuxième fois.
+5. Appuie sur **B1** (**CANCEL**) ou **ERASE** pour la lâcher. Quitter Song la
+   lâche aussi.
+
+![Une scène en main sur Song](../../images/screens/songinsert.png)
+
+- La partie a la longueur du plus long clip de la scène qui contient des
+  notes, en mesures entières. Les clips plus courts se répètent.
+- Chaque piste reçoit un clip qui joue le clip que la scène garde pour elle.
+  Une piste éteinte, ou sur un clip vide, n'en reçoit pas. Une piste coupée
+  (mute) dans la scène reçoit un clip coupé.
+- Les clips de la scène eux-mêmes sont les clips sources : si tu en modifies
+  un, les deux changent. **SHIFT** + **B3** (**OWN CLIP**) donne à un clip sa
+  propre copie de son clip source.
+- Le nom de la scène, ou **SCENE** et son numéro, devient un marqueur. Placée
+  deux fois de suite, elle n'a qu'un marqueur.
+- Le tempo propre de la scène va dans la ligne de tempo. Ce qui vient après
+  garde le tempo qu'il avait.
+- Une scène sans tempo joue au tempo du morceau. Placée là où le morceau n'a
+  pas encore de point de tempo, elle garde le tempo que tu entends quand tu
+  appuies sur son pad, si une autre scène a un tempo à elle.
+- La plage de boucle se décale avec les mesures sur lesquelles elle est.
+- Chaque placement compte pour une annulation. S'il n'y a plus de place (256
+  clips ou 999 mesures), rien ne change et l'écran affiche **Song full**.
+
 ## Sections
 
-La plage de boucle marque une section du morceau à copier, coller ou retirer.
+**COPY PART** copie la partie où se trouve le curseur, de son marqueur jusqu'au
+suivant (ou jusqu'à la fin du morceau), sur toutes les pistes :
+
+1. Place le curseur dans la partie.
+2. Maintiens l'encodeur pour ouvrir le Menu et pousse **COPY PART**. L'en-tête
+   affiche le nom de la partie et ses mesures.
+3. Déplace le curseur et pousse l'encodeur, ou appuie sur **B3** (**PLACE**),
+   comme pour une scène.
+
+Les marqueurs et les changements de tempo de la partie viennent avec elle.
+Dans un morceau sans marqueurs, tout le morceau est une seule partie.
+
+La plage de boucle marque n'importe quelle autre section à copier ou à
+retirer.
 
 1. Place le curseur sur la première mesure de la section et appuie sur
    **LOOP**. Place le curseur sur sa dernière mesure et appuie à nouveau sur
@@ -87,34 +164,35 @@ La plage de boucle marque une section du morceau à copier, coller ou retirer.
 2. Appuie sur **PAD BANK** pour agir sur toutes les pistes (l'en-tête affiche
    **ALL**), ou laisse tel quel pour agir sur la piste sélectionnée.
 3. Appuie sur **SHIFT** + **ERASE** pour copier la section. L'en-tête affiche
-   **COPY**.
-4. Déplace le curseur et appuie sur l'encodeur pour coller. Ce qui se trouve
-   au curseur et après se décale pour faire de la place. Appuie à nouveau pour
-   coller une autre copie à la suite, par exemple pour allonger une partie.
-   Appuie sur **ERASE** pour arrêter de coller.
+   **COPY** et ses mesures.
+4. Déplace le curseur et pousse l'encodeur, ou appuie sur **B3**
+   (**PLACE**). Ce qui se trouve au curseur et après se décale pour faire de
+   la place. Pousse à nouveau pour placer une autre copie à la suite, par
+   exemple pour allonger une partie. Appuie sur **B1** (**CANCEL**) ou
+   **ERASE** pour arrêter.
 
 Pour retirer une section, règle la plage de boucle et appuie sur **ERASE**. Ce
 qui vient après recule pour combler le trou. Avec toutes les pistes affichées,
-les marqueurs et les points de tempo bougent aussi. Chaque collage et chaque
-effacement est une étape d'annulation.
+les marqueurs et les points de tempo bougent aussi, et une copie apporte les
+siens. Chaque placement et chaque effacement est une étape d'annulation.
 
 Si tu lances la lecture depuis une mesure située après la plage de boucle, le
 morceau joue jusqu'à sa fin et s'arrête.
 
 ## Enregistrer dans le morceau
 
-Avec **SEQ RECORD** actif pendant que le morceau joue, chaque pattern que tu
-lances devient un clip.
+Avec **SEQ RECORD** actif pendant que le morceau joue, chaque clip que tu
+lances est placé dans le morceau.
 
 1. Appuie sur **PLAY** sur Song. Le morceau joue depuis le curseur.
 2. Appuie sur **SEQ RECORD**.
-3. Lance des patterns ou des séquences : sur Patterns, sur Sequences, ou avec
-   **SEQ** maintenu. Chaque lancement démarre un clip sur la ligne de cette
-   piste au moment où il démarre : à la mesure suivante, ou, avec Settings >
-   **SEQ** > **Launch** sur **Pattern end**, quand le clip qui joue sur la
-   piste (pour une séquence, le plus long des clips qui jouent) arrive au
-   bout de son pattern. En attendant, le clip en cours continue. Le clip s'allonge d'une mesure à la fois tant
-   que le pattern joue. Après 128 mesures, un nouveau clip prend le relais.
+3. Lance des clips ou des scènes : sur Clips, sur Scenes, ou avec **SEQ**
+   maintenu. Chaque lancement place un clip sur la ligne de cette piste là où
+   il démarre : à la mesure suivante, ou, avec Settings > **SEQ** > **Launch**
+   sur **Clip end**, quand le clip qui joue sur la piste (pour une scène, le
+   plus long des clips qui jouent) se termine. En attendant, le clip en cours
+   continue. Le clip placé s'allonge d'une mesure à la fois tant que son clip
+   source joue. Après 128 mesures, un nouveau clip prend le relais.
 4. Appuie à nouveau sur **SEQ RECORD**, ou sur **STOP**. Chaque clip se
    termine avec la mesure qui était en train de jouer.
 
@@ -129,11 +207,12 @@ sur la ligne. L'entrée est celle réglée sur **INPUT** (**B2**) dans Stage.
 1. Appuie sur le pad de la piste pour sélectionner sa ligne. Place le curseur
    sur la mesure où commencer.
 2. Appuie sur **SEQ RECORD**, puis sur **PLAY**. Après le décompte, la prise
-   démarre au curseur, dans un nouveau clip du premier pattern vide de la
-   piste. Le clip a un cadre rouge et s'allonge d'une mesure à la fois.
+   démarre au curseur, dans un nouveau clip qui a pour source le premier clip
+   vide de la piste. Le clip a un cadre rouge et s'allonge d'une mesure à la
+   fois.
 3. Appuie à nouveau sur **SEQ RECORD**, ou sur **STOP**. Le clip se termine
-   avec la mesure qui était en train de jouer. Son pattern a la longueur du
-   clip.
+   avec la mesure qui était en train de jouer. Son clip source a la même
+   longueur.
 
 - Appuie sur **SEQ RECORD** pendant que le morceau joue : la prise démarre à
   la mesure suivante.
@@ -145,21 +224,21 @@ sur la ligne. L'entrée est celle réglée sur **INPUT** (**B2**) dans Stage.
 ## Capture des jams
 
 Perfect'OS garde chaque jam (chaque session où tu joues librement). De
-**PLAY** à **STOP** hors de Song, il note pour chaque mesure le pattern que
-joue chaque piste, les pistes coupées, le tempo et les séquences que tu
+**PLAY** à **STOP** hors de Song, il note pour chaque mesure le clip que
+joue chaque piste, les pistes coupées, le tempo et les scènes que tu
 lances. Tu n'as rien à armer. Chaque passage de **PLAY** à **STOP** est une
 jam à part. Song affiche leur nombre en bas à droite (**3 JAMS**), avec un
 point rouge pendant qu'une jam est en cours d'écriture.
 
-1. Joue tes patterns : lance des patterns et des séquences, coupe et réactive
+1. Joue tes clips : lance des clips et des scènes, coupe et réactive
    des pistes, change le tempo.
 2. Appuie sur **STOP**.
 3. Ouvre Song (**SHIFT** + **Pad 12**) et appuie sur **SHIFT** + **B1**
    (**JAMS**).
 4. Tourne l'encodeur pour choisir une jam, puis appuie sur **B3** (**TAKE**).
 
-**JAMS** montre en grand la jam choisie : les séquences lancées, les mesures et
-les patterns de chaque piste. En dessous, chaque jam a une ligne avec une
+**JAMS** montre en grand la jam choisie : les scènes lancées, les mesures et
+les clips de chaque piste. En dessous, chaque jam a une ligne avec une
 petite image et sa durée, la plus récente en premier.
 
 | Commande | Action |
@@ -174,12 +253,12 @@ petite image et sa durée, la plus récente en premier.
 **TAKE** place les mesures après la fin du morceau, ou à la mesure 1 si le
 morceau est vide, puis revient à Song :
 
-- Chaque suite du même pattern sur une piste devient un seul clip. Une piste
-  qui n'a rien joué, ou qui a joué un pattern vide, n'a pas de clip à cet
-  endroit.
+- Chaque suite du même clip source sur une piste devient un seul clip. Une
+  piste qui n'a rien joué, ou qui a joué un clip source vide, n'a pas de clip
+  à cet endroit.
 - Les mesures où une piste était coupée (ou où une autre piste était en solo)
-  deviennent des clips coupés. **B2** (**UNMUTE**) en réactive un.
-- Chaque séquence lancée reçoit un marqueur avec son nom, ou **SEQ** et son
+  deviennent des clips coupés. **B2** (**MUTE**) en réactive un.
+- Chaque scène lancée reçoit un marqueur avec son nom, ou **SCENE** et son
   numéro.
 - Les changements de tempo deviennent des sauts (steps) dans la ligne de
   tempo.
@@ -209,15 +288,16 @@ l'écouter ailleurs ou le retravailler sur ordinateur. Appuie sur **B1**
   La touche affiche le choix. Nomme ensuite l'export (voir
   [Nommer](projects-and-files.md)). Un **MIDI FILE**, un projet **MPC 3** et
   un **LIVE SET** marchent aussi avec un morceau vide : ils prennent alors les
-  patterns.
-- **B3** (**PATTERN**) écrit le morceau dans de nouveaux patterns, bout à bout.
+  clips.
+- **B3** (**CLIP**) écrit le morceau dans un nouveau clip sur chaque piste,
+  bout à bout.
 - **B1** (**CANCEL**) revient au morceau.
 
 ![Export](../../images/screens/songexport.png)
 
 Les exports vont dans `PerfectOS/Mixdowns`, `PerfectOS/Stems/<nom>/` et
 `PerfectOS/MIDI` sur la carte. Un fichier `.mid` ouvert dans le navigateur
-charge ses notes dans le pattern de la piste sélectionnée.
+charge ses notes dans le clip de la piste sélectionnée.
 
 > **Pour aller plus loin :** 32 bits flottant garde la meilleure qualité et ne
 > sature pas ; 16 bits est le format du CD, le plus compatible.
@@ -237,6 +317,11 @@ Kick.wav` est le pad A01 de la piste 3, nommé d'après son sample.
   l'autre, pas les deux.
 - Un pad qui reste muet dans le morceau n'a pas de WAV. Les pads d'un kit figé
   ne sont pas séparés.
+- Avec un plug-in actif dans les **MIDI FX** du kit (voir
+  [Pistes d'instrument et MIDI](instrument-and-midi-tracks.md)), les pads que
+  seul le plug-in joue ont un WAV aussi. Perfect'OS regarde alors chaque pad
+  de A01 à F12 qui a un son : l'écriture des stems peut donc être plus
+  longue.
 
 > **Pour aller plus loin :** quand il y a plus de stems qu'une seule lecture du
 > morceau ne peut en écrire sur la carte, **STEMS** rejoue le morceau pour le
@@ -254,19 +339,19 @@ logiciel MPC 3 l'ouvrent.
   leurs samples, couches, trim, boucle, accord, niveau, panoramique, mute
   group, enveloppe, filtre et warp.
 - Un pad qui joue un instrument (SFZ, programme keygroup MPC, EXS,
-  DecentSampler), ainsi qu'un pad de sample que ses patterns jouent à d'autres
+  DecentSampler), ainsi qu'un pad de sample que ses clips jouent à d'autres
   hauteurs, devient une piste keygroup à part. Ses notes la suivent.
 - Une piste keygroup devient une piste keygroup MPC.
-- Une piste audio devient une piste audio MPC. La prise de chaque pattern
-  devient une région audio dans chaque séquence qui le joue.
+- Une piste audio devient une piste audio MPC. La prise de chaque clip
+  devient une région audio dans chaque séquence MPC qui le joue.
 - Une piste plug-in devient une piste audio de ses rendus (prints). L'export
-  rend d'abord chaque pattern qui contient des notes, en sautant les rendus
+  rend d'abord chaque clip qui contient des notes, en sautant les rendus
   déjà à jour. Le projet doit avoir un fichier pour ses rendus : enregistre-le
   d'abord.
-- Chaque séquence devient une séquence. Chaque piste joue le pattern que la
-  séquence garde pour elle, rien là où la séquence garde la piste coupée, et
-  le pattern 3 dans la séquence 3 là où elle ne garde rien. Le morceau devient une seule
-  séquence, **Song**, au premier numéro libre, et MPC 3 s'ouvre dessus.
+- Chaque scène devient une séquence MPC. Chaque piste joue le clip que la
+  scène garde pour elle, rien là où la scène garde la piste éteinte, et le
+  clip 3 dans la séquence 3 là où elle ne garde rien. Le morceau devient une
+  seule séquence, **Song**, au premier numéro libre, et MPC 3 s'ouvre dessus.
 - Une piste MIDI devient une piste MIDI MPC sur son canal, avec sa banque et
   son programme. Choisis son port de sortie sur le MPC.
 - Une piste envoyée vers un submix joue dans le même submix dans MPC 3. Chaque
@@ -285,24 +370,24 @@ dedans et une copie de chaque sample dans `Samples/Imported/`. Copie tout le
 dossier sur un ordinateur et ouvre le `.als` dans Ableton Live 12.1 ou plus
 récent.
 
-- Chaque séquence devient une scène dans la Session View, avec son nom et
-  son tempo. Le clip d'une piste dans cette scène est le pattern que la
-  séquence garde pour elle, aucun là où elle garde la piste coupée, et le
-  pattern 3 dans la scène 3 là où elle ne garde rien.
+- Chaque scène devient une scène de la Session View, avec son nom et son
+  tempo. Le clip d'une piste dans cette scène est celui que la scène de
+  Perfect'OS garde pour elle, aucun là où elle garde la piste éteinte, et le
+  clip 3 dans la scène 3 là où elle ne garde rien.
 - Le morceau est disposé dans l'Arrangement View. Ses marqueurs deviennent
   des locators, sa boucle devient la boucle de Live et ses changements de
   tempo deviennent de l'automation de tempo.
 - Les notes jouent comme dans Perfect'OS : le swing, les ratchets, la vitesse
-  du pattern et la longueur propre de chaque ligne sont écrits.
+  du clip et la longueur propre de chaque ligne sont écrits.
 - Chaque piste de kit devient un Drum Rack avec un Simpler sur chaque pad. Les
   pads gardent leur sample, trim, niveau, panoramique, accord, enveloppe, mode
   one shot ou gate, boucle, lecture inversée, warp et couches de vélocité. Un
   mute group devient un choke group.
-- Un pad que ses patterns jouent à d'autres hauteurs devient une piste à part
+- Un pad que ses clips jouent à d'autres hauteurs devient une piste à part
   avec un Simpler. Une piste keygroup devient un Simpler, ou un Sampler pour
   un instrument à plusieurs zones (Sampler demande Live Standard ou Suite).
 - Une piste plug-in devient une piste MIDI de ses notes sans instrument, plus
-  une piste audio de ses rendus à côté. L'export rend d'abord chaque pattern
+  une piste audio de ses rendus à côté. L'export rend d'abord chaque clip
   qui contient des notes, comme pour MPC 3 : enregistre le projet d'abord.
 - Une piste MIDI devient une piste MIDI. Chaque clip envoie son programme.
 - Les prises d'une piste audio deviennent des clips audio.

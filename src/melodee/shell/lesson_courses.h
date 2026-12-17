@@ -277,16 +277,20 @@ inline const Lesson& course_at(unsigned n) {
     return courses[n % course_count];
 }
 
-// A course's title on LEARN in the lessons' language (Settings::language: en, fr, de, it, es), UTF-8.
+// A course's title on LEARN in the lessons' language (Settings::language), UTF-8.
 inline const char* course_title(unsigned n, unsigned language) {
-    static const char* const titles[5][course_count] {
+    static const char* const titles[9][course_count] {
         {"Welcome", "The Machine", "Playing", "Record", "Build", "Sample", "Stems", "Mixer", "Make a song"},
         {"Bienvenue", "La machine", "Jouer", "Enregistrer", "Construire", "Sampler", "Stems", "Mixer", "Faire un morceau"},
         {"Willkommen", "Der Sampler", "Spielen", "Aufnehmen", "Aufbauen", "Sampeln", "Stems", "Mixer", "Song bauen"},
         {"Benvenuto", "La macchina", "Suonare", "Registrare", "Costruire", "Campionare", "Stems", "Mixer", "Fare un brano"},
         {"Bienvenida", "El sampler", "Tocar", "Grabar", "Construir", "Samplear", "Stems", "Mezclar", "Hacer un tema"},
+        {"Witaj", "Poznaj sampler", "Granie", "Nagrywanie", "Budowanie", "Samplowanie", "Stemy", "Miksowanie", "Zr\xc3" "\xb3" "b utw\xc3" "\xb3" "r"},
+        {"\xe6" "\xac" "\xa2" "\xe8" "\xbf" "\x8e" "", "\xe8" "\xae" "\xa4" "\xe8" "\xaf" "\x86" "\xe6" "\x9c" "\xba" "\xe5" "\x99" "\xa8" "", "\xe6" "\xbc" "\x94" "\xe5" "\xa5" "\x8f" "", "\xe5" "\xbd" "\x95" "\xe5" "\x88" "\xb6" "", "\xe6" "\x90" "\xad" "\xe5" "\xbb" "\xba" "", "\xe9" "\x87" "\x87" "\xe6" "\xa0" "\xb7" "", "\xe5" "\x88" "\x86" "\xe8" "\xbd" "\xa8" "", "\xe6" "\xb7" "\xb7" "\xe9" "\x9f" "\xb3" "", "\xe5" "\x81" "\x9a" "\xe4" "\xb8" "\x80" "\xe9" "\xa6" "\x96" "\xe6" "\xad" "\x8c" ""},
+        {"\xe3" "\x82" "\x88" "\xe3" "\x81" "\x86" "\xe3" "\x81" "\x93" "\xe3" "\x81" "\x9d" "", "\xe6" "\x9c" "\xac" "\xe4" "\xbd" "\x93" "\xe3" "\x82" "\x92" "\xe7" "\x9f" "\xa5" "\xe3" "\x82" "\x8d" "\xe3" "\x81" "\x86" "", "\xe6" "\xbc" "\x94" "\xe5" "\xa5" "\x8f" "\xe3" "\x81" "\x97" "\xe3" "\x82" "\x88" "\xe3" "\x81" "\x86" "", "\xe3" "\x83" "\x93" "\xe3" "\x83" "\xbc" "\xe3" "\x83" "\x88" "\xe3" "\x82" "\x92" "\xe9" "\x8c" "\xb2" "\xe9" "\x9f" "\xb3" "", "\xe3" "\x83" "\x93" "\xe3" "\x83" "\xbc" "\xe3" "\x83" "\x88" "\xe3" "\x82" "\x92" "\xe5" "\xb1" "\x95" "\xe9" "\x96" "\x8b" "", "\xe3" "\x82" "\xb5" "\xe3" "\x83" "\xb3" "\xe3" "\x83" "\x97" "\xe3" "\x83" "\xaa" "\xe3" "\x83" "\xb3" "\xe3" "\x82" "\xb0" "", "\xe3" "\x82" "\xb9" "\xe3" "\x83" "\x86" "\xe3" "\x83" "\xa0" "\xe5" "\x88" "\x86" "\xe9" "\x9b" "\xa2" "", "\xe3" "\x83" "\x9f" "\xe3" "\x83" "\x83" "\xe3" "\x82" "\xaf" "\xe3" "\x82" "\xb9" "", "\xe6" "\x9b" "\xb2" "\xe3" "\x82" "\x92" "\xe4" "\xbd" "\x9c" "\xe3" "\x82" "\x8d" "\xe3" "\x81" "\x86" ""},
+        {"\xed" "\x99" "\x98" "\xec" "\x98" "\x81" "\xed" "\x95" "\xb4" "\xec" "\x9a" "\x94" "", "\xea" "\xb8" "\xb0" "\xea" "\xb8" "\xb0" " \xeb" "\x91" "\x98" "\xeb" "\x9f" "\xac" "\xeb" "\xb3" "\xb4" "\xea" "\xb8" "\xb0" "", "\xec" "\x97" "\xb0" "\xec" "\xa3" "\xbc" "\xed" "\x95" "\x98" "\xea" "\xb8" "\xb0" "", "\xeb" "\x85" "\xb9" "\xec" "\x9d" "\x8c" "\xed" "\x95" "\x98" "\xea" "\xb8" "\xb0" "", "\xea" "\xb5" "\xac" "\xec" "\x84" "\xb1" "\xed" "\x95" "\x98" "\xea" "\xb8" "\xb0" "", "\xec" "\x83" "\x98" "\xed" "\x94" "\x8c" "\xeb" "\xa7" "\x81" "", "\xec" "\x8a" "\xa4" "\xed" "\x85" "\x9c" "", "\xeb" "\xaf" "\xb9" "\xec" "\x8b" "\xb1" "", "\xea" "\xb3" "\xa1" " \xec" "\x99" "\x84" "\xec" "\x84" "\xb1" "\xed" "\x95" "\x98" "\xea" "\xb8" "\xb0" ""},
     };
-    return titles[language % 5][n % course_count];
+    return titles[language % 9][n % course_count];
 }
 
 // The folder of the course's voice: autorun/perfectos/lessons/<en|fr>/<this>/<step>.wav.

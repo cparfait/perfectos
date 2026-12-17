@@ -29,15 +29,19 @@
 #include "melodee/model/print.h"
 #include "melodee/model/scales.h"
 #include "melodee/pages/input_meter.h"
+#include "melodee/pages/note_fx_page.h"
 #include "melodee/pages/sampler_common.h"
+#include "melodee/shell/key_marks.h"
 #include "melodee/shell/key_pick.h"
 #include "melodee/shell/meter_lights.h"
 #include "melodee/shell/new_track.h"
+#include "melodee/shell/note_fx_view.h"
 #include "melodee/shell/pad_tuner.h"
 #include "melodee/shell/sound_list.h"
 #include "melodee/shell/print_engine.h"
 #include "melodee/shell/stage_map.h"
 #include "melodee/shell/zoom_view.h"
+#include "melodee/ui/app_look.h"
 #include "melodee/ui/waveform.h"
 #include "melodee/ui/widgets.h"
 #include "melodee/shell/free_length.h"
@@ -47,6 +51,7 @@
 #include <cmath>
 #include <cstdio>
 #include <memory>
+#include <optional>
 #include <vector>
 
 namespace melodee {
@@ -404,7 +409,8 @@ juce::String seconds(uint32_t frames) {
     return text;
 }
 
-// LAYERS (roadmap P3): the last pad's four layers as rows, the one in hand lit (K1), a sounding one tinted; each its
+// LAYERS (roadmap P3): the last pad's eight layers, four rows in view (they scroll with the one in
+// hand, K1, lit; a bar at the right edge shows where once a layer past 4 is used), a sounding one tinted; each its
 // sample, its tune and level over the pad's, and on the right how a hit reaches it: Velocity its range across
 // 1-127 (K2 and K3 its ends), Cycle a dot a layer with its own turn lit, Random every dot half lit.
 void layers_picture(Paint& p, const Snapshot& s) {
@@ -416,10 +422,19 @@ void layers_picture(Paint& p, const Snapshot& s) {
     unsigned used = 0;
     for (unsigned n = 0; n < pad_layers; ++n) turn[n] = pad.layer(n).used() ? used++ : pad_layers;
     constexpr float gap = 4;
-    const float rh = (zone::picture_h - 6 - gap * (pad_layers - 1)) / pad_layers, lane_x = px + 168, lane_w = pw - 172;
-    for (unsigned n = 0; n < pad_layers; ++n) {
+    constexpr unsigned rows = 4;
+    const unsigned first = hand < rows ? 0 : hand - (rows - 1);
+    const float rh = (zone::picture_h - 6 - gap * (rows - 1)) / rows, lane_x = px + 168, lane_w = pw - 172;
+    bool past = first > 0;
+    for (unsigned n = rows; n < pad_layers; ++n) past |= pad.layer(n).used();
+    if (past) {
+        const float bar_h = zone::picture_h - 6, step = bar_h / pad_layers;
+        p.fill(px + pw - 2, top + 3, 2, bar_h, colour::line, 1);
+        p.fill(px + pw - 2, top + 3 + first * step, 2, rows * step, colour::mid, 1);
+    }
+    for (unsigned n = first; n < first + rows; ++n) {
         const PadLayer l = pad.layer(n);
-        const float y = top + 3 + n * (rh + gap);
+        const float y = top + 3 + (n - first) * (rh + gap);
         const bool in_hand = n == hand, sounding = l.used() && pad_voices(s.heads, int(kit), l.sample).sounding > 0;
         ListRow r; // a list row (ui::list_row): the one in hand raised with the accent bar, a sounding one tinted
         r.number = juce::String(n + 1); r.current = in_hand; r.accent = c; r.h = rh; r.lane = px + pw - lane_x - 1; // the names end 6 px before the lane
@@ -479,6 +494,7 @@ ui::SoftKeys tune_keys(const Snapshot& s) {
     const auto& pad = sampler_pad(s);
     const auto tuning = pad_tuning(s.project.samples[pad.sample % sample_slots], pad);
     ui::SoftKeys keys {{tuning.known ? "TUNE " + juce::String(note_letter(unsigned(tuning.pitch_class))) : juce::String("TUNE"), "", ""}, -1, colour_of(s)};
+    keys.same_name = 1; // no note found: TUNE, the page's own word, and still a Shift job
     if (!tuning.known || warped_by_pitch(s)) keys.tints[0] = colour::dim;
     return keys;
 }
@@ -1102,9 +1118,10 @@ ui::SoftKeys stage_keys(const Snapshot& s) {
         keys.labels[n] = stage_page_at(t, n, sub).key;
         if (stage_page_at(t, n, sub).kind == StageKind::PluginSound && !plugin_has_presets(s)) keys.labels[n] = "PLUG-IN"; // its face
         if (stage_page_at(t, n, sub).kind == StageKind::Trim && instrument) keys.labels[n] = "ZONES"; // round 3 "instrument C"
+        if (stage_opens_edit(t, n)) keys.glyphs[n] = Icon::ArrowRight; // EDIT: a page of its own
         const unsigned shown = stage_shown(g, n, skip); // an instrument pad's B1: no LAYERS, three dots
         keys.dots[n] = uint8_t(shown > 1 ? shown : 0);
-        keys.dot_at[n] = uint8_t(stage_shown_at(g, n, sub, skip));
+        keys.dot_at[n] = uint8_t(n == at.group ? stage_shown_at(g, n, sub, skip) : no_dot);
     }
     return keys;
 }
@@ -1121,6 +1138,8 @@ ui::SoftKeys plugin_shift_keys(const Snapshot& s) {
     const auto& t = s.track();
     const bool chosen = t.plugin < max_plugins;
     ui::SoftKeys keys {{"PLUG-INS", plugin_has_presets(s) ? "PRESETS" : "", chosen ? "TRANSPORT" : ""}, -1, colour_of(s)};
+    keys.glyphs[0] = Icon::ArrowRight; // PLUG-INS and PRESETS are pages of their own
+    if (keys.labels[1].isNotEmpty()) keys.glyphs[1] = Icon::ArrowRight;
     if (chosen) { keys.toggles = 4; keys.lit = s.project.plugins[t.plugin].transport ? 4 : 0; }
     return keys;
 }
@@ -1173,7 +1192,7 @@ void plugin_sound_picture(Paint& p, const Snapshot& s) {
     }
 }
 
-// A page that is a thing on or off (FOLLOW and CLOUD on a kit, ARP, CHORD) says it with an LED after its key's label,
+// A page that is a thing on or off (FOLLOW and CLOUD on a kit, ARP, CHORD, MIDI FX) says it with an LED after its key's label,
 // lit while on (SoftKeys::toggles), and no header pill. The stock profile keeps the stock app's pills.
 bool stock_pills(StageKind kind) { return kind == StageKind::Arp || kind == StageKind::Chord ? stock_controls() : stock_sample_mode(); }
 void page_led(ui::SoftKeys& keys, const Snapshot& s, StageKind kind) {
@@ -1184,6 +1203,7 @@ void page_led(ui::SoftKeys& keys, const Snapshot& s, StageKind kind) {
     else if (kind == StageKind::Cloud) on = t.pads[t.last_pad % sampler_pads].cloud ? 1 : 0;
     else if (kind == StageKind::Arp) on = t.arp ? 1 : 0;
     else if (kind == StageKind::Chord) on = t.chord ? 1 : 0;
+    else if (kind == StageKind::NoteFx) on = note_fx_lit(t) ? 1 : 0; // an effect that does something is on
     if (on < 0) return;
     const auto bit = uint8_t(1u << unsigned(keys.active));
     keys.toggles |= bit;
@@ -1218,6 +1238,32 @@ HeaderItem kit_pill(const Snapshot& s) {
     auto name = pad_name(s, t.last_pad % sampler_pads);
     if (t.engine == EngineKind::Keygroup) return pill(name.isNotEmpty() ? name_case(name) : juce::String("EMPTY"), colour_of(s)); // one sound: no pad to name
     return pill(juce::String(label) + (name.isNotEmpty() ? dot + name_case(name) : dot + "EMPTY"), colour_of(s));
+}
+
+// The page's Shift row, as soft() answers; none: the page has no Shift jobs on B1-B3.
+std::optional<SoftKeys> stage_shift_keys(const Snapshot& s, const StagePage& page, bool frozen) {
+    const auto& t = s.track();
+    if (!t.used()) return {}; // what it becomes: BACK or CANCEL alone
+    const auto c = colour_of(s);
+    std::optional<SoftKeys> keys;
+    if (frozen) { // freeze plan F2d: B3 DEEP FREEZE, the plug-ins let go; nothing on a track that is deep already
+        const bool deep = s.freeze[s.ui.track % track_count].state == FreezeState::Deep;
+        keys = SoftKeys {{"", "", deep ? "" : "DEEP FREEZE"}, -1, c};
+        if (!deep) { keys->glyphs[2] = Icon::DeepSnow; keys->tints[2] = colour::ice; }
+        if (own_marks()) return keys; // on a kit's TRIM, LAYERS and TUNE too: their own jobs wait while it is frozen
+    }
+    const bool stock_kit = stock_sample_mode() && stage_kit_page(page.kind) != PageId::Count; // the stock app's Sample mode: on every kit page
+    if ((page.kind == StageKind::Trim || stock_kit) && t.engine == EngineKind::Sampler && !instrument_pad(s)) { // the old Trim's Shift jobs on B1 and B2
+        // and STEMS on B3 (shell/stems_jobs.cpp), where the pad holds a sample; the stock app's FLATTEN (Resample Pad) there
+        const bool stems = sampler_pad(s).used();
+        keys = SoftKeys {{"LOOP LOCK", "NORMALIZE", stock_kit ? "FLATTEN" : stems ? "STEMS" : ""}, -1, c};
+        keys->toggles = 1; keys->lit = sampler_pad(s).loop_lock ? 1 : 0; keys->leds[0] = c;
+        if (stems && !stock_kit) keys->glyphs[2] = Icon::Layers;
+    }
+    if (page.kind == StageKind::Layers && t.engine == EngineKind::Sampler) keys = layers_keys(s);
+    if (page.kind == StageKind::Tune && !stock_kit && tuner_shown(s)) keys = tune_keys(s); // a kit pad, or a keygroup's one sample
+    if (!frozen && t.engine == EngineKind::Plugin && stage_plugin_page(page.kind)) keys = plugin_shift_keys(s);
+    return keys;
 }
 
 void draw(Paint& p, const Snapshot& s) {
@@ -1270,21 +1316,7 @@ void draw(Paint& p, const Snapshot& s) {
     h.right.push_back(tag_of(s, s.ui.track));
     auto keys = stage_keys(s);
     if (!frozen) page_led(keys, s, page.kind);
-    if (frozen && s.ui.shift) { // freeze plan F2d: B3 DEEP FREEZE, the plug-ins let go
-        bool deep = s.freeze[s.ui.track % track_count].state == FreezeState::Deep;
-        keys = SoftKeys {{"", "", deep ? "" : "DEEP FREEZE"}, -1, c};
-        if (!deep) { keys.glyphs[2] = Icon::DeepSnow; keys.tints[2] = colour::ice; }
-    }
-    const bool stock_kit = stock_sample_mode() && stage_kit_page(page.kind) != PageId::Count; // the stock app's Sample mode: on every kit page
-    if (s.ui.shift && (page.kind == StageKind::Trim || stock_kit) && t.engine == EngineKind::Sampler && !instrument_pad(s)) // the old Trim's Shift jobs on B1 and B2
-        { // and STEMS on B3 (shell/stems_jobs.cpp), where the pad holds a sample; the stock app's FLATTEN (Resample Pad) there
-            const bool stems = sampler_pad(s).used();
-            keys = SoftKeys {{"LOOP LOCK", "NORMALIZE", stock_kit ? "FLATTEN" : stems ? "STEMS" : ""}, -1, c}; keys.toggles = 1; keys.lit = sampler_pad(s).loop_lock ? 1 : 0; keys.leds[0] = c;
-            if (stems && !stock_kit) keys.glyphs[2] = Icon::Layers;
-        }
-    if (s.ui.shift && page.kind == StageKind::Layers && t.engine == EngineKind::Sampler) keys = layers_keys(s);
-    if (s.ui.shift && page.kind == StageKind::Tune && !stock_kit && tuner_shown(s)) keys = tune_keys(s);
-    if (s.ui.shift && !frozen && t.engine == EngineKind::Plugin && stage_plugin_page(page.kind)) keys = plugin_shift_keys(s);
+    if (auto shift = stage_shift_keys(s, page, frozen)) keys = key_rows(s, std::move(keys), std::move(*shift));
     if (!t.used()) { // what it becomes: B1 BACK to the types, or CANCEL to the nearest track that is not empty
         bool any = s.ui.new_sources;
         for (const auto& other : s.project.tracks) any |= other.used();
@@ -1295,6 +1327,7 @@ void draw(Paint& p, const Snapshot& s) {
         draw_plugin_page(p, s, t.plugin, keys);
         return;
     }
+    if (page.kind == StageKind::NoteFx && draw_note_fx_over(p, s, keys, h)) return; // its sheet, its picker, an effect's full page
     frame(p, s, keys, h);
     if (!t.used()) { new_track_picture(p, s); return; }
     if (frozen) { frozen_picture(p, s); return; }
@@ -1309,6 +1342,7 @@ void draw(Paint& p, const Snapshot& s) {
     case StagePicture::Arp: arp_picture(p, s); break;
     case StagePicture::Chord: chord_picture(p, s); break;
     case StagePicture::Fx: fx_picture(p, s); break;
+    case StagePicture::NoteFx: draw_note_fx(p, s); break;
     case StagePicture::Wave: wave_picture(p, s, page); break;
     case StagePicture::Route: route_picture(p, s); break;
     case StagePicture::Program: program_picture(p, s); break;
@@ -1322,26 +1356,8 @@ void draw(Paint& p, const Snapshot& s) {
     }
 }
 
-// A PLUGIN track's rows of parameters (the panel knows how many).
-void plugin_rows(Context& c, int delta) {
-    unsigned entry = c.track().plugin;
-    if (entry >= max_plugins || c.ui.plugin_panel.entry != entry || !c.ui.plugin_panel.rows) return;
-    auto& row = c.ui.plugin_row[entry];
-    row = uint16_t(std::clamp<int>(row + delta, 0, c.ui.plugin_panel.rows - 1));
-    c.ui.plugin_panel.row = row;
-    c.plugin_panel_at = 0; // its cards again at once
-}
-
-// Minus / Plus on a plug-in's page: the first row of the page after, or of the page before.
-void plugin_page_step(Context& c, int way) {
-    unsigned entry = c.track().plugin;
-    const auto& panel = c.ui.plugin_panel;
-    if (entry >= max_plugins || panel.entry != entry || !panel.rows) return;
-    unsigned to = way > 0 ? panel.next_page : panel.prev_page;
-    plugin_rows(c, int(to) - int(panel.row));
-}
-
 void soft(Context& c, int key) {
+    if (note_fx_soft(c, key)) return; // MIDI FX: its sheet, its picker, an effect's full page
     const bool zones = stage_instrument(c.project, c.track()); // ZONES: no Trim jobs, no LAYERS
     const auto& page = stage_page_now(c.ui, c.track(), stage_skip(c.project, c.ui, c.track()));
     if (c.ui.shift && c.frozen(c.ui.track) && page.picture != StagePicture::Mix && page.picture != StagePicture::Sends
@@ -1357,8 +1373,8 @@ void soft(Context& c, int key) {
         else if (key == 2) c.open_stems_sheet(); // Shift + B3: the pad's sample into its stems
         return;
     }
-    if (c.ui.shift && page.kind == StageKind::Tune && !stock_kit && c.track().engine == EngineKind::Sampler && !zones) {
-        if (key == 0) c.tune_pad(); // Shift + B1 TUNE
+    if (c.ui.shift && page.kind == StageKind::Tune && !stock_kit && c.track().sampled() && !zones) {
+        if (key == 0) c.tune_pad(); // Shift + B1 TUNE, a keygroup's one sample too
         return;
     }
     if (c.ui.shift && page.kind == StageKind::Layers && c.track().engine == EngineKind::Sampler) {
@@ -1388,6 +1404,7 @@ void soft(Context& c, int key) {
 }
 
 void wheel(Context& c, int delta) {
+    if (note_fx_wheel(c, delta)) return;
     const auto& page = stage_page_now(c.ui, c.track(), stage_skip(c.project, c.ui, c.track()));
     auto cards = page_bindings(c.project, c.ui, c.pattern(), false);
     if (page.kind == StageKind::Preset) { // the sounds, one a detent
@@ -1396,7 +1413,7 @@ void wheel(Context& c, int delta) {
     }
     if (page.kind == StageKind::PluginSound) { c.plugin_preset_turn(delta); return; } // its presets (none: nothing)
     if (page.kind == StageKind::PluginEdit || page.kind == StageKind::PluginScreen) { // its own screen's wheel, else its rows
-        if (!c.plugin_screen_input(ScreenKey::Wheel, delta)) plugin_rows(c, delta);
+        if (!c.plugin_screen_input(ScreenKey::Wheel, delta)) step_plugin_rows(c, c.track().plugin, delta);
         return;
     }
     int n = stage_focus(c.ui, c.track());
@@ -1424,6 +1441,7 @@ void push(Context& c) {
         c.open_stage_chain(c.ui.fx_cursor[UiState::cursor_of(chain)] >= c.project.chain(chain).count());
         return;
     }
+    if (page.kind == StageKind::NoteFx) { note_fx_push(c); return; }
     if (page.kind == StageKind::PluginSound) { // the whole list (PRESETS; B1 there comes back)
         c.stage_tick(UINT32_MAX);
         if (t.plugin < max_plugins && c.ui.plugin_panel.entry == t.plugin && c.ui.plugin_panel.programs) c.open_plugin_presets(t.plugin);
@@ -1447,9 +1465,10 @@ void nudge(Context& c, int way) {
     if (stock_controls()) { wheel(c, way); return; } // the stock app: − / + step the selected value, as the wheel
     const auto kind = stage_page_now(c.ui, c.track(), stage_skip(c.project, c.ui, c.track())).kind;
     if (kind == StageKind::PluginEdit || kind == StageKind::PluginScreen) { // its own screen's, else its pages
-        if (!c.plugin_screen_input(ScreenKey::Step, way)) plugin_page_step(c, way);
+        if (!c.plugin_screen_input(ScreenKey::Step, way)) step_plugin_page(c, c.track().plugin, way);
         return;
     }
+    if (kind == StageKind::NoteFx && c.track().used()) { note_fx_nudge(c, way); return; }
     if (kind == StageKind::Fx && c.track().used()) { // the effect before or after, the plus after the last (as the mixer's FX block)
         const unsigned chain = stage_fx_chain(c.track(), c.ui.track);
         fx_door_step(c.ui, c.project.chain(chain), chain, way);
@@ -1471,8 +1490,14 @@ void kit_page(Paint& p, const Snapshot& s, StageKind kind, int row) {
     h.right.push_back(tag_of(s, s.ui.track));
     auto keys = sampler_keys(s.ui.page, colour_of(s));
     page_led(keys, s, kind);
-    frame(p, s, s.ui.shift && kind == StageKind::Layers ? layers_keys(s)
-                : s.ui.shift && kind == StageKind::Tune && tuner_shown(s) ? tune_keys(s) : keys, h);
+    if (kind == StageKind::Layers) {
+        auto shift = layers_keys(s);
+        if (own_marks()) { shift.labels[2] = keys.labels[2]; shift.dots[2] = keys.dots[2]; shift.dot_at[2] = keys.dot_at[2]; } // B3 steps its pages with Shift held too
+        keys = key_rows(s, std::move(keys), std::move(shift));
+    } else if (kind == StageKind::Tune && tuner_shown(s)) {
+        keys = key_rows(s, std::move(keys), tune_keys(s));
+    }
+    frame(p, s, keys, h);
     StagePage page {"", kind, StagePicture::Wave};
     wave_picture(p, s, page);
     if (row >= 0) page_dots(p, zone::width - zone::pad - 64, bottom - 9, 2, row, colour_of(s), true); // beside the length
@@ -1481,7 +1506,7 @@ void kit_page(Paint& p, const Snapshot& s, StageKind kind, int row) {
 // Stage's B1-B3 for the selected track, as Sample held's pads (Pads, Keys) name them: where each opens Stage.
 ui::SoftKeys sound_keys(const Snapshot& s) {
     auto keys = stage_keys(s);
-    if (s.ui.page != PageId::Stage) keys.active = -1; // not on Stage: none lit
+    if (s.ui.page != PageId::Stage) { keys.active = -1; keys.dot_at.fill(no_dot); } // not on Stage: none lit
     if (!s.track().used()) keys = ui::SoftKeys {{"", "", ""}, -1, colour_of(s)};
     return keys;
 }

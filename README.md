@@ -47,7 +47,8 @@ Akai app starts as before.
 </table>
 
 The course has **nine modules and 39 short lessons**, about two hours in all.
-It is written and spoken in **English, French, German, Italian and Spanish**.
+It is written and spoken in **English, French, German, Italian, Spanish, Polish,
+Chinese, Japanese and Korean**.
 
 | | Module | What you learn |
 | --- | --- | --- |
@@ -94,7 +95,7 @@ separation runs in your browser or on the MPC.
 <table>
   <tr>
     <td width="33%"><img src="docs/images/screens/chop.png" alt="Chop"><br><b>Chop</b>: up to 128 slices</td>
-    <td width="33%"><img src="docs/images/screens/patterns.png" alt="Patterns"><br><b>Patterns</b>: 128 per track</td>
+    <td width="33%"><img src="docs/images/screens/patterns.png" alt="Clips"><br><b>Clips</b>: 128 per track</td>
     <td width="33%"><img src="docs/images/screens/roll.png" alt="Piano roll"><br><b>Piano roll</b>: edit every note</td>
   </tr>
   <tr>
@@ -113,7 +114,7 @@ separation runs in your browser or on the MPC.
 - **Sampling**: WAV, MP3, FLAC, Ogg Vorbis and AIFF; trim, chop, warp,
   resample and 16 Levels.
 - **Sequencing**: steps, piano roll, parameter locks, ratchets, trig
-  conditions, sequences and scenes.
+  conditions, scenes and a song.
 - **Plug-ins**: VST3, LV2, CLAP and VST2 built for ARM Linux, and Open MPC
   plug-ins. HS Effects and ten more come with the release (see
   [Plug-ins](docs/guide/plug-ins.md)).
@@ -140,7 +141,7 @@ Perfect'OS exists because these people share theirs.
 | [Schwung Stems](https://github.com/charlesvestal/schwung-stems) | Charles Vestal | The idea of running Spleeter on a sampler |
 | [SampleBoot](https://github.com/pxcm/SampleBoot) | pxcm | The boot menu Perfect'OS works with, to keep several systems on one card |
 
-**What Perfect'OS adds**: the spoken course and its five languages, the help
+**What Perfect'OS adds**: the spoken course and its nine languages, the help
 on the device, Beat-Train, Song to Kit, the French documentation, its own web
 pages, boot art and sound, and the demo song "Le Cercle" by Cris Tof.
 
@@ -208,7 +209,7 @@ your own signing key, with its public half in `src/melodee/shell/update.h`.
 
 | Path | Contents |
 | --- | --- |
-| `courses/` | The lessons, in five languages |
+| `courses/` | The lessons, in nine languages |
 | `src/melodee/` | The app: pages, shell, design system and web pages |
 | `base/` | sample-base: drivers, runtime and install scripts |
 | `core/` | ellic-core: the engine, the model and shared files |

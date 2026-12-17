@@ -105,8 +105,7 @@ void draw(Paint& p, const Snapshot& s) {
     if (ui.copying == UiState::Copying::Notes) h.left.push_back(pill("COPY", c));          // Push pastes the marked notes
     h.right.push_back(tag_of(s, ui.track));
     bool sheet = ui.sheet_open && focused;
-    SoftKeys keys {{seq_b1_key(s), "ROLL", motion_key(s)}, 1, c};
-    keys.dots[1] = 2; keys.dot_at[1] = ui.trig_cards ? 1 : 0; // ROLL again: the TRIG row of cards
+    SoftKeys keys = seq_keys(s); // ROLL again: TRIG, the note's other cards
     if (sheet) keys = SoftKeys {{"BACK", "", ""}, -1, c, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}}; // the cards: wheel and Push
     frame(p, s, keys, h);
 
@@ -275,18 +274,18 @@ void pad(Context& c, unsigned pad, uint8_t velocity, bool down) {
     if (!down && c.ui.held_note == int(pad)) c.ui.held_note = -1; // its cards back from the locks
     if (c.ui.roll_pad_wrote == int(pad)) c.ui.roll_pad_wrote = -1; // a new press, or let go: its note stays
     if (!down || !c.track().used()) return;
-    if (c.ui.sheet_open) c.ui.sheet_open = false; // a pad leaves the sheet and writes as ever
+    if (c.ui.sheet_open) c.ui.sheet_open = false; // a pad leaves the sheet and does its job
     if (c.ui.recording && c.host.playing()) return; // played in live by Seq Record
     const auto& t = c.track();
     const int lane = roll_lane(t);
     if (lane >= 0) { // 16 Levels on a kit: its pad at this pad's pitch, velocity and cutoff, as Seq Record keeps it
         auto level = levels_of(c.project, t, pad);
         if (level.none) return; // Zones: a pad past the instrument's last key
-        roll_write(c, lane, uint8_t(level.velocity ? level.velocity : velocity), level.semitones, level.cutoff);
+        roll_play(c, lane, uint8_t(level.velocity ? level.velocity : velocity), level.semitones, level.cutoff);
     } else {
         int v = t.layout == PadLayout::Levels ? level_velocity(pad) : velocity;
         const size_t before = c.pattern().events.size();
-        roll_write(c, pad_key(c.project, t, pad), uint8_t(v));
+        roll_play(c, pad_key(c.project, t, pad), uint8_t(v));
         if (c.pattern().events.size() > before) { // written: Shift while it is held takes it back (issue 110)
             int at = roll_focus(c.pattern(), c.ui, lane);
             if (at >= 0) {

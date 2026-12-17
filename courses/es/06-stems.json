@@ -253,8 +253,8 @@
           "pads": [
             11
           ],
-          "voix": "Una última herramienta, el resampleo: grabar lo que toca la MPC para convertirlo en un sample. En tu proyecto, mantén Shift, toca el pad 11, y luego un pad vacío. Todo tu patrón cae en ese pad, listo para trocearlo con Chop. Pulsa la rueda para terminar.",
-          "plus": "Resample toma el patrón seleccionado con todas las pistas que están sonando. En la página Song, graba el tema entero.",
+          "voix": "Una última herramienta, el resampleo: grabar lo que toca la MPC para convertirlo en un sample. En tu proyecto, mantén Shift, toca el pad 11, y luego un pad vacío. Todo tu clip cae en ese pad, listo para trocearlo con Chop. Pulsa la rueda para terminar.",
+          "plus": "Resample toma el clip seleccionado con todas las pistas que están sonando. En la página Song, graba el tema entero.",
           "termes": [
             "resample",
             "pattern",

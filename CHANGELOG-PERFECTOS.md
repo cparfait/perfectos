@@ -8,16 +8,66 @@ Perfect'OS's (NOTICE, section 7(c)).
 Each version is signed and shipped as `PerfectOS-MPC-Sample-<version>.zip`.
 The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
-and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`, `0.4.6`.
+and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`, `0.4.6`, `0.4.7`.
 
-## 0.4.6 (not released yet)
+## 0.4.7 (not released yet)
 
 - **MPC Quest on LEARN**: the last card opens eight practice games by
   mattaereal, full screen: timing, ear training, building a beat, chopping
   and more. The kick is on pad 1, the snare on pad 2, the hi-hat on pad 3.
   **SHIFT** + **STOP** or **POWER** comes back to LEARN, with the project as
-  you left it. It is in the lessons' five languages. Scores are in `PerfectOS/Quest`, exported beats in
-  `PerfectOS/Samples/Quest`.
+  you left it. It speaks the lessons' nine languages. Scores are in
+  `PerfectOS/Quest`, exported beats in `PerfectOS/Samples/Quest`.
+
+## 0.4.6 (2026-12-17)
+
+- **Four more languages: Polish, Chinese, Japanese and Korean**, nine in all
+  with English, French, German, Italian and Spanish. The lessons speak them
+  with a woman's voice, and the first start, the course titles, the pages'
+  help (**HELP**) and the web page are written in them. The MPC's own pages
+  stay in English.
+- **Everything translated that was not**: **HELP** was in English and French
+  only, and so were the manual, the quickstart and the cheat sheet of the web
+  page. All nine languages have them now.
+- **Melodee 0.18.1**: Melodee's lines 0.15 to 0.18, merged. In use, the
+  changes you will notice are:
+  - **Patterns are now clips, and sequences are now scenes**, on every page,
+    in the messages and in the manual. Only the words change. The **SEQ** and
+    **SEQ RECORD** buttons keep the names printed on the MPC.
+  - **MIDI FX** on kits, plug-in, keygroup and MIDI tracks (**B2** on Stage):
+    **STRUM**, **ECHO**, **SCALE**, **RANDOM** and MIDI FX plug-ins, up to
+    four in a chain.
+  - **Effects on the input**: **B2** (**FX**) on Record. A guitar or a
+    microphone plays through up to six effects, recorded or not
+    (**REC WET**). Knob FX on the input is now **SHIFT** + **B2**.
+  - **Roll writes notes only with SEQ RECORD on.** With it off, the pads just
+    play.
+  - **Projects**: **STARRED** and **RECENT** lists, **FIND** by name, a
+    folder to pick in **SAVE AS**, which now asks before it saves over a
+    project. A project opens on the track it was saved on.
+  - **Names are typed like on a phone**: one tap a letter, and the word is
+    found.
+  - **LOAD KIT opens on an empty kit too**, and a kit brings its send
+    effects. A pad holds up to eight layers (four before).
+  - **Song**: a whole scene placed at once (**INSERT INTO SONG**), a clip
+    moved (**MOVE CLIP**), and the follow action **Return**.
+  - **Track mutes and Flex Beat record to Motion**; the Looper takes foot
+    pedals; **STEMS** makes only the parts you ask for.
+  - **Seven more metronome sounds** (Settings > **SEQ**) and **Vivid** pad
+    colours (Settings > **PADS**).
+  - Settings and projects survive a crash or a power cut, and renaming a
+    project no longer writes over another one.
+  - Melodee 0.15 to 0.18's other fixes: see [CHANGELOG.md](CHANGELOG.md).
+- **Projects of 0.4.5 open as before.** Going back, 0.4.5 opens a project of
+  0.4.6 without its MIDI FX, its pad layers 5 to 8 and its Flex Beat lanes on
+  Motion, and saving it there removes them.
+- **A plug-in zip can hold `PerfectOS/Plugins` or `Melodee/Plugins`**: both
+  install in the right place, a companion screen with them.
+- **The courses say clip and scene**, in every language, and follow
+  Record's new key and the new way to type a name.
+- **Both guides up to date**: the English guide is Melodee's 0.18.1 one with
+  Perfect'OS's names, and the French guide, its quick start, its cheat sheet
+  and its glossary follow it.
 
 ## 0.4.5 (2026-12-17)
 

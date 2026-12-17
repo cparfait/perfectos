@@ -12,6 +12,8 @@ import re
 import shutil
 import sys
 import tempfile
+import importlib.util
+import subprocess
 import unittest
 from urllib.parse import unquote
 
@@ -28,6 +30,7 @@ SCHEME = ("http://", "https://", "mailto:", "#", "/")
 # The docs link into the submodules (base/docs/APPS.md, sdk/melodee-screen):
 # a checkout without `git submodule update --init` cannot check those, so they
 # are skipped rather than reported as broken.
+LANGUAGES = ("en", "de", "it", "es", "pl", "zh", "ja", "ko")  # beside French (shell/settings.h language_codes)
 SUBMODULES = ("base", "core", "sdk")
 
 
@@ -113,6 +116,23 @@ class DocsTests(unittest.TestCase):
         self.assertEqual(sorted(english - french), [], "English chapters with no French one")
         self.assertEqual(sorted(french - english), [], "French chapters with no English one")
 
+    def test_the_manual_is_whole_in_every_language(self):
+        def shape(path):  # its headings' levels: a chapter left behind by its English one shows here
+            return [len(m) for m in re.findall(r"^(#{1,6})\s", re.sub(r"^```.*?^```", "", path.read_text(encoding="utf-8"), flags=re.M | re.S), re.M)]
+
+        sources = ["GUIDE.md", "QUICKSTART.md", "cheat-sheet.md"] + [f"guide/{path.name}" for path in sorted((DOCS / "guide").glob("*.md"))]
+        for language in LANGUAGES[1:]:
+            for name in sources:
+                with self.subTest(language=language, file=name):
+                    path = DOCS / language / name
+                    self.assertTrue(path.is_file(), f"{path.relative_to(ROOT)} is missing")
+                    self.assertEqual(shape(path), shape(DOCS / name))
+
+    @unittest.skipUnless(importlib.util.find_spec("fontTools"), "needs fontTools")
+    def test_the_screen_has_every_eastern_letter(self):
+        result = subprocess.run([sys.executable, str(ROOT / "tools/gen_cjk_fonts.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_the_generated_guide_index_lists_every_chapter(self):
         listed = re.findall(r"^\d+\. \[[^\]]+\]\(guide/([\w-]+)\.md\)", GENERATED_INDEX.read_text(encoding="utf-8"), re.M)
         chapters = sorted(path.stem for path in (DOCS / "fr/guide").glob("*.md"))
@@ -146,7 +166,7 @@ class DocsTests(unittest.TestCase):
 
         reference = {path.name: shape(path) for path in sorted((ROOT / "courses/fr").glob("*.json"))}
         self.assertTrue(reference, "no course to check")
-        for language in ("en", "de", "it", "es"):
+        for language in LANGUAGES:
             for name, expected in reference.items():
                 with self.subTest(language=language, course=name):
                     path = ROOT / "courses" / language / name

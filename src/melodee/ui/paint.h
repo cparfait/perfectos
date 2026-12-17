@@ -89,9 +89,24 @@ struct ControlsSeen {
     bool keys_drawn = false, knobs_drawn = false;
     std::array<juce::String, 3> keys, knobs;
     std::array<bool, 3> back {}; // a key drawn with the Back icon
+    // The soft row's tabs as drawn (ui::SoftKeys), for the console's L1 / R1 (melodee/console/): the page's own key,
+    // each key's cycle of pages and the one in view, the toggles.
+    int active = -1;
+    std::array<uint8_t, 3> dots {}, dot_at {};
+    uint8_t toggles = 0, lit = 0;   // and the LEDs that are on
+    uint8_t shift = 0;              // keys with the Shift arrow, a bit each
+    std::array<float, 3> group {};  // each key's drawn width: glyphs, label, LED and arrow
+    // A grid of cells laid out as the pads (Patterns, Sequences, the tracks), each pad's (0-15) at 320 x 240, for
+    // the console's cursor over them; a bit each drawn.
+    std::array<juce::Rectangle<float>, 16> cells {};
+    uint16_t cells_drawn = 0;
 };
 void audit_controls(ControlsSeen* sink);
 ControlsSeen* controls_sink();
+// A page's grid: pad `pad`'s cell where it is drawn (nothing unless a sink is set).
+inline void report_cell(unsigned pad, float x, float y, float w, float h) {
+    if (auto* seen = controls_sink()) { seen->cells[pad % 16] = {x, y, w, h}; seen->cells_drawn = uint16_t(seen->cells_drawn | 1u << (pad % 16)); }
+}
 
 // Style shorthands that match the boards.
 inline Paint::Text caps_text(juce::Colour c, float size = type::caps) { return {size, Weight::SemiBold, c, true}; }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
+#include "melodee/shell/looper_jobs.h"
 #include "melodee/shell/midi_io.h"
 #include "melodee/shell/app_profile.h"
 #include "melodee/engine/engine_host.h"
@@ -115,15 +116,13 @@ void Context::midi_learn(unsigned row) {
     if (midi_learning() && ui.midi_learn_row == row) { ui.midi_learn_until = 0; notice(ui::Icon::Din, "Learn off"); return; }
     ui.midi_learn_row = uint8_t(row);
     ui.midi_learn_until = std::max<uint32_t>(now + learn_ms, 1);
-    notice(ui::Icon::Din, row == PresetCcRow ? "Turn knob right" : row == PlayCcRow || row == RecordCcRow ? "Press button" : "Move control");
+    notice(ui::Icon::Din, row == PresetCcRow ? "Turn knob right" : row == PlayCcRow || row == RecordCcRow || midi_row_loops(row) ? "Press button" : "Move control");
 }
 
 bool Context::midi_learning() const { return ui.midi_learn_until && now < ui.midi_learn_until && ui.page == PageId::MidiConfig; }
 
 void Context::learned_midi(unsigned row) {
-    const auto& m = ui.settings.midi;
-    const unsigned cc = row == TrackCcRow ? m.track_cc : row == PatternCcRow ? m.pattern_cc : row == SceneCcRow ? m.scene_cc
-                      : row == PlayCcRow ? m.play_cc : row == RecordCcRow ? m.record_cc : m.preset_cc;
+    const unsigned cc = midi_row_choice(ui.settings, track(), row);
     notice(ui::Icon::Din, "CC " + std::to_string(cc) + " learned"); // the row, its channel and the knob's mode: on the page
     if (store) store->save_settings(ui.settings.text());
 }
@@ -178,10 +177,11 @@ void MidiIo::receive(Context& c, const MidiPortInfo& port, const MidiPacket& pac
     if (knob) { remote_knob(c, unsigned(m.getChannel()), unsigned(m.getControllerNumber()), unsigned(m.getControllerValue())); return; }
     if (remote.kind != RemoteJob::Kind::None) { do_remote(c, remote); return; }
     // Roadmap P4 (docs/MIDI_TRACKS.md M3): a channel message for a MIDI track goes out again on its own port and channel
-    // (notes, pressure, bend; CCs as they came), unless it would come straight back in (the input is one of its
-    // outputs and the channel is its own: the instrument wants Local Off); Thru then skips it, so nothing doubles.
+    // (notes, pressure, bend; CCs and program changes as they came), unless it would come straight back in (the input
+    // is one of its outputs and the channel is its own: the instrument wants Local Off); Thru then skips it, so nothing
+    // doubles.
     uint16_t echo = 0;
-    if (packet.size <= 3 && packet.bytes[0] >= 0x80 && packet.bytes[0] < 0xf0 && !m.isProgramChange()) {
+    if (channel_message && !(m.isProgramChange() && program_launches(config, unsigned(m.getChannel()), config_port))) {
         uint16_t tracks = note_tracks(config, own, heard, c.ui.track, unsigned(m.getChannel()), config_port);
         for (unsigned t = 0; t < track_count; ++t) {
             const auto& tr = c.project.tracks[t];
@@ -258,16 +258,17 @@ void MidiIo::receive(Context& c, const MidiPortInfo& port, const MidiPacket& pac
     int channel = m.getChannel();
     if (m.isController()) banks.control(unsigned(channel), unsigned(m.getControllerNumber()), unsigned(m.getControllerValue()));
     if (m.isProgramChange()) {
+        if (echo) echo_raw(c, packet.bytes.data(), packet.size, echo, packet.timestamp_ns);
         if (config.program_change == program_plugin) { // the plug-ins of the tracks a note on its channel would play
             c.midi_program(note_tracks(config, own, heard, c.ui.track, unsigned(channel), config_port),
                            banks.place(unsigned(channel), unsigned(m.getProgramChangeNumber())));
             return;
         }
-        if (!config_port || config.program_change != program_sequence || (config.in_channel && config.in_channel != channel)) return;
+        if (!program_launches(config, unsigned(channel), config_port)) return;
         int pattern = m.getProgramChangeNumber();
         if (pattern >= int(pattern_count)) return;
         c.launch_scene(unsigned(pattern), true); // sequence n, as a pad on Sequences
-        c.notice(ui::Icon::Din, "SEQ " + std::to_string(pattern + 1)); // by program change
+        c.notice(ui::Icon::Din, "Scene " + std::to_string(pattern + 1)); // by program change
         return;
     }
     uint16_t tracks = note_tracks(config, own, heard, c.ui.track, unsigned(channel), config_port);
@@ -352,15 +353,11 @@ void MidiIo::remote_knob(Context& c, unsigned channel, unsigned cc, unsigned val
     if (c.midi_learning()) {
         const unsigned row = c.ui.midi_learn_row;
         if (!learn.take(c.ui.midi_learn_until, channel, cc, value, row == PresetCcRow ? learn_values : 1, c.now)) return;
+        midi_row_learned(c.ui.settings, c.track(), row, cc);
         if (row == PresetCcRow) {
-            m.preset_cc = uint8_t(cc);
             m.preset_knob = guess_knob(learn.values);
             preset_last = -1;
-        } else if (row == TrackCcRow) m.track_cc = uint8_t(cc);
-        else if (row == PatternCcRow) m.pattern_cc = uint8_t(cc);
-        else if (row == PlayCcRow) m.play_cc = uint8_t(cc);
-        else if (row == RecordCcRow) m.record_cc = uint8_t(cc);
-        else m.scene_cc = uint8_t(cc);
+        }
         m.remote_channel = uint8_t(channel);
         c.ui.midi_learn_until = 0;
         c.learned_midi(row);
@@ -372,7 +369,8 @@ void MidiIo::remote_knob(Context& c, unsigned channel, unsigned cc, unsigned val
 }
 
 // Remote: a CC on MIDI Config's Remote channel selects a track, launches a pattern on the selected track or a scene, or
-// presses Play (Stop while playing) or Seq Record (issue 7: a foot pedal, the hands on the keys).
+// presses Play (Stop while playing) or Seq Record (issue 7: a foot pedal, the hands on the keys), or works the Looper
+// (issue 151: the hands on a guitar).
 void MidiIo::do_remote(Context& c, const RemoteJob& job) {
     using K = RemoteJob::Kind;
     switch (job.kind) {
@@ -382,17 +380,20 @@ void MidiIo::do_remote(Context& c, const RemoteJob& job) {
         break;
     case K::Pattern:
         c.pick(c.ui.track % track_count, job.index);
-        c.notice(ui::Icon::Din, "Pattern " + print_pattern_name(job.index));
+        c.notice(ui::Icon::Din, "Clip " + print_pattern_name(job.index));
         break;
     case K::Scene:
         c.launch_scene(job.index);
-        c.notice(ui::Icon::Din, "Sequence " + print_pattern_name(job.index));
+        c.notice(ui::Icon::Din, "Scene " + print_pattern_name(job.index));
         break;
     case K::Play:
         if (c.host.playing()) c.stop();
         else c.play();
         break;
     case K::Record: c.seq_record(); break; // as the button: arm, record now, or stop recording
+    case K::LoopRecord: case K::LoopPlay: case K::LoopUndo: case K::LoopNext:
+        loop_pedal(c, job.kind == K::LoopRecord ? looper::Do::Primary : job.kind == K::LoopPlay ? looper::Do::Toggle : looper::Do::Undo, job.kind == K::LoopNext);
+        break;
     default: break;
     }
 }

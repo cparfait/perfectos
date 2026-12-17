@@ -6,6 +6,7 @@
 #include <cctype>
 #include <cstdio>
 #include <algorithm>
+#include <array>
 #include <filesystem>
 #include <string>
 #include <unordered_map>
@@ -75,6 +76,37 @@ std::vector<CollectedSample> plan_collect(const Project& project, const std::str
     return plan;
 }
 
+// Issue 185: a slot no pad plays, kept for an undo alone (`played` says no), is left out of the plan, so an earlier trim
+// is not copied; its name in the folder stays its own (plan_collect gave it one), so no other file is taken for its
+// copy. One whose file is in the project's folder already stays there while an undo could play it.
+inline void leave_unplayed(std::vector<CollectedSample>& plan, const std::array<bool, sample_slots>& played) {
+    plan.erase(std::remove_if(plan.begin(), plan.end(), [&](const CollectedSample& c) { return c.from != c.to && !played[c.slot % sample_slots]; }), plan.end());
+}
+
+// The slots `played` says no to emptied while the project's file is written, so it names no file only an undo needs;
+// give_back() puts them back in the open project.
+struct UnplayedSample {
+    unsigned slot = 0;
+    SampleRef ref;
+    SampleChop chop;
+};
+inline std::vector<UnplayedSample> take_unplayed(Project& project, const std::array<bool, sample_slots>& played) {
+    std::vector<UnplayedSample> left;
+    for (unsigned n = 0; n < sample_slots; ++n) {
+        if (played[n] || !project.samples[n].used()) continue;
+        left.push_back({n, project.samples[n], project.chops[n]});
+        project.samples.edit(n) = SampleRef {};
+        if (project.chops[n].used()) project.chops.edit(n) = SampleChop {};
+    }
+    return left;
+}
+inline void give_back(Project& project, const std::vector<UnplayedSample>& left) {
+    for (const auto& u : left) {
+        project.samples.edit(u.slot) = u.ref;
+        if (u.chop.used()) project.chops.edit(u.slot) = u.chop;
+    }
+}
+
 // The project's slots set to the copies in `plan`; with `back`, set back to the files they were copied from.
 inline void name_copies(Project& project, const std::vector<CollectedSample>& plan, bool back = false) {
     for (const auto& c : plan) {
@@ -85,19 +117,23 @@ inline void name_copies(Project& project, const std::vector<CollectedSample>& pl
 
 // A project opened from `project_path`: a sample whose file is not where the project names it, but whose name is in
 // the project's own folder (the project moved or renamed with it, or opened from a copy), played from there. True
-// when one was.
+// when one was. A file not saved since it was renamed or copied names the old folder throughout: its own copies are
+// played then too when another project has that folder now, with a sample of the same name.
 inline bool samples_in_project_now(Project& project, const std::string& project_path) {
     namespace fs = std::filesystem;
     if (project_path.empty()) return false;
     const fs::path folder(project_samples_folder(project_path));
     std::error_code e;
     if (!fs::is_directory(folder, e)) return false;
-    bool moved = false;
+    bool saved_here = !samples_folder_made(folder.string()), moved = false;
+    for (size_t n = 0; n < project.samples.size() && !saved_here; ++n)
+        saved_here = project.samples[n].used() && fs::path(project.samples[n].path).parent_path() == folder;
     for (size_t n = 0; n < project.samples.size(); ++n) {
         const auto& ref = project.samples[n];
         if (!ref.used() || ref.instrument() || ref.path[0] != '/') continue;
         const fs::path path(ref.path);
-        if (path.parent_path() == folder || fs::exists(path, e)) continue;
+        if (path.parent_path() == folder) continue;
+        if (fs::exists(path, e) && (saved_here || !samples_folder_made(path.parent_path().string()))) continue;
         const fs::path here = folder / path.filename();
         if (here.string().size() >= sizeof(SampleRef::path) || !fs::exists(here, e)) continue;
         std::snprintf(project.samples.edit(n).path, sizeof(SampleRef::path), "%s", here.string().c_str());

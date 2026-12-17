@@ -1,0 +1,266 @@
+{
+  "id": "08-morceau",
+  "titre": "Zrób utwór",
+  "minutes": 15,
+  "intro": "Zagrasz swoje sceny na żywo, zrobisz z nich utwór na stronie Song, a potem dowiesz się, jak go zapisać, wyeksportować i przenieść na komputer.",
+  "lecons": [
+    {
+      "id": "jouer",
+      "titre": "Zagraj na żywo",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Scena gra w pętli bez końca. Utwór ma początek, środek i koniec. Pomyśl o playliście: twoje sceny to piosenki, a utwór to kolejność, w jakiej je puszczasz. Zacznijmy od nagrania sceny.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Naciśnij Seq Record, żeby przygotować nagrywanie."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Naciśnij Play. Jeden takt metronomu daje ci czas na przygotowanie: to odliczanie.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Poczekaj na koniec odliczania."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Zagraj beat: stopa na padzie 1, werbel na padzie 2, hi-hat na padzie 3. Gdy ci się spodoba, wciśnij enkoder."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Naciśnij Seq Record, żeby skończyć nagrywanie. Odtwarzanie trwa dalej, nie zatrzymuj go. Perfect O.S. zapamiętuje wszystko, co grasz od Play do Stop. To jest jam."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Naciśnij Seq. Strona scen pokazuje twoje szesnaście scen ułożonych jak pady, z numerem 1 w lewym dolnym rogu. Zabarwione pole zawiera nuty."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Uderz w pad 2, żeby uruchomić scenę 2. Startuje w kolejnym takcie, w rytmie. Jest pusta: w twoim utworze będzie pauzą, po angielsku break."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Odczekaj jeden lub dwa takty ciszy, a potem uderz w pad 1, żeby wrócić do swojego beatu."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Niech gra jeszcze kilka taktów, a potem naciśnij Stop. Masz nagrany jam, bez uzbrajania czegokolwiek.",
+          "plus": "Przebieg krótszy niż dwa takty nie jest zachowywany. Perfect'OS przechowuje osiem najnowszych jamów."
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "titre": "Strona Song",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 12",
+          "controle": {
+            "type": "Pad",
+            "id": 11,
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i uderz w pad 12. Oto Song: oś czasu, takt po takcie, z jednym rzędem na ścieżkę. W prawym dolnym rogu jest liczba zachowanych jamów.",
+          "termes": [
+            "piste"
+          ]
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij B1, Jams. Twój jam widać w całości, z uruchomionymi scenami i taktami każdej ścieżki.",
+          "plus": "Najnowszy jest pierwszy; enkoder wybiera inny. B2 go odtwarza, a K1 i K2 wybierają pierwszy i ostatni takt do zachowania."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Naciśnij B3, Take. Wracasz na stronę Song, z blokami w rzędach. Każdy z nich gra klip przez kilka taktów. Kolejność i długość części to aranżacja.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Naciśnij Play. Song gra twój utwór od kursora, część po części."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Naciśnij Stop, żeby go zatrzymać."
+        },
+        {
+          "geste": "EDIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Enkoder przesuwa kursor o jeden takt. Gdy kursor stoi na klipie, B3 wstawia zaraz za nim jego kopię, żeby wydłużyć część, a Erase go usuwa. Shift razem z przyciskiem minus cofa. Spróbuj, potem naciśnij Sample, żeby wrócić, i wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Przyciski plus i minus przeskakują od markera do markera. Pad Bank pokazuje wszystkie szesnaście ścieżek naraz. B2 rozcina klip pod kursorem."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "titre": "Zapis i eksport",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15,
+            "avec": "Shift"
+          },
+          "voix": "Twoja praca mieszka w projekcie, zapisanym na karcie. Przytrzymaj Shift i uderz w pad 16. Strona Project pokazuje Saved, czyli zapisany, albo Unsaved, czyli jeszcze niezapisany.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Tutaj ten projekt ćwiczebny nie jest zachowywany. We własnym projekcie naciśnij B1, Save As, wpisz nazwę padami, jak na telefonie, a potem naciśnij B3, Save. Na razie naciśnij Sample, żeby wrócić.",
+          "plus": "Wystarczy jedno uderzenie na literę, pady 1 i 3 proponują inne słowa. Pad 2 wpisuje spację, pad 12 przełącza na cyfry, pad 16 usuwa, B2 zmienia wielkość liter. Projekt jest w PerfectOS, Projects."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Dobra wiadomość: Perfect O.S. zapisuje też automatycznie. To autozapis, trzy sekundy po twoim ostatnim działaniu, gdy odtwarzanie jest zatrzymane. Nazwa pomaga ci przede wszystkim odnaleźć projekt. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Jeśli autozapis jest wyłączony w ustawieniach, B1 pokazuje Save: naciśnij go za każdym razem, gdy chcesz zapisać."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Eksport to zapisanie utworu do pliku audio, który odtworzy każdy komputer. Na stronie Song naciśnij B1, Export, obróć enkoder do Mixdown, potem B2, żeby nazwać plik, i B3, żeby go zapisać. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Plik WAV trafia do PerfectOS, Mixdowns. 32 bity zmiennoprzecinkowe zachowują najlepszą jakość; 16 bitów to format CD, najbardziej zgodny."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Uwaga na słowo, które może zmylić. Przy eksporcie Stems oznacza jeden plik na ścieżkę, żeby dokończyć miks na komputerze. Nic nie jest rozdzielane: każda część była już osobno w twoim projekcie. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Eksport Stems zapisuje jeden WAV na ścieżkę, na bus, na każdy użyty submiks, na każdy zagrany pad zestawu oraz miks, w PerfectOS, Stems.",
+          "termes": [
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinateur",
+      "titre": "Na komputerze",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Żeby pobrać swoje pliki, połącz MPC z komputerem kablem USB C. W przeglądarce internetowej otwórz perfectos kropka local, a potem zakładkę Files. Możesz słuchać swoich plików WAV i je pobierać, a MPC dalej działa. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Jeśli adres nie odpowiada, spróbuj http://192.168.155.1. Jest też udostępnianie plików: połącz się jako gość i otwórz SD Card."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Inny sposób: na stronie Project naciśnij B2, Open, a potem wybierz SD card access na górze listy. Karta pojawia się jako dysk. Skopiuj pliki, wysuń dysk na komputerze, a potem naciśnij B1, Eject, na MPC. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Żeby zakończyć sesję, naciśnij krótko przycisk Power. Na ekranie wyjścia B2, Power Off, zapisuje projekt i wyłącza MPC. Przy następnym uruchomieniu Perfect O.S. znów otworzy twój projekt. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Brawo! Cała droga za tobą, od pierwszego uderzenia w pad do wyeksportowanego utworu. Dokładnie tak pracuje producent na MPC. Wracaj do lekcji, kiedy chcesz, a przede wszystkim twórz muzykę. Gratulacje! Wciśnij enkoder, żeby zakończyć."
+        }
+      ]
+    }
+  ]
+}

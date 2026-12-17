@@ -253,8 +253,8 @@
           "pads": [
             11
           ],
-          "voix": "Ein letztes Werkzeug, das Resampling: aufnehmen, was die MPC spielt, um es in ein Sample zu verwandeln. Halte in deinem Projekt Shift, schlag auf Pad 11, dann auf ein leeres Pad. Dein ganzes Pattern landet auf diesem Pad, bereit zum Zerschneiden mit Chop. Drück den Drehregler, um abzuschließen.",
-          "plus": "Resample nimmt das ausgewählte Pattern mit allen Spuren auf, die spielen. Auf der Seite Song nimmt es den ganzen Song auf.",
+          "voix": "Ein letztes Werkzeug, das Resampling: aufnehmen, was die MPC spielt, um es in ein Sample zu verwandeln. Halte in deinem Projekt Shift, schlag auf Pad 11, dann auf ein leeres Pad. Dein ganzer Clip landet auf diesem Pad, bereit zum Zerschneiden mit Chop. Drück den Drehregler, um abzuschließen.",
+          "plus": "Resample nimmt den ausgewählten Clip mit allen Spuren auf, die spielen. Auf der Seite Song nimmt es den ganzen Song auf.",
           "termes": [
             "resample",
             "pattern",

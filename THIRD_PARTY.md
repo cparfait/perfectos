@@ -23,12 +23,13 @@ their authors may use, are not in this fork.
 ## Lesson voice
 
 The lessons' spoken steps (made by `courses/make_voice.py` into `build/voice/`,
-shipped in release zips as `autorun/perfectos/lessons/`) use Piper's "tom" French
-voice by Tjiho (https://git.bksp.space/Tjiho/French-tts-model-piper, AGPL-3.0),
-and for English lessons "cori" by Bryce Beattie (LibriVox recordings, public
-domain). Piper itself (GPL-3.0) only makes the files. `courses/VOICE.txt`
-travels with them as `licenses/voice/README.txt`. The voice models are not in
-this repository.
+shipped in release zips as `autorun/perfectos/lessons/`) are synthetic:
+a text-to-speech service for French and English; Piper (GPL-3.0) for German, Italian,
+Spanish and Polish; Kokoro (Apache-2.0) for Chinese and Japanese;
+Supertonic 3 (Open RAIL-M) for Korean. The programs only make the files, and
+neither they nor the voice models are in this repository. `courses/VOICE.txt`
+names each voice, with its licence, and travels with the files as
+`licenses/voice/README.txt`.
 
 ## sample-base
 
@@ -105,8 +106,8 @@ AGPL (`licenses/demo/README.txt`). Perfect'OS copies it to the card's top once a
 LEARN's last card runs the portable core of MPC Quest by mattaereal, https://github.com/mattaereal/mpc-quest at commit
 `eba98b3`, under the MIT License (Copyright (c) 2026 MPC Quest Contributors; `licenses/mpc-quest/LICENSE` in the
 release). `tools/quest.py` fetches it. Only its `src/core` is compiled in, with four on-screen labels reworded for
-Perfect'OS, accented letters added, and its texts and the cartridges' translated by Perfect'OS
-(`tools/quest_<code>.json`); its own screen, audio and MIDI drivers are left out, and `src/melodee/quest/` connects it to Perfect'OS.
+Perfect'OS, accented letters and Chinese, Japanese and Korean ones added (from Noto Sans, `tools/quest_glyphs.txt`),
+and its texts and the cartridges' translated by Perfect'OS (`tools/quest_<code>.json`); its own screen, audio and MIDI drivers are left out, and `src/melodee/quest/` connects it to Perfect'OS.
 Not made or endorsed by mattaereal.
 
 `autorun/perfectos/quest/cartridges/` holds its three cartridges, each with a `LICENSE.txt`:
@@ -210,11 +211,21 @@ Settings > SCREEN > Font offers these, each under the SIL Open Font License
 Authors), Atkinson Hyperlegible Next (The Atkinson Hyperlegible Next Project
 Authors), Space Grotesk (The Space Grotesk Project Authors), IBM Plex Sans
 (IBM Corp., Reserved Font Name "Plex"; embedded unchanged), Manrope (The
-Manrope Project Authors), VT323 (The VT323 Project Authors).
+Manrope Project Authors), VT323 (The VT323 Project Authors). National Park
+(The National Park Project Authors), under the same licence and from the same
+commit, is not offered there: the built-in MIDI FX's screens are set in it.
 `src/melodee/dependencies.py` fetches each with its `OFL.txt` into ignored
 `build/deps/fonts/` against pinned SHA-256 digests. Release zips include
 each `OFL.txt`. Melodee Pixel is Melodee's own (`src/melodee/ui/fonts/`,
 `tools/gen_pixel_font.py`).
+
+Chinese, Japanese and Korean: `src/melodee/ui/fonts/perfect_zh.ttf`,
+`perfect_ja.ttf` and `perfect_ko.ttf` are the few letters Perfect'OS shows,
+cut by `tools/gen_cjk_fonts.py` from Noto Sans SC, JP and KR, Copyright
+2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source',
+under the SIL Open Font License 1.1, from the same google/fonts commit. They
+are tracked here, with their licence (`perfect_cjk-OFL.txt`), which release
+zips include.
 
 ## Engines
 

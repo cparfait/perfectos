@@ -13,7 +13,7 @@
           "controle": {
             "type": "Wait"
           },
-          "voix": "Estoy cargando un kit de batería. Imagina un tiovivo que no deja de pasar delante de ti. En cada vuelta, pones algo encima, y todo vuelve en la vuelta siguiente. El secuenciador de la MPC funciona así: una secuencia suena en bucle y guarda todo lo que tocas.",
+          "voix": "Estoy cargando un kit de batería. Imagina un tiovivo que no deja de pasar delante de ti. En cada vuelta, pones algo encima, y todo vuelve en la vuelta siguiente. El secuenciador de la MPC funciona así: un clip suena en bucle y guarda todo lo que tocas.",
           "termes": [
             "sequence",
             "boucle",
@@ -64,7 +64,7 @@
             "id": 0,
             "avec": "Seq"
           },
-          "voix": "Las notas de tu tema se guardan en un patrón. Un patrón nuevo está en Free: su primera toma fija su duración. Para empezar, mantén Seq y gira K1 hasta dos compases. Un compás dura cuatro tiempos.",
+          "voix": "Las notas de tu tema se guardan en un clip. Un clip nuevo está en Free: su primera toma fija su duración. Para empezar, mantén Seq y gira K1 hasta dos compases. Un compás dura cuatro tiempos.",
           "termes": [
             "pattern",
             "mesure"
@@ -170,7 +170,7 @@
             10
           ],
           "voix": "Nadie toca perfectamente a tiempo. Cuantizar encaja cada golpe en la rejilla, como una regla imantada. Rec Quantize lo hace mientras grabas, y al principio está activado. Shift y el pad 10 lo activan o lo desactivan. Déjalo activado, y luego pulsa la rueda.",
-          "plus": "En la página Patterns, la cabecera muestra un imán con On u Off. Las notas se encajan en Q, la rejilla del patrón.",
+          "plus": "En la página Clips, la cabecera muestra un imán con On u Off. Las notas se encajan en Q, la rejilla del clip.",
           "termes": [
             "quantification"
           ]
@@ -182,7 +182,7 @@
             "id": 13,
             "avec": "Shift"
           },
-          "voix": "Time Correct corrige el ritmo de un patrón ya grabado. Mantén Shift y toca el pad 14. Se abre la página Time Correct: K1 ajusta la intensidad, K2 la rejilla, K3 el swing."
+          "voix": "Time Correct corrige el ritmo de un clip ya grabado. Mantén Shift y toca el pad 14. Se abre la página Time Correct: K1 ajusta la intensidad, K2 la rejilla, K3 el swing."
         },
         {
           "geste": "PRESS PLAY",
@@ -198,7 +198,7 @@
             "type": "Knob",
             "id": 0
           },
-          "voix": "Gira K1, la intensidad, hacia el cien por cien. Con esta intensidad, las notas caen justo en la rejilla. Todavía no se ha movido nada: Time Correct solo cambia cómo suena el patrón.",
+          "voix": "Gira K1, la intensidad, hacia el cien por cien. Con esta intensidad, las notas caen justo en la rejilla. Todavía no se ha movido nada: Time Correct solo cambia cómo suena el clip.",
           "plus": "Con menos intensidad, las notas conservan parte de tu forma de tocar. Shift y K1, y Shift y K2, añaden humanize."
         },
         {
@@ -228,7 +228,7 @@
             "id": "TopLeft"
           },
           "voix": "Pulsa B1, Apply, el botón de la izquierda encima de la pantalla. El sonido no cambia, pero ahora las notas se han movido de verdad a la rejilla.",
-          "plus": "Shift y menos lo deshace. Shift y B2, All, aplica los mismos ajustes a los demás patrones de la pista."
+          "plus": "Shift y menos lo deshace. Shift y B2, All, aplica los mismos ajustes a los demás clips de la pista."
         },
         {
           "geste": "SHIFT + PAD 14",

@@ -30,7 +30,7 @@ le jouer.
 | Touche | Pages |
 | --- | --- |
 | **B1** | **TRIM**, **LAYERS**, **TUNE**, **AMP ENV** |
-| **B2** | **PLAY**, **COLOUR**, **FOLLOW**, **CLOUD** |
+| **B2** | **PLAY**, **COLOUR**, **FOLLOW**, **CLOUD**, [**MIDI FX**](instrument-and-midi-tracks.md#midi-fx-sur-un-kit) |
 | **B3** | **MIX**, **SENDS**, **FX**, **FILTER**, **FILT ENV** |
 
 Toutes les pistes utilisent ces touches de la même façon : **B1** pour la
@@ -41,9 +41,10 @@ pour revenir à **TRIM**. Appuie sur **−** / **+** pour changer de banque.
 
 En mode Basic, un pad de kit a les sept pages de l'application d'origine et
 ses effets : **TRIM**, **TUNE** et **AMP ENV** sur **B1**, **PLAY** sur
-**B2**, et **MIX**, **FX**, **FILTER** et **FILT ENV** sur **B3**. Les autres
-pages, et le filtre du kit sur **FILTER**, sont en mode Full (voir
-[Basic et Full](settings.md)).
+**B2**, et **MIX**, **FX**, **FILTER** et **FILT ENV** sur **B3**. Les
+**MIDI FX** du kit sont sur **B2**, après **PLAY**. Les autres pages, et le
+filtre du kit sur **FILTER**, sont en mode Full (voir
+[Basic et Full](settings.md#basic-et-full)).
 
 ### TRIM
 
@@ -59,7 +60,8 @@ silence ou ne garder qu'un coup.
   frame (un seul échantillon audio). Tourne vite pour aller plus loin.
 - **SHIFT** + **K1**–**K3** : zoomer sur ce point.
 - **SHIFT** + **B1** : Loop Lock. **SHIFT** + **B2** : Normalize (monte le
-  volume du sample jusqu'au maximum sans saturer).
+  volume du sample jusqu'au maximum sans saturer ; la forme d'onde grandit
+  avec lui).
   **SHIFT** + **B3** : Stems (voir [Stems](#stems)).
 
 La forme d'onde d'un sample stéréo montre les deux côtés, le gauche au-dessus
@@ -67,14 +69,15 @@ du droit, sur toutes les pages de Stage et sur Chop.
 
 ### LAYERS
 
-**LAYERS** : jusqu'à quatre samples sur un même pad. Une **layer** (couche) est
+**LAYERS** : jusqu'à huit samples sur un même pad. Une **layer** (couche) est
 un sample de plus empilé sur le pad, joué selon la force de frappe ou à tour de
 rôle. Un pad qui porte un instrument échantillonné n'a pas de page **LAYERS**
 (voir [Instruments échantillonnés](#instruments-échantillonnés)).
 
 ![LAYERS](../../images/screens/stagekitlayers.png)
 
-- **K1** : la layer. **K2** / **K3** : la **vélocité** (la force de frappe, de
+- **K1** : la layer. La page en montre quatre à la fois et défile. **K2** /
+  **K3** : la **vélocité** (la force de frappe, de
   1 à 127) la plus basse et la plus haute qui la jouent.
 - **SHIFT** + **K1** : la façon dont un coup choisit les layers : **Velocity**
   (toutes les layers dont la plage contient la vélocité jouent), **Cycle** (la
@@ -92,7 +95,7 @@ rôle. Un pad qui porte un instrument échantillonné n'a pas de page **LAYERS**
   (charley fermé, quart ouvert, mi-ouvert et ouvert). Tant que le contrôleur
   n'a pas bougé, c'est la première layer qui joue. Avec **SEQ RECORD** allumé,
   le contrôleur est enregistré comme une ligne **CC** sur Motion et rejoue
-  avec le pattern.
+  avec le clip.
 - **SHIFT** + **K2** / **K3** : la hauteur et le niveau de la layer.
 - **SHIFT** + **B1** (**LOAD**) : charger un sample sur la layer. **SHIFT** +
   **B2** (**CLEAR**) : retirer la layer.
@@ -165,6 +168,14 @@ batterie, une phrase, un accord) affiche **No note**, et **TUNE** ne fait rien.
 Sur une piste keygroup qui ne joue qu'un sample, **TUNE** montre aussi
 l'accordeur, et **SHIFT** + **B1** (**TUNE**) l'accorde comme un pad de kit.
 
+Sur un pad réglé pour ne jouer qu'une partie de son sample, l'accordeur lit
+seulement cette partie, et la relit quand tu déplaces **START** ou **END**.
+Deux pads qui jouent des parties différentes d'un même sample peuvent donc
+montrer des notes différentes. 16 Levels, les accords et les pistes keygroup
+jouent alors à partir de cette note. Un pad réglé ainsi dans une version
+précédente y garde son ancienne hauteur jusqu'à ce que tu déplaces **START**
+ou **END**, ou que tu appuies sur **TUNE**.
+
 ![TUNE : l'accordeur lit A, 18 cents trop bas](../../images/screens/tunenote.png)
 
 ### PLAY
@@ -212,6 +223,13 @@ Cloud. **K1** la position, **K2** la taille des grains, **K3** la densité.
 tant que le pad joue en nuage.
 
 ![CLOUD](../../images/screens/stagekitcloud.png)
+
+### MIDI FX
+
+**MIDI FX** : jusqu'à quatre effets qui changent les coups du kit pendant
+qu'ils jouent, ou qui en ajoutent. Ils valent pour tout le kit, pas pour le
+dernier pad (voir
+[MIDI FX sur un kit](instrument-and-midi-tracks.md#midi-fx-sur-un-kit)).
 
 ### FILTER et FILT ENV
 
@@ -331,7 +349,7 @@ contient. Un appui (Push) l'ouvre comme un dossier ; **B1** revient en arrière.
 Chaque ligne indique le dossier où se trouve son fichier. Un fichier supprimé
 ou déplacé sur la carte n'apparaît plus. Perfect'OS garde ces deux listes dans
 `PerfectOS/Starred.txt` et `PerfectOS/Recent.txt`. Un appui sur un fichier
-MIDI (une icône de note, **MIDI**) pose ses notes sur le pattern de la piste,
+MIDI (une icône de note, **MIDI**) pose ses notes sur le clip de la piste,
 à la place des notes déjà présentes.
 
 ### Supprimer un fichier
@@ -533,9 +551,9 @@ Un kit qui n'a qu'une banque remplie passe directement au nom. **B1**
 
 Une banque venue d'un fichier remplace les 16 pads de la banque où elle va.
 
-Sur un kit qui n'a encore aucun son, **LOAD KIT** ne s'ouvre pas : le fichier
-ou le kit MPC se charge tout de suite comme avec **WHOLE KIT**, et **UNDO**
-l'annule.
+Sur un kit qui n'a encore aucun son, **LOAD KIT** s'ouvre sur **WHOLE KIT** :
+appuie de nouveau pour tout charger, ou choisis des banques. Un kit MPC qui
+n'a qu'une banque remplie se charge tout de suite.
 
 ![Fichiers de banque dans le navigateur](../../images/screens/banks.png)
 
@@ -570,6 +588,41 @@ pour en activer une.
 Une carte en rouge remplace des pads que tu as déjà. **B1** (**BACK**) ferme
 la fenêtre sans charger.
 
+Certains kits MPC répartissent les couches de vélocité d'un son sur plusieurs
+pads liés. Un pad lié dans la même banque devient le **Pad Link** du pad, sur
+la page **PLAY**. Des pads liés dans d'autres banques donnent leurs couches au
+premier pad, avec leur propre accord, volume et panoramique : toutes les
+couches jouent alors depuis ce pad. Un pad lié dans une autre banque qui a un
+filtre, une enveloppe ou des envois différents est laissé de côté.
+
+### Les effets d'envoi d'un kit
+
+Un pad peut envoyer du son vers un bus (**A** à **D**) ou jouer dans un
+submix. Quand tu charges un tel kit depuis un autre projet ou depuis un
+fichier de banque, les effets de ces bus et de ces submixes viennent avec lui,
+avec leurs niveaux, leur EQ et leur compresseur.
+
+- Seuls viennent les bus et les submixes que les pads chargés utilisent.
+- Si ton projet a déjà le même, les pads l'utilisent. Sinon, il va dans un bus
+  ou un submix libre, et les envois des pads le suivent. Libre veut dire qu'il
+  n'a aucun effet et que rien dans le projet ne l'utilise.
+- Si aucun n'est libre, les effets de ton projet restent tels quels. Les pads
+  jouent sans cet effet, et un message dit combien sont concernés
+  (`2 pads dry`).
+- Les plug-ins de ces bus et submixes ne viennent pas avec
+  (`Plug-ins left out`).
+
+Un seul **UNDO** annule le kit et ses effets.
+
+Pour charger un kit sans ces effets, appuie sur **B2** (**SEND FX**) sur
+**LOAD KIT** : sa lumière s'éteint. Les pads envoient alors vers les bus de
+ton projet. La touche n'est là que si le kit a de tels effets.
+
+![LOAD KIT avec SEND FX](../../images/screens/samplesloadkitfx.png)
+
+Un fichier de banque contient les effets s'il a été enregistré avec cette
+version ou une plus récente.
+
 ## Le tempo d'un kit
 
 Quand tu charges un kit, Perfect'OS règle le tempo du projet sur celui du
@@ -583,7 +636,7 @@ Perfect'OS trouve le tempo du kit ainsi :
    nombres, c'est le dernier qui compte. Un nombre collé à des lettres
    (« Kit808 ») ne compte pas.
 2. Sinon, dans le projet d'où vient le kit : le tempo auquel il a été
-   enregistré (avec un tempo par pattern, celui du pattern 1).
+   enregistré (avec un tempo par clip, celui du clip 1).
 
 Ça marche quand tu charges un kit depuis le navigateur de samples (**LOAD**
 ou **WHOLE KIT** sur **LOAD KIT**), avec **Load kit** sur la liste des
@@ -625,7 +678,7 @@ allumé, les slices que tu tapes sont enregistrées (voir
 | **PAD BANK** | Les 16 slices suivantes sur les pads (A : 1–16, B : 17–32, jusqu'à H). **SHIFT** + **PAD BANK** : les 16 précédentes. Sur la fenêtre **TO PADS** : la banque où commencent les slices. |
 | **B1** (**CANCEL**) | Quitter Chop et remettre les slices comme à l'ouverture, aussi dans le fichier WAV du sample. Les pads ne changent pas. **UNDO** ramène les coupes. Pendant que **CLEAN** sépare, **B1** l'annule. Pour garder les coupes, quitte avec **CHOP** ou n'importe quelle autre page. |
 | **B2** (**PREVIEW**) | Active ou coupe l'écoute d'une coupe après l'avoir déplacée. La LED s'allume quand c'est actif. Pas en Auto, où **B2** est **CLEAN**. |
-| **B3** (**TO PADS**) | Appui : poser tout de suite les slices sur des pads, avec ton dernier choix. Maintien : ouvrir la fenêtre **TO PADS** pour choisir Poly, Mono, Thru ou Kit, la banque et le pattern. |
+| **B3** (**TO PADS**) | Appui : poser tout de suite les slices sur des pads, avec ton dernier choix. Maintien : ouvrir la fenêtre **TO PADS** pour choisir Poly, Mono, Thru ou Kit, la banque et le clip. |
 | **SHIFT** + **B1** (**EXTRACT**) | Enregistrer la slice comme nouveau fichier dans `PerfectOS/Samples/Edits` et la poser sur le prochain pad vide. **SHIFT** + **ERASE** fait la même chose. |
 | **SHIFT** + **B2** (**SPLIT**) | Couper la slice en deux. |
 | **SHIFT** + **B3** (**MERGE**) | Joindre la slice à celle d'avant. |
@@ -765,8 +818,8 @@ mini-tranche. **ERASE** + **CHOP** retire aussi les coupes à la main.
 Appuie sur **B3** (**TO PADS**) pour poser tout de suite les slices sur des
 pads, avec le choix que tu as fait la dernière fois, à partir du premier pad
 vide. Stage s'ouvre et un message dit où elles sont allées, combien il y en a
-et comment elles jouent, par exemple **B01 · 12 POLY** ; avec **PATTERN**
-actif, le pattern écrit à la place de la façon de jouer : **B01 · 12 → A2**.
+et comment elles jouent, par exemple **B01 · 12 POLY** ; avec **CLIP**
+actif, le clip écrit à la place de la façon de jouer : **B01 · 12 → A2**.
 **UNDO** l'annule. Pour choisir d'abord, maintiens **B3** :
 
 1. Maintiens **B3** (**TO PADS**). La fenêtre montre le nombre de slices et le
@@ -801,22 +854,22 @@ découpé.
 > chaque slice garde le tempo que ces temps donnent au pad découpé, donc elle
 > joue à la même vitesse.
 
-La carte **PATTERN** allume ou éteint le pattern (appuie sur l'encodeur
-dessus). Quand elle est allumée, TO PADS écrit aussi un pattern avec une note
+La carte **CLIP** allume ou éteint le clip (appuie sur l'encodeur
+dessus). Quand elle est allumée, TO PADS écrit aussi un clip avec une note
 pour chaque slice, là où elle tombe : **PLAY** te rend la boucle, maintenant
 sur des pads que tu peux modifier. Avec KIT, la note de chaque slice joue le
-pad de son son. Le pattern va dans le pattern de la piste s'il est vide, sinon
-dans le premier pattern vide, qui se met alors à jouer.
+pad de son son. Le clip va dans le clip de la piste s'il est vide, sinon
+dans le premier clip vide, qui se met alors à jouer.
 
 > **Pour aller plus loin :** les notes suivent la façon dont les pads jouent :
 > au tempo propre de la boucle avec Warp ou Follow, sinon telles qu'elles ont
-> été enregistrées. L'annulation reprend les pads, le pattern et le choix du
-> pattern qui joue en une seule étape. Si Seq Record est allumé, TO PADS
+> été enregistrées. L'annulation reprend les pads, le clip et le choix du
+> clip qui joue en une seule étape. Si Seq Record est allumé, TO PADS
 > l'éteint d'abord, donc l'enregistrement est une étape à part, juste avant.
 
 ### Enregistrer des slices
 
-Tu peux enregistrer des slices dans un pattern directement depuis Chop, comme
+Tu peux enregistrer des slices dans un clip directement depuis Chop, comme
 sur le MPC Sample d'origine. Les pads du kit restent tels quels : aucun pad
 n'est pris pour une slice.
 
@@ -877,7 +930,7 @@ Appuie sur **SAMPLE RECORD** sur un kit pour ouvrir **Record**.
    mesures, ou 24 à 128 mesures) et **K3** le seuil (threshold).
 2. Tape un pad, ou appuie sur l'encodeur pour enregistrer sur le premier pad
    vide. L'enregistrement démarre quand le son dépasse le seuil, ou quand le
-   pattern revient au début si la durée est Seq. Pour démarrer tout de suite,
+   clip revient au début si la durée est Seq. Pour démarrer tout de suite,
    appuie de nouveau sur l'encodeur.
 3. Tape d'autres pads pendant la prise pour la couper à ces endroits.
 4. Pour arrêter, tape de nouveau le pad, appuie sur **STOP** ou appuie sur
@@ -888,11 +941,11 @@ une prise peut durer jusqu'à 6 heures ; sans carte, 60 secondes. Avec la durée
 Free, une prise s'arrête aussi d'elle-même après un moment de silence.
 
 Sur Record, **B1** (**MONITOR**) règle l'écoute de contrôle (monitoring),
-**B2** (**INPUT FX**) passe l'entrée dans les Knob FX, et **B3** (**PRINT**)
-ouvre la fenêtre PRINT pour [figer la piste](tracks.md).
+**B2** (**FX**) ouvre les effets de l'entrée, et **B3** (**PRINT**)
+ouvre la fenêtre PRINT pour [figer la piste](tracks.md#geler-une-piste).
 
 Record est aussi la page de l'entrée. **SHIFT** + **SAMPLE** (Input Config,
-comme imprimé sur la machine) et la voie d'entrée du mixer l'ouvrent ;
+comme imprimé sur la machine) l'ouvre ;
 **SHIFT** + **SAMPLE** à nouveau revient en arrière. Avant une prise, et un
 instant pendant que tu tournes **K1**, la page montre les entrées comme des
 prises : la source utilisée brille, avec ses côtés (MONO, L + R, L, R) et un
@@ -914,15 +967,24 @@ réglages.
   Off ; choisir une autre source le remet comme il était. Avec un casque ou la
   sortie ligne branchés, Monitor reste comme il est. Pendant l'écoute du micro,
   le haut-parleur se tait.
-- **B2** (**INPUT FX**) : passer l'entrée dans les Knob FX. Tu les entends
-  pendant l'écoute de l'entrée, et ils sont enregistrés. La LED s'allume
-  quand c'est actif.
+- **B2** (**FX**) : ouvrir les effets de l'entrée, jusqu'à six effets et
+  plug-ins. La LED est allumée tant qu'il y en a. Là, **B1** (**RECORD**)
+  revient en arrière, **B2** est **MONITOR** et **B3** (**REC WET**)
+  enregistre les prises avec les effets. Voir
+  [Jouer de la guitare à travers des
+  effets](mixer-and-effects.md#jouer-de-la-guitare-à-travers-des-effets).
+- **SHIFT** + **B2** (**KNOB FX**) : faire passer l'entrée dans Knob FX. Cela
+  active Knob FX s'il est éteint. Avec **SHIFT** maintenu, la LED est allumée
+  tant que Knob FX s'entend sur l'entrée. Tu l'entends pendant l'écoute de
+  l'entrée, et il est enregistré.
 
 > **Pour aller plus loin :** le micro et les entrées arrière (Rear) ne peuvent
-> pas servir en même temps. Tant qu'une piste MIDI ou une boucle du Looper
-> utilise les entrées arrière, la source Mic affiche **IN USE**, reste muette
-> et n'enregistre pas. Tant qu'une d'elles utilise le micro et qu'aucune
-> n'utilise les entrées arrière, Rear affiche **IN USE** de la même façon.
+> pas servir en même temps. Tant qu'une piste MIDI utilise les entrées arrière,
+> ou qu'une boucle du Looper y attend, enregistre ou superpose une prise, la
+> source Mic affiche **IN USE**, reste muette et n'enregistre pas. Tant qu'une
+> d'elles utilise le micro et qu'aucune n'utilise les entrées arrière, Rear
+> affiche **IN USE** de la même façon. Une boucle vide, en lecture ou arrêtée
+> ne retient pas son entrée.
 
 ![Record avant une prise : les entrées](../../images/screens/inputconfig.png)
 
@@ -941,7 +1003,7 @@ prise, les pads jouent cette piste.
   mémoire vive (4 minutes à 48 kHz : environ 92 Mo), et une nouvelle durée
   repart d'une mémoire vide.
 - Avec **Resample** comme source dans Input Config, la mémoire tampon
-  enregistre le mix avant **MAIN VOLUME** : les patterns qui jouent, les
+  enregistre le mix avant **MAIN VOLUME** : les clips qui jouent, les
   changements d'effets et de samples au moment où tu les fais, et une entrée
   que tu écoutes par une piste audio, une boucle ou l'entrée **AUDIO** d'une
   piste MIDI. Le son d'un ordinateur par l'USB-C n'y est que si **USB-C in**
@@ -949,7 +1011,7 @@ prise, les pads jouent cette piste.
   droit vers les prises jack.
 - **Resample** (**SHIFT** + **Pad 11**, puis un pad) : le **resample**
   enregistre ce que le MPC joue pour en faire un nouveau sample. Ici, il
-  enregistre le pattern sélectionné, avec toutes les pistes qui jouent, sur le
+  enregistre le clip sélectionné, avec toutes les pistes qui jouent, sur le
   pad sur lequel tu appuies. Un pad qui avait un son reçoit les réglages par
   défaut (**pad reset** ; **UNDO** ramène les anciens). Sur la page Song, il
   enregistre le morceau. Sur
@@ -965,39 +1027,48 @@ prise, les pads jouent cette piste.
 ## Stems
 
 Les **stems** sont les parties séparées d'un morceau. Stems sépare le sample
-d'un pad en quatre nouveaux samples : sa batterie, sa basse, sa musique (tous
-les autres instruments) et ses voix. Tout se fait sur l'appareil, sans
-ordinateur.
+d'un pad en nouveaux samples, quatre au départ : sa batterie, sa basse, sa
+musique (tous les autres instruments) et ses voix. Tout se fait sur
+l'appareil, sans ordinateur.
 
 1. Sélectionne le pad et ouvre **TRIM**.
 2. Appuie sur **SHIFT** + **B3** (**STEMS**). La fenêtre STEMS montre les
-   quatre pads vides où iront les stems, la durée du sample et le temps que
+   pads vides où iront les stems, la durée du sample et le temps que
    prend le travail. **STEMS** dans le Menu de Stage ouvre la même fenêtre.
 3. **B2** (**BEST**) est allumé au départ : les stems sont séparés jusqu'à
    16 kHz, en deux passes. Éteins-le pour un travail environ trois fois plus
    rapide, qui sépare jusqu'à 11 kHz en une passe ; les aigus au-dessus sont
    répartis comme la bande juste en dessous.
-4. Appuie sur **B3** (**SEPARATE**) ou sur **Push** (l'encodeur).
+4. **K1** (**MAKE**) règle ce que tu obtiens. La fenêtre garde ton choix :
+   - **4 stems** : batterie, basse, musique et voix, un pad chacune.
+   - **Vocals + instr.** : les voix sur un pad, et la batterie, la basse et la
+     musique ensemble sur le suivant (l'instrumental).
+   - **Vocals** ou **Instrumental** : seulement cette partie, sur un pad.
+   - **Drums + rest** : la batterie sur un pad, et tout le reste ensemble sur
+     le suivant.
+5. Appuie sur **B3** (**SEPARATE**) ou sur **Push** (l'encodeur).
 
 ![STEMS](../../images/screens/stems.png)
+
+![STEMS avec les voix et un instrumental](../../images/screens/stemstwo.png)
 
 Avec **BEST** allumé, un sample de 13 secondes prend environ 40 secondes, et un
 sample de 60 secondes moins de 2 minutes ; avec **BEST** éteint, environ 15 et
 40 secondes. Tu peux quitter la fenêtre et continuer à jouer pendant le
 travail. Pour l'arrêter, appuie sur **B1** (**CANCEL**) dans la fenêtre.
 
-Quand le travail est fini, **DRUMS**, **BASS**, **MUSIC** et **VOCALS** sont
-sur les quatre pads vides qui suivent le pad du sample. Chacun joue comme le
+Quand le travail est fini, les stems sont sur les pads vides qui suivent le
+pad du sample. Chacun joue comme le
 pad du sample : même début, même fin, même boucle, même accord, même warp, même
-enveloppe et même filtre, et les mêmes slices dans Chop. Joués ensemble, les
-quatre redonnent le sample. Un seul Undo retire les quatre. Les fichiers sont
+enveloppe et même filtre, et les mêmes slices dans Chop. Joués ensemble, tous
+les stems redonnent le sample. Un seul Undo les retire tous. Les fichiers sont
 dans `PerfectOS/Samples/Stems`.
 
 > **Pour aller plus loin :** Stems demande un sample d'au moins une seconde et
-> quatre pads vides sur la piste. Il ne fonctionne pas sur un instrument
-> échantillonné. **BEST** demande plus de mémoire : quand un long sample ne
-> tient pas, le message affiche **MEMORY FULL**, ou **BEST OFF FITS** s'il
-> tiendrait avec **BEST** éteint.
+> un pad vide sur la piste pour chaque partie. Il ne fonctionne pas sur un
+> instrument échantillonné. **BEST** demande plus de mémoire : quand un long
+> sample ne tient pas, le message affiche **MEMORY FULL**, ou **BEST OFF
+> FITS** s'il tiendrait avec **BEST** éteint.
 
 ## 16 Levels
 

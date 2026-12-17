@@ -13,7 +13,7 @@
           "controle": {
             "type": "Wait"
           },
-          "voix": "I'm loading a drum kit. Imagine a merry-go-round that keeps passing in front of you. On each turn, you put something on it, and everything comes back on the next turn. The MPC sequencer works like that: a sequence plays in a loop and keeps everything you play.",
+          "voix": "I'm loading a drum kit. Imagine a merry-go-round that keeps passing in front of you. On each turn, you put something on it, and everything comes back on the next turn. The MPC sequencer works like that: a clip plays in a loop and keeps everything you play.",
           "termes": [
             "sequence",
             "boucle",
@@ -64,7 +64,7 @@
             "id": 0,
             "avec": "Seq"
           },
-          "voix": "The notes of your track are stored in a pattern. A new pattern is set to Free: its first take sets its length. To start, hold Seq and turn K1 to two bars. A bar lasts four beats.",
+          "voix": "The notes of your track are stored in a clip. A new clip is set to Free: its first take sets its length. To start, hold Seq and turn K1 to two bars. A bar lasts four beats.",
           "termes": [
             "pattern",
             "mesure"
@@ -170,7 +170,7 @@
             10
           ],
           "voix": "Nobody plays perfectly on time. Quantizing snaps each hit onto the grid, like a magnetic ruler. Rec Quantize does it while you record, and it is on at the start. Shift plus pad 10 turns it on or off. Leave it on, then push the encoder.",
-          "plus": "On the Patterns page, the header shows a magnet with On or Off. Notes snap to Q, the pattern's grid.",
+          "plus": "On the Clips page, the header shows a magnet with On or Off. Notes snap to Q, the clip's grid.",
           "termes": [
             "quantification"
           ]
@@ -182,7 +182,7 @@
             "id": 13,
             "avec": "Shift"
           },
-          "voix": "Time Correct fixes the timing of a pattern you already recorded. Hold Shift and hit pad 14. The Time Correct page opens: K1 sets the strength, K2 the grid, K3 the swing."
+          "voix": "Time Correct fixes the timing of a clip you already recorded. Hold Shift and hit pad 14. The Time Correct page opens: K1 sets the strength, K2 the grid, K3 the swing."
         },
         {
           "geste": "PRESS PLAY",
@@ -198,7 +198,7 @@
             "type": "Knob",
             "id": 0
           },
-          "voix": "Turn K1, the strength, toward 100 percent. At this strength, the notes land exactly on the grid. Nothing has moved yet: Time Correct only changes how the pattern plays.",
+          "voix": "Turn K1, the strength, toward 100 percent. At this strength, the notes land exactly on the grid. Nothing has moved yet: Time Correct only changes how the clip plays.",
           "plus": "Lower down, the notes keep some of your feel. Shift plus K1 and Shift plus K2 add humanize."
         },
         {
@@ -228,7 +228,7 @@
             "id": "TopLeft"
           },
           "voix": "Press B1, Apply, the left button above the screen. The sound doesn't change, but the notes are now really moved onto the grid.",
-          "plus": "Shift plus Minus undoes it. Shift plus B2, All, applies the same settings to the other patterns of the track."
+          "plus": "Shift plus Minus undoes it. Shift plus B2, All, applies the same settings to the other clips of the track."
         },
         {
           "geste": "SHIFT + PAD 14",

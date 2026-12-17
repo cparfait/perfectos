@@ -5,7 +5,7 @@
 Perfect'OS is a groovebox app for the MPC Sample. It runs from the microSD card
 in place of the stock app. It changes nothing on the MPC itself.
 
-Perfect'OS is a fork of Melodee 0.14.2, the groovebox app by Kerem Kilic
+Perfect'OS is a fork of Melodee 0.18.1, the groovebox app by Kerem Kilic
 (Ellic Studio), under the same licence (AGPL-3.0). Everything Melodee does,
 Perfect'OS does too. See [What Perfect'OS adds](#what-perfectos-adds) for
 the rest.
@@ -21,20 +21,20 @@ A Perfect'OS **project** has:
     across the pads and keys.
   - **Plug-in** (PLUGIN): a VST3, LV2, CLAP or VST2 instrument from the card.
   - **MIDI**: notes, CCs and program changes sent to an external instrument.
-  - **Audio**: a recording of the input in each pattern.
-- **128 patterns per track**, in 8 banks (A–H) of 16. A pattern holds notes
+  - **Audio**: a recording of the input in each clip.
+- **128 clips per track**, in 8 banks (A–H) of 16. A clip holds notes
   and knob movements (Motion), up to 128 bars long. Each track plays one
-  pattern at a time and can change pattern on its own.
-- **128 sequences**. A sequence keeps one pattern for each track, or keeps the
-  track off. Launch a sequence to change all tracks at once.
-- **A song**: an arrangement of pattern clips on a timeline, one lane per
+  clip at a time and can change clip on its own.
+- **128 scenes**. A scene keeps one clip for each track, or keeps the
+  track off. Launch a scene to change all tracks at once.
+- **A song**: an arrangement of clips on a timeline, one lane per
   track.
 - **A mixer**: a level, pan and four sends per track, four buses (A–D) and
   the master. On a kit, each pad also has its own four sends.
 - **Effects**: a six-slot chain on every track, bus and the master. A slot
   holds a built-in effect or a plug-in effect.
 - **The Looper**: four audio loops (L1–L4) that follow the tempo.
-- **Prints**: a track can be frozen. Its patterns are rendered to audio on
+- **Prints**: a track can be frozen. Its clips are rendered to audio on
   the card and play from there, which saves CPU (see
   [Freeze a track](tracks.md#freeze-a-track)).
 
@@ -57,17 +57,17 @@ Around the project:
   **http://perfectos.local** while Perfect'OS runs. Its tabs are **Device**
   (the MPC's screen live, updates and plug-in zips), **Files** (the card's
   files, kits and expansions), **First steps** (the quickstart) and
-  **Manual** (this guide). The page speaks five languages (see
+  **Manual** (this guide). The page speaks nine languages (see
   [The web page](projects-and-files.md#the-web-page)).
 - **Updates**: a release zip copied to the card, or sent from the web page,
   updates Perfect'OS (see [Update Perfect'OS](projects-and-files.md#update-perfectos)).
 
 ## What Perfect'OS adds
 
-On top of Melodee 0.14.2, Perfect'OS adds:
+On top of Melodee 0.18.1, Perfect'OS adds:
 
-- **Five languages for the lessons**: English (the default), Français,
-  Deutsch, Italiano and Español. You pick one at first start (see
+- **Nine languages for the lessons**: English (the default), Français,
+  Deutsch, Italiano, Español, Polski, Chinese, Japanese and Korean. You pick one at first start (see
   [Lesson language](basics.md#lesson-language) and
   [Language](settings.md#language)).
 - **Voiced lessons**: nine courses on **LEARN**, spoken in your language,
@@ -88,7 +88,7 @@ On top of Melodee 0.14.2, Perfect'OS adds:
 - **SD card access that ends by itself**: eject the card on the computer, or
   unplug the cable, and the MPC takes it back (see
   [SD card access](projects-and-files.md#sd-card-access)).
-- **A richer web page**: five languages, the version in the header, the
+- **A richer web page**: nine languages, the version in the header, the
   MPC's screen live, whole kit folders, kit zips and MPC expansions sent in
   one go (see [The web page](projects-and-files.md#the-web-page)).
 - **Eleven plug-ins and 128 instruments**, installed on the card for you:

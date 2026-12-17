@@ -1,14 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""The web page's own words in German, Italian and Spanish (tools/web_bundle.py): the device and files pages are
-written in French; their English pages come from web_bundle.ENGLISH_WORDS, and these from the English ones. The
-manual stays French and English: these languages' Manual and Quickstart tabs lead to the English one.
-Messages the page's script shows are in static/app.js (TR)."""
+"""The web page's own words in German, Italian, Spanish, Polish, Simplified Chinese, Japanese and Korean
+(tools/web_bundle.py): the device and files pages are written in French; their English pages come from
+web_bundle.ENGLISH_WORDS, and these from the English ones. The manual stays French and English: these languages'
+Manual and Quickstart tabs lead to the English one. Messages the page's script shows are in static/app.js (TR)."""
 
 TABS = {
     "en": ("Device", "Files", "First steps", "Quickstart", "Manual"),
     "de": ("Gerät", "Dateien", "Erste Schritte", "Schnellstart", "Handbuch"),
     "it": ("Dispositivo", "File", "Primi passi", "Avvio rapido", "Manuale"),
     "es": ("Dispositivo", "Archivos", "Primeros pasos", "Inicio rápido", "Manual"),
+    "pl": ("Urządzenie", "Pliki", "Pierwsze kroki", "Szybki start", "Instrukcja"),
+    "zh": ("设备", "文件", "入门", "快速入门", "手册"),
+    "ja": ("デバイス", "ファイル", "はじめに", "クイックスタート", "マニュアル"),
+    "ko": ("기기", "파일", "첫걸음", "빠른 시작", "설명서"),
 }
 
 _EN = ["SD card", "MPC screen", ">live<", "The MPC's screen, live", ">Update<", "Release .zip", "Drop here or choose",
@@ -41,6 +45,34 @@ _WORDS = {
            "Inicio rápido", "Del zip a tu primer beat", ">Manual<", "capítulos", "Solo lectura",
            "        Carpeta\n", "        Subir\n", "Suelta aquí para subir", "        Carpeta de kit\n",
            "Una carpeta entera, con sus subcarpetas (un kit MPC)"],
+    "pl": ["Karta SD", "Ekran MPC", ">na żywo<", "Ekran MPC na żywo", ">Aktualizacja<", ".zip z wersją",
+           "Upuść tutaj lub wybierz", ">Wyślij<", "Zainstaluj na MPC", ">Zapis<", ">Sprawdzanie<", ">Kopiowanie<",
+           ">Restart<", ">Zainstaluj<", ">Zainstalowane<", "Pierwsze kroki", "Ucz się krok po kroku",
+           "<li>Urządzenie</li><li>Granie i nagrywanie</li><li>Samplowanie, chopy i stemy</li><li>Miksowanie i tworzenie utworu</li>",
+           "Szybki start", "Od pliku zip do pierwszego beatu", ">Instrukcja<", "rozdziałów", "Tylko do odczytu",
+           "        Folder\n", "        Wyślij\n", "Upuść tutaj, aby wysłać", "        Folder kitu\n",
+           "Cały folder wraz z podfolderami (kit MPC)"],
+    "zh": ["SD 卡", "MPC 屏幕", ">实时<", "MPC 实时屏幕", ">更新<", "版本 .zip",
+           "拖放到此处或选择文件", ">发送<", "在 MPC 上安装", ">保存<", ">检查<", ">复制<",
+           ">重启<", ">安装<", ">已安装<", "入门", "一步一步学习",
+           "<li>认识机器</li><li>演奏和录音</li><li>采样、切片和分轨</li><li>混音并完成歌曲</li>",
+           "快速入门", "从 zip 到你的第一个 beat", ">手册<", "章", "只读",
+           "        文件夹\n", "        上传\n", "拖放到此处上传", "        鼓组文件夹\n",
+           "整个文件夹，包括子文件夹（MPC 鼓组）"],
+    "ja": ["SDカード", "MPCの画面", ">ライブ<", "MPCの画面（ライブ）", ">アップデート<", "リリース .zip",
+           "ここにドロップするか選択", ">送信<", "MPCでインストール", ">保存<", ">確認<", ">コピー<",
+           ">再起動<", ">インストール<", ">インストール済み<", "はじめに", "一歩ずつ学ぶ",
+           "<li>本体について</li><li>演奏と録音</li><li>サンプリング、チョップ、ステム</li><li>ミックスして曲を仕上げる</li>",
+           "クイックスタート", "zipから最初のビートまで", ">マニュアル<", "章", "読み取り専用",
+           "        フォルダ\n", "        アップロード\n", "ここにドロップしてアップロード", "        キットフォルダ\n",
+           "サブフォルダを含むフォルダ全体（MPCのキット）"],
+    "ko": ["SD 카드", "MPC 화면", ">실시간<", "MPC 실시간 화면", ">업데이트<", "릴리스 .zip",
+           "여기에 놓거나 선택하세요", ">보내기<", "MPC에서 설치", ">저장<", ">확인<", ">복사<",
+           ">다시 시작<", ">설치<", ">설치됨<", "첫걸음", "차근차근 배우기",
+           "<li>기기 소개</li><li>연주와 녹음</li><li>샘플링, 찹, 스템</li><li>믹스하고 곡 만들기</li>",
+           "빠른 시작", "zip에서 첫 비트까지", ">설명서<", "개 챕터", "읽기 전용",
+           "        폴더\n", "        업로드\n", "여기에 놓아 업로드", "        킷 폴더\n",
+           "하위 폴더를 포함한 폴더 전체 (MPC 킷)"],
 }
 assert all(len(words) == len(_EN) for words in _WORDS.values())
 
@@ -50,3 +82,23 @@ def from_english(page, language):
     for en, word in zip(_EN, _WORDS[language]):
         page = page.replace(en, word)
     return page
+
+
+# The manual's frame (web_bundle.L_EN's keys) and its search, for docs/<language>/.
+_FRAME = ("quickstart", "quickstart_title", "manual", "guide_title", "chapter", "chapters", "previous", "next", "on_this_page", "files")
+_MANUAL = {
+    "de": ("Schnellstart", "Vom Zip zum ersten Beat", "Handbuch", "Perfect&#39;OS Handbuch", "Kapitel", "Kapitel", "Zurück", "Weiter", "Auf dieser Seite", "Dateien"),
+    "it": ("Avvio rapido", "Dallo zip al primo beat", "Manuale", "Manuale di Perfect&#39;OS", "Capitolo", "Capitoli", "Precedente", "Successivo", "In questa pagina", "File"),
+    "es": ("Inicio rápido", "Del zip a tu primer beat", "Manual", "Manual de Perfect&#39;OS", "Capítulo", "Capítulos", "Anterior", "Siguiente", "En esta página", "Archivos"),
+    "pl": ("Szybki start", "Od pliku zip do pierwszego beatu", "Podręcznik", "Podręcznik Perfect&#39;OS", "Rozdział", "Rozdziały", "Poprzedni", "Następny", "Na tej stronie", "Pliki"),
+    "zh": ("快速入门", "从 zip 到第一个节奏", "手册", "Perfect&#39;OS 使用手册", "章节", "章节", "上一章", "下一章", "本页内容", "文件"),
+    "ja": ("クイックスタート", "zip から最初のビートまで", "マニュアル", "Perfect&#39;OS マニュアル", "章", "目次", "前へ", "次へ", "このページの内容", "ファイル"),
+    "ko": ("빠른 시작", "zip에서 첫 비트까지", "설명서", "Perfect&#39;OS 설명서", "챕터", "챕터", "이전", "다음", "이 페이지 내용", "파일"),
+}
+MANUAL = {language: dict(zip(_FRAME, words)) for language, words in _MANUAL.items()}
+SEARCH = {  # the field, the page's title, its heading; then the sheet's title (docs/<language>/cheat-sheet.md)
+    "de": ("Im Handbuch suchen", "Suche", "Im Handbuch suchen"), "it": ("Cerca nel manuale", "Ricerca", "Cerca nel manuale"),
+    "es": ("Buscar en el manual", "Búsqueda", "Buscar en el manual"), "pl": ("Szukaj w podręczniku", "Szukaj", "Szukaj w podręczniku"),
+    "zh": ("搜索手册", "搜索", "搜索手册"), "ja": ("マニュアルを検索", "検索", "マニュアルを検索"), "ko": ("설명서 검색", "검색", "설명서 검색"),
+}
+SHEET = {"de": "Spickzettel", "it": "Foglio riassuntivo", "es": "Hoja de referencia", "pl": "Ściągawka", "zh": "速查表", "ja": "早見表", "ko": "요약표"}

@@ -20,6 +20,7 @@
 #include "melodee/model/print.h"
 #include "melodee/shell/seq_layer.h"
 #include "melodee/shell/time_correct.h"
+#include "melodee/ui/app_look.h"
 #include "melodee/ui/pad_grid.h"
 #include <algorithm>
 #include <cmath>
@@ -73,6 +74,11 @@ void draw(Paint& p, const Snapshot& s) {
     SoftKeys keys {{heard ? "APPLY" : "", "GROOVE", "QUANTIZE"}, held ? 1 : -1, held ? colour::text : c}; // Shift + Pad 14 again closes (T-a)
     keys.toggles = 4;
     keys.lit = heard ? 4 : 0;
+    if (own_marks() && !held) { // Shift + B2 ALL: the feel on the track's other clips; B1, B3 as they are
+        SoftKeys shift = keys;
+        shift.labels[1] = "ALL";
+        keys = key_rows(s, std::move(keys), std::move(shift));
+    }
     frame(p, s, keys, h);
     if (held) { draw_patterns(p, s, c); return; }
 
@@ -126,7 +132,7 @@ void pad(Context& c, unsigned pad, uint8_t velocity, bool down) {
     switch (groove_pick(from, t, here, view, n, !c.patterns.at[view][n].empty())) {
     case GroovePick::Take: c.apply(b, to); c.notice(ui::Icon::Time, "Groove " + name); return; // "Groove B5", "Groove T3 B5"
     case GroovePick::Clear: c.apply(b, 0); c.notice(ui::Icon::Time, "Groove off"); return;
-    case GroovePick::Here: c.notice(ui::Icon::Ban, "Same pattern"); return; // the pattern corrected
+    case GroovePick::Here: c.notice(ui::Icon::Ban, "Same clip"); return; // the pattern corrected
     case GroovePick::Empty: c.notice(ui::Icon::Ban, name + " empty"); return;
     }
 }
@@ -154,7 +160,7 @@ void feel_on_all(Context& c) {
         c.edit_pattern(t, n, "Feel", [&] { c.patterns.at[t][n].feel = feel; c.sync_pattern(t, n); });
         ++laid;
     }
-    if (laid) c.notice(ui::Icon::Time, "Feel \xc2\xb7 " + std::to_string(laid) + (laid == 1 ? " pattern" : " patterns"));
+    if (laid) c.notice(ui::Icon::Time, "Feel \xc2\xb7 " + std::to_string(laid) + (laid == 1 ? " clip" : " clips"));
     else c.notice(ui::Icon::Ban, "Already on all"); // every pattern has this feel
 }
 

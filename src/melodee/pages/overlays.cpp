@@ -6,11 +6,13 @@
 // short press of Power; and over all of them the place bar.
 #include "melodee/pages/pages.h"
 #include "melodee/shell/screen_view.h"
+#include "melodee/shell/key_marks.h"
 #include "melodee/shell/levels_keys.h"
 #include "melodee/shell/lesson.h"
 #include "melodee/shell/sample_mode.h"
 #include "melodee/engine/arp.h"
 #include "melodee/pages/common.h"
+#include "melodee/pages/note_fx_page.h"
 #include "melodee/shell/step_edit.h"
 #include "melodee/shell/mute_mode.h"
 #include "melodee/shell/note_repeat.h"
@@ -89,6 +91,7 @@ void draw_overlays(Paint& p, const Snapshot& s) {
     draw_notice(p, s); // over the fader's line: a copy in hand or what an undo did comes first
     if (!sheet && s.ui.menu && s.ui.ask == UiState::Ask::None) draw_menu(p, s); // the MENU over the page (shell/menu.h)
     else if (!sheet && s.ui.history && s.ui.ask == UiState::Ask::None) draw_history(p, s); // the undo list (shell/history_list.h)
+    else if (!sheet && s.ui.options != UiState::Options::None && s.ui.ask == UiState::Ask::None) draw_options(p, s); // a device's options
     else if (!sheet && !tracks && !seq && !sound && s.ui.ask == UiState::Ask::None && !s.ui.shift && s.now - s.ui.key_list_at < key_list_ms
              && !app_look().soft_keys) draw_key_list(p, s); // an app's own key row shows a key's pages its own way (ui/app_look.h)
     if (s.ui.name.open()) draw_name_sheet(p, s);
@@ -116,34 +119,36 @@ void draw_lesson(Paint& p, const Snapshot& s) {
 // Note Repeat on: B1-B3 are its rate, 1/8, 1/16, 1/32, and with Shift held their triplets; B1 and B3 again 1/4 and
 // 1/64 (dots under them, roadmap P1).
 void draw_repeat_keys(Paint& p, const Snapshot& s) {
-    bool shift = s.ui.shift;
-    int active = -1;
-    unsigned now = s.track().repeat_rate;
-    SoftKeys keys {{}, -1, colour_of(s)};
-    for (int k = 0; k < 3; ++k) {
-        unsigned rate = repeat_shown(now, k, shift);
-        keys.labels[size_t(k)] = arp_rate_name(rate);
-        if (now == rate) active = k;
-        if (repeat_other(k, shift) != repeat_rate(k, shift)) { // B1 and B3 again: 1/4 and 1/64 (roadmap P1)
-            keys.dots[size_t(k)] = 2; keys.dot_at[size_t(k)] = uint8_t(now == repeat_other(k, shift) ? 1 : 0);
+    const unsigned now = s.track().repeat_rate;
+    auto row = [&](bool shift) {
+        SoftKeys keys {{}, -1, colour_of(s)};
+        for (int k = 0; k < 3; ++k) {
+            unsigned rate = repeat_shown(now, k, shift);
+            keys.labels[size_t(k)] = arp_rate_name(rate);
+            if (now == rate) keys.active = k;
+            if (repeat_other(k, shift) != repeat_rate(k, shift)) { // B1 and B3 again: 1/4 and 1/64 (roadmap P1)
+                keys.dots[size_t(k)] = 2; keys.dot_at[size_t(k)] = uint8_t(now != rate ? no_dot : now == repeat_other(k, shift) ? 1 : 0);
+            }
         }
-    }
-    keys.active = active;
+        return keys;
+    };
     p.fill(0, zone::soft_y, zone::width, zone::soft_h, colour::bg);
-    soft_keys(p, keys);
+    soft_keys(p, key_rows(s, row(false), row(true)));
 }
 
 void draw_shift_layer(Paint& p, const Snapshot& s) {
     // The Shift jobs are printed on the MPC: the page stays as it is, and
-    // the knob strip shows the cards Shift turns (Shift + K), or dims when
-    // there are none.
+    // the knob strip shows the cards Shift turns (Shift + K). With none, the
+    // cards stay as they are, except under an app's own cards (Purist), which
+    // dim.
     if (plugin_screen_shown(s) || plugin_screen_shown(s, 1) || (fx_chain_page(s.ui.page) && plugin_strip_shown(s, s.ui.plugin_panel.entry)))
         return; // a plug-in's own screen or strip, or a skin's strip down to the bottom: nothing over it
+    if (note_fx_screen_shown(s)) return; // a MIDI FX's: it shows what Shift turns
     auto cards = cards_of(s);
     bool any = false;
     for (auto& card : cards) { if (card.shift == 2) any = true; else card.state = KnobCard::State::Idle; }
     if (any) knob_strip(p, cards);
-    else p.dim_zone(zone::knobs_y, zone::knobs_h);
+    else if (app_look().knob_strip) p.dim_zone(zone::knobs_y, zone::knobs_h);
 }
 
 // The fader moved (parity phase 8) and drives a value none of K1-K3 shows
@@ -216,15 +221,15 @@ void draw_notice(Paint& p, const Snapshot& s) {
     };
     const unsigned from = unsigned(std::max<int>(s.ui.copy_from, 0));
     if (s.ui.scene_capture && s.ui.page == PageId::Scenes) {
-        glyph = Icon::Pads; text = "Capture to SEQ"; // Scenes' Shift + B2: a pad takes what plays
+        glyph = Icon::Pads; text = "Capture to scene"; // Scenes' Shift + B2: a pad takes what plays
         mode = true;
     } else if (s.ui.copying == UiState::Copying::Pads) {
         char label[4]; pad_label(from, label);
         picking(Icon::Copy, "pad", label);
     } else if (s.ui.copying == UiState::Copying::Patterns) {
-        picking(Icon::Copy, "pattern", pattern_name(from));
+        picking(Icon::Copy, "clip", pattern_name(from));
     } else if (s.ui.copying == UiState::Copying::Scenes) {
-        picking(Icon::Copy, "SEQ", "SEQ " + juce::String(from + 1));
+        picking(Icon::Copy, "scene", "Scene " + juce::String(from + 1));
     } else if (s.ui.copying == UiState::Copying::Tracks) {
         picking(s.ui.moving ? Icon::Swap : Icon::Copy, "track", "T" + juce::String(from + 1));
     } else if (s.ui.copying == UiState::Copying::Keys) {
@@ -319,7 +324,8 @@ void draw_exit_sheet(Paint& p, const Snapshot& s) {
     p.dim_zone(zone::knobs_y, zone::knobs_h);
     // Soft keys: STAY under B1, POWER OFF under B2, the MPC app under B3; a tile under each says it again. The wheel
     // moves the highlight from tile to tile (STAY first), Push presses that key.
-    SoftKeys keys {{"STAY", "POWER OFF", "MPC APP"}, s.ui.exit_off ? 1 : s.ui.exit_pick == 3 ? -1 : int(s.ui.exit_pick % 3), colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}};
+    SoftKeys keys {{"STAY", "POWER OFF", "MPC APP"}, -1, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}};
+    keys.bright = s.ui.exit_off ? 2 : s.ui.exit_pick == 3 ? 0 : uint8_t(1u << (s.ui.exit_pick % 3)); // 3: OTHER OS's tile, no key
     keys.glyphs = {Icon::None, Icon::Power, Icon::Mpc};
     soft_keys(p, keys);
 

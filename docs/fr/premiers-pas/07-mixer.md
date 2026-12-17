@@ -13,7 +13,7 @@
 
 ## Avant de commencer
 
-- Tu as une séquence avec au moins deux pistes qui jouent, comme au
+- Tu as une scène avec au moins deux pistes qui jouent, comme au
   [module 4](04-construire.md) (par exemple un kit de batterie et une
   basse ou une boucle).
 - Ton casque ou tes enceintes sont branchés, **MAIN VOLUME** à un niveau
@@ -53,7 +53,7 @@ te donnent des effets de performance sous les doigts.
 
 ### Ouvrir le mixer et régler les volumes
 
-1. **Appuie sur PLAY** pour lancer ta séquence, puis **appuie sur PAD FX et
+1. **Appuie sur PLAY** pour lancer ta scène, puis **appuie sur PAD FX et
    KNOB FX ensemble**.
    Tu dois voir : le mixer, avec toutes les pistes côte à côte. Chaque strip
    a son numéro, un vumètre (des barres qui bougent avec le son) et son
@@ -198,9 +198,9 @@ te donnent des effets de performance sous les doigts.
 Fais un mix « avant / après ». Mets d'abord tous les faders au même niveau
 et écoute une boucle entière. Puis, en cinq minutes, règle volumes,
 panoramiques et un seul envoi de réverbération. Compare en coupant et en
-rallumant les pistes une à une. Bonus : pendant que la séquence tourne,
+rallumant les pistes une à une. Bonus : pendant que la scène tourne,
 appuie sur **PAD FX** et joue un punch sur la dernière mesure, comme une
-transition. Avec **B3** (**KEEP**), garde-le dans le pattern.
+transition. Avec **B3** (**KEEP**), garde-le dans le clip.
 
 ## Pour aller plus loin
 

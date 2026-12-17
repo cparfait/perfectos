@@ -23,7 +23,7 @@ while playing, red while recording, amber while waiting for a bar to start.
 
 After a press, a white chip in the header says what happened for a moment:
 a symbol and one to three words. A tick is a result (**B01 · 3 CUTS**), a
-struck-through ring a press that does nothing here (**SEQUENCES OFF**). A
+struck-through ring a press that does nothing here (**SCENES OFF**). A
 limit shows the symbol of what it is about (scissors and **128 MAX**). A bin
 with **SHIFT** **−** beside it names what an erase took; **SHIFT** + **−**
 brings it back. A job that runs (a print, a render, Stems, a file being
@@ -32,7 +32,7 @@ T3**, **STEMS 2/4**. Why a press does nothing, and where to change it, is in
 this guide.
 
 When the pads do not play the selected track, the first chip in the header
-says what they do: **TRACKS**, **PATTERNS**, **SEQUENCES**, **STEPS**,
+says what they do: **TRACKS**, **CLIPS**, **SCENES**, **STEPS**,
 **PAD FX**, **LOOPS**, **LEVELS** or **CHORDS**. The button of that job is bright; on
 the mixer, where the pads select channels, that is **PAD BANK**. Press **SAMPLE** to
 open the sound's page, where the pads play again.
@@ -41,11 +41,24 @@ Lists work the same way on every page: the symbol before a name shows what
 the row is (folder, sample, instrument, plug-in), and facts about it are at
 the right edge. **K1** jumps through any list.
 
+These marks on the keys (**B1**–**B3**) and cards (**K1**–**K3**) are the
+same on every page:
+
+| Mark | Meaning |
+| --- | --- |
+| A bar over a key | The page, view or mode you are in, or the value in use (a Note Repeat rate). |
+| Dots under a key | Its pages, one dot each. The long dot is the page in view. With no long dot, none of them is in view, and a press opens the page the key names. |
+| An up arrow after a name | The key or card has a second job with **SHIFT**. Hold **SHIFT**: the name is the second job and the arrow is filled. |
+| A right arrow before a name | The key goes to another place, or switches to what it names (**INTERNAL**). |
+| A light after a name | On (lit) or off (a ring). |
+| A key or card darker than the others | It does nothing now. |
+| An orange frame round the cards | Knob FX has **K1**–**K3** (see [Knob FX](mixer-and-effects.md#knob-fx)). |
+
 ## Navigation
 
 | Control | Action |
 | --- | --- |
-| **B1**, **B2**, **B3** | Select the page or action named above each key. A lit key pressed again goes to its next page. A key with several pages lists them by name for a moment after each press. |
+| **B1**, **B2**, **B3** | Select the page or action named above each key. The key with the bar, pressed again, goes to its next page. A key with several pages lists them by name for a moment after each press. |
 | **K1**, **K2**, **K3** | Set the value on the card above each knob. |
 | **SHIFT** + **K1**–**K3** | Set the second value of a card with an arrow. |
 | Encoder (turn) | Move through a list, or fine-tune the outlined card. |
@@ -67,7 +80,7 @@ back. A held key's cards also take over from Knob FX.
 | Hold | The pads pick | K1–K3 set |
 | --- | --- | --- |
 | **SAMPLE** | A kit pad, without playing it | Its pitch, level and pan |
-| **SEQ** | A pattern of the selected track (**SHIFT** + pad, with **Sequences** on: a sequence, on every track) | The length, Q and swing of the selected track's pattern |
+| **SEQ** | A clip of the selected track (**SHIFT** + pad, with **Scenes** on: a scene, on every track) | The length, Q and swing of the selected track's clip |
 | **PAD BANK** | A track | Its level, pan and send to bus A |
 
 On an instrument track, **SAMPLE** held shows the keys and their root, scale
@@ -86,7 +99,7 @@ also teaches the shortcuts. Turn the encoder to pick a card and push it.
 
 **B3** (**GO**) shows the 16 places, laid out as the pads. Press a pad to
 open its place, or turn the encoder and push. The pads light in four
-colours: sound, sequence, mix and project. The line at the foot shows how
+colours: sound, scene, mix and project. The line at the foot shows how
 the lit place opens without the Menu.
 
 ![The Menu: GO](../images/screens/menugo.png)
@@ -97,13 +110,13 @@ the lit place opens without the Menu.
 | 2 | Browser | 10 | Other OS |
 | 3 | Record | 11 | Effects |
 | 4 | Chop | 12 | Looper |
-| 5 | Sequence | 13 | Song |
+| 5 | Scene | 13 | Song |
 | 6 | Roll | 14 | Project |
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
 The Menu opens on **HERE** when the page has something to list (Stage, the
-mixer's pages, Sequences, Patterns, Roll, Motion, MOD and Step Edit), and on
+mixer's pages, Scenes, Clips, Roll, Motion, MOD and Step Edit), and on
 **GO** otherwise. Any other button closes the Menu and does its own job.
 In Basic (see [Settings](settings.md#basic-and-full)), pads 8 and 12 are
 empty.
@@ -111,7 +124,7 @@ empty.
 **The page's help.** In the Menu, press **B2** until **HELP**: four cards
 give the essentials of the open page (what it is for, the basic gestures).
 **B2** goes from **HERE** to **HELP** and back; push the encoder to go back
-to the page. The help is in French when the lessons are, English otherwise.
+to the page. The help is in the lessons' language.
 
 The Menu's header shows how much of the processor the tracks use (**CPU**),
 and the selected track's share (snowflake: frozen).
@@ -154,7 +167,7 @@ to pick one and push it, or press **B3** (**START**). **B1** goes back to
 | Sample | Load a loop, keep the good part, record your sound, chop it into slices, a new beat. |
 | Stems | Split a loop into drums, bass, music and vocals, mute and solo, freeze a pad, resample. |
 | Mixer | Volume and pan, a shared reverb, track effects and the master, live effects. |
-| Make a song | Sequences live, the Song page, save and export, get it on the computer. |
+| Make a song | Scenes live, the Song page, save and export, get it on the computer. |
 
 During a course:
 
@@ -173,10 +186,10 @@ During a course:
 - The course runs on its own project, with the MPC's factory kit. Your
   project is saved first and opens again when the course ends. The course's
   project is never saved.
-- Perfect'OS sets Settings > **SEQ** > **Sequences** to **On** and
-  **Launch** to **Next bar**, so sequences and patterns change at the next
+- Perfect'OS sets Settings > **SEQ** > **Scenes** to **On** and
+  **Launch** to **Next bar**, so scenes and clips change at the next
   bar. Your two settings come back when the course ends (see
-  [Sequences](sequencing.md#sequences)).
+  [Scenes](sequencing.md#scenes)).
 - The course shows Basic's pages, also when Perfect'OS is on Full.
 - To leave, hold the encoder and press pad 16 (**LEAVE**).
 
@@ -194,8 +207,9 @@ be saved first (Project, **B1**).
 
 ### Lesson language
 
-The lessons speak English, Français, Deutsch, Italiano or Español. English
-is the default. The voice and the course titles follow it; the rest of the
+The lessons speak English, Français, Deutsch, Italiano, Español, Polski, 简体中文 (Chinese),
+日本語 (Japanese) or 한국어 (Korean). English is the default.
+The voice, the course titles and the pages' help follow it; the rest of the
 screen stays in English.
 
 At first start, Perfect'OS asks for the language: the **LANGUAGE** cards
@@ -275,7 +289,8 @@ where you are; steps you undid are above it, dim.
   before every step in the list.
 - **B1** (**BACK**) closes the list with no change. Any other button closes
   it and does its own job. A recording take is one step. Turning a knob is one step per
-control. Mute, solo and the transport are not undo steps. Loading or
+control. Mute, solo and the transport are not undo steps, nor are the time
+signature, a track's speed and the project's swing. Loading or
 creating a project clears the undo history.
 
 ## Erase and copy
@@ -295,7 +310,7 @@ creating a project clears the undo history.
 - **ERASE** + **CHOP** on Chop: take every cut out, so the region is one
   slice again. One undo.
 - **ERASE** + **SEQ RECORD** on a kit: erase all notes of the selected pad
-  from the pattern. One undo. With 16 Levels on, this is the 16 Levels
+  from the clip. One undo. With 16 Levels on, this is the 16 Levels
   pad, so every level goes.
 - **ERASE** + knob: set the value back to its default.
 - **ERASE** + fader: clear the fader's Motion lane. One undo.
@@ -305,8 +320,8 @@ creating a project clears the undo history.
 | --- | --- |
 | Roll | The selected note, or the marked notes |
 | Step Edit | The selected event. In STEPS mode: the caret's step |
-| Sequences | The selected sequence's name and tempo |
-| Patterns | The pattern. On the **SEQUENCE** cards: the sequence's name and tempo |
+| Scenes | The selected scene's name and tempo |
+| Clips | The clip. On the **SCENE** cards: the scene's name and tempo |
 | Tracks | The track |
 | Looper | The selected loop (asks first) |
 | Effect chains | The selected effect |
@@ -323,8 +338,8 @@ creating a project clears the undo history.
 | Where | SHIFT + ERASE |
 | --- | --- |
 | **PAD BANK** held, or Tracks | Tracks |
-| **SEQ** held, or Patterns | The selected track's patterns |
-| Sequences | A sequence, with copies of its patterns (see [Sequences page](sequencing.md#sequences-page)) |
+| **SEQ** held, or Clips | The selected track's clips |
+| Scenes | A scene, with copies of its clips (see [Scenes page](sequencing.md#scenes-page)) |
 | Step Edit in STEPS mode | A step to another step |
 | Roll with marked notes | The marked notes: push the encoder to paste them at the cursor |
 | Roll, Step Edit in PLAY mode, the play pages of a keygroup, plug-in or MIDI track | A key's notes to another key |
@@ -339,7 +354,7 @@ deleted from the card, a project's unsaved changes, Looper audio, settings.
 The question says what is lost. **B1** cancels, **B3** does it. Or turn the
 encoder to pick one and push it.
 
-Everything else happens at once: a pattern or track cleared, notes or a
+Everything else happens at once: a clip or track cleared, notes or a
 Motion lane erased, a kit pad emptied, an effect removed, a plug-in
 replaced, a rechop. The header names what went, with the undo keys beside
 it for 3 seconds. **SHIFT** + **−** brings it back, plug-ins with their
@@ -361,15 +376,15 @@ it is held.
 
 Muted pads light red. Soloed pads light white.
 
-While a pattern plays with **Mute quantize** on (Settings > **SEQ**), a
-mute or solo waits for the next step of the pattern's **Q**, so breaks land
+While a clip plays with **Mute quantize** on (Settings > **SEQ**), a
+mute or solo waits for the next step of the clip's **Q**, so breaks land
 on time. Its pad blinks until then. Press the pad again before that to call
 it off. With **Mute quantize** off, a mute is heard at once. Stopping sets
 any mute still waiting.
 
-With **Sequences** on (Settings > **SEQ**), a track mute is kept in the sequence in hand. Launching a sequence sets each
-track's mute as the sequence keeps it, when its patterns start. See
-[Sequences](sequencing.md#sequences). Solo and kit pad mutes are not kept.
+With **Scenes** on (Settings > **SEQ**), a track mute is kept in the scene in hand. Launching a scene sets each
+track's mute as the scene keeps it, when its clips start. See
+[Scenes](sequencing.md#scenes). Solo and kit pad mutes are not kept.
 
 **Mute** in [Settings](settings.md) (**SEQ**) sets what a mute does:
 
@@ -377,7 +392,7 @@ track's mute as the sequence keeps it, when its patterns start. See
 - **Notes**: the track or pad plays no new notes. What it plays rings out.
   A MIDI track sends each note's Note Off when it is due.
 
-With **SEQ RECORD** on, kit pad mutes are recorded in the pattern. See
+With **SEQ RECORD** on, kit pad mutes are recorded in the clip. See
 [Sequencing](sequencing.md) (**Motion**).
 
 ## Pad lights
@@ -390,11 +405,12 @@ The pads show what a press does on the page:
   held).
 - Red: muted, about to be erased, or recording.
 - Brighter means more important: the selected pad, a note's velocity, a
-  playing pattern.
+  playing clip.
 - A blink means the pad waits for its launch to start.
 
-Change the pad lights to white or off, and how fast a pad fades after its
-sound stops, in [Settings](settings.md) (**PADS**).
+Change the pad lights to white or off, make their colours stronger (**Pad
+colours** at Vivid), and set how fast a pad fades after its sound stops, in
+[Settings](settings.md) (**PADS**).
 
 ## Light show
 

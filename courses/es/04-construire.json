@@ -85,7 +85,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Pulsa Play, luego Seq Record, y toca tu percusión encima de la batería. Pulsa Seq Record para parar, y luego Stop. Cada pista ha grabado en su propio patrón. Después pulsa la rueda.",
+          "voix": "Pulsa Play, luego Seq Record, y toca tu percusión encima de la batería. Pulsa Seq Record para parar, y luego Stop. Cada pista ha grabado en su propio clip. Después pulsa la rueda.",
           "termes": [
             "pattern"
           ]
@@ -103,8 +103,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Cada músico tiene una carpeta de partituras: cada partitura es un patrón, las notas de una sola pista. La secuencia es la hoja que dice qué patrón suena en cada pista. Pulsa Seq: la página Sequences muestra las dieciséis secuencias, colocadas como los pads.",
-          "plus": "Si se abre otra página de secuencias, vuelve a pulsar Seq para ir a Sequences.",
+          "voix": "Cada músico tiene una carpeta de partituras: cada partitura es un clip, las notas de una sola pista. La escena es la hoja que dice qué clip suena en cada pista. Pulsa Seq: la página Scenes muestra las dieciséis escenas, colocadas como los pads.",
+          "plus": "Si se abre otra página de escenas, vuelve a pulsar Seq para ir a Scenes.",
           "termes": [
             "sequence"
           ]
@@ -115,7 +115,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Pulsa B1, el botón de la izquierda encima de la pantalla. Ves la página Patterns de la pista elegida, con Seq 1 en la cabecera. A la derecha, cada pista y el patrón que toca. Las casillas coloreadas contienen notas."
+          "voix": "Pulsa B1, el botón de la izquierda encima de la pantalla. Ves la página Clips de la pista elegida, con Scene 1 en la cabecera. A la derecha, cada pista y el clip que toca. Las casillas coloreadas contienen notas."
         },
         {
           "geste": "PRESS B1",
@@ -123,7 +123,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Vuelve a pulsar B1 para volver a Sequences."
+          "voix": "Vuelve a pulsar B1 para volver a Scenes."
         },
         {
           "geste": "SHIFT + B2",
@@ -132,7 +132,7 @@
             "id": "TopMiddle",
             "avec": "Shift"
           },
-          "voix": "Mantén Shift y pulsa B2, Capture. La secuencia que elijas a continuación guardará los patrones que suenan ahora.",
+          "voix": "Mantén Shift y pulsa B2, Capture. La escena que elijas a continuación guardará los clips que suenan ahora.",
           "plus": "B1, Cancel, abandona antes de que elijas el pad. No se copia ninguna nota, y basta con deshacer una vez."
         },
         {
@@ -141,7 +141,7 @@
             "type": "Pad",
             "id": 0
           },
-          "voix": "Toca el pad 1. La casilla de la secuencia 1 se colorea: guarda tu estrofa."
+          "voix": "Toca el pad 1. La casilla de la escena 1 se colorea: guarda tu estrofa."
         },
         {
           "geste": "TAP PAD 2",
@@ -149,7 +149,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Toca el pad 2. No oyes ningún cambio, y es normal: una secuencia nueva no guarda nada. Pero ahora es la secuencia actual, así que el próximo cambio irá a ella."
+          "voix": "Toca el pad 2. No oyes ningún cambio, y es normal: una escena nueva no guarda nada. Pero ahora es la escena actual, así que el próximo cambio irá a ella."
         },
         {
           "geste": "PRESS MINUS",
@@ -170,8 +170,8 @@
             1,
             2
           ],
-          "voix": "Copiamos el patrón de batería para el estribillo. Mantén Seq, pulsa Shift y Erase, y luego el pad 1 y el pad 2. Suelta todo. Luego mantén Seq y pulsa el pad 2: la copia arranca. Después pulsa la rueda.",
-          "plus": "Con Seq mantenido, un pad poco iluminado contiene notas, y un pad brillante es el patrón que suena. Los patrones se comparten entre secuencias: trabajar sobre una copia protege la estrofa."
+          "voix": "Copiamos el clip de batería para el estribillo. Mantén Seq, pulsa Shift y Erase, y luego el pad 1 y el pad 2. Suelta todo. Luego mantén Seq y pulsa el pad 2: la copia arranca. Después pulsa la rueda.",
+          "plus": "Con Seq mantenido, un pad poco iluminado contiene notas, y un pad brillante es el clip que suena. Los clips se comparten entre escenas: trabajar sobre una copia protege la estrofa."
         },
         {
           "geste": "RECORD CHORUS",
@@ -191,8 +191,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Ese es tu estribillo. La estrofa no ha cambiado, porque has trabajado sobre una copia. Pulsa Seq para volver a la página Sequences.",
-          "plus": "Si se abre Patterns, vuelve a pulsar Seq."
+          "voix": "Ese es tu estribillo. La estrofa no ha cambiado, porque has trabajado sobre una copia. Pulsa Seq para volver a la página Scenes.",
+          "plus": "Si se abre Clips, vuelve a pulsar Seq."
         },
         {
           "geste": "TAP PAD 1",
@@ -209,7 +209,7 @@
             "id": 1
           },
           "voix": "Escucha un momento, y luego toca el pad 2: el estribillo vuelve en el compás siguiente. Estás pasando de una parte a otra en directo.",
-          "plus": "Desde cualquier otra página, mantener Seq y Shift y tocar un pad también lanza una secuencia."
+          "plus": "Desde cualquier otra página, mantener Seq y Shift y tocar un pad también lanza una escena."
         }
       ]
     },

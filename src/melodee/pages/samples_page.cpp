@@ -41,6 +41,7 @@
 #include "melodee/shell/packs.h"
 #include "melodee/shell/app_profile.h"
 #include "melodee/pages/sampler_common.h"
+#include "melodee/ui/app_look.h"
 #include "melodee/ui/covers.h"
 #include "melodee/ui/waveform.h"
 #include "melodee/ui/widgets.h"
@@ -206,16 +207,27 @@ void draw_list(Paint& p, const Snapshot& s) {
     const int listen = preview_key(), drives = 3 - listen;
     SoftKeys keys {{s.files_top ? "CANCEL" : "BACK", "", ""}, -1, c, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}};
     keys.labels[size_t(listen)] = "PREVIEW"; keys.labels[size_t(drives)] = other;
+    keys.glyphs[size_t(drives)] = Icon::ArrowRight; // the other drive
     keys.toggles = uint8_t(1 << listen); // PREVIEW names a thing that is on or off: its LED, never ON / OFF (the row fills while it sounds)
     keys.lit = s.ui.settings.preview ? keys.toggles : 0;
     if (s.ui.browse.up()) keys.labels[0] = "BACK", keys.tints[size_t(drives)] = colour::dim; // the trim sheet: B1 lowers it, the drive key waits
-    if (s.ui.sheet_open) keys = {{"BACK", "", s.ui.kit_sheet.save ? "OK" : "LOAD"}, -1, c, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}; // LOAD KIT's cards (B3: as Push, Perfect'OS)
-    else if (s.ui.shift) { // Shift + B3 stars the file under the cursor: its LED says whether it is starred
+    if (s.ui.sheet_open) { // LOAD KIT's cards
+        const auto& kit = s.ui.kit_sheet;
+        keys = {{"BACK", kit.carries ? "SEND FX" : "", kit.save ? "OK" : "LOAD"}, -1, c, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}; // B3: as Push, Perfect'OS
+        if (kit.carries) { keys.toggles = 2; keys.lit = kit.effects ? 2 : 0; } // issue 109: its buses and submixes come with it
+    }
+    else { // Shift + B3 stars the file under the cursor: its LED says whether it is starred
         const SampleFile* at = s.files.empty() ? nullptr : &s.files[std::min<size_t>(s.ui.files_cursor, s.files.size() - 1)];
-        keys.labels[2] = at && starrable(*at) ? "STAR" : "";
-        keys.glyphs[2] = keys.labels[2].isEmpty() ? Icon::None : Icon::Star;
-        keys.toggles |= 4;
-        keys.lit = uint8_t((keys.lit & ~4) | (at && at->starred ? 4 : 0));
+        SoftKeys shift = keys; // B1 and B2 as they are
+        shift.labels[2] = at && starrable(*at) ? "STAR" : "";
+        shift.glyphs[2] = shift.labels[2].isEmpty() ? Icon::None : Icon::Star;
+        shift.toggles |= 4;
+        shift.lit = uint8_t((shift.lit & ~4) | (at && at->starred ? 4 : 0));
+        if (own_marks()) {
+            shift.tints[2] = {}; // over the trim sheet too: STAR does not wait
+            if (shift.labels[2].isEmpty()) { shift.toggles &= 3; shift.lit &= 3; } // nothing to star: no LED on the empty key
+        }
+        keys = key_rows(s, std::move(keys), std::move(shift));
     }
     frame(p, s, keys, h);
     if (s.files.empty()) { // a glyph and two words: no card, or nothing here
@@ -491,7 +503,7 @@ void push(Context& c) {
         else if (card == 1) {
             if (c.banks_held) { c.load_kit_banks(true); return; } // a bank file's banks, each into its own
             c.ui.sheet_open = false;
-            if (auto from = std::move(c.kit_held)) c.load_kit(*from, c.ui.kit_sheet.name);
+            if (auto from = std::move(c.kit_held)) c.load_kit(*from, c.ui.kit_sheet.name, c.ui.kit_sheet.effects);
         } else c.kit_sheet_step(card - 2);
         return;
     }
@@ -524,8 +536,9 @@ void soft_preview(Context& c) {
 
 void soft(Context& c, int key) {
     auto& ui = c.ui;
-    if (ui.sheet_open) { // LOAD KIT's or SAVE BANK's cards: B1 BACK; Perfect'OS: B3 does what Push does (LOAD on LOAD KIT)
+    if (ui.sheet_open) { // LOAD KIT's or SAVE BANK's cards: B1 BACK, B2 SEND FX where the kit has any; Perfect'OS: B3 does what Push does
         if (key == 0) { c.kit_held.reset(); c.banks_held.reset(); c.back(); }
+        else if (key == 1) { if (ui.kit_sheet.carries) ui.kit_sheet.effects = !ui.kit_sheet.effects; }
         else if (key == 2) push(c);
         return;
     }
@@ -566,7 +579,7 @@ bool samples_shift_pad(Context& c) {
     if (file.bank) { c.notice(ui::Icon::Push, "Loads bank"); return true; }
     if (file.kit) { c.notice(ui::Icon::Push, "Loads kit"); return true; }
     if (file.expansion) { c.notice(ui::Icon::Push, "Installs it"); return true; }
-    if (file.midi) { c.notice(ui::Icon::Push, "Lays on pattern"); return true; }
+    if (file.midi) { c.notice(ui::Icon::Push, "Lays on clip"); return true; }
     if (c.ui.browse.up() && c.browse_path == file.path) { // the trim sheet's START and END onto the next empty pad
         const auto h = browse_handles(c.project, c.ui.browse);
         c.load_file(file.path, file.name, true, h.start, h.end < h.frames ? h.end : 0);

@@ -41,14 +41,43 @@ document.addEventListener("DOMContentLoaded", () => {
       "Le projet en cours a des changements non enregistrés :": "El proyecto actual tiene cambios sin guardar:", "Enregistrer d'abord": "Guardar antes",
       "Continuer sans enregistrer": "Seguir sin guardar", "Aucun projet sur la carte.": "No hay proyectos en la tarjeta.", "Le MPC ne répond pas.": "El MPC no responde.",
       "Fait. Regarde l'écran du MPC.": "Hecho. Mira la pantalla del MPC.", "Échec": "Error"},
+    pl: {"Démarrer": "Zacznij", "Jouer de la batterie": "Graj na perkusji",
+      "Beat-Train : les notes défilent, tu tapes les pads": "Beat-Train: nuty się przewijają, a Ty uderzasz w pady", "Un kit depuis un morceau": "Kit z utworu",
+      "Morceau → Kit : stems, kit de 16 pads et partition": "Song → Kit: stemy, kit z 16 padami i partytura", "Apprendre": "Nauka",
+      "Premiers pas : la machine en 9 étapes": "Szybki start i ściąga na jednej stronie", "Fiche d'une page": "Ściąga", "Projet sur la MPC": "Projekt na MPC",
+      "Nouveau projet": "Nowy projekt", "Enregistrer": "Zapisz", "Ouvrir…": "Otwórz…", "Ouvrir": "Otwórz", "Annuler": "Anuluj", "sans nom": "bez nazwy",
+      "changements non enregistrés": "niezapisane zmiany", "enregistré": "zapisano", "pas encore enregistré": "jeszcze nie zapisano",
+      "Le projet en cours a des changements non enregistrés :": "Bieżący projekt ma niezapisane zmiany:", "Enregistrer d'abord": "Najpierw zapisz",
+      "Continuer sans enregistrer": "Kontynuuj bez zapisywania", "Aucun projet sur la carte.": "Brak projektów na karcie.", "Le MPC ne répond pas.": "MPC nie odpowiada.",
+      "Fait. Regarde l'écran du MPC.": "Gotowe. Spójrz na ekran MPC.", "Échec": "Błąd"},
+    zh: {"Démarrer": "开始", "Jouer de la batterie": "打鼓", "Beat-Train : les notes défilent, tu tapes les pads": "Beat-Train：音符滚动，你来敲 Pad",
+      "Un kit depuis un morceau": "用歌曲制作鼓组", "Morceau → Kit : stems, kit de 16 pads et partition": "Song → Kit：分轨、16 个 Pad 的鼓组和鼓谱", "Apprendre": "学习",
+      "Premiers pas : la machine en 9 étapes": "快速入门和单页速查表", "Fiche d'une page": "速查表", "Projet sur la MPC": "MPC 上的工程", "Nouveau projet": "新建工程", "Enregistrer": "保存",
+      "Ouvrir…": "打开…", "Ouvrir": "打开", "Annuler": "取消", "sans nom": "未命名", "changements non enregistrés": "有未保存的更改", "enregistré": "已保存", "pas encore enregistré": "尚未保存",
+      "Le projet en cours a des changements non enregistrés :": "当前工程有未保存的更改：", "Enregistrer d'abord": "先保存", "Continuer sans enregistrer": "不保存并继续",
+      "Aucun projet sur la carte.": "卡上没有工程。", "Le MPC ne répond pas.": "MPC 没有响应。", "Fait. Regarde l'écran du MPC.": "完成。请看 MPC 的屏幕。", "Échec": "失败"},
+    ja: {"Démarrer": "はじめる", "Jouer de la batterie": "ドラムを演奏", "Beat-Train : les notes défilent, tu tapes les pads": "Beat-Train: 流れてくるノートに合わせてパッドを叩く",
+      "Un kit depuis un morceau": "曲からキットを作る", "Morceau → Kit : stems, kit de 16 pads et partition": "Song → Kit: ステム、16パッドのキット、譜面", "Apprendre": "学ぶ",
+      "Premiers pas : la machine en 9 étapes": "クイックスタートと1ページの早見表", "Fiche d'une page": "早見表", "Projet sur la MPC": "MPCのプロジェクト", "Nouveau projet": "新規プロジェクト",
+      "Enregistrer": "保存", "Ouvrir…": "開く…", "Ouvrir": "開く", "Annuler": "キャンセル", "sans nom": "名称未設定", "changements non enregistrés": "未保存の変更あり", "enregistré": "保存済み",
+      "pas encore enregistré": "まだ保存されていません", "Le projet en cours a des changements non enregistrés :": "現在のプロジェクトに未保存の変更があります:", "Enregistrer d'abord": "先に保存",
+      "Continuer sans enregistrer": "保存せずに続行", "Aucun projet sur la carte.": "カードにプロジェクトがありません。", "Le MPC ne répond pas.": "MPCが応答しません。",
+      "Fait. Regarde l'écran du MPC.": "完了しました。MPCの画面を見てください。", "Échec": "失敗"},
+    ko: {"Démarrer": "시작하기", "Jouer de la batterie": "드럼 연주", "Beat-Train : les notes défilent, tu tapes les pads": "Beat-Train: 흘러오는 노트에 맞춰 패드를 치세요",
+      "Un kit depuis un morceau": "곡으로 킷 만들기", "Morceau → Kit : stems, kit de 16 pads et partition": "Song → Kit: 스템, 16패드 킷, 악보", "Apprendre": "배우기",
+      "Premiers pas : la machine en 9 étapes": "빠른 시작과 한 페이지 요약표", "Fiche d'une page": "요약표", "Projet sur la MPC": "MPC의 프로젝트", "Nouveau projet": "새 프로젝트",
+      "Enregistrer": "저장", "Ouvrir…": "열기…", "Ouvrir": "열기", "Annuler": "취소", "sans nom": "제목 없음", "changements non enregistrés": "저장되지 않은 변경 사항", "enregistré": "저장됨",
+      "pas encore enregistré": "아직 저장되지 않음", "Le projet en cours a des changements non enregistrés :": "현재 프로젝트에 저장되지 않은 변경 사항이 있습니다:", "Enregistrer d'abord": "먼저 저장",
+      "Continuer sans enregistrer": "저장하지 않고 계속", "Aucun projet sur la carte.": "카드에 프로젝트가 없습니다.", "Le MPC ne répond pas.": "MPC가 응답하지 않습니다.",
+      "Fait. Regarde l'écran du MPC.": "완료. MPC 화면을 확인하세요.", "Échec": "실패"},
   };
   const T = s => (WORDS[lang] && s in WORDS[lang]) ? WORDS[lang][s] : s;
-  const en = lang === "fr" ? "" : "/en"; // the manual and the games' pages: French, else the English ones
-  const learn = lang === "fr" ? "/docs/premiers-pas" : "/en/docs/quickstart";
+  const at = lang === "fr" ? "" : "/" + lang; // the manual and the games' pages in this language
+  const learn = lang === "fr" ? "/docs/premiers-pas" : at + "/docs/quickstart";
   const card = (href, tone, title, line) =>
     '<a class="learn-card start-card" href="' + href + '" style="--tone:var(' + tone + ')"><span class="learn-title"></span><span class="aside"></span></a>';
   box.innerHTML = '<h2 class="label start-head"></h2><div class="learn start-cards">' +
-    card(en + "/beattrain", "--coral") + card(en + "/songkit", "--mint") + card(learn, "--logo") + "</div>" +
+    card(at + "/beattrain", "--coral") + card(at + "/songkit", "--mint") + card(learn, "--logo") + "</div>" +
     '<div class="panel start-project"><header><h2 class="label"></h2><span class="aside" id="start-state"></span></header>' +
     '<p class="start-name" id="start-name">–</p><div class="start-row"><button type="button" id="start-new"></button>' +
     '<button type="button" class="quiet" id="start-save"></button><button type="button" class="quiet" id="start-open"></button>' +
@@ -66,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("start-save").textContent = T("Enregistrer");
   $("start-open").textContent = T("Ouvrir…");
   $("start-sheet").textContent = T("Fiche d'une page");
-  $("start-sheet").href = en + "/docs/fiche";
+  $("start-sheet").href = at + "/docs/fiche";
 
   let project = {};
   async function refresh() {

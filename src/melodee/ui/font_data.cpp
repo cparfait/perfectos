@@ -2,9 +2,12 @@
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 // Rubik and the faces Settings > SCREEN > Font offers (each SIL Open Font
 // License 1.1, by its own authors, except Melodee Pixel, Melodee's own,
-// drawn into build/deps by tools/gen_pixel_font.py), embedded so the binary carries them to the MPC and
+// drawn into build/deps by tools/gen_pixel_font.py), and National Park (OFL
+// 1.1 too), which the built-in MIDI FX's screens alone are set in, embedded so
+// the binary carries them to the MPC and
 // to host previews. src/melodee/dependencies.py fetches the pinned files; the
 // assembler reads them from the build folder (make runs at the repository root).
+// Perfect ZH, JA and KO: the few Chinese, Japanese and Korean letters Perfect'OS shows (tools/gen_cjk_fonts.py, OFL 1.1).
 #include "melodee/ui/font_data.h"
 
 asm(R"(
@@ -63,5 +66,29 @@ melodee_pixelnarrow_start:
     .incbin "build/deps/fonts/melodeepixel/MelodeePixelNarrow.ttf"
     .global melodee_pixelnarrow_end
 melodee_pixelnarrow_end:
+    .balign 16
+    .global melodee_nationalpark_start
+melodee_nationalpark_start:
+    .incbin "build/deps/fonts/nationalpark/face.ttf"
+    .global melodee_nationalpark_end
+melodee_nationalpark_end:
+    .balign 16
+    .global perfect_zh_start
+perfect_zh_start:
+    .incbin "src/melodee/ui/fonts/perfect_zh.ttf"
+    .global perfect_zh_end
+perfect_zh_end:
+    .balign 16
+    .global perfect_ja_start
+perfect_ja_start:
+    .incbin "src/melodee/ui/fonts/perfect_ja.ttf"
+    .global perfect_ja_end
+perfect_ja_end:
+    .balign 16
+    .global perfect_ko_start
+perfect_ko_start:
+    .incbin "src/melodee/ui/fonts/perfect_ko.ttf"
+    .global perfect_ko_end
+perfect_ko_end:
     .previous
 )");

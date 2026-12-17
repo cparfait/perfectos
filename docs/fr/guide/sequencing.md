@@ -5,75 +5,79 @@ Précédent : [Pistes audio](audio-tracks.md) · [Sommaire](../GUIDE.md) · Suiv
 ## En bref
 
 Ce chapitre explique comment Perfect'OS enregistre et rejoue ta musique. Chaque
-piste joue un **pattern** (ses notes), et une **séquence** retient quel pattern
-joue sur chaque piste. Tu enregistres en jouant sur les pads pendant que ça
+piste joue un **clip** (ses notes), et une **scène** retient quel clip joue sur
+chaque piste. Tu enregistres en jouant sur les pads pendant que ça
 tourne, puis tu retouches les notes dans les éditeurs (Roll, Step Edit,
-Motion). Si tu débutes, lis « Séquences », « Patterns » et « Enregistrer » ;
+Motion). Si tu débutes, lis « Scènes », « Clips » et « Enregistrer » ;
 le reste peut attendre.
 
 Quelques mots à connaître (voir aussi le [glossaire](../glossaire.md)) :
 
 - **Piste** : une ligne de ton morceau, avec son propre son (un kit, un
   instrument, du MIDI ou de l'audio).
-- **Pattern** : les notes d'une piste. Une piste a plusieurs patterns et
+- **Clip** : les notes d'une piste. Une piste a plusieurs clips et
   passe de l'un à l'autre.
-- **Séquence** : la liste qui dit quel pattern joue sur chaque piste. Lancer
-  une séquence change tous les patterns d'un coup.
+- **Scène** : la liste qui dit quel clip joue sur chaque piste. Lancer
+  une scène change tous les clips d'un coup.
 - **Mesure** et **temps** : une mesure dure le plus souvent 4 temps. Les
-  changements de pattern ou de séquence arrivent toujours au début d'une
-  mesure, pour rester en rythme.
+  changements de clip ou de scène arrivent toujours au début d'une mesure, pour
+  rester en rythme.
 
-## Séquences
+## Scènes
 
-Les séquences sont désactivées par défaut : chaque piste joue le pattern sur
-lequel tu la mets, et rien d'autre ne le change. Pour utiliser les séquences,
-mets [Settings](settings.md) > **SEQ** > **Sequences** sur **On**. Avec
-**Sequences** sur Off :
+Un clip, ce sont les notes et le Motion d'une seule piste. Une scène est un
+ensemble de clips, un pour chaque piste. Jusqu'à la version 0.4.5, Perfect'OS
+appelait un clip un « pattern » et une scène une « séquence ».
 
-- **SEQ** ouvre Patterns. Il n'y a pas de page Sequences, et **B1** reste
-  sur Patterns.
-- Un pattern que tu lances et un mute que tu règles ne sont gardés dans
-  aucune séquence. L'en-tête de Patterns n'affiche pas de séquence, les
+Les scènes sont désactivées par défaut : chaque piste joue le clip sur lequel
+tu la mets, et rien d'autre ne le change. Pour utiliser les scènes, mets
+[Settings](settings.md) > **SEQ** > **Scenes** sur **On**. Avec **Scenes** sur
+Off :
+
+- **SEQ** ouvre Clips. Il n'y a pas de page Scenes, et **B1** reste
+  sur Clips.
+- Un clip que tu lances et un mute que tu règles ne sont gardés dans
+  aucune scène. L'en-tête de Clips n'affiche pas de scène, les
   cases n'affichent pas **S1** et la liste des pistes n'affiche pas de ≠.
-- **SHIFT** + pad avec **SEQ** maintenu lance un pattern, comme un pad seul.
-- Passer **Sequences** sur Off laisse chaque piste où elle en est. Ce que
-  gardent les séquences du projet reste dans le fichier et revient quand tu
-  remets **Sequences** sur **On**.
+- **SHIFT** + pad avec **SEQ** maintenu lance un clip, comme un pad seul.
+- Passer **Scenes** sur Off laisse chaque piste où elle en est. Ce que
+  gardent les scènes du projet reste dans le fichier et revient quand tu
+  remets **Scenes** sur **On**.
 
-> **Pendant une leçon :** pendant une leçon (carte **Learn**), Perfect'OS
-> met **Sequences** sur **On** et **Launch** sur
-> **Next bar** (voir [Quand un lancement démarre](#quand-un-lancement-démarre)),
-> pour que tout réponde à la mesure suivante. À la fin de la leçon,
-> Perfect'OS remet ces deux réglages comme tu les avais.
+> **Pendant une leçon :** pendant une leçon (carte **Learn**), Perfect'OS met
+> **Scenes** sur **On** et **Launch** sur **Next bar** (voir
+> [Quand un lancement démarre](#quand-un-lancement-démarre)), pour que tout
+> réponde à la mesure suivante. À la fin de la leçon, Perfect'OS remet ces
+> deux réglages comme tu les avais.
 
-La suite de cette section vaut pour **Sequences** sur **On**.
+La suite de cette section vaut pour **Scenes** sur **On**.
 
-Une séquence garde un pattern pour chaque piste, ou garde la piste éteinte.
-Lancer une séquence met chaque piste sur son pattern quand la séquence qui
+Une scène garde un clip pour chaque piste, ou garde la piste éteinte.
+Lancer une scène met chaque piste sur son clip quand la scène qui
 joue se termine, comme sur l'appli d'origine du MPC (voir
 [Quand un lancement démarre](#quand-un-lancement-démarre)).
 
-- La séquence que tu as lancée en dernier est la **séquence en main**. Quand
-  tu lances un pattern sur une piste (sur la page Patterns, ou en maintenant
-  **SEQ**), la séquence en main le garde.
-- Une séquence neuve ne garde rien : la lancer ne change aucun pattern, et
-  chaque piste continue de jouer. Le premier pattern que tu y lances lui fait
-  garder les patterns de toutes les pistes, tels qu'ils jouent à ce moment.
-- **SEQ** + **STOP** éteint la piste sélectionnée dans la séquence en main.
+- La scène que tu as lancée en dernier est la **scène en main**. Quand
+  tu lances un clip sur une piste (sur la page Clips, ou en maintenant
+  **SEQ**), la scène en main le garde.
+- Une scène neuve ne garde rien : la lancer ne change aucun clip, et
+  chaque piste continue de jouer. Le premier clip que tu y lances lui fait
+  garder les clips de toutes les pistes, tels qu'ils jouent à ce moment.
+- **SEQ** + **STOP** éteint la piste sélectionnée dans la scène en main.
   Elle s'arrête là où un lancement démarrerait. Appuie de nouveau sur **SEQ** +
-  **STOP**, ou lance un de ses patterns, pour la rallumer.
-- Une séquence garde les mutes des pistes (une piste « mutée » est coupée,
-  sans être effacée). Coupe une piste (**MUTE** + pad) et la séquence en main
-  la garde coupée. Lancer une séquence coupe et rétablit ses pistes comme
-  elle les garde, quand ses patterns démarrent. Une piste pour laquelle la séquence
+  **STOP**, ou lance un de ses clips, pour la rallumer.
+- Une scène garde les mutes des pistes (une piste « mutée » est coupée,
+  sans être effacée). Coupe une piste (**MUTE** + pad) et la scène en main
+  la garde coupée. Lancer une scène coupe et rétablit ses pistes comme
+  elle les garde, quand ses clips démarrent. Une piste pour laquelle la scène
   ne garde rien conserve son mute.
-- Les patterns sont partagés. Quand deux séquences gardent le même pattern,
+- Les clips sont partagés. Quand deux scènes gardent le même clip,
   une modification change les deux. Pour n'en changer qu'une, copie le
-  pattern (maintiens un pad et appuie sur un autre) et lance la copie. Une
-  copie de séquence (**SHIFT** + **ERASE** sur Sequences) reçoit des copies
-  des patterns.
+  clip (maintiens un pad et appuie sur un autre) et lance la copie. Une
+  copie de scène (**SHIFT** + **ERASE** sur Scenes) reçoit des copies
+  des clips.
 - Les follow actions, les chaînes et la song ne changent pas ce que garde une
-  séquence (ces trois outils sont expliqués plus bas et dans le chapitre
+  scène (ces trois outils sont expliqués plus bas et dans le chapitre
   [Song](song.md)).
 
 ### Quand un lancement démarre
@@ -81,17 +85,17 @@ joue se termine, comme sur l'appli d'origine du MPC (voir
 Pendant la lecture, [Settings](settings.md) > **SEQ** > **Launch** décide
 quand un lancement démarre :
 
-- **Pattern end** (par défaut, comme sur l'appli d'origine) : un pattern que
-  tu lances démarre quand le pattern qui joue sur sa piste se termine. Une
-  séquence démarre quand le plus long des patterns qui jouent, toutes pistes
+- **Clip end** (par défaut, comme sur l'appli d'origine) : un clip que
+  tu lances démarre quand le clip qui joue sur sa piste se termine. Une
+  scène démarre quand le plus long des clips qui jouent, toutes pistes
   confondues, se termine. Toutes ses pistes démarrent ensemble, avec le
-  tempo et les mutes de la séquence. Une piste éteinte avec **SEQ** +
+  tempo et les mutes de la scène. Une piste éteinte avec **SEQ** +
   **STOP** s'arrête au même moment.
 - **Next bar** : le lancement démarre à la mesure suivante.
 
 Un lancement démarre toujours au début d'une mesure. Quand la longueur d'un
-pattern n'est pas un nombre entier de mesures, le lancement démarre au
-premier début de mesure après la fin du pattern. Pendant qu'un lancement
+clip n'est pas un nombre entier de mesures, le lancement démarre au
+premier début de mesure après la fin du clip. Pendant qu'un lancement
 attend, sa case ou son pad clignote, la barre de position est ambre et le
 message porte une horloge. Appuie sur un autre pad pour changer ce
 qui vient ensuite. À l'arrêt, un lancement démarre tout de suite.
@@ -104,78 +108,79 @@ Pendant que la song joue, Seq Record écrit un lancement là où il démarre
 Pendant une leçon, Perfect'OS met **Launch** sur **Next bar**, puis le remet
 comme avant à la fin.
 
-Appuie sur **SEQ** pour ouvrir les pages de séquence. **B1** à **B3** sont
-**SEQUENCES** (**PATTERNS** avec Settings > SEQ > **Sequences** sur Off),
+Appuie sur **SEQ** pour ouvrir les pages du séquenceur. **B1** à **B3** sont
+**SCENES** (**CLIPS** avec Settings > SEQ > **Scenes** sur Off),
 **ROLL** et **MOTION**. **SEQ** ouvre la dernière de ces pages
-ouverte sur la piste sélectionnée (Sequences, ou Patterns avec **Sequences**
+ouverte sur la piste sélectionnée (Scenes, ou Clips avec **Scenes**
 désactivé, tant que tu n'en as pas ouvert une autre). Sur l'une de ces pages,
-**SEQ** va à Sequences (à Patterns avec **Sequences** désactivé). **SHIFT** +
-**SEQ** ouvre Step Edit (voir [Les éditeurs de pattern](#les-éditeurs-de-pattern)).
+**SEQ** va à Scenes (à Clips avec **Scenes** désactivé). **SHIFT** +
+**SEQ** ouvre Step Edit (voir [Les éditeurs de clip](#les-éditeurs-de-clip)).
 
-**Sequences** affiche les 16 séquences de la banque, disposées comme les pads :
-pad 1 en bas à gauche, pad 13 en haut à gauche. Appuie sur un pad pour lancer
-sa séquence (voir [Quand un lancement démarre](#quand-un-lancement-démarre) ;
-tout de suite si la lecture est arrêtée).
-Voir [Page Sequences](#page-sequences) pour le reste de la page.
+**Scenes** affiche les 16 scènes de la banque, disposées comme les pads : pad
+1 en bas à gauche, pad 13 en haut à gauche. Appuie sur un pad pour lancer sa
+scène (voir [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout
+de suite si la lecture est arrêtée). Voir [Page Scenes](#page-scenes) pour le
+reste de la page.
 
-![Sequences](../../images/screens/scenes.png)
+![Scenes](../../images/screens/scenes.png)
 
-## Patterns
+## Clips
 
-Appuie de nouveau sur **B1** sur Sequences pour ouvrir **Patterns**. Les
-points sous **B1** montrent laquelle des deux pages est ouverte. Patterns est
-la page d'une seule piste : elle sert à choisir le pattern que la piste joue
-dans la séquence en main.
+Appuie de nouveau sur **B1** sur Scenes pour ouvrir **Clips**. Le
+point long sous **B1** montre laquelle des deux pages est ouverte. Clips est
+la page d'une seule piste : elle sert à choisir le clip que la piste joue
+dans la scène en main.
 
-**Patterns** affiche les 16 patterns de la piste sélectionnée, pour la banque
-affichée, disposés comme les pads. Appuie sur un pad pour lancer le pattern de
-cette case sur la piste sélectionnée seulement. La séquence en main le garde.
-L'en-tête affiche la séquence en main (**SEQ 2**), avec son nom si elle en a
+**Clips** affiche les 16 clips de la piste sélectionnée, pour la banque
+affichée, disposés comme les pads. Appuie sur un pad pour lancer le clip de
+cette case sur la piste sélectionnée seulement. La scène en main le garde.
+L'en-tête affiche la scène en main (**SCENE 2**), avec son nom si elle en a
 un. S'il y a la place, l'en-tête affiche aussi la banque (**BANK A**) et Rec
 Quantize : un aimant avec **ON** ou **OFF** (Rec Quantize est expliqué dans
 [Enregistrer](#enregistrer)). Une piste qui tourne à une autre vitesse affiche
 sa vitesse (**×2**) à droite.
 
-![Patterns](../../images/screens/patterns.png)
+![Clips](../../images/screens/patterns.png)
 
 Chaque case affiche :
 
-- Le nom du pattern : sa banque et son pad, de **A1** à **H16**. Toutes les
-  pages et tous les messages nomment un pattern ainsi. ▶ quand il joue. Une
-  horloge et un anneau qui clignote quand il est en attente (voir [Quand un lancement démarre](#quand-un-lancement-démarre)).
-- Une teinte quand le pattern contient des notes.
-- Une flèche quand le pattern a une follow action.
-- Les séquences qui gardent le pattern : **S1 S2**, ou **S1 +2** s'il y en a
-  plus. Une modification du pattern les change toutes.
+- Le nom du clip : sa banque et son pad, de **A1** à **H16**. Toutes les pages
+  et tous les messages nomment un clip ainsi. ▶ quand il joue. Une horloge et
+  un anneau qui clignote quand il est en attente (voir
+  [Quand un lancement démarre](#quand-un-lancement-démarre)).
+- Une teinte quand le clip contient des notes.
+- Une flèche quand le clip a une follow action.
+- Les scènes qui gardent le clip : **S1 S2**, ou **S1 +2** s'il y en a
+  plus. Une modification du clip les change toutes.
 
 La partie droite liste les huit pistes affichées : le sens de lecture de la
 piste (▶ en avant, ◀ **REV** à l'envers, un dé **RND** au hasard), le
-pattern que joue chacune, la vitesse de la piste quand elle n'est pas ×1, et
+clip que joue chacune, la vitesse de la piste quand elle n'est pas ×1, et
 une barre de progression (– quand rien ne joue). **OFF** marque une piste
-éteinte dans sa séquence. Un signe ≠ montre une piste qui n'est pas sur le
-pattern que la séquence en main garde pour elle (une follow action, une chaîne
+éteinte dans sa scène. Un signe ≠ montre une piste qui n'est pas sur le
+clip que la scène en main garde pour elle (une follow action, une chaîne
 ou la song l'a déplacée). Pousse l'encodeur pour remettre toutes les pistes en
 place. Les pads s'allument comme les cases.
 
 | Commande | Action |
 | --- | --- |
-| Pad | Lance le pattern de la piste sélectionnée (voir [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout de suite si la lecture est arrêtée). |
-| Maintenir un pad + pad | Copie le pattern. Appuie sur **PAD BANK** entre les deux pour copier vers une autre banque. |
-| **ERASE** + pad | Vide le pattern : ses notes et son Motion (une annulation). |
-| **ERASE** seul | Vide de la même façon le pattern de la piste sélectionnée. |
-| **SHIFT** + **ERASE** | Copie un pattern : appuie sur le pattern, puis sur sa destination (sur cette piste ou une autre). |
+| Pad | Lance le clip de la piste sélectionnée (voir [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout de suite si la lecture est arrêtée). |
+| Maintenir un pad + pad | Copie le clip. Appuie sur **PAD BANK** entre les deux pour copier vers une autre banque. |
+| **ERASE** + pad | Vide le clip : ses notes et son Motion (une annulation). |
+| **ERASE** seul | Vide de la même façon le clip de la piste sélectionnée. |
+| **SHIFT** + **ERASE** | Copie un clip : appuie sur le clip, puis sur sa destination (sur cette piste ou une autre). |
 | **SHIFT** + pad | Les fonctions **SHIFT** imprimées sous les pads. |
 | Encodeur | Sélectionne la piste précédente / suivante. |
 | **SHIFT** + encodeur | Déplace la tête de lecture d'un pas de grille. À l'arrêt, cela règle l'endroit d'où **SHIFT** + **PLAY** reprend. |
-| Pousser l'encodeur | Relance la séquence en main : chaque piste revient au pattern qu'elle garde. |
-| **PAD BANK** | Banque de patterns A à H. Les LED de banque l'indiquent. |
+| Pousser l'encodeur | Relance la scène en main : chaque piste revient au clip qu'elle garde. |
+| **PAD BANK** | Banque de clips A à H. Les LED de banque l'indiquent. |
 | **−** / **+** | Sélectionne la piste précédente / suivante. |
-| **K1** | Longueur du pattern : Free, de 1 à 16 mesures une mesure à la fois, puis 24, 32, 48, 64, 96 et 128 mesures. **Free** est proposé pour un pattern vide : la première prise fixe la longueur (voir [Longueur libre](#longueur-libre)). Avec **SHIFT** : la longueur en doubles croches, de 1 à 64 (jusqu'à quatre mesures en 4/4). La carte affiche une longueur qui n'est pas un nombre entier de mesures en doubles croches : **7/16**. Les notes au-delà d'une longueur plus courte sont gardées et rejouent quand le pattern redevient plus long. |
-| **K2** | Grille (Q) : de 1/4 à 1/64, avec les triolets. Avec **SHIFT** : la signature rythmique du pattern (time signature, voir [Signature rythmique d'un pattern](#signature-rythmique-dun-pattern)). |
-| **K3** | Swing du pattern de la piste sélectionnée (de 50 à 75 %, 50 % est droit) : chaque note la plus proche d'un pas sur deux de la grille joue d'autant plus tard. Le **K3** de Time Correct règle le même swing. Le swing de toutes les pistes est sur la page [Tempo](#tempo). Avec **SHIFT** : la vitesse de la piste, de ×1/64 à ×4 (voir [Pistes](tracks.md), « Track speed »). Le niveau du métronome est sur la page [Tempo](#tempo). |
+| **K1** | Longueur du clip : Free, de 1 à 16 mesures une mesure à la fois, puis 24, 32, 48, 64, 96 et 128 mesures. **Free** est proposé pour un clip vide : la première prise fixe la longueur (voir [Longueur libre](#longueur-libre)). Avec **SHIFT** : la longueur en doubles croches, de 1 à 64 (jusqu'à quatre mesures en 4/4). La carte affiche une longueur qui n'est pas un nombre entier de mesures en doubles croches : **7/16**. Les notes au-delà d'une longueur plus courte sont gardées et rejouent quand le clip redevient plus long. |
+| **K2** | Grille (Q) : de 1/4 à 1/64, avec les triolets. Avec **SHIFT** : la signature rythmique du clip (time signature, voir [Signature rythmique d'un clip](#signature-rythmique-dun-clip)). |
+| **K3** | Swing du clip de la piste sélectionnée (de 50 à 75 %, 50 % est droit) : chaque note la plus proche d'un pas sur deux de la grille joue d'autant plus tard. Le **K3** de Time Correct règle le même swing. Le swing de toutes les pistes est sur la page [Tempo](#tempo). Avec **SHIFT** : la vitesse de la piste, de ×1/64 à ×4 (voir [Pistes](tracks.md), « Track speed »). Le niveau du métronome est sur la page [Tempo](#tempo). |
 | **SHIFT** + **LOOP** | Le sens de lecture de la piste : **FWD**, **REV** ou **RND** à tour de rôle (voir [Pistes](tracks.md), « Track direction »). |
-| **SHIFT** + **B1** | **SEQUENCE** : le tempo et le nom de la séquence en main. Pas avec **Sequences** désactivé. |
-| **SHIFT** + **B2** | **FOLLOW** : la follow action du pattern sélectionné. |
+| **SHIFT** + **B1** | **SCENE** : le tempo et le nom de la scène en main. Pas avec **Scenes** désactivé. |
+| **SHIFT** + **B2** | **FOLLOW** : la follow action du clip sélectionné. |
 | **SHIFT** + **B3** | **VARY** : la feuille de variations. |
 
 > **Pour aller plus loin :** quelques mots du tableau. La **grille** (Q) est
@@ -185,96 +190,96 @@ place. Les pads s'allument comme les cases.
 > rythmique** dit combien de temps compte une mesure (4/4, 3/4...).
 
 Appuyer de nouveau sur **SHIFT** + **B1** ou **B2** ramène aux cartes du
-pattern. **B1** va à Sequences (avec **Sequences** désactivé, **B1** reste
-sur Patterns).
+clip. **B1** va à Scenes (avec **Scenes** désactivé, **B1** reste
+sur Clips).
 
 **SHIFT** + **PLAY** reprend là où la lecture s'est arrêtée : à l'endroit où
-la piste sélectionnée en était dans son pattern, y compris sur une piste qui
+la piste sélectionnée en était dans son clip, y compris sur une piste qui
 tourne à une autre vitesse.
 
 **VARY**
 
-VARY crée une variante du pattern sélectionné, sans toucher à l'original.
+VARY crée une variante du clip sélectionné, sans toucher à l'original.
 
 ![VARY](../../images/screens/patternsvary.png)
 
 - Tourne l'encodeur pour choisir Thinner (plus clairsemé), Busier (plus
-  chargé), Humanised (moins mécanique), Reversed (à l'envers), Octave up
-  (une octave plus haut) ou Octave down (une octave plus bas). Octave up et
-  Octave down ne sont pas proposés sur un kit.
-  Le titre de la feuille nomme le pattern où va le résultat (**Into A3**).
+  chargé), Humanised (moins mécanique), Reversed (à l'envers), Octave up (une
+  octave plus haut) ou Octave down (une octave plus bas). Octave up et Octave
+  down ne sont pas proposés sur un kit. Le titre de la feuille nomme le clip
+  où va le résultat (**Into A3**).
 - **K1** règle la dose de Thinner, Busier et Humanised. Sa carte reste
   visible sous la feuille.
 - Pousse l'encodeur ou appuie sur **B3** (**DO IT**) pour écrire le résultat
-  dans le prochain pattern vide. Il joue à partir de la mesure suivante.
+  dans le prochain clip vide. Il joue à partir de la mesure suivante.
   **B1** (**BACK**) ferme la feuille.
 
 ## Maintenir SEQ
 
-Maintiens **SEQ** sur n'importe quelle page. Les pads deviennent les patterns
-de la piste sélectionnée, comme sur Patterns :
+Maintiens **SEQ** sur n'importe quelle page. Les pads deviennent les clips
+de la piste sélectionnée, comme sur Clips :
 
-- Le pattern qui joue est vif, un pattern en attente clignote, les patterns
+- Le clip qui joue est vif, un clip en attente clignote, les clips
   qui contiennent des notes sont faiblement allumés.
-- Appuie sur un pad pour lancer ce pattern sur la piste sélectionnée (voir
-  [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout de suite si la lecture est arrêtée). Les autres
-  pistes continuent de jouer. Un pattern vide démarre avec la longueur de
-  celui qui joue. La séquence en main le garde.
-- Chaque pad sur lequel tu appuies lance son pattern : c'est le dernier
+- Appuie sur un pad pour lancer ce clip sur la piste sélectionnée (voir
+  [Quand un lancement démarre](#quand-un-lancement-démarre) ; tout de suite si
+  la lecture est arrêtée). Les autres pistes continuent de jouer. Un clip vide
+  démarre avec la longueur de celui qui joue. La scène en main le garde.
+- Chaque pad sur lequel tu appuies lance son clip : c'est le dernier
   appuyé qui joue.
-- Pour faire une **chaîne** de patterns (jusqu'à huit), maintiens le premier
+- Pour faire une **chaîne** de clips (jusqu'à huit), maintiens le premier
   pad et appuie sur les autres dans l'ordre. Une chaîne, c'est une file
   d'attente : chacun joue une fois, puis le suivant. Un pad sur lequel tu
-  appuies plus tard lance son pattern et met fin à la chaîne.
-- **SHIFT** + pad lance cette **séquence** sur toutes les pistes, comme sur
-  Sequences. Tant que **SHIFT** est maintenu, les pads et la feuille
-  affichent les séquences. Maintiens le pad de la première séquence et
-  appuie sur d'autres pour une chaîne de séquences. Chaque séquence joue
-  aussi longtemps que le pattern de la piste sélectionnée qu'elle contient,
+  appuies plus tard lance son clip et met fin à la chaîne.
+- **SHIFT** + pad lance cette **scène** sur toutes les pistes, comme sur
+  Scenes. Tant que **SHIFT** est maintenu, les pads et la feuille
+  affichent les scènes. Maintiens le pad de la première scène et
+  appuie sur d'autres pour une chaîne de scènes. Chaque scène joue
+  aussi longtemps que le clip de la piste sélectionnée qu'elle contient,
   puis la suivante démarre.
-- Pour copier un pattern, utilise **SHIFT** + **ERASE** (plus bas), ou
-  maintiens un pad et appuie sur un autre sur Patterns, sans maintenir
+- Pour copier un clip, utilise **SHIFT** + **ERASE** (plus bas), ou
+  maintiens un pad et appuie sur un autre sur Clips, sans maintenir
   **SEQ**.
-- **ERASE** + pad vide les notes et le Motion du pattern (une annulation).
-  **SHIFT** + **ERASE** copie un pattern : appuie sur le
-  pattern, puis sur sa destination.
-- **−** / **+** lancent le pattern précédent / suivant.
-- Pour lancer les séquences avec **SEQ** + pad et les patterns avec **SEQ** +
-  **SHIFT** + pad, règle **Seq + pad** sur **Sequences** dans
-  [Réglages](settings.md) > **SEQ**. Une chaîne de patterns se fait alors avec
+- **ERASE** + pad vide les notes et le Motion du clip (une annulation).
+  **SHIFT** + **ERASE** copie un clip : appuie sur le
+  clip, puis sur sa destination.
+- **−** / **+** lancent le clip précédent / suivant.
+- Pour lancer les scènes avec **SEQ** + pad et les clips avec **SEQ** +
+  **SHIFT** + pad, règle **Seq + pad** sur **Scenes** dans
+  [Réglages](settings.md) > **SEQ**. Une chaîne de clips se fait alors avec
   **SEQ** + **SHIFT** + pad maintenu + pad.
 - **STOP** éteint la piste sélectionnée là où un lancement démarrerait (avec
-  **Sequences** actif, dans la séquence en main). Appuie de nouveau pour
+  **Scenes** actif, dans la scène en main). Appuie de nouveau pour
   rallumer la piste.
-- **K1** à **K3** règlent la longueur, la grille et le swing du pattern de la
+- **K1** à **K3** règlent la longueur, la grille et le swing du clip de la
   piste sélectionnée. L'encodeur règle le tempo. Pousse-le pour passer des
   BPM entiers aux dixièmes, et inversement.
-- **B1** à **B3** ouvrent Sequences (Patterns avec **Sequences** désactivé),
+- **B1** à **B3** ouvrent Scenes (Clips avec **Scenes** désactivé),
   Roll et Motion.
 - **PAD BANK** fait défiler les banques A à H (avec **SHIFT** : en arrière).
-- **SEQ RECORD** démarre une nouvelle prise dans le prochain pattern vide de
+- **SEQ RECORD** démarre une nouvelle prise dans le prochain clip vide de
   la piste. Pendant la lecture, l'enregistrement démarre tout de suite et la
   prise commence à la mesure suivante. Les notes jouées avant cette mesure
   atterrissent dans la dernière mesure de la prise.
-- **SAMPLE RECORD** gèle ou dégèle des patterns. Voir [Pistes](tracks.md),
+- **SAMPLE RECORD** gèle ou dégèle des clips. Voir [Pistes](tracks.md),
   « Freeze a track ».
 
-Au bout de 0,3 seconde, la feuille affiche les patterns de la piste
-sélectionnée et le tempo. Le pattern qui joue est allumé, celui qui joue
+Au bout de 0,3 seconde, la feuille affiche les clips de la piste
+sélectionnée et le tempo. Le clip qui joue est allumé, celui qui joue
 ensuite clignote, et avec une chaîne un petit numéro sur un pad montre sa
 place dans la chaîne. Avec **SHIFT** maintenu, la feuille affiche les
-séquences, et **OWN** signale une piste qui n'est pas sur le pattern que la
-séquence en main garde pour elle. **NOW** **OFF** signale une piste éteinte
-dans la séquence en main.
+scènes, et **OWN** signale une piste qui n'est pas sur le clip que la
+scène en main garde pour elle. **NOW** **OFF** signale une piste éteinte
+dans la scène en main.
 
 ![SEQ maintenu : la feuille](../../images/screens/seqchain.png)
 
 ## Enregistrer
 
-Ici, on parle d'**enregistrement en temps réel** : le pattern tourne en boucle
+Ici, on parle d'**enregistrement en temps réel** : le clip tourne en boucle
 et tout ce que tu joues sur les pads est enregistré.
 
-1. Sélectionne une piste et un pattern.
+1. Sélectionne une piste et un clip.
 2. Appuie sur **SEQ RECORD**. À l'arrêt, cela arme l'enregistrement (il
    attend que la lecture démarre).
 3. Appuie sur **PLAY**. L'enregistrement commence. Si la lecture tourne déjà,
@@ -284,11 +289,11 @@ et tout ce que tu joues sur les pads est enregistré.
 
 ![Enregistrement armé](../../images/screens/recarmed.png)
 
-L'enregistrement s'ajoute aux notes déjà présentes dans le pattern (on dit
+L'enregistrement s'ajoute aux notes déjà présentes dans le clip (on dit
 qu'il se fait en « overdub », par-dessus). Chaque prise compte comme une
 étape d'annulation (undo). Tourne un bouton pendant l'enregistrement pour
 enregistrer son mouvement comme Motion (les mouvements de boutons rejoués par
-le pattern, voir [Motion](#les-éditeurs-de-pattern) plus bas). Sur Chop, les
+le clip, voir [Motion](#les-éditeurs-de-clip) plus bas). Sur Chop, les
 pads de slices enregistrent aussi (voir [Kits et sampling](kits-and-sampling.md),
 « Recording slices »).
 
@@ -300,13 +305,12 @@ pads de slices enregistrent aussi (voir [Kits et sampling](kits-and-sampling.md)
   l'enregistrement).
 - **SHIFT** + **Pad 10** : **Rec Quantize** activé ou non, comme sur le MPC
   d'origine. La quantification recale les notes que tu joues sur la grille la
-  plus proche. Les notes tombent sur le Q du pattern (**K2** sur Patterns).
-  Tant que l'enregistrement est armé, l'en-tête l'affiche en rouge : un
-  aimant et **Q 1/16** (le Q du pattern), ou **Q OFF**. L'en-tête de
-  Patterns affiche aussi un aimant avec **ON** ou **OFF** s'il y a la place.
-  Les mutes
-  et solos ont leur propre réglage, **Mute quantize** (voir
-  [Les bases](basics.md), « Mute and solo »).
+  plus proche. Les notes tombent sur le Q du clip (**K2** sur Clips). Tant que
+  l'enregistrement est armé, l'en-tête l'affiche en rouge : un aimant et **Q
+  1/16** (le Q du clip), ou **Q OFF**. L'en-tête de Clips affiche aussi un
+  aimant avec **ON** ou **OFF** s'il y a la place. Les mutes et solos ont leur
+  propre réglage, **Mute quantize** (voir [Les bases](basics.md), « Mute and
+  solo »).
 - Maintiens **PLAY** pendant la lecture : Fill. Les notes qui ont la
   condition FILL jouent (les conditions sont expliquées avec les cartes
   **TRIG** de Step Edit).
@@ -315,47 +319,47 @@ pads de slices enregistrent aussi (voir [Kits et sampling](kits-and-sampling.md)
 
 ### Longueur libre
 
-Un nouveau pattern est **Free** (libre) : tu n'as pas à régler sa longueur
+Un nouveau clip est **Free** (libre) : tu n'as pas à régler sa longueur
 avant d'enregistrer. La carte **K1** affiche **Free**.
 
-1. Sélectionne un pattern vide. **K1** affiche **Free**.
-2. Appuie sur **SEQ RECORD** et joue. Le pattern s'allonge d'une mesure à la
+1. Sélectionne un clip vide. **K1** affiche **Free**.
+2. Appuie sur **SEQ RECORD** et joue. Le clip s'allonge d'une mesure à la
    fois. La carte affiche **A1 FREE** et le nombre de mesures déjà jouées.
-3. Appuie de nouveau sur **SEQ RECORD**, ou sur **STOP**. Le pattern se
+3. Appuie de nouveau sur **SEQ RECORD**, ou sur **STOP**. Le clip se
    termine à la fin de la mesure en cours, et boucle à partir de là.
 
-- Si tu appuies pendant la première croche d'une mesure, le pattern se
+- Si tu appuies pendant la première croche d'une mesure, le clip se
   termine sur la barre de mesure que tu viens de passer. Ce que tu as joué
   après cette barre est déplacé au début.
-- Quand d'autres pistes jouent des patterns qui contiennent des notes, un
-  pattern Free prend la longueur du plus long d'entre eux, et **K1** affiche
+- Quand d'autres pistes jouent des clips qui contiennent des notes, un
+  clip Free prend la longueur du plus long d'entre eux, et **K1** affiche
   cette longueur. Free n'est alors pas proposé : la première prise fixe la
   longueur et les autres pistes la suivent.
-- Un pattern que tu lances sur Patterns ou en maintenant **SEQ** prend la
-  longueur du pattern qui joue, comme avant.
+- Un clip que tu lances sur Clips ou en maintenant **SEQ** prend la
+  longueur du clip qui joue, comme avant.
 - Tourne **K1** sur un nombre de mesures, ou utilise Half Seq ou Double Seq,
-  pour régler la longueur toi-même. Sur un pattern vide, tourne **K1** sous
+  pour régler la longueur toi-même. Sur un clip vide, tourne **K1** sous
   1 mesure pour revenir à Free.
-- Une prise où rien n'a été enregistré laisse le pattern en Free. Une seule
-  annulation retire la prise et remet le pattern en Free.
-- Un pattern grandit jusqu'à 128 mesures au plus. Pendant que la song joue,
+- Une prise où rien n'a été enregistré laisse le clip en Free. Une seule
+  annulation retire la prise et remet le clip en Free.
+- Un clip grandit jusqu'à 128 mesures au plus. Pendant que la song joue,
   les prises ne s'allongent pas.
 
 **Recall** (**SHIFT** + **SEQ RECORD**) : Perfect'OS garde toujours les notes
 que tu joues, que tu enregistres ou non. Recall place la dernière phrase
-jouée dans des patterns : chaque piste qui a joué va dans le pattern qu'elle
-joue s'il est vide, sinon dans son prochain pattern vide, et ces patterns se
+jouée dans des clips : chaque piste qui a joué va dans le clip qu'elle
+joue s'il est vide, sinon dans son prochain clip vide, et ces clips se
 mettent à jouer. Dans un nouveau projet, une impro atterrit dans A1. C'est une
 seule étape d'annulation. Dans les [Réglages](settings.md) (**SEQ**),
 **Capture bars** règle combien de mesures Recall reprend et **Capture
 quantize** comment il place les notes.
 
 Pendant que la song joue, **SEQ RECORD** écrit aussi dans la song les
-patterns que tu lances. Voir [Song](song.md), « Record into the song ».
+clips que tu lances. Voir [Song](song.md), « Record into the song ».
 
-## Les éditeurs de pattern
+## Les éditeurs de clip
 
-**B2** (**ROLL**) et **B3** (**MOTION**) ouvrent les éditeurs de pattern.
+**B2** (**ROLL**) et **B3** (**MOTION**) ouvrent les éditeurs de clip.
 Appuie sur **SHIFT** + **SEQ** pour **Step Edit**, depuis n'importe quelle
 page.
 
@@ -363,17 +367,17 @@ page.
   droite et où chaque ligne est une hauteur de note.
 - **Step Edit** est l'éditeur pas à pas : tu poses les notes une par une sur
   les pas (steps) d'une mesure, sans jouer en rythme.
-- **Motion** montre les mouvements de boutons enregistrés dans le pattern.
+- **Motion** montre les mouvements de boutons enregistrés dans le clip.
 
-L'en-tête de Roll, Motion et Step Edit nomme le pattern qu'ils modifient
-(**B4**). Quand la piste joue un autre pattern (un lancement attend la fin
-du pattern), il est orange (ambre), et à côté s'affichent ▶ et le pattern
+L'en-tête de Roll, Motion et Step Edit nomme le clip qu'ils modifient
+(**B4**). Quand la piste joue un autre clip (un lancement attend la fin
+du clip), il est orange (ambre), et à côté s'affichent ▶ et le clip
 que tu entends : **B4** **▶A1**. Sur une piste éteinte, la pastille n'a pas
 de partie ▶ et n'est dessinée qu'en contour. Les cartes qui appartiennent à
-un pattern le nomment aussi : **B4 LENGTH**, **B4 Q**.
+un clip le nomment aussi : **B4 LENGTH**, **B4 Q**.
 
 Un clavier MIDI qui joue la piste écrit des notes sur Roll et Step Edit, comme
-les pads.
+les pads : sur Roll quand **SEQ RECORD** est armé, sur Step Edit toujours.
 
 **Roll**
 
@@ -385,8 +389,14 @@ Roll est un piano roll. Sur un kit, chaque ligne est un pad.
   plus aiguë, puis passer au pas suivant. **−** / **+** parcourent l'accord du
   pas, puis déplacent la hauteur du curseur d'un demi-ton.
 - La note sous le curseur est blanche et nommée dans l'en-tête.
-- Un pad écrit une note au curseur, longue d'un pas. **PAD BANK** monte les
-  pads d'une octave (avec **SHIFT** : les descend).
+- Pour écrire des notes avec les pads, arrête la lecture et appuie sur **SEQ
+  RECORD** (sa lumière clignote). Un pad écrit alors une note au curseur,
+  longue d'un pas. Appuie de nouveau sur **SEQ RECORD** quand tu as fini.
+  **PLAY** pendant qu'il clignote démarre un enregistrement.
+- Avec **SEQ RECORD** éteint, à l'arrêt ou en lecture, un pad joue seulement
+  son son et amène le curseur sur sa ligne. Si une note commence au curseur
+  sur cette ligne, il la sélectionne.
+- **PAD BANK** monte les pads d'une octave (avec **SHIFT** : les descend).
 - **K1** longueur, **K2** vélocité (la force de la note), **K3** probabilité
   (chance) de la note sous le curseur. **SHIFT** + **K1** : avance ou retarde
   légèrement la note (nudge).
@@ -399,9 +409,13 @@ Roll est un piano roll. Sur un kit, chaque ligne est un pad.
   (liaison) et suppression, sous forme de cartes. Une lumière après le mot
   d'une carte est allumée quand la note l'a. Tourne l'encodeur pour en
   choisir une et pousse-le. **B1** la ferme.
-- Appuie de nouveau sur **ROLL** pour les cartes **TRIG** de la note : **K1**
-  ratchet, **K2** rampe, **K3** condition de déclenchement, comme sur Step
-  Edit. Appuie encore sur **ROLL** pour revenir.
+- Appuie de nouveau sur **B2** (**ROLL**) pour les cartes **TRIG** de la
+  note : **K1** ratchet, **K2** rampe, **K3** condition de déclenchement,
+  comme sur Step Edit. La touche affiche alors **TRIG**. Appuie encore dessus
+  pour revenir. Le **HERE** du Menu propose le même passage : **TRIG CARDS**
+  et **NOTE CARDS**. Roll garde les cartes sur lesquelles tu l'as laissé :
+  tant que ce sont les cartes **TRIG**, **B2** affiche **TRIG** sur Scenes,
+  Clips, Motion, MOD et MACRO aussi.
 - Sur un kit avec 16 Levels activé, Roll montre le pad de 16 Levels, avec une
   ligne pour chaque hauteur. Les lignes sont nommées d'après la note propre du
   sample quand il en a une.
@@ -409,13 +423,14 @@ Roll est un piano roll. Sur un kit, chaque ligne est un pad.
 **Notes marquées** : maintiens **SHIFT** et tourne l'encodeur pour marquer des
 notes une par une. L'en-tête indique combien (**4 SEL**). Pour marquer toutes
 les notes d'un pad, maintiens le pad, puis appuie sur **SHIFT** : toutes ses
-notes du pattern sont marquées, en plus des notes déjà marquées. Maintiens
-d'autres pads pour marquer les leurs aussi. Le même geste les démarque. Un
-pad appuyé sur une place vide n'écrit pas de note si tu appuies sur
-**SHIFT** pendant que tu le tiens. Sur un pad découpé (chop) dont la note
-sous le curseur joue une slice, le premier **SHIFT** marque les notes de
-cette slice, le deuxième toutes les notes du pad, le troisième aucune.
-Relâche **SHIFT**, et les commandes agissent sur toutes les notes marquées :
+notes du clip sont marquées, en plus des notes déjà marquées. Maintiens
+d'autres pads pour marquer les leurs aussi. Le même geste les démarque. Avec
+**SEQ RECORD** armé, un pad appuyé sur une place vide n'écrit pas de note si
+tu appuies sur **SHIFT** pendant que tu le tiens. Sur un pad découpé (chop)
+dont la note sous le curseur joue une slice, le premier **SHIFT** marque les
+notes de cette slice, le deuxième toutes les notes du pad, le troisième
+aucune. Relâche **SHIFT**, et les commandes agissent sur toutes les notes
+marquées :
 
 ![Notes marquées sur Roll](../../images/screens/rollmarks.png)
 
@@ -426,7 +441,7 @@ Relâche **SHIFT**, et les commandes agissent sur toutes les notes marquées :
 - **SHIFT** + **K1** (**NUDGE**) les avance ou les retarde toutes du même
   nombre de ticks, hors de la grille. La carte montre l'écart entre la note
   sous le curseur (ou la première note marquée) et sa ligne de grille. Si
-  une note sortait du pattern ou tombait sur une autre note de sa ligne, rien
+  une note sortait du clip ou tombait sur une autre note de sa ligne, rien
   ne bouge.
 - **K2** déplace leurs vélocités ensemble : 60, 85 et 100 montées de 10
   deviennent 70, 95 et 110. La carte affiche la plus basse et la plus haute
@@ -470,10 +485,10 @@ le curseur. Ils fonctionnent aussi sur Step Edit :
   notes marquées : leurs mesures), y compris sur une piste qui tourne à une
   autre vitesse. Ça s'arrête quand tu appuies de nouveau sur **LOOP**, que tu
   quittes l'éditeur, ou que tu sélectionnes une autre piste ou un autre
-  pattern.
+  clip.
 
 **Follow** : avec **Follow** réglé dans les [Réglages](settings.md) (**SEQ**),
-Step Edit et Roll suivent la tête de lecture pendant que le pattern joue :
+Step Edit et Roll suivent la tête de lecture pendant que le clip joue :
 
 - **Off** : la vue reste là où tu l'as laissée.
 - **Page** : quand la tête de lecture quitte la mesure affichée, la mesure
@@ -506,7 +521,7 @@ Il affiche la mesure du curseur : les notes de chaque pas s'empilent par
 hauteur et grandissent avec la vélocité. Les coups d'un ratchet sont côte à
 côte. Un pas peut montrer un point d'accent, un arc de liaison (tie), un signe
 de slide, un carré de verrou, un anneau de condition et le trait de la tête de
-lecture. Le pas du curseur est orange (ambre). Les mesures du pattern sont des
+lecture. Le pas du curseur est orange (ambre). Les mesures du clip sont des
 blocs en bas. Le panneau du dessous montre les pads maintenus, ou les notes du
 pas et le pas suivant. L'en-tête affiche **STEP** et **BAR**.
 
@@ -573,11 +588,11 @@ Dans les deux modes :
   Appuie de nouveau pour délier.
 - **SHIFT** + **B3** (**INSERT**) insère un pas vide au curseur et décale le
   reste plus tard. Les notes du dernier pas tombent hors de la fin.
-- Sinon, **SHIFT** + **K1** à **K3** règlent la longueur du pattern, le Q et
+- Sinon, **SHIFT** + **K1** à **K3** règlent la longueur du clip, le Q et
   la signature rythmique.
 - **−** / **+** changent l'octave (sur un kit : la banque).
-- Pousser l'encodeur, **SEQ** ou **SHIFT** + **SEQ** ramènent à Sequences,
-  Patterns, Roll ou Motion, celle de ces pages ouverte en dernier sur la
+- Pousser l'encodeur, **SEQ** ou **SHIFT** + **SEQ** ramènent à Scenes,
+  Clips, Roll ou Motion, celle de ces pages ouverte en dernier sur la
   piste.
 
 > **Pour aller plus loin :** une **condition de déclenchement** (trig
@@ -607,7 +622,7 @@ dernier pad).
   l'avant pour **FWD**, des deux côtés pour **RND**.
 - Le panneau montre d'où vient le son (sa piste et son pad), son nom, et tout
   le sample avec la slice du pas allumée.
-- **RND** choisit de la même façon chaque fois que le pattern rejoue depuis le
+- **RND** choisit de la même façon chaque fois que le clip rejoue depuis le
   début : un enregistrement figé (print) ou un rendu joue comme tu l'as
   entendu.
 
@@ -627,22 +642,22 @@ dernier pad).
 Un pas garde le sample, pas le pad : si tu charges plus tard un autre sample
 sur le pad, le pas ne change pas.
 
-**Allonger le pattern** : quand le curseur est sur la dernière mesure, un
-**+** et une flèche s'affichent au bord droit. Le pattern peut s'allonger.
+**Allonger le clip** : quand le curseur est sur la dernière mesure, un
+**+** et une flèche s'affichent au bord droit. Le clip peut s'allonger.
 
 1. Tourne l'encodeur au-delà du dernier pas, ou appuie sur **REST**, ou
    continue d'écrire. Le curseur entre dans une nouvelle mesure. Ses pas sont
    dessinés en contour et l'en-tête affiche **NEW BAR**.
 2. Écris un pas dans cette mesure : un pad en mode PLAY, un pad en mode
-   STEPS, ou une touche d'un clavier MIDI. Le pattern s'allonge jusqu'à la fin
+   STEPS, ou une touche d'un clavier MIDI. Le clip s'allonge jusqu'à la fin
    de cette mesure. Le pas et la nouvelle longueur forment une seule
    annulation.
 
-- Laisse la nouvelle mesure vide et le pattern reste comme il était. Continue
+- Laisse la nouvelle mesure vide et le clip reste comme il était. Continue
   au-delà et le curseur revient au pas 1.
-- En mode STEPS, les pads au-delà de la fin du pattern s'allument faiblement,
-  comme les pas vides. Appuie sur l'un d'eux pour allonger le pattern.
-- Un pattern grandit jusqu'à 128 mesures au plus.
+- En mode STEPS, les pads au-delà de la fin du clip s'allument faiblement,
+  comme les pas vides. Appuie sur l'un d'eux pour allonger le clip.
+- Un clip grandit jusqu'à 128 mesures au plus.
 
 ![Une nouvelle mesure sur Step Edit](../../images/screens/stepeditspare.png)
 
@@ -652,16 +667,18 @@ sur le pad, le pas ne change pas.
 
 **Motion**
 
-Motion liste chaque ligne (lane) du pattern qui contient des mouvements de
+Motion liste chaque ligne (lane) du clip qui contient des mouvements de
 boutons enregistrés, une rangée par ligne : le nom de la ligne à gauche, sa
-courbe sur toute la longueur du pattern à droite. L'en-tête affiche combien de
-lignes contient le pattern. Une ligne dont l'emplacement d'effet a été vidé
+courbe sur toute la longueur du clip à droite. L'en-tête affiche combien de
+lignes contient le clip. Une ligne dont l'emplacement d'effet a été vidé
 depuis est listée aussi, par son emplacement et son paramètre
 (**FX 2 PARAM 1**), pour que tu puisses effacer ses points. Pour enregistrer
 du Motion, tourne un bouton pendant que **SEQ RECORD** est actif, sur
-n'importe quelle page. Sur une piste de plug-in ou une piste MIDI, la pression
+n'importe quelle page. Un mouvement enregistré par-dessus un ancien le
+remplace : les anciens points partent tant que le bouton bouge, et restent là
+où tu n'y touches pas. Sur une piste de plug-in ou une piste MIDI, la pression
 sur les pads s'enregistre aussi, une ligne **PRESSURE** par note
-(**PRESSURE C4**). Un pattern sans Motion affiche **No motion**.
+(**PRESSURE C4**). Un clip sans Motion affiche **No motion**.
 
 La ligne en main a la rangée haute. **K1**–**K3** sont son groupe de trois
 lignes (lignes 1–3, 4–6, etc.), chacune marquée de la couleur de son bouton ;
@@ -687,33 +704,57 @@ Pour effacer un point :
 3. Appuie sur **ERASE**. Le point disparaît, et le curseur passe au suivant.
 
 Sur un kit, les mutes de pads sont enregistrés aussi. Avec **SEQ RECORD**
-actif, maintiens **MUTE** et appuie sur un pad : le mute entre dans le pattern
+actif, maintiens **MUTE** et appuie sur un pad : le mute entre dans le clip
 sur la ligne **MUTE** du pad, coupé ou non, sans étapes intermédiaires. Chaque
-passage du pattern commence avec les mutes tels que tu les as réglés, et
+passage du clip commence avec les mutes tels que tu les as réglés, et
 **STOP** les remet en place. La ligne apparaît sur Motion sous le nom
 **A05 MUTE** ; tourne son bouton pour couper ou rétablir le pad à cet
 endroit.
+
+Le mute d'une piste entière s'enregistre de la même façon, sur n'importe quel
+type de piste. Avec **SEQ RECORD** actif, ouvre le mixer, maintiens **MUTE** et
+appuie sur le pad de la piste. Le mute entre dans le clip que joue cette
+piste, quelle que soit la piste sélectionnée, et apparaît sur le Motion de
+cette piste sous le nom **TRACK MUTE**. Une seule annulation retire tout
+l'enregistrement, avec les mutes de toutes les pistes. Le mixer et les pads
+montrent le mute que tu entends, et c'est lui que **MUTE** + pad change. Les
+pistes gelées et les clips vides ne prennent pas de mutes, et les solos ne
+sont pas enregistrés.
+
+Flex Beat s'enregistre aussi. Avec **SEQ RECORD** actif, appuie sur un pad sur
+Flex Beat (**SHIFT** + **PAD FX**) : l'effet va sur la ligne **FLEX BEAT** de
+la piste sélectionnée, et **K3** sur sa ligne **FLEX MIX**.
+
+- Chaque passage du clip commence avec Flex Beat sur Empty et le mix tel que
+  tu l'as réglé, et **STOP** remet les deux en place.
+- Avec Loop activé, un effet qui joue encore quand le clip revient au début y
+  reçoit un point : il continue donc de jouer. Un One Shot joue jusqu'à la fin
+  de sa mesure.
+- Les deux lignes agissent sur le master : utilise-les sur une seule piste à
+  la fois. Quand deux pistes en ont, c'est le dernier point qui compte.
+- Un pad que tu appuies à la main joue jusqu'au prochain point de la ligne.
 
 ![Motion](../../images/screens/motion.png)
 
 Tu peux aussi dessiner du Motion à la main, sous forme de points reliés par
 des lignes droites, sans **SEQ RECORD**. Maintiens **SHIFT** et appuie sur
 **B3** (**DRAW**) pour activer ou couper le mode dessin. Tant qu'il est
-actif, l'en-tête affiche **DRAW** et la position du curseur.
+actif, l'en-tête affiche **DRAW** et la position du curseur, et la lumière de
+la touche est allumée pendant que tu maintiens **SHIFT**.
 
 Les points vont sur la ligne en main. Pour commencer une nouvelle ligne,
 tourne d'abord son paramètre, sur n'importe quelle page : en mode dessin,
 Motion la liste comme une rangée vide, et **SHIFT** + **B3** la met en main.
-Sur un pattern qui n'a pas encore de Motion, la première ligne proposée est
+Sur un clip qui n'a pas encore de Motion, la première ligne proposée est
 le tune du dernier pad du kit, sinon le premier favori de la piste.
 
 | Commande | Action en mode dessin |
 | --- | --- |
-| Encodeur | Déplace le curseur d'un pas de Q à la fois. Il s'arrête sur chaque point de la ligne en chemin, et va jusqu'à la fin du pattern : un point à cet endroit est la valeur que la ligne atteint quand le pattern recommence. |
+| Encodeur | Déplace le curseur d'un pas de Q à la fois. Il s'arrête sur chaque point de la ligne en chemin, et va jusqu'à la fin du clip : un point à cet endroit est la valeur que la ligne atteint quand le clip recommence. |
 | **PUSH** | Ajoute un point au curseur, à la valeur qu'a la ligne à cet endroit. La ligne va en ligne droite de ce point au suivant. Avant le premier point, la ligne garde la valeur du premier point ; après le dernier, celle du dernier. |
-| **PUSH** sur un point | Le fait passer d'une ligne droite vers le point suivant à une marche qui tient la valeur (les points enregistrés tiennent leur valeur). Les points d'une ligne **MUTE** tiennent toujours. |
+| **PUSH** sur un point | Le fait passer d'une ligne droite vers le point suivant à une marche qui tient la valeur (les points enregistrés tiennent leur valeur). Les points d'une ligne **MUTE** ou **FLEX BEAT** tiennent toujours. |
 | **K1**–**K3** | Avec **SEQ RECORD** coupé : règle la valeur du point sous le curseur. La carte affiche la valeur du point. Le fader fait de même quand il suit ce bouton. |
-| **SHIFT** + encodeur | Déplace le point sous le curseur le long du pattern. |
+| **SHIFT** + encodeur | Déplace le point sous le curseur le long du clip. |
 | **ERASE** | Efface le point sous le curseur. |
 
 Les points pleins sont reliés par une ligne, les points cerclés tiennent leur
@@ -722,9 +763,9 @@ valeur. Chaque modification compte pour une étape d'annulation.
 ![Les points de Motion](../../images/screens/motionpoints.png)
 
 **B3** a trois pages : **MOTION**, **MOD** et **MACRO**. Appuie de nouveau
-sur **B3** pour passer de l'une à l'autre. Les points sous la touche montrent
-laquelle est ouverte. **B1** et **B2** restent **SEQUENCES** et **ROLL** sur
-les trois.
+sur **B3** pour passer de l'une à l'autre. Le point long sous la touche
+montre laquelle est ouverte. **B1** et **B2** restent **SCENES** (**CLIPS**
+avec **Scenes** sur Off) et **ROLL** (ou **TRIG**) sur les trois.
 
 - **MOD** : huit modulateurs. Chacun est un LFO (un oscillateur lent qui fait
   bouger un réglage en continu, calé sur le tempo ou libre) ou un suiveur
@@ -750,8 +791,8 @@ les trois.
 ## Lignes de longueur propre
 
 Sur un kit, la ligne (lane) de chaque pad peut boucler sur une longueur à
-elle, plus courte que le pattern. Une ligne de charley de 6 pas dans un
-pattern de 16 pas tourne de son côté, en décalage avec les autres pads.
+elle, plus courte que le clip. Une ligne de charley de 6 pas dans un
+clip de 16 pas tourne de son côté, en décalage avec les autres pads.
 
 ![Une ligne de 6 pas](../../images/screens/stepslane.png)
 
@@ -759,7 +800,7 @@ pattern de 16 pas tourne de son côté, en décalage avec les autres pads.
 2. Appuie sur **SHIFT** + **B1** (**PADS**) pour le mode STEPS.
 3. Maintiens **SAMPLE** et appuie sur le pad dont tu veux régler la ligne.
 4. Maintiens **SHIFT** et tourne **K1** (**LANE**) pour régler la longueur de
-   la ligne en pas. **All** correspond à la longueur du pattern.
+   la ligne en pas. **All** correspond à la longueur du clip.
 
 L'en-tête affiche la longueur de la ligne (**LANE 6**). Les pas au-delà de sa
 fin sont sombres, et la tête de lecture tourne avec la ligne.
@@ -769,40 +810,40 @@ fin sont sombres, et la tête de lecture tourne avec la ligne.
 | **SHIFT** + **K1** en mode STEPS | Règle la longueur de la ligne : de 1 pas à **All**. |
 | **SHIFT** + **K1** sur les cartes **EUCLID** | La même chose. |
 
-- La ligne démarre avec le pattern, puis boucle de son côté. Les conditions
+- La ligne démarre avec le clip, puis boucle de son côté. Les conditions
   de déclenchement comptent les passages propres de la ligne.
 - **SEQ RECORD** et Note Repeat écrivent les notes de la ligne là où la ligne
   les joue.
-- Time Correct et le feel (le ressenti rythmique) du pattern gardent les
+- Time Correct et le feel (le ressenti rythmique) du clip gardent les
   notes de la ligne à l'intérieur de la ligne.
 - Les notes au-delà de la fin de la ligne sont gardées mais ne jouent pas.
 
-## Patterns de longueurs inhabituelles
+## Clips de longueurs inhabituelles
 
-Le pattern de chaque piste boucle sur sa propre longueur. Un pattern de 7
+Le clip de chaque piste boucle sur sa propre longueur. Un clip de 7
 doubles croches sur une piste, face à 16 sur une autre, tourne en décalage :
 c'est une polymétrie entre pistes (des boucles de longueurs différentes qui
 se recroisent).
 
-1. Sur Patterns, sélectionne la piste.
+1. Sur Clips, sélectionne la piste.
 2. Maintiens **SHIFT** et tourne **K1** pour régler la longueur en doubles
    croches, de 1 à 64. La carte affiche **7/16**.
 
-- Le pattern démarre sur la mesure où il est lancé, puis boucle de son côté.
+- Le clip démarre sur la mesure où il est lancé, puis boucle de son côté.
 - Pour des mesures entières, tourne **K1** sans **SHIFT**.
 
 ## Time Correct
 
 Time Correct, c'est la quantification après coup : il recale le timing d'un
-pattern déjà enregistré. Appuie sur **SHIFT** + **Pad 14**. Time Correct
-change la façon dont le pattern joue sans déplacer les notes, jusqu'à ce que
+clip déjà enregistré. Appuie sur **SHIFT** + **Pad 14**. Time Correct
+change la façon dont le clip joue sans déplacer les notes, jusqu'à ce que
 tu l'appliques.
 
 ![Time Correct](../../images/screens/timecorrect.png)
 
 - **K1** force (strength), **K2** grille (**Q**, sur **K2** comme sur
-  Patterns), **K3** le swing du pattern, le même swing que **K3** sur
-  Patterns. La force rapproche les notes de la grille ; le swing joue quelle
+  Clips), **K3** le swing du clip, le même swing que **K3** sur
+  Clips. La force rapproche les notes de la grille ; le swing joue quelle
   que soit la force.
 - **SHIFT** + **K1** humanize, **SHIFT** + **K2** humanize de vélocité,
   **SHIFT** + **K3** dose de groove. Humanize ajoute de petits écarts au
@@ -810,36 +851,36 @@ tu l'appliques.
 - **ERASE** + un bouton remet cette valeur à sa valeur par défaut.
 - Les pads jouent les sons de la piste : tu entends le timing pendant que tu
   tournes.
-- **−** / **+** vont au pattern précédent ou suivant de la piste.
+- **−** / **+** vont au clip précédent ou suivant de la piste.
 - **B3** (**QUANTIZE**) le désactive et le réactive, pour comparer.
-- **SHIFT** + **B2** (**ALL**) applique les mêmes réglages aux autres patterns
+- **SHIFT** + **B2** (**ALL**) applique les mêmes réglages aux autres clips
   de la piste.
 - **B1** (**APPLY**) déplace les notes là où Time Correct les joue, avec les
-  vélocités que tu entends, et remet Time Correct sur off. Le pattern sonne
+  vélocités que tu entends, et remet Time Correct sur off. Le clip sonne
   pareil, et Roll et Step Edit montrent les notes sur la grille. Undo annule
-  l'opération. **APPLY** s'affiche tant que Time Correct modifie le pattern.
+  l'opération. **APPLY** s'affiche tant que Time Correct modifie le clip.
 - Appuie de nouveau sur **SHIFT** + **Pad 14** pour le fermer.
 
 > **Pour aller plus loin :** la **force** dit de combien les notes se
 > rapprochent de la grille : à 100 % elles tombent pile dessus, plus bas
 > elles gardent une partie de ton jeu.
 
-### Prendre le groove d'un autre pattern
+### Prendre le groove d'un autre clip
 
 ![Time Correct avec B2 maintenu](../../images/screens/timecorrectgroove.png)
 
-1. Maintiens **B2** (**GROOVE**). Les pads et l'écran montrent les patterns
-   de la piste : le pattern du groove allumé, le pattern que tu corriges en
-   blanc, les patterns qui contiennent des notes faiblement allumés.
-2. Appuie sur un pad. Le timing et les accents de son pattern s'appliquent
+1. Maintiens **B2** (**GROOVE**). Les pads et l'écran montrent les clips
+   de la piste : le clip du groove allumé, le clip que tu corriges en
+   blanc, les clips qui contiennent des notes faiblement allumés.
+2. Appuie sur un pad. Le timing et les accents de son clip s'appliquent
    tout de suite à tes notes. Appuie de nouveau sur le même pad pour ne plus
    avoir de groove.
-3. Appuie sur **PAD BANK** pour la banque de patterns suivante, sur **−** /
-   **+** pour les patterns d'une autre piste.
+3. Appuie sur **PAD BANK** pour la banque de clips suivante, sur **−** /
+   **+** pour les clips d'une autre piste.
 4. Relâche **B2**. Les pads rejouent les sons de la piste, et l'écran affiche
-   **GROOVE** avec le nom du pattern.
+   **GROOVE** avec le nom du clip.
 
-> **Pour aller plus loin :** un pattern écrit sur la grille (saisie pas à
+> **Pour aller plus loin :** un clip écrit sur la grille (saisie pas à
 > pas, ou enregistré avec Rec Quantize activé) donne un groove fait seulement
 > d'accents : ses notes n'ont pas de timing à transmettre.
 
@@ -847,86 +888,94 @@ tu l'appliques.
 
 | Commande | Action |
 | --- | --- |
-| **SHIFT** + **Pad 2** (Half Seq) | Divise par deux la longueur du pattern. Ce qui se trouve dans la seconde moitié est supprimé. |
-| **SHIFT** + **Pad 3** (Double Seq) | Double la longueur du pattern. La nouvelle moitié est une copie de la première, ou vide : réglage **Double Seq** dans les [Réglages](settings.md) (**SEQ**). |
+| **SHIFT** + **Pad 2** (Half Seq) | Divise par deux la longueur du clip. Ce qui se trouve dans la seconde moitié est supprimé. |
+| **SHIFT** + **Pad 3** (Double Seq) | Double la longueur du clip. La nouvelle moitié est une copie de la première, ou vide : réglage **Double Seq** dans les [Réglages](settings.md) (**SEQ**). |
 | **SHIFT** + **Pad 6** (Half Speed) | Chaque note deux fois plus loin du début et deux fois plus longue. La longueur ne change pas : les notes poussées au-delà de la fin sont supprimées. |
 | **SHIFT** + **Pad 7** (Double Speed) | Chaque note deux fois plus près du début et deux fois plus courte. La longueur ne change pas. |
 
 Le Motion et les coups de Pad FX gardés suivent les notes. Chaque opération
 est une étape d'annulation.
 
-## Séquences et follow actions
+## Scènes et follow actions
 
-Une séquence garde un pattern, ou off, pour chaque piste (voir
-[Séquences](#séquences)). Patterns affiche la séquence en main dans son
+Une scène garde un clip, ou off, pour chaque piste (voir
+[Scènes](#scènes)). Clips affiche la scène en main dans son
 en-tête.
 
-- Sur Patterns, pousse l'encodeur pour relancer la séquence en main : chaque piste revient au pattern qu'elle garde, au tempo
-  de la séquence.
-- **SHIFT** + **B1** (**SEQUENCE**) : **K1** règle le tempo de la séquence en
+- Sur Clips, pousse l'encodeur pour relancer la scène en main : chaque piste
+  revient au clip qu'elle garde, au tempo de la scène.
+- **SHIFT** + **B1** (**SCENE**) : **K1** règle le tempo de la scène en
   main (sous 30, c'est **None**), **K2** sa couleur. Pousse l'encodeur pour
-  nommer la séquence. Appuie sur **ERASE** pour vider la séquence (une
-  annulation). L'en-tête affiche **SEQ**, le numéro de la séquence et son
-  nom.
+  nommer la scène. Appuie sur **ERASE** pour vider la scène (une
+  annulation). L'en-tête affiche **SCENE**, le numéro de la scène et son nom.
 
-![SEQUENCE](../../images/screens/patternsscene.png)
+![SCENE](../../images/screens/patternsscene.png)
 
-**SHIFT** + **B2** (**FOLLOW**) règle la **follow action** du pattern
-sélectionné : ce que fait le pattern après avoir joué un certain temps (passer
+**SHIFT** + **B2** (**FOLLOW**) règle la **follow action** du clip
+sélectionné : ce que fait le clip après avoir joué un certain temps (passer
 au suivant, rejouer, s'arrêter...).
 
 ![FOLLOW](../../images/screens/patternsfollow.png)
 
 - **K1** (**FOLLOW**) : Next (suivant), Previous (précédent), Any (n'importe
-  lequel), Again (encore) ou Stop (arrêt).
+  lequel), Again (encore), Stop (arrêt) ou Return (retour). **Return** revient
+  au clip que la piste jouait avant celui-ci, où qu'il soit : règle-le sur un
+  fill (un clip de transition), lance le fill, et la piste revient toute
+  seule. Un fill lancé depuis un autre clip réglé sur Return revient au clip
+  d'avant les deux. Si la piste était éteinte ou arrêtée avant, elle se tait
+  de nouveau. Si rien n'a joué avant, le clip continue.
 - **K2** (**AFTER**) : après 1 à 64 mesures, ou 1 à 64 lectures.
 - **K3** (**CHANCE**) : la probabilité de la première action. **SHIFT** +
   **K1** (**OR**) règle la seconde action.
-- Pousse l'encodeur pour mettre la follow action sur le pattern où se trouve
+- Pousse l'encodeur pour mettre la follow action sur le clip où se trouve
   chacune des autres pistes.
 
-### Page Sequences
+### Page Scenes
 
-Avec **Sequences** actif, **SEQ** ouvre **Sequences**. Sur Patterns, appuie
+Avec **Scenes** actif, **SEQ** ouvre **Scenes**. Sur Clips, appuie
 sur **B1**.
 
-- Les pads sont les 16 séquences de la banque, disposées comme les pads.
-  Appuie sur un pad pour lancer sa séquence (voir
-  [Quand un lancement démarre](#quand-un-lancement-démarre)). **PAD BANK** fait défiler les banques.
-- Une case est teintée quand la séquence garde des patterns, et unie quand
-  elle ne garde rien (elle est neuve). Un tiret marque une séquence qui ne
-  garde que du silence : toutes les pistes éteintes ou sur un pattern vide.
-- **ERASE** + pad vide la séquence : elle ne garde plus rien et perd son nom,
+- Les pads sont les 16 scènes de la banque, disposées comme les pads. Appuie
+  sur un pad pour lancer sa scène (voir
+  [Quand un lancement démarre](#quand-un-lancement-démarre)). **PAD BANK**
+  fait défiler les banques.
+- Une case est teintée quand la scène garde des clips, et unie quand
+  elle ne garde rien (elle est neuve). Un tiret marque une scène qui ne
+  garde que du silence : toutes les pistes éteintes ou sur un clip vide.
+- **ERASE** + pad vide la scène : elle ne garde plus rien et perd son nom,
   son tempo et sa couleur. Undo la rétablit.
-- **SHIFT** + **ERASE**, puis deux pads : copie la première séquence sur la
+- **SHIFT** + **ERASE**, puis deux pads : copie la première scène sur la
   seconde. La copie reçoit le nom, le tempo, la couleur et les mutes. Chaque
-  pattern que garde la séquence est copié dans le prochain pattern libre de la
-  piste (vide, gardé par aucune autre séquence et absent de la song), pour
-  que les deux séquences se modifient séparément. Une piste sans pattern libre
-  garde le même pattern dans les deux : le message indique combien (**2 PATTERNS
+  clip que garde la scène est copié dans le prochain clip libre de la
+  piste (vide, gardé par aucune autre scène et absent de la song), pour
+  que les deux scènes se modifient séparément. Une piste sans clip libre
+  garde le même clip dans les deux : le message indique combien (**2 CLIPS
   SHARED**). Une seule annulation. Appuie sur **ERASE** pour abandonner.
-- La séquence lancée en dernier est la séquence en main. L'encodeur règle son
+- La scène lancée en dernier est la scène en main. L'encodeur règle son
   tempo (sous 30, c'est **None**). **SHIFT** + encodeur règle sa couleur : sa
   case et son pad s'allument de cette couleur. Pousse l'encodeur pour la
   nommer. **ERASE** la vide.
-- **Couleur de séquence** : maintiens l'encodeur pour ouvrir le Menu et
-  pousse **COLOUR** (sur Patterns : **SEQUENCE COLOUR**). Les pads s'allument
+- **Couleur de scène** : maintiens l'encodeur pour ouvrir le Menu et
+  pousse **COLOUR** (sur Clips : **SCENE COLOUR**). Les pads s'allument
   dans les 16 couleurs. Appuie sur un pad, ou tourne l'encodeur, pour choisir
-  une couleur pour la séquence en main. **B3** (**DONE**) ou une poussée la
+  une couleur pour la scène en main. **B3** (**DONE**) ou une poussée la
   garde (une annulation). **B1** (**BACK**) garde la couleur qu'elle avait.
   **B2** (**NONE**) lui retire sa couleur.
-- **K1** à **K3** règlent la follow action du pattern sélectionné, comme sur
+- **Dans le morceau** : maintiens l'encodeur pour ouvrir le Menu et pousse
+  **INSERT INTO SONG**. Song s'ouvre avec la scène en main, à placer d'une
+  poussée (voir [Insérer une scène](song.md#insérer-une-scène)).
+- **K1** à **K3** règlent la follow action du clip sélectionné, comme sur
   **FOLLOW**. **SHIFT** + **K1** règle la seconde action. **SHIFT** + **B3**
-  (**ALL**) met la follow action sur le pattern où se trouve chacune des
+  (**ALL**) met la follow action sur le clip où se trouve chacune des
   autres pistes. En mode Basic, il n'y a pas de follow actions : **K1** à
-  **K3** règlent la longueur, la grille et le swing du pattern de la piste
-  sélectionnée, comme sur Patterns.
+  **K3** règlent la longueur, la grille et le swing du clip de la piste
+  sélectionnée, comme sur Clips.
 - **−** / **+** sélectionnent la piste. Les repères à droite sont les pistes :
-  vifs sur le pattern que garde la séquence en main, faibles sur un autre
-  pattern, rouges quand la piste est coupée (mute), un carré quand elle est
+  vifs sur le clip que garde la scène en main, faibles sur un autre
+  clip, rouges quand la piste est coupée (mute), un carré quand elle est
   éteinte, un anneau rouge quand une follow action l'a arrêtée.
-- **SHIFT** + **B2** (**CAPTURE**), puis un pad : cette séquence garde les
-  patterns qui jouent maintenant (une piste arrêtée est gardée éteinte), en
+- **SHIFT** + **B2** (**CAPTURE**), puis un pad : cette scène garde les
+  clips qui jouent maintenant (une piste arrêtée est gardée éteinte), en
   une seule annulation. Aucune note n'est copiée. **B1** (**CANCEL**)
   abandonne avant le choix du pad.
 
@@ -945,31 +994,32 @@ pour la fermer.
 ![Tempo](../../images/screens/tempo.png)
 
 - **K1** tempo, **K2** swing de toutes les pistes, **K3** niveau du
-  métronome (click). Ce swing s'ajoute au swing propre de chaque pattern
-  (**K3** sur Patterns).
+  métronome (click). Ce swing s'ajoute au swing propre de chaque clip
+  (**K3** sur Clips).
 - L'en-tête affiche la tonalité du projet (tonique et gamme). Règle-la sur
   [Keys](instrument-and-midi-tracks.md#keys) (**K1**, **K2**) ou avec
   [16 Levels](kits-and-sampling.md#16-levels) de type Scale (**K2**, **K3**).
 - **B1** divise le tempo par deux, **B3** le double. **B2** (**CLICK**) règle
-  le métronome sur Off, On ou Rec.
+  le métronome sur Off, On ou Rec. Son timbre se choisit dans Settings >
+  **SEQ** > **Metronome**.
 - L'encodeur change le tempo de 0,1 BPM, **−** / **+** de 1 BPM.
 - Pousse l'encodeur pour passer d'un tempo unique pour le projet à un tempo
-  par pattern, et inversement.
+  par clip, et inversement.
 
 Chaque changement de tempo est une étape d'annulation : un tour de **K1** ou
 de l'encodeur, ou un appui sur **B1**, **B3**, **−** / **+** ou **TAP TEMPO**.
 
-### Signature rythmique d'un pattern
+### Signature rythmique d'un clip
 
-Avec un tempo par pattern (pousse l'encodeur sur la page Tempo), **SHIFT** +
-**K2** sur Patterns donne au pattern sélectionné sa propre signature
-rythmique (4/4, 3/4, 6/8...). Elle vaut pour ce pattern sur toutes les
-pistes (la carte affiche **A3 TIME SIG**). Le pattern lancé en dernier fixe les temps et les mesures du
-métronome. Un pattern que tu n'as jamais réglé joue dans la signature du
-projet, et la page Song compte dans celle du projet. Les projets MPC Sample
-ouvrent et enregistrent la signature de chaque séquence.
+Avec un tempo par clip (pousse l'encodeur sur la page Tempo), **SHIFT** +
+**K2** sur Clips donne au clip sélectionné sa propre signature rythmique (4/4,
+3/4, 6/8...). Elle vaut pour ce clip sur toutes les pistes (la carte affiche
+**A3 TIME SIG**). Le clip lancé en dernier fixe les temps et les mesures du
+métronome. Un clip que tu n'as jamais réglé joue dans la signature du projet,
+et la page Song compte dans celle du projet. Les projets MPC Sample ouvrent et
+enregistrent la signature de chaque scène.
 
-![SHIFT sur Patterns : A2 STEPS et la signature propre de A2](../../images/screens/patternssteps.png)
+![SHIFT sur Clips : A2 STEPS et la signature propre de A2](../../images/screens/patternssteps.png)
 
 Charger un kit change aussi le tempo : le projet prend le tempo du kit (voir
 [Le tempo d'un kit](kits-and-sampling.md#le-tempo-dun-kit)).

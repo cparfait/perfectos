@@ -253,8 +253,8 @@
           "pads": [
             11
           ],
-          "voix": "Un ultimo strumento, il ricampionamento: registrare quello che suona il campionatore per trasformarlo in un campione. Nel tuo progetto, tieni premuto Shift, colpisci il pad 11, poi un pad vuoto. Tutto il tuo pattern finisce su quel pad, pronto da tagliare con Chop. Premi la manopola per finire.",
-          "plus": "Resample prende il pattern selezionato con tutte le tracce che stanno suonando. Nella pagina Song, registra tutto il brano.",
+          "voix": "Un ultimo strumento, il ricampionamento: registrare quello che suona il campionatore per trasformarlo in un campione. Nel tuo progetto, tieni premuto Shift, colpisci il pad 11, poi un pad vuoto. Tutto il tuo clip finisce su quel pad, pronto da tagliare con Chop. Premi la manopola per finire.",
+          "plus": "Resample prende il clip selezionato con tutte le tracce che stanno suonando. Nella pagina Song, registra tutto il brano.",
           "termes": [
             "resample",
             "pattern",

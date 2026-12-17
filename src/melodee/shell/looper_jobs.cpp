@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
+#include "melodee/shell/input_route.h"
 #include "melodee/shell/looper_jobs.h"
 #include "melodee/shell/note_jobs.h"
 #include "melodee/engine/engine_host.h"
@@ -79,6 +80,12 @@ void looper_do(Context& c, Do what, unsigned loop, int value, uint32_t position)
     case Do::Clear: lp.loops[loop].frames = 0; break; // nothing kept for the file any more
     default:
         if (!lp.on) { c.notice(ui::Icon::Ban, "Looper off"); return; }
+        // Mic and Rear share one input: none taken from a running take, nor from another loop's.
+        if (what == Do::Primary && (view.state == Looper::State::Empty || view.state == Looper::State::Playing) && loop_blocked(lp, c.ui.loop_claim, loop)) {
+            if (loop_side(lp, c.ui.loop_claim, loop) == InputRoute::need_mic) c.notice(ui::Icon::Jack, "Rear in use");
+            else c.notice(ui::Icon::Mic, "Mic in use");
+            return;
+        }
         break;
     }
     Command cmd {Type::Looper, uint8_t(loop), 0, uint16_t(what), int16_t(value)};
@@ -185,6 +192,19 @@ void loop_grid_pad(Context& c, unsigned pad, bool down) {
         if (c.host.looper().view(column).state != Looper::State::Empty) { ui.loop_clear = int8_t(column); ui.loop_clear_at = std::max<uint32_t>(c.now, 1); }
         break;
     }
+}
+
+void loop_pedal(Context& c, Do what, bool next) {
+    if (!c.project.looper.on) {
+        if (next || what != Do::Primary) c.notice(ui::Icon::Ban, "Looper off");
+        else set_looper(c, true);
+        return;
+    }
+    auto& loop = c.ui.loop;
+    if (next) {
+        loop = uint8_t((loop + 1) % loop_tracks);
+        c.notice(ui::Icon::Loop, "Loop " + loop_name(loop));
+    } else looper_do(c, what, loop);
 }
 
 void loop_mute_pad(Context& c, unsigned pad) {

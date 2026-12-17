@@ -35,7 +35,7 @@ void step_pattern_bank(Context& c, int way) {
     unsigned first = ui.pattern_bank * pattern_pads + 1;
     const std::string bank = std::string("Bank ") + char('A' + ui.pattern_bank);
     c.notice(ui::Icon::Pattern, with ? bank : bank + " empty",
-             std::string("Patterns ") + char('A' + ui.pattern_bank) + ": " + pattern_name(first - 1) + "-" + pattern_name(first + 14) +
+             std::string("Clips ") + char('A' + ui.pattern_bank) + ": " + pattern_name(first - 1) + "-" + pattern_name(first + 14) +
                  (with ? "" : ", empty"));
 }
 
@@ -47,7 +47,7 @@ void step_groove_bank(Context& c, int way) {
     unsigned t = ui.tc_groove_track % track_count, with = 0;
     for (unsigned n = 0; n < pattern_pads; ++n) with += !c.patterns.at[t][ui.tc_groove_bank * pattern_pads + n].empty();
     const std::string bank = std::string("Bank ") + char('A' + ui.tc_groove_bank);
-    c.notice(ui::Icon::Pattern, with ? bank : bank + " empty", std::string("Patterns ") + char('A' + ui.tc_groove_bank) + (with ? "" : ", empty"));
+    c.notice(ui::Icon::Pattern, with ? bank : bank + " empty", std::string("Clips ") + char('A' + ui.tc_groove_bank) + (with ? "" : ", empty"));
 }
 
 // Chop: the next sixteen slices on the pads, round (A 1-16, B 17-32 ...), the bank's first slice in hand. The
@@ -82,6 +82,17 @@ void step_octave(Context& c, int way) {
     c.notice(ui::Icon::Keyboard, std::string("Pads ") + note_name(pad_note(c.project, t, 0).key) + "–" + note_name(pad_note(c.project, t, 15).key));
 }
 } // namespace
+
+void step_slice_page(Context& c, int way) {
+    auto& ui = c.ui;
+    const unsigned count = ui.slices.count;
+    if (!count) { c.notice(ui::Icon::Ban, "No slices"); return; }
+    const int pages = int((count + slice_page_pads - 1) / slice_page_pads), was = int(ui.chop_slice / slice_page_pads);
+    const int page = std::clamp(was + way, 0, pages - 1);
+    if (page != was) { ui.chop_slice = uint8_t(unsigned(page) * slice_page_pads); ui.chop_fine = false; }
+    const unsigned first = unsigned(page) * slice_page_pads + 1, last = std::min(count, first + slice_page_pads - 1);
+    c.notice(ui::Icon::Scissors, "Slices " + std::to_string(first) + "-" + std::to_string(last));
+}
 
 void step_bank(Context& c, int way) {
     auto& t = c.track();

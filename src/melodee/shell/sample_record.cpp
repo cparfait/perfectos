@@ -8,7 +8,7 @@
 //   Rear L / R, Resample, USB, USB L / R), K2 rec length (Free, Seq,
 //   1-16 bars, then 24 to 128), K3 threshold (-96 dB: at once) and B1 monitor
 //   (Off, Auto: while Record is in view, On); Shift + K3 is Melodee's gain.
-//   Input Config adds B2 Rec Input FX. They are kept with Melodee's
+//   Input Config adds B2 Rec Input FX (Record's Shift + B2 KNOB FX). They are kept with Melodee's
 //   settings, a second after the last change.
 // - Record: a pad records onto itself (after the threshold, or with Seq
 //   while playing where the pattern comes round); during the take the other
@@ -23,6 +23,8 @@
 //   Settings page says (recall_bounds), written by the service thread. With
 //   Resample chosen the ring keeps the mix, also while an audio track's input
 //   takes the engine's source (its Monitor puts that input in the mix).
+#include "melodee/shell/loop_sheet.h"
+#include "melodee/shell/features.h"
 #include "melodee/engine/engine_host.h"
 #include "melodee/shell/app_profile.h"
 #include "melodee/model/scales.h"
@@ -30,6 +32,7 @@
 #include "melodee/shell/midi_track_jobs.h"
 #include "melodee/shell/context.h"
 #include "melodee/shell/input_choices.h"
+#include "melodee/shell/mixer_channels.h"
 #include "melodee/shell/input_route.h"
 #include "melodee/shell/looper_jobs.h"
 #include "melodee/shell/project_store.h"
@@ -156,9 +159,21 @@ void Context::cycle_monitor() {
 
 void Context::toggle_rec_fx() {
     auto& in = ui.settings.input;
-    in.fx = !in.fx;
+    auto& k = project.knob_fx;
+    if (stock_record()) {
+        in.fx = !in.fx;
+        notice(ui::Icon::Knob, in.fx ? "Input FX on" : "Input FX off"); // Rec Input FX
+    } else {
+        in.fx = !rec_fx_heard(in, k);
+        if (in.fx && !k.active()) { // it puts Knob FX on the input: Knob FX on too, with the effect it had
+            if (!k.kind) knob_fx_load(k.choice);
+            k.on = true; k.bypass = false;
+            ui.knob_cursor = k.choice;
+            dirty = true;
+        }
+        notice(ui::Icon::Knob, in.fx ? "On input" : "Not on input", in.fx ? "Knob FX: on the input" : "Knob FX: not on the input");
+    }
     input_changed();
-    notice(ui::Icon::Knob, in.fx ? "Input FX on" : "Input FX off"); // Rec Input FX
 }
 
 void Context::input_changed() {
@@ -250,16 +265,20 @@ void Context::audio_recall() {
 }
 
 bool Context::input_free(InputSource source) {
-    if (!InputRoute::adc_taken(source, loop_input_needs(project.looper) | midi_input_needs(project))) return true;
-    if (source == InputSource::Mic) notice(ui::Icon::Jack, "Rear in use");
+    LoopClaim claim = ui.loop_claim; // as it will be once the take runs: the loop in hand gives way to it
+    claim.source = source; claim.held = uint8_t(adc_side(source)); claim.in_hand = -1;
+    if (!InputRoute::adc_taken(source, loop_input_needs(project.looper, claim) | midi_input_needs(project))) return true;
+    const int loop = loop_holding(project.looper, claim, source);
+    if (loop >= 0) notice(ui::Icon::Loop, "L" + std::to_string(loop + 1) + (source == InputSource::Mic ? " has Rear" : " has Mic"));
+    else if (source == InputSource::Mic) notice(ui::Icon::Jack, "Rear in use");
     else notice(ui::Icon::Mic, "Mic in use");
     return false;
 }
 
 void Context::record_tick(uint32_t at) {
     InputConfig in = ui.settings.input;
-    bool page = ui.page == PageId::Record;
-    // Monitor: Auto hears the source only while Record is in view.
+    bool page = input_in_view(ui);
+    // Monitor: Auto hears the source only while Record or the input's effects are in view.
     bool monitoring = in.monitoring(page);
     // Freeze plan F3: an audio track selected (or one recording, or one whose Monitor is On) takes its own source, heard
     // as its Monitor says (shell/audio_monitor.h). While it records, its old take is not heard.
@@ -274,9 +293,11 @@ void Context::record_tick(uint32_t at) {
     for (unsigned t = 0; t < track_count; ++t)
         if (((quiet ^ audio_quiet_sent) >> t) & 1) host.send({Type::AudioQuiet, uint8_t(t), 0, 0, int16_t((quiet >> t) & 1)});
     audio_quiet_sent = quiet;
-    if (!monitor_known || monitoring != monitor_sent) {
-        send({Type::Monitor, 0, 0, 0, int16_t(monitoring)});
-        monitor_sent = monitoring; monitor_known = true;
+    // An audio track's input is heard through the track, with its effects, level, pan and sends, as its take will be.
+    const int through = autosample_source < 0 ? audio_t : -1;
+    if (!monitor_known || monitoring != monitor_sent || through != monitor_track_sent) {
+        send({Type::Monitor, 0, 0, uint16_t(through + 1), int16_t(monitoring)});
+        monitor_sent = monitoring; monitor_track_sent = through; monitor_known = true;
     }
     // Audio Recall's ring: the mix while Input Config says Resample, whatever source an audio track's input takes; the
     // source itself while the auto sampler has it (it reads the ring, so its length is not changed under it then).
@@ -285,8 +306,25 @@ void Context::record_tick(uint32_t at) {
     if (recall_mix_sent != int(recall_mix)) { send({Type::RecallMix, 0, 0, 0, int16_t(recall_mix)}); recall_mix_sent = int(recall_mix); }
     if (library && autosample_source < 0) library->recall_length(stock_record() ? SamplingPrefs::recall_lengths[0] : ui.settings.sampling.recall_seconds());
     // Loops on a hardware input of their own: routed too, heard as Monitor says (the mic quiets the speaker then).
-    if (loop_monitor_sent != int(in.monitor)) { send({Type::LoopMonitor, 0, 0, 0, int16_t(in.monitor)}); loop_monitor_sent = int(in.monitor); }
-    unsigned loops = loop_input_needs(project.looper), midi_needs = midi_input_needs(project); // roadmap P4 (M5): MIDI tracks' inputs too
+    // A loop holds its side of the ADC while it waits for or writes a take, and 250 ms on (Looper writes as late as the
+    // input comes, with a fade); the one in hand on the Looper gets it before it records, unless a take runs on the
+    // other side.
+    const unsigned midi_needs = midi_input_needs(project); // roadmap P4 (M5): MIDI tracks' inputs too
+    LoopClaim claim;
+    claim.source = in.source; claim.midi = uint8_t(midi_needs & (InputRoute::need_line | InputRoute::need_mic));
+    if (host.recorder().state() != State::Idle) claim.held = uint8_t(claim.held | adc_side(ui.settings.input.source));
+    if (audio_take_track >= 0) claim.held = uint8_t(claim.held | adc_side(project.tracks[unsigned(audio_take_track) % track_count].audio.source));
+    for (unsigned n = 0; n < loop_tracks; ++n) {
+        const auto state = host.looper().view(n).state;
+        if (state == Looper::State::Armed || state == Looper::State::Recording || state == Looper::State::Overdub) ui.loop_busy_at[n] = std::max<uint32_t>(at, 1);
+        if (ui.loop_busy_at[n] && at - ui.loop_busy_at[n] < 250) claim.busy = uint8_t(claim.busy | 1u << n);
+    }
+    if (ui.page == PageId::Looper || loop_grid_held(ui)) claim.in_hand = int8_t(ui.loop % loop_tracks);
+    ui.loop_claim = claim;
+    const unsigned loops = loop_input_needs(project.looper, claim);
+    // Monitor On: a loop whose input gave way is not heard, the ADC brings the other one under its name (Auto: the busy ones).
+    const Monitor loop_heard = in.monitor == Monitor::On && loop_yields(project.looper, claim) ? Monitor::Auto : in.monitor;
+    if (loop_monitor_sent != int(loop_heard)) { send({Type::LoopMonitor, 0, 0, 0, int16_t(loop_heard)}); loop_monitor_sent = int(loop_heard); }
     // The source on the ADC side a loop or MIDI track took: silent and IN USE, not the other input under its name.
     // Not while the auto sampler has the engine's source (it checks its own INPUT).
     const bool taken = autosample_source < 0 && InputRoute::adc_taken(in.source, loops | midi_needs);

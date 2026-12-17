@@ -39,6 +39,7 @@
 #include "melodee/engine/effect_info.h"
 #include "melodee/engine/punch.h"
 #include "melodee/pages/common.h"
+#include "melodee/pages/settings_rows.h"
 #include "melodee/pages/pages.h"
 #include "melodee/shell/ask.h"
 #include "melodee/shell/update.h"
@@ -56,10 +57,10 @@ struct Door { Icon icon; const char* name; std::array<int8_t, door_max> rows; };
 constexpr int8_t none = -1;
 #define ROWS(...) {__VA_ARGS__, none}
 const std::array<Door, 8> doors {{
-    {Icon::Pads, "PADS", ROWS(Settings::PadResponse, Settings::PadPressure, Settings::RepeatVelocity, Settings::PadLights, Settings::PadFade, Settings::SliceFade,
+    {Icon::Pads, "PADS", ROWS(Settings::PadResponse, Settings::PadPressure, Settings::RepeatVelocity, Settings::PadLights, Settings::PadColours, Settings::PadFade, Settings::SliceFade,
                               Settings::TapLight)},
     {Icon::Pattern, "SEQ", ROWS(Settings::Sequences, Settings::RecQuantize, Settings::SeqFollow, Settings::NotePreview, Settings::MuteKind, Settings::MuteQuantize, Settings::Launch,
-                            Settings::SeqPads, Settings::DoubleSeq, Settings::CaptureBars, Settings::CaptureQuantize)}, // Autosave: Project's Shift + B2
+                            Settings::SeqPads, Settings::DoubleSeq, Settings::MetronomeSound, Settings::CaptureBars, Settings::CaptureQuantize)}, // Autosave: Project's Shift + B2
     {Icon::Knob, "KNOBS", ROWS(Settings::KnobTakeover, Settings::KnobFxTakeover, Settings::FaderTakeover, Settings::FaderLock)},
     {Icon::Screen, "SCREEN", ROWS(Settings::LanguageRow, Settings::Palette, Settings::Font, Settings::Screen, Settings::ScreensaverRow, Settings::ScreensaverArt, Settings::ShelfOrder, Settings::PlaceBarRow, Settings::PluginSkins, Settings::Mirror,
                                   Settings::MirrorSize, Settings::MirrorRate)},
@@ -69,8 +70,11 @@ const std::array<Door, 8> doors {{
     {Icon::Din, "MIDI", {none}},  // MIDI Config's own page
     {Icon::Info, "SYSTEM", {none}}, // SYSTEM page
 }};
+// CONTROL, where a game controller drives Melodee (melodee/console/): MIDI's place, which it has no ports for.
+const Door controller_door {Icon::Shift, "CONTROL", ROWS(Settings::StickGesture, Settings::KeyRepeat, Settings::HintBar)};
 #undef ROWS
 constexpr unsigned screen_door = 3, audio_door = 4, midi_door = 6, system_door = 7;
+const Door& door_at(const UiState& ui, unsigned n) { return n == midi_door && ui.console ? controller_door : doors[n % doors.size()]; }
 // File sharing and Reset factory settings live here (step 8): the machine's own rows, not a door's.
 constexpr std::pair<Icon, const char*> system_rows[] {{Icon::Chip, "RENDER"}, {Icon::Speaker, "AUDIO"},
         {Icon::Card, "CARD"}, {Icon::Plug, "PLUG-INS"}, {Icon::Usb, "USB HOST"}, {Icon::Usb, "DEVICES"},
@@ -120,7 +124,7 @@ unsigned door_rows(const Door& d) { unsigned n = 0; while (n < d.rows.size() && 
 unsigned first_row(unsigned place, unsigned count, unsigned visible) {
     return place < 2 ? 0 : std::min(place - 2, count > visible ? count - visible : 0u);
 }
-const Door& door_of(const UiState& ui) { return doors[ui.settings_door % doors.size()]; }
+const Door& door_of(const UiState& ui) { return door_at(ui, ui.settings_door % doors.size()); }
 // Where the row in hand sits behind its door (0 when it is not one of them).
 unsigned place_of(const UiState& ui) {
     const auto& d = door_of(ui);
@@ -138,7 +142,7 @@ Header settings_header(const Snapshot& s) {
 }
 
 void doors_draw(Paint& p, const Snapshot& s) {
-    frame(p, s, {{"BACK", "", "OPEN"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}, settings_header(s));
+    frame(p, s, SoftKeys {{"BACK", "", "OPEN"}, -1, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}.with_bright(2), settings_header(s));
     constexpr float gap = 4, w = (zone::width - 2 * zone::pad - 3 * gap) / 4, h = 66, top = zone::picture_y + 4;
     for (unsigned n = 0; n < doors.size(); ++n) {
         float x = zone::pad + (n % 4) * (w + gap), y = top + (n / 4) * (h + gap);
@@ -146,8 +150,8 @@ void doors_draw(Paint& p, const Snapshot& s) {
         p.fill(x, y, w, h, on ? colour::raised : colour::surf, 5);
         if (on) p.fill(x, y, w, 2.5f, colour::text, 1);
         auto c = on ? colour::text : colour::mid;
-        icon(p, doors[n].icon, x + w / 2 - 11, y + 12, 22, c, 1.5f);
-        p.text(doors[n].name, x, y + 42, w, 14, caps_text(c), juce::Justification::centred);
+        icon(p, door_at(s.ui, n).icon, x + w / 2 - 11, y + 12, 22, c, 1.5f);
+        p.text(door_at(s.ui, n).name, x, y + 42, w, 14, caps_text(c), juce::Justification::centred);
     }
 }
 
@@ -224,7 +228,7 @@ void rows_draw(Paint& p, const Snapshot& s) {
 bool look_row(unsigned row) { return row == Settings::Palette || row == Settings::Font; }
 void look_draw(Paint& p, const Snapshot& s) {
     bool palette = s.ui.settings_cursor == Settings::Palette;
-    frame(p, s, {{"BACK", "", "KEEP"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}, header_of(s));
+    frame(p, s, SoftKeys {{"BACK", "", "KEEP"}, -1, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}}.with_bright(2), header_of(s));
     CardSheet m;
     m.chip = "SCREEN";
     m.title = palette ? "Palette" : "Font";
@@ -254,10 +258,10 @@ void settings_draw(Paint& p, const Snapshot& s) {
 void open_door(Context& c) {
     auto& ui = c.ui;
     unsigned n = ui.settings_door % doors.size();
-    if (n == midi_door) { c.open(PageId::MidiConfig); return; }
+    if (n == midi_door && !ui.console) { c.open(PageId::MidiConfig); return; }
     if (n == system_door) { ui.system_view = 0; ui.system_cursor = usb_host_row; c.open(PageId::System); return; }
     ui.settings_in = true;
-    ui.settings_cursor = uint8_t(doors[n].rows[0]);
+    ui.settings_cursor = uint8_t(door_at(ui, n).rows[0]);
 }
 
 void look_turn(Context& c, int delta) {
@@ -411,7 +415,7 @@ void credits_draw(Paint& p) {
         {"WEB", "perfectos.cparfait.ovh"}, // Perfect'OS's site
         {"ENGINES", "Sampler, plug-ins, MIDI"},
         {"EFFECTS", juce::String(effects) + " effects, " + juce::String(punch_count) + " punches"},
-        {"TRACKS", juce::String(track_count) + " tracks, " + juce::String(pattern_count) + " patterns each"},
+        {"TRACKS", juce::String(track_count) + " tracks, " + juce::String(pattern_count) + " clips each"},
         {"BASED ON", "Melodee by Kerem Kilic (Ellic Studio)"},
         {"BUILT ON", "sample-base, JUCE " + juce_version},
         {"TYPE", "Rubik, SIL Open Font Licence"},
@@ -460,8 +464,7 @@ void usb_device_draw(Paint& p, const Snapshot& s) {
     Header h = header_of(s);
     h.left.push_back(chip(Icon::Usb, "USB DEVICE", colour::text));
     h.right.push_back(label(s.project.name));
-    SoftKeys keys {{"BACK", "", ""}, 0, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}};
-    frame(p, s, keys, h);
+    frame(p, s, SoftKeys {{"BACK", "", ""}, -1, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}}.with_bright(0), h);
     const auto& m = s.machine;
     constexpr float x = zone::pad + 6, right = zone::width - 12;
     if (m.usb_cards.empty()) {
@@ -516,6 +519,17 @@ void usb_device_nudge(Context& c, int way) { // Minus / Plus: the card turned la
 
 const PageSpec system_page {system_draw, play_pad, system_wheel, system_push, system_soft, system_nudge};
 const PageSpec usb_device_page {usb_device_draw, play_pad, usb_device_wheel, no_push, usb_device_soft, usb_device_nudge};
+
+unsigned settings_doors() { return unsigned(doors.size()); }
+const char* settings_door_name(const UiState& ui, unsigned door) { return door_at(ui, door).name; }
+std::vector<uint8_t> settings_door_rows(const UiState& ui, unsigned door) {
+    std::vector<uint8_t> out;
+    for (auto row : door_at(ui, door).rows) {
+        if (row == none) break;
+        out.push_back(uint8_t(row));
+    }
+    return out;
+}
 
 const PageSpec settings_page {settings_draw, play_pad, settings_wheel, settings_push, settings_soft, settings_nudge};
 } // namespace melodee

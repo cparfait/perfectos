@@ -21,7 +21,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from web_words import TABS, from_english  # noqa: E402
+from web_words import MANUAL as MANUAL_WORDS, SEARCH, SHEET, TABS, from_english  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -44,6 +44,11 @@ def slug(text):
     text = re.sub(r"<[^>]+>", "", text).strip().lower()
     text = re.sub(r"[^\w\- ]", "", text)
     return text.replace(" ", "-")
+
+
+def translated(language):
+    """docs/<language> holds the whole manual."""
+    return all((DOCS / language / name).is_file() for name in ("GUIDE.md", "QUICKSTART.md"))
 
 
 def page_of(path):
@@ -183,7 +188,7 @@ class Converter:
                 while i < len(lines) and lines[i].startswith(">"):
                     quote.append(re.sub(r"^> ?", "", lines[i]))
                     i += 1
-                kind = "deeper" if re.match(r"\*\*(Pour aller plus loin|Going further|What next)", quote[0]) else "plain"
+                kind = "deeper" if re.match(r"\*\*(Pour aller plus loin|Going further|What next|Wie geht es weiter|E adesso|¿Y ahora|Co dalej|接下来|次は|다음은)", quote[0]) else "plain"
                 out.append('<div class="note note-%s" role="note">%s</div>' % (kind, self.convert("\n".join(quote))))
                 continue
             if line.startswith("|") and i + 1 < len(lines) and re.match(r"^\|?\s*:?-+", lines[i + 1]):
@@ -270,7 +275,8 @@ def to_english(page):
 
 
 # Perfect'OS: Song to Kit's tab (songkit.html), in each language.
-SONGKIT_TAB = {"fr": "Morceau → Kit", "en": "Song → Kit", "de": "Song → Kit", "it": "Brano → Kit", "es": "Canción → Kit"}
+SONGKIT_TAB = {"fr": "Morceau → Kit", "en": "Song → Kit", "de": "Song → Kit", "it": "Brano → Kit", "es": "Canción → Kit",
+               "pl": "Song → Kit", "zh": "Song → Kit", "ja": "Song → Kit", "ko": "Song → Kit"}
 
 
 def shell(title, active, main, description=""):
@@ -283,7 +289,8 @@ def shell(title, active, main, description=""):
         for key, word in zip(("device", "files", "onboarding", "quickstart", "manual"), TABS[LANG]):
             page = re.sub(r"(\{\{%s\}\}>)[^<]+(</a>)" % key, lambda m, word=word: m.group(1) + word + m.group(2), page)
         page = page.replace('href="/"', 'href="/%s"' % LANG).replace('href="/files"', 'href="/%s/files"' % LANG).replace('href="/beattrain"', 'href="/%s/beattrain"' % LANG).replace('href="/songkit"', 'href="/%s/songkit"' % LANG)
-        page = page.replace('href="/docs/', 'href="/en/docs/').replace('href="/en/docs/premiers-pas"', 'href="/en/docs/quickstart"')
+        at = LANG if translated(LANG) else "en"  # the manual in this language when docs/<language> has it
+        page = page.replace('href="/docs/', 'href="/%s/docs/' % at).replace('href="/%s/docs/premiers-pas"' % at, 'href="/%s/docs/quickstart"' % at)
         page = page.replace('<html lang="en">', '<html lang="%s">' % LANG)
     return (page.replace("{{title}}", html.escape(title))
                 .replace("{{device}}", current["device"])
@@ -378,7 +385,7 @@ def logo(scale_to):
 # Perfect'OS: search in the docs. A field at the top of each doc page's side and on the manual's contents page sends
 # to /docs/search, where docsearch.js looks the words up in /docs/search.json: a line per section of every doc page.
 SEARCH_WORDS = {"fr": ("Rechercher dans la doc", "Recherche", "Chercher dans la doc"),
-                "en": ("Search the docs", "Search", "Search the docs")}
+                "en": ("Search the docs", "Search", "Search the docs"), **SEARCH}
 
 
 def search_form():
@@ -471,7 +478,7 @@ def build_docs(files, images):
     if sheet.is_file():
         sc = Converter(sheet)
         sheet_body = sc.convert(sheet.read_text(encoding="utf-8"))
-        files["/docs/fiche"] = shell(("Fiche" if LANG == "fr" else "Cheat sheet") + " · Perfect'OS", "onboarding",
+        files["/docs/fiche"] = shell({"fr": "Fiche", **SHEET}.get(LANG, "Cheat sheet") + " · Perfect'OS", "onboarding",
             '<div class="doc-layout"><aside>%s</aside><article class="doc">%s</article></div>' % (toc(sc.headings), sheet_body))
         images |= sc.images
 
@@ -592,15 +599,27 @@ def main():
             if path == "/docs/search.json":  # its links, the English pages'
                 page = page.replace('"/docs/', '"/en/docs/')
             files["/en" + (path if path != "/" else "")] = page
-        # German, Italian, Spanish: the device and files pages in their words, the manual the English one.
-        for language in ("de", "it", "es"):
+        # The other languages: the device and files pages in their words, the manual theirs (docs/<language>), else the English one.
+        for language in ("de", "it", "es", "pl", "zh", "ja", "ko"):
             LANG = language
-            files["/" + language] = shell("Perfect'OS", "device", from_english(to_english((STATIC / "device.html").read_text(encoding="utf-8"))
-                                          .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
-                                          .replace("{{chapter_count}}", str(len(parts_en))), language))
-            files["/" + language + "/files"] = shell("Perfect'OS", "files", from_english(to_english((STATIC / "files.html").read_text(encoding="utf-8")), language))
-            files["/" + language + "/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
-            files["/" + language + "/songkit"] = shell(SONGKIT_TAB[language] + " · Perfect'OS", "songkit", (STATIC / "songkit.html").read_text(encoding="utf-8"))
+            own = {}
+            if translated(language):
+                MANUAL, L = DOCS / language, MANUAL_WORDS[language]
+                qs_own, parts_own = build_docs(own, images)
+                steps = "".join("<li>%s</li>" % re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", t)) for lvl, t, a in qs_own.headings if lvl == 2 and re.match(r"\d+\.", t))
+                names = "".join("<li>%s</li>" % html.escape(t) for _, t, _ in parts_own)
+            own["/"] = shell("Perfect'OS", "device", from_english(to_english((STATIC / "device.html").read_text(encoding="utf-8"))
+                             .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
+                             .replace("{{chapter_count}}", str(len(parts_en))), language))
+            own["/files"] = shell("Perfect'OS", "files", from_english(to_english((STATIC / "files.html").read_text(encoding="utf-8")), language))
+            own["/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
+            own["/songkit"] = shell(SONGKIT_TAB[language] + " · Perfect'OS", "songkit", (STATIC / "songkit.html").read_text(encoding="utf-8"))
+            for path, page in own.items():
+                if path == "/docs/search.json":  # its links, this language's
+                    page = page.replace('"/docs/', '"/%s/docs/' % language)
+                elif translated(language):
+                    page = page.replace('href="/docs/premiers-pas"', 'href="/docs/quickstart"').replace('href="/docs/', 'href="/%s/docs/' % language).replace('action="/docs/search"', 'action="/%s/docs/search"' % language)
+                files["/" + language + (path if path != "/" else "")] = page
 
     # The wordmark at 4 screen pixels to each of its own: shown at 1 CSS pixel to each (34 px high), it lands on whole
     # device pixels at 1x, 2x and 4x, and image-rendering: pixelated keeps every block square at 3x.

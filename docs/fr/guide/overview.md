@@ -3,7 +3,7 @@
 [Sommaire](../GUIDE.md) · Suivant : [Si tu viens de l'app d'origine du MPC Sample](coming-from-the-stock-mpc-sample.md)
 
 **En bref :** ce chapitre te montre de quoi est fait Perfect'OS. Tu y vois
-ce que contient un projet (pistes, patterns, séquences, morceau, mixer,
+ce que contient un projet (pistes, clips, scènes, morceau, mixer,
 effets) et ce qui l'entoure (le Menu, la carte SD, la page web, les mises à
 jour). Lis-le une fois : les autres chapitres reprennent chaque partie en
 détail.
@@ -12,12 +12,12 @@ Perfect'OS est une app de groovebox pour le MPC Sample. Elle tourne depuis
 la carte microSD, à la place de l'app d'origine. Elle ne change rien sur le
 MPC lui-même.
 
-Perfect'OS est un fork de Melodee 0.14.2, l'app créée par Kerem Kiliç (Ellic
-Studio), sous la même licence (AGPL-3.0).
+Perfect'OS (version 0.4.6) est un fork de Melodee 0.18.1, l'app créée par Kerem
+Kiliç (Ellic Studio), sous la même licence (AGPL-3.0).
 
 Un **projet** Perfect'OS (tout ton travail, enregistré sur la carte SD) contient :
 
-- **16 pistes**, une par pad. Une piste est une ligne de la séquence, avec
+- **16 pistes**, une par pad. Une piste est une ligne de ton morceau, avec
   son propre son ; un pad est un des 16 carrés en caoutchouc (voir le
   [glossaire](../glossaire.md)). Un nouveau projet n'a aucune piste : il
   s'ouvre sur la piste 1, avec le choix des types de piste (voir
@@ -32,17 +32,17 @@ Un **projet** Perfect'OS (tout ton travail, enregistré sur la carte SD) contien
     depuis la carte.
   - **MIDI** : des notes, des CC et des program changes envoyés à un
     instrument externe.
-  - **Audio** : un enregistrement de l'entrée audio dans chaque pattern.
-- **128 patterns par piste**, en 8 banques (A–H) de 16. Un pattern, ce sont
-  les notes d'une piste pour une séquence. Il contient des notes et des
+  - **Audio** : un enregistrement de l'entrée audio dans chaque clip.
+- **128 clips par piste**, en 8 banques (A–H) de 16. Un clip, ce sont
+  les notes d'une piste pour une scène. Il contient des notes et des
   mouvements de potards (Motion), jusqu'à 128 mesures. Chaque piste joue un
-  seul pattern à la fois et peut changer de pattern de son côté.
-- **128 séquences**. Une séquence, c'est ce que le MPC rejoue en boucle :
-  toutes tes pistes ensemble. Elle garde un pattern pour chaque piste, ou
-  garde la piste coupée (off). Lance une séquence pour changer toutes les
+  seul clip à la fois et peut changer de clip de son côté.
+- **128 scènes**. Une scène, c'est ce que le MPC rejoue en boucle :
+  toutes tes pistes ensemble. Elle garde un clip pour chaque piste, ou
+  garde la piste coupée (off). Lance une scène pour changer toutes les
   pistes d'un coup.
-- **Un morceau** (Song) : un arrangement de clips de patterns sur une ligne
-  de temps, avec une ligne (lane) par piste.
+- **Un morceau** (Song) : un arrangement de clips sur une ligne de temps, avec
+  une ligne (lane) par piste.
 - **Un mixer** : un niveau, un panoramique et quatre envois (sends) par
   piste, quatre bus (A–D) et le master. Sur un kit, chaque pad a aussi ses
   quatre envois à lui.
@@ -50,7 +50,7 @@ Un **projet** Perfect'OS (tout ton travail, enregistré sur la carte SD) contien
   chaque bus et le master. Un emplacement accueille un effet intégré ou un
   effet plug-in.
 - **Le Looper** : quatre boucles audio (L1–L4) qui suivent le tempo.
-- **Les prints** : une piste peut être gelée (freeze). Ses patterns sont
+- **Les prints** : une piste peut être gelée (freeze). Ses clips sont
   alors rendus en audio sur la carte et joués depuis là, ce qui économise
   le processeur (CPU). Voir [Geler une piste](tracks.md).
 
@@ -60,7 +60,8 @@ Autour du projet :
   liste les actions de la page et les 16 lieux, et ouvre les leçons (voir
   [Le Menu](basics.md)).
 - **Les leçons** (**LEARN**) : des cours guidés à voix haute, sur le MPC, en
-  cinq langues (English, Français, Deutsch, Italiano, Español). Perfect'OS
+  neuf langues (English, Français, Deutsch, Italiano, Español, Polski,
+  chinois, japonais et coréen). Perfect'OS
   te demande la langue au premier démarrage (voir
   [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du MPC
   restent en anglais.

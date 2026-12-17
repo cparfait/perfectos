@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "Samplowanie",
+  "minutes": 15,
+  "intro": "Wczytasz pętlę, zostawisz dobrą część, nagrasz własny dźwięk, potniesz pętlę na kawałki i zrobisz z nich nowy beat.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Wczytaj sampel",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Wczytuję zestaw. Wyobraź sobie magnetofon z nożyczkami: nagrywasz dźwięk, tniesz taśmę na kawałki, a każdy kawałek gra pod przyciskiem. To samplowanie, serce MPC. Nagrany dźwięk to sampel.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Uderz w pad 13, w lewym górnym rogu: to na niego trafi pętla. Przeglądarka zawsze wczytuje na ostatnio uderzony pad."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Naciśnij Sample Select. Otwiera się przeglądarka sampli, a nagłówek pokazuje pad, na który trafi plik."
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B2, Preview, odtwarza każdy plik, gdy na niego wchodzisz. B3 przełącza między twoją kartą a dźwiękami fabrycznymi. Obracaj enkoder, żeby przeglądać, a B1 przechodzi o jeden folder wyżej. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Fader ustawia głośność odsłuchu. Własne pliki najlepiej trzymać na karcie w PerfectOS, Samples."
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. ma dla ciebie na karcie, w folderze Samples, pętlę perkusji. Obróć enkoder do pliku Lesson Drum Loop. Jeśli jesteś w innym folderze, B1 prowadzi wyżej. Gdy plik jest zaznaczony, wciśnij enkoder."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Wciśnij enkoder, żeby wczytać pętlę na pad 13."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Naciśnij jeszcze raz Sample Select, żeby zamknąć przeglądarkę.",
+          "plus": "W przeglądarce Shift plus pad od 1 do 15 wczytuje plik na następny pusty pad. Shift plus pad 16 zawsze otwiera stronę Project."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "Zostaw dobrą część",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Trim ustawia początek i koniec sampla, żeby usunąć ciszę albo zostawić tylko jedno uderzenie. Naciśnij B1, lewy przycisk nad ekranem. Strona Trim pokazuje kształt fali.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "Obróć gałkę K1, żeby przesunąć początek dalej. Potem uderz w pad 13, żeby usłyszeć tylko zostawioną część.",
+          "plus": "Zaraz po K1 lub K2 enkoder przesuwa punkt bardzo dokładnie. Shift plus K1 lub K2 przybliża ten punkt."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Obróć K2, żeby przesunąć koniec wcześniej. Po każdej zmianie uderz w pad."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Nagraj swój dźwięk",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "Możesz też nagrać własny dźwięk. Naciśnij Sample Record. Otwiera się strona Record: K1 wybiera źródło, K2 długość, a K3 próg startu.",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Strona Record pokazuje też wejścia. Przed nagraniem są narysowane jak gniazda, a to, którego słuchasz, świeci. B2, FX, otwiera efekty wejścia: na razie ich nie ruszaj. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Obróć K1 na Mic, wbudowany mikrofon, albo na Rear, jeśli z tyłu podłączone jest jakieś źródło. Przy mikrofonie najlepiej podłącz słuchawki: głośnik milknie, gdy słuchasz mikrofonu.",
+          "plus": "Shift plus K3 ustawia wzmocnienie. B1, Monitor, ustawia odsłuch wejścia: Off, Auto albo On."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "K3 ustawia próg: nagranie zaczyna się dopiero wtedy, gdy dźwięk przekroczy ten poziom. Jeśli dźwięk jest za cichy, przytrzymaj Shift i obróć K3, żeby ustawić wzmocnienie wejścia. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Obróć K2 na Free: nagranie trwa tyle, ile trzeba, i samo się zatrzymuje po chwili ciszy."
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "Uderz w pad 14, żeby uruchomić nagranie na tym padzie, a potem zrób swój dźwięk: klaśnij, stuknij w stół albo powiedz klap. Nagrywanie startuje, gdy dźwięk przekroczy próg.",
+          "plus": "Nic się nie zaczyna? Zmniejsz K3 na Record albo zwiększ wzmocnienie: Shift plus K3. Mikrofon i tylne wejścia nie działają jednocześnie."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Naciśnij Stop, żeby zakończyć nagranie. Zostaje zapisane na karcie, w folderach PerfectOS, Samples, Recorded.",
+          "plus": "Ponowne uderzenie w pad też kończy nagranie. Sample Record kończy je i od razu otwiera Trim."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Naciśnij Sample, żeby wrócić na stronę Stage. Uderz w pad 14: słyszysz swój dźwięk."
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "Potnij na kawałki",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Wróćmy do pętli. Uderz w pad 13, żeby ją wybrać."
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Chop tnie sampel na kawałki, po angielsku slices, a każdy z nich można zagrać na padzie. Naciśnij Chop. Widzisz kształt fali i cięcia, a pady już grają kawałki.",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3 wybiera sposób cięcia. Ustaw Threshold: MPC tnie przy każdym ataku, czyli tam, gdzie dźwięk nagle się zmienia, jak przy każdym uderzeniu perkusji.",
+          "plus": "Regions tnie na równe części, Beats na miary, Manual tam, gdzie uderzasz, a Auto wybiera za ciebie.",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i obróć K3, żeby ustawić próg. Wysoki próg daje mało kawałków. Niski próg daje ich dużo. Celuj w mniej więcej osiem kawałków."
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "Uderzaj w pady, jeden po drugim: każdy gra jeden kawałek, w kolejności z pętli. Każde cięcie wypada tam, gdzie fala przechodzi przez zero, więc kawałki nie trzaskają.",
+          "plus": "Cięcie w złym miejscu? Uderz w jego pad i obróć enkoder, żeby przesunąć początek. Shift plus enkoder przeskakuje od ataku do ataku. Erase plus Chop usuwa wszystkie cięcia.",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Naciśnij B3, To Pads, prawy przycisk nad ekranem. Kawałki od razu trafiają na puste pady i otwiera się strona Stage. Nagłówek mówi, gdzie trafiły i ile ich jest."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Na początku kawałki są w trybie Poly: mogą się na siebie nakładać. Żeby wybrać coś innego, Mono, Kit albo inny bank, przytrzymaj B3 na stronie Chop: otworzy się okno To Pads. Shift razem z przyciskiem minus cofa. Wciśnij enkoder, żeby przejść dalej.",
+          "plus": "Mono gra jeden kawałek naraz. Kit grupuje podobne dźwięki. Gdy świeci kafelek Clip, powstaje też klip, który odtwarza oryginalną pętlę."
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "Nowy beat",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "Pocięta pętla staje się instrumentem. Uruchom pusty klip: przytrzymaj Seq i naciśnij pad 2. Pad świeci jasno, klip 2 jest uruchomiony.",
+          "plus": "Pusty klip startuje z długością tego, który grał.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Naciśnij Seq Record, żeby uzbroić nagrywanie."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Naciśnij Play i poczekaj na koniec odliczania.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Przygotuj się, żeby zagrać kawałki w innej kolejności niż w oryginalnej pętli."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Graj kawałki nie po kolei, niektóre pomijaj, inne powtarzaj. Zakończ przyciskiem Seq Record, potem Stop. To już prawdziwe samplowanie. Wciśnij enkoder, żeby zakończyć."
+        }
+      ]
+    }
+  ]
+}

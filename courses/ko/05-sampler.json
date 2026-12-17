@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "샘플링",
+  "minutes": 15,
+  "intro": "루프를 불러와 좋은 부분만 남기고, 내 소리를 녹음하고, 루프를 슬라이스로 잘라 새로운 비트를 만들어요.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "샘플 불러오기",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "킷을 불러오고 있어요. 가위가 달린 녹음기를 떠올려 보세요. 소리를 녹음하고, 테이프를 조각조각 자르면, 조각마다 버튼 하나로 다시 재생돼요. 이게 MPC의 핵심인 샘플링이에요. 담아 온 소리는 샘플이라고 불러요.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "왼쪽 맨 위의 십삼 번 패드를 치세요. 루프가 들어갈 패드예요. 브라우저는 항상 마지막으로 친 패드에 소리를 불러와요."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Sample Select를 누르세요. 샘플 브라우저가 열리고, 제목 줄에 파일이 들어갈 패드가 나와요."
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B2, Preview를 켜면 파일로 옮겨 갈 때마다 소리가 나요. B3는 내 카드와 기본 사운드 사이를 오가요. 엔코더를 돌려 둘러보고, B1으로 한 폴더 위로 올라가세요. 계속하려면 엔코더를 누르세요.",
+          "plus": "페이더로 미리 듣기 음량을 조절해요. 내 파일은 카드의 PerfectOS, Samples에 넣는 게 좋아요."
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S.가 카드의 Samples에 드럼 루프를 하나 넣어 두었어요. 엔코더를 돌려 Lesson Drum Loop 파일로 가세요. 폴더 안에 있다면 B1으로 올라가세요. 파일이 선택되면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "엔코더를 눌러 루프를 십삼 번 패드에 불러오세요."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Sample Select를 다시 눌러 브라우저를 닫으세요.",
+          "plus": "브라우저에서 Shift를 누른 채 1번부터 15번까지의 패드를 치면 파일이 다음 빈 패드에 들어가요. Shift와 16번 패드는 항상 Project 페이지를 열어요."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "좋은 부분만 남기기",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Trim은 샘플의 시작점과 끝점을 정해요. 빈 부분을 없애거나 소리 하나만 남길 때 써요. 화면 위의 왼쪽 버튼, B1을 누르세요. Trim 페이지에 파형이 나와요.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "K1 노브를 돌려 시작점을 더 뒤로 옮기세요. 그런 다음 십삼 번 패드를 쳐서 남긴 부분만 들어 보세요.",
+          "plus": "K1이나 K2를 돌린 직후에는 엔코더로 그 지점을 아주 세밀하게 옮길 수 있어요. Shift와 K1 또는 K2는 그 지점을 확대해요."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "K2를 돌려 끝점을 더 앞으로 옮기세요. 바꿀 때마다 패드를 쳐 보세요."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "내 소리 녹음하기",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "내 소리를 직접 담을 수도 있어요. Sample Record를 누르세요. Record 페이지가 열려요. K1은 입력 소스, K2는 길이, K3는 녹음이 시작되는 스레숄드를 정해요.",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Record 페이지에는 입력도 나와요. 녹음하기 전에는 입력이 단자 모양으로 그려지고, 지금 듣고 있는 입력에 불이 들어와요. B2, FX는 입력의 이펙트를 열어요. 지금은 그대로 두세요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "K1을 돌려 내장 마이크인 Mic로 맞추세요. 뒤쪽에 기기를 연결했다면 Rear로 맞추세요. 마이크를 쓸 때는 헤드폰을 연결하는 게 좋아요. 마이크를 듣는 동안에는 스피커에서 소리가 나지 않거든요.",
+          "plus": "Shift와 K3로 게인을 조절해요. B1, Monitor는 입력을 듣는 방식을 정해요. Off, Auto, On이 있어요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "K3는 스레숄드를 정해요. 소리가 이 크기를 넘어야 녹음이 시작돼요. 소리가 너무 작으면 Shift를 누른 채 K3를 돌려 입력 게인을 맞추세요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "K2를 돌려 Free로 맞추세요. 필요한 만큼 녹음하고, 잠시 조용해지면 저절로 멈추기도 해요."
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "십사 번 패드를 쳐서 이 패드에 녹음을 시작하세요. 그리고 소리를 내 보세요. 손뼉을 치거나, 책상을 두드리거나, 입으로 탁 하고 소리 내 보세요. 소리가 스레숄드를 넘으면 녹음이 시작돼요.",
+          "plus": "시작되지 않나요? Record에서 K3를 낮추거나, Shift와 K3로 게인을 올리세요. 마이크와 뒤쪽 입력은 동시에 쓸 수 없어요."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Stop을 눌러 녹음을 끝내세요. 녹음한 소리는 카드의 PerfectOS, Samples, Recorded에 저장돼요.",
+          "plus": "패드를 다시 쳐도 녹음이 멈춰요. Sample Record를 누르면 녹음이 멈추고 바로 Trim이 열려요."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Sample 버튼을 눌러 Stage 페이지로 돌아가세요. 십사 번 패드를 치세요. 내 소리가 들려요."
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "슬라이스로 자르기",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "다시 루프로 돌아갈게요. 십삼 번 패드를 쳐서 고르세요."
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Chop은 샘플을 조각으로 잘라요. 이 조각을 슬라이스라고 하고, 슬라이스마다 패드로 연주할 수 있어요. Chop을 누르세요. 파형과 자른 지점이 보이고, 벌써 패드로 슬라이스를 연주할 수 있어요.",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3는 자르는 방식을 골라요. Threshold로 맞추세요. MPC가 어택마다 잘라요. 어택은 드럼을 칠 때처럼 소리가 갑자기 바뀌는 곳이에요.",
+          "plus": "Regions는 똑같은 길이로, Beats는 박에 맞춰, Manual은 두드리는 곳에서 자르고, Auto는 알아서 골라 줘요.",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Shift를 누른 채 K3를 돌려 스레숄드를 조절하세요. 스레숄드가 높으면 슬라이스가 적고, 낮으면 많아요. 여덟 개 정도로 맞춰 보세요."
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "패드를 하나씩 치세요. 루프 순서대로 패드마다 슬라이스가 하나씩 나와요. 파형이 영을 지나는 곳에서 자르기 때문에 틱 하는 잡음이 나지 않아요.",
+          "plus": "잘못 잘린 곳이 있나요? 그 패드를 치고 엔코더를 돌려 시작점을 옮기세요. Shift와 엔코더는 어택에서 어택으로 건너뛰어요. Erase와 Chop은 자른 지점을 모두 지워요.",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "화면 위의 오른쪽 버튼, B3, To Pads를 누르세요. 슬라이스가 바로 빈 패드에 들어가고, Stage 페이지가 열려요. 제목 줄에는 슬라이스가 어디로 갔는지, 몇 개인지 나와요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "처음에 슬라이스는 Poly예요. 서로 겹쳐서 소리 날 수 있어요. Mono나 Kit, 다른 뱅크를 고르려면 Chop 페이지에서 B3를 누르고 있으세요. To Pads 창이 열려요. Shift를 누른 채 마이너스 버튼을 누르면 취소돼요. 계속하려면 엔코더를 누르세요.",
+          "plus": "Mono는 한 번에 슬라이스 하나만 재생해요. Kit은 비슷한 소리끼리 묶어요. Clip 카드가 켜져 있으면 원래 루프를 재생하는 클립도 만들어요."
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "새로운 비트",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "잘라 낸 루프는 이제 악기가 돼요. 빈 클립을 시작해 볼게요. Seq를 누른 채 이 번 패드를 누르세요. 패드가 밝아지고, 이 번 클립이 시작돼요.",
+          "plus": "빈 클립은 재생 중이던 클립과 같은 길이로 시작해요.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Record를 눌러 녹음을 준비하세요."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Play를 누르고, 카운트인이 끝날 때까지 기다리세요.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "원래 루프와 다른 순서로 슬라이스를 연주할 준비를 하세요."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "순서를 섞어서 슬라이스를 연주해 보세요. 건너뛰기도 하고, 반복하기도 하세요. Seq Record로 녹음을 멈추고, Stop을 누르세요. 방금 진짜 샘플링을 한 거예요. 마치려면 엔코더를 누르세요."
+        }
+      ]
+    }
+  ]
+}

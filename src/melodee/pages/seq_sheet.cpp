@@ -12,6 +12,7 @@
 // and swing.
 #include "melodee/pages/common.h"
 #include "melodee/pages/pages.h"
+#include "melodee/shell/chain_notes.h"
 #include "melodee/shell/sequences.h"
 #include "melodee/ui/widgets.h"
 #include "melodee/shell/pattern_name.h"
@@ -30,10 +31,10 @@ void draw_seq_sheet(Paint& p, const Snapshot& s) {
     bool blink = (s.now / 150) % 2;
 
     p.fill(0, zone::soft_y, zone::width, zone::soft_h + zone::header_h + zone::picture_h, colour::bg);
-    soft_keys(p, {{seq_b1_key(s), "ROLL", motion_key(s)}, -1, c});
+    soft_keys(p, seq_keys(s, true));
     const bool every = sequences_lit(s.ui); // the pads are sequences: every track
     Header h = header_of(s);
-    // the pads chip names it: PATTERNS, the selected track's (shell/pad_job.h)
+    // the pads chip names it: CLIPS, the selected track's (shell/pad_job.h)
     const bool printing = s.ui.seq_print; // freeze plan F2c: Seq held + Sample Record, the pads freeze or thaw
     const auto& frozen = s.freeze[t];
     h.left.push_back(printing ? chip(Icon::Snow, "PRINT", colour::ice) : bank_pill(s));
@@ -77,7 +78,7 @@ void draw_seq_sheet(Paint& p, const Snapshot& s) {
         }
         bool copying = s.ui.copying == UiState::Copying::Patterns && s.ui.copy_track == t && s.ui.copy_from == int(n);
         juce::Colour text = colour::dim;
-        bool ice = notes && (printing ? s.ui.seq_frozen_at(n) : frozen.frozen() && frozen.plays(n)); // frozen, or to be
+        bool ice = clip_prints(s.project, t, n, notes) && (printing ? s.ui.seq_frozen_at(n) : frozen.frozen() && frozen.plays(n)); // frozen, or to be
         if (ice && !playing) { p.fill(x, y, cell, cell, colour::ice.withAlpha(0.2f), 5); text = colour::ice; }
         else if (playing) { p.fill(x, y, cell, cell, c, 5); text = colour::bg; }
         else if (waiting) { p.fill(x, y, cell, cell, c.withAlpha(blink ? 0.5f : 0.15f), 5); p.ring(x, y, cell, cell, c, 5, 1.5f); text = colour::text; }
@@ -100,7 +101,7 @@ void draw_seq_sheet(Paint& p, const Snapshot& s) {
     float x = gx + grid + 14, w = zone::width - zone::pad - x, y = gy + 2;
     if (printing) { // beside them: how many are frozen, what that saves, the tempo
         unsigned with = 0, ice = 0;
-        for (unsigned n = 0; n < pattern_count; ++n) { with += s.sketches[t][n].notes; ice += s.sketches[t][n].notes && s.ui.seq_frozen_at(n); }
+        for (unsigned n = 0; n < pattern_count; ++n) { const bool prints = clip_prints(s.project, t, n, s.sketches[t][n].notes); with += prints; ice += prints && s.ui.seq_frozen_at(n); }
         fact(p, x, y, w, "FROZEN", juce::String(ice), "of " + juce::String(with), colour::ice);
         float load = s.machine.track_load[t];
         float saved = frozen.frozen() ? (s.live_load[t] > 0 ? std::max(0.0f, s.live_load[t] - load) : -1) : ice ? load : -1; // live: what freezing saves
@@ -119,7 +120,7 @@ void draw_seq_sheet(Paint& p, const Snapshot& s) {
     fact(p, x, y, w, s.project.seq_tempo ? juce::String(pattern_name(s.ui.lead_pattern)) + " TEMPO" : juce::String("TEMPO"),
          tempo, s.ui.bpm_tenths ? "BPM, by 0.1" : "BPM", colour::text); // amber is for waiting
     if (!every && track.off) // off in the sequence in hand (Sequences Off: none to name)
-        fact(p, x, y + 44, w, "NOW", "OFF", sequences_on(s.ui) ? "SEQ " + juce::String(hand + 1) : juce::String(), c);
+        fact(p, x, y + 44, w, "NOW", "OFF", sequences_on(s.ui) ? "SCENE " + juce::String(hand + 1) : juce::String(), c);
     int own = -1;
     unsigned owns = every && !track.chained() ? own_patterns(s.project, s.ui, own) : 0;
     if (owns) { // a track off the sequence, on a pattern of its own (made on the Patterns page): its number and its pattern

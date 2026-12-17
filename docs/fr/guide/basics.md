@@ -34,7 +34,7 @@ pendant l'enregistrement, ambre quand elle attend le début d'une mesure.
 Après un appui, une pastille blanche dans l'en-tête dit un instant ce qui
 s'est passé : un pictogramme et un à trois mots. Une coche est un résultat
 (**B01 · 3 CUTS**), un anneau barré un appui qui ne fait rien ici
-(**SEQUENCES OFF**). Une limite montre le pictogramme de ce qu'elle concerne
+(**SCENES OFF**). Une limite montre le pictogramme de ce qu'elle concerne
 (des ciseaux et **128 MAX**). Une poubelle avec **SHIFT** **−** à côté nomme
 ce qu'un effacement a enlevé ; **SHIFT** + **−** le ramène. Une tâche en
 cours (un print, un rendu, Stems, un fichier en cours d'écriture) a une
@@ -43,7 +43,7 @@ T3**, **STEMS 2/4**. Ce guide explique pourquoi un appui ne fait rien, et où
 le changer.
 
 Quand les pads ne jouent pas la piste sélectionnée, la première pastille de
-l'en-tête dit ce qu'ils font : **TRACKS**, **PATTERNS**, **SEQUENCES**,
+l'en-tête dit ce qu'ils font : **TRACKS**, **CLIPS**, **SCENES**,
 **STEPS**, **PAD FX**, **LOOPS**, **LEVELS** ou **CHORDS**. Le bouton de
 cette fonction est allumé fort ; sur le mixer, où les pads choisissent des
 voies, c'est **PAD BANK**. Appuie sur **SAMPLE** pour ouvrir la page du son :
@@ -54,11 +54,24 @@ devant un nom dit ce qu'est la ligne (dossier, sample, instrument, plug-in),
 et les infos sur l'élément sont sur le bord droit. **K1** fait défiler
 rapidement n'importe quelle liste.
 
+Ces marques sur les touches (**B1**–**B3**) et les cartes (**K1**–**K3**) sont
+les mêmes sur toutes les pages :
+
+| Marque | Sens |
+| --- | --- |
+| Une barre au-dessus d'une touche | La page, la vue ou le mode où tu es, ou la valeur utilisée (une cadence de Note Repeat). |
+| Des points sous une touche | Ses pages, un point chacune. Le point long est la page affichée. Sans point long, aucune d'elles n'est affichée, et un appui ouvre la page que la touche nomme. |
+| Une flèche vers le haut après un nom | La touche ou la carte a une seconde fonction avec **SHIFT**. Maintiens **SHIFT** : le nom devient celui de la seconde fonction et la flèche est pleine. |
+| Une flèche vers la droite avant un nom | La touche mène ailleurs, ou passe à ce qu'elle nomme (**INTERNAL**). |
+| Une lumière après un nom | Activé (allumée) ou désactivé (un anneau). |
+| Une touche ou une carte plus sombre que les autres | Elle ne fait rien pour l'instant. |
+| Un cadre orange autour des cartes | Knob FX utilise **K1**–**K3** (voir [Knob FX](mixer-and-effects.md#knob-fx)). |
+
 ## Navigation
 
 | Commande | Action |
 | --- | --- |
-| **B1**, **B2**, **B3** | Choisissent la page ou l'action écrite au-dessus de chaque touche. Une touche allumée, pressée de nouveau, passe à sa page suivante. Une touche qui a plusieurs pages affiche leurs noms un instant après chaque appui. |
+| **B1**, **B2**, **B3** | Choisissent la page ou l'action écrite au-dessus de chaque touche. La touche qui a la barre, pressée de nouveau, passe à sa page suivante. Une touche qui a plusieurs pages affiche leurs noms un instant après chaque appui. |
 | **K1**, **K2**, **K3** | Règlent la valeur de la carte au-dessus de chaque potard. |
 | **SHIFT** + **K1**–**K3** | Règlent la seconde valeur d'une carte qui porte une flèche. |
 | Encodeur (tourner) | Parcourt une liste, ou règle finement la carte entourée. |
@@ -81,7 +94,7 @@ touche maintenue passent aussi devant celles de Knob FX.
 | Maintiens | Les pads choisissent | K1–K3 règlent |
 | --- | --- | --- |
 | **SAMPLE** | Un pad du kit, sans le jouer | Sa hauteur, son niveau et son panoramique |
-| **SEQ** | Un pattern de la piste sélectionnée (**SHIFT** + pad, avec **Sequences** actif : une séquence, sur toutes les pistes) | La longueur, le Q et le swing du pattern de la piste sélectionnée |
+| **SEQ** | Un clip de la piste sélectionnée (**SHIFT** + pad, avec **Scenes** actif : une scène, sur toutes les pistes) | La longueur, le Q et le swing du clip de la piste sélectionnée |
 | **PAD BANK** | Une piste | Son niveau, son panoramique et son envoi vers le bus A |
 
 Rappel : le Q est le pas de quantification, la grille sur laquelle les
@@ -106,7 +119,7 @@ Tourne l'encodeur pour choisir une carte, puis enfonce-le.
 
 **B3** (**GO**) montre les 16 lieux, disposés comme les pads. Appuie sur un
 pad pour ouvrir son lieu, ou tourne l'encodeur et enfonce-le. Les pads
-s'allument en quatre couleurs : son, séquence, mix et projet. La ligne du
+s'allument en quatre couleurs : son, séquençage, mix et projet. La ligne du
 bas indique comment ouvrir le lieu allumé sans passer par le Menu.
 
 ![Le Menu : GO](../../images/screens/menugo.png)
@@ -117,13 +130,13 @@ bas indique comment ouvrir le lieu allumé sans passer par le Menu.
 | 2 | Browser | 10 | Other OS |
 | 3 | Record | 11 | Effects |
 | 4 | Chop | 12 | Looper |
-| 5 | Sequence | 13 | Song |
+| 5 | Scene | 13 | Song |
 | 6 | Roll | 14 | Project |
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
 Le Menu s'ouvre sur **HERE** quand la page a quelque chose à lister (Stage,
-les pages du mixer, Sequences, Patterns, Roll, Motion, MOD et Step Edit), et
+les pages du mixer, Scenes, Clips, Roll, Motion, MOD et Step Edit), et
 sur **GO** sinon. N'importe quel autre bouton ferme le Menu et fait sa
 propre action. En mode Basic (voir [Settings](settings.md)), les pads 8 et
 12 sont vides.
@@ -166,7 +179,8 @@ droits dans `PerfectOS/Samples` : **Lesson Drum Loop** et **Lesson Stems
 Loop**. Tu peux les garder pour t'entraîner.
 
 Au premier démarrage, Perfect'OS demande la langue des cours : **English**
-(par défaut), **Français**, **Deutsch**, **Italiano** ou **Español**. Pour la changer ensuite : **B2** dans la liste
+(par défaut), **Français**, **Deutsch**, **Italiano**, **Español**, **Polski**,
+**简体中文** (chinois), **日本語** (japonais) ou **한국어** (coréen). Pour la changer ensuite : **B2** dans la liste
 LEARN (il affiche la langue en cours), ou Settings, **SCREEN**, **Language**
 (voir [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du
 MPC restent en anglais.
@@ -189,12 +203,12 @@ Tourne l'encodeur, puis enfonce-le ou appuie sur **B3** (**OK**). **B1**
 | Sampler | Charger une boucle, la trimer, enregistrer ton son, la découper en tranches. |
 | Stems | Séparer une boucle en batterie, basse, musique et voix ; figer un pad. |
 | Mixer | Volume, panoramique, réverbération partagée, effets de piste, effets en direct. |
-| Faire un morceau | Séquences en direct, la page Song, enregistrer, exporter, récupérer sur l'ordinateur. |
+| Faire un morceau | Scènes en direct, la page Song, enregistrer, exporter, récupérer sur l'ordinateur. |
 
-Pendant un cours, Perfect'OS met Settings > **SEQ** > **Sequences** sur
-**On** et **Launch** sur **Next bar**, pour que les séquences et les
-patterns changent à la mesure suivante. À la fin du cours, il remet ces deux
-réglages comme tu les avais (voir [Séquences](sequencing.md#séquences)).
+Pendant un cours, Perfect'OS met Settings > **SEQ** > **Scenes** sur
+**On** et **Launch** sur **Next bar**, pour que les scènes et les
+clips changent à la mesure suivante. À la fin du cours, il remet ces deux
+réglages comme tu les avais (voir [Scènes](sequencing.md#scènes)).
 
 ## MPC Quest
 
@@ -267,7 +281,8 @@ que tu as annulées sont au-dessus, en grisé.
 > **Pour aller plus loin :** une prise d'enregistrement compte pour une
 > étape. Tourner un potard compte pour une étape par commande. Le mute, le
 > solo et le transport (lecture, arrêt...) ne sont pas des étapes
-> d'annulation. Charger ou créer un projet vide l'historique d'annulation.
+> d'annulation, pas plus que la signature rythmique, la vitesse d'une piste et
+> le swing du projet. Charger ou créer un projet vide l'historique d'annulation.
 
 ## Effacer et copier
 
@@ -285,7 +300,7 @@ Les gestes d'effacement avec **ERASE** :
 - **ERASE** + **CHOP** sur Chop : enlève toutes les coupes, pour que la
   région redevienne une seule slice (tranche). Une annulation.
 - **ERASE** + **SEQ RECORD** sur un kit : efface toutes les notes du pad
-  sélectionné dans le pattern. Une annulation. Avec 16 Levels
+  sélectionné dans le clip. Une annulation. Avec 16 Levels
   actif, c'est le pad de 16 Levels : tous les niveaux sont effacés.
 - **ERASE** + potard : remet la valeur à son réglage par défaut.
 - **ERASE** + fader : vide la ligne Motion du fader. Une annulation.
@@ -305,8 +320,8 @@ Les gestes d'effacement avec **ERASE** :
 | --- | --- |
 | Roll | La note sélectionnée, ou les notes marquées |
 | Step Edit | L'événement sélectionné. En mode STEPS : le pas sous le curseur |
-| Sequences | Le nom et le tempo de la séquence sélectionnée |
-| Patterns | Le pattern. Sur les cartes **SEQUENCE** : le nom et le tempo de la séquence |
+| Scenes | Le nom et le tempo de la scène sélectionnée |
+| Clips | Le clip. Sur les cartes **SCENE** : le nom et le tempo de la scène |
 | Tracks | La piste |
 | Looper | La boucle sélectionnée (demande confirmation d'abord) |
 | Chaînes d'effets | L'effet sélectionné |
@@ -323,8 +338,8 @@ puis sur la destination. Appuie sur **ERASE** pour arrêter.
 | Où | SHIFT + ERASE copie |
 | --- | --- |
 | **PAD BANK** maintenu, ou Tracks | Des pistes |
-| **SEQ** maintenu, ou Patterns | Les patterns de la piste sélectionnée |
-| Sequences | Une séquence, avec des copies de ses patterns (voir [La page Sequences](sequencing.md)) |
+| **SEQ** maintenu, ou Clips | Les clips de la piste sélectionnée |
+| Scenes | Une scène, avec des copies de ses clips (voir [La page Scenes](sequencing.md)) |
 | Step Edit en mode STEPS | Un pas vers un autre pas |
 | Roll avec des notes marquées | Les notes marquées : enfonce l'encodeur pour les coller au curseur |
 | Roll, Step Edit en mode PLAY, les pages de jeu d'une piste keygroup, plug-in ou MIDI | Les notes d'une touche vers une autre touche |
@@ -340,7 +355,7 @@ enregistrés d'un projet, l'audio du Looper, les réglages. La question dit ce
 qui sera perdu. **B1** annule, **B3** confirme. Tu peux aussi tourner
 l'encodeur pour choisir et l'enfoncer.
 
-Tout le reste se fait tout de suite : un pattern ou une piste vidés, des
+Tout le reste se fait tout de suite : un clip ou une piste vidés, des
 notes ou une ligne Motion effacées, un pad de kit vidé, un effet retiré, un
 plug-in remplacé, un nouveau découpage (rechop). L'en-tête nomme ce qui est
 parti, avec les touches d'annulation à côté pendant 3 secondes. **SHIFT** +
@@ -365,17 +380,18 @@ n'être en mode mute que tant que tu le tiens.
 
 Les pads coupés s'allument en rouge. Les pads en solo s'allument en blanc.
 
-Pendant qu'un pattern joue avec **Mute quantize** activé (Settings >
-**SEQ**), un mute ou un solo attend le prochain pas du **Q** du pattern :
+Pendant qu'un clip joue avec **Mute quantize** activé (Settings >
+**SEQ**), un mute ou un solo attend le prochain pas du **Q** du clip :
 tes breaks tombent en rythme. Son pad clignote en attendant. Appuie de
 nouveau sur le pad avant pour l'annuler. Avec **Mute quantize** désactivé,
 le mute s'entend tout de suite. Arrêter la lecture applique tout mute
 encore en attente.
 
-Avec **Sequences** activé (Settings > **SEQ**), le mute d'une piste est
-gardé dans la séquence en cours. Lancer une séquence remet le mute de chaque
-piste tel que la séquence l'a gardé, quand ses patterns démarrent. Voir [Les séquences](sequencing.md). Le solo et les mutes de pads
-de kit ne sont pas gardés.
+Avec **Scenes** activé (Settings > **SEQ**), le mute d'une piste est gardé
+dans la scène en cours. Lancer une scène remet le mute de chaque piste tel que
+la scène l'a gardé, quand ses clips démarrent. Voir
+[Les scènes](sequencing.md). Le solo et les mutes de pads de kit ne sont pas
+gardés.
 
 Le réglage **Mute** dans [Settings](settings.md) (**SEQ**) décide de ce que
 fait un mute :
@@ -386,7 +402,7 @@ fait un mute :
 
 > **Pour aller plus loin :** en mode **Notes**, une piste MIDI envoie le
 > Note Off de chaque note au moment prévu. Avec **SEQ RECORD** actif, les
-> mutes de pads de kit sont enregistrés dans le pattern. Voir
+> mutes de pads de kit sont enregistrés dans le clip. Voir
 > [Le séquençage](sequencing.md) (**Motion**).
 
 ## Les lumières des pads
@@ -399,11 +415,12 @@ Les pads montrent ce que fait un appui sur la page :
   pendant que **SHIFT** est maintenu).
 - Rouge : coupé (mute), sur le point d'être effacé, ou en enregistrement.
 - Plus c'est lumineux, plus c'est important : le pad sélectionné, la
-  vélocité d'une note (la force de frappe, de 1 à 127), un pattern en
+  vélocité d'une note (la force de frappe, de 1 à 127), un clip en
   lecture.
 - Un clignotement veut dire que le pad attend que son lancement démarre.
 
-Tu peux passer les lumières des pads en blanc ou les éteindre, et régler la
+Tu peux passer les lumières des pads en blanc ou les éteindre, rendre leurs
+couleurs plus fortes (**Pad colours** sur Vivid), et régler la
 vitesse à laquelle un pad s'éteint après la fin de son son, dans
 [Settings](settings.md) (**PADS**).
 

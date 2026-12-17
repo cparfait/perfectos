@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "Poznaj sampler",
+  "minutes": 12,
+  "intro": "Poznaj przyciski i gałki MPC Sample: strony, B1 do B3 nad ekranem, K1 do K3 pod nim, Shift, Menu i cofanie.",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "Przegląd przycisków",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Rozejrzyjmy się po samplerze. Pomyśl o desce rozdzielczej samochodu: przycisków jest dużo, ale naraz używasz tylko kilku, a każdy ma swoje miejsce. Wczytuję zestaw, żeby było na czym grać.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Pośrodku jest szesnaście padów do grania. Uderz w pad 1, w lewym dolnym rogu.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Na lewo od ekranu jest duża gałka Main Volume. Na lewo od padów jest pionowy suwak, czyli fader, a tuż nad nim przycisk Shift. Na prawo od padów jest duże pokrętło, czyli enkoder: można je obracać i wciskać. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "W prawym dolnym rogu są przyciski transportu. Trójkąt to Play, uruchamia odtwarzanie. Kwadrat to Stop. Seq Record jest tuż nad Play. Naciśnij Stop, czyli kwadrat."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Znajdź też Sample, Seq, Pad Bank, Erase oraz przyciski minus i plus. Nie musisz wszystkiego zapamiętywać: poznamy je po kolei. Wciśnij enkoder, żeby przejść dalej."
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "Ekran i strony",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Ekran pokazuje stronę, jak kartkę położoną przed tobą. Na górze trzy etykiety należą do przycisków B1, B2 i B3, tuż nad ekranem. Na dole trzy kafelki należą do gałek K1, K2 i K3, tuż pod ekranem. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Zasada jest prosta. To, co czytasz na górze, wybierasz przyciskami od B1 do B3. To, co czytasz na dole, ustawiasz gałkami od K1 do K3. Jesteś na stronie Stage, stronie dźwięku, z etykietami Trim, Play i Mix na górze. Wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Naciśnij B2, środkowy przycisk nad ekranem. Strona się zmienia: podkreślona etykieta na górze pokazuje, która strona jest otwarta."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Naciśnij B3, prawy przycisk. Znowu inna strona. Małe kropki pod etykietą oznaczają, że przycisk ma kilka stron: kolejne naciśnięcie przechodzi do następnej."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Naciśnij B1, lewy przycisk, żeby wrócić do pierwszej strony, Trim."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Powoli obróć gałkę K1, pod ekranem po lewej. Wartość na lewym kafelku się zmienia.",
+          "plus": "Wyszarzona wartość z małą kreską oznacza, że gałka była w innym położeniu niż wartość: kręć dalej, a wartość ją dogoni."
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shift i cofanie",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "Niektóre przyciski mają drugą funkcję, napisaną małymi literami. Działa, gdy trzymasz Shift, tak jak na klawiaturze komputera. Przytrzymaj Shift i naciśnij minus: cofasz ostatnią zmianę i wartość wraca."
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij plus: zmiana powraca. Perfect O.S. pamięta pięćset dwanaście ostatnich kroków twojej pracy, więc pomyłka to nie problem.",
+          "plus": "Shift plus minus, przytrzymane przez chwilę, pokazują listę cofnięć; B1, Back, ją zamyka."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift działa też z padami. Przytrzymaj Shift i uderz w pad 8: otwiera się strona ustawień, z kafelkiem Features na dole."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features wybiera między Basic, czyli stronami oryginalnej aplikacji, a Full, które pokazuje wszystko. Lekcja zawsze pokazuje Basic, więc teraz tego nie ruszaj. Przytrzymaj Shift i jeszcze raz uderz w pad 8, żeby zamknąć ustawienia.",
+          "plus": "Poza lekcjami zostań w trybie Full, żeby iść z kursem: zmiana niczego nie kasuje. Gdzie indziej Shift plus wciśnięcie enkodera cofa o jedną stronę."
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Inne przyciski zmieniają działanie padów, dopóki je trzymasz. Przytrzymaj Pad Bank: na górze widać Tracks, Move i Copy. Dopóki go trzymasz, pady wybierają ścieżkę. Puść, a strona wróci.",
+          "plus": "Krótkie naciśnięcie Pad Bank zmienia bank; przytrzymany wybiera ścieżkę.",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "Menu i wyjście",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Menu prowadzi wszędzie. Przytrzymaj przez chwilę wciśnięty enkoder: Menu otwiera się nad stroną, z etykietami Back, Here i Go na górze. Podczas lekcji działają w nim tylko B1 i pad 16. Naciśnij B1, żeby je zamknąć, a potem wciśnij enkoder, żeby przejść dalej."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "Poza lekcjami B3, Go, pokazuje szesnaście miejsc ułożonych jak pady. Pad 1, Stage. Pad 14, Project. Pad 15, Settings. Pad 16, Learn, czyli lekcje. Dolna linia przypomina skrót do każdego miejsca. Wciśnij enkoder, żeby przejść dalej.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Gubisz się wśród stron? Przycisk Sample zawsze prowadzi z powrotem na Stage, stronę dźwięku. Naciśnij Sample."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Ostatni przycisk to Power. Krótkie naciśnięcie otwiera ekran wyjścia: B1, żeby zostać, B2, żeby wyłączyć, B3, żeby zapisać projekt i wrócić do oryginalnej aplikacji. Nie próbuj tego podczas lekcji. Wciśnij enkoder, żeby zakończyć.",
+          "plus": "Po MPC App wyłącz i włącz MPC, żeby wrócić do Perfect'OS; na firmware 1.4 odpowiedz Yes na pytanie przy starcie. Twój projekt otworzy się ponownie."
+        }
+      ]
+    }
+  ]
+}

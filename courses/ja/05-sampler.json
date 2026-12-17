@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "サンプリング",
+  "minutes": 15,
+  "intro": "ループを読み込んで、よいところだけを残し、自分の音を録音します。ループをスライスに切り分けて、新しいビートに作りかえます。",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "サンプルを読み込む",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "キットを読み込んでいます。はさみのついたテープレコーダーを思い浮かべてください。音を録音して、テープをいくつかに切り分け、それぞれをボタンで鳴らします。これがサンプリング、MPCの中心です。取り込んだ音を、サンプルと呼びます。",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "左上のパッド13をたたいてください。ここにループが入ります。ブラウザーはいつも、最後にたたいたパッドに読み込みます。"
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Sample Selectを押してください。サンプルブラウザーが開き、画面のいちばん上に、ファイルを読み込む先のパッドが出ます。"
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B2のPreviewをオンにすると、ファイルに合わせるたびに音が鳴ります。B3で、カードと、最初から入っている音を切りかえます。エンコーダーを回してリストを見て、B1でひとつ上のフォルダーに戻ります。エンコーダーを押して、次に進みましょう。",
+          "plus": "フェーダーで試聴の音量を調整します。自分のファイルは、カードのPerfectOS、Samplesに入れておくのがおすすめです。"
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S.は、カードのSamplesに、ドラムのループを用意しています。エンコーダーを回して、Lesson Drum Loopというファイルに合わせてください。フォルダーのなかにいるときは、B1で上に戻れます。ファイルが選ばれたら、エンコーダーを押してください。"
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "エンコーダーを押して、ループをパッド13に読み込みましょう。"
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "もう一度Sample Selectを押して、ブラウザーを閉じてください。",
+          "plus": "ブラウザーでShiftを押しながらパッド1から15のどれかをたたくと、次のあいているパッドにファイルが読み込まれます。Shiftを押しながらパッド16は、いつもProjectのページを開きます。"
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "よいところだけ残す",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "トリムでは、サンプルの始まりと終わりを決めます。無音を取りのぞいたり、一発の音だけを残したりできます。画面の上の左のボタン、B1を押してください。Trimのページに、波形が表示されます。",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "ノブK1を回して、始まりの位置をうしろにずらしてください。それからパッド13をたたくと、残した部分だけが聞こえます。",
+          "plus": "K1かK2を動かした直後は、エンコーダーでその位置をとても細かく動かせます。Shiftを押しながらK1かK2で、その位置を拡大します。"
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "K2を回して、終わりの位置を前にずらしてください。調整するたびに、パッドをたたいて確かめましょう。"
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "自分の音を録音する",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "自分の音を取り込むこともできます。Sample Recordを押してください。Recordのページが開きます。K1で音の入り口、K2で長さ、K3で録音が始まるしきい値を選びます。",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Recordのページには、入力も表示されます。テイクの前は端子の絵で表示され、今聞いている入力が光ります。B2のFXは入力のエフェクトを開きますが、今はそのままにしておきましょう。エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "K1を回して、内蔵マイクのMicに合わせてください。うしろの端子に何かつないでいるなら、Rearでもかまいません。マイクを使うときは、ヘッドホンをつなぐのがおすすめです。マイクの音を聞いているあいだ、スピーカーは鳴りません。",
+          "plus": "Shiftを押しながらK3でゲインを調整します。B1のMonitorで、入力の聞き方をOff、Auto、Onから選びます。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "K3は、しきい値を決めます。音がこの大きさをこえるまで、テイクは始まらずに待ちます。音が小さすぎるときは、Shiftを押しながらK3を回して、入力のゲインを調整してください。エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "K2を回して、Freeに合わせてください。必要なだけ長く録音でき、しばらく無音が続くと、自動でも止まります。"
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "パッド14をたたくと、このパッドへのテイクが始まります。それから、音を出してください。手をたたいたり、机をたたいたり、チャッと声を出したりしてみましょう。音がしきい値をこえると、録音が始まります。",
+          "plus": "何も始まらないときは、RecordのK3を下げるか、Shiftを押しながらK3でゲインを上げてください。マイクとうしろの入力は、同時には使えません。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Stopを押して、テイクを終わりましょう。録音した音は、カードのPerfectOS、Samples、Recordedに保存されます。",
+          "plus": "もう一度パッドをたたいてもテイクが止まります。Sample Recordを押すと、テイクが止まってそのままTrimが開きます。"
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Sampleを押して、Stageのページに戻りましょう。パッド14をたたくと、自分の音が聞こえます。"
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "スライスに切り分ける",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "ループに戻りましょう。パッド13をたたいて選んでください。"
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "チョップは、サンプルをスライスという小さな音に切り分けて、それぞれをパッドで鳴らせるようにすることです。Chopを押してください。波形と切れ目が見えます。パッドではもう、スライスを演奏できます。",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3で、切り方を選びます。Thresholdに合わせてください。ドラムをたたいた瞬間のように、音が急に変わるアタックのところで、MPCが切り分けます。",
+          "plus": "Regionsは同じ長さに、Beatsは拍ごとに、Manualは自分でたたいたところで切ります。Autoは自動で選びます。",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Shiftを押しながらK3を回して、しきい値を決めましょう。しきい値が高いと、スライスは少なくなります。低いと、たくさんになります。8個くらいを目指してください。"
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "パッドをひとつずつたたいてください。ループの順番どおりに、スライスがひとつずつ鳴ります。どの切れ目も、波形がゼロを通るところにあるので、プチッというノイズが出ません。",
+          "plus": "切れ目の位置がずれていますか。そのパッドをたたいて、エンコーダーを回すと始まりの位置が動きます。Shiftを押しながらエンコーダーを回すと、アタックからアタックへ移ります。Eraseを押しながらChopで、切れ目を全部消します。",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "画面の上の右のボタン、B3のTo Padsを押してください。スライスがすぐに、あいているパッドに並び、Stageのページが開きます。画面のいちばん上に、スライスが入った場所と数が出ます。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "最初、スライスはPolyになっていて、音を重ねて鳴らせます。Monoや、Kitや、別のバンクを選びたいときは、ChopのページでB3を長押ししてください。To Padsのウィンドウが開きます。Shiftを押しながらマイナスで、取り消せます。エンコーダーを押して、次に進みましょう。",
+          "plus": "Monoはスライスを一度にひとつだけ鳴らします。Kitは似た音をまとめます。Clipのカードが光っているときは、元のループを再生するクリップも書き込みます。"
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "新しいビート",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "切り分けたループは、楽器になります。からのクリップを始めましょう。Seqを押しながら、パッド2を押してください。パッドが明るく光り、クリップ2が動き出します。",
+          "plus": "からのクリップは、それまで再生していたクリップと同じ長さで始まります。",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Recordを押して、録音の準備をしましょう。"
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Playを押して、カウントインが終わるまで待ってください。",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "元のループとは違う順番で、スライスを演奏する準備をしましょう。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "スライスを、ばらばらの順番で演奏してください。飛ばしたり、くり返したりしてみましょう。Seq Recordで録音を止めて、Stopを押します。これで、本格的なサンプリングができました。エンコーダーを押して、終わりましょう。"
+        }
+      ]
+    }
+  ]
+}

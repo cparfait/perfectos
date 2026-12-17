@@ -1,0 +1,301 @@
+{
+  "id": "07-mixer",
+  "titre": "믹싱",
+  "minutes": 15,
+  "intro": "믹서를 열어 볼륨과 팬을 맞추고, 리버브를 함께 쓰고, 트랙에 이펙트를 걸고, 이펙트를 실시간으로 연주해요.",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "믹싱할 비트",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "합창단을 떠올려 보세요. 베이스가 두 배나 크게 노래하면 소프라노가 들리지 않아요. 믹싱은 트랙마다 제자리를 찾아 줘서 전체가 또렷하게 들리게 하는 일이에요. 먼저 계속 돌아가는 비트가 필요해요.",
+          "termes": [
+            "mixer",
+            "piste"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Record를 눌러 녹음을 준비하세요.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Play를 누르세요. 한 마디 동안 메트로놈이 나와서 준비할 시간을 줘요. 카운트인이에요.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "카운트인이 끝날 때까지 기다리세요."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "짧은 비트를 연주하세요. 킥은 일 번 패드, 스네어는 이 번 패드, 하이햇은 삼 번 패드예요. 마음에 들면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Record를 다시 눌러 녹음을 멈추세요. 재생은 계속돼요. 믹싱하는 동안 계속 돌아가게 두세요."
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "볼륨과 팬",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Pad FX를 누른 채 Knob FX를 누르세요. 이게 믹서예요. 믹싱 콘솔처럼 트랙마다 세로로 긴 스트립이 하나씩 있어요. 스트립에는 트랙 번호와, 소리에 따라 움직이는 미터와, 페이더가 있어요.",
+          "plus": "믹서는 Menu의 Go 페이지에서 9번 패드, Mixer로도 열 수 있어요."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "믹서에서는 패드를 쳐도 소리가 나지 않아요. 대신 채널을 골라요. 일 번 패드를 쳐서 드럼이 있는 일 번 트랙을 고르세요. 그 스트립에 불이 들어와요.",
+          "plus": "엔코더를 돌려도 트랙을 차례로 옮겨 다닐 수 있어요. 빈 트랙의 패드를 치면 새 트랙 카드가 열려요."
+        },
+        {
+          "geste": "FADER, PLUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "기기에 있는 슬라이더, 페이더를 움직이세요. 믹스에서 트랙 소리가 커지거나 작아져요. 그런 다음 플러스 버튼을 누르고 있으세요. 트랙 카드가 열리고, 페이더와 팬과 센드가 나와요. 마이너스 버튼을 누르고 있으면 스트립으로 돌아가요. 돌아간 다음 엔코더를 누르세요.",
+          "plus": "실제 곡에서는 어느 트랙도 다른 트랙을 덮지 않게 페이더로 하나씩 맞추세요. 카드에는 뮤트와 솔로도 나와요."
+        },
+        {
+          "geste": "SHIFT + K1",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "팬은 소리를 왼쪽 스피커와 오른쪽 스피커 사이에 놓아요. Sends에 불이 켜져 있지 않으면 B1을 누르세요. 그런 다음 Shift를 누른 채 K1 노브를 돌리세요. 드럼이 왼쪽이나 오른쪽으로 움직여요. 계속하려면 엔코더를 누르세요.",
+          "plus": "Shift를 누르면 아랫줄에 팬, 출력, 센드 D가 나와요.",
+          "termes": [
+            "panoramique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "리버브 함께 쓰기",
+      "etapes": [
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "센드는 트랙 소리의 일부를 버스로 보내요. 버스는 함께 쓰는 이펙트가 걸린 별도의 채널이에요. 합창단 전체가 같은 공연장에서 노래하는 것과 같아요. Pad Bank를 누르세요. 이제 패드로 버스와 마스터를 골라요.",
+          "termes": [
+            "envoi",
+            "bus"
+          ]
+        },
+        {
+          "geste": "TAP PAD 9",
+          "controle": {
+            "type": "Pad",
+            "id": 8
+          },
+          "voix": "구 번 패드를 치세요. A 버스가 선택돼요.",
+          "plus": "Pad Bank를 누른 뒤에는 1~8번 패드가 서브믹스, 9~12번이 A~D 버스, 15번이 입력, 16번이 마스터예요."
+        },
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B1을 눌러 버스의 이펙트 체인인 FX를 표시하세요. 플러스 버튼으로 화면의 더하기 표시로 간 다음, 엔코더를 눌러 이펙트 고르기 화면을 여세요."
+        },
+        {
+          "geste": "PICK SPACE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "엔코더를 돌려 리버브가 모여 있는 Space로 간 다음 누르세요."
+        },
+        {
+          "geste": "PICK REVERB",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "엔코더를 돌려 Reverb로 간 다음 누르세요. 믹서로 돌아오고, A 버스에 리버브가 걸렸어요. 이제 페이더는 버스의 리턴을 조절해요. 리턴은 이펙트를 거쳐 믹스로 돌아오는 소리예요.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "SEND A, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Pad Bank를 눌러 트랙으로 돌아가고, 일 번 패드를 치세요. Sends에 불이 켜질 때까지 B1을 누른 다음, K1을 돌려 삼십 퍼센트 정도로 맞추세요. 이제 드럼이 공연장 안에 있는 것처럼 울려요. 계속하려면 엔코더를 누르세요.",
+          "plus": "킷 트랙의 센드는 킷 전체를 보내요. 패드 하나만 보내려면 Sample 페이지의 패드 센드를 쓰세요."
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "이펙트와 마스터",
+      "etapes": [
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "인서트는 카메라 렌즈에 끼우는 필터처럼, 트랙의 소리가 지나가는 길에 바로 놓여요. B1을 눌러 FX를 표시하고, 플러스 버튼으로 화면의 더하기 표시로 간 다음, 엔코더를 누르세요.",
+          "termes": [
+            "insert"
+          ]
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "엔코더를 돌려 소리를 거칠게 만드는 종류인 Dirt로 간 다음 누르세요."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Drive를 고르고 엔코더를 누르세요. 드럼만 더 거칠고 일그러진 소리가 나요. K1부터 K3까지의 노브로 이펙트를 조절해요."
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Mute를 짧게 누르세요. 이펙트가 회색이 돼요. 소리가 이펙트를 거치지 않고 지나가는 바이패스 상태예요. 다시 누르면 켜져요. 이렇게 껐다 켰다 하며 비교하는 게 이펙트를 판단하는 가장 좋은 방법이에요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "MASTER COMP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            16
+          ],
+          "voix": "믹스 전체는 최종 출력인 마스터에서 모여요. Pad Bank를 누르고, 십육 번 패드를 친 다음, B3를 누르세요. 마스터 컴프레서예요. 소리 크기를 더 고르게 만들어 줘요. 엔코더를 눌러 켜세요.",
+          "plus": "K1은 압축하는 양, K2는 레이시오, K3는 속도를 조절해요. 화면 오른쪽 표시등이 빨간색이면 곧 클리핑이 생긴다는 뜻이에요.",
+          "termes": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "실시간 이펙트",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Sample 버튼을 눌러 믹서에서 나가세요. 패드에서 다시 내 소리가 나요."
+        },
+        {
+          "geste": "PRESS KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx"
+          },
+          "voix": "Knob FX를 누르세요. 이제 노브로 이펙트를 실시간으로 연주할 수 있어요. 어느 페이지에서나 돼요."
+        },
+        {
+          "geste": "PICK, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "엔코더를 돌려 이펙트를 고른 다음, 눌러서 불러오세요."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "패드를 쳐서 소리를 이펙트로 보내고, K1, K2, K3를 돌려 보세요. 소리가 실시간으로 바뀌어요. Knob FX를 다시 눌러 나간 다음, 엔코더를 눌러 계속하세요.",
+          "plus": "B1과 B2는 설정 두 개, A와 B를 기억하고, 페이더로 둘 사이를 오가요. B3는 이펙트를 바이패스해요."
+        },
+        {
+          "geste": "PAD FX, PUNCH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pad FX를 누르세요. 패드마다 순간적으로 쓰는 이펙트, 펀치가 하나씩 들어가요. 패드를 누르고 있으세요. 누르는 동안 이펙트가 걸리고, 세게 누르면 더 깊어져요. 그런 다음 Sample 버튼을 눌러 패드에서 다시 내 소리가 나게 하고, 엔코더를 누르세요.",
+          "plus": "B2는 마스터와 선택한 트랙 중에서 골라요. B3, Keep은 마지막 바퀴의 펀치를 클립에 남겨요."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Stop을 누르세요. 믹스를 판단할 때는 세 가지를 물어보세요. 모든 트랙이 들리나요? 혼자 자리를 다 차지하는 트랙은 없나요? 표시등이 빨간색까지 올라가나요? 아주 작은 소리로도 들어 보세요. 좋은 믹스는 작게 들어도 또렷해요."
+        }
+      ]
+    }
+  ]
+}

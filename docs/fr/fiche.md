@@ -21,7 +21,7 @@ sur la machine. Pour tout le détail : le [guide](GUIDE.md).
 | --- | --- | --- |
 | **SAMPLE** | Stage, les pages de son. Tenu : la page Pads. | Input Config (Record, avec les entrées) |
 | **SAMPLE SELECT** | Navigateur de samples ; une 2e fois, le ferme. | Save Sample |
-| **SEQ** | Sequences, Patterns, Roll. Tenu : les pads lancent les patterns. | Step Edit |
+| **SEQ** | Scenes, Clips, Roll. Tenu : les pads lancent les clips. | Step Edit |
 | **PAD BANK** | Tap : banque suivante. Tenu + pad : choisit une piste. | Banque précédente |
 | **SEQ RECORD** | Arme ou arrête l'enregistrement. | Recall |
 | **PLAY** / **STOP** | Lecture depuis le début / stop. | Continue / coupe toutes les notes |
@@ -40,8 +40,8 @@ sur la machine. Pour tout le détail : le [guide](GUIDE.md).
 | Geste | Comment |
 | --- | --- |
 | Jouer les pads | Frappe : plus fort, plus de volume. Pad 1 en bas à gauche. **PAD BANK** bref : banque suivante. |
-| Enregistrer un pattern | **SEQ RECORD** (armé), **PLAY**, joue sur les pads. Chaque tour s'ajoute. **SEQ RECORD** arrête, **STOP**. |
-| Charger un kit | **SAMPLE SELECT**, encodeur sur un kit (icône de pads), **LOAD KIT** : **WHOLE KIT** (sur un kit vide, il se charge tout de suite). **SAMPLE SELECT** ferme. |
+| Enregistrer un clip | **SEQ RECORD** (armé), **PLAY**, joue sur les pads. Chaque tour s'ajoute. **SEQ RECORD** arrête, **STOP**. |
+| Charger un kit | **SAMPLE SELECT**, encodeur sur un kit (icône de pads), **LOAD KIT** : **WHOLE KIT** (sur un kit vide, il est déjà choisi : appuie encore). **SAMPLE SELECT** ferme. |
 | Enregistrer le projet | Tout seul, 3 s après ton dernier geste à l'arrêt. Un nom : **SHIFT** + **Pad 16**, **SHIFT** + **B1** (**SAVE AS**), tape le nom avec les pads, **B3** (**SAVE**). |
 | Annuler | **SHIFT** + **−** (rétablir : **SHIFT** + **+**). Tenir **SHIFT** + **−** : la liste. |
 

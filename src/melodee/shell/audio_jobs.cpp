@@ -40,6 +40,7 @@ const char* take_failed(const std::string& error) { return error.find("keep up")
 
 void Context::sync_audio() {
     if (!printer) return; // the host tests and the monkey: no card, no takes
+    if (card_hold != CardHold::None) return; // the card is going or away
     if (!audio_tracks) {
         audio_tracks = std::make_shared<AudioTracks>(host);
         audio_tracks->set_pager(&host.streams());
@@ -129,6 +130,7 @@ void Context::audio_tick() {
         const unsigned p = unsigned(take.pattern) % pattern_count;
         if (free_edit && (free_edit->track != t || free_edit->pattern != int(p))) back(); // it began on another pattern
         if (!r.frames) { back(); continue; }
+        if (free_edit) close_gesture(); // a length turned while its file was written: a step before the take's
         Edit edit = free_edit ? std::move(*free_edit) : begin_edit("Record audio", t, int(p), false);
         auto& pat = patterns.at[t][p];
         if (free_edit) // closed at a bar line it had just passed: it plays to that line (the rest stays in its file)
@@ -213,7 +215,7 @@ bool Context::record_song_audio(unsigned track, unsigned bar) {
     if (song_take.track >= 0) { notice(ui::Icon::Ban, "Still writing"); return false; }
     if (bar + 1 >= song_bars) { notice(ui::Icon::Ban, "Past song end"); return false; }
     const int found = song_take_pattern(project.song, patterns, t);
-    if (found < 0) { notice(ui::Icon::Ban, "No empty pattern"); return false; }
+    if (found < 0) { notice(ui::Icon::Ban, "No empty clip"); return false; }
     const unsigned p = unsigned(found);
     auto edit = std::make_unique<Edit>(begin_edit("Record audio", t, int(p), true));
     auto back = [&] { // the song and the pattern as they were

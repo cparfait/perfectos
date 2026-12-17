@@ -1,0 +1,150 @@
+{
+  "id": "00-bienvenue",
+  "titre": "환영해요",
+  "minutes": 5,
+  "intro": "MPC가 무엇인지, Perfect'OS가 무엇을 더해 주는지 알아보고, 패드로 첫 소리를 내고, 레슨 진행 방법을 익혀요.",
+  "lecons": [
+    {
+      "id": "lecons",
+      "titre": "레슨 안내",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Perfect O.S.에 오신 걸 환영해요. 드럼 킷을 불러오는 동안 편하게 준비하세요. 헤드폰이나 스피커를 연결하고, 화면 왼쪽에 있는 큰 Main Volume 노브를 사분의 일 정도로 맞춰 주세요.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "레슨은 이렇게 진행돼요. 화면 맨 위에 할 일이 짧게 나오고, 사용할 버튼이나 패드가 깜빡여요. 그동안 다른 버튼은 눌러도 아무 일도 일어나지 않아요. 설명을 다시 들으려면 엔코더를 왼쪽으로 돌리세요. 계속하려면 엔코더를 누르세요.",
+          "plus": "B1~B3, Shift, 마이너스와 플러스 버튼, 노브, 엔코더에는 불빛이 없어요. 이 컨트롤을 쓰는 단계는 화면에 표시돼요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "레슨 중에 하는 일은 저장되지 않아요. 그러니 뭐든지 마음껏 해 보세요. 나가고 싶으면 엔코더를 잠깐 길게 누르세요. 그러면 Menu가 열려요. 십육 번 패드, Leave를 치면 레슨이 끝나고, B1을 누르면 Menu가 닫혀요. 계속하려면 엔코더를 누르세요."
+        }
+      ]
+    },
+    {
+      "id": "mpc",
+      "titre": "MPC와 Perfect'OS",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "MPC는 세 가지 기기를 한 상자에 담은 거예요. 첫째는 샘플러예요. 샘플이라고 부르는 녹음된 소리를 담아 둬요. 둘째는 드럼 머신이에요. 그 소리를 열여섯 개의 패드로 연주해요. 셋째는 시퀀서예요. 연주한 것을 루프로 반복해서 들려줘요. 계속하려면 엔코더를 누르세요.",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Akai는 천구백팔십 년대 후반에 첫 MPC를 내놓았어요. 힙합 프로듀서들은 이걸로 레코드를 잘게 자르고, 그 조각을 패드로 다시 연주했어요. 요즘은 거의 모든 장르에서 MPC를 써요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S.는 원래 앱 대신 microSD 카드에서 실행돼요. Ellic Studio의 Kerem Kiliç가 만든 앱, Melodee를 바탕으로 만든 버전이에요. MPC 자체는 아무것도 바꾸지 않아요. 카드를 빼면 원래 상태로 돌아가요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S.에는 프로젝트마다 열여섯 개의 트랙이 있어요. 플러그인 악기, 믹서, 이펙트, 루퍼, 그리고 곡을 구성하는 Song 모드도 있어요. 노래 한 곡을 드럼, 베이스, 음악, 보컬로 분리할 수도 있어요. 계속하려면 엔코더를 누르세요.",
+          "plus": "MPC를 USB-C로 연결하면 웹 페이지 http://perfectos.local 에서 파일을 옮기고 설명서를 볼 수 있어요.",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "titre": "첫 소리",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "바로 해 볼까요? 일 번 패드를 치세요. 왼쪽 맨 아래에 있는 네모난 고무 패드예요. 킥 드럼 소리가 나요. 소리가 너무 작으면 Main Volume을 천천히 올리세요.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "이번에는 바로 오른쪽에 있는 이 번 패드를 치세요. 스네어예요. 세게도 쳐 보고, 살살도 쳐 보세요. 패드는 피아노 건반처럼 치는 힘을 느껴요.",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "십육 번 패드는 오른쪽 맨 위에 있어요. 한번 쳐 보세요. 패드마다 다른 소리가 나고, 열여섯 개가 모여 하나의 킷이 돼요.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "원하는 만큼 자유롭게 패드를 연주해 보세요. 일 번 패드로 쿵, 이 번 패드로 탁, 이렇게 번갈아 쳐 보세요. 다 했으면 엔코더를 눌러 계속하세요."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "다음 레슨에서는 기기를 둘러보고, 킷을 연주하고, 비트를 녹음하고, 내 샘플을 불러와 자르고, 트랙을 믹싱해요. 순서대로 해 보세요. 레슨은 Menu에서 B3, Go를 누른 다음 십육 번 패드, Learn을 치면 다시 찾을 수 있어요. 마치려면 엔코더를 누르세요."
+        }
+      ]
+    }
+  ]
+}

@@ -93,11 +93,14 @@ FORCE:
 # quickstart and the user guide as HTML, and the images they show, in one
 # file the binary carries.
 WEB_INPUTS := tools/web_bundle.py $(wildcard src/melodee/web/static/*) docs/QUICKSTART.md docs/GUIDE.md \
-	$(wildcard docs/guide/*.md) $(wildcard docs/fr/*.md docs/fr/guide/*.md docs/fr/premiers-pas/*.md) $(wildcard docs/images/*/*.png docs/images/*.png)
+	$(wildcard docs/guide/*.md) $(wildcard docs/fr/premiers-pas/*.md) \
+	$(foreach l,fr de it es pl zh ja ko,$(wildcard docs/$(l)/*.md docs/$(l)/guide/*.md)) $(wildcard docs/images/*/*.png docs/images/*.png)
 build/gen/web_bundle.bin: $(WEB_INPUTS)
 	@mkdir -p build/gen
 	python3 tools/web_bundle.py $@
 build/obj/melodee/web/web_bundle.o: build/gen/web_bundle.bin
+# The Chinese, Japanese and Korean letters (tools/gen_cjk_fonts.py), embedded by ui/font_data.cpp.
+build/obj/melodee/ui/font_data.o: $(wildcard src/melodee/ui/fonts/*.ttf)
 
 # The MPC 3 export's template (the core's tools/mpc3_template.py), carried in the binary.
 build/obj/melodee/shell/mpc3_export.o: $(CORE_TEMPLATE)

@@ -3,9 +3,13 @@
 #pragma once
 #include "melodee/engine/effect_info.h"
 #include "melodee/pages/page.h"
+#include "melodee/shell/device_jobs.h"
 #include "melodee/ui/chrome.h"
 #include "melodee/ui/knobs.h"
+#include "melodee/ui/widgets.h"
 #include <array>
+#include <functional>
+#include <vector>
 
 // Pieces most pages share: the standard header, the track tag, the knob
 // cards built from the page's Bindings, the Play group's soft keys, and the
@@ -100,13 +104,33 @@ juce::String cell_name(const juce::String& name, bool capitals);
 // the effect in hand under it, its name and family and what it does to sound drawn from its own values: a tail
 // for space, taps for time, a wave for motion, a curve for dirt, a response for tone, the gain curve for dynamics.
 ui::Icon family_icon(Family f);
+// Their parts, Stage's MIDI FX's too (pages/note_fx_page.cpp): a row of slots, `sign` drawing one's glyph round its
+// middle; Push and a plus for an open slot; a name with its family beside it.
+struct SlotCell { juce::String name; bool bypass = false; std::function<void(float x, float y, juce::Colour ink)> sign; };
+void slot_row(ui::Paint& p, const std::vector<SlotCell>& used, unsigned size, unsigned cursor, juce::Colour c, float y);
+void slot_hint(ui::Paint& p, float y, float bottom);
+void slot_title(ui::Paint& p, const juce::String& name, const juce::String& family, bool bypass, float y);
+// And the picker's (pages/chain_page.cpp): its panel, a family in the left column, an effect in the two on the right,
+// or the card's Plugins folder there, one Push away.
+void picker_panel(ui::Paint& p);
+void picker_family(ui::Paint& p, unsigned row, ui::Icon glyph, const juce::String& name, const juce::String& count, bool on, bool focus, juce::Colour c);
+void picker_effect(ui::Paint& p, unsigned n, const juce::String& name, bool built, bool on, juce::Colour c);
+void picker_plugins(ui::Paint& p, bool on, juce::Colour c);
+// A card of an effect's sheet (shell/device_jobs.h): `at` its slot of `count` in use.
+ui::CardItem device_card(const Snapshot& s, DeviceJob job, int entry, bool bypass, unsigned at, unsigned count);
 void fx_strip(ui::Paint& p, const Chain& chain, unsigned cursor, juce::Colour c, float y);
 void fx_in_hand(ui::Paint& p, const Snapshot& s, const Chain& chain, unsigned cursor, juce::Colour c, float y, float bottom);
+// A plug-in in hand, a chain's or a MIDI FX's: its own strip or its skin's down to the bottom, else its name, then its
+// state or its page; `sound`: its sound as it plays too (a MIDI FX has none).
+void plugin_in_hand(ui::Paint& p, const Snapshot& s, unsigned entry, bool bypass, bool sound, juce::Colour c, float y, float bottom);
 void effect_drawing(ui::Paint& p, const EffectSlot& slot, float x, float y, float w, float h, juce::Colour c);
 
 // Draws soft keys, header and knob strip; the page draws the picture.
 void frame(ui::Paint& p, const Snapshot& s, const ui::SoftKeys& keys, const ui::Header& header);
 void frame_keys(ui::Paint& p, const Snapshot& s, const ui::SoftKeys& keys); // B1-B3 alone (Pad Bank's and 16 Levels' held keys as frame() draws them)
+// A page's B1-B3 from its own row and its Shift row: the one in use, with the Shift arrow on the keys that have a Shift
+// job (shell/key_marks.h shift_jobs). A page without a Shift row as it stands does not call it.
+ui::SoftKeys key_rows(const Snapshot& s, ui::SoftKeys now, ui::SoftKeys shift);
 // A plug-in over the cards (pages/plugin_view.cpp): its name and format, then loading, why it failed, or its row of
 // parameters out of how many; Edit for a PLUGIN track, the chain pages for a plug-in effect.
 void draw_plugin_view(ui::Paint& p, const Snapshot& s, unsigned entry, float top);
@@ -120,6 +144,7 @@ void draw_plugin_page(ui::Paint& p, const Snapshot& s, unsigned entry, const ui:
 // draws nothing over but its MENU, notices and questions.
 bool plugin_screen_shown(const Snapshot& s, uint8_t area = 0); // area 1: an effect's strip under its chain's slots
 void draw_screen_picture(ui::Paint& p, const ScreenPicture& picture, float x, float y);
+int screen_picture_scale(const ScreenPicture& picture); // 2 for one drawn for a smaller screen than the MPC's
 // An effect plug-in in a chain (pages/fx_drawing.cpp): its page line and its sound as it plays, from x, y over w x h.
 void draw_plugin_sound(ui::Paint& p, const Snapshot& s, float x, float y, float w, float h);
 // An effect's skin strip (docs/PLUGIN_PAGES.md, Skins) under the chain row, at x, y (320 x 92), where it has one and
@@ -127,6 +152,9 @@ void draw_plugin_sound(ui::Paint& p, const Snapshot& s, float x, float y, float 
 bool plugin_strip_shown(const Snapshot& s, unsigned entry);
 void draw_plugin_strip(ui::Paint& p, const Snapshot& s, float x, float y);
 juce::String plugin_name(const Snapshot& s, unsigned entry); // its own name once open, else its file's
+// The rows of three of the plug-in in view: `way` rows on, held at both ends; to the first of the page after or before.
+void step_plugin_rows(Context& c, unsigned entry, int way);
+void step_plugin_page(Context& c, unsigned entry, int way);
 
 // Defaults: pads play the selected track, Minus / Plus move its octave.
 void play_pad(Context& c, unsigned pad, uint8_t velocity, bool down);
@@ -139,8 +167,9 @@ void play_soft(Context& c, int key); // B1-B3 open Stage on that section (Pads, 
 unsigned key_pages(const Snapshot& s, unsigned key, std::array<juce::String, 6>& names, unsigned& at);
 ui::SoftKeys mix_keys(const Snapshot& s); // the MIX hub's row (shell/mix_hub.h): TRACKS SENDS FX, the page's lit
 void mix_soft(Context& c, int key);       // and where its keys go
-void seq_hub_soft(Context& c, int key); // the SEQUENCE hub's row: B1-B3 open SEQUENCES, ROLL, MOTION
-const char* seq_b1_key(const Snapshot& s); // the SEQ hub's B1 label: SEQUENCES, or PATTERNS with Sequences Off (issue 120)
-const char* motion_key(const Snapshot& s); // B3's label there: MOTION, or none when Basic leaves it out (shell/features.h)
+void seq_hub_soft(Context& c, int key); // the SEQ hub's row: B1-B3 open SCENES, ROLL, MOTION
+// The SEQ hub's row (shell/key_marks.h seq_row), the page's key lit; `held`: Seq held's own, none lit. In an app that
+// draws the row itself B2 is ROLL always and only the page's own key has dots.
+ui::SoftKeys seq_keys(const Snapshot& s, bool held = false);
 
 } // namespace melodee

@@ -59,11 +59,13 @@ bool write_file(const fs::path& path, const void* data, size_t size) {
 
 const char* text_of(const std::vector<uint8_t>& bytes) { return reinterpret_cast<const char*>(bytes.data()); }
 
-// A cartridge's JSON in the language, or in English when it has none. The game's letters are a byte each (Latin-1).
+// A cartridge's JSON in the language (in the game's own bytes: tools/quest.py's encoded()), or in English when it has none,
+// its accented letters made the game's, a byte each (Latin-1).
 std::vector<uint8_t> read_cartridge(const fs::path& folder, unsigned language) {
     std::vector<uint8_t> json;
     if (language) json = read_file(folder / (std::string("cartridge.") + language_codes[language % language_count] + ".json"));
-    if (json.empty()) json = read_file(folder / "cartridge.json");
+    if (!json.empty()) return json;
+    json = read_file(folder / "cartridge.json");
     size_t size = 0;
     for (size_t n = 0; n < json.size(); ++n) {
         const bool pair = (json[n] == 0xc2 || json[n] == 0xc3) && n + 1 < json.size();

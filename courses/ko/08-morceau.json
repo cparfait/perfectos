@@ -1,0 +1,266 @@
+{
+  "id": "08-morceau",
+  "titre": "곡 완성하기",
+  "minutes": 15,
+  "intro": "씬을 실시간으로 연주하고, Song 페이지에서 곡으로 만든 다음, 저장하고 내보내서 컴퓨터로 옮기는 방법을 배워요.",
+  "lecons": [
+    {
+      "id": "jouer",
+      "titre": "실시간으로 연주하기",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "씬은 끝없이 반복돼요. 하지만 곡에는 시작과 중간과 끝이 있어요. 플레이리스트를 떠올려 보세요. 씬이 노래 하나하나라면, 곡은 그 노래를 트는 순서예요. 먼저 씬 하나를 녹음할게요.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Record를 눌러 녹음을 준비하세요."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Play를 누르세요. 한 마디 동안 메트로놈이 나와서 준비할 시간을 줘요. 카운트인이에요.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "카운트인이 끝날 때까지 기다리세요."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "비트를 연주하세요. 킥은 일 번 패드, 스네어는 이 번 패드, 하이햇은 삼 번 패드예요. 마음에 들면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Record를 눌러 녹음을 멈추세요. 재생은 계속되니까 멈추지 마세요. Play부터 Stop까지 연주하는 모든 것을 Perfect O.S.가 기록해요. 이걸 잼이라고 해요."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Seq를 누르세요. 씬 페이지에 열여섯 개의 씬이 패드와 같은 배열로 나와요. 일 번은 왼쪽 맨 아래에 있어요. 색이 칠해진 칸에는 노트가 들어 있어요."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "이 번 패드를 쳐서 이 번 씬을 시작하세요. 다음 마디에서 박자에 맞춰 시작돼요. 비어 있는 씬이에요. 곡에서는 잠깐 쉬어 가는 부분, 브레이크가 될 거예요."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "한두 마디를 조용히 흘려보낸 다음, 일 번 패드를 쳐서 비트로 돌아가세요."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "몇 마디 더 재생한 다음, Stop을 누르세요. 녹음 준비를 하지 않았는데도 방금 잼이 녹음됐어요.",
+          "plus": "두 마디보다 짧은 연주는 남지 않아요. Perfect'OS는 최근 잼 여덟 개를 보관해요."
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "titre": "Song 페이지",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 12",
+          "controle": {
+            "type": "Pad",
+            "id": 11,
+            "avec": "Shift"
+          },
+          "voix": "Shift를 누른 채 십이 번 패드를 치세요. 여기가 Song이에요. 마디 단위로 된 타임라인이고, 트랙마다 한 줄씩 있어요. 오른쪽 아래에는 보관된 잼의 개수가 나와요.",
+          "termes": [
+            "piste"
+          ]
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Shift를 누른 채 B1, Jams를 누르세요. 내 잼이 크게 나와요. 시작한 씬과 트랙마다 연주한 마디가 보여요.",
+          "plus": "가장 최근 잼이 먼저 나오고, 엔코더로 다른 잼을 골라요. B2는 잼을 재생하고, K1과 K2는 남길 첫 마디와 마지막 마디를 골라요."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "B3, Take를 누르세요. Song으로 돌아오고, 줄마다 블록이 놓여 있어요. 블록 하나가 클립 하나를 몇 마디 동안 재생해요. 파트의 순서와 길이를 정하는 것, 그게 편곡이에요.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Play를 누르세요. Song이 커서 위치부터 곡을 차례대로 재생해요."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Stop을 눌러 멈추세요."
+        },
+        {
+          "geste": "EDIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "엔코더는 커서를 한 마디씩 옮겨요. 클립 위에서 B3를 누르면 바로 뒤에 똑같은 클립이 생겨서 파트가 길어지고, Erase를 누르면 클립이 지워져요. Shift를 누른 채 마이너스 버튼을 누르면 취소돼요. 한번 해 보세요. 그런 다음 Sample 버튼을 눌러 돌아가고, 엔코더를 눌러 계속하세요.",
+          "plus": "플러스와 마이너스 버튼은 마커에서 마커로 건너뛰어요. Pad Bank는 열여섯 트랙을 한꺼번에 보여 줘요. B2는 커서 위치에서 클립을 나눠요."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "titre": "저장과 내보내기",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15,
+            "avec": "Shift"
+          },
+          "voix": "내 작업은 카드에 저장되는 프로젝트 안에 있어요. Shift를 누른 채 십육 번 패드를 치세요. Project 페이지에 저장됐으면 Saved, 아직 저장되지 않았으면 Unsaved라고 나와요.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "지금 이 연습용 프로젝트는 보관되지 않아요. 내 프로젝트에서는 B1, Save As를 누르고, 휴대폰 자판처럼 패드로 이름을 입력한 다음, B3, Save를 누르세요. 지금은 Sample 버튼을 눌러 돌아가세요.",
+          "plus": "글자마다 한 번씩만 누르면 돼요. 1번과 3번 패드는 다른 단어를 제안해요. 2번 패드는 띄어쓰기, 12번 패드는 숫자로 전환, 16번 패드는 지우기, B2는 대소문자 바꾸기예요. 프로젝트는 PerfectOS, Projects에 저장돼요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "좋은 소식이 있어요. Perfect O.S.는 알아서 저장하기도 해요. 자동 저장이에요. 재생이 멈춰 있을 때, 마지막으로 조작하고 삼 초 뒤에 저장돼요. 이름을 붙이는 건 무엇보다 나중에 쉽게 찾기 위해서예요. 계속하려면 엔코더를 누르세요.",
+          "plus": "설정에서 자동 저장을 끄면 B1에 Save가 나와요. 저장하고 싶을 때마다 누르세요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "내보내기는 어느 컴퓨터에서나 재생할 수 있는 오디오 파일로 곡을 만드는 거예요. Song에서 B1, Export를 누르고, 엔코더를 돌려 Mixdown으로 맞추세요. 그런 다음 B2로 파일 이름을 정하고, B3로 파일을 만들어요. 계속하려면 엔코더를 누르세요.",
+          "plus": "WAV 파일은 PerfectOS, Mixdowns에 들어가요. 32비트 플로트는 음질이 가장 좋고, 16비트는 CD 형식이라 호환성이 가장 좋아요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "헷갈리기 쉬운 말이 하나 있어요. 내보내기에서 Stems는 트랙마다 파일 하나라는 뜻이에요. 컴퓨터에서 믹스를 마무리할 때 써요. 분리 작업을 하는 게 아니에요. 프로젝트 안에서 파트가 이미 따로 있었으니까요. 계속하려면 엔코더를 누르세요.",
+          "plus": "Stems 내보내기는 트랙, 버스, 사용한 서브믹스, 연주한 킷 패드마다 WAV 파일을 하나씩 만들고, 전체 믹스도 PerfectOS, Stems에 저장해요.",
+          "termes": [
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinateur",
+      "titre": "컴퓨터에서",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "파일을 가져오려면 USB C 케이블로 MPC를 컴퓨터에 연결하세요. 웹 브라우저에서 perfectos 닷 local을 열고, Files 탭을 여세요. MPC를 계속 쓰면서 WAV 파일을 듣고 내려받을 수 있어요. 계속하려면 엔코더를 누르세요.",
+          "plus": "주소가 열리지 않으면 http://192.168.155.1 을 열어 보세요. 파일 공유도 있어요. 게스트로 접속해서 SD Card를 여세요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "다른 방법도 있어요. Project 페이지에서 B2, Open을 누른 다음, 목록 맨 위의 SD card access를 고르세요. 카드가 드라이브로 나타나요. 파일을 복사하고, 컴퓨터에서 드라이브를 꺼낸 다음, MPC에서 B1, Eject를 누르세요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "작업을 마치려면 Power 버튼을 짧게 누르세요. 나가기 화면에서 B2, Power Off를 누르면 프로젝트가 저장되고 MPC가 꺼져요. 다음에 켜면 Perfect O.S.가 프로젝트를 다시 열어 줘요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "정말 잘했어요! 처음 패드를 친 순간부터 곡을 내보내기까지, 모든 과정을 해냈어요. MPC로 작업하는 프로듀서가 걷는 길이 바로 이거예요. 원할 때 언제든 레슨을 다시 해 보세요. 그리고 무엇보다 음악을 만드세요. 축하해요! 마치려면 엔코더를 누르세요."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #pragma once
+#include "melodee/console/console.h"
+#include "melodee/console/frame.h"
+#include "melodee/move/move_layer.h"
+#include "melodee/shell/screen_reader.h"
+#include "melodee/move_screens/screen.h"
 #include "melodee/engine/engine_host.h"
 #include "melodee/shell/input_route.h"
 #include "melodee/shell/project_store.h"
@@ -45,7 +50,11 @@ public:
     const UsbStems* stems() const override { return &stem_block; }    // audio thread
     const AudioBlock* usb_mix() const override { return usb_full ? &usb_block : nullptr; } // audio thread: Settings' USB volume
     void surface(const SurfaceEvent& event) override;                   // MIDI thread
+    void gamepad(const GamepadEvent& event) override;                   // MIDI thread: the console layer (melodee/console/)
+    void move_input(const MoveInput& event) override;                  // MIDI thread: the Move layer (melodee/move/)
+    void move_now(const MoveInput& event) override;                    // audio thread: a Move pad straight to the sound
     void lights(SurfaceLights& lights, Clock::time_point now) override; // MIDI thread
+    void move_lights(MoveLights& lights, Clock::time_point now) override; // MIDI thread: the Move's own (melodee/move/move_lights.h)
     void midi(const MidiPortInfo& port, const MidiPacket& packet) override; // MIDI thread: external MIDI in (parity phase 9)
     void midi_lost() override;                                             // MIDI thread
     void midi_output(MidiOutput& out, Clock::time_point now) override;   // MIDI thread: MIDI out and the sync jack, timed
@@ -53,7 +62,7 @@ public:
     void service(Hardware& hardware) override;                          // service thread
     void jack(const JackEvent& event, Hardware& hardware) override;     // service thread
     std::string command(const std::string& action, const std::string& argument, Hardware&) override;
-    std::string command_names() const override { return "melodee-press, melodee-midi, melodee-update, melodee-print, melodee-freeze, melodee-unfreeze, melodee-autosample, melodee-usb-input, melodee-usb-host"; }
+    std::string command_names() const override { return "melodee-press, melodee-midi, melodee-update, melodee-print, melodee-freeze, melodee-unfreeze, melodee-autosample, melodee-usb-input, melodee-usb-host, melodee-console"; }
     std::string status() const override;
     bool claims_wheel_push() const override { return true; }
     bool finished() const override { return shell.leaving() || power_off_failed.load(); }
@@ -67,6 +76,10 @@ private:
     AudioBlock usb_block {}; // audio thread: the main mix for USB-C at full main volume
     bool usb_full = false;   // audio thread: usb_block written this block
     melodee::Shell shell;
+    melodee::console::Console console {shell}; // a game controller's NAV and LIVE (melodee/console/), on the shell
+    melodee::move::MoveLayer move_layer {shell}; // Ableton Move's controls (melodee/move/), on the shell
+    std::atomic<bool> console_home {false};    // the screen found a panel with room: the MIDI thread opens the home once
+    bool console_homed = false;                // screen thread: asked already
     melodee::SampleLibrary library; // service thread: files on the card
     melodee::ProjectStore store;    // service thread: projects on the card
     melodee::InputRoute input_route; // service thread: Input Config's source on the hardware, USB-C in, the speaker
@@ -113,10 +126,20 @@ private:
     unsigned xruns_seen = 0; // service thread
     std::atomic<unsigned> dropout_track {0}, dropout_load {0}; // tenths of a percent
     void note_dropout();     // service thread
+    // Screen thread: the 320 x 240 screen, as the MPC shows it: what it shows (its snapshot taken), then painted.
+    enum class Shows : uint8_t { Boot, Saver, Page };
+    void draw_screen(juce::Graphics& g);
+    Shows prepare_screen(uint32_t now);
+    void speak(uint32_t now); // screen thread: a device's screen reader (shell/voice.h)
+    void paint_screen(juce::Graphics& g, Shows shows, uint32_t now);
+    melodee::console::Frame console_frame; // screen thread: the console's frame on a larger panel
+    melodee::move_screens::Screen move_frame; // screen thread: Ableton Move's 128 x 64 (melodee/move_screens/)
+    uint64_t console_presented = 0;        // screen thread: the frames presented when it last drew
     std::unique_ptr<melodee::Snapshot> frame; // screen thread
     melodee::ui::BootAnimation boot;          // screen thread: the logo, then the app
     std::atomic<bool> boot_skip {false};      // a button or pad pressed: the boot animation fades out now
     melodee::ui::Screensaver saver;           // screen thread: Settings' Screensaver (shell/screensaver.h)
+    std::string saver_cover;                  // screen thread: the screensaver's Cover art this frame (prepare_screen())
     std::atomic<bool> saver_shows {false};    // the saver covers the screen: the service thread dims the backlight
     std::atomic<uint32_t> touched {0};        // now_ms() of the last control, remote press or MIDI note: the saver waits
     uint64_t power_presses = 0;               // service thread
@@ -128,7 +151,7 @@ private:
     struct RemoteMidi { bool usb = false; MidiPacket packet; };
     MidiQueue<16, RemoteMidi> remote_midi;
     MidiQueue<16, melodee::LooperAsk> remote_looper; // `melodee-looper`, parsed on arrival, done on the MIDI thread
-    // `melodee-print TRACK [PATTERNS|all] [pre|post] [loop|ring|cut]`, `status`, `cancel`; `melodee-freeze` with the
+    // `melodee-print TRACK [CLIPS|all] [pre|post] [loop|ring|cut]`, `status`, `cancel`; `melodee-freeze` with the
     // same words (freeze plan F2b; alone or `status`: what is frozen now) and `melodee-unfreeze TRACK`: parsed on
     // arrival, asked on the MIDI thread.
     MidiQueue<4, melodee::Context::PrintAsk> remote_print;
@@ -136,6 +159,9 @@ private:
     std::atomic<bool> panic_asked {false}; // `melodee-midi panic`
     std::atomic<uint8_t> usb_host_done {0}; // UsbHost::Answer of the last USB HOST switch, for the MIDI thread
     bool power_known = false;
+    melodee::ScreenReader reader;                 // screen thread: what a device's voice says (speak())
+    std::atomic<uint32_t> move_now_seen {0};      // the Move's controls the audio thread handed over (move_now())
+    bool power_sheet_seen = false;           // service thread: the Exit sheet was open at the last pass
     bool power_off_asked = false;             // service thread: systemd asked to turn the MPC off
     std::atomic<bool> power_off_failed {false}; // it could not be asked (or this is not the MPC): leave for the stock app
     melodee::CardNote card_note = melodee::CardNote::None; // service thread: why the last lend did not start

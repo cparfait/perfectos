@@ -10,7 +10,7 @@ page et chaque commande en détail, lis le [guide de l'utilisateur](GUIDE.md).
 [Premiers pas](premiers-pas/README.md) : il t'apprend chaque geste pas à pas.
 Garde la [fiche mémo](fiche.md) à côté de la machine.
 
-Perfect'OS est un fork (une version dérivée) de Melodee 0.14.2, créé par Kerem Kiliç
+Perfect'OS est un fork (une version dérivée) de Melodee 0.18.1, créé par Kerem Kiliç
 (Ellic Studio).
 
 1. [Installer](#1-installer)
@@ -59,8 +59,8 @@ Pour installer Perfect'OS :
    carte : réponds Yes. Quelques secondes plus tard, Perfect'OS démarre, avec
    un nouveau projet ouvert sur la piste 1.
 5. Au tout premier démarrage, Perfect'OS te demande la langue des leçons
-   (**WELCOME** / **LANGUAGE**) : English, Français, Deutsch, Italiano ou
-   Español. Tourne l'encodeur jusqu'à ta langue et enfonce-le. La liste des
+   (**WELCOME** / **LANGUAGE**) : English, Français, Deutsch, Italiano,
+   Español, Polski, chinois, japonais ou coréen. Tourne l'encodeur jusqu'à ta langue et enfonce-le. La liste des
    leçons (**LEARN**) s'ouvre ensuite : enfonce l'encodeur pour suivre le
    premier cours, ou appuie sur **SAMPLE** pour la fermer et commencer à
    jouer. Les pages du MPC
@@ -204,18 +204,21 @@ d'origine, pour le dernier pad frappé.
 
 - **B1** fait défiler **TRIM**, **LAYERS**, **TUNE** et **AMP ENV** (sur un
   instrument échantillonné : **ZONES**, **TUNE** et **AMP ENV**).
-- **B2** fait défiler **PLAY**, **COLOUR**, **FOLLOW** et **CLOUD**.
+- **B2** fait défiler **PLAY**, **COLOUR**, **FOLLOW**, **CLOUD** et
+  **MIDI FX** (ceux de tout le kit).
 - **B3** fait défiler **MIX**, **SENDS**, **FX** (les effets propres au
   pad), **FILTER** et **FILT ENV**. Sur **FILTER**, maintiens **SHIFT** pour
   le filtre du kit.
 
-Appuie à nouveau sur la touche allumée pour passer à sa page suivante. Les
-points sous une touche montrent quelle page de son cycle est ouverte.
+Appuie à nouveau sur la touche marquée d'une barre pour passer à sa page
+suivante. Les points sous une touche sont ses pages ; le point allongé est
+celle qui est ouverte. Voir [L'écran](guide/basics.md#lécran) pour les autres
+repères des touches.
 
-En mode Basic, un pad de kit a les sept pages de l'app d'origine : **TRIM**,
-**TUNE** et **AMP ENV** sur **B1**, **PLAY** sur **B2**, et **MIX**,
-**FX**, **FILTER** et **FILT ENV** sur **B3**. Full ajoute les autres pages
-et le filtre du kit.
+En mode Basic, un kit a les sept pages de l'app d'origine, **FX** et
+**MIDI FX** : **TRIM**, **TUNE** et **AMP ENV** sur **B1**, **PLAY** et
+**MIDI FX** sur **B2**, et **MIX**, **FX**, **FILTER** et **FILT ENV** sur
+**B3**. Full ajoute les autres pages et le filtre du kit.
 
 Sur **TRIM** (le réglage du début et de la fin du sample), utilise **K1** pour
 le point de départ, **K2** pour le point de fin et **K3** pour le point de
@@ -227,20 +230,20 @@ Pour découper un sample en tranches (slices), appuie sur **CHOP**. Voir
 
 ## 6. Enregistrer un beat
 
-Un **pattern** contient les notes d'une piste : quelques mesures que le
-sampleur rejoue en boucle. Chaque piste a ses propres patterns.
+Un **clip** contient les notes d'une piste : quelques mesures que le
+sampleur rejoue en boucle. Chaque piste a ses propres clips.
 
-1. Appuie sur **SEQ** pour ouvrir **Patterns**. Si Roll ou Motion s'ouvre à
-   la place, appuie sur **B1** (**PATTERNS**). Les patterns de la banque A de
+1. Appuie sur **SEQ** pour ouvrir **Clips**. Si Roll ou Motion s'ouvre à
+   la place, appuie sur **B1** (**CLIPS**). Les clips de la banque A de
    la piste sélectionnée sont disposés comme les pads : le pad 1 en bas à
    gauche est **A1** (banque A, pad 1). Une nouvelle piste est sur **A1**.
-   Sur Patterns, un pad lance son pattern sur la piste sélectionnée. Il ne
+   Sur Clips, un pad lance son clip sur la piste sélectionnée. Il ne
    joue pas le kit.
-2. Utilise **K1** pour régler la longueur du pattern en mesures, **K2** la
-   grille (Q) et **K3** le swing du pattern de la piste sélectionnée (le
+2. Utilise **K1** pour régler la longueur du clip en mesures, **K2** la
+   grille (Q) et **K3** le swing du clip de la piste sélectionnée (le
    décalage d'un coup sur deux qui donne du groove ; 50 % = pas de swing). Le
    swing de toutes les pistes est **K2** sur la page Tempo (maintiens
-   **TAP TEMPO**). Un nouveau pattern est **Free** (longueur libre) : laisse
+   **TAP TEMPO**). Un nouveau clip est **Free** (longueur libre) : laisse
    **K1** sur **Free** et la première prise fixe la longueur (voir
    [Longueur libre](guide/sequencing.md#longueur-libre)). Pour régler ces
    cartes depuis n'importe quelle page, maintiens **SEQ** et tourne
@@ -266,18 +269,18 @@ Options d'enregistrement :
   de métronome avant l'enregistrement).
 - **SHIFT** + **Pad 10** : active ou coupe **Rec Quantize** (la
   quantification). Elle est active au départ : les notes enregistrées se
-  calent sur le Q du pattern.
+  calent sur le Q du clip.
 - **SHIFT** + **TAP TEMPO** : règle le métronome sur Off, On ou Rec.
 
-Pour enregistrer dans un autre pattern, maintiens **SEQ** et appuie sur son
+Pour enregistrer dans un autre clip, maintiens **SEQ** et appuie sur son
 pad, depuis n'importe quelle page. Pendant la lecture, il démarre quand le
-pattern en cours se termine.
+clip en cours se termine.
 
-Les séquences sont désactivées par défaut. Une séquence garde un pattern pour
+Les scènes sont désactivées par défaut. Une scène garde un clip pour
 chaque piste : un seul pad change alors toutes les pistes. Pour les utiliser,
-voir [Séquences](guide/sequencing.md#séquences).
+voir [Scènes](guide/sequencing.md#scènes).
 
-![Sequences](../images/screens/scenes.png)
+![Scenes](../images/screens/scenes.png)
 
 Pour modifier les notes, appuie sur **SEQ**, puis sur **B2** (**ROLL**) pour
 le piano roll, ou appuie sur **SHIFT** + **SEQ** pour **Step Edit**. Dans Step Edit, appuie sur
@@ -341,7 +344,7 @@ Enregistre la piste plug-in de la même façon que le kit à
 
 ## 8. Enregistrer le projet
 
-Un **projet** contient tout ton travail : séquences, sons et réglages.
+Un **projet** contient tout ton travail : clips, scènes, sons et réglages.
 Perfect'OS enregistre le projet tout seul, trois secondes après ta dernière
 action sur une commande, quand rien ne joue. Un nouveau projet est enregistré
 sous **Project 1**, **Project 2** et ainsi de suite. Pour lui donner un nom à
@@ -352,10 +355,12 @@ toi :
 
 ![Project : SAVE AS, OPEN, NEW](../images/screens/project.png)
 
-Perfect'OS demande un nom. Les pads tapent comme les touches d'un téléphone :
-chaque pad affiche la lettre qu'il tapera ensuite. Le pad 14 tape une espace,
-le pad 15 passe aux chiffres et le pad 16 efface. Tourne l'encodeur pour
-déplacer le curseur. Appuie sur **B3** (**SAVE**) ou sur l'encodeur pour
+Perfect'OS demande un nom. Les pads sont le clavier d'un téléphone : tape une
+fois la touche de chaque lettre, et Perfect'OS propose le mot. Le pad 3 (**›**)
+montre le mot suivant, le pad 1 (**‹**) le précédent. Le pad 2 (**0**) tape une
+espace, le pad 12 (**123**) passe aux chiffres et le pad 16 efface (voir
+[Nommer](guide/projects-and-files.md#nommer)). Tourne l'encodeur pour déplacer
+le curseur. Appuie sur **B3** (**SAVE**) ou sur l'encodeur pour
 enregistrer. Appuie sur **B1** pour annuler.
 
 ![Nommer un projet](../images/screens/nameproject.png)
@@ -387,16 +392,18 @@ Quand Perfect'OS redémarre, il rouvre le projet que tu avais ouvert.
   imprimer.
 - [Si tu viens du MPC Sample d'origine](guide/coming-from-the-stock-mpc-sample.md) :
   ce qui est pareil et ce qui change.
-- [Séquencement](guide/sequencing.md) : patterns, séquences, Roll, Step Edit
+- [Séquencement](guide/sequencing.md) : clips, scènes, Roll, Step Edit
   et verrouillage de paramètres (parameter locks).
-- [Song](guide/song.md) : arranger tes patterns en morceau et exporter un
+- [Song](guide/song.md) : arranger tes clips en morceau et exporter un
   mixdown (le morceau en un seul fichier audio) ou un projet MPC 3.
 - [Pistes keygroup](guide/instrument-and-midi-tracks.md) et l'auto-sampleur,
   qui échantillonne un plug-in ou un instrument externe.
 - [Pistes audio](guide/audio-tracks.md) : enregistrer l'entrée dans un
-  pattern.
+  clip.
 - [Progressions d'accords](guide/instrument-and-midi-tracks.md) : maintiens
   **16 LEVELS** et appuie sur **B2** (**CHORDS**).
+- [MIDI FX](guide/instrument-and-midi-tracks.md#midi-fx) : égrener, répéter ou
+  rendre aléatoires les notes d'une piste, ou les jouer dans une autre gamme.
 - [Looper](guide/looper.md) : appuie sur **LOOP** et **16 LEVELS** ensemble
   (en mode Full).
 - [Effets](guide/mixer-and-effects.md) : chaînes d'effets, Knob FX et Pad FX.

@@ -18,13 +18,15 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import quest
 BUILD = ROOT / "build/quest"
 SOURCE = ROOT / "build/deps/mpc-quest"
 CARTRIDGES = ("01-day-one-beats", "02-chop-and-melody", "03-modern-grooves")
 # The hits MPC Quest took from Dirt-Samples (its LICENSE.txt files).
 OWN = ("hat_alt", "perc", "ride", "rim", "tom_hi", "tom_lo")
 DIRT = {"01-day-one-beats": OWN, "02-chop-and-melody": OWN + ("kick", "snare", "hat_closed", "hat_open", "kick_808", "clap")}
-LANGUAGES = ("fr", "de", "it", "es")
+LANGUAGES = ("fr", "de", "it", "es", "pl", "zh", "ja", "ko")
 # The letters an exercise's text may have (src/core/types.h, less its end).
 ROOM = {"title": 35, "subtitle": 47, "tip": 95, "scenario": 45, "what": 91, "when": 91, "label": 27, "cue": 43}
 ON_DEVICE_IMAGE = platform.system() == "Linux" and platform.machine() == "aarch64"
@@ -44,11 +46,12 @@ class Translations(unittest.TestCase):
                 self.assertEqual(set(self.tables["fr"][part]), set(self.tables[code][part]), f"{code} {part}")
 
     def test_a_key_label_fits_its_third_of_the_screen(self):
+        letters = quest.glyphs()
         for code, table in self.tables.items():
             for english, text in table["screens"].items():
-                text.encode("latin-1") # the letters the game draws
+                width = len(quest.encoded(text, letters[code])) # in letters of six pixels
                 if english[:3] in ("B1:", "B2:", "B3:") and "|" not in english and english != "B1: BACK TO HUB":
-                    self.assertLessEqual(len(text), 17, f"{code}: {text}")
+                    self.assertLessEqual(width, 17, f"{code}: {text}")
 
     @unittest.skipUnless(BUILD.is_dir(), "build/quest is missing: python3 tools/quest.py")
     def test_the_exercises_fit(self):
@@ -60,7 +63,7 @@ class Translations(unittest.TestCase):
                     yield key, item
         for path in BUILD.glob("cartridges/*/cartridge.*.json"):
             english = json.loads(path.with_name("cartridge.json").read_text(encoding="utf-8"))["lessons"]
-            lessons = json.loads(path.read_text(encoding="utf-8"))["lessons"]
+            lessons = json.loads(path.read_text(encoding="latin-1"))["lessons"] # its bytes are the game's
             self.assertNotEqual(english, lessons, path)
             for key, text in texts(lessons):
                 self.assertLessEqual(len(text.encode("latin-1")), ROOM[key], f"{path}: {text}")

@@ -1,0 +1,266 @@
+{
+  "id": "08-morceau",
+  "titre": "曲を作ろう",
+  "minutes": 15,
+  "intro": "シーンをライブで演奏し、Songのページで曲にまとめます。そのあと、曲の保存、書き出し、パソコンへの取り込み方を学びます。",
+  "lecons": [
+    {
+      "id": "jouer",
+      "titre": "ライブで演奏する",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "シーンは、終わりなくループします。曲には、始まりと、真ん中と、終わりがあります。プレイリストを思い浮かべてください。シーンがひとつひとつの曲で、それを流す順番が、あなたの作品になります。まず、シーンをひとつ録音しましょう。",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Recordを押して、録音の準備をしましょう。"
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Playを押してください。メトロノームが1小節鳴るあいだに準備します。これがカウントインです。",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "カウントインが終わるまで待ちましょう。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "ビートを演奏しましょう。パッド1でキック、パッド2でスネア、パッド3でハイハットです。気に入ったら、エンコーダーを押してください。"
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Recordを押して、録音を止めてください。再生は続くので、止めないでください。PlayからStopまでに演奏したことは、全部Perfect O.S.が記録しています。これをジャムと言います。"
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Seqを押してください。シーンのページに、16個のシーンがパッドと同じ並びで表示されます。1番は左下です。色のついたマスには、音が入っています。"
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "パッド2をたたいて、シーン2を始めましょう。リズムに合わせて、次の小節から始まります。このシーンはからです。曲のなかでは、音が休む場所、ブレイクになります。"
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "無音のまま、1小節か2小節待ってから、パッド1をたたいて、ビートに戻りましょう。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "何小節か流してから、Stopを押してください。何も準備しなくても、ジャムが録音されました。",
+          "plus": "2小節より短い演奏は残りません。Perfect'OSは、新しいものから8個のジャムを残します。"
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "titre": "Songのページ",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 12",
+          "controle": {
+            "type": "Pad",
+            "id": 11,
+            "avec": "Shift"
+          },
+          "voix": "Shiftを押しながら、パッド12をたたいてください。これがSongです。小節ごとに進むタイムラインで、トラックが1本ずつ、縦に並んでいます。右下には、残っているジャムの数が出ます。",
+          "termes": [
+            "piste"
+          ]
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Shiftを押しながら、B1のJamsを押してください。ジャムが大きく表示されます。始めたシーンと、トラックごとの小節が見えます。",
+          "plus": "いちばん新しいジャムが最初に出ます。エンコーダーで別のジャムを選べます。B2で再生し、K1とK2で、残す最初の小節と最後の小節を選びます。"
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "B3のTakeを押してください。Songに戻り、トラックの上にブロックが並びます。ブロックはそれぞれ、ひとつのクリップを何小節か鳴らします。パートの順番と長さを決めること、それがアレンジです。",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Playを押してください。Songが、カーソルの位置から、パートを順番に再生します。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Stopを押して、再生を止めましょう。"
+        },
+        {
+          "geste": "EDIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "エンコーダーで、カーソルが1小節ずつ動きます。クリップの上でB3を押すと、すぐうしろに複製されて、パートが長くなります。Eraseを押すと消えます。Shiftを押しながらマイナスで、取り消せます。試してみてください。それからSampleを押して戻り、エンコーダーを押して、次に進みましょう。",
+          "plus": "プラスボタンとマイナスボタンで、マーカーからマーカーへ移ります。Pad Bankで、16本のトラックを一度に表示します。B2は、カーソルの位置でクリップを分割します。"
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "titre": "保存と書き出し",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15,
+            "avec": "Shift"
+          },
+          "voix": "作ったものは、プロジェクトに入っていて、カードに保存されます。Shiftを押しながら、パッド16をたたいてください。Projectのページに、保存ずみならSaved、まだならUnsavedと出ます。",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "この練習用のプロジェクトは残りません。自分のプロジェクトでは、B1のSave Asを押し、電話で文字を打つようにパッドで名前を入力して、B3のSaveを押します。今は、Sampleを押して戻りましょう。",
+          "plus": "1文字につき1回たたくだけで大丈夫です。パッド1と3で、ほかの単語の候補が出ます。パッド2はスペース、パッド12は数字への切りかえ、パッド16は削除、B2は大文字と小文字の切りかえです。プロジェクトはPerfectOS、Projectsに保存されます。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "うれしいことに、Perfect O.S.は自動でも保存します。これがオートセーブです。再生が止まっていれば、最後の操作から3秒後に保存されます。名前をつけておくと、あとで見つけやすくなります。エンコーダーを押して、次に進みましょう。",
+          "plus": "設定でオートセーブがオフのときは、B1にSaveと出ます。保存したいときに、そのつど押してください。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "書き出しとは、どのパソコンでも再生できるオーディオファイルに、曲を書き込むことです。SongでB1のExportを押し、エンコーダーを回してMixdownに合わせます。次に、B2でファイルに名前をつけ、B3で書き出します。エンコーダーを押して、次に進みましょう。",
+          "plus": "WAVファイルはPerfectOS、Mixdownsに入ります。32ビットフロートがいちばん高音質です。16ビットはCDと同じ形式で、いちばん多くの機器で使えます。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "まぎらわしい言葉に気をつけてください。書き出しのStemsは、トラックごとにファイルをひとつずつ作るという意味です。パソコンでミックスを仕上げるために使います。音を分離するわけではありません。プロジェクトのなかで、パートは最初から分かれていたからです。エンコーダーを押して、次に進みましょう。",
+          "plus": "Stemsの書き出しでは、トラック、バス、使ったサブミックス、演奏したキットのパッドごとにWAVをひとつずつ、さらにミックス全体を、PerfectOS、Stemsに書き込みます。",
+          "termes": [
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinateur",
+      "titre": "パソコンで使う",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "ファイルを取り出すには、USB Cケーブルで、MPCとパソコンをつなぎます。ウェブブラウザーでperfectosドットlocalを開いて、Filesのタブを選んでください。MPCを動かしたまま、WAVファイルを聞いたり、ダウンロードしたりできます。エンコーダーを押して、次に進みましょう。",
+          "plus": "アドレスにつながらないときは、http://192.168.155.1 を試してください。ファイル共有も使えます。ゲストとして接続して、SD Cardを開いてください。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "もうひとつの方法です。ProjectのページでB2のOpenを押し、リストのいちばん上のSD card accessを選びます。カードが、パソコンにドライブとして表示されます。ファイルをコピーしたら、パソコンでドライブを取り出し、そのあとMPCでB1のEjectを押してください。エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "作業を終わるときは、Powerボタンを短く押します。終了の画面で、B2のPower Offを押すと、プロジェクトが保存されて、MPCの電源が切れます。次に電源を入れると、Perfect O.S.がプロジェクトをもう一度開きます。エンコーダーを押して、次に進みましょう。"
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "よくできました。最初にパッドをたたいてから、曲を書き出すまで、全部やりとげました。これはまさに、MPCを使うプロデューサーが歩む道です。レッスンは、いつでもやり直せます。そして何より、音楽を作ってください。おめでとうございます。エンコーダーを押して、終わりましょう。"
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 ## Ce que tu vas apprendre
 
-- Transformer tes séquences en un morceau complet sur la page **Song**.
+- Transformer tes scènes en un morceau complet sur la page **Song**.
 - Enregistrer ton projet sous un nom à toi.
 - Exporter ton morceau en fichier WAV, et comprendre ce qu'est un export en
   stems.
@@ -12,28 +12,28 @@
 
 ## Avant de commencer
 
-- Ton projet a **au moins deux séquences** qui sonnent bien, comme au
+- Ton projet a **au moins deux scènes** qui sonnent bien, comme au
   [module 4](04-construire.md) (par exemple un couplet et un refrain).
 - Tu as réglé ton mix au [module 7](07-mixer.md).
 - Pour la fin du module : un câble USB-C et un ordinateur.
 
 ## Comprendre
 
-Jusqu'ici, tu as fabriqué des boucles : une [séquence](../glossaire.md)
+Jusqu'ici, tu as fabriqué des boucles : une [scène](../glossaire.md)
 tourne sans fin tant que tu ne l'arrêtes pas. Un morceau, lui, a un début,
 un milieu et une fin : une intro, un couplet, un refrain, encore un
-couplet… Pense à une playlist : tes séquences sont les chansons, et le
+couplet… Pense à une playlist : tes scènes sont les chansons, et le
 morceau est l'ordre dans lequel tu les fais passer, avec la durée de
 chacune.
 
 Sur Perfect'OS, cet ordre se construit sur la page **Song**. Elle montre une
 ligne de temps, mesure par mesure, avec une ligne par piste. Sur ces lignes,
-des blocs appelés **clips** jouent chacun un [pattern](../glossaire.md) de la
+des blocs jouent chacun un [clip](../glossaire.md) de la
 piste pendant un certain nombre de mesures. L'ordre et la durée des parties
 s'appellent l'**arrangement**. Le plus simple pour commencer : jouer tes
-séquences en direct, comme un DJ, et laisser Perfect'OS noter ce que tu as
+scènes en direct, comme un DJ, et laisser Perfect'OS noter ce que tu as
 fait. Chaque passage de **PLAY** à **STOP** est gardé comme une **jam**, que
-Song transforme en clips d'un seul geste.
+Song transforme en blocs d'un seul geste.
 
 Ton travail vit dans un [projet](../glossaire.md), enregistré sur la carte.
 Perfect'OS l'enregistre tout seul (c'est l'**autosave**), mais lui donner un
@@ -52,16 +52,16 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
 
 ### Jouer ton morceau en direct
 
-1. **Appuie sur SEQ** pour ouvrir la page **Sequences** (si une autre page
-   de séquence s'ouvre, appuie une deuxième fois sur **SEQ**).
-   Tu dois voir : tes 16 séquences disposées comme les pads, pad 1 en bas à
-   gauche. Une case teintée garde des patterns.
+1. **Appuie sur SEQ** pour ouvrir la page **Scenes** (si une autre page
+   de scène s'ouvre, appuie une deuxième fois sur **SEQ**).
+   Tu dois voir : tes 16 scènes disposées comme les pads, pad 1 en bas à
+   gauche. Une case teintée garde des clips.
 
-2. **Appuie sur PLAY. Appuie sur le pad de ta première séquence, laisse-la
+2. **Appuie sur PLAY. Appuie sur le pad de ta première scène, laisse-la
    tourner quelques mesures, puis appuie sur le pad de la deuxième.**
    Continue comme tu le sens : couplet, refrain, couplet. Puis **appuie sur
    STOP**.
-   Tu dois entendre : chaque séquence démarrer à la mesure suivante, en
+   Tu dois entendre : chaque scène démarrer à la mesure suivante, en
    rythme. Tu viens d'enregistrer une jam sans rien armer.
 
 ### La transformer en morceau
@@ -73,15 +73,15 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
    ![Song](../../images/screens/song.png)
 
 4. **Appuie sur SHIFT + B1** (**JAMS**).
-   Tu dois voir : ta jam en grand, avec les séquences lancées, les mesures et
-   les patterns de chaque piste. La plus récente est en premier ; tourne
+   Tu dois voir : ta jam en grand, avec les scènes lancées, les mesures et
+   les clips de chaque piste. La plus récente est en premier ; tourne
    l'encodeur pour en choisir une autre. **B2** (**PLAY**) la fait
    écouter. **K1** (**FROM**) et **K2** (**TO**) choisissent la première et la
    dernière mesure à garder.
 
 5. **Appuie sur B3** (**TAKE**).
-   Tu dois voir : le retour sur Song, avec des clips sur les lignes et un
-   marqueur au nom de chaque séquence lancée. Appuie sur **PAD BANK** pour
+   Tu dois voir : le retour sur Song, avec des blocs sur les lignes et un
+   marqueur au nom de chaque scène lancée. Appuie sur **PAD BANK** pour
    voir les 16 pistes à la fois.
 
 6. **Tourne l'encodeur jusqu'à la mesure 1, puis appuie sur PLAY.**
@@ -90,10 +90,10 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
    Tu dois entendre : ton morceau, joué depuis le curseur, partie après
    partie. Appuie sur **STOP** pour l'arrêter.
 
-7. **Pour allonger une partie, place le curseur sur un clip et appuie sur
+7. **Pour allonger une partie, place le curseur sur un bloc et appuie sur
    B3** (**DUPLICATE**).
-   Tu dois voir : une copie du clip juste après lui. **ERASE** supprime le
-   clip sous le curseur. Chaque modification s'annule avec **SHIFT** + **−**.
+   Tu dois voir : une copie du bloc juste après lui. **ERASE** supprime le
+   bloc sous le curseur. Chaque modification s'annule avec **SHIFT** + **−**.
 
 ### Enregistrer le projet
 
@@ -105,14 +105,14 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
 
 9. **Appuie sur SHIFT + B1** (**SAVE AS**) et **tape un nom avec les
    pads**.
-   Les pads tapent comme les touches d'un téléphone : chaque pad affiche la
-   lettre qu'il tapera ensuite. Le pad 14 tape une espace, le pad 15 passe
-   aux chiffres, le pad 16 efface. **B2** passe des majuscules aux
-   minuscules. Puis **appuie sur B3** (**SAVE**).
-   Tu dois voir : **SAVED**. Ton projet est dans `PerfectOS/Projects` sur la
-   carte. Ensuite, **B1** (**SAVE**) l'enregistre tout de suite dans son
-   fichier. **SHIFT** + **B2** (**AUTOSAVE**) coupe ou remet
-   l'enregistrement automatique.
+   Les pads sont le clavier d'un téléphone : tape une fois la touche de
+   chaque lettre, et Perfect'OS propose le mot. Le pad 3 montre le mot
+   suivant, le pad 2 (**0**) tape une espace, le pad 12 (**123**) passe aux
+   chiffres, le pad 16 efface. **B2** change les majuscules. Puis **appuie sur
+   B3** (**SAVE**). Tu dois voir : **SAVED**. Ton projet est dans
+   `PerfectOS/Projects` sur la carte. Ensuite, **B1** (**SAVE**) l'enregistre
+   tout de suite dans son fichier. **SHIFT** + **B2** (**AUTOSAVE**) coupe ou
+   remet l'enregistrement automatique.
 
    ![Nommer un projet](../../images/screens/nameproject.png)
 
@@ -170,7 +170,7 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
 ## Ça ne marche pas ?
 
 - **JAMS est vide, ou ta jam manque.** Un passage de moins de 2 mesures
-  n'est pas gardé. Rejoue tes séquences un peu plus longtemps avant
+  n'est pas gardé. Rejoue tes scènes un peu plus longtemps avant
   **STOP**. Perfect'OS garde les 8 jams les plus récentes.
 - **Rien n'est enregistré.** Pendant que le séquenceur joue, l'autosave
   attend. Appuie sur **STOP** : l'enregistrement suit trois secondes après
@@ -188,7 +188,7 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
 
 ## Récapitulatif
 
-- Joue tes séquences de **PLAY** à **STOP** : Song les reprend avec
+- Joue tes scènes de **PLAY** à **STOP** : Song les reprend avec
   **SHIFT** + **B1** (**JAMS**) puis **B3** (**TAKE**).
 - **SHIFT** + **Pad 16**, **SHIFT** + **B1** (**SAVE AS**) donne un nom à
   ton projet,
@@ -203,13 +203,13 @@ dans ton projet, elle est simplement écrite dans son propre fichier.
 
 Fais un morceau d'au moins une minute avec une intro (une seule piste), un
 couplet, un refrain et une fin où les pistes s'arrêtent une à une. Astuce :
-sur Song, **B2** (**MUTE**) coupe le clip sous le curseur. Exporte-le en
+sur Song, **B2** (**MUTE**) coupe le bloc sous le curseur. Exporte-le en
 **MIXDOWN** et écoute-le sur ton téléphone ou ton ordinateur. Écouter son
 morceau ailleurs que sur la machine, c'est le meilleur test de ton mix.
 
 ## Pour aller plus loin
 
-- [Song](../guide/song.md) : placer des clips à la main, les sections, la
+- [Song](../guide/song.md) : placer des blocs à la main, les sections, la
   ligne de tempo, l'export MIDI, MPC 3 et Ableton Live.
 - [Projets et fichiers](../guide/projects-and-files.md) : la liste des
   projets, les dossiers de la carte, la page web et les mises à jour.

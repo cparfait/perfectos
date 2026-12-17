@@ -36,10 +36,13 @@ Icon job_icon(MenuJob job) {
     case J::TrackMove: return Icon::Swap;
     case J::TrackCopy: return Icon::Copy;
     case J::TrackColour: case J::SequenceColour: return Icon::Pads;
+    case J::RollTrig: return Icon::Knob; // the cards K1-K3 turn
     case J::Looper: return Icon::Loop;
     case J::Freeze: return Icon::Snow;
     case J::Stems: return Icon::Layers;
     case J::Flatten: return Icon::Wav;
+    case J::SequenceToSong: return Icon::Flag; // as SONG on GO
+    case J::SongCopyPart: return Icon::Copy;
     default: return Icon::None;
     }
 }
@@ -64,7 +67,8 @@ void draw_menu(Paint& p, const Snapshot& s) {
         m.chip = "WELCOME"; m.title = "LANGUAGE";
         static const char* const own[language_count][2] { // each language in its own words, UTF-8
             {"English", "LESSONS IN ENGLISH"}, {"Fran\xc3\xa7" "ais", "LE\xc3\x87ONS EN FRAN\xc3\x87" "AIS"},
-            {"Deutsch", "LEKTIONEN AUF DEUTSCH"}, {"Italiano", "LEZIONI IN ITALIANO"}, {"Espa\xc3\xb1" "ol", "LECCIONES EN ESPA\xc3\x91" "OL"}};
+            {"Deutsch", "LEKTIONEN AUF DEUTSCH"}, {"Italiano", "LEZIONI IN ITALIANO"}, {"Espa\xc3\xb1" "ol", "LECCIONES EN ESPA\xc3\x91" "OL"},
+            {"Polski", "LEKCJE PO POLSKU"}, {"简体中文", "中文课程"}, {"日本語", "日本語のレッスン"}, {"한국어", "한국어 레슨"}};
         for (unsigned n = 0; n < language_count; ++n)
             m.items[n] = card_item(Icon::Play, juce::String::fromUTF8(own[n][0]), juce::String::fromUTF8(own[n][1]));
         m.detail = "TURN, THEN PUSH"; m.detail_colour = colour::mid;
@@ -81,7 +85,11 @@ void draw_menu(Paint& p, const Snapshot& s) {
             {{"Jouer la démo", "LE CERCLE, KIT SUR LES PADS"}, {"Premier cours", "LES BASES, PAS À PAS"}, {"Faire un kit", "SUR LE PC : perfectos.local"}},
             {{"Demo spielen", "LE CERCLE, KIT AUF DEN PADS"}, {"Erste Lektion", "DIE GRUNDLAGEN"}, {"Kit machen", "AM PC: perfectos.local"}},
             {{"Suona la demo", "LE CERCLE, KIT SUI PAD"}, {"Prima lezione", "LE BASI, PASSO PASSO"}, {"Fai un kit", "SUL PC: perfectos.local"}},
-            {{"Toca la demo", "LE CERCLE, KIT EN LOS PADS"}, {"Primera clase", "LO BÁSICO, PASO A PASO"}, {"Haz un kit", "EN EL PC: perfectos.local"}}};
+            {{"Toca la demo", "LE CERCLE, KIT EN LOS PADS"}, {"Primera clase", "LO BÁSICO, PASO A PASO"}, {"Haz un kit", "EN EL PC: perfectos.local"}},
+            {{"Zagraj demo", "LE CERCLE NA PADACH"}, {"Pierwsza lekcja", "PODSTAWY"}, {"Zrób zestaw", "NA PC: perfectos.local"}},
+            {{"播放演示", "LE CERCLE 鼓组"}, {"第一课", "一步一步学基础"}, {"制作鼓组", "在电脑上：perfectos.local"}},
+            {{"デモを鳴らす", "LE CERCLE のキット"}, {"最初のレッスン", "基本を一歩ずつ"}, {"キットを作る", "PC で：perfectos.local"}},
+            {{"데모 연주", "LE CERCLE 킷"}, {"첫 레슨", "기초를 차근차근"}, {"킷 만들기", "PC에서: perfectos.local"}}};
         static const Icon icons[3] {Icon::Play, Icon::Check, Icon::Pads};
         const auto& here = ways[ui.settings.language % language_count];
         for (unsigned n = 0; n < 3; ++n) m.items[n] = card_item(icons[n], juce::String::fromUTF8(here[n][0]), juce::String::fromUTF8(here[n][1]));
@@ -110,7 +118,7 @@ void draw_menu(Paint& p, const Snapshot& s) {
     }
     if (ui.menu == menu_help_view && !ui.lesson) { // Perfect'OS: HELP, the page's first four things (shell/page_help.h)
         soft_keys(p, SoftKeys {{"BACK", n ? "HERE" : "HELP", "GO"}, 1, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}});
-        const auto& help = page_help(ui.page, ui.settings.language % language_count == 1);
+        const auto& help = page_help(ui.page, ui.settings.language);
         CardSheet m;
         m.chip = "HELP"; m.title = juce::String(menu_page_name(ui.page)).isEmpty() ? juce::String("PERFECT'OS") : juce::String(menu_page_name(ui.page));
         for (unsigned k = 0; k < help_cards; ++k) m.items[k] = card_item(Icon::Check, juce::String::fromUTF8(help[k].name), juce::String::fromUTF8(help[k].line));
@@ -125,7 +133,8 @@ void draw_menu(Paint& p, const Snapshot& s) {
         CardSheet m;
         m.chip = "MENU"; m.title = menu_page_name(ui.page);
         m.detail = "HERE"; m.detail_colour = colour::mid;
-        for (unsigned k = 0; k < n; ++k) m.items[k] = card_item(job_icon(items[k].job), items[k].name, items[k].key, false, items[k].danger);
+        for (unsigned k = 0; k < n; ++k) // a game controller has none of the MPC's shortcuts (melodee/console/): left out
+            m.items[k] = card_item(job_icon(items[k].job), items[k].name, s.ui.console ? "" : items[k].key, false, items[k].danger);
         m.count = n; m.current = ui.menu_row % n;
         card_sheet(p, m);
         return;
@@ -172,7 +181,7 @@ void draw_menu(Paint& p, const Snapshot& s) {
     p.fill(zone::pad, fy, fw, 20, colour::panel, 4);
     juce::String name(ui.lesson && lit == 15 ? "LEAVE THE LESSON" : places[lit].name);
     float nw = p.text(name, zone::pad + 6, fy + 3, fw - 12, 14, caps_text(colour::text));
-    juce::String key = places[lit].key[0] ? juce::String::fromUTF8("\xc2\xb7 ") + places[lit].key : juce::String();
+    juce::String key = places[lit].key[0] && !s.ui.console ? juce::String::fromUTF8("\xc2\xb7 ") + places[lit].key : juce::String();
     if (lit == 15 && !ui.lesson) key = juce::String::fromUTF8("\xc2\xb7 ") + juce::String(lesson_shown) + " LESSONS";
     p.text(key, zone::pad + 6 + nw + 5, fy + 3, fw - 17 - nw, 14, p.fit(key, caps_text(colour::mid), fw - 17 - nw, type::floor));
 }

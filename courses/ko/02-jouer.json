@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "연주하기",
+  "minutes": 12,
+  "intro": "킷을 연주하며 치는 힘을 느껴 보고, 뱅크와 킷을 바꾸고, 16 Levels로 소리 하나를 펼친 다음, 패드의 음높이와 볼륨을 조절해요.",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "패드",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "킷은 상자 하나에 담은 드럼 세트예요. 패드마다 소리가 하나씩 들어 있는 소리 모음이죠. 일 번 트랙에 MPC의 기본 킷을 하나 불러오고 있어요.",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "왼쪽 맨 아래의 일 번 패드를 치세요. 보통 낮게 쿵 울리는 킥 드럼이에요. 소리가 너무 작으면 Main Volume을 올리세요.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "다른 패드도 하나씩 쳐 보세요. 이 번 패드는 보통 탁 하는 스네어예요. 패드마다 다른 소리가 나요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "패드는 피아노 건반처럼 치는 힘을 느껴요. 이걸 벨로시티라고 해요. 살짝 건드리면 일, 세게 치면 백이십칠이에요. 일 번 패드를 아주 살살 친 다음, 힘 있게 쳐 보세요.",
+          "plus": "어떻게 쳐도 소리 크기가 똑같다면 Full Level이 켜져 있을 수 있어요. Shift와 1번 패드로 켜고 꺼요.",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "뱅크",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Sample 버튼을 누르고 있으세요. Pads 페이지가 보여요. 뱅크의 패드 열여섯 개가 이름과 파형과 함께 나와요. 맨 위 제목 줄에는 Bank A라고 나와요. Sample 버튼에서 손을 떼면 돌아가요."
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "드럼 킷에 패드 열여섯 개는 조금 부족해요. 킷 하나에는 패드가 백스물여덟 개 있어요. A부터 H까지 여덟 개의 뱅크에 열여섯 개씩 들어 있어요. Pad Bank를 짧게 눌러 B 뱅크로 가세요.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "일 번 패드를 치세요. B 뱅크에서는 다른 소리가 나요. 뱅크가 비어 있으면 아무 소리도 안 나요. Main Volume 근처에 있는 A부터 H까지의 글자가 지금 고른 뱅크를 알려 줘요."
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "A 뱅크로 돌아가려면 Shift를 누른 채 Pad Bank를 짧게 누르세요. 주의하세요. Pad Bank를 누르고 있으면 트랙을 고르게 되고, 뱅크는 바뀌지 않아요.",
+          "plus": "킷 페이지에서는 마이너스와 플러스 버튼으로도 뱅크를 바꿀 수 있어요."
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "킷 바꾸기",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "다른 기본 킷을 골라 볼게요. Sample Select를 누르세요. 샘플 브라우저가 열리고, 제목 줄에 파일이 들어갈 패드가 나와요.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B3 THEN B2",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "화면 위의 오른쪽 버튼, B3를 Internal이 보일 때까지 누르세요. MPC에 들어 있는 기본 사운드예요. 그다음 B2, Preview를 누르세요. 이제 파일로 옮겨 갈 때마다 소리가 나요. 그런 다음 엔코더를 눌러 계속하세요."
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "엔코더를 돌려 목록을 넘겨 보세요. 폴더로 간 다음 엔코더를 누르면 폴더가 열려요. 폴더를 잘못 골랐다면 B1으로 다시 올라가세요."
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "폴더 안에서는 킷이 먼저 나와요. 패드 아이콘이 있는 줄이에요. 엔코더를 돌려 킷으로 간 다음, 엔코더를 누르세요. Load Kit 창이 열려요."
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "엔코더를 돌려 Whole Kit으로 간 다음, 엔코더를 누르세요. 킷 전체가 색깔까지 함께 지금 패드를 대신해요. B1, Back을 누르면 아무것도 불러오지 않고 창이 닫혀요."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Sample Select를 다시 눌러 브라우저를 닫으세요."
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "새 킷을 패드로 연주해 보세요. 이전 킷이 더 좋았나요? 그럼 Shift를 누른 채 마이너스 버튼을 눌러 불러오기를 취소하세요. 계속하려면 엔코더를 누르세요."
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sixteen Levels는 마지막으로 친 패드의 소리를 열여섯 개 패드에 펼쳐 줘요. 먼저 이 번 패드를 치세요."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Sixteen Levels를 짧게 누르세요. 제목 줄에 Levels가 나와요. 이제 모든 패드가 이 번 패드의 소리를 저마다 다른 세기로 내요."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "일 번 패드를 친 다음, 십육 번 패드를 치세요. 일 번에서 십육 번으로 갈수록 같은 소리가 점점 커져요. 손끝에 볼륨 계단이 놓인 셈이에요."
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Sixteen Levels를 누른 채 K1을 돌려 Tune으로 맞추세요. 손을 떼고 연주해 보세요. 패드마다 반음씩 올라가서 작은 건반 같아요. 같은 방법으로 Velocity로 되돌린 다음, 엔코더를 눌러 계속하세요.",
+          "plus": "Sixteen Levels를 누르고 있으면 K2와 K3에 Low와 High도 나와요."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Sixteen Levels를 짧게 눌러 원래 킷으로 돌아가세요. 패드마다 다시 자기 소리가 나요."
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "음높이와 볼륨",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "이제 패드 하나를 조절해 볼게요. 일 번 패드를 쳐서 고르세요."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Sample 버튼을 누르세요. 일 번 패드의 Trim 페이지가 파형과 함께 보여요.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "화면 위의 왼쪽 버튼, B1을 누르세요. 라벨이 Tune으로 바뀌어요. K1은 음높이를 반음 단위로 조절하고, K2는 미세하게 조율해요.",
+          "plus": "레슨 밖의 Full 모드에서는 B1을 누르면 Tune 전에 Layers가 먼저 나와요."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "K1 노브를 왼쪽으로 몇 칸 돌리세요.",
+          "plus": "Erase를 누른 채 K1을 돌리면 값이 기본 설정으로 돌아가요."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "일 번 패드를 치세요. 킥 드럼이 더 낮아졌어요. 오른쪽으로 돌리면 더 높아져요."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "화면 위의 오른쪽 버튼, B3, Mix를 누르세요. 이 페이지에서는 패드의 볼륨과 팬을 조절해요.",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "패드의 볼륨인 K1을 돌린 다음, 일 번 패드를 쳐서 더 커졌는지 작아졌는지 들어 보세요. K3는 소리를 왼쪽이나 오른쪽에 놓아요."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "마지막으로 빠른 방법 하나를 알려 드릴게요. Sample 버튼을 누른 채 K1과 K2를 돌리세요. 마지막으로 친 패드의 음높이와 볼륨이 바뀌어요. Sample 버튼을 누르고 있는 동안에는 패드를 쳐도 소리는 안 나고 선택만 돼요. 마치려면 엔코더를 누르세요."
+        }
+      ]
+    }
+  ]
+}

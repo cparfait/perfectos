@@ -128,7 +128,7 @@
             "type": "Etat",
             "quoi": "explication"
           },
-          "voix": "La page Record montre aussi les entrées. Avant une prise, elle les dessine comme des prises jack, et celle que tu écoutes s'allume. B2, Input FX, ferait passer l'entrée dans les effets de Knob FX : n'y touche pas pour l'instant. Appuie sur la molette pour continuer."
+          "voix": "La page Record montre aussi les entrées. Avant une prise, elle les dessine comme des prises jack, et celle que tu écoutes s'allume. B2, FX, ouvre les effets de l'entrée : n'y touche pas pour l'instant. Appuie sur la molette pour continuer."
         },
         {
           "geste": "TURN K1",
@@ -257,7 +257,7 @@
             "quoi": "explication"
           },
           "voix": "Au départ, les tranches sont en Poly : elles peuvent se superposer. Pour choisir autre chose, Mono, Kit ou une autre banque, maintiens B3 sur la page Chop : la fenêtre To Pads s'ouvre. Shift plus moins annule. Appuie sur la molette pour continuer.",
-          "plus": "Mono joue une tranche à la fois, Kit regroupe les sons qui se ressemblent. La carte Pattern allumée écrit aussi un pattern qui rejoue la boucle d'origine."
+          "plus": "Mono joue une tranche à la fois, Kit regroupe les sons qui se ressemblent. La carte Clip allumée écrit aussi un clip qui rejoue la boucle d'origine."
         }
       ]
     },
@@ -272,8 +272,8 @@
             "id": 1,
             "avec": "Seq"
           },
-          "voix": "Une boucle découpée devient un instrument. Lance un pattern vide : maintiens Seq et appuie sur le pad 2. Le pad devient vif, le pattern 2 est lancé.",
-          "plus": "Un pattern vide démarre avec la longueur de celui qui jouait.",
+          "voix": "Une boucle découpée devient un instrument. Lance un clip vide : maintiens Seq et appuie sur le pad 2. Le pad devient vif, le clip 2 est lancé.",
+          "plus": "Un clip vide démarre avec la longueur de celui qui jouait.",
           "termes": [
             "pattern"
           ]

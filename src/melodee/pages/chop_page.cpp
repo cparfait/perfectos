@@ -138,13 +138,13 @@ void draw(Paint& p, const Snapshot& s) {
         h.left.push_back(pill(Icon::Pads, "BANK " + juce::String::charToString(juce::juce_wchar('A' + slice_bank(s.ui.chop_slice))), colour::text));
     h.right.push_back(tag_of(s, s.ui.track));
     if (s.ui.sheet_open && slices.count) frame(p, s, {{"BACK", "", ""}, -1, c, {KeyIcon::Back, KeyIcon::None, KeyIcon::None}}, h); // TO PADS' cards
-    else if (s.ui.shift) frame(p, s, {{"EXTRACT", "SPLIT", "MERGE"}, -1, c}, h);
     else {
         // B1 CANCEL: the slices as Chop opened with them (D14-A; while CLEAN separates, CLEAN called off); B2 CLEAN on
         // Auto, PREVIEW on the other types; each a toggle, its LED lit while on.
         const bool auto_type = s.ui.chop_mode == ChopMode::Auto, clean = auto_type && !s.ui.chop_cleaning;
-        SoftKeys keys {{"CANCEL", clean ? "CLEAN" : auto_type ? "" : "PREVIEW", "TO PADS"}, 2, colour::text,
+        SoftKeys keys {{"CANCEL", clean ? "CLEAN" : auto_type ? "" : "PREVIEW", "TO PADS"}, -1, colour::text,
                        {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}};
+        keys.bright = 4;
         if (clean) {
             keys.toggles = 2;
             keys.lit = s.ui.chop_clean && s.ui.chop_clean_for == s.ui.chop_sample && s.ui.chop_clean_slot >= 0 ? 2 : 0;
@@ -152,7 +152,7 @@ void draw(Paint& p, const Snapshot& s) {
             keys.toggles = 2;
             keys.lit = s.ui.settings.chop_preview ? 2 : 0;
         }
-        frame(p, s, keys, h);
+        frame(p, s, key_rows(s, std::move(keys), SoftKeys {{"EXTRACT", "SPLIT", "MERGE"}, -1, c}), h);
     }
     float x = zone::pad, w = zone::width - 2 * zone::pad;
     // The file's length at the top right: drawn after the slice's chip, and left out where the chip covers it.
@@ -349,7 +349,7 @@ void draw(Paint& p, const Snapshot& s) {
         const size_t sounds = kit_sounds(slices, frames, s.sample.hits, s.sample.hit_count, s.sample.autos).size();
         m.items[3] = card_item(Icon::Pads, slice_play_name(SlicePlay::Kit), juce::String(sounds) + (sounds == 1 ? " sound" : " sounds"));
         const bool pattern = s.ui.settings.slice_pattern; // Push turns it on or off; the cards stay
-        m.items[to_pads_pattern] = card_toggle(Icon::Pattern, "PATTERN", pattern);
+        m.items[to_pads_pattern] = card_toggle(Icon::Pattern, "CLIP", pattern);
         m.count = to_pads_rows; m.current = s.ui.sheet_row % m.count;
         card_sheet(p, m);
     }
@@ -423,28 +423,8 @@ void soft(Context& c, int key) {
     if (ui.sheet_open) { if (key == 0) c.back(); return; } // TO PADS' cards: B1 BACK; the wheel and Push do the rest
     if (ui.shift) {
         if (key == 0) c.extract_slice();
-        if (key == 1) c.chop_change(ui.chop_slice, [&c] { // slice hits on it and after: asked first (issue 24)
-            auto& ui = c.ui;
-            uint32_t frames = ui.chop_sample < sample_slots ? c.project.samples[ui.chop_sample].frames : 0;
-            if (ui.slices.split(ui.chop_slice, frames)) {
-                if (stock_sample_mode()) ui.chop_mode = ChopMode::Manual; // the stock app's: a slice edited makes the type Manual
-                unsigned cut = ui.chop_slice + 1u; // the new cut, onto a zero crossing with Zero Snap on
-                ui.slices.move_start(cut, c.zero_cut(ui.slices.start[cut]), frames);
-                ui.chop_hand.pin(ui.slices.start[cut]); // a cut by hand: it stays through a new chop
-            }
-            else c.notice(ui::Icon::Ban, "Too short");
-        });
-        if (key == 2) {
-            if (ui.chop_slice == 0) { c.notice(ui::Icon::Ban, "First slice"); return; } // none before it to merge with
-            c.chop_change(ui.chop_slice - 1u, [&c] { // slice hits on the one before and after: asked first (issue 24)
-                auto& ui = c.ui;
-                if (ui.chop_slice == 0 || ui.chop_slice >= ui.slices.count) return;
-                if (stock_sample_mode()) ui.chop_mode = ChopMode::Manual;
-                ui.chop_hand.take_out(ui.slices.start[ui.chop_slice]); // a new chop leaves it out
-                ui.slices.remove(ui.chop_slice);
-                ui.chop_slice = uint8_t(ui.chop_slice - 1);
-            });
-        }
+        if (key == 1) chop_split(c);
+        if (key == 2) chop_merge(c);
         return;
     }
     if (stock_sample_mode()) { // the stock app's Chop: B1-B3 its Sample mode groups (B1 Mix after Chop, B2 Tune, B3 Filter)
@@ -463,6 +443,32 @@ void soft(Context& c, int key) {
     if (key == 2 && ui.slices.count) to_pads_press(ui.to_pads_hold, c.now); // a tap lays them as it is let go, held the sheet
 }
 } // namespace
+
+void chop_split(Context& c) {
+    c.chop_change(c.ui.chop_slice, [&c] { // slice hits on it and after: asked first (issue 24)
+        auto& ui = c.ui;
+        uint32_t frames = ui.chop_sample < sample_slots ? c.project.samples[ui.chop_sample].frames : 0;
+        if (ui.slices.split(ui.chop_slice, frames)) {
+            if (stock_sample_mode()) ui.chop_mode = ChopMode::Manual; // the stock app's: a slice edited makes the type Manual
+            unsigned cut = ui.chop_slice + 1u; // the new cut, onto a zero crossing with Zero Snap on
+            ui.slices.move_start(cut, c.zero_cut(ui.slices.start[cut]), frames);
+            ui.chop_hand.pin(ui.slices.start[cut]); // a cut by hand: it stays through a new chop
+        }
+        else c.notice(ui::Icon::Ban, "Too short");
+    });
+}
+
+void chop_merge(Context& c) {
+    if (c.ui.chop_slice == 0) { c.notice(ui::Icon::Ban, "First slice"); return; } // none before it to merge with
+    c.chop_change(c.ui.chop_slice - 1u, [&c] { // slice hits on the one before and after: asked first (issue 24)
+        auto& ui = c.ui;
+        if (ui.chop_slice == 0 || ui.chop_slice >= ui.slices.count) return;
+        if (stock_sample_mode()) ui.chop_mode = ChopMode::Manual;
+        ui.chop_hand.take_out(ui.slices.start[ui.chop_slice]); // a new chop leaves it out
+        ui.slices.remove(ui.chop_slice);
+        ui.chop_slice = uint8_t(ui.chop_slice - 1);
+    });
+}
 
 // B3 held on Chop: TO PADS' sheet asks POLY, MONO, THRU or KIT, from the bank of the kit's first free pad.
 void chop_to_pads_sheet(Context& c) {

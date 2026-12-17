@@ -285,7 +285,7 @@
             "quoi": "libre"
           },
           "voix": "Pulsa Pad FX. Cada pad se convierte en un efecto puntual, un punch. Mantén un pad: el efecto suena mientras lo mantienes, más profundo si aprietas fuerte. Luego pulsa Sample para que los pads vuelvan a tocar tus sonidos, y después pulsa la rueda.",
-          "plus": "B2 elige entre el máster y la pista seleccionada. B3, Keep, guarda en el patrón los punches de la última pasada."
+          "plus": "B2 elige entre el máster y la pista seleccionada. B3, Keep, guarda en el clip los punches de la última pasada."
         },
         {
           "geste": "PRESS STOP",

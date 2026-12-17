@@ -8,10 +8,12 @@
                           MIDI drivers) is left out. The Makefile builds it, src/melodee/quest/quest.cpp runs it.
   build/quest/tests       its core tests, for tests/test_quest.py
   build/quest/cartridges  its three cartridges, each with a LICENSE.txt and, as cartridge.<code>.json, its exercises
-                          in the lessons' other languages. tools/make_release.py ships them.
+                          in the lessons' other languages, in the core's bytes. tools/make_release.py ships them.
 
 The translations are tools/quest_<code>.json: "exercises", the cartridges' texts, and "screens", the core's, each by its
 English. What has none shows in English: the games', keys' and effects' names.
+The core's letters are a byte each, six pixels wide: encoded() says which byte stands for which accented letter. A Chinese,
+Japanese or Korean one is two bytes, so it takes twice the width (its pictures: tools/quest_glyphs.txt).
 
 Cartridges 01 and 02 have drum hits taken from Dirt-Samples, which has no licence. Those hits are left out; new ones are
 synthesized in their place by MPC Quest's own generator (tools/gen_genre_packs.py, MIT), at the level of the ones they
@@ -40,8 +42,9 @@ LABELS = [
     ("engine.cpp", '"EXPORTED TO MPC SANDBOX! (WAV+XPM)"', '"SAVED ON THE CARD (WAV+XPM)"'),
 ]
 
-# Its 5x7 font is ASCII: a byte over 0xA0 (Latin-1; quest.cpp and screens() make it of UTF-8) is drawn as the plain letter
-# and its mark, which stands above it or, for a small letter, in the two rows over its body.
+# Its 5x7 font is ASCII: a byte over 0xA0 (Latin-1, with POLISH in the place of signs no text has) is drawn as the plain
+# letter and its mark, which stands above it or, for a small letter, in the two rows over its body.
+POLISH = "ĄĆĘŁŃŚŹŻąćęłńśźż" # from 0xA2
 ACCENTS = r"""    void draw_accented(int x, int y, uint8_t c, uint32_t col, int scale) {
         auto dot = [&](int gx, int gy) { fill_rect(x + gx * scale, y + gy * scale, scale, scale, col); };
         if (c == 0xA1 || c == 0xBF) { // ! and ? upside down
@@ -49,6 +52,17 @@ ACCENTS = r"""    void draw_accented(int x, int y, uint8_t c, uint32_t col, int 
             for (int gx = 0; gx < 5; ++gx)
                 for (int gy = 0; gy < 7; ++gy)
                     if (glyph[gx] & (1u << gy)) dot(4 - gx, 6 - gy);
+            return;
+        }
+        if (c >= 0xA2 && c < 0xB2) { // POLISH: o an ogonek, / a stroke, 2 an acute, . a dot
+            const int n = c - 0xA2;
+            const char letter = "ACELNSZZacelnszz"[n], mark = "o2o/222.o2o/222."[n];
+            draw_char(x, y, letter, col, scale);
+            const int top = n >= 8 ? 0 : -3;
+            if (mark == 'o') { dot(3, 7); dot(4, 8); }
+            else if (mark == '/') { const int at = n >= 8 ? 2 : 0; dot(at + 1, 2); dot(at - 1, 4); if (n < 8) dot(at + 2, 1); }
+            else if (mark == '.') dot(2, n >= 8 ? 0 : -2);
+            else { dot(3, top); dot(2, top + 1); }
             return;
         }
         if (c < 0xC0) { draw_char(x, y, '?', col, scale); return; }
@@ -70,8 +84,40 @@ ACCENTS = r"""    void draw_accented(int x, int y, uint8_t c, uint32_t col, int 
 
 """
 
+# A letter of two bytes (tr.cpp's glyph()): the first 0x80 to 0x9F, the second 0xA0 to 0xFF, so half of one is never taken
+# for another letter.
+EASTERN = r"""    void draw_eastern(int x, int y, const uint8_t* shades, uint32_t col, int scale) {
+        if (!shades) return;
+        for (int n = 0; n < 144; ++n) {
+            const int shade = (shades[n / 2] >> (n % 2 ? 0 : 4)) & 15;
+            if (shade) blend_rect(x + n % 12 * scale, y + (n / 12 - 2) * scale, scale, scale, col, uint8_t(shade * 17));
+        }
+    }
+
+"""
+DRAW = ("""            draw_char(cx, y, s[i], col, scale);
+            cx += 6 * scale;
+""", """            if (is_lead(s[i])) { // two bytes, two letters' width; alone it was cut: nothing
+                if (!s[i + 1] || i + 2 > max_chars) break;
+                draw_eastern(cx, y, glyph(s + i), col, scale);
+                cx += 12 * scale;
+                ++i;
+                continue;
+            }
+            draw_char(cx, y, s[i], col, scale);
+            cx += 6 * scale;
+""")
+# Chinese and Japanese lines end anywhere but before a closing sign; Korean ones, as the others, at a space.
+WRAP = ("""                size_t sp = end;
+                while (sp > pos && s[sp] != ' ') --sp;
+""", """                size_t sp = end;
+                while (sp > pos && s[sp] != ' ' && !line_may_end(s, sp)) --sp;
+                if (sp == pos) // one word longer than the line: cut, not inside a letter
+                    end -= end > pos + 1 && is_lead(s[end - 1]);
+""")
+
 # The lessons' languages after English, in Settings::language_codes' order.
-LANGUAGES = ("fr", "de", "it", "es")
+LANGUAGES = ("fr", "de", "it", "es", "pl", "zh", "ja", "ko")
 TEXTS = ("title", "subtitle", "tip", "scenario", "what", "when", "label", "cue") # a cartridge's, the exercises'
 
 ORIGIN = "From MPC Quest by mattaereal (https://github.com/mattaereal/mpc-quest), commit " + REVISION + ".\n"
@@ -167,24 +213,77 @@ def replaced(text, old, new, what):
     return text.replace(old, new)
 
 
-def screens(core, tables):
+def glyphs():
+    """The letters of two bytes by language, in the order of their numbers."""
+    found = {code: {} for code in LANGUAGES}
+    for line in (ROOT / "tools/quest_glyphs.txt").read_text(encoding="utf-8").splitlines():
+        code, letter, pixels = line.split(" ")
+        found[code][letter] = pixels
+    return found
+
+
+def encoded(text, letters=()):
+    """A text in the core's bytes; `letters`: the language's of two bytes."""
+    numbers = {c: n for n, c in enumerate(letters)}
+    out = bytearray()
+    for c in text:
+        if c in POLISH:
+            out.append(0xA2 + POLISH.index(c))
+        elif c in numbers:
+            out += bytes((0x80 + numbers[c] // 96, 0xA0 + numbers[c] % 96))
+        elif ord(c) < 127 or c in "¡¿" or 0xC0 <= ord(c) <= 0xFF:
+            out.append(ord(c))
+        else:
+            raise RuntimeError(f"MPC Quest has no letter {c} ({text}): run tools/quest_glyphs.py")
+    return bytes(out)
+
+
+def screens(core, tables, letters):
     """The core's own texts by language: tr() looks a text up as it is drawn (renderer.cpp's Canvas), and the pieces a
     longer one is made of as they are put together."""
-    keys = sorted(tables[LANGUAGES[0]], key=lambda k: k.encode("latin-1"))
+    keys = sorted(tables[LANGUAGES[0]], key=encoded)
     for code in LANGUAGES:
-        if sorted(tables[code], key=lambda k: k.encode("latin-1")) != keys:
+        if sorted(tables[code], key=encoded) != keys:
             raise RuntimeError(f"tools/quest_{code}.json has other screens than quest_{LANGUAGES[0]}.json")
 
-    def literal(text):
-        return '"' + "".join(chr(b) if 32 <= b < 127 and chr(b) not in '"\\?' else f"\\{b:03o}" for b in text.encode("latin-1")) + '"'
-    rows = "".join("    {" + ", ".join(literal(t) for t in [k] + [tables[c][k] for c in LANGUAGES]) + "},\n" for k in keys)
-    (core / "tr.cpp").write_text(f"""// Made by tools/quest.py from tools/quest_<code>.json, Latin-1.
+    def literal(text, code="fr"):
+        return '"' + "".join(chr(b) if 32 <= b < 127 and chr(b) not in '"\\?' else f"\\{b:03o}" for b in encoded(text, letters[code])) + '"'
+    rows = "".join("    {" + ", ".join([literal(k)] + [literal(tables[c][k], c) for c in LANGUAGES]) + "},\n" for k in keys)
+    pictures = ""
+    for code in LANGUAGES:
+        if not letters[code]:
+            continue
+        if len(letters[code]) > 32 * 96:
+            raise RuntimeError(f"MPC Quest: too many letters in {code}")
+        pictures += f"static const Glyph glyphs_{code}[] = {{\n" + "".join(
+            f"    {{{0 if c in '，。、！？：；）」ー・々ぁぃぅぇぉっゃゅょァィゥェォッャュョ' else 2 if 0xAC00 <= ord(c) < 0xD7A4 else 1}, {{"
+            + ", ".join("0x" + pixels[n:n + 2] for n in range(0, 144, 2)) + "}},\n" for c, pixels in letters[code].items()) + "};\n"
+    sets = ", ".join(f"{{glyphs_{c}, sizeof glyphs_{c} / sizeof *glyphs_{c}}}" if letters[c] else "{nullptr, 0}" for c in LANGUAGES)
+    (core / "tr.cpp").write_text(f"""// Made by tools/quest.py from tools/quest_<code>.json and tools/quest_glyphs.txt, in the bytes of its encoded().
 #include "math_util.h"
 #include <cstring>
 namespace mq {{
 static const char* const rows[][{len(LANGUAGES) + 1}] = {{
 {rows}}};
 static unsigned language = 0;
+
+// Before it a line may: 0 not end, 1 end, 2 end at a space alone.
+struct Glyph {{ uint8_t ends; uint8_t shades[72]; }};
+{pictures}static const struct {{ const Glyph* glyphs; size_t count; }} sets[] = {{{{nullptr, 0}}, {sets}}};
+static const Glyph* find(const char* s) {{
+    const uint8_t a = uint8_t(s[0]), b = uint8_t(s[1]);
+    const size_t n = size_t(a - 0x80) * 96 + (b - 0xA0);
+    return is_lead(s[0]) && b >= 0xA0 && n < sets[language].count ? sets[language].glyphs + n : nullptr;
+}}
+const uint8_t* glyph(const char* s) {{ const Glyph* g = find(s); return g ? g->shades : nullptr; }}
+bool line_may_end(const char* s, size_t at) {{
+    if (!at || is_lead(s[at - 1])) return false; // inside a letter
+    const Glyph* next = find(s + at);
+    const Glyph* last = at > 1 ? find(s + at - 2) : nullptr;
+    if (next) return next->ends == 1;
+    return last && last->ends < 2 && uint8_t(s[at]) > ' ' && !std::strchr(".,:;!?)", s[at]);
+}}
+
 void set_language(unsigned n) {{ language = n <= {len(LANGUAGES)} ? n : 0; }}
 const char* tr(const char* text) {{
     if (!language || !text || !*text) return text;
@@ -202,7 +301,10 @@ const char* tr(const char* text) {{
     path = core / "math_util.h"
     path.write_text(replaced(path.read_text(encoding="utf-8"), "inline size_t str_len(const char* s) {",
                              "// tools/quest.py's tr.cpp: a text in the language set (0 English).\nvoid set_language(unsigned n);\n"
-                             "const char* tr(const char* text);\n\ninline size_t str_len(const char* s) {", "math_util.h"),
+                             "const char* tr(const char* text);\n"
+                             "// A Chinese, Japanese or Korean letter is two bytes: its 12 x 12 shades, and where a line may end.\n"
+                             "inline bool is_lead(char c) { return uint8_t(c) >= 0x80 && uint8_t(c) < 0xA0; }\n"
+                             "const uint8_t* glyph(const char* s);\nbool line_may_end(const char* s, size_t at);\n\ninline size_t str_len(const char* s) {", "math_util.h"),
                     encoding="utf-8", newline="\n")
     for name in ("renderer.cpp", "engine.cpp"):
         path = core / name
@@ -219,11 +321,13 @@ const char* tr(const char* text) {{
         text = re.sub(r'(?m)^ *(?:if \([^;"]*\) |else )?str_(?:append|copy)\(.*$', lambda m: re.sub(r'(?<!tr\()"([^"\\\n]*)"', piece, m.group(0)), text)
         if name == "renderer.cpp":
             text = replaced(text, "    void draw_char(int x, int y, char c, uint32_t col, int scale = 1) {\n",
-                            ACCENTS + "    void draw_char(int x, int y, char c, uint32_t col, int scale = 1) {\n"
+                            EASTERN + ACCENTS + "    void draw_char(int x, int y, char c, uint32_t col, int scale = 1) {\n"
                             "        if (uint8_t(c) > 0xA0) { draw_accented(x, y, uint8_t(c), col, scale); return; }\n", name)
             for line in ("        if (!s || !*s) return 0;\n", "        if (!s) return;\n        int cx = x;\n",
                          "        if (!s || max_cols <= 0) return;\n"):
                 text = replaced(text, line, "        s = tr(s);\n" + line, name)
+            for old, new in (DRAW, WRAP):
+                text = replaced(text, old, new, name)
         path.write_text(text, encoding="utf-8", newline="\n")
 
 
@@ -231,7 +335,7 @@ def prepare(root=ROOT):
     clone, out = Path(root) / "build/deps/mpc-quest", Path(root) / "build/quest"
     stamp = REVISION_FULL + "\n" + Path(__file__).read_text(encoding="utf-8")
     languages = {code: (Path(root) / f"tools/quest_{code}.json").read_text(encoding="utf-8") for code in LANGUAGES}
-    stamp += "".join(languages.values())
+    stamp += "".join(languages.values()) + (ROOT / "tools/quest_glyphs.txt").read_text(encoding="utf-8")
     if (out / "stamp").is_file() and (out / "stamp").read_text(encoding="utf-8") == stamp:
         return
     fetch(clone)
@@ -246,12 +350,13 @@ def prepare(root=ROOT):
         text = path.read_text(encoding="utf-8")
         path.write_text(replaced(text, old, new, name), encoding="utf-8", newline="\n")
     languages = {code: json.loads(text) for code, text in languages.items()}
-    screens(out / "src/core", {code: texts["screens"] for code, texts in languages.items()})
+    letters = glyphs()
+    screens(out / "src/core", {code: texts["screens"] for code, texts in languages.items()}, letters)
     for path in sorted((out / "cartridges").glob("*/cartridge.json")):
         cartridge = json.loads(path.read_text(encoding="utf-8"))
         for code, texts in languages.items():
-            path.with_name(f"cartridge.{code}.json").write_text(
-                json.dumps(translated(cartridge, texts["exercises"]), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+            text = json.dumps(translated(cartridge, texts["exercises"]), ensure_ascii=False, indent=1) + "\n"
+            path.with_name(f"cartridge.{code}.json").write_bytes(b"\n".join(encoded(line, letters[code]) for line in text.split("\n")))
     g = generator(clone)
     for cartridge, hits in drums(g).items():
         for name, samples in hits.items():

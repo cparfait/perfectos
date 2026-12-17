@@ -1,0 +1,336 @@
+{
+  "id": "04-construire",
+  "titre": "Budowanie",
+  "minutes": 14,
+  "intro": "Rozłożysz dźwięki na kilka ścieżek, zbudujesz zwrotkę i refren, będziesz je przełączać na żywo, wyciszysz ścieżki i sprawisz, że dwa hi-haty będą się nawzajem ucinać.",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "Ścieżka na grupę",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Wczytuję zestaw perkusyjny na ścieżkę 1. Pomyśl o małym zespole: każdy muzyk ma swój instrument i to jest ścieżka. Na każdej ścieżce umieszczasz jedną rodzinę dźwięków, żeby ustawiać ją albo wyciszać bez ruszania pozostałych.",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Najpierw potrzebna jest pętla perkusji. Zrób tak, jak w poprzednim module: Seq Record, potem Play, zagraj stopę i werbel, potem Seq Record, żeby skończyć nagrywanie, i Stop. Następnie wciśnij enkoder.",
+          "plus": "Żeby mieć pętlę na dwa takty, przytrzymaj Seq i obróć K1 przed nagraniem.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "Przytrzymaj Pad Bank i naciśnij pad 2, żeby wybrać ścieżkę 2. Jest pusta, więc ekran proponuje rodzaje ścieżek: Drum, Keygroup, Plugin, MIDI i Audio. Ostatni kafelek, Learn, prowadzi z powrotem do lekcji."
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obróć enkoder do Drum, czyli ścieżki z zestawem dla innej rodziny dźwięków, a potem wciśnij enkoder.",
+          "plus": "B1, Cancel, wraca do najbliższej ścieżki, która nie jest pusta."
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ekran proponuje teraz źródła zestawu. Obróć enkoder do Card, a potem go wciśnij. Otwiera się przeglądarka sampli.",
+          "plus": "Empty tworzy zestaw bez żadnych dźwięków. Input otwiera nagrywanie jego pierwszego sampla. B1, Back, wraca do rodzajów."
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Obracaj enkoder, żeby przeglądać listę. Jeśli twoja karta jest pusta, naciśnij B3, żeby przejść do dźwięków fabrycznych. Na folderze z perkusjonaliami wciśnij enkoder, żeby go otworzyć.",
+          "plus": "B1 przechodzi o jeden folder wyżej. B2 odtwarza każdy plik, gdy na niego wchodzisz."
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Przejdź na dźwięk shakera, tamburynu albo kongi, przytrzymaj Shift i uderz w pad: dźwięk wczytuje się na następny pusty pad. Wczytaj dwa lub trzy dźwięki. Naciśnij Sample Select, żeby zamknąć przeglądarkę, a potem wciśnij enkoder."
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Naciśnij Play, potem Seq Record, i zagraj perkusjonalia na tle perkusji. Naciśnij Seq Record, żeby skończyć, a potem Stop. Każda ścieżka ma nagranie we własnym klipie. Następnie wciśnij enkoder.",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "Zwrotka i refren",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Każdy muzyk ma teczkę z nutami: każda kartka to klip, czyli nuty jednej ścieżki. Scena mówi, który klip gra na której ścieżce. Naciśnij Seq: strona Scenes pokazuje szesnaście scen, ułożonych jak pady.",
+          "plus": "Jeśli otworzy się inna strona scen, naciśnij jeszcze raz Seq, żeby przejść do Scenes.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Naciśnij B1, lewy przycisk nad ekranem. Widzisz stronę Clips wybranej ścieżki, ze sceną 1 w nagłówku. Po prawej są wszystkie ścieżki i klipy, które na nich grają. Zabarwione pola zawierają nuty."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Naciśnij jeszcze raz B1, żeby wrócić do Scenes."
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij B2, Capture. Scena, którą za chwilę wybierzesz, zachowa klipy, które teraz grają.",
+          "plus": "B1, Cancel, rezygnuje przed wyborem pada. Żadne nuty nie są kopiowane, a wystarczy jedno cofnięcie."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Uderz w pad 1. Pole sceny 1 zabarwia się: jest w nim twoja zwrotka."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Uderz w pad 2. Nie słychać żadnej zmiany i to normalne: nowa scena niczego nie zawiera. Ale teraz to ona jest bieżącą sceną i do niej trafi następna zmiana."
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "Na tej stronie minus i plus wybierają ścieżkę. Naciśnij minus, żeby wrócić do ścieżki 1, perkusji.",
+          "plus": "Gdzie indziej przytrzymany Pad Bank plus pad też wybiera ścieżkę."
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Skopiujmy klip perkusji na refren. Przytrzymaj Seq, naciśnij Shift razem z Erase, potem pad 1 i pad 2. Puść wszystko. Następnie przytrzymaj Seq i naciśnij pad 2: kopia jest uruchomiona. Potem wciśnij enkoder.",
+          "plus": "Przy przytrzymanym Seq słabo świecący pad zawiera nuty, a jasny pad to klip, który gra. Sceny korzystają ze wspólnych klipów: praca na kopii chroni zwrotkę."
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Naciśnij Sample, żeby wrócić na Stage, gdzie pady grają perkusję. Naciśnij Play, potem Seq Record, i dodaj kilka uderzeń werbla albo talerza crash. Naciśnij Seq Record, żeby skończyć nagrywanie, i nie zatrzymuj odtwarzania. Następnie wciśnij enkoder."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "To twój refren. Zwrotka się nie zmieniła, bo praca szła na kopii. Naciśnij Seq, żeby wrócić na stronę Scenes.",
+          "plus": "Jeśli otworzy się Clips, naciśnij jeszcze raz Seq."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Podczas odtwarzania uderz w pad 1, żeby uruchomić zwrotkę. Pad miga, a zmiana następuje w kolejnym takcie, żeby wszystko zostało w rytmie."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Posłuchaj przez chwilę, potem uderz w pad 2: refren wraca w kolejnym takcie. Przełączasz części na żywo.",
+          "plus": "Z każdej innej strony przytrzymany Seq plus Shift plus pad też uruchamia scenę."
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "Mute i solo",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Otwórz mikser: przytrzymaj Pad FX i naciśnij Knob FX. W mikserze pady oznaczają ścieżki.",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Naciśnij Mute. Wyciszona ścieżka jest jak muzyk, który kładzie ręce na kolanach: milknie, ale nie jest skasowana.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Uderz w pad 2. Robi się czerwony i nie słychać już perkusjonaliów. W trybie mute uderzenie w pad wycisza jego ścieżkę albo ją przywraca.",
+          "plus": "Jeśli w ustawieniach włączone jest Mute quantize, wyciszenie czeka na następny krok siatki, a pad miga."
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i uderz w pad 1. Robi się biały: to solo, słychać tylko perkusję."
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "Przytrzymaj Shift i naciśnij Mute: wszystkie ścieżki wracają naraz, bez solo."
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Naciśnij jeszcze raz Mute, żeby wyjść z trybu mute. Pady znów grają normalnie."
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "Ucinany hi-hat",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Gdy perkusista zamyka hi-hat, otwarty talerz natychmiast milknie. Odtworzymy to za pomocą mute group. Naciśnij Sample, żeby wrócić na stronę Stage ścieżki 1.",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Uderz w pad 3, zamknięty hi-hat. Stage pokazuje teraz strony tego pada."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Naciśnij B2, środkowy przycisk nad ekranem, żeby otworzyć stronę Play. K1 ustawia tam Mono albo Poly, a K2 mute group."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Obróć K2 na grupę 1. Grupa 0 oznacza brak grupy.",
+          "plus": "Mute group ucina inne pady z tej samej grupy, nigdy sam pad."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Teraz uderz w pad otwartego hi-hatu albo długiego talerza i też ustaw go w grupie 1 gałką K2. Uderz w otwarty hi-hat, a zaraz potem w zamknięty: otwarty natychmiast milknie. Wciśnij enkoder, żeby zakończyć.",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

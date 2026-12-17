@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "采样",
+  "minutes": 15,
+  "intro": "你会加载一段循环，留下好听的部分，录下自己的声音，把循环切成切片，再用它们做出新的节奏。",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "加载采样",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "我正在加载一套鼓组。想象一台带剪刀的磁带录音机：你录下一个声音，把磁带剪成几段，每一段放到一个按键下重新播放。这就是采样，MPC 的核心。录下来的那个声音，也叫采样。",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "敲 13 号打击垫，它在左上角：循环就要放到这里。浏览器总是把文件加载到你最后敲的那个打击垫上。"
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "按 Sample Select。采样浏览器打开了，顶部栏显示哪个打击垫会收到文件。"
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B2，也就是 Preview，选到哪个文件就播放哪个文件。B3 在你的卡和原厂声音之间切换。转动转轮来浏览，B1 返回上一层文件夹。按下转轮继续。",
+          "plus": "推杆调试听的音量。你自己的文件最好放在卡上的 PerfectOS、Samples 里。"
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. 在你的卡上放了一段鼓的循环，就在 Samples 里。转动转轮，找到文件 Lesson Drum Loop。如果你在某个文件夹里面，按 B1 返回上一层。选中它以后，按下转轮。"
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "按下转轮，把循环加载到 13 号打击垫上。"
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "再按一次 Sample Select，关闭浏览器。",
+          "plus": "在浏览器里，Shift 加 1 到 15 号打击垫中的任意一个，会把文件加载到下一个空的打击垫上。Shift 加 16 号打击垫始终是打开 Project 页面。"
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "留下好的部分",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "修剪就是设定采样的开头和结尾，可以去掉一段空白，或者只留下一声。按 B1，屏幕上方左边的按键。Trim 页面会显示波形。",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "转动旋钮 K1，把开头往后移。然后敲 13 号打击垫，只听你留下的部分。",
+          "plus": "刚转过 K1 或 K2 之后，用转轮可以非常精细地移动这个点。Shift 加 K1 或 K2 可以放大看这个点。"
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "转动 K2，把结尾往前移。每调一次，就敲一下打击垫听听。"
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "录下你的声音",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "你也可以录自己的声音。按 Sample Record。Record 页面打开了：K1 选择声音来源，K2 设置时长，K3 设置启动阈值。",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Record 页面还会显示输入。录音之前，它把输入画成插孔的样子，你正在监听的那个会亮起来。B2，也就是 FX，会打开输入的效果器：现在先别动它。按下转轮继续。"
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "把 K1 转到 Mic，也就是内置麦克风。如果机器后面接了设备，就转到 Rear。用麦克风的时候，最好插上耳机：监听麦克风时，扬声器不出声。",
+          "plus": "Shift 加 K3 调增益。B1，也就是 Monitor，设置怎么监听输入：Off、Auto 或 On。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "K3 设置阈值：声音超过这个音量，录音才会开始。如果声音太小，就按住 Shift，转动 K3，调整输入的增益。按下转轮继续。"
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "把 K2 转到 Free：想录多久就录多久，安静一段时间后，它也会自己停下来。"
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "敲 14 号打击垫，开始往这个打击垫上录音，然后弄出你的声音：拍拍手，敲敲桌子，或者用嘴说一声嚓。声音超过阈值时，录音就会开始。",
+          "plus": "没有反应？在 Record 页面上把 K3 调低，或者用 Shift 加 K3 调高增益。麦克风和后面的输入不能同时使用。"
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "按 Stop，结束录音。它会保存在卡上，在 PerfectOS、Samples、Recorded 里。",
+          "plus": "再敲一次打击垫也能停止录音。按 Sample Record 会停止录音，并直接打开 Trim。"
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "按 Sample，回到 Stage 页面。敲 14 号打击垫：你会听到自己的声音。"
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "切成切片",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "回到那段循环。敲 13 号打击垫，选中它。"
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Chop 会把采样切成一段一段，这些小段叫切片，每个切片都能用一个打击垫来演奏。按 Chop。你会看到波形和上面的切点，打击垫已经可以演奏切片了。",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3 选择怎么切。把它设成 Threshold：MPC 会在每个起音的地方切开，也就是声音突然变化的地方，比如每一下鼓声。",
+          "plus": "Regions 切成相等的几份，Beats 按拍子切，Manual 在你敲的地方切，Auto 会替你选。",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "按住 Shift，转动 K3，调整阈值。阈值高，切片就少。阈值低，切片就多。大约切成 8 个就好。"
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "把打击垫一个一个敲过去：每个打击垫播放一个切片，顺序和循环里一样。每个切点都落在波形过零的地方，所以切片不会有爆音。",
+          "plus": "有个切点位置不对？敲它的打击垫，再转动转轮，移动它的开头。Shift 加转轮可以从一个起音跳到下一个。Erase 加 Chop 会删掉所有切点。",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "按 B3，也就是 To Pads，屏幕上方右边的按键。切片会马上放到空的打击垫上，Stage 页面也会打开。顶部栏会告诉你它们放到了哪里，一共有多少个。"
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "一开始，切片是 Poly：它们可以叠在一起响。想选别的，比如 Mono、Kit，或者另一个库，就在 Chop 页面按住 B3：To Pads 窗口会打开。Shift 加减号键可以撤销。按下转轮继续。",
+          "plus": "Mono 每次只播放一个切片，Kit 会把相似的声音归到一起。Clip 卡片亮着时，还会写出一个片段，重新播放原来的循环。"
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "新的节奏",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "切开的循环，就变成了一件乐器。启动一个空的片段：按住 Seq，再按 2 号打击垫。打击垫变得很亮，2 号片段就启动了。",
+          "plus": "空的片段启动时，长度和刚才播放的片段一样。",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "按 Seq Record，准备录音。"
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "按 Play，等预备拍结束。",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "准备好，用和原来循环不同的顺序来演奏切片。"
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "打乱顺序来演奏切片，有的跳过，有的重复。用 Seq Record 停止录音，再按 Stop。你刚刚完成了一次真正的采样创作。按下转轮结束。"
+        }
+      ]
+    }
+  ]
+}

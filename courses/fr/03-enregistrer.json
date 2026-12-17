@@ -13,7 +13,7 @@
           "controle": {
             "type": "Wait"
           },
-          "voix": "Je charge un kit de batterie. Imagine un manège qui repasse sans cesse devant toi : à chaque tour, tu y déposes quelque chose, et tout revient au tour suivant. Le séquenceur du MPC marche comme ça : une séquence tourne en boucle et garde tout ce que tu joues.",
+          "voix": "Je charge un kit de batterie. Imagine un manège qui repasse sans cesse devant toi : à chaque tour, tu y déposes quelque chose, et tout revient au tour suivant. Le séquenceur du MPC marche comme ça : un clip tourne en boucle et garde tout ce que tu joues.",
           "termes": [
             "sequence",
             "boucle",
@@ -64,7 +64,7 @@
             "id": 0,
             "avec": "Seq"
           },
-          "voix": "Les notes de ta piste sont rangées dans un pattern. Un pattern neuf est sur Free : sa première prise fixe sa longueur. Pour débuter, maintiens Seq et tourne K1 jusqu'à deux mesures. Une mesure dure quatre temps.",
+          "voix": "Les notes de ta piste sont rangées dans un clip. Un clip neuf est sur Free : sa première prise fixe sa longueur. Pour débuter, maintiens Seq et tourne K1 jusqu'à deux mesures. Une mesure dure quatre temps.",
           "termes": [
             "pattern",
             "mesure"
@@ -170,7 +170,7 @@
             10
           ],
           "voix": "Personne ne joue pile à l'heure. La quantification recale chaque coup sur la grille, comme une règle aimantée. Rec Quantize le fait pendant l'enregistrement, et il est activé au départ. Shift plus pad 10 l'active ou le coupe. Laisse-le activé, puis appuie sur la molette.",
-          "plus": "Sur la page Patterns, l'en-tête montre un aimant avec On ou Off. Les notes se calent sur le Q, la grille du pattern.",
+          "plus": "Sur la page Clips, l'en-tête montre un aimant avec On ou Off. Les notes se calent sur le Q, la grille du clip.",
           "termes": [
             "quantification"
           ]
@@ -182,7 +182,7 @@
             "id": 13,
             "avec": "Shift"
           },
-          "voix": "Time Correct recale un pattern déjà enregistré. Maintiens Shift et frappe le pad 14. La page Time Correct s'ouvre : K1 règle la force, K2 la grille, K3 le swing."
+          "voix": "Time Correct recale un clip déjà enregistré. Maintiens Shift et frappe le pad 14. La page Time Correct s'ouvre : K1 règle la force, K2 la grille, K3 le swing."
         },
         {
           "geste": "PRESS PLAY",
@@ -198,7 +198,7 @@
             "type": "Knob",
             "id": 0
           },
-          "voix": "Tourne K1, la force, vers 100 pour cent. À cette force, les notes tombent pile sur la grille. Rien n'est encore déplacé : Time Correct change seulement la façon dont le pattern joue.",
+          "voix": "Tourne K1, la force, vers 100 pour cent. À cette force, les notes tombent pile sur la grille. Rien n'est encore déplacé : Time Correct change seulement la façon dont le clip joue.",
           "plus": "Plus bas, les notes gardent une partie de ton jeu. Shift plus K1 et Shift plus K2 ajoutent de l'humanize."
         },
         {
@@ -228,7 +228,7 @@
             "id": "TopLeft"
           },
           "voix": "Appuie sur B1, Apply, la touche de gauche au-dessus de l'écran. Le son ne change pas, mais les notes sont maintenant vraiment déplacées sur la grille.",
-          "plus": "Shift plus Moins annule l'opération. Shift plus B2, All, applique les mêmes réglages aux autres patterns de la piste."
+          "plus": "Shift plus Moins annule l'opération. Shift plus B2, All, applique les mêmes réglages aux autres clips de la piste."
         },
         {
           "geste": "SHIFT + PAD 14",

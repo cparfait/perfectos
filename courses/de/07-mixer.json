@@ -285,7 +285,7 @@
             "quoi": "libre"
           },
           "voix": "Drück Pad FX. Jedes Pad wird zu einem einmaligen Effekt, einem Punch. Halte ein Pad: der Effekt spielt, solange du es hältst, und tiefer, wenn du fest drückst. Dann drück Sample, damit die Pads wieder deine Sounds spielen, dann drück den Drehregler.",
-          "plus": "B2 wählt zwischen dem Master und der ausgewählten Spur. B3, Keep, behält die Punches des letzten Durchgangs im Pattern."
+          "plus": "B2 wählt zwischen dem Master und der ausgewählten Spur. B3, Keep, behält die Punches des letzten Durchgangs im Clip."
         },
         {
           "geste": "PRESS STOP",

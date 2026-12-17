@@ -1,0 +1,557 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Kerem Kilic (Ellic Studio)
+// The plug-in rack (plugin/plugin_rack.h) with a plug-in in a MIDI FX slot, as the engine host runs it: the fixtures'
+// Test Notes (tests/clap_fixture.cpp, tests/vst2_fixture.cpp), and one of a format whose notes are not taken. A MIDI
+// track plays, and what goes out as MIDI is what came out of the slot. Built and run by tests/test_plugin_hosts.py on
+// aarch64 Linux, with Melodee's objects: plugin_rack Test.clap MPC_FOLDER OTHER, the folder one with the VST2 fixture.
+#include "melodee/engine/dsp.h"
+#include "melodee/engine/engine_host.h"
+#include "melodee/plugin/note_fx_files.h"
+#include "melodee/plugin/plugin_files.h"
+#include "melodee/plugin/plugin_kinds.h"
+#include "melodee/plugin/plugin_rack.h"
+
+#include <juce_audio_processors_headless/juce_audio_processors_headless.h>
+
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <memory>
+#include <string>
+#include <thread>
+#include <tuple>
+#include <vector>
+
+#include <sys/stat.h>
+#include <unistd.h>
+
+using namespace melodee;
+
+// In place of the system's: which folder `flush_folder` was last on the card itself, with the file `flush_without` in it
+// (0) or gone (1).
+static std::string flush_folder, flush_without;
+static std::atomic<int> flushed {-1};
+extern "C" int fsync(int fd) {
+    struct stat a, b;
+    if (!flush_folder.empty() && ::fstat(fd, &a) == 0 && ::stat(flush_folder.c_str(), &b) == 0 && a.st_ino == b.st_ino && a.st_dev == b.st_dev)
+        flushed = ::access(flush_without.c_str(), F_OK) != 0;
+    return 0;
+}
+
+static int failures = 0;
+#define CHECK(x) do { if (!(x)) { std::fprintf(stderr, "%s:%d: CHECK(%s)\n", __FILE__, __LINE__, #x); ++failures; } } while (0)
+
+namespace {
+// A plug-in of a device's own kind, for any file named .other: it is never run in a slot.
+struct Other final : juce::AudioPluginInstance {
+    static inline std::atomic<unsigned> blocks {0};
+    static bool describe(const std::string& path, PluginFile& out) {
+        if (path.size() < 6 || path.compare(path.size() - 6, 6, ".other") != 0) return false;
+        out.path = out.library = path;
+        out.name = "Other";
+        out.instrument = path.find("Synth") != std::string::npos;
+        return true;
+    }
+    static std::unique_ptr<juce::AudioPluginInstance> open(const PluginFile&, double, int, std::string&) { return std::make_unique<Other>(); }
+    const juce::String getName() const override { return "Other"; }
+    void fillInPluginDescription(juce::PluginDescription& d) const override { d.name = getName(); }
+    void prepareToPlay(double, int) override { setLatencySamples(64); }
+    void releaseResources() override {}
+    void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override {
+        ++blocks;
+        if (const auto at = getPlayHead() ? getPlayHead()->getPosition() : juce::nullopt; at && at->getIsPlaying()) heard.push_back({*at, buffer.getNumSamples()});
+        buffer.clear(); midi.clear();
+    }
+    struct Heard { juce::AudioPlayHead::PositionInfo at; int frames; };
+    static inline std::vector<Heard> heard; // while the song plays: on the thread that renders
+    double getTailLengthSeconds() const override { return 0; }
+    bool acceptsMidi() const override { return true; }
+    bool producesMidi() const override { return false; }
+    juce::AudioProcessorEditor* createEditor() override { return nullptr; }
+    bool hasEditor() const override { return false; }
+    int getNumPrograms() override { return 1; }
+    int getCurrentProgram() override { return 0; }
+    void setCurrentProgram(int) override {}
+    const juce::String getProgramName(int) override { return {}; }
+    void changeProgramName(int, const juce::String&) override {}
+    void getStateInformation(juce::MemoryBlock&) override {}
+    void setStateInformation(const void*, int) override {}
+};
+
+using Note = std::tuple<bool, int>; // start or end, key
+using Notes = std::vector<Note>;
+
+// A MIDI track with the plug-in at `path` in its first MIDI FX slot, and the rack that opens it.
+struct Slot {
+    std::unique_ptr<Project> project = std::make_unique<Project>();
+    std::unique_ptr<PatternBank> bank = std::make_unique<PatternBank>();
+    std::unique_ptr<EngineHost> host = std::make_unique<EngineHost>();
+    std::unique_ptr<PluginRack> rack = std::make_unique<PluginRack>(*host, "test-");
+    std::vector<int32_t> out = std::vector<int32_t>(EngineHost::block * 2);
+
+    // `answers`: the plug-in plays in the slot (no: it will not start, or its notes are not taken).
+    Slot(const std::string& path, int32_t id, bool answers = true) {
+        std::snprintf(project->plugins[0].path, sizeof(project->plugins[0].path), "%s", path.c_str());
+        project->plugins[0].id = id;
+        load_sound(project->tracks[0], EngineKind::Midi, 0);
+        project->tracks[0].note_fx.slots[0] = new_note_fx(NoteFxKind::Plugin);
+        host->load(*project, *bank);
+        open(answers);
+    }
+    ~Slot() { rack.reset(); } // before the host it offers to
+    void open(bool answers = true) {
+        const unsigned before = rack->changes();
+        rack->sync(*project);
+        for (int n = 0; n < 3000 && rack->status(0) == PluginStatus::Loading; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        CHECK(rack->status(0) == PluginStatus::Ready);
+        // Ready comes just before the rack offers it to the engine host. The rack counts a change in sync() and one after
+        // the offer; from the next block on it plays, which its own note (key 100) says.
+        for (int n = 0; n < 3000 && rack->changes() - before < 2; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        bool heard = !answers;
+        for (int n = 0; n < 100 && !heard; ++n)
+            for (const auto& note : run(1)) heard = heard || std::get<1>(note) == 100;
+        CHECK(heard);
+    }
+    Notes run(unsigned blocks) {
+        Notes notes;
+        for (; blocks > 0; --blocks) {
+            host->render(out.data(), EngineHost::block, 1.0f);
+            MidiOutEvent m;
+            while (host->take_midi(m))
+                if (m.kind == MidiOutEvent::Kind::NoteOn || m.kind == MidiOutEvent::Kind::NoteOff) notes.emplace_back(m.kind == MidiOutEvent::Kind::NoteOn, m.a);
+        }
+        return notes;
+    }
+    void on(int key) { host->send({Command::Type::NoteOn, 0, 0, uint16_t(key), 100}); }
+    void off(int key) { host->send({Command::Type::NoteOff, 0, 0, uint16_t(key), 0}); }
+    void control(int number) { host->send({Command::Type::Control, 0, 0, uint16_t(number), 1}); }
+    void bypass(bool on) { host->send({Command::Type::NoteFx, 0, note_fx_bypass, 0, int16_t(on)}); }
+};
+
+// Without the note Test Notes plays of itself (key 100), and the one that answers All Notes Off (key 101).
+Notes answers(Notes notes) {
+    notes.erase(std::remove_if(notes.begin(), notes.end(), [](const Note& n) { return std::get<1>(n) >= 100; }), notes.end());
+    return notes;
+}
+unsigned own(const Notes& notes) { return unsigned(std::count(notes.begin(), notes.end(), Note(true, 100))); }
+
+void plays(const std::string& path, int32_t id) {
+    Slot s(path, id);
+    s.on(60);
+    CHECK((answers(s.run(3)) == Notes {{true, 67}}));
+    s.off(60);
+    CHECK((answers(s.run(3)) == Notes {{false, 67}}));
+    // Never asleep (plugin/idle_gate.h would stop it after half a second of silence): four seconds with nothing in.
+    s.run(1500);
+    CHECK(own(s.run(20)) == 2);
+    // Bypassed with a note held: the note ends and the plug-in is silenced. That reaches it when it runs again, before
+    // the notes of that block.
+    s.on(62);
+    CHECK((answers(s.run(2)) == Notes {{true, 69}}));
+    s.bypass(true);
+    CHECK((answers(s.run(2)) == Notes {{false, 69}}));
+    s.off(62);
+    CHECK(s.run(20).empty());
+    s.bypass(false);
+    s.on(64);
+    auto notes = s.run(1);
+    const auto silenced = std::find(notes.begin(), notes.end(), Note(true, 101)), note = std::find(notes.begin(), notes.end(), Note(true, 71));
+    CHECK(silenced != notes.end() && note != notes.end() && silenced < note);
+    s.off(64);
+    s.run(2);
+}
+
+// The MIDI FX picker on a card (plugin/note_fx_files.h): the rows the rack finds, once `rows` of them are there.
+std::vector<PluginFile> listed(PluginRack& rack, size_t rows, bool note_fx = true) {
+    for (int n = 0; n < 2000; ++n) {
+        const auto v = rack.view();
+        if (v.note_fx == note_fx && v.files.size() >= rows
+            && std::none_of(v.files.begin(), v.files.end(), [](const PluginFile& f) { return f.loadable() && f.note_fx < 0; })) return v.files;
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    }
+    return {};
+}
+std::string names(const std::vector<PluginFile>& files) {
+    std::string out;
+    for (const auto& f : files) out += (out.empty() ? "" : ", ") + f.name;
+    return out;
+}
+void expect(const std::vector<PluginFile>& files, const std::string& wanted, int line) {
+    if (names(files) == wanted) return;
+    std::fprintf(stderr, "%s:%d: listed \"%s\", not \"%s\"\n", __FILE__, line, names(files).c_str(), wanted.c_str());
+    ++failures;
+}
+
+void picker(const std::string& clap, const std::string& folder) {
+    namespace fs = std::filesystem;
+    const fs::path card = fs::path(clap).parent_path() / "card", plugins = card / "PerfectOS" / "Plugins";
+    fs::remove_all(card);
+    fs::create_directories(plugins / "Deeper");
+    fs::copy_file(clap, plugins / "Deeper" / "Pack.clap");
+    fs::copy(folder, plugins / "Notes", fs::copy_options::recursive);
+    std::ofstream(plugins / "Notes" / "plugin-meta.xml") << "<PLUGIN name=\"Arp\" file=\"Notes.so\" isInstrument=\"0\"/>";
+    fs::create_directories(plugins / "Other.vst3");
+    auto host = std::make_unique<EngineHost>();
+    PluginFile gain;
+    {
+        PluginRack rack(*host, "picker-");
+        rack.set_card(card.string());
+        rack.picker_shown(true);
+        rack.browse_note_fx();
+        // The bundle's note effect (tests/clap_fixture.cpp: an instrument, an effect, a note effect) and the VST2 that
+        // sends MIDI, from the folders under Plugins too; ALL PLUG-INS last.
+        auto files = listed(rack, 3);
+        expect(files, "Arp, Test Notes, ALL PLUG-INS", __LINE__);
+        CHECK(rack.view().top && !files.empty() && files[1].id == clap_id_hash("org.melodee.test.notes") && files[1].note_fx == 1 && !files[1].marked);
+        // ALL PLUG-INS: the ordinary list. The bundle opened there has all three, each with its kind.
+        rack.browse(files.empty() ? "" : files.back().path);
+        files = listed(rack, 3, false);
+        expect(files, "Deeper, Arp, Other", __LINE__);
+        CHECK(files.size() == 3 && files[1].note_fx == 1 && files[1].instrument == 0 && !files[2].loadable());
+        rack.browse((plugins / "Deeper" / "Pack.clap").string());
+        for (int n = 0; n < 2000 && rack.view().folder.find("Pack.clap") == std::string::npos; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        files = listed(rack, 3, false);
+        expect(files, "Test Gain, Test Notes, Test Sine", __LINE__);
+        if (files.size() == 3) {
+            CHECK(files[0].instrument == 0 && files[0].note_fx == 0 && files[1].note_fx == 1 && files[2].instrument == 1 && files[2].note_fx == 0);
+            gain = files[0];
+        }
+        rack.mark_note_fx(gain, true);
+        rack.relist();
+        listed(rack, 3, false);
+        CHECK(!rack.view().note_fx); // the list that was up
+        rack.browse_note_fx();
+        files = listed(rack, 4);
+        expect(files, "Arp, Test Gain, Test Notes, ALL PLUG-INS", __LINE__);
+        CHECK(!files.empty() && files[1].marked && files[1].id == gain.id);
+    }
+    { // started again: the mark was on the card
+        CHECK(fs::exists(note_fx_marks_file(card.string())));
+        PluginRack rack(*host, "picker-");
+        rack.set_card(card.string());
+        rack.picker_shown(true);
+        rack.browse_note_fx();
+        expect(listed(rack, 4), "Arp, Test Gain, Test Notes, ALL PLUG-INS", __LINE__);
+        rack.mark_note_fx(gain, false);
+        rack.relist();
+        for (int n = 0; n < 2000 && rack.view().files.size() != 3; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        expect(listed(rack, 3), "Arp, Test Notes, ALL PLUG-INS", __LINE__);
+    }
+    fs::remove_all(card);
+}
+
+// A rack on `card` with the MIDI FX list open until every plug-in in it was looked at: --list CARD, in a process of its
+// own, as one that stops the app stops this one.
+int list_card(const std::string& card) {
+    auto host = std::make_unique<EngineHost>();
+    PluginRack rack(*host, "listing-");
+    rack.keep_index();
+    rack.set_card(card);
+    rack.picker_shown(true);
+    rack.browse_note_fx();
+    listed(rack, 2);
+    return 0;
+}
+
+// What opening found is on the card (plugin/plugin_index.h): nothing is opened twice, one that changed is, the look
+// ends with the page, and one that stopped the app is not opened by the list again.
+void index(const std::string& self, const std::string& clap, const std::string& folder) {
+    namespace fs = std::filesystem;
+    const fs::path card = fs::path(clap).parent_path() / "index card", plugins = card / "PerfectOS" / "Plugins", pack = plugins / "Pack.clap";
+    const std::string opened = clap + ".opened", stops = clap + ".stops";
+    auto openings = [&] { std::error_code e; const auto n = fs::file_size(opened, e); return e ? 0u : unsigned(n); };
+    auto settle = [] { std::this_thread::sleep_for(std::chrono::milliseconds(300)); };
+    fs::remove_all(card); fs::remove(opened); fs::remove(stops);
+    fs::create_directories(plugins);
+    fs::copy_file(clap, pack);
+    auto host = std::make_unique<EngineHost>();
+    auto rack = [&] { auto r = std::make_unique<PluginRack>(*host, "index-"); r->keep_index(); r->set_card(card.string()); return r; };
+    { // no page open: nothing is opened; the page open: once, and again after it was left only what is left to do
+        auto r = rack();
+        r->browse_note_fx(); settle();
+        CHECK(openings() == 0);
+        r->picker_shown(true);
+        expect(listed(*r, 2), "Test Notes, ALL PLUG-INS", __LINE__);
+        CHECK(openings() == 1);
+        r->picker_shown(false);
+        fs::copy(folder, plugins / "Notes", fs::copy_options::recursive);
+        fs::copy_file(clap, plugins / "Second.clap");
+        r->browse_note_fx(); settle();
+        CHECK(openings() == 1);
+        r->picker_shown(true);
+        for (int n = 0; n < 2000 && r->view().files.size() < 4; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        CHECK(r->view().files.size() == 4 && openings() == 2);
+    }
+    CHECK(fs::exists(plugin_index_file(card.string())) && !fs::exists(plugin_opening_file(card.string())));
+    { // started again: from the card
+        auto r = rack();
+        r->picker_shown(true); r->browse_note_fx();
+        const auto files = listed(*r, 4);
+        CHECK(files.size() == 4 && openings() == 2);
+        r->browse(plugins.string());
+        const auto all = listed(*r, 3, false);
+        const auto bundle = std::find_if(all.begin(), all.end(), [](const PluginFile& f) { return f.path.find("Pack.clap") != std::string::npos; });
+        CHECK(bundle != all.end() && bundle->plugins == 3 && openings() == 2);
+    }
+    fs::last_write_time(pack, fs::last_write_time(pack) + std::chrono::hours(1));
+    { auto r = rack(); r->picker_shown(true); r->browse_note_fx(); for (int n = 0; n < 400 && openings() < 3; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5)); settle(); CHECK(openings() == 3); } // changed: once more
+    fs::remove(plugin_index_file(card.string())); // deleted: a new look, no more
+    { auto r = rack(); r->picker_shown(true); r->browse_note_fx(); CHECK(listed(*r, 4).size() == 4 && openings() == 5); }
+
+    // One that stops the app: the next start does not open it; its row is there and says so; a pick opens it.
+    fs::remove(plugins / "Second.clap"); fs::remove_all(plugins / "Notes");
+    fs::last_write_time(pack, fs::last_write_time(pack) + std::chrono::hours(1));
+    std::ofstream(stops).put('\n');
+    const std::string command = "'" + self + "' --list '" + card.string() + "'";
+    CHECK(std::system(command.c_str()) != 0 && openings() == 6);
+    CHECK(fs::exists(plugin_opening_file(card.string())));
+    CHECK(std::system(command.c_str()) == 0 && openings() == 6);
+    CHECK(std::system(command.c_str()) == 0 && openings() == 6); // and the start after that
+    CHECK(!fs::exists(plugin_opening_file(card.string())));
+    fs::remove(stops);
+    {
+        auto r = rack();
+        r->picker_shown(true); r->browse_note_fx(); settle();
+        CHECK(r->view().files.size() == 1);
+        r->browse(plugins.string()); settle();
+        auto all = r->view().files;
+        CHECK(all.size() == 1 && all[0].stopped && all[0].loadable() && !all[0].several() && all[0].instrument < 0 && openings() == 6);
+        auto project = std::make_unique<Project>();
+        std::snprintf(project->plugins[0].path, sizeof(project->plugins[0].path), "%s", pack.string().c_str());
+        load_sound(project->tracks[0], EngineKind::Midi, 0);
+        project->tracks[0].note_fx.slots[0] = new_note_fx(NoteFxKind::Plugin);
+        r->picker_shown(false);
+        r->sync(*project);
+        for (int n = 0; n < 3000 && r->status(0) == PluginStatus::Loading; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        CHECK(r->status(0) == PluginStatus::Ready);
+        settle();
+        r->picker_shown(true); r->browse(plugins.string()); settle();
+        all = r->view().files;
+        CHECK(all.size() == 1 && !all[0].stopped && all[0].plugins == 3); // it opened well: looked at as any other
+    }
+    const fs::path data = fs::path(plugin_index_file(card.string())).parent_path();
+    const std::string opening = plugin_opening_file(card.string());
+    const std::string pack_line = "PerfectOS/Plugins/Pack.clap";
+    auto bytes = [](const fs::path& file) { std::ifstream in(file, std::ios::binary); return std::string(std::istreambuf_iterator<char>(in), {}); };
+    auto load_pack = [&](PluginRack& r) {
+        auto project = std::make_unique<Project>();
+        std::snprintf(project->plugins[0].path, sizeof(project->plugins[0].path), "%s", pack.string().c_str());
+        load_sound(project->tracks[0], EngineKind::Midi, 0);
+        project->tracks[0].note_fx.slots[0] = new_note_fx(NoteFxKind::Plugin);
+        r.sync(*project);
+        for (int n = 0; n < 3000 && r.status(0) != PluginStatus::Ready; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        CHECK(r.status(0) == PluginStatus::Ready);
+        settle();
+    };
+    { // a print's rack beside the app's (shell/print_engine.cpp): the app's is at a plug-in, and these files stay as they are
+        PluginKnown was;
+        was.path = card.string() + "/" + pack_line; was.stopped = true; was.instrument = was.note_fx = -1; was.stamp = stamp_of(pack.string());
+        std::ofstream(plugin_index_file(card.string()), std::ios::binary) << plugin_index_text({was}, card.string());
+        std::ofstream(note_fx_marks_file(card.string()), std::ios::binary) << pack_line << "\n";
+        std::ofstream(opening, std::ios::binary) << pack_line;
+        auto all = [&] {
+            std::vector<std::tuple<std::string, std::string, fs::file_time_type>> out;
+            for (const auto& e : fs::directory_iterator(data)) out.emplace_back(e.path().filename().string(), bytes(e.path()), fs::last_write_time(e.path()));
+            std::sort(out.begin(), out.end());
+            return out;
+        };
+        const auto before = all();
+        CHECK(before.size() == 3);
+        PluginRack print(*host, "print-");
+        print.set_card(card.string());
+        print.browse(plugins.string()); settle();
+        CHECK(all() == before);
+        load_pack(print);
+        print.picker_shown(true); print.browse(plugins.string()); settle();
+        CHECK(all() == before);
+    }
+    { // a card that takes no index: the name of the one that stopped the app stays until it does
+        fs::remove(plugin_index_file(card.string()));
+        fs::copy_file(clap, plugins / "Second.clap", fs::copy_options::overwrite_existing);
+        const fs::path in_the_way = plugin_index_file(card.string()) + ".new";
+        fs::create_directories(in_the_way / "kept");
+        const unsigned had = openings();
+        {
+            auto r = rack();
+            r->picker_shown(true); r->browse_note_fx();
+            for (int n = 0; n < 400 && openings() == had; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            settle();
+            CHECK(openings() == had + 1 && bytes(opening) == pack_line); // the other one was looked at
+        }
+        fs::remove_all(in_the_way);
+        {
+            auto r = rack();
+            r->picker_shown(true); r->browse_note_fx(); settle();
+            CHECK(openings() == had + 2 && !fs::exists(opening));
+            const auto read = plugin_index_in(bytes(plugin_index_file(card.string())), card.string());
+            CHECK(read.size() == 2 && std::count_if(read.begin(), read.end(), [](const PluginKnown& k) { return k.stopped; }) == 1);
+        }
+        // The same, and that one opens well when picked: its name goes, index or not.
+        fs::remove(plugin_index_file(card.string()));
+        fs::create_directories(in_the_way / "kept");
+        std::ofstream(opening, std::ios::binary) << pack_line;
+        { auto r = rack(); settle(); CHECK(bytes(opening) == pack_line); load_pack(*r); CHECK(!fs::exists(opening)); }
+        fs::remove_all(in_the_way);
+        fs::remove(plugins / "Second.clap");
+    }
+    { // the look over: that no plug-in is being opened is on the card itself
+        fs::remove(plugin_index_file(card.string()));
+        flush_folder = data.string(); flush_without = opening;
+        flushed = -1;
+        auto r = rack();
+        r->picker_shown(true); r->browse_note_fx(); settle();
+        CHECK(fs::exists(plugin_index_file(card.string())) && flushed == 1);
+        r.reset();
+        flush_folder.clear();
+    }
+    { // marks that are there and cannot be read are not written over, and the person is told
+        const fs::path marks = note_fx_marks_file(card.string());
+        fs::remove_all(marks);
+        fs::create_symlink(marks.filename(), marks); // a link to itself: no one can read it, root neither, and a write would replace it
+        auto r = rack();
+        PluginFile f; f.path = pack.string(); f.format = PluginFormat::Clap;
+        r->mark_note_fx(f, true); settle();
+        CHECK(r->take_mark_failed() && !r->take_mark_failed());
+        CHECK(fs::is_symlink(marks));
+        fs::remove(marks);
+        std::ofstream(marks) << "PerfectOS/Plugins/Kept.so\n";
+        std::string text;
+        r->mark_note_fx(f, true); settle();
+        CHECK(!r->take_mark_failed() && read_card_text(marks.string(), text) && text == "PerfectOS/Plugins/Kept.so\nPerfectOS/Plugins/Pack.clap\n");
+    }
+    fs::remove_all(card); fs::remove(opened);
+}
+} // namespace
+
+// An instrument in a Song loop of bar 2, its clip with a note on each 1/16: it is played in parts of a block, and each
+// part has the loop's range and a place inside it, also after the loop's end in the same block.
+void song_loop(const std::string& path) {
+    auto project = std::make_unique<Project>();
+    auto bank = std::make_unique<PatternBank>();
+    auto host = std::make_unique<EngineHost>();
+    auto rack = std::make_unique<PluginRack>(*host, "loop-");
+    std::snprintf(project->plugins[0].path, sizeof(project->plugins[0].path), "%s", path.c_str());
+    load_sound(project->tracks[0], EngineKind::Plugin, 0);
+    project->tracks[0].plugin = 0;
+    auto& pattern = bank->at[0][0];
+    pattern.length = 16 * sixteenth_ticks;
+    for (unsigned n = 0; n < 16; ++n) {
+        Event e;
+        e.tick = n * sixteenth_ticks; e.length = sixteenth_ticks / 2; e.key = 60; e.velocity = 100;
+        pattern.events.push_back(e);
+    }
+    Clip clip;
+    clip.bars = 4;
+    project->song.place(clip);
+    project->song.loop_start = 1; project->song.loop_end = 2;
+    project->tempo = 1330;
+    host->load(*project, *bank);
+    const unsigned before = rack->changes();
+    rack->sync(*project);
+    for (int n = 0; n < 3000 && rack->changes() - before < 2; ++n) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    CHECK(rack->status(0) == PluginStatus::Ready);
+    std::vector<int32_t> out(EngineHost::block * 2);
+    auto play = [&](unsigned blocks) { for (; blocks > 0; --blocks) host->render(out.data(), EngineHost::block, 1.0f); };
+    play(4);
+    Other::heard.clear();
+    host->send({Command::Type::Play, 0, 0, 0, 1});
+    play(5000);
+    unsigned parts = 0, turns = 0;
+    double last = 0, frames = 0;
+    const double a_frame = 133.0 / 60 / 48000;
+    for (const auto& h : Other::heard) {
+        const auto loop = h.at.getLoopPoints();
+        const double place = h.at.getPpqPosition().orFallback(-1);
+        CHECK(h.at.getIsLooping() && loop && loop->ppqStart == 4 && loop->ppqEnd == 8);
+        CHECK(place >= 0 && place < 8);
+        const double off = std::remainder(place - frames * a_frame, 4); // from where it should be, any number of turns on
+        CHECK(std::abs(off) < 2 * a_frame);
+        if (place < last) { ++turns; parts += h.frames < int(EngineHost::block); }
+        last = place; frames += h.frames;
+    }
+    CHECK(turns >= 5 && parts > 0);
+    rack.reset();
+}
+
+int main(int argc, char** argv) {
+    if (argc == 3 && std::string(argv[1]) == "--list") return list_card(argv[2]);
+    if (argc < 4) { std::fprintf(stderr, "usage: plugin_rack Test.clap MPC_FOLDER OTHER\n"); return 2; }
+    const std::string clap = argv[1], folder = argv[2], other = argv[3];
+    const int32_t id = clap_id_hash("org.melodee.test.notes");
+    register_plugin_kind({"OTHER", &Other::describe, &Other::open, nullptr, nullptr});
+    dsp::device_rate = 48000;
+    // Set here, once: a rack's thread may read the environment as long as it lives. The CLAP one will not start while
+    // the file `kept_out` is there.
+    const std::string kept_out = clap + ".kept-out";
+    std::filesystem::remove(kept_out);
+    setenv("FIXTURE_NOTES", "1", 1);
+    setenv("FIXTURE_NO_START", kept_out.c_str(), 1);
+    setenv("FIXTURE_OPENED", (clap + ".opened").c_str(), 1);
+    setenv("FIXTURE_STOPS", (clap + ".stops").c_str(), 1);
+
+    plays(clap, id);
+    plays(folder, 0);
+    picker(clap, folder);
+    index(std::filesystem::absolute(argv[0]).string(), clap, folder);
+
+    { // An MPC plug-in runs at 44.1 kHz with a rate converter, but at the device's rate in a MIDI FX slot. CC 22: its rate.
+        CHECK(describe_plugin(folder).fixed_rate == 44100);
+        Slot s(folder, 0);
+        s.control(22);
+        CHECK((answers(s.run(1)) == Notes {{true, 48}}));
+        // Its place in the project now a bus's effects: opened again for that, so the slot the engine host still has lets
+        // the notes through. Then back.
+        auto& slot = s.project->tracks[0].note_fx.slots[0];
+        s.project->buses[0].fx.slots[0] = {plugin_effect_kind, false, {0, 0, 0, 0, 0, 0}};
+        slot = {};
+        s.open(false);
+        s.run(2);
+        s.on(50);
+        CHECK((s.run(2) == Notes {{true, 50}}));
+        s.off(50);
+        s.project->buses[0].fx.slots[0] = {};
+        slot = new_note_fx(NoteFxKind::Plugin);
+        s.open();
+        s.run(2);
+        s.control(22);
+        CHECK((answers(s.run(1)) == Notes {{true, 48}}));
+    }
+
+    song_loop(std::filesystem::path(other).replace_filename("Synth.other").string());
+    Other::blocks = 0; // run there
+
+    { // a format whose notes are not taken (-1): they go past it, and it is not run
+        Slot s(other, 0, false);
+        s.on(60);
+        CHECK((s.run(3) == Notes {{true, 60}}));
+        s.off(60);
+        CHECK((s.run(3) == Notes {{false, 60}}) && Other::blocks == 0);
+    }
+    { // one that will not start: the same
+        std::ofstream(kept_out).put('\n');
+        Slot s(clap, id, false);
+        s.on(60);
+        s.control(1);
+        CHECK((s.run(3) == Notes {{true, 60}}));
+        s.off(60);
+        CHECK((s.run(3) == Notes {{false, 60}}));
+        // Let in later, with a note held that went past it: that one ends, as the plug-in plays from here on.
+        s.on(62);
+        CHECK((s.run(2) == Notes {{true, 62}}));
+        std::filesystem::remove(kept_out);
+        CHECK((answers(s.run(2)) == Notes {{false, 62}}));
+        s.off(62);
+        s.run(2);
+        s.on(60);
+        CHECK((answers(s.run(2)) == Notes {{true, 67}}));
+    }
+    if (failures) return 1;
+    std::puts("rack ok");
+    return 0;
+}

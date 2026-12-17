@@ -85,7 +85,7 @@
             "type": "Etat",
             "quoi": "libre"
           },
-          "voix": "Press Play, then Seq Record, and play your percussion over the drums. Press Seq Record to stop, then Stop. Each track recorded into its own pattern. Then push the encoder.",
+          "voix": "Press Play, then Seq Record, and play your percussion over the drums. Press Seq Record to stop, then Stop. Each track recorded into its own clip. Then push the encoder.",
           "termes": [
             "pattern"
           ]
@@ -103,8 +103,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Each musician has a folder of sheet music: each sheet is a pattern, the notes of a single track. The sequence is the card that says which pattern plays on each track. Press Seq: the Sequences page shows the sixteen sequences, laid out like the pads.",
-          "plus": "If another sequence page opens, press Seq again to go to Sequences.",
+          "voix": "Each musician has a folder of sheet music: each sheet is a clip, the notes of a single track. The scene is the card that says which clip plays on each track. Press Seq: the Scenes page shows the sixteen scenes, laid out like the pads.",
+          "plus": "If another scene page opens, press Seq again to go to Scenes.",
           "termes": [
             "sequence"
           ]
@@ -115,7 +115,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Press B1, the left button above the screen. You see the Patterns page of the chosen track, with Seq 1 in the header. On the right, each track and the pattern it plays. Tinted boxes contain notes."
+          "voix": "Press B1, the left button above the screen. You see the Clips page of the chosen track, with Scene 1 in the header. On the right, each track and the clip it plays. Tinted boxes contain notes."
         },
         {
           "geste": "PRESS B1",
@@ -123,7 +123,7 @@
             "type": "Button",
             "id": "TopLeft"
           },
-          "voix": "Press B1 again to go back to Sequences."
+          "voix": "Press B1 again to go back to Scenes."
         },
         {
           "geste": "SHIFT + B2",
@@ -132,7 +132,7 @@
             "id": "TopMiddle",
             "avec": "Shift"
           },
-          "voix": "Hold Shift and press B2, Capture. The sequence you choose next will keep the patterns that are playing now.",
+          "voix": "Hold Shift and press B2, Capture. The scene you choose next will keep the clips that are playing now.",
           "plus": "B1, Cancel, gives up before you choose the pad. No notes are copied, and a single undo is enough."
         },
         {
@@ -141,7 +141,7 @@
             "type": "Pad",
             "id": 0
           },
-          "voix": "Hit pad 1. The box for sequence 1 is tinted: it keeps your verse."
+          "voix": "Hit pad 1. The box for scene 1 is tinted: it keeps your verse."
         },
         {
           "geste": "TAP PAD 2",
@@ -149,7 +149,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Hit pad 2. You don't hear anything change, and that's normal: a new sequence keeps nothing. But it's now the current sequence, so the next change will go to it."
+          "voix": "Hit pad 2. You don't hear anything change, and that's normal: a new scene keeps nothing. But it's now the current scene, so the next change will go to it."
         },
         {
           "geste": "PRESS MINUS",
@@ -170,8 +170,8 @@
             1,
             2
           ],
-          "voix": "Let's copy the drum pattern for the chorus. Hold Seq, press Shift plus Erase, then pad 1 and pad 2. Let go of everything. Then hold Seq and press pad 2: the copy is launched. Then push the encoder.",
-          "plus": "With Seq held, a dimly lit pad contains notes, and a bright pad is the pattern that's playing. Patterns are shared between sequences: working on a copy protects the verse."
+          "voix": "Let's copy the drum clip for the chorus. Hold Seq, press Shift plus Erase, then pad 1 and pad 2. Let go of everything. Then hold Seq and press pad 2: the copy is launched. Then push the encoder.",
+          "plus": "With Seq held, a dimly lit pad contains notes, and a bright pad is the clip that's playing. Clips are shared between scenes: working on a copy protects the verse."
         },
         {
           "geste": "RECORD CHORUS",
@@ -191,8 +191,8 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "That's your chorus. The verse hasn't changed, since you worked on a copy. Press Seq to get back to the Sequences page.",
-          "plus": "If Patterns opens, press Seq again."
+          "voix": "That's your chorus. The verse hasn't changed, since you worked on a copy. Press Seq to get back to the Scenes page.",
+          "plus": "If Clips opens, press Seq again."
         },
         {
           "geste": "TAP PAD 1",
@@ -209,7 +209,7 @@
             "id": 1
           },
           "voix": "Listen for a moment, then hit pad 2: the chorus comes back at the next bar. You're switching between parts live.",
-          "plus": "From any other page, holding Seq plus Shift plus a pad also launches a sequence."
+          "plus": "From any other page, holding Seq plus Shift plus a pad also launches a scene."
         }
       ]
     },

@@ -1,15 +1,17 @@
 The voice of Perfect'OS's lessons
 ==================================
 
-The spoken steps in autorun/perfectos/lessons/ were made with Piper
-(https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later), a program used
-to make them; none of its code is in Perfect'OS.
+The spoken steps in autorun/perfectos/lessons/ were made with the programs and voices
+below. They only made the files: none of their code or models is in Perfect'OS.
 
 French (fr_FR): a synthetic voice, made with a text-to-speech service under the
 Perfect'OS author's subscription and its terms. Before: the Piper "tom" voice (AGPL-3.0, by Tjiho).
 
 English: a synthetic voice, made with a text-to-speech service under the
 Perfect'OS author's subscription and its terms.
+
+Piper (https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later), with voices from
+https://huggingface.co/rhasspy/piper-voices, made German, Italian, Spanish and Polish:
 
 German (de_DE): the "kerstin" voice, medium quality, dataset CC0
 (https://github.com/OHF-Voice/voice-datasets).
@@ -22,7 +24,18 @@ Sharvard corpus by Aubanel, Garcia Lecumberri, Cooke and Wolters (University of 
 https://datashare.ed.ac.uk/handle/10283/574), under Creative Commons Attribution 3.0
 (http://creativecommons.org/licenses/by/3.0/).
 
-All from https://huggingface.co/rhasspy/piper-voices. The release ships the
+Polish (pl_PL): the "gosia" voice, medium quality, dataset CC0
+(https://github.com/OHF-Voice/voice-datasets).
+
+Chinese (Mandarin) and Japanese: made with Kokoro by hexgrad (Apache-2.0):
+https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh, voice zf_032, for Chinese;
+https://huggingface.co/hexgrad/Kokoro-82M, voice jf_alpha, for Japanese.
+
+Korean: made with Supertonic 3 by Supertone Inc.
+(https://huggingface.co/Supertone/supertonic-3, BigScience Open RAIL-M, which claims no
+rights in the sound it makes), voice F2.
+
+The voices are synthetic. The release ships the
 files as Ogg Vorbis (lessons/<language>/<course>/NN.ogg).
 
 The lessons' texts are Perfect'OS's own (courses/ in its source), under the

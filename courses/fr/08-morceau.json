@@ -2,7 +2,7 @@
   "id": "08-morceau",
   "titre": "Faire un morceau",
   "minutes": 15,
-  "intro": "Tu vas jouer tes séquences en direct, en faire un morceau sur la page Song, puis apprendre à l'enregistrer, l'exporter et le récupérer sur un ordinateur.",
+  "intro": "Tu vas jouer tes scènes en direct, en faire un morceau sur la page Song, puis apprendre à l'enregistrer, l'exporter et le récupérer sur un ordinateur.",
   "lecons": [
     {
       "id": "jouer",
@@ -13,7 +13,7 @@
           "controle": {
             "type": "Wait"
           },
-          "voix": "Une séquence tourne sans fin. Un morceau, lui, a un début, un milieu et une fin. Pense à une playlist : tes séquences sont les chansons, et le morceau est l'ordre dans lequel tu les fais passer. On commence par enregistrer une séquence.",
+          "voix": "Une scène tourne sans fin. Un morceau, lui, a un début, un milieu et une fin. Pense à une playlist : tes scènes sont les chansons, et le morceau est l'ordre dans lequel tu les fais passer. On commence par enregistrer une scène.",
           "termes": [
             "sequence"
           ]
@@ -72,7 +72,7 @@
             "id": "Seq",
             "page": "Scenes"
           },
-          "voix": "Appuie sur Seq. La page des séquences montre tes seize séquences disposées comme les pads, la 1 en bas à gauche. Une case teintée contient des notes."
+          "voix": "Appuie sur Seq. La page des scènes montre tes seize scènes disposées comme les pads, la 1 en bas à gauche. Une case teintée contient des notes."
         },
         {
           "geste": "TAP PAD 2",
@@ -80,7 +80,7 @@
             "type": "Pad",
             "id": 1
           },
-          "voix": "Frappe le pad 2 pour lancer la séquence 2. Elle démarre à la mesure suivante, en rythme. Elle est vide : dans ton morceau, elle fera une pause, un break."
+          "voix": "Frappe le pad 2 pour lancer la scène 2. Elle démarre à la mesure suivante, en rythme. Elle est vide : dans ton morceau, elle fera une pause, un break."
         },
         {
           "geste": "TAP PAD 1",
@@ -124,7 +124,7 @@
             "id": "TopLeft",
             "avec": "Shift"
           },
-          "voix": "Maintiens Shift et appuie sur B1, Jams. Ta jam s'affiche en grand, avec les séquences lancées et les mesures de chaque piste.",
+          "voix": "Maintiens Shift et appuie sur B1, Jams. Ta jam s'affiche en grand, avec les scènes lancées et les mesures de chaque piste.",
           "plus": "La plus récente est en premier ; la molette en choisit une autre. B2 la fait écouter, K1 et K2 choisissent la première et la dernière mesure à garder."
         },
         {
@@ -133,7 +133,7 @@
             "type": "Button",
             "id": "TopRight"
           },
-          "voix": "Appuie sur B3, Take. Tu reviens sur Song, avec des blocs sur les lignes : ce sont des clips, chacun joue un pattern pendant quelques mesures. L'ordre et la durée des parties, c'est l'arrangement.",
+          "voix": "Appuie sur B3, Take. Tu reviens sur Song, avec des blocs sur les lignes : chacun joue un clip pendant quelques mesures. L'ordre et la durée des parties, c'est l'arrangement.",
           "termes": [
             "pattern"
           ]
@@ -189,7 +189,7 @@
             "page": "Stage"
           },
           "voix": "Ici, ce projet d'essai n'est pas gardé. Dans ton projet à toi, appuie sur B1, Sèïve aze, tape un nom avec les pads comme sur un téléphone, puis appuie sur B3, Sèïve. Pour l'instant, appuie sur Sample pour revenir.",
-          "plus": "Le pad 14 tape une espace, le pad 15 passe aux chiffres, le pad 16 efface, B2 change la casse. Le projet est rangé dans PerfectOS, Projects."
+          "plus": "Un appui par lettre suffit, les pads 1 et 3 proposent d'autres mots. Le pad 2 tape une espace, le pad 12 passe aux chiffres, le pad 16 efface, B2 change la casse. Le projet est rangé dans PerfectOS, Projects."
         },
         {
           "geste": "PUSH TO GO ON",

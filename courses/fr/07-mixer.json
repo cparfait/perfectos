@@ -285,7 +285,7 @@
             "quoi": "libre"
           },
           "voix": "Appuie sur Pad FX : chaque pad devient un effet ponctuel, un punch. Maintiens un pad : l'effet joue tant que tu le tiens, plus profond si tu appuies fort. Appuie ensuite sur Sample pour que les pads rejouent tes sons, puis sur la molette.",
-          "plus": "B2 choisit entre le master et la piste sélectionnée. B3, Keep, garde dans le pattern les punches du dernier passage."
+          "plus": "B2 choisit entre le master et la piste sélectionnée. B3, Keep, garde dans le clip les punches du dernier passage."
         },
         {
           "geste": "PRESS STOP",

@@ -4,6 +4,7 @@
 // 5 ms; the runtime sends only what changed). Colours come from the track
 // palette; button light values from surface/leds.h.
 #include "melodee/engine/engine_host.h"
+#include "melodee/shell/set_overview.h"
 #include "melodee/shell/app_profile.h"
 #include "melodee/shell/step_sounds.h"
 #include "melodee/shell/history_jobs.h"
@@ -23,14 +24,18 @@
 #include "melodee/shell/project_samples.h"
 #include "melodee/shell/sampler_map.h"
 #include "melodee/shell/ask.h"
+#include "melodee/shell/pad_tuner.h"
 #include "melodee/shell/bindings.h"
 #include "melodee/shell/button_jobs.h"
 #include "melodee/shell/fader_job.h"
+#include "melodee/shell/mixer_channels.h"
 #include "melodee/shell/looper_jobs.h"
 #include "melodee/shell/mute_mode.h"
+#include "melodee/shell/note_fx_view.h"
 #include "melodee/shell/note_repeat.h"
 #include "melodee/shell/light_show.h"
 #include "melodee/shell/pad_lights.h"
+#include "melodee/shell/selected_track.h"
 #include "melodee/shell/pad_bank.h"
 #include "melodee/shell/roll.h"
 #include "melodee/shell/seq_layer.h"
@@ -208,6 +213,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         auto change = card_follow(ui_, view);
         if (change.left && ui_.page != PageId::CardAccess) { ui_.shift = false; ui_.ask = UiState::Ask::None; context_.open(PageId::CardAccess); }
         if (change.back && ui_.page == PageId::CardAccess) { context_.open(PageId::Project); context_.notice(ui::Icon::Eject, "Card ejected"); }
+        if (change.refused && ui_.page == PageId::CardAccess) context_.notice(ui::Icon::Ban, ui_.card.note == CardNote::InUse ? "Card in use" : "Not mounted"); // the page stays and says why
     }
     update_tick();
     autosave_tick(now);
@@ -242,6 +248,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         if (ui_.files_cursor >= ui_.files_count) ui_.files_cursor = uint16_t(ui_.files_count ? ui_.files_count - 1 : 0); // a row deleted: the last one left
         if (ui_.page == PageId::Chop && !ui_.slices.count) context_.rechop();
     }
+    context_.part_notes_tick(now); // the notes of the parts pads play
     // A KEYGROUP track of one sample plays from that sample's note once it is found, and again when its file changes.
     for (unsigned t = 0; t < track_count; ++t) {
         const auto root = int16_t(keyed_root(*project_, project_->tracks[t]));
@@ -291,6 +298,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
                 }
                 else {
                     context_.switch_to(*project, *bank, loaded->path, &plugin_states, &prints);
+                    if (!loaded->stock) context_.select_track(read_selected_track(loaded->bytes)); // issue 187: the one it was saved on
                     context_.temp_serial = loaded->serial; // its background saves go to its temp project only
                     context_.stock_empty = loaded->empty_pads; // what a sample loaded onto an empty pad starts from
                     read_jams(loaded->bytes, context_.jams); // jam capture: its jams (a JAMS section)
@@ -302,6 +310,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
             } else if (!loaded->note.empty()) context_.notice(glyph, loaded->note);
             if (context_.kit_from == loaded->path && loaded->missing.empty()) context_.kit_from.clear(); // asked: kept for RESOLVE
         }
+        for (const auto& m : store_->take_moves()) if (m.from == context_.project_path) context_.file_moved(m.to); // after a load: it may name the old path
         if (auto note = store_->take_note()) { // an MPC 3 or Live Set export's outcome
             const ui::Icon glyph = note->glyph;
             context_.notice(glyph, note->words);
@@ -316,17 +325,22 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
     }
     context_.now = now;
     context_.reload_tick(); // a project parked for: built once the audio thread is still; the Loading sheet till it is in
+    overview_tick(context_);  // the Set Overview's Play: the project it opened played once it is in
     if (ui_.exit_saved && now - off_saved_at >= 1000) power_off.store(true); // a second to read that it is saved
     if (context_.reboot_at && now - context_.reboot_at >= 2000) reboot.store(true); // OTHER OS: the save's time, then restart
+    context_.note_key_tick(); // SCALE (MIDI FX) on the project's key
+    keep_note_fx_view(*project_, ui_); // what is open on Stage's MIDI FX goes with its page or its effect
     context_.song_tick();
     context_.jam_tick();      // jam capture: the bar playing outside Song (shell/jam_jobs.cpp)
     context_.free_tick();     // Free length: a take on a Free pattern grows it (shell/free_length.h)
     context_.plugins_tick(now); // the rack follows the project; the plug-in in view's cards
+    context_.card_tick();       // takes and prints put down for SD card access
     context_.print_tick();      // prints made (freeze plan F2a) into the project's records
     context_.export_tick();     // an MPC 3 or Live Set export's plug-in tracks printed, then the export
     context_.stems_tick();      // a sample's stems written: onto their pads (shell/stems_jobs.cpp)
     context_.stage_tick(now); // Stage's PRESET: the sound turned to, once the turning stops
     context_.job_tick();        // N9-A: the header's job pill, from the state of the job that runs
+    context_.flex_take_tick(); // Flex Beat recorded across the loop point
     context_.live_erase_tick(); // Erase + pad while playing: the notes the playhead passed
     context_.chain_tick();    // pattern chains: the next queued in the last bar of the one playing (seq-sheet2 B)
     context_.follow_tick();   // roadmap P5: chains told to the audio thread, follow actions that came followed
@@ -339,10 +353,6 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         ProjectStore::View v;
         store_->view(v);
         context_.user_sounds = std::move(v.sounds);
-        if (!v.moved_from.empty() && v.moved_from == context_.project_path) { // the open project followed its file
-            context_.project_path = v.moved_to;
-            samples_follow_project(context_.project, v.moved_from, v.moved_to); // issue 90: and its samples folder
-        }
     }
     ui_.user_sound_count = uint16_t(context_.user_sound_count(project_->tracks[ui_.track].engine));
     // Melodee's settings, once the card's file has been read.
@@ -352,6 +362,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         store_->view(v);
         if (v.settings_read) {
             ui_.settings.read(v.settings); settings_loaded = true; context_.send_click(); context_.send_repeat_velocity(); context_.send_mute_kind(); context_.send_slice_fade();
+            main_volume_from_settings();
             if (ui_.settings.usage_log) context_.usage.start(now, (long long)std::time(nullptr), melodee_version(), ui_.settings.full_features);
             if (!ui_.settings.welcomed) { // Perfect'OS's first start: LEARN, on its first course, Bienvenue
                 ui_.settings.welcomed = true;
@@ -372,6 +383,8 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         ui_.project_rows = uint16_t(project_rows(v.entries.size()));
         project_listed(context_); // the open project's row, the first time the list opens
     }
+    context_.typer.tick(ui_.name, context_.now); // a key held on the Name sheet
+    context_.find_tick();
     // Slots a Load Kit or Load Bank named past what the queue holds, as it drains.
     while (library_ && !context_.slots_waiting.empty()) {
         unsigned slot = context_.slots_waiting.front();
@@ -422,7 +435,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
     if (to_pads_tick(ui_.to_pads_hold, now)) chop_to_pads_sheet(context_); // Chop's B3 held: TO PADS' sheet (shell/slices_to_pads.h)
     lesson_tick(context_, now); // a lesson: its kit loaded, or its last step done (shell/lesson_jobs.h)
     if (ui_.levels_sheet && ui_.track != ui_.levels_sheet_track) ui_.levels_sheet = 0; // 16 Levels' FILE or SET (shell/levels_keys.h): another track selected closes it
-    if (ui_.colour_sheet && !ui_.colour_seq && ui_.track != ui_.colour_track) track_colour_button(context_, SurfaceButton::TopRight); // TRACK COLOUR: kept as it is
+    if (ui_.colour_sheet && !ui_.colour_seq && ui_.track != ui_.colour_from) track_colour_button(context_, SurfaceButton::TopRight); // TRACK COLOUR: kept as it is
     show_track_colours(*project_); // issue 69: the colour each track shows, for the pads and the screen
     ui_.tempo_locked = ui_.settings.midi.sync_in == MidiSync::Clock && midi_io.tempo_in(); // MIDI clock in leads the tempo
     if (ui_.page == PageId::Song) { // issue 60: K2's list, the selected track's patterns that hold notes
@@ -442,9 +455,14 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
     unsigned presses = power.load(std::memory_order_relaxed);
     if (presses != power_seen) { // a second press while it is open closes it, as B1 STAY does
         power_seen = presses;
-        if (ui_.exit_open) { ui_.exit_open = ui_.exit_off = ui_.exit_saved = false; leave_after_save = -1; off_after_save = false; }
-        else { ui_.exit_pick = 0; ui_.exit_open = true; } // the wheel starts on STAY
+        if (ui_.exit_open) { ui_.exit_open = ui_.exit_off = ui_.exit_saved = ui_.exit_asked = false; leave_after_save = -1; off_after_save = false; }
+        else { // the wheel starts on STAY; where the device asked to shut down (Ableton Move), on POWER OFF
+            ui_.exit_asked = power_asked.load(std::memory_order_relaxed);
+            ui_.exit_pick = ui_.exit_asked ? 1 : 0;
+            ui_.exit_open = true;
+        }
     }
+    exit_now.store(ui_.exit_open, std::memory_order_relaxed);
 
     const auto& ui = ui_;
     {
@@ -569,7 +587,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
             std::string folder = library_ ? library_->folder() : std::string();
             std::lock_guard<std::mutex> guard(text_lock);
             pad_name_text = pad.used() ? project_->samples[pad.sample % sample_slots].name : "";
-            pad_root_now.store(pad.used() ? project_->samples[pad.sample % sample_slots].root : root_none, std::memory_order_relaxed);
+            pad_root_now.store(pad.used() ? pad_note_of(project_->samples[pad.sample % sample_slots], pad).root : root_none, std::memory_order_relaxed);
             folder_text = folder.empty() ? folder : folder.substr(folder.find_last_of('/') + 1);
             const auto* last = context_.edits.last();
             undo_text = last ? last->what : std::string();
@@ -603,11 +621,13 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
             auto job = context_.printer->progress();
             if (job.busy && job.freeze && job.track == ui.print_sheet.track) { scene.printed = job.done; scene.printing = job.pattern; }
         }
+        pad_light::vivid_lights().store(ui.settings.pad_vivid, std::memory_order_relaxed);
         std::array<pad_light::Look, 16> looks;
         pad_looks(scene, looks);
         uint64_t rungs = 0, hues = 0;
         for (unsigned pad = 0; pad < 16; ++pad) {
             lights.pad(pad, looks[pad].rgb);
+            pads_lit_[pad] = looks[pad].rgb;
             if (!looks[pad].lit()) continue;
             rungs |= uint64_t(pad_light::rung(looks[pad].level)) << (4 * pad);
             hues |= uint64_t(looks[pad].hue) << (4 * pad);
@@ -633,11 +653,11 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
                                       : ui.page == PageId::Chop ? bank == slice_bank(chop_view)
                                       : (track.engine == EngineKind::Sampler && bank == track.bank % sampler_banks) || (drum_pads(track) && bank == drum_bank(track))
                                         || (prog_pads(track) && bank == prog_bank(track)));
-    { // The meters beside the screen, as on the MPC: the input source while Record or Input Config is in view or a
+    { // The meters beside the screen, as on the MPC: the input source while Record, Input Config or its effects are in view or a
       // take waits or runs (what is about to be sampled), else main out; read every 50 ms (meter_lights.h).
         using S = TakeRecorder::State;
         auto take = host.recorder().state();
-        bool input = ui.page == PageId::Record || ui.page == PageId::InputConfig || take == S::Armed || take == S::Cued
+        bool input = input_in_view(ui) || ui.page == PageId::InputConfig || take == S::Armed || take == S::Cued
                   || take == S::Recording;
         const auto& lit = meter_reads.at(now, input, [&](unsigned side) { return input ? host.in_level(side) : host.out_level(side); });
         uint32_t bits = uint32_t(input) << 16;

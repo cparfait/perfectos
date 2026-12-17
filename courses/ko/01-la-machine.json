@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "기기 둘러보기",
+  "minutes": 12,
+  "intro": "MPC Sample의 컨트롤을 둘러봐요. 페이지, 화면 위의 B1~B3, 화면 아래의 K1~K3, Shift, Menu, 그리고 되돌리기까지 알아봐요.",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "컨트롤 둘러보기",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "기기를 한 바퀴 둘러볼게요. 자동차 계기판을 떠올려 보세요. 컨트롤은 많지만 한 번에 쓰는 건 몇 개뿐이고, 저마다 제자리가 있어요. 연주할 수 있게 킷을 불러오고 있어요.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "가운데에는 연주할 때 쓰는 열여섯 개의 패드가 있어요. 왼쪽 맨 아래의 일 번 패드를 치세요.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "화면 왼쪽에는 큰 Main Volume 노브가 있어요. 패드 왼쪽의 세로 슬라이더는 페이더이고, 바로 위에 Shift 버튼이 있어요. 패드 오른쪽의 큰 휠은 엔코더예요. 돌릴 수도 있고, 누를 수도 있어요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "오른쪽 아래에는 재생을 조작하는 버튼들이 있어요. 세모는 Play예요. 재생을 시작해요. 네모는 Stop이에요. Seq Record는 Play 바로 위에 있어요. 네모 버튼, Stop을 누르세요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Sample, Seq, Pad Bank, Erase, 그리고 마이너스와 플러스 버튼도 찾아보세요. 다 외울 필요는 없어요. 하나씩 다시 살펴볼 거예요. 계속하려면 엔코더를 누르세요."
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "화면과 페이지",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "화면에는 페이지가 하나 나와요. 앞에 놓인 카드 한 장이라고 생각하세요. 위쪽의 라벨 세 개는 화면 바로 위에 있는 B1, B2, B3 버튼과 짝이에요. 아래쪽의 카드 세 개는 화면 바로 아래에 있는 K1, K2, K3 노브와 짝이에요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "규칙은 간단해요. 위에 보이는 것은 B1부터 B3까지의 버튼으로 골라요. 아래에 보이는 것은 K1부터 K3까지의 노브로 조절해요. 지금은 소리를 다루는 Stage 페이지예요. 위쪽에 Trim, Play, Mix가 보여요. 계속하려면 엔코더를 누르세요."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "화면 위의 가운데 버튼, B2를 누르세요. 페이지가 바뀌어요. 위쪽에서 밑줄 친 라벨이 지금 열린 페이지예요."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "오른쪽 버튼, B3를 누르세요. 또 다른 페이지가 나와요. 라벨 아래에 작은 점들이 있으면 그 버튼에 페이지가 여러 개 있다는 뜻이에요. 다시 누르면 다음 페이지로 넘어가요."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "왼쪽 버튼, B1을 눌러 첫 페이지인 Trim으로 돌아가세요."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "화면 아래 왼쪽에 있는 K1 노브를 살살 돌리세요. 왼쪽 카드의 값이 바뀌어요.",
+          "plus": "값이 회색이고 작은 선이 보이면 노브의 위치와 값이 서로 달랐다는 뜻이에요. 계속 돌리면 값이 노브를 따라와요."
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shift와 되돌리기",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "어떤 버튼에는 작은 글씨로 적힌 두 번째 기능이 있어요. 컴퓨터 키보드의 시프트 키처럼, Shift를 누르고 있으면 쓸 수 있어요. Shift를 누른 채 마이너스 버튼을 누르세요. 방금 한 일이 취소되고, 값이 원래대로 돌아와요."
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Shift를 누른 채 플러스 버튼을 누르세요. 바뀐 값이 다시 돌아와요. Perfect O.S.는 최근 작업을 오백십이 단계까지 기억해요. 그러니 실수해도 걱정하지 마세요.",
+          "plus": "Shift와 마이너스를 잠깐 누르고 있으면 되돌리기 목록이 나와요. B1, Back으로 닫아요."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift는 패드와도 함께 쓸 수 있어요. Shift를 누른 채 팔 번 패드를 치세요. 설정 페이지가 열리고, 아래쪽에 Features 카드가 보여요."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features에서는 Basic과 Full 중에서 골라요. Basic은 원래 앱의 페이지만 보여 주고, Full은 전부 보여 줘요. 레슨은 항상 Basic으로 나오니까 지금은 그대로 두세요. Shift를 누른 채 팔 번 패드를 다시 쳐서 설정을 닫으세요.",
+          "plus": "레슨 밖에서는 Full로 두어야 코스를 따라 하기 좋아요. 바꿔도 지워지는 건 없어요. 다른 곳에서는 Shift를 누른 채 엔코더를 누르면 한 페이지 뒤로 가요."
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "누르고 있는 동안 패드의 역할을 바꾸는 버튼도 있어요. Pad Bank를 누르고 있어 보세요. 위쪽에 Tracks, Move, Copy가 나와요. 누르고 있는 동안에는 패드로 트랙을 골라요. 손을 떼면 원래 페이지로 돌아와요.",
+          "plus": "Pad Bank를 짧게 누르면 뱅크가 바뀌고, 누르고 있으면 트랙을 골라요.",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "Menu와 나가기",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Menu에서는 어디로든 갈 수 있어요. 엔코더를 잠깐 길게 누르세요. 페이지 위로 Menu가 열리고, 위쪽에 Back, Here, Go가 나와요. 레슨 중에는 B1과 십육 번 패드만 작동해요. B1을 눌러 닫은 다음, 엔코더를 눌러 계속하세요."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "레슨 밖에서는 B3, Go를 누르면 갈 수 있는 곳 열여섯 군데가 패드와 같은 배열로 나와요. 일 번 패드는 Stage, 십사 번 패드는 Project, 십오 번 패드는 Settings예요. 십육 번 패드는 레슨이 있는 Learn이에요. 맨 아랫줄에는 각 장소의 단축키가 나와요. 계속하려면 엔코더를 누르세요.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "페이지 사이에서 길을 잃었나요? Sample 버튼을 누르면 언제든 소리 페이지인 Stage로 돌아와요. Sample 버튼을 누르세요."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "마지막 컨트롤은 Power예요. 짧게 누르면 나가기 화면이 열려요. B1은 그대로 머무르기, B2는 전원 끄기예요. B3는 프로젝트를 저장하고 원래 앱으로 돌아가기예요. 레슨 중에는 누르지 마세요. 마치려면 엔코더를 누르세요.",
+          "plus": "MPC App으로 간 뒤에는 MPC를 껐다 켜면 Perfect'OS로 돌아와요. 펌웨어 1.4에서는 시작할 때 나오는 질문에 Yes로 답하세요. 쓰던 프로젝트가 다시 열려요."
+        }
+      ]
+    }
+  ]
+}

@@ -285,7 +285,7 @@
             "quoi": "libre"
           },
           "voix": "Press Pad FX. Each pad becomes a one-shot effect, a punch. Hold a pad: the effect plays as long as you hold it, deeper if you press hard. Then press Sample so the pads play your sounds again, then push the encoder.",
-          "plus": "B2 picks between the master and the selected track. B3, Keep, keeps the punches from the last pass in the pattern."
+          "plus": "B2 picks between the master and the selected track. B3, Keep, keeps the punches from the last pass in the clip."
         },
         {
           "geste": "PRESS STOP",

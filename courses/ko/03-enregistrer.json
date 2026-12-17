@@ -1,0 +1,299 @@
+{
+  "id": "03-enregistrer",
+  "titre": "녹음하기",
+  "minutes": 12,
+  "intro": "템포를 맞추고, 루프로 비트를 녹음하고, 고치고, 그리드에 맞춘 다음, Step Edit으로 노트를 하나씩 놓아 봐요.",
+  "lecons": [
+    {
+      "id": "tempo",
+      "titre": "템포와 메트로놈",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "드럼 킷을 불러오고 있어요. 눈앞을 계속 지나가는 회전목마를 떠올려 보세요. 한 바퀴 돌 때마다 무언가를 올려놓으면, 다음 바퀴에 전부 다시 돌아와요. MPC의 시퀀서도 똑같아요. 클립이 루프로 돌면서 연주한 것을 모두 담아 둬요.",
+          "termes": [
+            "sequence",
+            "boucle",
+            "kit"
+          ]
+        },
+        {
+          "geste": "HOLD TAP TEMPO",
+          "controle": {
+            "type": "Button",
+            "id": "TapTempo"
+          },
+          "voix": "함께 연주하려면 같은 속도가 필요해요. 이게 템포예요. 일 분에 몇 박인지로 세요. 아무것도 돌리지 말고 Tap Tempo를 반 초 동안 누르고 있으세요. Tempo 페이지가 열리고, 그대로 열려 있어요.",
+          "plus": "Tap Tempo를 박자에 맞춰 두드려도 템포가 정해져요. 누른 채 엔코더를 돌리면 템포가 1 BPM 단위로 바뀌고, 손을 떼면 페이지가 닫혀요."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "K1 노브를 돌려 구십 정도로 맞추세요. 템포가 느리면 박자에 맞춰 칠 여유가 생겨요. K1 카드의 숫자가 바뀌는 걸 보세요.",
+          "plus": "엔코더는 템포를 0.1 BPM씩, 마이너스와 플러스 버튼은 1 BPM씩 바꿔요. K3는 메트로놈 음량을 조절하고, B1은 템포를 절반으로, B3는 두 배로 바꿔요."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Sample 버튼을 눌러 트랙의 기본 페이지인 Stage로 돌아가세요.",
+          "plus": "Tempo 페이지에서 Tap Tempo를 다시 누르고 있어도 페이지가 닫혀요."
+        },
+        {
+          "geste": "CLICK ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "메트로놈은 박마다 똑딱 소리를 내서 박자를 알려 줘요. Shift를 누른 채, 화면에 On이 나올 때까지 Tap Tempo를 누르세요. 그런 다음 엔코더를 눌러 계속하세요.",
+          "plus": "메트로놈은 Off, On, Rec 순으로 바뀌어요. Rec은 녹음 중에만 소리를 내요. Tempo 페이지의 B2, Click도 같은 일을 해요."
+        },
+        {
+          "geste": "SEQ + K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0,
+            "avec": "Seq"
+          },
+          "voix": "트랙의 노트는 클립에 담겨요. 새 클립은 Free로 되어 있어서, 첫 녹음의 길이가 클립의 길이가 돼요. 처음이니까 Seq를 누른 채 K1을 돌려 두 마디로 맞추세요. 한 마디는 네 박이에요.",
+          "termes": [
+            "pattern",
+            "mesure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "루프로 녹음하기",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Record를 누르세요. 재생이 멈춰 있어서 아직은 녹음 대기 상태예요. 버튼이 깜빡이면서 기다려요.",
+          "plus": "Shift와 4번 패드로 카운트인을 켜고 끌 수 있고, 그 선택은 저장돼요. 이미 재생 중이면 Seq Record를 누르는 즉시 카운트인 없이 녹음돼요.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Play를 누르세요. 먼저 한 마디 동안 메트로놈만 나와요. 이게 카운트인이에요. 드러머가 하나, 둘, 셋, 넷 하고 세는 것과 같아요.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "카운트인이 끝날 때까지 기다리세요. 카운트인 중에 친 소리는 녹음되지 않아요.",
+          "plus": "예외가 있어요. 카운트인의 맨 마지막 16분음표에서 친 소리는 녹음의 맨 앞에 놓여요."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "메트로놈에 맞춰, 왼쪽 맨 아래의 일 번 패드로 킥 드럼을 첫째 박과 셋째 박에 치세요."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "그대로 돌아가게 두세요. 킥이 저절로 다시 나와요. 이번에는 이 번 패드의 스네어를 둘째 박과 넷째 박에 더하세요. 루프가 돌 때마다 아무것도 지우지 않고 그 위에 덧녹음해요. 이걸 오버더빙이라고 해요.",
+          "termes": [
+            "overdub"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "다음 바퀴에서는 삼 번 패드의 하이햇을 박마다 더하세요."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Seq Record를 다시 누르세요. 녹음은 멈추지만 루프는 계속 재생돼요. 내가 만든 비트를 들어 보세요."
+        },
+        {
+          "geste": "ERASE + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            3
+          ],
+          "voix": "하이햇이 하나 더 들어갔나요? 재생 중에, 지우고 싶은 소리가 지나가는 순간 Erase와 삼 번 패드를 함께 누르고 있으세요. 그 앞뒤의 소리는 그대로 남아요. 그런 다음 Stop을 누르고, 엔코더를 눌러 계속하세요.",
+          "plus": "한 패드의 노트를 모두 지우려면 그 패드를 친 다음 Erase와 Seq Record를 함께 누르세요. 바로 지워지고, Shift와 마이너스로 되살릴 수 있어요."
+        }
+      ]
+    },
+    {
+      "id": "recaler",
+      "titre": "퀀타이즈와 스윙",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 10",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            10
+          ],
+          "voix": "완벽하게 박자에 맞춰 치는 사람은 없어요. 퀀타이즈는 자석 달린 자처럼, 친 소리를 하나하나 그리드에 딱 붙여 줘요. Rec Quantize는 이 일을 녹음하면서 해 주고, 처음부터 켜져 있어요. Shift를 누른 채 십 번 패드를 치면 켜지거나 꺼져요. 켜 둔 채로 엔코더를 누르세요.",
+          "plus": "Clips 페이지의 제목 줄에는 자석과 함께 On이나 Off가 나와요. 노트는 클립의 그리드인 Q에 맞춰져요.",
+          "termes": [
+            "quantification"
+          ]
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Time Correct는 이미 녹음한 클립의 박자를 맞춰 줘요. Shift를 누른 채 십사 번 패드를 치세요. Time Correct 페이지가 열려요. K1은 강도, K2는 그리드, K3는 스윙을 조절해요."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Play를 눌러 루프를 들으면서 조절하세요."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "강도인 K1을 백 퍼센트 쪽으로 돌리세요. 이 강도에서는 노트가 그리드에 정확히 맞아요. 아직 실제로 옮겨진 건 없어요. Time Correct는 클립이 재생되는 방식만 바꿔요.",
+          "plus": "강도를 낮추면 내 연주 느낌이 조금 남아요. Shift와 K1, Shift와 K2는 휴머나이즈를 더해요."
+        },
+        {
+          "geste": "COMPARE WITH B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "화면 위의 오른쪽 버튼, B3, Quantize를 여러 번 누르세요. 원래 연주와 맞춰진 연주를 비교할 수 있어요. 맞춰진 연주로 두고, 엔코더를 누르세요."
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "스윙은 두 번에 한 번씩 소리를 살짝 늦춰요. 그래서 비트가 행진하듯 딱딱하지 않고 흔들흔들 그루브를 타요. K3를 육십 퍼센트 쪽으로 돌리세요. 오십이면 정박이고, 그보다 높으면 스윙이 생겨요.",
+          "plus": "스윙은 강도가 조금 있어야 작동해요. 강도가 0퍼센트면 스윙 카드가 회색이에요.",
+          "termes": [
+            "swing"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "화면 위의 왼쪽 버튼, B1, Apply를 누르세요. 소리는 그대로지만, 이제 노트가 정말로 그리드 위로 옮겨졌어요.",
+          "plus": "Shift와 마이너스로 취소해요. Shift와 B2, All은 같은 설정을 트랙의 다른 클립에도 적용해요."
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Shift를 누른 채 십사 번 패드를 다시 쳐서 Time Correct를 닫으세요."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Stop을 누르세요."
+        }
+      ]
+    },
+    {
+      "id": "step-edit",
+      "titre": "노트 하나씩 놓기",
+      "etapes": [
+        {
+          "geste": "SHIFT + SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "avec": "Shift"
+          },
+          "voix": "꼭 실시간으로 연주하지 않아도 돼요. Shift를 누른 채 Seq를 눌러 Step Edit을 여세요. 스텝으로 나뉜 한 마디가 보이고, 그 위에 노트가 쌓여 있어요.",
+          "termes": [
+            "step-edit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 5",
+          "controle": {
+            "type": "Pad",
+            "id": 4
+          },
+          "voix": "아직 쓰지 않은 소리인 오 번 패드를 치세요. 커서 자리에 노트가 들어가요. 이제 이 소리를 놓을 거예요.",
+          "plus": "이 모드에서 B2는 아무것도 쓰지 않고 앞으로 가고, B3는 뒤로 가면서 그 스텝을 지워요. 엔코더는 커서를 옮겨요."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Shift를 누른 채 B1을 누르세요. 제목 줄에 Steps와 소리 이름이 나와요. 이제 열여섯 개의 패드가 이 소리 하나만을 위한 한 마디의 열여섯 스텝이 돼요.",
+          "plus": "Sample을 누른 채 패드를 치면 이 모드를 나가지 않고 다른 소리를 고를 수 있어요."
+        },
+        {
+          "geste": "TAP, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "패드를 하나 치세요. 그 스텝이 화면과 패드에서 켜져요. 다시 치면 지워져요. 스텝을 몇 개 놓은 다음, Play를 눌러 듣고, Stop을 누르세요. Shift를 누른 채 B1을 누르면 일반 모드로 돌아가고, Shift를 누른 채 Seq를 누르면 Step Edit에서 나가요. 끝으로 엔코더를 눌러 마치세요.",
+          "plus": "스텝을 누른 채 K1~K3를 돌리면 그 스텝에만 설정이 고정돼요."
+        }
+      ]
+    }
+  ]
+}
