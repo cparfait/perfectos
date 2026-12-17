@@ -1,228 +1,228 @@
-<h1 align="center"><img src="docs/images/perfectos-wordmark.png" alt="Perfect'OS" width="404"></h1>
+<h1 align="center"><img src="docs/images/readme/hero.png" alt="Perfect'OS: learn the MPC Sample, on the MPC Sample" width="100%"></h1>
 
-<p align="center">A 16-track groovebox for the Akai MPC Sample, built on Melodee</p>
+<p align="center">
+  <b>A learning-first groovebox OS for the Akai MPC Sample, built from the community's best open tools.</b>
+</p>
 
-Perfect'OS runs on the MPC Sample in place of the stock app, from files on the
-microSD card. Each pad is a track: a drum kit, a keygroup, a plug-in
-instrument, a MIDI track for external gear, or an audio track. Tracks play
-patterns, patterns make sequences and a song, and every track has a mixer
-strip and an effect chain that takes plug-in effects.
+<p align="center">
+  <a href="docs/QUICKSTART.md">Quickstart</a> ·
+  <a href="docs/cheat-sheet.md">Cheat sheet</a> ·
+  <a href="docs/GUIDE.md">User guide</a> ·
+  <a href="CHANGELOG-PERFECTOS.md">Changelog</a> ·
+  <a href="#credits-and-licence">Credits</a>
+</p>
 
-Perfect'OS est un fork de **Melodee** par Kerem Kiliç (Ellic Studio) : il en
-reprend le code et y ajoute son nom, son art et son son de démarrage, sa page
-web, ses cours et ses outils (Beat-Train, Song to Kit). Rien n'est modifié sur
-le MPC lui-même : tout vit sur la carte, et le dossier `autorun` retiré, l'app
-d'origine redémarre comme avant.
+## Why Perfect'OS?
 
-Back up your card before you install Perfect'OS.
+The MPC Sample community has built remarkable things: a complete 16-track
+groovebox, plug-in hosts, stem separation, boot menus, free effects. But if
+you have just unboxed your first MPC, all that power is hard to get into.
 
-### Débuter / Getting started
+**Perfect'OS takes the community's tools and turns them into a tool for
+learning.** It gathers open projects into one system, then adds what a
+beginner needs: lessons that talk you through each gesture on the machine
+itself, help on the screen, a rhythm game for your timing, and a way to turn
+a song you love into a kit you can play.
 
-- Install with the [quickstart](docs/QUICKSTART.md)
-  ([français](docs/fr/QUICKSTART.md)).
-- Débutant ? Suis le cours [Premiers pas](docs/fr/premiers-pas/README.md)
-  (en français), module par module ; il est aussi sur l'appareil, avec une
-  voix (Menu, **GO**, pad 16 **LEARN**).
-- Keep the one-page sheet beside the MPC:
-  [cheat sheet](docs/cheat-sheet.md) / [fiche mémo](docs/fr/fiche.md).
+Nothing is dumbed down. When you are ready, every advanced feature is there.
 
-## Features
+Perfect'OS is a fork of **Melodee by Kerem Kiliç (Ellic Studio)**, which
+provides the groovebox it all stands on. It runs from the microSD card and
+leaves the stock system alone: take the card's `autorun` files away and the
+Akai app starts as before.
 
-- **16 tracks**, one per pad. Hold **PAD BANK** and press a pad to select a
-  track from any page.
-- **VST3, LV2, CLAP and VST2 plug-in host**: load instruments and effects from
-  the card. Melodee runs 64-bit ARM Linux builds, Open MPC plug-ins, and
-  32-bit ARM plug-ins through a bridge. It loads each plug-in's presets, keeps
-  its state in the project, plays drum machine plug-ins on pads, and
-  compensates for plug-in latency.
-- **Melodee synths**: three Open MPC instruments, Melodee Poly (analog-style
-  polysynth), Melodee PD (phase distortion) and Melodee Chip (chip voice),
-  each with factory presets.
-- **Kits** of 128 pads in 8 banks, with the stock Sample mode pages (Trim,
-  Mix, Amp Env, Tune, Play, Filter, Filt Env) plus Layers, Follow (tempo
-  follow), Cloud (granular) and a kit filter (Shift on Filter). Each pad has
-  its own effects, on Stage's FX, and sends to the four buses.
-- **Sampling**: Chop (by hits, regions, beats, or by hand as the sample
-  plays, up to 128 slices), Sample Record, Audio Recall, Resample and 16
-  Levels. Samples load from WAV, MP3, FLAC, Ogg Vorbis and AIFF files; a
-  sample longer than 10 seconds plays from the card, up to 6 hours.
-- **Stems**: separate a pad's sample into drums, bass, music and vocals on
-  four new pads, on the MPC itself.
-- **Sampled instruments**: SFZ, MPC keygroup and drum programs (`.xpm`,
-  `.xty`), MPC expansions (`.xpn`), Logic EXS24 (`.exs`), SoundFont (`.sf2`)
-  and DecentSampler (`.dspreset`), streamed from the card. Stock MPC Sample
-  projects (`.xpj`) open too.
-- **Auto sampler**: samples a plug-in track, or an external instrument on a
-  MIDI track, into an MPC keygroup program on a new keygroup track.
-- **Audio tracks**: record the input into a pattern, as on the MPC 3. Each
-  take has its level, start and end, fades, reverse and warp.
-- **MIDI tracks** for external synths and drum machines over USB-C or the
-  MIDI jacks, with program changes, CC knobs and SysEx.
-- **Sequencing**: 128 patterns per track in 8 banks, up to 128 bars each. Step
-  sequencer, piano roll, step entry, parameter locks, ratchets and trig
-  conditions. Sequences, sequence chains and follow actions.
-- **Song**: an arrangement with a lane per track, markers and a tempo lane.
-  Export a WAV mixdown, stems, a MIDI file, an MPC 3 project or an Ableton
-  Live Set.
-- **Looper**: four loops that follow the tempo, with overdub and undo.
-- **Effects**: 41 effects. A six-slot chain on every track, four send buses
-  and the master. Knob FX, Pad FX, Flex Beat and the master compressor work
-  as on the stock app.
-- **Freeze**: print a track to audio and play it from the card, or deep
-  freeze it to unload its plug-ins too.
-- **Sync**: MIDI clock and MTC in and out, and CV clock out.
-- **The Menu**: hold the encoder on any page for the page's jobs with their
-  shortcuts, and the 16 places laid out as the pads.
-- **Basic and Full**: Basic shows the stock app's pages plus tracks,
-  plug-ins, the mixer and Song; Full shows every page. A new install starts
-  on Basic, and Settings > **FEATURES** switches to Full.
-- **Web page**: connect the MPC to a computer by USB-C and open
-  http://perfectos.local to install updates and plug-ins, manage the card's
-  files, and read the guide. The MPC can also show up as a USB webcam with
-  the screen (firmware 1.3), or stream it over the network (firmware 1.4).
+## Learn by doing
 
-## What Perfect'OS adds
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/readme/welcome.png" alt="The welcome screen: play the demo, first lesson, or make a kit"></td>
+    <td width="33%"><img src="docs/images/readme/learn.png" alt="The Learn card, offered on an empty track"></td>
+    <td width="33%"><img src="docs/images/readme/help.png" alt="The help for the Chop page, on the device"></td>
+  </tr>
+  <tr>
+    <td><b>Three ways in.</b> On first start, play the demo, take the first lesson, or make a kit.</td>
+    <td><b>Lessons on the device.</b> A voice explains each step and waits for you to do it.</td>
+    <td><b>Help where you are.</b> Hold the encoder on a page to see what you can do there.</td>
+  </tr>
+</table>
 
-- **Beat-Train**, on the web page: play a song's chart on the MPC's pads,
-  with covers, a bank of sounds per song and a chart the page draws.
-- **Song to Kit**: separate a song's stems in the browser or on the MPC, then
-  build, trim and save a kit from them, plus a Beat-Train song for it.
-- **Lessons on the device**, in five languages (English, French, German,
-  Italian, Spanish), with a voice, and the **Premiers pas** course in French.
-- **A boot sound and its own boot art**, Perfect'OS's wordmark and backdrop.
-- **The Perfect'OS web page and manual**, served by the MPC at
-  `perfectos.local` (French and English guides, search, the demo).
-- **A demo song**, "Le Cercle" by Cris Tof, with its kit, stems and
-  Beat-Train song.
-- **HS Effects**, a small set of free plug-in effects built by HenrySkillz
-  D.S.B and shipped with the release.
+The course has **nine modules and 39 short lessons**, about two hours in all.
+It is written and spoken in **English, French, German, Italian and Spanish**.
 
-## Requirements
+| | Module | What you learn |
+| --- | --- | --- |
+| 0 | Welcome | What an MPC is, and your first sounds |
+| 1 | The machine | Pages, buttons, knobs, Shift and undo |
+| 2 | Playing | Kits, velocity, banks and 16 Levels |
+| 3 | Record | Tempo, a looping beat, timing and Step Edit |
+| 4 | Build | Several tracks, a verse and a chorus, mutes |
+| 5 | Sample | Load, trim, record and chop |
+| 6 | Stems | Split a loop into drums, bass, music and vocals |
+| 7 | Mixer | Levels, pan, reverb and live effects |
+| 8 | Make a song | Arrange, save and export |
 
-- Akai MPC Sample with firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**. On
-  any other firmware Perfect'OS does not start and the stock app keeps
-  running.
-- On firmware 1.4: **Developer Mode** on, in the stock app's Settings on the
-  **DEV ENHANCEMENTS (BETA)** page.
-- A microSD card.
+Each step has three levels: the **gesture** for those who know, the **why**
+for those who don't, and, on some steps, a **going further** note on
+**SHIFT**.
+
+### Beat-Train: practise your timing
+
+<img src="docs/images/readme/beat-train.png" alt="Beat-Train: coloured notes fall towards the pads' targets" width="100%">
+
+Plug the MPC into a computer, open `http://perfectos.local`, and play a
+song's drum part on the real pads. Start with the kick and snare only, then
+add pads and difficulty as your accuracy goes up.
+[How Beat-Train works](docs/guide/beat-train.md)
+
+### Song to Kit: learn from the music you love
+
+<img src="docs/images/readme/song-to-kit.png" alt="Song to Kit: a 16-pad kit and four stems made from one song" width="100%">
+
+Give it a song. It separates the drums, bass, music and vocals, cuts the
+drum hits into a 16-pad kit, and writes a Beat-Train chart to go with it. The
+separation runs in your browser or on the MPC.
+
+## A full groovebox underneath
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/screens/chop.png" alt="Chop"><br><b>Chop</b>: up to 128 slices</td>
+    <td width="33%"><img src="docs/images/screens/patterns.png" alt="Patterns"><br><b>Patterns</b>: 128 per track</td>
+    <td width="33%"><img src="docs/images/screens/roll.png" alt="Piano roll"><br><b>Piano roll</b>: edit every note</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/screens/stems.png" alt="Stems"><br><b>Stems</b>: separated on the MPC</td>
+    <td><img src="docs/images/screens/mixer.png" alt="Mixer"><br><b>Mixer</b>: a strip for each track</td>
+    <td><img src="docs/images/screens/song.png" alt="Song"><br><b>Song</b>: arrange and export</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/screens/looper.png" alt="Looper"><br><b>Looper</b>: four synced loops</td>
+    <td><img src="docs/images/screens/flexbeat.png" alt="Flex Beat"><br><b>Flex Beat</b>: effects on the pads</td>
+    <td><img src="docs/images/screens/menugo.png" alt="The Menu"><br><b>Menu</b>: every place, laid out as the pads</td>
+  </tr>
+</table>
+
+- **16 tracks**: drum kits, keygroups, plug-in instruments, MIDI and audio.
+- **Sampling**: WAV, MP3, FLAC, Ogg Vorbis and AIFF; trim, chop, warp,
+  resample and 16 Levels.
+- **Sequencing**: steps, piano roll, parameter locks, ratchets, trig
+  conditions, sequences and scenes.
+- **Plug-ins**: VST3, LV2, CLAP and VST2 built for ARM Linux, and Open MPC
+  plug-ins.
+- **Instruments**: SFZ, SoundFont, DecentSampler, EXS24, and MPC programs and
+  expansions.
+- **Effects**: 41 effects, a six-slot chain on every track, four sends and a
+  master compressor.
+- **Export**: a mixdown, stems, MIDI, an MPC 3 project or an Ableton Live Set.
+- **Basic or Full**: a new install starts on **Basic**, with fewer pages.
+  Switch to **Full** in Settings > **FEATURES** when you want the rest.
+
+The [user guide](docs/GUIDE.md) covers every page.
+
+## Built on the community's work
+
+Perfect'OS exists because these people share theirs.
+
+| Project | By | What it brings |
+| --- | --- | --- |
+| [Melodee](https://github.com/keremimo/melodee-sample) | Kerem Kiliç (Ellic Studio) | The groovebox: pages, sequencer, sampler, plug-in host |
+| [sample-base](https://github.com/keremimo/sample-base) and [ellic-core](https://github.com/keremimo/ellic-core) | Kerem Kiliç (Ellic Studio) | The drivers and runtime; the audio engine and file formats |
+| [HS Effects](https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit) | HenrySkillz D.S.B | Free studio effects, shipped with the release |
+| [Spleeter](https://github.com/deezer/spleeter) and [SpleeterRT](https://github.com/james34602/SpleeterRT) | Deezer; James Fung | The model and the code behind stem separation |
+| [Schwung Stems](https://github.com/charlesvestal/schwung-stems) | Charles Vestal | The idea of running Spleeter on a sampler |
+| [SampleBoot](https://github.com/pxcm/SampleBoot) | pxcm | The boot menu Perfect'OS works with, to keep several systems on one card |
+
+**What Perfect'OS adds**: the spoken course and its five languages, the help
+on the device, Beat-Train, Song to Kit, the French documentation, its own web
+pages, boot art and sound, and the demo song "Le Cercle" by Cris Tof.
+
+Full attributions are in [THIRD_PARTY.md](THIRD_PARTY.md), and the lesson
+voices' in [courses/VOICE.txt](courses/VOICE.txt).
 
 ## Install
 
-1. Download `PerfectOS-MPC-Sample-<version>.zip` (the project's site,
-   http://perfectos.cparfait.ovh, or wherever you got it).
-2. Back up the card. If the card already has an `autorun` folder at its top
-   level, move it somewhere safe.
-3. Unzip it. The zip holds the `autorun` folder and an `autorun.sh` file.
-   Copy both to the top level of the card. Do not edit or rename anything
-   inside them.
-4. Put the card in the MPC and switch it on. The stock app starts first. On
-   firmware 1.4 it asks whether to run the card's autorun script: press Yes.
+**You need** an Akai MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or
+**1.4.0.8**, and a microSD card. On any other firmware Perfect'OS does not
+start and the stock app keeps running. On firmware 1.4, first turn on
+**Developer Mode** in the stock app's Settings, on the **DEV ENHANCEMENTS
+(BETA)** page.
 
-With a boot menu such as SampleBoot, copy only the `autorun` folder into
-SampleBoot's `autorun/mods/` and give it a name.
+1. **Back up your card.** If it has an `autorun` folder, move it somewhere
+   safe.
+2. Get `PerfectOS-MPC-Sample-<version>.zip` from this repository's
+   [Releases](https://github.com/cparfait/perfectos/releases) page. If none is
+   there yet, [build it from source](#build-from-source).
+3. Unzip it, and copy the `autorun` folder and the `autorun.sh` file to the
+   top level of the card. Do not rename or edit anything inside.
+4. Put the card in the MPC and switch it on. On firmware 1.4, press **Yes**
+   when it asks whether to run the card's script.
 
-Perfect'OS keeps everything it writes in the `PerfectOS` folder on the card:
-`PerfectOS/Projects`, `PerfectOS/Samples`, `PerfectOS/Plugins`,
-`PerfectOS/Crashes`. Coming from Melodee, rename the card's `Melodee` folder
-to `PerfectOS` with the MPC off.
+The [quickstart](docs/QUICKSTART.md) takes you from there to your first beat.
 
-### Updates
+**With SampleBoot**, copy only the `autorun` folder into `autorun/mods/` and
+give it a name.
 
-Perfect'OS releases are signed with Perfect'OS's own key: it does not take
-Melodee's updates, and Melodee does not take Perfect'OS's. Send an update's
-zip through http://perfectos.local, **Update**, or install it by hand as
-above.
+**To go back**, press Power briefly and choose **MPC APP**, or delete
+`autorun` and `autorun.sh` from the card.
 
-The MPC's updater reads three numbers only. A version with four, such as
-`0.4.1.12`, is a hand-installed fix (see the release README); the next
-three-number release is offered as usual. Every release is listed in
-[CHANGELOG-PERFECTOS.md](CHANGELOG-PERFECTOS.md).
+**To update**, send the new zip through `http://perfectos.local`, **Update**,
+or copy it by hand as above. Releases are signed with Perfect'OS's own key, so
+it does not take Melodee's updates.
 
-## Plug-ins
+## The controls
 
-Put plug-ins in `PerfectOS/Plugins` on the card, in any subfolders. Perfect'OS
-loads VST3 bundles with a `Contents/aarch64-linux/` build, LV2 bundles
-(`.lv2` folders), CLAP plug-ins (`.clap` files) and Open MPC plug-in folders
-built for 64-bit ARM Linux, and VST2 `.so` files built for 64-bit or 32-bit
-ARM. Plug-ins built only for Windows or macOS do not run on the MPC; the
-picker shows them dimmed, with the reason.
-
-The Melodee synths are Kerem Kiliç's, free downloads:
-[Melodee Poly](https://github.com/keremimo/mpc-vst-melodee-poly/releases/latest),
-[Melodee PD](https://github.com/keremimo/mpc-vst-melodee-pd/releases/latest) and
-[Melodee Chip](https://github.com/keremimo/mpc-vst-melodee-chip/releases/latest).
+<img src="docs/images/guide/panel.png" alt="The MPC Sample's controls in Perfect'OS, numbered and explained" width="100%">
 
 ## Documentation
 
-| Document | What it covers |
+| | |
 | --- | --- |
-| [Quickstart](docs/QUICKSTART.md) ([fr](docs/fr/QUICKSTART.md)) | Install, first start, a first beat, saving |
-| [Premiers pas](docs/fr/premiers-pas/README.md) | A beginners' course in French, module by module |
-| [Cheat sheet](docs/cheat-sheet.md) ([fr](docs/fr/fiche.md)) | The buttons and the basic gestures on one page |
-| [User guide](docs/GUIDE.md) ([fr](docs/fr/GUIDE.md)) | Every page and control |
-| [Reference](docs/MELODEE.md) | The complete control reference, file formats and internals |
-| [Changelog](CHANGELOG-PERFECTOS.md) | What each Perfect'OS release changed |
-| [Fork notes](docs/FORK.md) | Remotes, submodules, backups, upstream merges |
-| [Improvements](docs/IMPROVEMENTS.md) | Known gaps and the work planned for them |
+| [Quickstart](docs/QUICKSTART.md) | Install, first start, a first beat |
+| [Cheat sheet](docs/cheat-sheet.md) | The basic gestures on one page |
+| [User guide](docs/GUIDE.md) | Every page and control |
+| [Reference](docs/MELODEE.md) | The complete control reference and file formats |
+| [Courses](courses/README.md) | How the lessons are written, to add or translate one |
+| [Documentation in French](docs/fr/GUIDE.md) | Guide, [quickstart](docs/fr/QUICKSTART.md), [beginners' course](docs/fr/premiers-pas/README.md) and [glossary](docs/fr/glossaire.md) |
 
 ## Build from source
 
-Perfect'OS is built for linux/arm64 in a Docker image. You need Docker and
-Python 3.
+You need Docker (with `linux/arm64` support) and Python 3.
 
 ```sh
-git clone --recurse-submodules https://github.com/<account>/perfectos.git
+git clone --recurse-submodules https://github.com/cparfait/perfectos.git
 cd perfectos
 ./build.sh
 ```
 
-`./build.sh` builds `build/melodee`, then runs the tests, a sound self-test,
-a monkey test and the page previews. The version the Credits page shows comes
-from `git describe`: tag each release.
+This builds the app, then runs the tests, a sound self-test, a monkey test and
+the page previews. `./release.sh v0.4.4` makes the zip for the card; it needs
+your own signing key, with its public half in `src/melodee/shell/update.h`.
 
 | Path | Contents |
 | --- | --- |
-| `src/melodee/` | The app: pages, shell, design system, web page |
-| `src/main.cpp` | Connects the app to the sample-base runtime |
-| `base/` | [sample-base](https://github.com/keremimo/sample-base): drivers, runtime, build, install scripts |
-| `core/` | [ellic-core](https://github.com/keremimo/ellic-core): engine, model, shared files |
-| `sdk/sample-plugin-sdk` | The plug-in screen SDK |
-| `tests/` | Engine, sequencer, shell and packaging tests |
-| `tools/make_release.py`, `release/` | The SD card release zip |
+| `courses/` | The lessons, in five languages |
+| `src/melodee/` | The app: pages, shell, design system and web pages |
+| `base/` | sample-base: drivers, runtime and install scripts |
+| `core/` | ellic-core: the engine, the model and shared files |
+| `sdk/` | Plug-in screen SDKs |
+| `docs/` | The guides, in English and French |
+| `tests/`, `tools/` | The tests; the build, docs and release tools |
 
-Run a build on the MPC over SSH with `python3 device.py start`; `status`,
-`ctl` and `screenshot` talk to the running app, `install-sd` starts it from
-the card at every boot.
-
-### Publish a release
-
-```sh
-./release.sh v0.4.3        # build, sign, dist/PerfectOS-MPC-Sample-v0.4.3.zip
-git tag -a v0.4.3 -m "Perfect'OS 0.4.3"
-```
-
-Add the version's notes to [CHANGELOG-PERFECTOS.md](CHANGELOG-PERFECTOS.md)
-before tagging; the file ships in the zip. Run `tools/backup.sh` after a
-release (see [docs/FORK.md](docs/FORK.md)).
-
-## Support
-
-The project's site is http://perfectos.cparfait.ovh. Perfect'OS is free
-software: Melodee's author, Kerem Kiliç (Ellic Studio), is supported on
-[Ko-fi](https://ko-fi.com/keremimo).
+`base/` and `core/` are submodules kept on this repository's own `base` and
+`core` branches. [docs/FORK.md](docs/FORK.md) explains why, and how to follow
+Melodee. [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) lists known gaps: good
+places to help.
 
 ## Credits and licence
 
-Perfect'OS is a fork of **Melodee by Kerem Kiliç (Ellic Studio)**
-(https://github.com/keremimo/melodee-sample), under the same
-AGPL-3.0-only licence ([LICENSE](LICENSE), and the additional terms in
-[NOTICE](NOTICE)). It uses JUCE under the AGPLv3, and the Rubik typeface and
-the other screen fonts under the SIL Open Font License 1.1
-([THIRD_PARTY.md](THIRD_PARTY.md)).
+Perfect'OS is a fork of **Melodee by Kerem Kiliç (Ellic Studio)**, under the
+same **AGPL-3.0-only** licence ([LICENSE](LICENSE)), with the additional terms
+in [NOTICE](NOTICE). If Perfect'OS helps you, you can support Melodee's author
+on [Ko-fi](https://ko-fi.com/keremimo).
 
-Perfect'OS replaces Melodee's boot art with its own and adds its own boot
-sound; Melodee's logo and night-city backdrop are not in this fork. Melodee's
-name, Ellic Studio's name and Melodee's art stay theirs.
+Melodee's name, Ellic Studio's name and Melodee's art stay theirs. The demo
+song "Le Cercle" is not under the AGPL: © 2026 Cris Tof, all rights reserved
+([details](release/demo/README.txt)).
 
-Perfect'OS is not affiliated with or endorsed by inMusic or Akai
-Professional. MPC and MPC Sample are trademarks of inMusic Brands.
+Perfect'OS is not affiliated with or endorsed by inMusic or Akai Professional.
+MPC and MPC Sample are trademarks of inMusic Brands.

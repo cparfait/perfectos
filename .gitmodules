@@ -1,11 +1,11 @@
 [submodule "base"]
 	path = base
-	url = https://github.com/keremimo/sample-base.git
-	branch = main
+	url = https://github.com/cparfait/perfectos.git
+	branch = base
 [submodule "core"]
 	path = core
-	url = ../ellic-core.git
-	branch = main
+	url = https://github.com/cparfait/perfectos.git
+	branch = core
 [submodule "sdk/sample-plugin-sdk"]
 	path = sdk/sample-plugin-sdk
 	url = https://github.com/keremimo/sample-plugin-sdk.git

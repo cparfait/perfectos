@@ -7,8 +7,8 @@
 # and once a week: it takes far longer than a push deserves.
 #
 # The jobs need the submodules: `git submodule update --init` must work for a
-# fresh clone (absolute URLs, docs/FORK.md), and `core/` must carry the fork's
-# commits on the fork's own ellic-core repository.
+# fresh clone, so the commits `core/` and `base/` point at must be on this
+# repository's `core` and `base` branches (docs/FORK.md).
 name: CI
 
 on:

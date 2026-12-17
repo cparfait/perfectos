@@ -6,7 +6,7 @@
 # the script prints what to push. See docs/FORK.md.
 #
 #     tools/prepare_fork.sh <account>                      # github.com/<account>
-#     tools/prepare_fork.sh <account> --mirror-submodules   # also base/ and sdk/
+#     tools/prepare_fork.sh <account> --mirror-submodules   # also sdk/
 #     tools/prepare_fork.sh <account> --host gitlab.com
 set -eu
 
@@ -52,10 +52,13 @@ URL="https://$HOST/$OWNER"
 # Absolute URLs: a relative one (../sample-base.git) resolves against the
 # cloner's origin and breaks a third party's `git clone --recurse-submodules`.
 # core/ carries the fork's own commits (Melodee 0.13.2's merge), and base/ its
-# pinned JUCE 9.0.7, so both move to the fork. The SDK stays on the upstream
+# pinned JUCE 9.0.7, so both live in the fork's own repository, on its `core` and
+# `base` branches: one repository to clone, none to mirror. The SDK stays on the upstream
 # unless --mirror-submodules says the fork builds it too.
-git config -f .gitmodules submodule.core.url "$URL/ellic-core.git"
-git config -f .gitmodules submodule.base.url "$URL/sample-base.git"
+git config -f .gitmodules submodule.core.url "$URL/perfectos.git"
+git config -f .gitmodules submodule.core.branch core
+git config -f .gitmodules submodule.base.url "$URL/perfectos.git"
+git config -f .gitmodules submodule.base.branch base
 if [ "$MIRROR" -eq 1 ]; then
     git config -f .gitmodules submodule.sdk/sample-plugin-sdk.url "$URL/sample-plugin-sdk.git"
 else
@@ -72,8 +75,8 @@ remote() {
 }
 
 remote . "$URL/perfectos.git"
-remote core "$URL/ellic-core.git"
-remote base "$URL/sample-base.git"
+remote core "$URL/perfectos.git"
+remote base "$URL/perfectos.git"
 if [ "$MIRROR" -eq 1 ]; then
     remote sdk/sample-plugin-sdk "$URL/sample-plugin-sdk.git"
 fi
@@ -90,10 +93,10 @@ Nothing was pushed. Commit the URLs, then push:
 
     git add .gitmodules
     git commit -m "build(fork): absolute submodule URLs and the fork remote"
+    git -C core push fork perfectos:core
+    git -C base push fork perfectos:base
     git push -u fork perfectos
-    git push fork --tags
-    git -C core push -u fork perfectos
-    git -C base push -u fork perfectos
+    git push fork <the fork's own tags>     # not --tags: Melodee's are here too
 $PUSH_EXTRA
 
 Check it the way another person would:
