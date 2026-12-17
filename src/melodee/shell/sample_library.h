@@ -21,6 +21,7 @@
 #include <atomic>
 #include <chrono>
 #include <deque>
+#include <functional>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -54,7 +55,8 @@ struct SampleFile {
     bool folder = false;
     bool bank = false;      // a kit bank file (".mldb", model/project_file.h), listed with the WAV files
     bool instrument = false; // a multisampled instrument (".sfz", ".xpm", ".exs"), loaded onto a pad as a WAV file is
-    bool kit = false;        // an MPC drum program (".xpm", ".xty", an MPC 3 kit's ".xtd"): Push loads it onto the track as Load Kit does
+    bool kit = false;        // an MPC drum program (".xpm", ".xty", an MPC 3 kit's ".xtd"): Push loads it onto the track as Load Kit does;
+                            // with `bank` too, an Ableton Drum Rack preset: Push loads it as a bank
     bool expansion = false;  // an MPC expansion (".xpn"): Push installs it onto the card
     bool presets = false;    // a SoundFont (".sf2", roadmap P3): listed as a folder, its presets inside it
     bool midi = false;       // a Standard MIDI File (".mid", roadmap P4): Push lays its notes on the track's pattern
@@ -163,7 +165,8 @@ public:
     // name; done() tells how it went); a bank file to read, whose bytes take_bank() hands back.
     void write_bank(const std::string& name, std::vector<uint8_t> bytes);
     void read_bank(const std::string& path);
-    struct BankBytes { std::string path, error; std::vector<uint8_t> bytes; };
+    // `rack`: an Ableton Drum Rack preset, its 16 pads as a bank file's; `missing`: its pads whose sample was not found.
+    struct BankBytes { std::string path, error; std::vector<uint8_t> bytes; bool rack = false; unsigned missing = 0; };
     bool take_bank(BankBytes& out);
     // MIDI thread: a file or a folder to delete from the card: a folder with all in it, an MPC 3 track, program or
     // project with the data folder that is its own ("<name>_[TrackData]"). done() tells how it went, and the folder
@@ -188,6 +191,7 @@ public:
 
     // Service thread, every few milliseconds: files, loads, finished takes, recalls and renders.
     void service(Hardware& hardware);
+    void service(const Platform& platform); // the same; a product's self-checks have no other hardware
 
     // MIDI thread (parity phase 6, shell/sample_capture.cpp). Audio Recall:
     // the ring's last stretch (cut as `options` say) into slot `slot`, as
@@ -225,9 +229,10 @@ public:
 
     // Stems (shell/stems.h, shell/sample_library_stems.cpp). MIDI thread: slot `source`'s sample separated into its
     // drums, bass, music and vocals, as Samples/Stems/<name> DRUMS.wav, <name> BASS.wav, <name> MUSIC.wav and
-    // <name> VOCALS.wav (the same free <name> for the four). take_stems() hands back the files written, or why
-    // there are none ("stopped": it was called off). One job at a time; stop_stems() and stems_progress() from any thread.
-    struct StemsRequest { uint16_t source = 0; char name[24] {}; bool best = false; };
+    // <name> VOCALS.wav, or what `make` asks for of them: <name> INSTR.wav, <name> REST.wav are mixes (the same free
+    // <name> for a job's files). take_stems() hands back the files written, or why there are none ("stopped": it was
+    // called off). One job at a time; stop_stems() and stems_progress() from any thread.
+    struct StemsRequest { uint16_t source = 0; char name[24] {}; bool best = false; StemsMake make = StemsMake::Four; };
     bool separate(const StemsRequest& job) { return stems_wanted.push(job); }
     void stop_stems() { separator.cancel(); }
     StemsProgress stems_progress() const { return separator.progress(); }
@@ -254,7 +259,12 @@ public:
         loop_copies.pop_front();
         return true;
     }
-    struct LoopFiles { bool save = true; std::string dir; uint8_t mask = 0; std::array<LoopTrack, loop_tracks> loops {}; };
+    struct LoopFiles {
+        bool save = true;
+        std::function<std::string()> dir; // service thread, each pass: the folder now (its project may be renamed meanwhile)
+        uint8_t mask = 0;
+        std::array<LoopTrack, loop_tracks> loops {};
+    };
     void loop_files(LoopFiles job);
     bool loops_busy() const; // loop files still being written (leaving waits)
 
@@ -295,6 +305,12 @@ public:
     // MIDI thread: `frame` of slot `n` pulled onto the nearest zero crossing (shell/chop.h's
     // Zero Snap); the frame itself when the slot is not loaded. Reads the audio under the lock.
     uint32_t zero_crossing(unsigned n, uint32_t frame) const;
+    // MIDI thread: the note of a part of slot `n` (44.1 kHz frames, `to` 0 its end), found on a pool thread, one at a
+    // time: false while one is on its way. part_note() gives it once; its root is root_unread when the slot held no
+    // sound to read.
+    struct PartFound { uint16_t slot = 0; uint32_t from = 0, to = 0; std::string path; int8_t root = root_unread, cents = cents_unread; };
+    bool find_part_note(unsigned n, uint32_t from, uint32_t to);
+    bool part_note(PartFound& out);
     // The same going one way (the wheel's fine edit, shell/fine_edit.cpp): the first crossing at or past `frame`.
     uint32_t zero_crossing_toward(unsigned n, uint32_t frame, int way) const;
     // Trim and Chop zoomed in (shell/zoom_view.h): slot `n`'s peaks between two frames in `columns` columns
@@ -316,6 +332,9 @@ public:
     static std::vector<std::string> internal_tops();
 
 private:
+    enum class PartSearch : uint8_t { Idle, Running, Done };
+    std::atomic<PartSearch> part_search {PartSearch::Idle};
+    PartFound part_found; // the pool thread's while Running, the MIDI thread's else
     struct Request { uint16_t slot = 0; char path[sizeof(SampleRef::path)] {}; bool find_note = true; };
     void scan();
     void make(const SampleJob& job);

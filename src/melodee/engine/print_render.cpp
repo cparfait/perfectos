@@ -199,6 +199,7 @@ NoteAudio render_note(EngineHost& host, unsigned track, uint8_t key, uint8_t vel
     const unsigned B = EngineHost::block;
     host.set_print_tap(track, tap == PrintTap::PostFx);
     std::vector<int32_t> out(B * 2);
+    host.leave_out_note_fx(true); // the key asked for, not what the track's MIDI FX make of it
     host.send({Command::Type::NoteOn, uint8_t(track), 0, key, int16_t(std::max<uint8_t>(velocity, 1))});
     const uint64_t quiet_frames = uint64_t(ring_quiet_seconds * rate);
     const uint64_t most = uint64_t(std::max(0.0f, most_tail) * rate);
@@ -239,6 +240,7 @@ NoteAudio render_note(EngineHost& host, unsigned track, uint8_t key, uint8_t vel
         if (done) break;
     }
     host.send({Command::Type::AllNotesOff, uint8_t(track)});
+    host.leave_out_note_fx(false);
     if (!a.error.empty()) return a;
     // Its quiet end cut off, with a few milliseconds' fade so it ends on silence.
     size_t keep = size_t(std::max<uint64_t>(std::min<uint64_t>(loud_until, a.left.size()), std::min<uint64_t>(hold, a.left.size())));
@@ -296,6 +298,7 @@ std::vector<float> render_notes(EngineHost& host, unsigned track, std::vector<Pr
                                 const std::function<bool()>& keep_going) {
     const unsigned B = EngineHost::block;
     host.set_print_tap(track, tap == PrintTap::PostFx);
+    host.leave_out_note_fx(true); // as render_note()
     std::stable_sort(notes.begin(), notes.end(), [](const ProbeNote& a, const ProbeNote& b) { return a.at < b.at; });
     std::vector<int32_t> out(B * 2);
     std::vector<float> x;
@@ -322,6 +325,7 @@ std::vector<float> render_notes(EngineHost& host, unsigned track, std::vector<Pr
         played += n;
     }
     host.send({Command::Type::AllNotesOff, uint8_t(track)});
+    host.leave_out_note_fx(false);
     return x;
 }
 

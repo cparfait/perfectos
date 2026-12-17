@@ -62,7 +62,7 @@ const EngineInfo& engine_info(EngineKind kind) {
         p[AudioMonitor] = {"MONITOR", 0, 1, 1, Format::Switch, nullptr};
         p[AudioLevel] = {"LEVEL", 0, 127, 100, Format::Level, nullptr};
         p[SysexOnLoad] = {"ON LOAD", 0, 1, 0, Format::Switch, nullptr};
-        for (int n = 0; n < 16; ++n) p[size_t(PatternProgram0 + n)] = {"PATTERN PROG", 0, 128, 0, Format::Program, nullptr};
+        for (int n = 0; n < 16; ++n) p[size_t(PatternProgram0 + n)] = {"CLIP PROG", 0, 128, 0, Format::Program, nullptr};
         return p;
     }();
     static const auto midi_pages = [] {
@@ -93,11 +93,11 @@ const EngineInfo& engine_info(EngineKind kind) {
     // of this kind (Melodee Poly, PD and Chip, docs/MELODEE.md, Synths).
     static const Sound plugin_sounds[] {{"PLUG-IN", {{{-1, 0}}}}};
     // B1 the plug-in: its own screen first (PANEL, when it draws one: its own presets and pages), then its presets
-    // (or its face when it has none), then its parameters; B2 ARP, CHORD; B3 MIX, SENDS, FX (engine_info.h, stage_mix).
+    // (or its face when it has none), then its parameters; B2 ARP, CHORD, MIDI FX; B3 MIX, SENDS, FX (engine_info.h, stage_mix).
     static const StageGroups plugin_stage {{{
         {{{{"PANEL", StageKind::PluginScreen, StagePicture::PluginEdit}, {"PRESETS", StageKind::PluginSound, StagePicture::PluginSound},
            {"EDIT", StageKind::PluginEdit, StagePicture::PluginEdit}}}, 3},
-        {{{stage_arp, stage_chord}}, 2},
+        {{{stage_arp, stage_chord, stage_note_fx}}, 3},
         {{{stage_mix, stage_sends, stage_fx}}, 3},
     }}};
     // Its parameters are PRESETS' three performance knobs (engine/macros.h): each slot's value, whose card, range
@@ -134,29 +134,31 @@ const StageGroups& stage_groups(EngineKind kind) {
     using P = StagePicture;
     constexpr int8_t _ = -1;
     // A kit, on the last pad hit: B1 the sample (trim, layers, tune, its envelope), B2 how it plays (as
-    // the sampler pages, shell/sampler_map.h) and the pad's colour, B3 where it goes (mix, sends, the pad's own effect
-    // chain) and its filters (F4-B, 2026-12-09: one FILTER page, the pad's filter on K1-K3 and the kit's on Shift + K).
+    // the sampler pages, shell/sampler_map.h), the pad's colour and the whole kit's MIDI FX, B3 where it goes
+    // (mix, sends, the pad's own effect chain) and its filters (F4-B, 2026-12-09: one FILTER page, the pad's filter on
+    // K1-K3 and the kit's on Shift + K).
     static const StageGroups kit {{{
         {{{{"TRIM", K::Trim, P::Wave}, {"LAYERS", K::Layers, P::Wave}, {"TUNE", K::Tune, P::Wave}, {"AMP ENV", K::AmpEnv, P::Wave}}}, 4},
-        {{{{"PLAY", K::Play, P::Wave}, {"COLOUR", K::Colour, P::Colours}, {"FOLLOW", K::Follow, P::Wave}, {"CLOUD", K::Cloud, P::Wave}}}, 4},
+        {{{{"PLAY", K::Play, P::Wave}, {"COLOUR", K::Colour, P::Colours}, {"FOLLOW", K::Follow, P::Wave}, {"CLOUD", K::Cloud, P::Wave},
+           stage_note_fx}}, 5},
         {{{{"MIX", K::PadMix, P::Wave}, stage_sends, stage_fx, {"FILTER", K::Filter, P::Wave}, {"FILT ENV", K::FiltEnv, P::Wave}}}, 5},
     }}};
-    // MIDI: B1 where the notes go, bank and program, three controllers; B2 the arp and chord; B3 EDIT, the Edit page's
+    // MIDI: B1 where the notes go, bank and program, three controllers; B2 the arp, chord and MIDI FX; B3 EDIT, the Edit page's
     // every page (slots, the drum map, expression, audio in, SysEx).
     using namespace midi_track;
     static const StageGroups midi {{{
         {{{{"DEVICE", K::Params, P::Route, {{Port, Channel, _}}},
            {"PROGRAM", K::Params, P::Program, {{BankMsb, BankLsb, Program}}},
            {"CC", K::Params, P::Cc, {{Cc1, Cc2, Cc3}}, {{CcNumber1, CcNumber2, CcNumber3}}}}}, 3},
-        {{{stage_arp, stage_chord}}, 2},
+        {{{stage_arp, stage_chord, stage_note_fx}}, 3},
         {{{{"EDIT", K::OpenEdit, P::Bars}}}, 1},
     }}};
     // A keygroup, on its one sound: B1 the sound (TRIM, or ZONES on an instrument), its tune, envelopes and filter;
-    // B2 how it plays (one shot or held, mono or poly), the arp and chord; B3 the track's mix, sends and effects.
+    // B2 how it plays (one shot or held, mono or poly), the arp, chord and MIDI FX; B3 the track's mix, sends and effects.
     static const StageGroups keygroup {{{
         {{{{"TRIM", K::Trim, P::Wave}, {"TUNE", K::Tune, P::Wave}, {"AMP ENV", K::AmpEnv, P::Wave}, {"FILTER", K::Filter, P::Wave},
            {"FILT ENV", K::FiltEnv, P::Wave}}}, 5},
-        {{{{"PLAY", K::Play, P::Wave}, stage_arp, stage_chord}}, 3},
+        {{{{"PLAY", K::Play, P::Wave}, stage_arp, stage_chord, stage_note_fx}}, 4},
         {{{stage_mix, stage_sends, stage_fx}}, 3},
     }}};
     // An empty track: what it becomes.
@@ -226,6 +228,7 @@ void sound_values(const EngineInfo& info, unsigned sound, std::array<int16_t, ma
 
 void load_sound(Track& track, EngineKind kind, unsigned sound) {
     const auto& info = engine_info(kind);
+    if (kind == EngineKind::Sampler && track.engine != kind) track.note_fx = {};
     track.engine = kind;
     track.preset = uint16_t(sound < info.sound_count ? sound : 0);
     sound_values(info, track.preset, track.params);
