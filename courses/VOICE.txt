@@ -1,15 +1,13 @@
 The voice of Perfect'OS's lessons
 ==================================
 
-The spoken steps in autorun/perfectos/lessons/ were made with Piper
+The spoken steps in autorun/perfectos/lessons/ were made, for German, Italian and Spanish, with Piper
 (https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later), a program used
 to make them; none of its code is in Perfect'OS.
 
-French (fr_FR): a synthetic voice, made with a text-to-speech service under the
-Perfect'OS author's subscription and its terms. Before: the Piper "tom" voice (AGPL-3.0, by Tjiho).
-
-English: a synthetic voice, made with a text-to-speech service under the
-Perfect'OS author's subscription and its terms.
+French (fr_FR) and English: synthetic voices, made with a text-to-speech service under the
+Perfect'OS author's subscription and its terms. French before that: the Piper "tom" voice
+(AGPL-3.0, by Tjiho).
 
 German (de_DE): the "kerstin" voice, medium quality, dataset CC0
 (https://github.com/OHF-Voice/voice-datasets).
@@ -22,7 +20,7 @@ Sharvard corpus by Aubanel, Garcia Lecumberri, Cooke and Wolters (University of 
 https://datashare.ed.ac.uk/handle/10283/574), under Creative Commons Attribution 3.0
 (http://creativecommons.org/licenses/by/3.0/).
 
-All from https://huggingface.co/rhasspy/piper-voices. The release ships the
+The Piper voices are from https://huggingface.co/rhasspy/piper-voices. The release ships the
 files as Ogg Vorbis (lessons/<language>/<course>/NN.ogg).
 
 The lessons' texts are Perfect'OS's own (courses/ in its source), under the
