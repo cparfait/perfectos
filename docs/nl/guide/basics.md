@@ -236,6 +236,17 @@ Om het later te wijzigen:
 - Of open Settings > **SCREEN** > **Language** (zie
   [Language](settings.md#language)).
 
+### Het laatste project bij de start
+
+Perfect'OS opent je laatste project niet vanzelf: het vraagt het je, na de
+taalkaarten. **Doorgaan** opent het project waarvan de naam op de kaart staat,
+**Nieuw project** begint een leeg project en **Ander project** toont de
+projectlijst. Draai de encoder en druk erop of druk op **B3** (**OK**). **B1**
+(**SKIP**) blijft op een leeg project. Om het laatste project zonder de vraag
+te laten openen, druk je op **B2** (**AT START**) of zet je Settings >
+**SCREEN** > **Last project** op **Open at start**. Een project dat in de
+projectlijst op **OPEN AT START** staat, opent altijd zonder vraag.
+
 ## MPC Quest
 
 De laatste kaart op **LEARN**, **MPC Quest**, opent acht oefenspellen van

@@ -243,6 +243,17 @@ Para cambiarlo más tarde:
 - O abre Settings > **SCREEN** > **Language** (mira
   [Idioma](settings.md#idioma)).
 
+### El último proyecto al arrancar
+
+Perfect'OS no abre tu último proyecto por su cuenta: te lo pregunta, después
+de las tarjetas de idioma. **Continuar** abre el proyecto cuyo nombre aparece
+en la tarjeta, **Proyecto nuevo** empieza uno vacío y **Otro proyecto**
+muestra la lista de proyectos. Gira la rueda y después púlsala o pulsa **B3**
+(**OK**). **B1** (**SKIP**) se queda en un proyecto vacío. Para que el último
+proyecto se abra sin la pregunta, pulsa **B2** (**AT START**) o pon Settings >
+**SCREEN** > **Last project** en **Open at start**. Un proyecto puesto en
+**OPEN AT START** en la lista de proyectos se abre siempre sin preguntar.
+
 ## MPC Quest
 
 La última tarjeta de **LEARN**, **MPC Quest**, abre ocho juegos de práctica de

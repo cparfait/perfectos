@@ -236,6 +236,17 @@ przywrócić, ustaw Settings > **SCREEN** > **Language at start** na **On**.
 - Albo otwórz Settings > **SCREEN** > **Language** (zobacz
   [Język](settings.md#język)).
 
+### Ostatni projekt przy starcie
+
+Perfect'OS nie otwiera sam twojego ostatniego projektu: pyta o to, po
+kafelkach języka. **Kontynuuj** otwiera projekt, którego nazwa jest na
+kafelku, **Nowy projekt** zaczyna pusty, a **Inny projekt** pokazuje listę
+projektów. Obróć enkoder, potem wciśnij go albo naciśnij **B3** (**OK**).
+**B1** (**SKIP**) zostaje na pustym projekcie. Żeby ostatni projekt otwierał
+się bez pytania, naciśnij **B2** (**AT START**) albo ustaw Settings >
+**SCREEN** > **Last project** na **Open at start**. Projekt ustawiony na
+**OPEN AT START** na liście projektów zawsze otwiera się bez pytania.
+
 ## MPC Quest
 
 Ostatnia karta w **LEARN**, **MPC Quest**, otwiera osiem gier do ćwiczeń

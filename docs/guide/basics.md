@@ -235,6 +235,17 @@ To change it later:
 - Or open Settings > **SCREEN** > **Language** (see
   [Language](settings.md#language)).
 
+### The last project at start
+
+Perfect'OS does not open your last project by itself: it asks, after the
+language cards. **Continue** opens the project named on the card, **New
+project** starts an empty one, and **Another project** shows the project
+list. Turn the encoder, then push it or press **B3** (**OK**). **B1**
+(**SKIP**) stays on an empty project. To have the last project open without
+the question, press **B2** (**AT START**), or set Settings > **SCREEN** >
+**Last project** to **Open at start**. A project set to **OPEN AT START** in
+the project list always opens without asking.
+
 ## MPC Quest
 
 The last card on **LEARN**, **MPC Quest**, opens eight practice games by

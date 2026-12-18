@@ -14,6 +14,10 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
 
 - **The language cards stay up at start** until a key answers them. In 0.4.9
   they went away as soon as the last project had loaded.
+- **The last project is offered at start, not opened**: continue it, start a
+  new one or pick another. **B2** (**AT START**), or Settings > **SCREEN** >
+  **Last project**, opens it without asking. A project set to **OPEN AT
+  START** still opens by itself.
 
 ## 0.4.9 (not released yet)
 

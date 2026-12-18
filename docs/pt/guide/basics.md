@@ -236,6 +236,17 @@ Para mudar mais tarde:
 - Em LEARN, prime **B2**. Mostra o idioma em uso; cada toque passa ao seguinte.
 - Ou abre Settings > **SCREEN** > **Language** (vê [Idioma](settings.md#idioma)).
 
+### O último projeto no arranque
+
+O Perfect'OS não abre o teu último projeto sozinho: pergunta-te, depois dos
+cartões de idioma. **Continuar** abre o projeto cujo nome está no cartão,
+**Novo projeto** começa um vazio e **Outro projeto** mostra a lista de
+projetos. Roda o codificador e depois prime-o ou prime **B3** (**OK**). **B1**
+(**SKIP**) fica num projeto vazio. Para o último projeto abrir sem a pergunta,
+prime **B2** (**AT START**) ou põe Settings > **SCREEN** > **Last project** em
+**Open at start**. Um projeto posto em **OPEN AT START** na lista de projetos
+abre sempre sem perguntar.
+
 ## MPC Quest
 
 O último cartão de **LEARN**, **MPC Quest**, abre oito jogos de treino de

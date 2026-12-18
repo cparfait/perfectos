@@ -242,6 +242,17 @@ Per cambiarla più tardi:
 - Oppure apri Settings > **SCREEN** > **Language** (vedi
   [Lingua](settings.md#lingua)).
 
+### L'ultimo progetto all'avvio
+
+Perfect'OS non apre da solo il tuo ultimo progetto: te lo chiede, dopo le
+schede della lingua. **Continua** apre il progetto con il nome scritto sulla
+scheda, **Nuovo progetto** ne comincia uno vuoto e **Altro progetto** mostra
+l'elenco dei progetti. Gira la manopola, poi premila o premi **B3** (**OK**).
+**B1** (**SKIP**) resta su un progetto vuoto. Perché l'ultimo progetto si apra
+senza la domanda, premi **B2** (**AT START**) oppure metti Settings >
+**SCREEN** > **Last project** su **Open at start**. Un progetto messo su
+**OPEN AT START** nell'elenco dei progetti si apre sempre senza chiedere.
+
 ## MPC Quest
 
 L'ultima scheda di **LEARN**, **MPC Quest**, apre otto giochi di allenamento

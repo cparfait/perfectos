@@ -220,6 +220,18 @@ Pendant un cours, Perfect'OS met Settings > **SEQ** > **Scenes** sur
 clips changent à la mesure suivante. À la fin du cours, il remet ces deux
 réglages comme tu les avais (voir [Scènes](sequencing.md#scènes)).
 
+### Le dernier projet au démarrage
+
+Perfect'OS n'ouvre pas ton dernier projet tout seul : il te le propose, après
+les cartes de langue. **Continuer** ouvre le projet dont le nom est sur la
+carte, **Nouveau projet** en commence un vide, et **Autre projet** affiche la
+liste des projets. Tourne l'encodeur, puis enfonce-le ou appuie sur **B3**
+(**OK**). **B1** (**SKIP**) reste sur un projet vide. Pour que le dernier
+projet s'ouvre sans la question, appuie sur **B2** (**AT START**), ou mets
+Settings > **SCREEN** > **Last project** sur **Open at start**. Un projet
+réglé sur **OPEN AT START** dans la liste des projets s'ouvre toujours sans
+question.
+
 ## MPC Quest
 
 La dernière carte de **LEARN**, **MPC Quest**, ouvre huit jeux d'entraînement

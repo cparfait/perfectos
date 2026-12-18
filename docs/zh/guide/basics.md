@@ -150,6 +150,10 @@ Sample 和 Stems 两门课用了两段免版税的循环，**Lesson Drum Loop** 
 - 在 LEARN 上，按 **B2**。它显示正在使用的语言；每按一次，换到下一种。
 - 或者打开 Settings > **SCREEN** > **Language**（见[语言](settings.md#语言)）。
 
+### 启动时的上次工程
+
+Perfect'OS 不会自动打开你上次的工程：它会在语言卡片之后问你。**继续** 打开卡片上写着名字的工程，**新建工程** 开始一个空工程，**其他工程** 显示工程列表。转动转轮，再按下，或按 **B3**（**OK**）。**B1**（**SKIP**）停留在空工程上。想不经询问就打开上次的工程，按 **B2**（**AT START**），或把 Settings > **SCREEN** > **Last project** 设为 **Open at start**。在工程列表里设为 **OPEN AT START** 的工程，总是不经询问就打开。
+
 ## MPC Quest
 
 **LEARN** 的最后一张卡片 **MPC Quest** 会打开 mattaereal 制作的八个练习游戏：带得分的短练习，适合在两门课程之间玩。游戏使用课程的语言，没有语音；游戏、按键和效果的名称保留英文。
