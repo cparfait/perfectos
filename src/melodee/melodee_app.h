@@ -34,7 +34,7 @@
 #include <vector>
 
 namespace melodee { int quest_check(const char* folder); } // --quest-check (quest/quest_check.cpp) looks inside
-namespace melodee { int start_check(const char* folder); } // --quest-check (quest/start_check.cpp) looks inside
+namespace melodee { int start_check(const char* folder); } // --start-check (start_check.cpp), too
 
 // Melodee on sample-base (docs/MELODEE.md). This class only hands each
 // runtime hook to its owner: the engine host renders, the shell takes the
