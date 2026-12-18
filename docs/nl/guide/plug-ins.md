@@ -318,8 +318,10 @@ Scratchen met **SLIP**:
 1. Laad **SLIP** op een plug-in-track. Hij is eerst leeg.
 2. Speel een pad, druk op de encoder, kies een WAV-bestand en druk nogmaals om het op
    die pad te laden.
-3. Druk op **SHIFT** + pad 9, kies **Mod Wheel**, druk dan op **B2** (**PIN**)
-   en **B3** (**FADER**).
+   In de browser speelt elke WAV zodra je erop stilstaat.
+3. Druk op **SHIFT** + pad 9 en draai de encoder naar **Mod Wheel**: de fader houdt
+   het vast (**B2** zou het loslaten). Staat de fader uit, dan zet **B3** hem aan.
+   **SHIFT** + pad 9 sluit de pagina.
 4. Houd de pad ingedrukt en beweeg de fader.
 
 Perfect'OS zet ook **GeneralUser GS** in `PerfectOS/Samples/Instruments`, een

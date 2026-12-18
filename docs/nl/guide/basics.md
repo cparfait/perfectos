@@ -115,9 +115,8 @@ de verlichte plek zonder het Menu opent.
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-Het Menu opent op **HERE** als de pagina iets te tonen heeft (Stage, de pagina's
-van de mixer, Scenes, Clips, Roll, Motion, MOD en Step Edit), en anders op
-**GO**. Elke andere knop sluit het Menu en doet zijn eigen taak.
+Het Menu opent altijd op **GO**. **B2** toont **HERE** als de pagina iets te tonen heeft (Stage, de pagina's
+van de mixer, Scenes, Clips, Roll, Motion, MOD en Step Edit), en **HELP**. Elke andere knop sluit het Menu en doet zijn eigen taak.
 In Basic (zie [Settings](settings.md#basic-en-full)) zijn pad 8 en 12
 leeg.
 
@@ -193,9 +192,8 @@ Tijdens een cursus:
 - De cursus toont de pagina's van Basic, ook als Perfect'OS op Full staat.
 - Om te stoppen houd je de encoder ingedrukt en druk je op pad 16 (**LEAVE**).
 
-Aan het eind toont **DONE** even, opent je project weer en komt LEARN
-terug op de volgende cursus. Een cursus waar je mee stopt, komt op LEARN terug zoals
-hij was.
+Aan het eind toont **DONE** even en opent je project weer, met het Menu
+dicht. Een cursus waar je mee stopt, doet hetzelfde.
 
 De cursussen Sample en Stems gebruiken twee rechtenvrije loops, **Lesson Drum
 Loop** en **Lesson Stems Loop**. Perfect'OS kopieert ze naar
@@ -256,7 +254,7 @@ de namen van de spellen, de toetsen en de effecten blijven Engels.
   pad 3. **PAD BANK** wisselt naar een gespiegelde indeling, voor twee handen, en terug.
 - **Verlaten**: **SHIFT** + **STOP**, **SHIFT** + encoder indrukken, of **POWER**.
   Shortcut Dojo vraagt sommige van deze sneltoetsen als antwoord: druk daar
-  eerst op **B1**, of gebruik **POWER**. LEARN komt terug.
+  eerst op **B1**, of gebruik **POWER**. Je bent terug op je pagina, het Menu dicht.
 - **Jouw project** stopt als het spel opent, blijft erachter geladen en is
   zoals je het achterliet als je terugkomt, ook met niet-opgeslagen wijzigingen. MPC Quest opent
   niet tijdens een opname: stop eerst het opnemen.

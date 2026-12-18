@@ -321,8 +321,10 @@ Para fazer scratch com o **SLIP**:
 1. Carrega o **SLIP** numa pista de plug-in. Está vazio no início.
 2. Toca num pad, prime o codificador, escolhe um ficheiro WAV e prime outra vez para
    o carregar nesse pad.
-3. Prime **SHIFT** + pad 9, escolhe **Mod Wheel**, depois prime **B2** (**PIN**) e **B3**
-   (**FADER**).
+   No navegador, cada WAV toca quando paras nele.
+3. Prime **SHIFT** + pad 9 e roda o codificador até **Mod Wheel**: o fader fica
+   com ele (**B2** soltava-o). Se o fader estiver desligado, **B3** liga-o.
+   **SHIFT** + pad 9 fecha a página.
 4. Mantém o pad premido e move o fader.
 
 O Perfect'OS também põe o **GeneralUser GS** em `PerfectOS/Samples/Instruments`, um

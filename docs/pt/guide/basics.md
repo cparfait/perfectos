@@ -118,9 +118,8 @@ se abre sem o Menu.
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-O Menu abre em **HERE** quando a página tem algo para listar (Stage, as páginas
-do mixer, Scenes, Clips, Roll, Motion, MOD e Step Edit), e em **GO** nos outros
-casos. Qualquer outro botão fecha o Menu e faz a sua própria função. No Basic
+O Menu abre sempre em **GO**. **B2** mostra **HERE** quando a página tem algo para listar (Stage, as páginas
+do mixer, Scenes, Clips, Roll, Motion, MOD e Step Edit), e **HELP**. Qualquer outro botão fecha o Menu e faz a sua própria função. No Basic
 (vê [Settings](settings.md#basic-e-full)), os pads 8 e 12 estão vazios.
 
 **A ajuda da página.** No Menu, prime **B2** até **HELP**: quatro cartões dão o
@@ -195,8 +194,8 @@ Durante um curso:
 - O curso mostra as páginas do Basic, também quando o Perfect'OS está em Full.
 - Para sair, mantém o codificador premido e prime o pad 16 (**LEAVE**).
 
-No fim, **DONE** aparece por um momento, o teu projeto abre de novo e o LEARN
-volta no curso seguinte. Um curso que abandones volta no LEARN tal como estava.
+No fim, **DONE** aparece por um momento e o teu projeto abre de novo, com o
+Menu fechado. Um curso que abandones faz o mesmo.
 
 Os cursos Sample e Stems usam dois loops livres de direitos, **Lesson Drum Loop**
 e **Lesson Stems Loop**. O Perfect'OS copia-os para `PerfectOS/Samples` quando
@@ -256,7 +255,7 @@ jogos, das teclas e dos efeitos ficam em inglês.
   volta.
 - **Sair**: **SHIFT** + **STOP**, **SHIFT** + premir o codificador, ou **POWER**.
   O Shortcut Dojo pede alguns destes atalhos como respostas: aí, prime primeiro
-  **B1**, ou usa **POWER**. O LEARN volta.
+  **B1**, ou usa **POWER**. Voltas à tua página, com o Menu fechado.
 - **O teu projeto** pára quando o jogo abre, fica carregado por trás e está como o
   deixaste quando voltas, alterações por guardar incluídas. O MPC Quest não abre
   durante uma take: pára primeiro a gravação.

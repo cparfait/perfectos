@@ -17,9 +17,6 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
   start, the course titles, **HELP** and MPC Quest. The manual, the
   quickstart and the cheat sheet of the web page are written in them too.
   The MPC's own pages stay in English.
-
-## 0.4.8 (not released yet)
-
 - **The Menu opens on GO**, the places, every time. **B2** still shows HERE
   (what the page can do) and HELP.
 - **Back on your page after a lesson or MPC Quest**, the Menu closed, in place
