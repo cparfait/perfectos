@@ -6,7 +6,7 @@
     python3 tools/gen_cjk_fonts.py --check    # every letter the screen can show is in them
 
 None of the faces in Settings > SCREEN > Font has these scripts, and the whole Noto Sans families would weigh 30 MB.
-These files hold only the letters of the first start's words (pages/menu_sheet.cpp), of HELP (shell/page_help.h) and of the courses' titles on LEARN (courses/<language>/), with ASCII, at one weight. Run it again
+These files hold only the letters of the first start's words (pages/menu_sheet.cpp), of HELP (shell/page_help.h), of the pages (ui/words/*.txt) and of the courses' titles on LEARN (courses/<language>/), with ASCII, at one weight. Run it again
 after changing one of those. ui/paint.cpp sets a string with such letters in them, whatever the face chosen.
 The sources are Adobe's and Google's, SIL OFL 1.1 (src/melodee/ui/fonts/perfect_cjk-OFL.txt), whose reserved name is
 not used here.
@@ -44,7 +44,8 @@ def kana(c):
 def letters(language):
     """The eastern letters `language`'s font must have."""
     found = set()
-    for path in SOURCES:  # both Chinese and Japanese get every Han letter: a string's font is chosen by its letters
+    words = [f"src/melodee/ui/words/{code}.txt" for code in ("zh", "ja", "ko")]
+    for path in [*SOURCES, *words]:  # both Chinese and Japanese get every Han letter: a string's font is chosen by its letters
         found |= {ord(c) for c in (ROOT / path).read_text(encoding="utf-8") if eastern(ord(c))}
     for path in (ROOT / "courses" / language).glob("*.json"):
         found |= {ord(c) for c in json.loads(path.read_text(encoding="utf-8"))["titre"] if eastern(ord(c))}
