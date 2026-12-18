@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #include "melodee/ui/paint.h"
 #include "melodee/ui/font_data.h"
+#include "melodee/ui/words.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -307,7 +308,8 @@ void audit_controls(ControlsSeen* sink) { seen_controls = sink; }
 ControlsSeen* controls_sink() { return seen_controls; }
 void report_text_issue(const TextIssue& issue) { if (audit) audit->push_back(issue); }
 
-float Paint::width(const juce::String& asked, const Text& style) const {
+float Paint::width(const juce::String& english, const Text& style) const {
+    const auto asked = in_words(english);
     const FaceOf face(asked);
     auto value = shown(asked);
     if (audit && value.isNotEmpty()) { // a string measured: a shorter one drawn after it may be it cut to fit
@@ -339,7 +341,8 @@ Paint::Text Paint::fit(const juce::String& value, Text style, float w, float sma
 
 juce::StringArray Paint::wrap(const juce::String& value, Text& style, float w, int most) const {
     juce::StringArray words;
-    words.addTokens(value, " ", "");
+    words.addTokens(in_words(value), " ", "");
+    const OwnWords own; // its lines are in the language already
     words.removeEmptyStrings();
     // Chinese and Japanese put no spaces between words: a line may end before any of their letters, but not before a
     // mark that closes (no space is added there when lines are joined).
@@ -373,8 +376,10 @@ juce::StringArray Paint::wrap(const juce::String& value, Text& style, float w, i
     }
 }
 
-float Paint::text(const juce::String& original, float x, float y, float w, float h, const Text& asked,
+float Paint::text(const juce::String& english, float x, float y, float w, float h, const Text& asked,
                   juce::Justification justify) {
+    const auto original = in_words(english);
+    const OwnWords own;
     const FaceOf face(original);
     auto value = shown(original);
     Text style = asked;

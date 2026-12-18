@@ -73,6 +73,7 @@
 #include "melodee/shell/sample_library.h"
 #include "melodee/shell/packs.h"
 #include "melodee/ui/covers.h"
+#include "melodee/ui/words.h"
 #include "melodee/shell/seq_layer.h"
 #include "melodee/shell/step_lane.h"
 #include "melodee/engine/auto_probe.h"
@@ -3969,6 +3970,7 @@ void draw(juce::Graphics& g, const Snapshot& s) {
     show_track_colours(s.project); // issue 69: the colour each track shows
     ui::use_palette(s.ui.settings.palette); // Settings > SCREEN: the colours and the face this frame is drawn in
     ui::use_face(ui::palette().face >= 0 ? unsigned(ui::palette().face) : s.ui.settings.font); // LCD sets its own
+    ui::use_words(s.ui.settings.language, ui::names_in(s.project));
     ui::Paint p(g);
     g.fillAll(ui::colour::bg);
     page_spec(s.ui.page).draw(p, s);
@@ -4009,6 +4011,11 @@ int preview(const std::string& folder, const std::vector<std::string>& names) {
     ui::covers_at_once(true); // each frame drawn once: its covers decoded as it asks
     demo_covers();
     unsigned written = 0, text_issues = 0, control_breaks = 0;
+    // MELODEE_WORDS_OUT=FILE: each string the pages ask for, a line each, with the first page that does (ui/words_*.cpp).
+    std::vector<std::string> asked;
+    std::string words_out;
+    if (auto* v = std::getenv("MELODEE_WORDS_OUT")) { words_out = std::string(v); ui::collect_words(&asked); }
+    std::vector<std::string> asked_by;
     // The controls audit (shell/controls_rules.h): every preview's B1-B3 and K1-K3, as a table beside the PNGs.
     // `shift`: the row's labels with Shift held, where nothing is over the page's own row.
     std::string table = "preview\tpage\tover\tB1\tB2\tB3\tshift\tK1\tK2\tK3\tbreaks\n";
@@ -4070,6 +4077,7 @@ int preview(const std::string& folder, const std::vector<std::string>& names) {
         preview.set(shell, *snapshot);
         // MELODEE_PALETTE / MELODEE_FONT: every page in another of Settings' palettes or faces (by number).
         if (auto* v = std::getenv("MELODEE_PALETTE"); v && !snapshot->ui.settings_look) snapshot->ui.settings.palette = uint8_t(std::atoi(v));
+        if (auto* v = std::getenv("MELODEE_LANGUAGE"); v && !snapshot->ui.settings.language) snapshot->ui.settings.language = uint8_t(std::atoi(v) % int(language_count)); // as font
         if (auto* v = std::getenv("MELODEE_FONT"); v && !snapshot->ui.settings_look) snapshot->ui.settings.font = uint8_t(std::atoi(v));
         // The pattern in view follows the track the preview picked (unless it set one of its own).
         const auto& track = snapshot->project.tracks[snapshot->ui.track];
@@ -4090,6 +4098,7 @@ int preview(const std::string& folder, const std::vector<std::string>& names) {
             }
             ui::audit_text(nullptr);
             ui::audit_controls(nullptr);
+            asked_by.resize(asked.size(), preview.name);
             if (scale == 1) {
                 auto row = controls_row(snapshot->ui, snapshot->project.tracks[snapshot->ui.track % track_count].repeat);
                 row.keys_drawn = seen.keys_drawn;
@@ -4218,6 +4227,12 @@ int preview(const std::string& folder, const std::vector<std::string>& names) {
     if (names.empty()) { // every page: the table of their controls
         std::ofstream out(folder + "/controls.tsv", std::ios::trunc);
         out << table;
+    }
+    if (!words_out.empty()) {
+        ui::collect_words(nullptr);
+        asked_by.resize(asked.size(), "");
+        std::ofstream file(words_out, std::ios::binary);
+        for (size_t n = 0; n < asked.size(); ++n) file << asked_by[n] << '\t' << asked[n] << '\n';
     }
     std::cout << "MELODEE_PREVIEW pages=" << written << " text_issues=" << text_issues << " control_breaks=" << control_breaks << '\n';
     // Text under the floor or cut by its box, and a soft key or card against the controls rules, fail the build check.
