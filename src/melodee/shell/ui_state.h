@@ -147,6 +147,7 @@ struct UiState {
     // The MENU (shell/menu.h), the encoder held: 0 closed, 1 HERE (the page's jobs as cards), 2 GO (the sixteen
     // places as the pads sit); the tile the wheel is on (a pad's index) and the card.
     uint8_t menu = 0, menu_tile = 0, menu_row = 0;
+    uint32_t resume_at = 0;               // when they came up (ms)
     std::array<char, 48> resume_name {}; // Perfect'OS: the project menu_resume_view offers (Context::resume_path)
     // The undo list (shell/history_list.h), Shift + Minus held: open, and the row the cursor is on.
     bool history = false;

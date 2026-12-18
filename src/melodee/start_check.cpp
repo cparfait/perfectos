@@ -46,7 +46,6 @@ int start_check(const char* folder) {
         session->audio.rate.store(44100);
         auto app = std::make_unique<MelodeeApp>();
         app->attach(*session);
-        app->boot_skip.store(true);
         auto lights = std::make_unique<SurfaceLights>();
         auto input = std::make_unique<AudioBlock>(), output = std::make_unique<AudioBlock>();
         std::atomic<bool> run {true};
@@ -60,6 +59,8 @@ int start_check(const char* folder) {
                 std::this_thread::sleep_for(std::chrono::milliseconds(2));
             } while (std::chrono::steady_clock::now() < until);
         };
+        juce::Image picture(juce::Image::RGB, 320, 240, true);
+        auto draw = [&] { juce::Graphics g(picture); app->draw(g); };
         auto press = [&](B b) {
             SurfaceEvent e;
             e.input.kind = SurfaceInput::Kind::Button; e.input.index = uint8_t(b); e.input.pressed = true;
@@ -67,8 +68,15 @@ int start_check(const char* folder) {
             e.input.pressed = false;
             app->surface(e); pump(300);
         };
+        draw(); // the logo
         for (int spent = 0; opens && spent < 20000 && (c.project_path != saved.string() || c.ui.loading); spent += 50) pump(50);
         pump(1500);
+        const auto menu = c.ui.menu;
+        const auto language = c.ui.settings.language;
+        if (menu_start_cards(menu)) press(B::WheelPush); // over the logo: it goes, and nothing is answered
+        else app->boot_skip.store(true);
+        check(c.ui.menu == menu && c.ui.settings.language == language, name + ": a press on the logo answers nothing");
+        for (int n = 0; n < 50; ++n) { draw(); pump(20); }
         check(opens ? c.project_path == saved.string() && !c.ui.loading : c.project_path.empty(), name + (opens ? ": the last project is in" : ": no project is opened"));
         then(c, press, pump);
         pump(1500); // the settings reach the card
@@ -109,6 +117,7 @@ int start_check(const char* folder) {
     start("the first start, asking", false, [&](Context& c, auto& press, auto& pump) {
         press(B::TopRight);
         press(B::TopLeft);
+        pump(700);
         check(c.ui.menu == menu_resume_view && c.ui.resume_name.data() == std::string("Mine"), "after WELCOME, the last project is offered");
         press(B::TopRight);
         pump(3000);
@@ -119,6 +128,9 @@ int start_check(const char* folder) {
         check(c.ui.menu == menu_start_language_view, "the language cards first");
         press(B::TopLeft);
         check(c.ui.menu == menu_resume_view, "then the last project is offered");
+        press(B::WheelPush);
+        check(c.ui.menu == menu_resume_view, "a second push too soon does not answer it");
+        pump(700);
         press(B::TopLeft);
         check(c.ui.menu == menu_closed && c.project_path.empty(), "B1 stays on the empty one");
     });

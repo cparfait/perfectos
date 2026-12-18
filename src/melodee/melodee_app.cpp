@@ -233,6 +233,13 @@ void MelodeeApp::surface(const SurfaceEvent& event) {
     bool pressed = (event.input.kind == SurfaceInput::Kind::Button && event.input.pressed) ||
                    (event.pad >= 0 && (event.midi.status & 0xf0) == 0x90 && event.midi.value > 0);
     if (pressed && !event.syncing) boot_skip.store(true, std::memory_order_relaxed);
+    // Perfect'OS: the start's cards are up under the animation already. A press or a turn made before they could be read
+    // (to skip the logo, most often) answers none of them.
+    if (!event.syncing && event.pad < 0 && melodee::menu_start_cards(shell.context().ui.menu)) {
+        const bool turn = event.input.kind == SurfaceInput::Kind::Control && event.input.index == uint8_t(SurfaceControl::Wheel);
+        const uint32_t seen = seen_at.load(std::memory_order_relaxed);
+        if ((turn || pressed) && (!seen || now_ms() - seen < melodee::menu_read_ms)) return;
+    }
     if (event.pad >= 0 && pressed && !event.syncing) // Perfect'OS: the page's Beat-Train hears the pads (web_app.h)
         web.pad_hit(event.pad, event.midi.value, event.timestamp_ns ? int64_t(event.timestamp_ns / 1000)
             : std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
@@ -718,6 +725,7 @@ MelodeeApp::Shows MelodeeApp::prepare_screen(uint32_t now) {
     const bool booting = app_profile().boot_animation;
     if (boot_skip.exchange(false, std::memory_order_relaxed) && booting) boot.skip(now);
     if (booting && boot.covers(now)) return Shows::Boot; // the app starts drawing as the animation fades out
+    if (!seen_at.load(std::memory_order_relaxed)) seen_at.store(now ? now : 1, std::memory_order_relaxed);
     shell.set_screen_lead(session().screen.draw_us.load(std::memory_order_relaxed) +
                           session().screen.last_push_us.load(std::memory_order_relaxed)); // issue 128
     shell.snapshot(*frame, now);

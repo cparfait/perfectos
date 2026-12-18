@@ -147,7 +147,7 @@ void menu_start_next(Context& c) {
     ui.menu = menu_closed; ui.menu_row = 0;
     if (c.resume_path.empty()) return;
     std::snprintf(ui.resume_name.data(), ui.resume_name.size(), "%s", std::filesystem::path(c.resume_path).stem().string().c_str());
-    ui.menu = menu_resume_view;
+    ui.menu = menu_resume_view; ui.resume_at = c.now;
 }
 
 bool menu_button(Context& c, SurfaceButton b) {
@@ -169,6 +169,7 @@ bool menu_button(Context& c, SurfaceButton b) {
         return b != B::Play && b != B::Stop && b != B::Shift;
     }
     if (ui.menu == menu_resume_view) { // the last project: nothing is opened until asked. B1 SKIP stays on the empty one
+        if (c.now - ui.resume_at < menu_read_ms && b != B::Play && b != B::Stop && b != B::Shift) return true; // the language's push, twice
         if (b == B::TopMiddle) {
             ui.settings.ask_project = !ui.settings.ask_project;
             if (c.store) c.store->save_settings(ui.settings.text());

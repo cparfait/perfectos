@@ -138,6 +138,7 @@ private:
     melodee::move_screens::Screen move_frame; // screen thread: Ableton Move's 128 x 64 (melodee/move_screens/)
     uint64_t console_presented = 0;        // screen thread: the frames presented when it last drew
     std::unique_ptr<melodee::Snapshot> frame; // screen thread
+    std::atomic<uint32_t> seen_at {0};        // screen thread: the app in view, the boot animation gone (ms; 0 not yet)
     melodee::ui::BootAnimation boot;          // screen thread: the logo, then the app
     std::atomic<bool> boot_skip {false};      // a button or pad pressed: the boot animation fades out now
     melodee::ui::Screensaver saver;           // screen thread: Settings' Screensaver (shell/screensaver.h)
