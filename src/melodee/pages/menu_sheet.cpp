@@ -88,19 +88,19 @@ void draw_menu(Paint& p, const Snapshot& s) {
         keys.toggles = 2; keys.lit = ui.settings.ask_project ? 2 : 0; // B2: asked at the next start, or opened at once
         soft_keys(p, keys);
         static const char* const ways[language_count][5] { // UTF-8: continue, new and its line, another and its line
-            {"Continue", "New project", "START EMPTY", "Another project", "THE PROJECT LIST"},
-            {"Continuer", "Nouveau projet", "PARTIR DE ZÉRO", "Autre projet", "LA LISTE DES PROJETS"},
-            {"Weitermachen", "Neues Projekt", "LEER ANFANGEN", "Anderes Projekt", "DIE PROJEKTLISTE"},
-            {"Continua", "Nuovo progetto", "PARTI DA ZERO", "Altro progetto", "L'ELENCO DEI PROGETTI"},
-            {"Continuar", "Proyecto nuevo", "EMPEZAR DE CERO", "Otro proyecto", "LA LISTA DE PROYECTOS"},
-            {"Kontynuuj", "Nowy projekt", "ZACZNIJ OD ZERA", "Inny projekt", "LISTA PROJEKTÓW"},
+            {"Continue", "New project", "START EMPTY", "Another project", "SEE THE LIST"},
+            {"Continuer", "Nouveau projet", "PARTIR DE ZÉRO", "Autre projet", "VOIR LA LISTE"},
+            {"Weitermachen", "Neues Projekt", "LEER STARTEN", "Anderes Projekt", "ZUR LISTE"},
+            {"Continua", "Nuovo progetto", "DA ZERO", "Altro progetto", "VEDI L'ELENCO"},
+            {"Continuar", "Proyecto nuevo", "DESDE CERO", "Otro proyecto", "VER LA LISTA"},
+            {"Kontynuuj", "Nowy projekt", "OD ZERA", "Inny projekt", "ZOBACZ LISTĘ"},
             {"继续", "新建工程", "从空白开始", "其他工程", "工程列表"},
             {"続ける", "新規プロジェクト", "空の状態から", "別のプロジェクト", "プロジェクト一覧"},
             {"계속하기", "새 프로젝트", "빈 상태로 시작", "다른 프로젝트", "프로젝트 목록"},
-            {"Doorgaan", "Nieuw project", "LEEG BEGINNEN", "Ander project", "DE PROJECTLIJST"},
-            {"Продолжить", "Новый проект", "НАЧАТЬ С НУЛЯ", "Другой проект", "СПИСОК ПРОЕКТОВ"},
-            {"Продовжити", "Новий проєкт", "ПОЧАТИ З НУЛЯ", "Інший проєкт", "СПИСОК ПРОЄКТІВ"},
-            {"Continuar", "Novo projeto", "COMEÇAR DO ZERO", "Outro projeto", "A LISTA DE PROJETOS"}};
+            {"Doorgaan", "Nieuw project", "LEEG BEGINNEN", "Ander project", "NAAR DE LIJST"},
+            {"Продолжить", "Новый проект", "С НУЛЯ", "Другой проект", "ВЕСЬ СПИСОК"},
+            {"Продовжити", "Новий проєкт", "З НУЛЯ", "Інший проєкт", "УВЕСЬ СПИСОК"},
+            {"Continuar", "Novo projeto", "DO ZERO", "Outro projeto", "VER A LISTA"}};
         const auto& here = ways[ui.settings.language % language_count];
         CardSheet m;
         m.chip = "START"; m.title = "PROJECT";

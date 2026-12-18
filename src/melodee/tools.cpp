@@ -1633,6 +1633,18 @@ const Preview previews[] {
     {"menulanguageend", [](Shell&, Snapshot& s) { s.ui.menu = menu_language_view; s.ui.menu_row = 12; }},
     {"menustartlanguage", [](Shell&, Snapshot& s) { s.ui.menu = menu_start_language_view; s.ui.menu_row = 7; s.ui.settings.language = 1; }}, // Perfect'OS: a later start
     {"menuresume", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 1; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }}, // Perfect'OS: the last project offered
+    {"menuresumeen", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 0; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumede", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 2; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumeit", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 3; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumees", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 4; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumepl", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 5; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumezh", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 6; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumeja", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 7; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumeko", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 8; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumenl", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 9; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumeru", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 10; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumeuk", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 11; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
+    {"menuresumept", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 12; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
     {"menuresumeoff", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.menu_row = 1; s.ui.settings.language = 10; s.ui.settings.ask_project = false; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
     {"menustartlanguageoff", [](Shell&, Snapshot& s) { s.ui.menu = menu_start_language_view; s.ui.menu_row = 10; s.ui.settings.language_at_start = false; }},
     {"menuwelcomefr", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // Perfect'OS: after the language
