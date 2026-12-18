@@ -1,0 +1,299 @@
+{
+  "id": "03-enregistrer",
+  "titre": "Gravar",
+  "minutes": 12,
+  "intro": "Vais acertar o tempo, gravar um beat em loop, corrigi-lo, alinhá-lo com a grelha e colocar notas uma a uma com Step Edit.",
+  "lecons": [
+    {
+      "id": "tempo",
+      "titre": "Tempo e metrónomo",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Estou a carregar um kit de bateria. Imagina um carrossel que passa sempre à tua frente. Em cada volta, pões lá qualquer coisa, e tudo volta na volta seguinte. O sequenciador da MPC funciona assim: um clip toca em loop e guarda tudo o que tocas.",
+          "termes": [
+            "sequence",
+            "boucle",
+            "kit"
+          ]
+        },
+        {
+          "geste": "HOLD TAP TEMPO",
+          "controle": {
+            "type": "Button",
+            "id": "TapTempo"
+          },
+          "voix": "Para tocar em conjunto, é preciso uma velocidade comum: o tempo, contado em batidas por minuto. Mantém Tap Tempo premido durante meio segundo sem rodar nada. A página Tempo abre-se e fica aberta.",
+          "plus": "Tocar em Tap Tempo ao ritmo também define o tempo. Se o manténs e rodas o codificador, o tempo muda em passos de um BPM inteiro, e a página fecha quando largas."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Roda o botão K1 até cerca de 90. Um tempo lento dá-te tempo para colocar bem as tuas pancadas. Vê o número mudar no cartão K1.",
+          "plus": "O codificador muda o tempo em 0,1 BPM, Menos e Mais em 1 BPM. K3 acerta o nível do metrónomo, B1 divide o tempo a meio e B3 duplica-o."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Prime Sample para voltar à página Stage, a página principal da tua pista.",
+          "plus": "Manter Tap Tempo outra vez na página Tempo também a fecha."
+        },
+        {
+          "geste": "CLICK ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "O metrónomo faz tique em cada batida para te guiar. Mantém Shift e prime Tap Tempo até leres On no ecrã. Depois prime o codificador para continuar.",
+          "plus": "O metrónomo passa por Off, On e Rec, que só o toca durante a gravação. Na página Tempo, B2, Click, faz o mesmo."
+        },
+        {
+          "geste": "SEQ + K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0,
+            "avec": "Seq"
+          },
+          "voix": "As notas da tua pista ficam guardadas num clip. Um clip novo está em Free: a sua primeira gravação define o comprimento. Para começar, mantém Seq e roda K1 para dois compassos. Um compasso dura quatro batidas.",
+          "termes": [
+            "pattern",
+            "mesure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Gravar em loop",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Prime Seq Record. A reprodução está parada, por isso a gravação fica só armada: o botão pisca e espera.",
+          "plus": "Shift mais pad 4 liga ou desliga a contagem inicial, e a tua escolha fica guardada. Se a reprodução já estiver a correr, Seq Record grava logo, sem contagem inicial.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Prime Play. Primeiro ouves um compasso de metrónomo sozinho. É a contagem inicial, como um baterista a contar um, dois, três, quatro.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Espera que a contagem inicial acabe. As pancadas que deres durante a contagem inicial não são guardadas.",
+          "plus": "Exceção: uma pancada na última semicolcheia da contagem inicial fica colocada no início da gravação."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Toca o bombo no pad 1, em baixo à esquerda, nos tempos um e três, seguindo o metrónomo."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Deixa correr. O teu bombo volta sozinho. Acrescenta a tarola no pad 2, nos tempos dois e quatro. Cada volta grava por cima sem apagar nada. Isto é overdub.",
+          "termes": [
+            "overdub"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Na volta seguinte, acrescenta o prato de choque no pad 3, em cada batida."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Prime Seq Record outra vez. A gravação pára, mas o loop continua a tocar. Ouve o teu beat."
+        },
+        {
+          "geste": "ERASE + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            3
+          ],
+          "voix": "Uma pancada de prato de choque a mais? Durante a reprodução, mantém Erase e o pad 3 exatamente quando passam as pancadas que queres tirar. As de antes e de depois ficam. Depois prime Stop e prime o codificador para continuar.",
+          "plus": "Para apagar todas as notas de um pad: bate nele e depois Erase mais Seq Record. Acontece logo, e Shift mais Menos traz as notas de volta."
+        }
+      ]
+    },
+    {
+      "id": "recaler",
+      "titre": "Quantize e swing",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 10",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            10
+          ],
+          "voix": "Ninguém toca perfeitamente a tempo. Quantizar alinha cada pancada com a grelha, como uma régua magnética. Rec Quantize faz isso enquanto gravas, e está ligado no início. Shift mais pad 10 liga-o ou desliga-o. Deixa-o ligado e depois prime o codificador.",
+          "plus": "Na página Clips, o cabeçalho mostra um íman com On ou Off. As notas alinham-se com Q, a grelha do clip.",
+          "termes": [
+            "quantification"
+          ]
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Time Correct corrige o tempo de um clip que já gravaste. Mantém Shift e bate no pad 14. A página Time Correct abre-se: K1 acerta a força, K2 a grelha, K3 o swing."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Prime Play para ouvires o loop enquanto ajustas."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Roda K1, a força, para perto de 100 por cento. Com esta força, as notas caem exatamente na grelha. Ainda nada se moveu: Time Correct só muda a maneira como o clip toca.",
+          "plus": "Mais abaixo, as notas guardam um pouco do teu sentimento. Shift mais K1 e Shift mais K2 acrescentam humanize."
+        },
+        {
+          "geste": "COMPARE WITH B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Prime B3, Quantize, o botão da direita por cima do ecrã, algumas vezes. Comparas o teu toque original com o toque corrigido. Acaba no toque corrigido e depois prime o codificador."
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "O swing atrasa uma pancada em cada duas, para o beat ter groove em vez de marchar. Roda K3 para 60 por cento. A 50, é direito. Acima disso, tem swing.",
+          "plus": "O swing precisa de alguma força: com 0 por cento de força, o seu cartão fica a cinzento.",
+          "termes": [
+            "swing"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Prime B1, Apply, o botão da esquerda por cima do ecrã. O som não muda, mas as notas ficaram mesmo movidas para a grelha.",
+          "plus": "Shift mais Menos anula. Shift mais B2, All, aplica as mesmas definições aos outros clips da pista."
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e bate outra vez no pad 14 para fechar Time Correct."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Prime Stop."
+        }
+      ]
+    },
+    {
+      "id": "step-edit",
+      "titre": "Colocar notas uma a uma",
+      "etapes": [
+        {
+          "geste": "SHIFT + SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "avec": "Shift"
+          },
+          "voix": "Não tens de tocar ao vivo. Mantém Shift e prime Seq para abrir Step Edit. Vês um compasso dividido em passos, com as tuas notas empilhadas neles.",
+          "termes": [
+            "step-edit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 5",
+          "controle": {
+            "type": "Pad",
+            "id": 4
+          },
+          "voix": "Bate no pad 5, um som que ainda não usaste. Fica escrito no cursor, e é o que vais colocar.",
+          "plus": "Neste modo, B2 avança sem escrever nada, e B3 recua e remove o passo. O codificador move o cursor."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e prime B1. O cabeçalho mostra Steps e o nome do som. Os dezasseis pads são agora os dezasseis passos do compasso, para este único som.",
+          "plus": "Mantém Sample e bate num pad para escolher outro som sem sair deste modo."
+        },
+        {
+          "geste": "TAP, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Toca num pad: o seu passo acende-se no ecrã e no pad. Toca outra vez para o remover. Coloca alguns passos, depois prime Play para os ouvir, e Stop. Shift mais B1 volta ao modo normal, Shift mais Seq sai de Step Edit. Por fim, prime o codificador para terminar.",
+          "plus": "Mantém um passo e roda K1 a K3 para fixar uma definição só nesse passo."
+        }
+      ]
+    }
+  ]
+}

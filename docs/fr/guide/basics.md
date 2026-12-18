@@ -180,10 +180,12 @@ Loop**. Tu peux les garder pour t'entraîner.
 
 Au premier démarrage, Perfect'OS demande la langue des cours : **English**
 (par défaut), **Français**, **Deutsch**, **Italiano**, **Español**, **Polski**,
-**简体中文** (chinois), **日本語** (japonais) ou **한국어** (coréen). Pour la changer ensuite : **B2** dans la liste
-LEARN (il affiche la langue en cours), ou Settings, **SCREEN**, **Language**
-(voir [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du
-MPC restent en anglais.
+**简体中文** (chinois), **日本語** (japonais), **한국어** (coréen), **Nederlands**,
+**Русский** (russe), **Українська** (ukrainien) ou **Português**. Pour la
+changer ensuite : **B2** dans la liste LEARN (il affiche la langue en cours),
+ou Settings, **SCREEN**, **Language** (voir [La langue des
+leçons](settings.md#la-langue-des-leçons)). Les pages du MPC restent en
+anglais.
 
 Juste après la langue, l'écran **WELCOME** propose trois entrées, dans la
 langue des cours : **Jouer la démo** (un nouveau projet avec le kit de « Le

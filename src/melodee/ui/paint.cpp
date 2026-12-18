@@ -94,24 +94,25 @@ juce::Font make_font(float size, Weight weight, bool caps) {
     return juce::Font(options);
 }
 
-// The face `value` is set in: the one in use, unless it has Chinese, Japanese or Korean letters, or letters a pixel
-// face lacks (Polish), which Rubik draws. The face in use is put back when this goes. Not for an app's own face.
+// The face `value` is set in: the one in use, unless it has Chinese, Japanese or Korean letters, or letters it
+// lacks (Polish on a pixel face, Cyrillic on most), which Rubik draws. The face in use is put back when this goes. Not for an app's own face.
 struct FaceOf {
     unsigned was = face_in_use;
     explicit FaceOf(const juce::String& value) {
         if (app_face.set() || face_in_use >= chinese_face) return;
-        bool east = false, latin = false;
+        bool east = false, latin = false, cyrillic = false;
         for (auto c : value) {
             if (c <= 0x7e) continue;
             if (hangul(c)) { face_in_use = korean_face; return; }
             if (kana(c)) { face_in_use = japanese_face; return; }
             if (c >= 0x100 && c <= 0x17f) latin = true;
+            if (c >= 0x400 && c <= 0x4ff) cyrillic = true;
             if (eastern(c)) east = true;
         }
         if (east) { // Han letters alone: Chinese, unless one is Japanese only
             face_in_use = chinese_face;
             for (auto c : value) if (c >= 0x3400 && c <= 0x9fff && !typefaces()[0]->getNominalGlyphForCodepoint(c)) { face_in_use = japanese_face; break; }
-        } else if (latin && pixel_face()) {
+        } else if (cyrillic || (latin && pixel_face())) {
             for (auto c : value) if (c > 0x7e && !typefaces()[0]->getNominalGlyphForCodepoint(c)) { face_in_use = 0; break; }
         }
     }

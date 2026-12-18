@@ -1,0 +1,266 @@
+{
+  "id": "08-morceau",
+  "titre": "Een nummer maken",
+  "minutes": 15,
+  "intro": "Je speelt je scenes live, maakt er een nummer van op de pagina Song, en leert dan hoe je het bewaart, exporteert en op een computer krijgt.",
+  "lecons": [
+    {
+      "id": "jouer",
+      "titre": "Live spelen",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Een scene loopt eindeloos. Een nummer heeft een begin, een midden en een einde. Denk aan een afspeellijst: je scenes zijn de liedjes, en het nummer is de volgorde waarin je ze speelt. We beginnen met een scene op te nemen.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Druk op Seq Record om klaar te staan voor de opname."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Druk op Play. Een maat metronoom maakt je klaar: dat is de voortel.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Wacht tot de voortel voorbij is."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Speel een beat: de kick op pad 1, de snare op pad 2, de hi-hat op pad 3. Als je hem mooi vindt, druk je op de encoder."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Druk op Seq Record om de opname te stoppen. Het afspelen gaat door, stop het dus niet. Alles wat je speelt van Play tot Stop, noteert Perfect O.S. Dat is een jam."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Druk op Seq. De scenepagina toont je zestien scenes, gerangschikt als de pads, met nummer 1 linksonder. Een gekleurd vakje bevat noten."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sla op pad 2 om scene 2 te starten. Hij begint bij de volgende maat, in de maat. Hij is leeg: in je nummer wordt dat een pauze, een break."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Laat een of twee maten stilte voorbijgaan, en sla dan op pad 1 om terug te gaan naar je beat."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Laat een paar maten spelen en druk dan op Stop. Je hebt zojuist een jam opgenomen zonder iets klaar te zetten.",
+          "plus": "Een doorgang van minder dan twee maten wordt niet bewaard. Perfect'OS bewaart de acht meest recente jams."
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "titre": "De pagina Song",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 12",
+          "controle": {
+            "type": "Pad",
+            "id": 11,
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en sla op pad 12. Dit is Song: een tijdlijn, maat voor maat, met een rij per track. Rechtsonder staat het aantal bewaarde jams.",
+          "termes": [
+            "piste"
+          ]
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en druk op B1, Jams. Je jam wordt helemaal getoond, met de scenes die je hebt gestart en de maten van elke track.",
+          "plus": "De meest recente staat vooraan; de encoder kiest een andere. B2 speelt hem af, en K1 en K2 kiezen de eerste en de laatste maat die je bewaart."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Druk op B3, Take. Je komt terug bij Song, met blokken op de rijen. Elk blok speelt een clip een paar maten. De volgorde en lengte van de delen is het arrangement.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Druk op Play. Song speelt je nummer af vanaf de cursor, deel na deel."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Druk op Stop om het te stoppen."
+        },
+        {
+          "geste": "EDIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "De encoder verplaatst de cursor een maat. Op een clip dupliceert B3 hem direct na zichzelf om een deel langer te maken, en Erase verwijdert hem. Shift plus Min maakt ongedaan. Probeer het, druk dan op Sample om terug te gaan, en druk op de encoder om verder te gaan.",
+          "plus": "De knoppen plus en min springen van de ene markering naar de volgende. Pad Bank toont alle zestien tracks tegelijk. B2 splitst de clip onder de cursor."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "titre": "Bewaren en exporteren",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15,
+            "avec": "Shift"
+          },
+          "voix": "Je werk zit in een project, bewaard op de kaart. Houd Shift ingedrukt en sla op pad 16. De pagina Project toont Saved, of Unsaved, nog niet bewaard.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Hier wordt dit oefenproject niet bewaard. Druk in je eigen project op B1, Save As, typ een naam met de pads zoals op een telefoon, en druk dan op B3, Save. Druk nu op Sample om terug te gaan.",
+          "plus": "Eén tik per letter is genoeg, pad 1 en 3 bieden andere woorden aan. Pad 2 typt een spatie, pad 12 schakelt naar cijfers, pad 16 wist, B2 wisselt tussen hoofdletters en kleine letters. Het project wordt bewaard in PerfectOS, Projects."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Goed nieuws: Perfect O.S. bewaart ook vanzelf. Dat is autosave, drie seconden na je laatste actie, als het afspelen stilstaat. Een naam geven helpt vooral om het terug te vinden. Druk op de encoder om verder te gaan.",
+          "plus": "Staat autosave uit in de instellingen, dan toont B1 Save: druk erop elke keer als je wilt bewaren."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Exporteren betekent je nummer wegschrijven naar een audiobestand dat elke computer kan afspelen. Druk op de pagina Song op B1, Export, draai de encoder naar Mixdown, dan B2 om het bestand een naam te geven en B3 om het te schrijven. Druk op de encoder om verder te gaan.",
+          "plus": "Het WAV-bestand komt in PerfectOS, Mixdowns. 32-bit float geeft de beste kwaliteit; 16-bit is het cd-formaat, het meest compatibel."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Pas op voor een woord dat je kan misleiden. Bij exporteren betekent Stems een bestand per track, om de mix op een computer af te maken. Er wordt niets gesplitst: elk deel was al apart in je project. Druk op de encoder om verder te gaan.",
+          "plus": "De export Stems schrijft een WAV per track, per bus, per gebruikte submix, per gespeelde kitpad, plus de mix, in PerfectOS, Stems.",
+          "termes": [
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinateur",
+      "titre": "Op de computer",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Om je bestanden te krijgen sluit je de MPC met een USB C-kabel aan op de computer. Open in een webbrowser perfectos punt local, en dan het tabblad Files. Je kunt je WAV-bestanden beluisteren en downloaden terwijl de MPC blijft draaien. Druk op de encoder om verder te gaan.",
+          "plus": "Antwoordt het adres niet, probeer dan http://192.168.155.1. Er is ook een bestandsdeling: maak verbinding als gast en open SD Card."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Een andere manier: druk op de pagina Project op B2, Open, en dan op SD card access bovenaan de lijst. De kaart verschijnt als een schijf. Kopieer je bestanden, werp de schijf uit op de computer, en druk dan op B1, Eject, op de MPC. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Om een sessie te beëindigen druk je kort op de Power-knop. Op het afsluitscherm bewaart B2, Power Off, het project en zet de MPC uit. De volgende keer dat je hem start, opent Perfect O.S. je project weer. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Goed gedaan! Je hebt de hele weg afgelegd, van je eerste slag op een pad tot een geëxporteerd nummer. Dat is precies het pad van een producer op de MPC. Doe de lessen opnieuw wanneer je maar wilt, en maak vooral muziek. Gefeliciteerd! Druk op de encoder om af te sluiten."
+        }
+      ]
+    }
+  ]
+}

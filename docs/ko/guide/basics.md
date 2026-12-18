@@ -139,7 +139,9 @@ Sample 코스와 Stems 코스는 저작권료 없는 루프 두 개, **Lesson Dr
 
 ### 레슨 언어
 
-레슨은 English, Français, Deutsch, Italiano, Español, Polski, 简体中文(중국어), 日本語(일본어), 한국어로 말해요. 기본은 English예요. 음성, 코스 제목, 페이지의 도움말이 이 언어를 따르고, 나머지 화면은 English로 남아요.
+레슨은 English, Français, Deutsch, Italiano, Español, Polski, 简体中文(중국어),
+日本語(일본어), 한국어, Nederlands, Русский(러시아어), Українська(우크라이나어), Português로 말해요.
+기본은 English예요. 음성, 코스 제목, 페이지의 도움말이 이 언어를 따르고, 나머지 화면은 English로 남아요.
 
 처음 시작할 때 Perfect'OS가 언어를 물어봐요. **LANGUAGE** 카드는 각 언어를 그 언어의 말로 보여 줘요. 엔코더를 돌려 하나를 골라 누르거나 **B3**(**PICK**)을 누르세요. **B1**은 English로 정해요. 그다음 **WELCOME** 카드가 레슨 언어로 시작하는 방법 세 가지를 보여 줘요. **Play the demo**("Le Cercle"의 킷이 패드에 올라간 새 프로젝트), **First lesson**(Welcome 레슨), **A kit from a song**(컴퓨터에서 perfectos.local을 열라는 안내)이에요. 엔코더를 돌린 다음 누르거나 **B3**(**OK**)을 누르세요. **B1**(**SKIP**)은 건너뛰어요. 처음 시작할 때 Perfect'OS는 **Basic**으로도 바꿔요([Basic과 Full](settings.md#basic과-full) 참고).
 

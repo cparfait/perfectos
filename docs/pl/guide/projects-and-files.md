@@ -415,9 +415,9 @@ pyta: **Najpierw zapisz**, **Kontynuuj bez zapisywania** albo **Anuluj**. Link
   pozostałych językach ta karta otwiera szybki start) i ta instrukcja, z
   wyszukiwaniem. Działają bez połączenia z internetem.
 
-Strona mówi w dziewięciu językach. Wybierz jeden przyciskami **FR**, **EN**,
-**DE**, **IT**, **ES**, **PL**, **中文**, **日本語** albo **한국어** w prawym
-górnym rogu; przeglądarka go zapamiętuje. Instrukcja i szybki start idą za nim.
+Strona mówi w trzynastu językach. Wybierz jeden z listy w prawym górnym rogu,
+pod jego flagą; przeglądarka go zapamiętuje. Instrukcja i szybki start idą za
+nim.
 
 Dla Screen Mirror w przeglądarce albo OBS otwórz **perfectos.local/mirror**
 (zobacz [Screen Mirror](settings.md#screen-mirror)). **perfectos.local/storage**

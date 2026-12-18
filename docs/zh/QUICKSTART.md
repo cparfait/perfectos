@@ -31,7 +31,7 @@ zip 里有 `autorun` 文件夹和一个 `autorun.sh` 文件。`README.txt` 和�
 2. 解压发布包，把 `autorun` 文件夹和 `autorun.sh` 复制到卡的顶层。现在卡上有 `autorun.sh`、`autorun/autorun.sh` 和 `autorun/perfectos/`。不要修改里面的任何东西，也不要重命名：只要文件有变动，MPC 就不会启动这个 autorun。
 3. 可选：想用插件的话，在卡上的 `PerfectOS` 文件夹里新建一个名为 `Plugins` 的文件夹（`PerfectOS/Plugins`），把你的插件复制进去。插件发布的 zip 可以原样放进去：下次打开插件选择器时，Perfect'OS 会自动解压。哪些插件能运行，请看[插件](guide/plug-ins.md)。
 4. 把卡插进 MPC，开机。原厂应用先启动。在 1.4 固件上，它会问要不要运行卡上的 autorun 脚本：按 Yes。几秒钟后，Perfect'OS 启动，并打开一个新工程，停在 1 号音轨。
-5. 第一次启动时，Perfect'OS 会问你课程用什么语言：**English**（默认）、**Français**、**Deutsch**、**Italiano**、**Español**、**Polski**、**简体中文**（Chinese）、**日本語**（Japanese）或 **한국어**（Korean）。转动转轮选一个，再按下转轮。（**B1** 保持英语。）接着打开 **LEARN**，也就是课程列表：按下转轮开始第一课，或者按两次 **B1** 进入你的工程。以后可以再改语言（见[课程语言](guide/basics.md#课程语言)）。
+5. 第一次启动时，Perfect'OS 会问你课程用什么语言：**English**（默认）、**Français**、**Deutsch**、**Italiano**、**Español**、**Polski**、**简体中文**（Chinese）、**日本語**（Japanese）、**한국어**（Korean）、**Nederlands**、**Русский**（Russian）、**Українська**（Ukrainian）或 **Português**。转动转轮选一个，再按下转轮。（**B1** 保持英语。）接着打开 **LEARN**，也就是课程列表：按下转轮开始第一课，或者按两次 **B1** 进入你的工程。以后可以再改语言（见[课程语言](guide/basics.md#课程语言)）。
 
 Perfect'OS 不会改动 MPC 本身。想让它不再启动，把卡上的 `autorun` 文件夹和 `autorun.sh` 删掉就行。
 

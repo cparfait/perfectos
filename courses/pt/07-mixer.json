@@ -1,0 +1,301 @@
+{
+  "id": "07-mixer",
+  "titre": "Mixer",
+  "minutes": 15,
+  "intro": "Vais abrir o mixer, acertar volume e pan, partilhar um reverb, pôr um efeito numa pista e tocar efeitos ao vivo.",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "Um beat para mixar",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Pensa num coro. Se os baixos cantarem o dobro do que devem, já não se ouvem as sopranos. Mixar é ajudar cada pista a encontrar o seu lugar, para que o conjunto soe claro. Primeiro, precisamos de um beat em loop.",
+          "termes": [
+            "mixer",
+            "piste"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Prime Seq Record para te preparares para gravar.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Prime Play. Um compasso de metrónomo prepara-te: é a contagem inicial.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Espera que a contagem inicial acabe."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Toca um beat curto: o bombo no pad 1, a tarola no pad 2, o prato de choque no pad 3. Quando gostares, prime o codificador."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Prime Seq Record outra vez para parar a gravação. A reprodução continua. Deixa-a correr durante toda a mistura."
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "Volume e pan",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Mantém Pad FX e prime Knob FX. Este é o mixer. Cada pista é uma faixa, uma fatia vertical como numa mesa de mistura, com o seu número, um indicador que se move com o som e o seu fader.",
+          "plus": "O mixer também está no pad 9, Mixer, na página Go do Menu."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "No mixer, os pads não tocam sons: escolhem um canal. Bate no pad 1 para selecionar a pista 1, a tua bateria. A sua faixa acende-se.",
+          "plus": "Rodar o codificador também passa de uma pista à seguinte. Um pad de pista vazia abre os cartões da nova pista."
+        },
+        {
+          "geste": "FADER, PLUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Mexe no fader, o cursor da máquina: a pista sobe ou desce na mistura. Depois mantém o botão mais. O cartão da pista abre-se, com o seu fader, o seu pan e os seus sends. Mantém menos para voltar às faixas e depois prime o codificador.",
+          "plus": "Numa música a sério, acerta cada pista com o seu fader para que nenhuma abafe as outras. O cartão mostra também mute e solo."
+        },
+        {
+          "geste": "SHIFT + K1",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "O pan coloca o som entre a coluna esquerda e a direita. Se Sends não estiver aceso, prime B1. Depois mantém Shift e roda o botão K1: a bateria desliza para a esquerda ou para a direita. Prime o codificador para continuar.",
+          "plus": "Com Shift, a fila de baixo mostra pan, saída e send D.",
+          "termes": [
+            "panoramique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "Partilhar um reverb",
+      "etapes": [
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Um send leva parte do som de uma pista para um bus, um canal separado que transporta um efeito partilhado, como uma única sala de concertos para todo o coro. Prime Pad Bank: os pads escolhem agora os bus e o master.",
+          "termes": [
+            "envoi",
+            "bus"
+          ]
+        },
+        {
+          "geste": "TAP PAD 9",
+          "controle": {
+            "type": "Pad",
+            "id": 8
+          },
+          "voix": "Bate no pad 9. O Bus A fica selecionado.",
+          "plus": "Depois de Pad Bank, os pads 1 a 8 são os submixes, 9 a 12 são os bus A a D, o pad 15 é a entrada e o pad 16 é o master."
+        },
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Prime B1 para mostrar FX, a cadeia de efeitos do bus. Vai até ao mais com o botão mais e depois prime o codificador para abrir o seletor de efeitos."
+        },
+        {
+          "geste": "PICK SPACE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda o codificador até à família Space, os reverbs, e prime-o."
+        },
+        {
+          "geste": "PICK REVERB",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda até Reverb e prime o codificador. O mixer volta, com o reverb no bus A. O fader acerta agora o retorno do bus, o som processado que volta à mistura.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "SEND A, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Prime Pad Bank para voltar às pistas e bate no pad 1. Prime B1 até Sends estar aceso e depois roda K1 para cerca de trinta por cento: a bateria fica agora numa sala. Prime o codificador para continuar.",
+          "plus": "O send de uma pista de kit envia o kit inteiro. Para um único pad, usa os sends do pad na página Sample."
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "Efeito e master",
+      "etapes": [
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Um insert fica mesmo no caminho de uma pista, como um filtro na lente de uma câmara. Prime B1 para mostrar FX, vai até ao mais com o botão mais e depois prime o codificador.",
+          "termes": [
+            "insert"
+          ]
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda o codificador até Dirt, a família que torna o som áspero, e prime-o."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Escolhe Drive e prime o codificador. Só a bateria fica mais suja e distorcida. Os botões K1 a K3 ajustam o efeito."
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Toca brevemente em Mute. O efeito fica cinzento: está em bypass. Toca outra vez para o voltar a ligar. Alternar entre os dois é a melhor maneira de avaliar um efeito. Prime o codificador para continuar."
+        },
+        {
+          "geste": "MASTER COMP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            16
+          ],
+          "voix": "Toda a mistura se junta no master, a saída final. Prime Pad Bank, bate no pad 16 e depois prime B3. Este é o compressor master, que torna o nível mais uniforme. Prime o codificador para o ligar.",
+          "plus": "K1 acerta a quantidade de compressão, K2 o ratio e K3 a velocidade. As luzes à direita do ecrã: vermelho quer dizer que estás perto do clipping.",
+          "termes": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "Efeitos ao vivo",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Prime Sample para sair do mixer. Os pads voltam a tocar os teus sons."
+        },
+        {
+          "geste": "PRESS KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx"
+          },
+          "voix": "Prime Knob FX. Os botões controlam agora um efeito que podes tocar ao vivo, em qualquer página."
+        },
+        {
+          "geste": "PICK, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda o codificador para escolher um efeito e prime-o para o carregar."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Bate em alguns pads para os enviar pelo efeito e depois roda K1, K2 e K3: o som muda ao vivo. Prime Knob FX outra vez para sair e depois prime o codificador para continuar.",
+          "plus": "B1 e B2 guardam duas definições, A e B, e o fader passa de uma à outra. B3 põe o efeito em bypass."
+        },
+        {
+          "geste": "PAD FX, PUNCH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Prime Pad FX. Cada pad torna-se um efeito de uma só pancada, um punch. Mantém um pad: o efeito toca enquanto o manténs, mais profundo se carregares com força. Depois prime Sample para os pads voltarem a tocar os teus sons e prime o codificador.",
+          "plus": "B2 escolhe entre o master e a pista selecionada. B3, Keep, guarda no clip os punches da última passagem."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Prime Stop. Para avaliar uma mistura, faz-te três perguntas. Consigo ouvir todas as pistas? Uma pista está a ocupar todo o espaço? As luzes tocam no vermelho? Ouve também a um volume muito baixo: uma boa mistura continua clara."
+        }
+      ]
+    }
+  ]
+}

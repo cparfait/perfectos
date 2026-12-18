@@ -29,6 +29,13 @@ https://datashare.ed.ac.uk/handle/10283/574), under Creative Commons Attribution
 Polish (pl_PL): the "gosia" voice, medium quality, dataset CC0
 (https://github.com/OHF-Voice/voice-datasets).
 
+Dutch (nl_NL), Russian (ru_RU) and Portuguese (pt_PT): made with Piper (above) and the Perfect'OS
+author's own voice models.
+
+Ukrainian (uk_UA): made with Piper (above) and its "lada" voice, x_low quality, trained from scratch
+on the "lada" dataset, Apache-2.0
+(https://github.com/egorsmkv/ukrainian-tts-datasets/tree/main/lada).
+
 Chinese (Mandarin) and Japanese: made with Kokoro by hexgrad (Apache-2.0):
 https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh, voice zf_032, for Chinese;
 https://huggingface.co/hexgrad/Kokoro-82M, voice jf_alpha, for Japanese.

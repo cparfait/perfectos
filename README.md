@@ -12,6 +12,22 @@
   <a href="#credits-and-licence">Credits</a>
 </p>
 
+<p align="center">
+  <b>English</b> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pl.md">Polski</a> ·
+  <a href="README.uk.md">Українська</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a>
+</p>
+
 ## Why Perfect'OS?
 
 The MPC Sample community has built remarkable things: a complete 16-track
@@ -31,6 +47,21 @@ provides the groovebox it all stands on. It runs from the microSD card and
 leaves the stock system alone: take the card's `autorun` files away and the
 Akai app starts as before.
 
+**What is on the card, ready to use:**
+
+- **The spoken course**: 39 lessons in thirteen languages, a voice for each,
+  and **HELP** on every page.
+- **MPC Quest** by mattaereal: eight practice games on the machine, from
+  timing and ear training to building a beat and chopping a sample.
+- **Beat-Train** and **Song to Kit**: a rhythm game on the real pads, and a
+  kit made from any song, with its stems.
+- **Plug-ins, installed and free**: HS Effects by HenrySkillz D.S.B; SLIP and
+  Orbit by Outside Audio; Rhythm Slicer by mattaereal; Loopsy by GreasyCratez;
+  the Melodee Poly, PD and Chip synths; Neural Amp Modeler; MoonBass and
+  TB-MPC-3-P-0 by hdslave; and the GeneralUser GS sound bank.
+- **Melodee's groovebox**: 16 tracks, 41 effects, sampling, chopping, stems,
+  a mixer and a song mode.
+
 ## Learn by doing
 
 <table>
@@ -47,8 +78,8 @@ Akai app starts as before.
 </table>
 
 The course has **nine modules and 39 short lessons**, about two hours in all.
-It is written and spoken in **English, French, German, Italian, Spanish, Polish,
-Chinese, Japanese and Korean**.
+It is written and spoken in **thirteen languages** (see
+[Thirteen languages](#thirteen-languages)).
 
 | | Module | What you learn |
 | --- | --- | --- |
@@ -72,6 +103,27 @@ The last card on **LEARN** opens [MPC Quest](https://github.com/mattaereal/mpc-q
 by mattaereal: timing, ear training, building a beat, chopping a sample and
 more, with a score. Your project waits behind it, as you left it.
 [How MPC Quest works](docs/guide/basics.md#mpc-quest)
+
+### Thirteen languages
+
+Perfect'OS speaks **English, French, German, Italian, Spanish, Portuguese,
+Dutch, Polish, Ukrainian, Russian, Chinese, Japanese and Korean**. The first
+time it starts, it asks for your language, each one written in its own words;
+change it later with **B2** on **LEARN**, or in Settings > **SCREEN** >
+**Language**. The web page has its own language list, with a flag for each.
+
+| In your language | Still in English |
+| --- | --- |
+| The lessons and their voice, the first start, the course titles, **HELP** on every page, MPC Quest, the web page, the manual, the quickstart and the cheat sheet | The names on the MPC's own pages (Chop, Mixer, Song…) and their settings, like the buttons printed on the machine |
+
+Each language has its own synthetic voice (see
+[courses/VOICE.txt](courses/VOICE.txt)): Nina, a woman's voice trained for
+Perfect'OS, in French, English, Dutch, Russian and Portuguese; Piper voices in
+German, Italian, Spanish, Polish and Ukrainian; Kokoro in Chinese and Japanese;
+Supertonic in Korean. Most translations have not yet been read by a native
+speaker: if you find a mistake, please open an issue.
+[courses/README.md](courses/README.md) explains how to correct a lesson or add
+a language.
 
 ### Beat-Train: practise your timing
 
@@ -140,8 +192,10 @@ Perfect'OS exists because these people share theirs.
 | [Spleeter](https://github.com/deezer/spleeter) and [SpleeterRT](https://github.com/james34602/SpleeterRT) | Deezer; James Fung | The model and the code behind stem separation |
 | [Schwung Stems](https://github.com/charlesvestal/schwung-stems) | Charles Vestal | The idea of running Spleeter on a sampler |
 | [SampleBoot](https://github.com/pxcm/SampleBoot) | pxcm | The boot menu Perfect'OS works with, to keep several systems on one card |
+| [MPC Quest](https://github.com/mattaereal/mpc-quest) | mattaereal | The eight practice games and their sounds |
+| [SLIP and Orbit](https://outside-audio.com), [Rhythm Slicer](https://github.com/mattaereal/awesome-mpc-sample), [Loopsy](https://github.com/GreasyCratez/Loopsy), [Melodee Poly, PD and Chip](https://github.com/keremimo/mpc-vst-melodee-poly), [Neural Amp Modeler](https://github.com/keremimo/mpc-vst-neural-amp-modeler), [MoonBass and TB-MPC-3-P-0](https://github.com/hdslave), [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) | Outside Audio, mattaereal, GreasyCratez, Kerem Kiliç, Steven Atkinson, hdslave, S. Christian Collins | Plug-ins and a sound bank, shipped as their makers release them |
 
-**What Perfect'OS adds**: the spoken course and its nine languages, the help
+**What Perfect'OS adds**: the spoken course and its thirteen languages, the help
 on the device, Beat-Train, Song to Kit, the French documentation, its own web
 pages, boot art and sound, and the demo song "Le Cercle" by Cris Tof.
 
@@ -192,6 +246,7 @@ it does not take Melodee's updates.
 | [Reference](docs/MELODEE.md) | The complete control reference and file formats |
 | [Courses](courses/README.md) | How the lessons are written, to add or translate one |
 | [Documentation in French](docs/fr/GUIDE.md) | Guide, [quickstart](docs/fr/QUICKSTART.md), [beginners' course](docs/fr/premiers-pas/README.md) and [glossary](docs/fr/glossaire.md) |
+| Other languages | The guide, quickstart and cheat sheet in [German](docs/de/GUIDE.md), [Italian](docs/it/GUIDE.md), [Spanish](docs/es/GUIDE.md), [Portuguese](docs/pt/GUIDE.md), [Dutch](docs/nl/GUIDE.md), [Polish](docs/pl/GUIDE.md), [Ukrainian](docs/uk/GUIDE.md), [Russian](docs/ru/GUIDE.md), [Chinese](docs/zh/GUIDE.md), [Japanese](docs/ja/GUIDE.md) and [Korean](docs/ko/GUIDE.md) |
 
 ## Build from source
 
@@ -209,12 +264,12 @@ your own signing key, with its public half in `src/melodee/shell/update.h`.
 
 | Path | Contents |
 | --- | --- |
-| `courses/` | The lessons, in nine languages |
+| `courses/` | The lessons, in thirteen languages |
 | `src/melodee/` | The app: pages, shell, design system and web pages |
 | `base/` | sample-base: drivers, runtime and install scripts |
 | `core/` | ellic-core: the engine, the model and shared files |
 | `sdk/` | Plug-in screen SDKs |
-| `docs/` | The guides, in English and French |
+| `docs/` | The guides, in thirteen languages (`docs/<language>/`) |
 | `tests/`, `tools/` | The tests; the build, docs and release tools |
 
 `base/` and `core/` are submodules kept on this repository's own `base` and

@@ -208,9 +208,10 @@ trzeba najpierw zapisać (Project, **B1**).
 ### Język lekcji
 
 Lekcje mówią po angielsku, francusku, niemiecku, włosku, hiszpańsku,
-polsku, chińsku (简体中文), japońsku (日本語) lub koreańsku (한국어). Domyślny
-jest angielski. Głos, tytuły kursów i pomoc stron idą za nim; reszta ekranu
-zostaje po angielsku.
+polsku, chińsku (简体中文), japońsku (日本語), koreańsku (한국어), niderlandzku
+(Nederlands), rosyjsku (Русский), ukraińsku (Українська) lub portugalsku
+(Português). Domyślny jest angielski. Głos, tytuły kursów i pomoc stron idą za
+nim; reszta ekranu zostaje po angielsku.
 
 Przy pierwszym starcie Perfect'OS pyta o język: kafelki **LANGUAGE** pokazują
 każdy język jego własnymi słowami. Obróć enkoder na jeden i wciśnij go albo

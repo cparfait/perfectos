@@ -29,9 +29,9 @@
 namespace melodee {
 
 // Perfect'OS's lesson languages, Settings::language's order: the voice folder (lessons/<code>), the name.
-constexpr unsigned language_count = 9;
-inline constexpr const char* language_codes[language_count] {"en", "fr", "de", "it", "es", "pl", "zh", "ja", "ko"};
-inline constexpr const char* language_names[language_count] {"English", "Francais", "Deutsch", "Italiano", "Espanol", "Polski", "Chinese", "Japanese", "Korean"}; // plain ASCII: Settings and the soft keys
+constexpr unsigned language_count = 13;
+inline constexpr const char* language_codes[language_count] {"en", "fr", "de", "it", "es", "pl", "zh", "ja", "ko", "nl", "ru", "uk", "pt"};
+inline constexpr const char* language_names[language_count] {"English", "Francais", "Deutsch", "Italiano", "Espanol", "Polski", "Chinese", "Japanese", "Korean", "Nederlands", "Russian", "Ukrainian", "Portugues"}; // plain ASCII: Settings and the soft keys
 
 // How a knob or the fader takes over a value it does not sit at (the MPC's
 // MIDI Config): Pickup waits until it reaches the value, Scaled moves the
@@ -53,7 +53,7 @@ struct Settings {
     bool full_features = true;
     uint32_t lessons_done = 0; // a bit a lesson finished (shell/lesson.h): its check on LEARN
     bool welcomed = false;    // Perfect'OS's first start opened LEARN (shell/lights.cpp); kept so it does it once
-    uint8_t language = 0;     // Perfect'OS's lessons: language_codes (en, fr, de, it, es); picked at the first start
+    uint8_t language = 0;     // Perfect'OS's lessons: an index in language_codes; picked at the first start
     bool usage_log = false;   // Settings' doors, K2 USAGE LOG: what the hands do, kept in Melodee/Usage (shell/usage_log.h)
     uint8_t pad_response = 1; // 0 soft, 1 medium, 2 hard, 3 full level (127, Shift + Pad 1)
     uint8_t response_before = 1; // what Shift + Pad 1 goes back to

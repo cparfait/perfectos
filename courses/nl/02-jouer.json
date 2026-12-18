@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "Spelen",
+  "minutes": 12,
+  "intro": "Speel een kit, voel hoe hard je slaat, wissel van bank en kit, verspreid een geluid met 16 Levels en stel dan toonhoogte en volume van een pad in.",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "De pads",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Een kit is een drumstel in een doos: een set geluiden, een per pad. Ik laad een van de fabriekskits van de MPC op track 1.",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Sla op pad 1, linksonder. Vaak is dat de kick, de diepe boem. Draai Main Volume open als het te zacht is.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Sla een voor een op de andere pads. Pad 2 is vaak de snare, de klap. Elke pad speelt een ander geluid. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "De pads voelen hoe hard je slaat, net als pianotoetsen: dat heet velocity, van 1 bij een lichte aanraking tot 127 bij een harde klap. Sla heel zacht op pad 1, en dan stevig.",
+          "plus": "Klinkt elke slag even hard? Dan staat misschien Full Level aan: Shift plus pad 1 zet het aan of uit.",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "Banks",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Houd Sample ingedrukt. Je ziet de pagina Pads: de zestien pads van de bank, elk met zijn naam en golfvorm. Bovenaan staat Bank A. Laat Sample los om terug te gaan."
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Zestien pads is niet veel voor een drumkit. Een kit heeft er honderdachtentwintig, verdeeld over acht banks van zestien, van A tot H. Druk kort op Pad Bank om naar bank B te gaan.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Sla op pad 1: in bank B is het een ander geluid, of niets als de bank leeg is. De letters A tot H, bij Main Volume, tonen de gekozen bank."
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "Om terug te gaan naar bank A houd je Shift ingedrukt en druk je kort op Pad Bank. Let op: Pad Bank ingedrukt houden kiest een track, en wisselt nooit van bank.",
+          "plus": "Op de kitpagina's veranderen min en plus ook de bank."
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "Van kit wisselen",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "We kiezen een andere fabriekskit. Druk op Sample Select. De samplebrowser opent, en bovenaan staat de pad die een bestand gaat krijgen.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B3 THEN B2",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Druk op B3, de rechterknop boven het scherm, tot je Internal ziet, de fabrieksgeluiden van de MPC. Druk dan op B2, Preview: elk bestand speelt af zodra je erop staat. Druk dan op de encoder om verder te gaan."
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai aan de encoder om door de lijst te scrollen. Ga naar een map en druk op de encoder om hem te openen. Heb je de verkeerde map gekozen, dan brengt B1 je weer omhoog."
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "In een map staan de kits eerst: een regel met een padpictogram. Draai de encoder naar een kit en druk erop. Het venster Load Kit opent."
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai de encoder naar Whole Kit en druk erop: de hele kit vervangt je pads, met zijn kleuren. B1, Back, sluit het venster zonder iets te laden."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Druk nog eens op Sample Select om de browser te sluiten."
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Speel je nieuwe kit op de pads. Vond je de oude mooier? Houd Shift ingedrukt en druk op min om het laden ongedaan te maken. Druk op de encoder om verder te gaan."
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sixteen Levels neemt de laatste pad waarop je sloeg en verspreidt hem over de zestien pads. Sla eerst op pad 2."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Druk kort op Sixteen Levels. Bovenaan staat Levels: elke pad speelt nu het geluid van pad 2, met een andere kracht."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Sla op pad 1, en dan op pad 16. Van pad 1 naar pad 16 klinkt hetzelfde geluid steeds harder: een trap van volume onder je vingers."
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Houd Sixteen Levels ingedrukt en draai K1 naar Tune, laat dan los en speel: elke pad gaat een halve toon omhoog, als een klein keyboard. Zet het op dezelfde manier terug op Velocity, en druk dan op de encoder om verder te gaan.",
+          "plus": "Houd je Sixteen Levels ingedrukt, dan zie je ook Low en High, op K2 en K3."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Druk kort op Sixteen Levels om terug te gaan naar de gewone kit: elke pad speelt weer zijn eigen geluid."
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "Toonhoogte en volume",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "We stellen een pad in. Sla op pad 1 om hem te selecteren."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Druk op Sample. Je ziet de Trim-pagina van pad 1, met zijn golfvorm.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Druk op B1, de linkerknop boven het scherm. Het label wordt Tune: K1 stelt de toonhoogte in halve tonen in, K2 de fijnstemming.",
+          "plus": "In de modus Full, buiten de lessen, gaat B1 eerst langs Layers voor Tune."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Draai de draaiknop K1 een paar stappen naar links.",
+          "plus": "Houd Erase ingedrukt en draai aan K1: de waarde gaat terug naar de standaardwaarde."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Sla op pad 1: de kick klinkt lager. Naar rechts gedraaid zou hij hoger klinken."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Druk op B3, Mix, de rechterknop boven het scherm. Deze pagina stelt het volume en de pan van de pad in.",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Draai K1, het volume van de pad, en sla dan op pad 1 om te horen of het harder of zachter klinkt. K3 zet hem links of rechts."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Nog een laatste sneltoets: houd Sample ingedrukt en draai K1 en K2. Zij stellen de toonhoogte en het volume van de laatste pad in. Zolang je Sample vasthoudt, selecteert een slag op een pad hem zonder te spelen. Druk op de encoder om af te sluiten."
+        }
+      ]
+    }
+  ]
+}

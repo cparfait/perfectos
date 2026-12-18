@@ -59,7 +59,7 @@ Wokół projektu:
   **http://perfectos.local**, gdy działa Perfect'OS. Jej karty to **Device**
   (ekran MPC na żywo, aktualizacje i zipy wtyczek), **Files** (pliki karty,
   zestawy i rozszerzenia), **First steps** (szybki start) i **Manual** (ta
-  instrukcja). Strona mówi w dziewięciu językach (zobacz
+  instrukcja). Strona mówi w trzynastu językach (zobacz
   [Strona WWW](projects-and-files.md#strona-w-przeglądarce)).
 - **Aktualizacje**: zip z wersją skopiowany na kartę albo wysłany ze strony WWW
   aktualizuje Perfect'OS (zobacz
@@ -69,8 +69,8 @@ Wokół projektu:
 
 Na bazie Melodee 0.18.1 Perfect'OS dodaje:
 
-- **Dziewięć języków lekcji**: English (domyślny), Français, Deutsch,
-  Italiano, Español, Polski, chiński, japoński i koreański. Wybierasz jeden
+- **Trzynaście języków lekcji**: English (domyślny), Français, Deutsch,
+  Italiano, Español, Polski, chiński, japoński, koreański, niderlandzki, rosyjski, ukraiński i portugalski. Wybierasz jeden
   przy pierwszym starcie (zobacz [Język lekcji](basics.md#język-lekcji) i
   [Język](settings.md#język)).
 - **Lekcje z lektorem**: dziewięć kursów w **LEARN**, czytanych w twoim

@@ -1,0 +1,296 @@
+{
+  "id": "02-jouer",
+  "titre": "Tocar",
+  "minutes": 12,
+  "intro": "Toca um kit, sente a força das tuas pancadas, muda de banco e de kit, espalha um som com 16 Levels e depois acerta o tom e o volume de um pad.",
+  "lecons": [
+    {
+      "id": "pads",
+      "titre": "Os pads",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Um kit é uma bateria arrumada numa caixa: um conjunto de sons, um por pad. Estou a carregar um dos kits de fábrica da MPC na pista 1.",
+          "termes": [
+            "kit",
+            "piste"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Bate no pad 1, em baixo à esquerda. Muitas vezes é o bombo, o som grave e profundo. Aumenta o Main Volume se estiver baixo demais.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PLAY ALL PADS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Bate nos outros pads, um por um. O pad 2 é muitas vezes a tarola, a pancada seca. Cada pad toca um som diferente. Prime o codificador para continuar."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Os pads sentem a tua força, como as teclas de um piano: é a velocity, de 1 para um toque leve a 127 para uma pancada forte. Bate no pad 1 muito suavemente e depois com firmeza.",
+          "plus": "Se todas as pancadas soarem com a mesma força, o Full Level pode estar ligado: Shift mais pad 1 liga-o ou desliga-o.",
+          "termes": [
+            "velocite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banques",
+      "titre": "Bancos",
+      "etapes": [
+        {
+          "geste": "HOLD SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Mantém Sample premido. Vês a página Pads: os dezasseis pads do banco, cada um com o seu nome e forma de onda. O cabeçalho mostra Bank A. Larga Sample para voltar."
+        },
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Dezasseis pads é pouco para um kit de bateria. Um kit tem cento e vinte e oito, guardados em oito bancos de dezasseis, de A a H. Prime brevemente Pad Bank para passar ao banco B.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Bate no pad 1: no banco B, é um som diferente, ou nada se o banco estiver vazio. As letras A a H, junto do Main Volume, mostram o banco escolhido."
+        },
+        {
+          "geste": "SHIFT + PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank",
+            "avec": "Shift"
+          },
+          "voix": "Para voltar ao banco A, mantém Shift e prime brevemente Pad Bank. Cuidado: manter Pad Bank escolhe uma pista, e nunca muda o banco.",
+          "plus": "Nas páginas do kit, menos e mais também mudam o banco."
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "titre": "Mudar de kit",
+      "etapes": [
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Vamos escolher outro kit de fábrica. Prime Sample Select. O navegador de samples abre-se e o cabeçalho mostra o pad que vai receber um ficheiro.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "B3 THEN B2",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Prime B3, o botão da direita por cima do ecrã, até veres Internal, os sons de fábrica da MPC. Depois prime B2, Preview: cada ficheiro toca quando chegares a ele. Depois prime o codificador para continuar."
+        },
+        {
+          "geste": "OPEN A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda o codificador para percorrer a lista. Vai até uma pasta e prime o codificador para a abrir. Se escolheres a pasta errada, B1 leva-te de volta acima."
+        },
+        {
+          "geste": "PUSH ON A KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Numa pasta, os kits vêm primeiro: uma linha com um ícone de pads. Roda o codificador até um kit e prime o codificador. A janela Load Kit abre-se."
+        },
+        {
+          "geste": "LOAD WHOLE KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda o codificador até Whole Kit e prime o codificador: o kit inteiro substitui os teus pads, com as suas cores. B1, Back, fecha a janela sem carregar nada."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Prime outra vez Sample Select para fechar o navegador."
+        },
+        {
+          "geste": "PLAY NEW KIT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Toca o teu novo kit nos pads. Preferias o antigo? Mantém Shift e prime menos para anular o carregamento. Prime o codificador para continuar."
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "titre": "16 Levels",
+      "etapes": [
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sixteen Levels pega no último pad em que bateste e espalha-o pelos dezasseis pads. Primeiro, bate no pad 2."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Prime brevemente Sixteen Levels. O cabeçalho mostra Levels: cada pad toca agora o som do pad 2, com uma força diferente."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Bate no pad 1 e depois no pad 16. Do pad 1 ao pad 16, o mesmo som toca cada vez mais alto: uma escada de volume debaixo dos teus dedos."
+        },
+        {
+          "geste": "TRY TUNE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Mantém Sixteen Levels e roda K1 para Tune, depois larga e toca: cada pad sobe um meio-tom, como um pequeno teclado. Volta a pôr Velocity da mesma maneira e depois prime o codificador para continuar.",
+          "plus": "Manter Sixteen Levels mostra também Low e High, em K2 e K3."
+        },
+        {
+          "geste": "PRESS 16 LEVELS",
+          "controle": {
+            "type": "Button",
+            "id": "SixteenLevels"
+          },
+          "voix": "Prime brevemente Sixteen Levels para voltar ao kit normal: cada pad toca outra vez o seu próprio som."
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "titre": "Tom e volume",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Vamos acertar um pad. Bate no pad 1 para o selecionar."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Prime Sample. Vês a página Trim do pad 1, com a sua forma de onda.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Prime B1, o botão da esquerda por cima do ecrã. A etiqueta passa a Tune: K1 acerta o tom em meios-tons, K2 a afinação fina.",
+          "plus": "No modo Full, fora das lições, B1 passa por Layers antes de Tune."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Roda o botão K1 alguns passos para a esquerda.",
+          "plus": "Mantém Erase e roda K1: o valor volta à sua definição por defeito."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Bate no pad 1: o bombo está mais grave. Rodado para a direita, ficaria mais agudo."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Prime B3, Mix, o botão da direita por cima do ecrã. Esta página acerta o volume e o pan do pad.",
+          "termes": [
+            "panoramique"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Roda K1, o volume do pad, e bate no pad 1 para o ouvires mais alto ou mais baixo. K3 coloca-o à esquerda ou à direita."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Um último atalho: mantém Sample e roda K1 e K2. Acertam o tom e o volume do último pad. Enquanto manténs Sample, bater num pad seleciona-o sem o tocar. Prime o codificador para terminar."
+        }
+      ]
+    }
+  ]
+}

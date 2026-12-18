@@ -213,9 +213,10 @@ Sample appena aperto va prima salvato (Project, **B1**).
 ### Lingua delle lezioni
 
 Le lezioni parlano English, Français, Deutsch, Italiano, Español, Polski,
-简体中文 (cinese), 日本語 (giapponese) o 한국어 (coreano). L'inglese è la
-lingua predefinita. La voce, i titoli dei corsi e l'aiuto delle pagine la
-seguono; il resto dello schermo resta in inglese.
+简体中文 (cinese), 日本語 (giapponese), 한국어 (coreano), Nederlands, Русский (russo),
+Українська (ucraino) o Português. L'inglese è la lingua predefinita. La voce,
+i titoli dei corsi e l'aiuto delle pagine la seguono; il resto dello schermo
+resta in inglese.
 
 Al primo avvio, Perfect'OS chiede la lingua: le schede **LANGUAGE** mostrano
 ogni lingua con le sue parole. Gira la manopola su una e premilo, oppure premi

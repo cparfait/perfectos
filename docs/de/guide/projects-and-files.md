@@ -434,9 +434,9 @@ Tabs:
   Französisch; in den anderen Sprachen öffnet dieser Tab den Schnellstart) und
   diese Anleitung, mit einer Suche. Sie funktionieren ohne Internetverbindung.
 
-Die Seite spricht neun Sprachen. Wähle eine mit **FR**, **EN**, **DE**, **IT**,
-**ES**, **PL**, **中文**, **日本語** oder **한국어** oben rechts; der Browser merkt
-sie sich. Das Handbuch und der Schnellstart folgen ihr.
+Die Seite spricht dreizehn Sprachen. Wähle eine in der Liste oben rechts,
+unter ihrer Flagge; der Browser merkt sie sich. Das Handbuch und der
+Schnellstart folgen ihr.
 
 Für Screen Mirror in einem Browser oder OBS öffne **perfectos.local/mirror**
 (siehe [Screen Mirror](settings.md#screen-mirror)). **perfectos.local/storage**

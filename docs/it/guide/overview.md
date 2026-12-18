@@ -61,7 +61,7 @@ Intorno al progetto:
   **Dispositivo** (lo schermo dell'MPC dal vivo, gli aggiornamenti e gli zip dei
   plug-in), **File** (i file della scheda, kit ed espansioni),
   **Primi passi** (l'avvio rapido) e **Manuale** (questa guida). La pagina
-  parla nove lingue (vedi
+  parla tredici lingue (vedi
   [La pagina web](projects-and-files.md#la-pagina-web)).
 - **Aggiornamenti**: uno zip di versione copiato sulla scheda, o inviato dalla
   pagina web, aggiorna Perfect'OS (vedi
@@ -71,10 +71,10 @@ Intorno al progetto:
 
 In più rispetto a Melodee 0.18.1, Perfect'OS aggiunge:
 
-- **Nove lingue per le lezioni**: English (predefinita), Français, Deutsch,
-  Italiano, Español, Polski, cinese, giapponese e coreano. Ne scegli una al
-  primo avvio (vedi [Lingua delle lezioni](basics.md#lingua-delle-lezioni) e
-  [Lingua](settings.md#lingua)).
+- **Tredici lingue per le lezioni**: English (predefinita), Français, Deutsch,
+  Italiano, Español, Polski, cinese, giapponese, coreano, olandese, russo,
+  ucraino e portoghese. Ne scegli una al primo avvio (vedi [Lingua delle
+  lezioni](basics.md#lingua-delle-lezioni) e [Lingua](settings.md#lingua)).
 - **Lezioni con la voce**: nove corsi su **LEARN**, parlati nella tua lingua,
   con i pad che la voce nomina accesi (vedi [Lezioni](basics.md#lezioni)).
 - **Other OS**: riavvia l'MPC sul menu di avvio della scheda, come SampleBoot,
@@ -91,7 +91,7 @@ In più rispetto a Melodee 0.18.1, Perfect'OS aggiunge:
 - **Accesso alla scheda SD che finisce da solo**: espelli la scheda dal
   computer, o stacca il cavo, e l'MPC la riprende (vedi
   [Accesso alla scheda SD](projects-and-files.md#sd-card-access)).
-- **Una pagina web più ricca**: nove lingue, la versione nell'intestazione, lo
+- **Una pagina web più ricca**: tredici lingue, la versione nell'intestazione, lo
   schermo dell'MPC dal vivo, intere cartelle di kit, zip di kit ed espansioni
   MPC inviati in un colpo solo (vedi
   [La pagina web](projects-and-files.md#la-pagina-web)).

@@ -54,12 +54,13 @@ są w `autorun/perfectos/`.
    ścieżce 1.
 5. Za pierwszym razem Perfect'OS pyta o język lekcji: **English**
    (domyślnie), **Français**, **Deutsch**, **Italiano**, **Español**,
-   **Polski**, **简体中文** (chiński), **日本語** (japoński) lub **한국어**
-   (koreański). Obróć enkoder na wybrany i wciśnij go (**B1** zostawia
-   angielski). Potem otwiera się **LEARN**, lista lekcji: wciśnij, żeby
-   zacząć pierwszą, albo naciśnij dwa razy **B1**, żeby przejść do swojego
-   projektu. Język możesz zmienić później
-   (zobacz [Język lekcji](guide/basics.md#język-lekcji)).
+   **Polski**, **简体中文** (chiński), **日本語** (japoński), **한국어**,
+   **Nederlands**, **Русский** (rosyjski), **Українська** (ukraiński) lub
+   **Português** (koreański). Obróć enkoder na wybrany i wciśnij go (**B1**
+   zostawia angielski). Potem otwiera się **LEARN**, lista lekcji: wciśnij,
+   żeby zacząć pierwszą, albo naciśnij dwa razy **B1**, żeby przejść do
+   swojego projektu. Język możesz zmienić później (zobacz [Język
+   lekcji](guide/basics.md#język-lekcji)).
 
 Perfect'OS niczego nie zmienia w samym MPC. Żeby go wyłączyć, usuń z karty
 folder `autorun` i plik `autorun.sh`.

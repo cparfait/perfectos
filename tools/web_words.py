@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """The web page's own words in German, Italian, Spanish, Polish, Simplified Chinese, Japanese, Korean, Dutch, Russian, Ukrainian and Portuguese
 (tools/web_bundle.py): the device and files pages are written in French; their English pages come from
-web_bundle.ENGLISH_WORDS, and these from the English ones. The manual stays French and English: these languages'
-Manual and Quickstart tabs lead to the English one. Messages the page's script shows are in static/app.js (TR)."""
+web_bundle.ENGLISH_WORDS, and these from the English ones. Their manuals are docs/<language>. Messages the page's script shows are in static/app.js (TR)."""
 
 TABS = {
     "en": ("Device", "Files", "First steps", "Quickstart", "Manual"),
@@ -126,11 +125,18 @@ _MANUAL = {
     "zh": ("快速入门", "从 zip 到第一个节奏", "手册", "Perfect&#39;OS 使用手册", "章节", "章节", "上一章", "下一章", "本页内容", "文件"),
     "ja": ("クイックスタート", "zip から最初のビートまで", "マニュアル", "Perfect&#39;OS マニュアル", "章", "目次", "前へ", "次へ", "このページの内容", "ファイル"),
     "ko": ("빠른 시작", "zip에서 첫 비트까지", "설명서", "Perfect&#39;OS 설명서", "챕터", "챕터", "이전", "다음", "이 페이지 내용", "파일"),
+    "nl": ("Snelstart", "Van de zip naar je eerste beat", "Handleiding", "Handleiding van Perfect&#39;OS", "Hoofdstuk", "Hoofdstukken", "Vorige", "Volgende", "Op deze pagina", "Bestanden"),
+    "ru": ("Быстрый старт", "От zip-файла до первого бита", "Руководство", "Руководство Perfect&#39;OS", "Глава", "Главы", "Назад", "Далее", "На этой странице", "Файлы"),
+    "uk": ("Швидкий старт", "Від zip-файлу до першого біта", "Посібник", "Посібник Perfect&#39;OS", "Розділ", "Розділи", "Назад", "Далі", "На цій сторінці", "Файли"),
+    "pt": ("Início rápido", "Do zip ao teu primeiro beat", "Manual", "Manual do Perfect&#39;OS", "Capítulo", "Capítulos", "Anterior", "Seguinte", "Nesta página", "Ficheiros"),
 }
 MANUAL = {language: dict(zip(_FRAME, words)) for language, words in _MANUAL.items()}
 SEARCH = {  # the field, the page's title, its heading; then the sheet's title (docs/<language>/cheat-sheet.md)
     "de": ("Im Handbuch suchen", "Suche", "Im Handbuch suchen"), "it": ("Cerca nel manuale", "Ricerca", "Cerca nel manuale"),
     "es": ("Buscar en el manual", "Búsqueda", "Buscar en el manual"), "pl": ("Szukaj w podręczniku", "Szukaj", "Szukaj w podręczniku"),
     "zh": ("搜索手册", "搜索", "搜索手册"), "ja": ("マニュアルを検索", "検索", "マニュアルを検索"), "ko": ("설명서 검색", "검색", "설명서 검색"),
+    "nl": ("Zoeken in de handleiding", "Zoeken", "Zoeken in de handleiding"), "ru": ("Поиск по руководству", "Поиск", "Поиск по руководству"),
+    "uk": ("Пошук у посібнику", "Пошук", "Пошук у посібнику"), "pt": ("Pesquisar no manual", "Pesquisa", "Pesquisar no manual"),
 }
-SHEET = {"de": "Spickzettel", "it": "Foglio riassuntivo", "es": "Hoja de referencia", "pl": "Ściągawka", "zh": "速查表", "ja": "早見表", "ko": "요약표"}
+SHEET = {"de": "Spickzettel", "it": "Foglio riassuntivo", "es": "Hoja de referencia", "pl": "Ściągawka", "zh": "速查表", "ja": "早見表", "ko": "요약표",
+         "nl": "Spiekbriefje", "ru": "Памятка", "uk": "Пам’ятка", "pt": "Folha de consulta"}

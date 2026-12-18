@@ -215,9 +215,10 @@ du gerade geöffnet hast, muss zuerst gespeichert werden (Project, **B1**).
 ### Sprache der Lektionen
 
 Die Lektionen sprechen English, Français, Deutsch, Italiano, Español, Polski,
-简体中文 (Chinesisch), 日本語 (Japanisch) oder 한국어 (Koreanisch). Englisch ist
-der Standard. Die Stimme, die Kurstitel und die Hilfe der Seiten folgen ihr; der
-Rest des Displays bleibt Englisch.
+简体中文 (Chinesisch), 日本語 (Japanisch), 한국어 (Koreanisch), Nederlands, Русский
+(Russisch), Українська (Ukrainisch) oder Português. Englisch ist der Standard.
+Die Stimme, die Kurstitel und die Hilfe der Seiten folgen ihr; der Rest des
+Displays bleibt Englisch.
 
 Beim ersten Start fragt Perfect'OS nach der Sprache: Die **LANGUAGE**-Karten
 zeigen jede Sprache in ihren eigenen Worten. Dreh den Drehregler auf eine und

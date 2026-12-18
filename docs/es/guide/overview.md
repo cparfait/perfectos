@@ -63,7 +63,7 @@ Alrededor del proyecto:
   **Device** (la pantalla de la MPC en directo, las actualizaciones y los zips
   de plug-ins), **Files** (los archivos de la tarjeta, los kits y las
   expansiones), **First steps** (el inicio rápido) y **Manual** (esta guía). La
-  página habla nueve idiomas (mira
+  página habla trece idiomas (mira
   [La página web](projects-and-files.md#la-página-web)).
 - **Actualizaciones**: un zip de versión copiado en la tarjeta, o enviado desde
   la página web, actualiza Perfect'OS (mira
@@ -73,10 +73,10 @@ Alrededor del proyecto:
 
 Sobre Melodee 0.18.1, Perfect'OS añade:
 
-- **Nueve idiomas para las lecciones**: English (el predeterminado), Français,
-  Deutsch, Italiano, Español, Polski, chino, japonés y coreano. Eliges uno en
-  el primer arranque (mira
-  [Idioma de las lecciones](basics.md#idioma-de-las-lecciones) e
+- **Trece idiomas para las lecciones**: English (el predeterminado), Français,
+  Deutsch, Italiano, Español, Polski, chino, japonés, coreano, neerlandés,
+  ruso, ucraniano y portugués. Eliges uno en el primer arranque (mira [Idioma
+  de las lecciones](basics.md#idioma-de-las-lecciones) e
   [Idioma](settings.md#idioma)).
 - **Lecciones con voz**: nueve cursos en **LEARN**, hablados en tu idioma, con
   los pads que nombra la voz iluminados (mira [Lecciones](basics.md#lecciones)).
@@ -94,7 +94,7 @@ Sobre Melodee 0.18.1, Perfect'OS añade:
 - **Acceso a la tarjeta SD que termina solo**: expulsa la tarjeta en el
   ordenador, o desenchufa el cable, y la MPC la recupera (mira
   [Acceso a la tarjeta SD](projects-and-files.md#sd-card-access)).
-- **Una página web más rica**: nueve idiomas, la versión en la cabecera, la
+- **Una página web más rica**: trece idiomas, la versión en la cabecera, la
   pantalla de la MPC en directo, carpetas de kits enteras, zips de kits y
   expansiones de MPC enviados de una vez (mira
   [La página web](projects-and-files.md#la-página-web)).

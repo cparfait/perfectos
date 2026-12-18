@@ -6,14 +6,14 @@ Perfect'OS는 Kerem Kilic(Ellic Studio)의 Melodee 0.18.1을 포크한 프로그
 
 ## Perfect'OS가 더한 것
 
-- 아홉 가지 언어의 레슨, 처음 시작할 때 골라요: [레슨 언어](guide/basics.md#레슨-언어), [언어](guide/settings.md#언어)
+- 열세 가지 언어의 레슨, 처음 시작할 때 골라요: [레슨 언어](guide/basics.md#레슨-언어), [언어](guide/settings.md#언어)
 - **LEARN**의 음성 레슨: [레슨](guide/basics.md#레슨)
 - 다른 OS로 다시 시작하기: [다른 OS](guide/basics.md#다른-os)
 - **SHIFT** + **Pad 16**으로 모든 페이지에서 Project 열기: [Project 페이지](guide/projects-and-files.md#project-페이지)
 - 킷의 패드에 자동으로 샘플링하기: [패드에 자동 샘플링](guide/instrument-and-midi-tracks.md#패드로-오토-샘플)
 - 킷이 템포를 가져와요: [킷 템포](guide/kits-and-sampling.md#킷-템포)
 - 저절로 끝나는 SD 카드 접근: [SD 카드 접근](guide/projects-and-files.md#sd-card-access)
-- 아홉 가지 언어의 웹 페이지, MPC 화면, 킷 폴더, 킷 zip, 익스팬션 지원: [웹 페이지](guide/projects-and-files.md#웹-페이지)
+- 열세 가지 언어의 웹 페이지, MPC 화면, 킷 폴더, 킷 zip, 익스팬션 지원: [웹 페이지](guide/projects-and-files.md#웹-페이지)
 - 패드로 하는 드럼 게임 Beat-Train과 데모 곡: [Beat-Train](guide/beat-train.md)
 - MPC Quest, **LEARN** 마지막 카드의 연습 게임 여덟 개:
   [MPC Quest](guide/basics.md#mpc-quest)

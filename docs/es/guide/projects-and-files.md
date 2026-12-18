@@ -444,9 +444,9 @@ pestañas:
   demás idiomas esta pestaña abre el inicio rápido) y esta guía, con
   búsqueda. Funcionan sin conexión a internet.
 
-La página habla nueve idiomas. Elige uno con **FR**, **EN**, **DE**, **IT**,
-**ES**, **PL**, **中文**, **日本語** o **한국어** arriba a la derecha; el
-navegador lo recuerda. El manual y el inicio rápido lo siguen.
+La página habla trece idiomas. Elige uno en la lista de arriba a la derecha,
+bajo su bandera; el navegador lo recuerda. El manual y el inicio rápido lo
+siguen.
 
 Para Screen Mirror en un navegador o en OBS, abre **perfectos.local/mirror**
 (mira [Screen Mirror](settings.md#screen-mirror)). **perfectos.local/storage**

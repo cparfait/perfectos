@@ -38,7 +38,7 @@ from that day. The points are ranked by risk.
    102 KB, `ROADMAP.md` 57 KB. The English and French guides can drift apart: a
    test checks that both have the same chapters, not that they say the same
    thing.
-2. **Translation**: nine languages are offered, for the lessons, the pages' help
+2. **Translation**: thirteen languages are offered, for the lessons, the pages' help
    and the web page with its manual (since 0.4.6). The interface is in English,
    and « Premiers pas » is in French only. No native speaker has read the
    German, Italian, Spanish, Polish, Chinese, Japanese and Korean texts yet.

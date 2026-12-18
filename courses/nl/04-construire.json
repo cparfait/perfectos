@@ -1,0 +1,336 @@
+{
+  "id": "04-construire",
+  "titre": "Bouwen",
+  "minutes": 14,
+  "intro": "Je zet je geluiden op meerdere tracks, bouwt een couplet en een refrein, schakelt er live tussen, zet tracks op mute en laat twee hi-hats elkaar afkappen.",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "Een track per familie",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Ik laad een drumkit op track 1. Denk aan een kleine band: elke muzikant heeft een instrument, en dat is een track. Je zet op elke track een familie geluiden, zodat je elk apart kunt bijstellen of op mute zetten zonder de andere aan te raken.",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Eerst heb je een drumlus nodig. Doe zoals in de vorige module: Seq Record, dan Play, speel de kick en de snare, dan Seq Record om de opname te stoppen, en Stop. Druk dan op de encoder.",
+          "plus": "Houd voor een lus van twee maten Seq ingedrukt en draai aan K1 voordat je opneemt.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "Houd Pad Bank ingedrukt en druk op pad 2 om track 2 te kiezen. Die is leeg, dus het scherm biedt de tracktypes aan: Drum, Keygroup, Plugin, MIDI en Audio. Het laatste kaartje, Learn, brengt je terug naar de lessen."
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai de encoder naar Drum, een kittrack voor een andere familie geluiden, en druk dan op de encoder.",
+          "plus": "B1, Cancel, gaat terug naar de dichtstbijzijnde track die niet leeg is."
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Het scherm biedt nu de bronnen voor de kit aan. Draai de encoder naar Card en druk erop. De samplebrowser opent.",
+          "plus": "Empty maakt een kit zonder enig geluid. Input opent het opnemen van zijn eerste sample. B1, Back, gaat terug naar de types."
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai de encoder om door de lijst te bladeren. Is je kaart leeg, druk dan op B3 om naar de fabrieksgeluiden te schakelen. Sta je op een percussiemap, druk dan op de encoder om hem te openen.",
+          "plus": "B1 gaat een map omhoog. B2 speelt elk bestand af terwijl je erlangs gaat."
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Ga naar een shaker, tamboerijn of conga, houd Shift ingedrukt en sla op een pad: het geluid wordt op de volgende lege pad geladen. Laad twee of drie geluiden. Druk op Sample Select om de browser te sluiten, en druk dan op de encoder."
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Druk op Play, dan op Seq Record, en speel je percussie over de drums. Druk op Seq Record om te stoppen, dan op Stop. Elke track is in zijn eigen clip opgenomen. Druk dan op de encoder.",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "Couplet en refrein",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Elke muzikant heeft een map met bladmuziek: elk blad is een clip, de noten van één track. De scene is de kaart die zegt welke clip op elke track speelt. Druk op Seq: de pagina Scenes toont de zestien scenes, gerangschikt als de pads.",
+          "plus": "Opent er een andere scenepagina, druk dan nog eens op Seq om naar Scenes te gaan.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Druk op B1, de linkerknop boven het scherm. Je ziet de pagina Clips van de gekozen track, met Scene 1 bovenaan. Rechts zie je elke track en de clip die hij speelt. Gekleurde vakjes bevatten noten."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Druk nog eens op B1 om terug te gaan naar Scenes."
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en druk op B2, Capture. De scene die je hierna kiest, houdt de clips vast die nu spelen.",
+          "plus": "B1, Cancel, geeft op voordat je de pad kiest. Er worden geen noten gekopieerd, en één keer ongedaan maken is genoeg."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Sla op pad 1. Het vakje van scene 1 is gekleurd: het bewaart je couplet."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sla op pad 2. Je hoort niets veranderen, en dat is normaal: een nieuwe scene bewaart niets. Maar het is nu de huidige scene, dus de volgende wijziging komt erin terecht."
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "Op deze pagina kiezen Min en Plus de track. Druk op Min om terug te gaan naar track 1, de drums.",
+          "plus": "Ook elders kiest Pad Bank ingedrukt houden plus een pad de track."
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "We kopiëren de drumclip voor het refrein. Houd Seq ingedrukt, druk op Shift plus Erase, dan op pad 1 en pad 2. Laat alles los. Houd dan Seq ingedrukt en druk op pad 2: de kopie wordt gestart. Druk dan op de encoder.",
+          "plus": "Met Seq ingedrukt bevat een zwak verlichte pad noten, en een felle pad is de clip die speelt. Clips worden gedeeld tussen scenes: werken aan een kopie beschermt het couplet."
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Druk op Sample om terug te gaan naar Stage, waar de pads de drums spelen. Druk op Play, dan op Seq Record, en voeg wat snare- of crashslagen toe. Druk op Seq Record om de opname te stoppen, en laat het afspelen doorlopen. Druk dan op de encoder."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Dat is je refrein. Het couplet is niet veranderd, want je werkte aan een kopie. Druk op Seq om terug te gaan naar de pagina Scenes.",
+          "plus": "Opent Clips, druk dan nog eens op Seq."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Sla tijdens het afspelen op pad 1 om het couplet te starten. De pad knippert, en de wisseling komt bij de volgende maat, zodat je in de maat blijft."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Luister even, en sla dan op pad 2: het refrein komt terug bij de volgende maat. Je wisselt live tussen delen.",
+          "plus": "Vanaf elke andere pagina start Seq ingedrukt houden plus Shift plus een pad ook een scene."
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "Mute en solo",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Open de mixer: houd Pad FX ingedrukt en druk op Knob FX. In de mixer staan de pads voor de tracks.",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Druk op Mute. Een track op mute zetten is als een muzikant die zijn handen op zijn knieën legt: hij wordt stil zonder gewist te worden.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sla op pad 2. Hij wordt rood en je hoort de percussie niet meer. In de mutemodus zet een slag op een pad zijn track op mute of weer aan.",
+          "plus": "Staat Mute quantize aan in de instellingen, dan wacht de mute op de volgende rasterstap, en de pad knippert."
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en sla op pad 1. Hij wordt wit: dat is solo, en je hoort alleen de drums."
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en druk op Mute: alle tracks komen in één keer terug, zonder solo."
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Druk nog eens op Mute om de mutemodus te verlaten. De pads spelen weer normaal."
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "De afkappende hi-hat",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Als de drummer de hi-hat sluit, stopt de open bekken meteen. Dat bootsen we na met een mutegroep. Druk op Sample om terug te gaan naar de pagina Stage van track 1.",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Sla op pad 3, de gesloten hi-hat. Stage toont nu de pagina's voor deze pad."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Druk op B2, de middelste knop boven het scherm, om de pagina Play te openen. Daar kiest K1 Mono of Poly, en K2 de mutegroep."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Draai K2 naar groep 1. Groep 0 betekent geen groep.",
+          "plus": "De mutegroep kapt de andere pads in dezelfde groep af, nooit de pad zelf."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Sla nu op de pad van je open hi-hat, of van een lang bekken, en zet hem met K2 ook in groep 1. Sla op de open hi-hat en meteen daarna op de gesloten: de open stopt abrupt. Druk op de encoder om af te sluiten.",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "id": "08-morceau",
+  "titre": "Fazer uma música",
+  "minutes": 15,
+  "intro": "Vais tocar as tuas cenas ao vivo, transformá-las numa música na página Song e depois aprender a guardá-la, exportá-la e passá-la para um computador.",
+  "lecons": [
+    {
+      "id": "jouer",
+      "titre": "Tocar ao vivo",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Uma cena repete-se para sempre. Uma música tem princípio, meio e fim. Pensa numa playlist: as tuas cenas são as faixas, e a música é a ordem pela qual as tocas. Comecemos por gravar uma cena.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Prime Seq Record para te preparares para gravar."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Prime Play. Um compasso de metrónomo prepara-te: é a contagem inicial.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Espera que a contagem inicial acabe."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Toca um beat: o bombo no pad 1, a tarola no pad 2, o prato de choque no pad 3. Quando gostares, prime o codificador."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Prime Seq Record para parar a gravação. A reprodução continua, por isso não a pares. Tudo o que tocas de Play a Stop é anotado pelo Perfect O.S.. Isso é um jam."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Prime Seq. A página de cenas mostra as tuas dezasseis cenas dispostas como os pads, com o número 1 em baixo à esquerda. Uma caixa colorida contém notas."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Bate no pad 2 para lançar a cena 2. Começa no compasso seguinte, a tempo. Está vazia: na tua música, será uma pausa, um break."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Deixa passar um ou dois compassos de silêncio e depois bate no pad 1 para voltar ao teu beat."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Deixa tocar alguns compassos e depois prime Stop. Acabaste de gravar um jam sem armares nada.",
+          "plus": "Uma passagem com menos de dois compassos não é guardada. O Perfect'OS guarda os oito jams mais recentes."
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "titre": "A página Song",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 12",
+          "controle": {
+            "type": "Pad",
+            "id": 11,
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e bate no pad 12. Isto é Song: uma linha do tempo, compasso a compasso, com uma fila por pista. Em baixo à direita, o número de jams guardados.",
+          "termes": [
+            "piste"
+          ]
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e prime B1, Jams. O teu jam aparece por inteiro, com as cenas que lançaste e os compassos de cada pista.",
+          "plus": "O mais recente vem primeiro; o codificador escolhe outro. B2 toca-o, e K1 e K2 escolhem o primeiro e o último compasso a guardar."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Prime B3, Take. Voltas a Song, com blocos nas filas. Cada um toca um clip durante alguns compassos. A ordem e o comprimento das partes é o arranjo.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Prime Play. Song toca a tua música a partir do cursor, parte após parte."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Prime Stop para a parar."
+        },
+        {
+          "geste": "EDIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "O codificador move o cursor um compasso. Num clip, B3 duplica-o logo a seguir a si próprio para fazer uma parte mais longa, e Erase apaga-o. Shift mais menos anula. Experimenta e depois prime Sample para voltar, e prime o codificador para continuar.",
+          "plus": "Os botões mais e menos saltam de um marcador para o seguinte. Pad Bank mostra as dezasseis pistas de uma vez. B2 divide o clip que está sob o cursor."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "titre": "Guardar e exportar",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15,
+            "avec": "Shift"
+          },
+          "voix": "O teu trabalho vive num projeto, guardado no cartão. Mantém Shift e bate no pad 16. A página Project mostra Saved, ou Unsaved, ainda não guardado.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Aqui, este projeto de treino não é guardado. No teu próprio projeto, prime B1, Save As, escreve um nome com os pads como num telemóvel e depois prime B3, Save. Por agora, prime Sample para voltar.",
+          "plus": "Um toque por letra chega, os pads 1 e 3 propõem outras palavras. O pad 2 escreve um espaço, o pad 12 passa aos números, o pad 16 apaga, B2 muda entre maiúsculas e minúsculas. O projeto fica guardado em PerfectOS, Projects."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Boas notícias: o Perfect O.S. também guarda sozinho. É o autosave, três segundos depois da tua última ação, quando a reprodução está parada. Dar-lhe um nome ajuda sobretudo a encontrá-lo de novo. Prime o codificador para continuar.",
+          "plus": "Se o autosave estiver desligado nas definições, B1 mostra Save: prime-o cada vez que quiseres guardar."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Exportar é escrever a tua música num ficheiro de áudio que qualquer computador consegue tocar. Em Song, prime B1, Export, roda o codificador até Mixdown, depois B2 para dar nome ao ficheiro e B3 para o escrever. Prime o codificador para continuar.",
+          "plus": "O ficheiro WAV vai para PerfectOS, Mixdowns. O float de 32 bits mantém a melhor qualidade; o de 16 bits é o formato do CD, o mais compatível."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Cuidado com uma palavra que te pode enganar. Na exportação, Stems quer dizer um ficheiro por pista, para acabares a mistura num computador. Nada é separado: cada parte já estava separada no teu projeto. Prime o codificador para continuar.",
+          "plus": "A exportação Stems escreve um WAV por pista, por bus, por submix usado, por pad de kit tocado, mais a mistura, em PerfectOS, Stems.",
+          "termes": [
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinateur",
+      "titre": "No computador",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Para obteres os teus ficheiros, liga a MPC ao computador com um cabo USB C. Num navegador web, abre perfectos dot local e depois o separador Files. Podes ouvir e descarregar os teus ficheiros WAV enquanto a MPC continua a funcionar. Prime o codificador para continuar.",
+          "plus": "Se o endereço não responder, tenta http://192.168.155.1. Existe também uma partilha de ficheiros: liga-te como convidado e abre SD Card."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Outra maneira: na página Project, prime B2, Open, depois SD card access no topo da lista. O cartão aparece como uma unidade. Copia os teus ficheiros, ejeta a unidade no computador e depois prime B1, Eject, na MPC. Prime o codificador para continuar."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Para terminar uma sessão, prime brevemente o botão Power. No ecrã de saída, B2, Power Off, guarda o projeto e desliga a MPC. Da próxima vez que a ligares, o Perfect O.S. reabrirá o teu projeto. Prime o codificador para continuar."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Muito bem! Chegaste até ao fim, desde a tua primeira pancada num pad até uma música exportada. É exatamente o percurso de um produtor na MPC. Refaz as lições quando quiseres e, acima de tudo, faz música. Parabéns! Prime o codificador para terminar."
+        }
+      ]
+    }
+  ]
+}

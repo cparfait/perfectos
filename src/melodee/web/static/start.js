@@ -110,8 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const T = s => (WORDS[lang] && s in WORDS[lang]) ? WORDS[lang][s] : s;
   const at = lang === "fr" ? "" : "/" + lang; // the games' pages in this language
-  const book = ["nl", "ru", "uk", "pt"].includes(lang) ? "/en" : at; // no manual in these yet (docs/<language>): the English one
-  const learn = lang === "fr" ? "/docs/premiers-pas" : book + "/docs/quickstart";
+  const learn = lang === "fr" ? "/docs/premiers-pas" : at + "/docs/quickstart";
   const card = (href, tone, title, line) =>
     '<a class="learn-card start-card" href="' + href + '" style="--tone:var(' + tone + ')"><span class="learn-title"></span><span class="aside"></span></a>';
   box.innerHTML = '<h2 class="label start-head"></h2><div class="learn start-cards">' +
@@ -133,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("start-save").textContent = T("Enregistrer");
   $("start-open").textContent = T("Ouvrir…");
   $("start-sheet").textContent = T("Fiche d'une page");
-  $("start-sheet").href = book + "/docs/fiche";
+  $("start-sheet").href = at + "/docs/fiche";
 
   let project = {};
   async function refresh() {

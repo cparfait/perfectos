@@ -1,0 +1,299 @@
+{
+  "id": "03-enregistrer",
+  "titre": "Opnemen",
+  "minutes": 12,
+  "intro": "Je stelt het tempo in, neemt een beat in een lus op, verbetert hem, zet hem op het raster en plaatst noten een voor een met Step Edit.",
+  "lecons": [
+    {
+      "id": "tempo",
+      "titre": "Tempo en metronoom",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Ik laad een drumkit. Stel je een draaimolen voor die steeds langs je heen komt. Bij elke ronde zet je er iets op, en alles komt bij de volgende ronde terug. De sequencer van de MPC werkt zo: een clip speelt in een lus en houdt alles vast wat je speelt.",
+          "termes": [
+            "sequence",
+            "boucle",
+            "kit"
+          ]
+        },
+        {
+          "geste": "HOLD TAP TEMPO",
+          "controle": {
+            "type": "Button",
+            "id": "TapTempo"
+          },
+          "voix": "Om samen te spelen heb je een gedeelde snelheid nodig: het tempo, geteld in beats per minuut. Houd Tap Tempo een halve seconde ingedrukt zonder iets te draaien. De pagina Tempo opent en blijft open.",
+          "plus": "Ook in het ritme op Tap Tempo tikken stelt het tempo in. Houd je het ingedrukt en draai je aan de encoder, dan verandert het tempo in hele BPM-stappen, en de pagina sluit als je loslaat."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Draai de draaiknop K1 naar ongeveer 90. Met een traag tempo heb je tijd om je slagen goed te plaatsen. Kijk hoe het getal op het kaartje van K1 verandert.",
+          "plus": "De encoder verandert het tempo met 0,1 BPM, Min en Plus met 1 BPM. K3 stelt het niveau van de metronoom in, B1 halveert het tempo en B3 verdubbelt het."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Druk op Sample om terug te gaan naar de pagina Stage, de hoofdpagina van je track.",
+          "plus": "Nog eens Tap Tempo ingedrukt houden op de pagina Tempo sluit hem ook."
+        },
+        {
+          "geste": "CLICK ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "De metronoom tikt op elke tel om je te leiden. Houd Shift ingedrukt en druk op Tap Tempo tot je On op het scherm leest. Druk dan op de encoder om verder te gaan.",
+          "plus": "De metronoom loopt door Off, On en Rec, die hem alleen tijdens het opnemen laat klinken. Op de pagina Tempo doet B2, Click, hetzelfde."
+        },
+        {
+          "geste": "SEQ + K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0,
+            "avec": "Seq"
+          },
+          "voix": "De noten van je track staan in een clip. Een nieuwe clip staat op Free: de eerste opname bepaalt zijn lengte. Houd om te beginnen Seq ingedrukt en draai K1 naar twee maten. Een maat duurt vier tellen.",
+          "termes": [
+            "pattern",
+            "mesure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Opnemen in een lus",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Druk op Seq Record. Het afspelen staat stil, dus de opname is alleen klaargezet: de knop knippert en wacht.",
+          "plus": "Shift plus pad 4 zet de voortel aan of uit, en je keuze blijft bewaard. Loopt het afspelen al, dan neemt Seq Record meteen op, zonder voortel.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Druk op Play. Eerst hoor je een maat metronoom alleen. Dat is de voortel, zoals een drummer die een, twee, drie, vier telt.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Wacht tot de voortel voorbij is. Slagen die je tijdens de voortel speelt, worden niet bewaard.",
+          "plus": "Uitzondering: een slag op de allerlaatste zestiende noot van de voortel komt aan het begin van de opname te staan."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Speel de kick op pad 1, linksonder, op tel een en drie, volgens de metronoom."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Laat het lopen. Je kick komt vanzelf terug. Voeg de snare toe op pad 2, op tel twee en vier. Elke ronde wordt er bovenop opgenomen, zonder iets te wissen. Dat heet overdub.",
+          "termes": [
+            "overdub"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Voeg in de volgende ronde de hi-hat toe op pad 3, op elke tel."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Druk nog eens op Seq Record. De opname stopt, maar de lus blijft spelen. Luister naar je beat."
+        },
+        {
+          "geste": "ERASE + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            3
+          ],
+          "voix": "Eén hi-hat-slag te veel? Houd tijdens het afspelen Erase en pad 3 ingedrukt, precies wanneer de slagen die je wilt weghalen voorbijkomen. De slagen ervoor en erna blijven staan. Druk dan op Stop en op de encoder om verder te gaan.",
+          "plus": "Om alle noten van een pad te wissen: sla erop, en druk dan op Erase plus Seq Record. Het gebeurt meteen, en Shift plus Min brengt ze terug."
+        }
+      ]
+    },
+    {
+      "id": "recaler",
+      "titre": "Quantize en swing",
+      "etapes": [
+        {
+          "geste": "SHIFT + PAD 10",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            10
+          ],
+          "voix": "Niemand speelt perfect op tijd. Quantize zet elke slag op het raster, als een magnetische liniaal. Rec Quantize doet dat tijdens het opnemen, en staat in het begin aan. Shift plus pad 10 zet het aan of uit. Laat het aan staan en druk dan op de encoder.",
+          "plus": "Op de pagina Clips toont de kop een magneet met On of Off. Noten klikken vast op Q, het raster van de clip.",
+          "termes": [
+            "quantification"
+          ]
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Time Correct herstelt de timing van een clip die je al hebt opgenomen. Houd Shift ingedrukt en sla op pad 14. De pagina Time Correct opent: K1 stelt de sterkte in, K2 het raster, K3 de swing."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Druk op Play om de lus te horen terwijl je bijstelt."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Draai K1, de sterkte, richting honderd procent. Bij deze sterkte vallen de noten precies op het raster. Er is nog niets verplaatst: Time Correct verandert alleen hoe de clip speelt.",
+          "plus": "Lager houden de noten iets van jouw gevoel. Shift plus K1 en Shift plus K2 voegen humanize toe."
+        },
+        {
+          "geste": "COMPARE WITH B3",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Druk een paar keer op B3, Quantize, de rechterknop boven het scherm. Zo vergelijk je je oorspronkelijke spel met het gecorrigeerde spel. Eindig op het gecorrigeerde spel en druk dan op de encoder."
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "Swing vertraagt om de andere slag, zodat de beat groovet in plaats van marcheert. Draai K3 richting zestig procent. Bij vijftig is het recht. Daarboven swingt het.",
+          "plus": "Swing heeft wat sterkte nodig: bij nul procent sterkte is zijn kaartje grijs.",
+          "termes": [
+            "swing"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Druk op B1, Apply, de linkerknop boven het scherm. Het geluid verandert niet, maar de noten zijn nu echt op het raster verplaatst.",
+          "plus": "Shift plus Min maakt het ongedaan. Shift plus B2, All, past dezelfde instellingen toe op de andere clips van de track."
+        },
+        {
+          "geste": "SHIFT + PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13,
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en sla nog eens op pad 14 om Time Correct te sluiten."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Druk op Stop."
+        }
+      ]
+    },
+    {
+      "id": "step-edit",
+      "titre": "Noten een voor een plaatsen",
+      "etapes": [
+        {
+          "geste": "SHIFT + SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "avec": "Shift"
+          },
+          "voix": "Je hoeft niet live te spelen. Houd Shift ingedrukt en druk op Seq om Step Edit te openen. Je ziet een maat verdeeld in stappen, met je noten erop gestapeld.",
+          "termes": [
+            "step-edit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 5",
+          "controle": {
+            "type": "Pad",
+            "id": 4
+          },
+          "voix": "Sla op pad 5, een geluid dat je nog niet hebt gebruikt. Het wordt bij de cursor geschreven, en het is het geluid dat je gaat plaatsen.",
+          "plus": "In deze modus gaat B2 vooruit zonder iets te schrijven, en B3 gaat terug en verwijdert de stap. De encoder verplaatst de cursor."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en druk op B1. Bovenaan staat Steps en de naam van het geluid. De zestien pads zijn nu de zestien stappen van de maat, voor dit ene geluid.",
+          "plus": "Houd Sample ingedrukt en sla op een pad om een ander geluid te kiezen zonder deze modus te verlaten."
+        },
+        {
+          "geste": "TAP, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tik op een pad: zijn stap licht op, op het scherm en op de pad. Tik er nog eens op om hem te verwijderen. Plaats een paar stappen, druk op Play om ze te horen, en op Stop. Shift plus B1 gaat terug naar de normale modus, Shift plus Seq verlaat Step Edit. Druk ten slotte op de encoder om af te sluiten.",
+          "plus": "Houd een stap ingedrukt en draai aan K1 tot K3 om een instelling alleen op die stap vast te zetten."
+        }
+      ]
+    }
+  ]
+}
