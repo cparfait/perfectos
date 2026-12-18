@@ -194,6 +194,15 @@ Tourne l'encodeur, puis enfonce-le ou appuie sur **B3** (**OK**). **B1**
 (**SKIP**) passe. Au premier démarrage, Perfect'OS se met aussi en mode
 **Basic** (voir [Basic et Full](settings.md#basic-et-full)).
 
+Chaque carte de langue montre son drapeau. Après le premier démarrage, les
+cartes reviennent à chaque démarrage, sous **START** / **LANGUAGE**, sur la
+langue en cours : enfonce l'encodeur ou appuie sur **B3** (**PICK**) pour
+prendre la carte en main, ou sur **B1** (**BACK**) pour garder la langue.
+**B2** (**AT START**) les cache aux prochains démarrages : son voyant
+s'éteint et l'en-tête affiche **HIDDEN AT NEXT START** (un nouvel appui les
+garde). Pour les retrouver, mets Settings > **SCREEN** > **Language at
+start** sur **On**.
+
 | Cours | Ce qu'il t'apprend |
 | --- | --- |
 | Bienvenue | Le MPC, Perfect'OS, tes premiers sons et le fonctionnement des leçons. |

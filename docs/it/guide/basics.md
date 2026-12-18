@@ -227,6 +227,14 @@ perfectos.local sul computer). Gira la manopola, poi premilo o premi **B3**
 (**OK**). **B1** (**SKIP**) salta. Al primo avvio Perfect'OS passa anche a
 **Basic** (vedi [Basic e Full](settings.md#basic-e-full)).
 
+Ogni scheda della lingua mostra la sua bandiera. Dopo il primo avvio, le
+schede tornano a ogni avvio, come **START** / **LANGUAGE**, sulla lingua in
+uso: premi la manopola o premi **B3** (**PICK**) per prendere in mano la
+scheda, oppure **B1** (**BACK**) per tenere la lingua. **B2** (**AT START**)
+le nasconde ai prossimi avvii: la sua luce si spegne e l'intestazione mostra
+**HIDDEN AT NEXT START** (un'altra pressione le tiene). Per ritrovarle, metti
+Settings > **SCREEN** > **Language at start** su **On**.
+
 Per cambiarla più tardi:
 
 - In LEARN, premi **B2**. Mostra la lingua in uso; ogni pressione passa alla

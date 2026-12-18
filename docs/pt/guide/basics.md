@@ -223,6 +223,14 @@ computador). Roda o codificador e depois prime-o ou prime **B3** (**OK**). **B1*
 (**SKIP**) salta. No primeiro arranque, o Perfect'OS também muda para **Basic**
 (vê [Basic e Full](settings.md#basic-e-full)).
 
+Cada cartão de idioma mostra a sua bandeira. Depois do primeiro arranque, os
+cartões voltam a cada arranque, como **START** / **LANGUAGE**, no idioma em
+uso: prime o codificador ou prime **B3** (**PICK**) para pegar no cartão, ou
+**B1** (**BACK**) para manter o idioma. **B2** (**AT START**) esconde-os nos
+próximos arranques: a sua luz apaga-se e o cabeçalho mostra **HIDDEN AT NEXT
+START** (outro toque mantém-nos). Para os recuperar, põe Settings > **SCREEN**
+> **Language at start** em **On**.
+
 Para mudar mais tarde:
 
 - Em LEARN, prime **B2**. Mostra o idioma em uso; cada toque passa ao seguinte.

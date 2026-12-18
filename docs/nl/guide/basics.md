@@ -221,6 +221,14 @@ op de computer te openen). Draai de encoder en druk erop of druk op **B3** (**OK
 **B1** (**SKIP**) slaat over. Bij de eerste start schakelt Perfect'OS ook over naar
 **Basic** (zie [Basic en Full](settings.md#basic-en-full)).
 
+Elke taalkaart toont zijn vlag. Na de eerste start komen de kaarten bij elke
+start terug, als **START** / **LANGUAGE**, op de taal die in gebruik is: druk
+op de encoder of op **B3** (**PICK**) om de kaart in handen te nemen, of op
+**B1** (**BACK**) om de taal te houden. **B2** (**AT START**) verbergt ze bij
+de volgende starts: zijn lampje gaat uit en de kop toont **HIDDEN AT NEXT
+START** (nog een druk houdt ze). Om ze terug te halen, zet je Settings >
+**SCREEN** > **Language at start** op **On**.
+
 Om het later te wijzigen:
 
 - Druk op LEARN op **B2**. Het toont de taal die in gebruik is; elke druk gaat naar

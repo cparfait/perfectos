@@ -143,6 +143,8 @@ Sample 和 Stems 两门课用了两段免版税的循环，**Lesson Drum Loop** 
 
 第一次启动时，Perfect'OS 会问语言：**LANGUAGE** 卡片用各自的语言显示每一种语言。转动转轮选一个，再按下，或者按 **B3**（**PICK**）。**B1** 保持英语。接着 **WELCOME** 卡片用课程的语言给出三种开始方式：**Play the demo**（一个新工程，打击垫上是 "Le Cercle" 的鼓组）、**First lesson**（Welcome 课）或 **A kit from a song**（提醒你在电脑上打开 perfectos.local）。转动转轮，再按下，或按 **B3**（**OK**）。**B1**（**SKIP**）跳过。第一次启动时，Perfect'OS 还会切换到 **Basic**（见 [Basic 和 Full](settings.md#basic-和-full)）。
 
+每张语言卡片都显示它的国旗。第一次启动之后，每次启动时这些卡片都会回来，显示为 **START** / **LANGUAGE**，停在正在使用的语言上：按下转轮或按 **B3**（**PICK**）来接手卡片，或按 **B1**（**BACK**）保持语言不变。**B2**（**AT START**）让它们在以后的启动中隐藏：它的灯熄灭，标题栏显示 **HIDDEN AT NEXT START**（再按一次就保留它们）。想找回它们，把 Settings > **SCREEN** > **Language at start** 设为 **On**。
+
 以后想改：
 
 - 在 LEARN 上，按 **B2**。它显示正在使用的语言；每按一次，换到下一种。

@@ -145,6 +145,8 @@ Sample 코스와 Stems 코스는 저작권료 없는 루프 두 개, **Lesson Dr
 
 처음 시작할 때 Perfect'OS가 언어를 물어봐요. **LANGUAGE** 카드는 각 언어를 그 언어의 말로 보여 줘요. 엔코더를 돌려 하나를 골라 누르거나 **B3**(**PICK**)을 누르세요. **B1**은 English로 정해요. 그다음 **WELCOME** 카드가 레슨 언어로 시작하는 방법 세 가지를 보여 줘요. **Play the demo**("Le Cercle"의 킷이 패드에 올라간 새 프로젝트), **First lesson**(Welcome 레슨), **A kit from a song**(컴퓨터에서 perfectos.local을 열라는 안내)이에요. 엔코더를 돌린 다음 누르거나 **B3**(**OK**)을 누르세요. **B1**(**SKIP**)은 건너뛰어요. 처음 시작할 때 Perfect'OS는 **Basic**으로도 바꿔요([Basic과 Full](settings.md#basic과-full) 참고).
 
+언어 카드마다 국기가 나와요. 처음 시작한 뒤에도 카드는 시작할 때마다 **START** / **LANGUAGE**로, 쓰고 있는 언어에서 다시 나와요. 엔코더를 누르거나 **B3**(**PICK**)을 누르면 카드를 골라요. **B1**(**BACK**)은 언어를 그대로 둬요. **B2**(**AT START**)를 누르면 다음 시작부터 숨겨요. 불이 꺼지고 머리글에 **HIDDEN AT NEXT START**가 나와요(한 번 더 누르면 그대로 나와요). 다시 보려면 Settings > **SCREEN** > **Language at start**를 **On**으로 하세요.
+
 나중에 바꾸려면 이래요.
 
 - LEARN에서 **B2**를 누르세요. 쓰고 있는 언어가 나오고, 누를 때마다 다음 언어로 넘어가요.

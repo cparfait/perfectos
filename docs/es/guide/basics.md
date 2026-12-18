@@ -228,6 +228,14 @@ pulsa **B3** (**OK**). **B1** (**SKIP**) lo salta. En el primer arranque,
 Perfect'OS también cambia a **Basic** (mira
 [Basic y Full](settings.md#basic-y-full)).
 
+Cada tarjeta de idioma muestra su bandera. Después del primer arranque, las
+tarjetas vuelven en cada arranque, como **START** / **LANGUAGE**, en el idioma
+en uso: pulsa la rueda o pulsa **B3** (**PICK**) para tomar la tarjeta en
+mano, o **B1** (**BACK**) para mantener el idioma. **B2** (**AT START**) las
+oculta en los próximos arranques: su luz se apaga y la cabecera muestra
+**HIDDEN AT NEXT START** (otra pulsación las mantiene). Para recuperarlas, pon
+Settings > **SCREEN** > **Language at start** en **On**.
+
 Para cambiarlo más tarde:
 
 - En LEARN, pulsa **B2**. Muestra el idioma en uso; cada pulsación pasa al

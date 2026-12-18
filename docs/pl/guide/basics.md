@@ -221,6 +221,14 @@ komputerze). Obróć enkoder, potem wciśnij go albo naciśnij **B3** (**OK**).
 **B1** (**SKIP**) pomija. Przy pierwszym starcie Perfect'OS przełącza się też
 na **Basic** (zobacz [Basic i Full](settings.md#basic-i-full)).
 
+Każdy kafelek języka pokazuje swoją flagę. Po pierwszym starcie kafelki
+wracają przy każdym starcie, jako **START** / **LANGUAGE**, na używanym
+języku: wciśnij enkoder albo naciśnij **B3** (**PICK**), żeby wziąć kafelek w
+rękę, albo **B1** (**BACK**), żeby zostawić język. **B2** (**AT START**)
+ukrywa je przy następnych startach: jego światło gaśnie, a nagłówek pokazuje
+**HIDDEN AT NEXT START** (kolejne naciśnięcie je zostawia). Żeby je
+przywrócić, ustaw Settings > **SCREEN** > **Language at start** na **On**.
+
 Żeby zmienić język później:
 
 - W LEARN naciśnij **B2**. Pokazuje używany język; każde naciśnięcie przechodzi

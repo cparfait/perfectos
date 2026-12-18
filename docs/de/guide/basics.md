@@ -229,6 +229,15 @@ drück ihn dann oder drück **B3** (**OK**). **B1** (**SKIP**) überspringt. Bei
 ersten Start schaltet Perfect'OS auch auf **Basic** (siehe
 [Basic und Full](settings.md#basic-und-full)).
 
+Jede Sprachkarte zeigt ihre Flagge. Nach dem ersten Start kommen die Karten
+bei jedem Start wieder, als **START** / **LANGUAGE**, auf der benutzten
+Sprache: Drück den Drehregler oder **B3** (**PICK**), um die Karte in die Hand
+zu nehmen, oder **B1** (**BACK**), um die Sprache zu behalten. **B2** (**AT
+START**) blendet sie für die nächsten Starts aus: Sein Licht geht aus und die
+Kopfzeile zeigt **HIDDEN AT NEXT START** (ein weiterer Druck behält sie). Um
+sie zurückzuholen, stell Settings > **SCREEN** > **Language at start** auf
+**On**.
+
 So änderst du sie später:
 
 - Drück auf LEARN **B2**. Es zeigt die benutzte Sprache; jeder Druck geht zur

@@ -220,6 +220,14 @@ on the computer). Turn the encoder, then push it or press **B3** (**OK**).
 **B1** (**SKIP**) skips. At first start Perfect'OS also switches to
 **Basic** (see [Basic and Full](settings.md#basic-and-full)).
 
+Each language card shows its flag. After the first start, the cards come back
+at each start, as **START** / **LANGUAGE**, on the language in use: push the
+encoder or press **B3** (**PICK**) to take the card in hand, or **B1**
+(**BACK**) to keep the language. **B2** (**AT START**) turns them off for the
+next starts: its light goes out and the header reads **HIDDEN AT NEXT START**
+(press it again to keep them). To bring them back, set Settings > **SCREEN** >
+**Language at start** to **On**.
+
 To change it later:
 
 - On LEARN, press **B2**. It shows the language in use; each press moves to
