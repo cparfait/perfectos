@@ -34,12 +34,14 @@
 #include <vector>
 
 namespace melodee { int quest_check(const char* folder); } // --quest-check (quest/quest_check.cpp) looks inside
+namespace melodee { int start_check(const char* folder); } // --quest-check (quest/start_check.cpp) looks inside
 
 // Melodee on sample-base (docs/MELODEE.md). This class only hands each
 // runtime hook to its owner: the engine host renders, the shell takes the
 // controls and lights, the pages draw a snapshot.
 class MelodeeApp : public App {
     friend int melodee::quest_check(const char* folder);
+    friend int melodee::start_check(const char* folder);
 public:
     MelodeeApp();
     void render(const AudioBlock& input, AudioBlock& output) override; // audio thread
