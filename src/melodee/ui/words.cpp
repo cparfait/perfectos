@@ -57,11 +57,12 @@ bool look_up(const std::string& s, std::string& out) {
     std::vector<std::string> numbers;
     const auto bare = without_numbers(s, numbers);
     if (!numbers.empty()) if (const auto* w = find(bare)) { out = with_numbers(*w, numbers); return true; }
+    // A name before or after it: left as it is. The longest part first.
     const auto& t = state().table;
-    for (const auto& [head, word] : t.before) // a name after it, the longest head first: left as it is
-        if (s.size() > head.size() && s.compare(0, head.size(), head) == 0) { out = word + s.substr(head.size()); return true; }
+    for (const auto& [head, word] : t.before)
+        if (bare.size() > head.size() && bare.compare(0, head.size(), head) == 0) { out = with_numbers(word + bare.substr(head.size()), numbers); return true; }
     for (const auto& [tail, word] : t.after)
-        if (s.size() > tail.size() && s.compare(s.size() - tail.size(), tail.size(), tail) == 0) { out = s.substr(0, s.size() - tail.size()) + word; return true; }
+        if (bare.size() > tail.size() && bare.compare(bare.size() - tail.size(), tail.size(), tail) == 0) { out = with_numbers(bare.substr(0, bare.size() - tail.size()) + word, numbers); return true; }
     return false;
 }
 } // namespace
