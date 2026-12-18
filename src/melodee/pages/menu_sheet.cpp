@@ -61,18 +61,24 @@ void draw_menu(Paint& p, const Snapshot& s) {
     unsigned n = menu_here(s.project, ui, items);
     bool here = ui.menu == menu_here_view && n;
     p.fill(0, zone::soft_y, zone::width, zone::soft_h, colour::bg);
-    if (ui.menu == menu_language_view) { // the first start: the lessons' language
-        soft_keys(p, SoftKeys {{"", "", "PICK"}, 2, colour::text, {KeyIcon::None, KeyIcon::None, KeyIcon::Check}});
+    if (ui.menu == menu_language_view || ui.menu == menu_start_language_view) { // the first start, and each start: the language
+        const bool first = ui.menu == menu_language_view;
+        SoftKeys keys {{first ? "SKIP" : "BACK", "AT START", "PICK"}, 2, colour::text, {first ? KeyIcon::None : KeyIcon::Back, KeyIcon::None, KeyIcon::Check}};
+        keys.toggles = 2; keys.lit = ui.settings.language_at_start ? 2 : 0; // B2: these cards at the next start, on or off
+        soft_keys(p, keys);
         CardSheet m;
-        m.chip = "WELCOME"; m.title = "LANGUAGE";
+        m.chip = first ? "WELCOME" : "START"; m.title = "LANGUAGE";
         static const char* const own[language_count][2] { // each language in its own words, UTF-8
             {"English", "LESSONS IN ENGLISH"}, {"Fran\xc3\xa7" "ais", "LE\xc3\x87ONS EN FRAN\xc3\x87" "AIS"},
             {"Deutsch", "LEKTIONEN AUF DEUTSCH"}, {"Italiano", "LEZIONI IN ITALIANO"}, {"Espa\xc3\xb1" "ol", "LECCIONES EN ESPA\xc3\x91" "OL"},
             {"Polski", "LEKCJE PO POLSKU"}, {"简体中文", "中文课程"}, {"日本語", "日本語のレッスン"}, {"한국어", "한국어 레슨"},
             {"Nederlands", "LESSEN IN HET NEDERLANDS"}, {"Русский", "УРОКИ НА РУССКОМ"}, {"Українська", "УРОКИ УКРАЇНСЬКОЮ"}, {"Português", "LIÇÕES EM PORTUGUÊS"}};
         for (unsigned n = 0; n < language_count; ++n)
-            m.items[n] = card_item(Icon::Play, juce::String::fromUTF8(own[n][0]), juce::String::fromUTF8(own[n][1]));
-        m.detail = "TURN, THEN PUSH"; m.detail_colour = colour::mid;
+        {
+            m.items[n] = card_item(Icon::Play, juce::String::fromUTF8(own[n][0]), juce::String::fromUTF8(own[n][1]), n == ui.settings.language % language_count);
+            m.items[n].flag = int8_t(n);
+        }
+        m.detail = ui.settings.language_at_start ? "TURN, THEN PUSH" : "HIDDEN AT NEXT START"; m.detail_colour = ui.settings.language_at_start ? colour::mid : colour::sec;
         m.count = language_count; m.current = ui.menu_row % language_count;
         card_sheet(p, m);
         return;

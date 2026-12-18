@@ -369,6 +369,8 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
                 ui_.settings.full_features = false; // Perfect'OS is for beginners: Basic first, Full in Settings when wanted
                 if (!ui_.lesson && !ui_.menu) { ui_.menu = menu_language_view; ui_.menu_row = 0; } // the language, then LEARN
                 store_->save_settings(ui_.settings.text());
+            } else if (ui_.settings.language_at_start && !ui_.lesson && !ui_.menu) { // Perfect'OS: the language at each start, unless turned off
+                ui_.menu = menu_start_language_view; ui_.menu_row = uint8_t(ui_.settings.language % language_count);
             }
         }
     }

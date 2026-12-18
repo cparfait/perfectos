@@ -7171,6 +7171,12 @@ void midi_tracks() {
             }
             set.set_choice(row, 99); CHECK(set.choice(row) == set.choices(row) - 1); // past the end: the last
         }
+        { // Perfect'OS: the language cards at start, on by default, kept off once turned off
+            Settings off; CHECK(off.language_at_start);
+            off.language_at_start = false; off.language = 11;
+            Settings back; back.read(off.text()); CHECK(!back.language_at_start && back.language == 11);
+            Settings older; older.read("language=3\n"); CHECK(older.language_at_start && older.language == 3);
+        }
         Settings fresh;
         CHECK(fresh.choice(Settings::Screen) == 8 && fresh.choice(Settings::SampleRate) == 0); // 100 %, 44.1 kHz
         fresh.set_choice(Settings::Screen, 0); CHECK(fresh.screen == 20);

@@ -72,6 +72,7 @@ struct CardItem {
     bool danger = false;    // a loss: glyph and words in REC
     bool off = false;       // not possible here: drawn dim
     bool toggle = false;    // a thing on or off: an LED after the word, lit while `on` (as SoftKeys::toggles), no words
+    int8_t flag = -1;       // Perfect'OS: a language's flag in place of the glyph (an index in language_codes)
 };
 inline CardItem card_item(Icon i, juce::String word, juce::String sub = {}, bool on = false, bool danger = false, bool off = false) {
     CardItem c; c.icon = i; c.word = std::move(word); c.sub = std::move(sub); c.on = on; c.danger = danger; c.off = off; return c;
@@ -88,6 +89,8 @@ struct CardSheet {
     bool knobs = false;
 };
 void card_sheet(Paint& p, const CardSheet& sheet);
+// Perfect'OS: a language's flag (an index in language_codes, shell/settings.h), drawn in w x h at x, y.
+void language_flag(Paint& p, unsigned language, float x, float y, float w, float h);
 
 // Choices as tiles straight under the soft keys that pick them, each with a
 // caret up to its key: a glyph, then a word (or a big value with a small word

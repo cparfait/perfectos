@@ -144,11 +144,17 @@ bool menu_button(Context& c, SurfaceButton b) {
     using B = SurfaceButton;
     auto& ui = c.ui;
     if (!ui.menu) return false;
-    if (ui.menu == menu_language_view) { // the first start's language: B3 or Push picks the card in hand, then LEARN
-        if (b == B::TopRight || b == B::WheelPush || b == B::TopLeft) {
+    if (ui.menu == menu_language_view || ui.menu == menu_start_language_view) {
+        // The language cards: at the first start (then the ways in) and, while Settings::language_at_start, at each start
+        // (then the page). B3 or Push picks the card in hand, B1 keeps the language; B2 turns the cards at start on or off.
+        if (b == B::TopMiddle) {
+            ui.settings.language_at_start = !ui.settings.language_at_start;
+            if (c.store) c.store->save_settings(ui.settings.text());
+        } else if (b == B::TopRight || b == B::WheelPush || b == B::TopLeft) {
             if (b != B::TopLeft) ui.settings.language = uint8_t(ui.menu_row % language_count);
             if (c.store) c.store->save_settings(ui.settings.text());
-            ui.menu = menu_welcome_view; ui.menu_row = 0;
+            if (ui.menu == menu_language_view) { ui.menu = menu_welcome_view; ui.menu_row = 0; }
+            else ui.menu = menu_closed;
         }
         return b != B::Play && b != B::Stop && b != B::Shift;
     }
@@ -206,7 +212,7 @@ bool menu_button(Context& c, SurfaceButton b) {
 void menu_wheel(Context& c, int delta) {
     auto& ui = c.ui;
     if (ui.menu == menu_learn_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % learn_rows) + delta, 0, int(learn_rows) - 1)); return; }
-    if (ui.menu == menu_language_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % language_count) + delta, 0, int(language_count) - 1)); return; }
+    if (ui.menu == menu_language_view || ui.menu == menu_start_language_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % language_count) + delta, 0, int(language_count) - 1)); return; }
     if (ui.menu == menu_welcome_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % 3) + delta, 0, 2)); return; }
     if (ui.menu == menu_help_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % help_cards) + delta, 0, int(help_cards) - 1)); return; }
     if (ui.menu == menu_go_view) { ui.menu_tile = uint8_t(menu_tile_turn(ui, ui.menu_tile, delta)); return; }

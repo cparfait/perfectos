@@ -204,6 +204,71 @@ void carousel(Paint& p, const std::vector<CarouselCard>& cards, float position, 
     }
 }
 
+void language_flag(Paint& p, unsigned language, float x, float y, float w, float h) {
+    auto& g = p.g;
+    juce::Graphics::ScopedSaveState keep(g);
+    const juce::Rectangle<float> box {x, y, w, h};
+    juce::Path round; round.addRoundedRectangle(box, 2.0f);
+    g.reduceClipRegion(round);
+    auto rgb = [](uint32_t c) { return juce::Colour(0xff000000u | c); };
+    auto bands = [&](std::initializer_list<uint32_t> c, bool across) { // equal stripes, top to bottom or left to right
+        const float n = float(c.size()); float k = 0;
+        for (uint32_t col : c) { if (across) p.fill(x, y + h * k / n, w, h / n + 0.5f, rgb(col)); else p.fill(x + w * k / n, y, w / n + 0.5f, h, rgb(col)); ++k; }
+    };
+    auto star = [&](float cx, float cy, float r, float turn) {
+        juce::Path s; s.addStar({cx, cy}, 5, r * 0.4f, r, turn); g.setColour(rgb(0xFFDE00)); g.fillPath(s);
+    };
+    switch (language) {
+    case 0: { // English: the Union flag
+        p.fill(x, y, w, h, rgb(0x012169));
+        g.setColour(juce::Colours::white); g.drawLine(x, y, x + w, y + h, h * 0.2f); g.drawLine(x, y + h, x + w, y, h * 0.2f);
+        g.setColour(rgb(0xC8102E)); g.drawLine(x, y, x + w, y + h, h * 0.07f); g.drawLine(x, y + h, x + w, y, h * 0.07f);
+        p.fill(x + w / 2 - h * 0.17f, y, h * 0.34f, h, juce::Colours::white); p.fill(x, y + h * 0.33f, w, h * 0.34f, juce::Colours::white);
+        p.fill(x + w / 2 - h * 0.1f, y, h * 0.2f, h, rgb(0xC8102E)); p.fill(x, y + h * 0.4f, w, h * 0.2f, rgb(0xC8102E));
+        break;
+    }
+    case 1: bands({0x0055A4, 0xFFFFFF, 0xEF4135}, false); break;           // Francais
+    case 2: bands({0x000000, 0xDD0000, 0xFFCE00}, true); break;            // Deutsch
+    case 3: bands({0x009246, 0xFFFFFF, 0xCE2B37}, false); break;           // Italiano
+    case 4: bands({0xAA151B, 0xF1BF00, 0xF1BF00, 0xAA151B}, true); break;  // Espanol: red, yellow twice as tall, red
+    case 5: bands({0xFFFFFF, 0xDC143C}, true); break;                      // Polski
+    case 6: // Chinese: a big star and four small ones
+        p.fill(x, y, w, h, rgb(0xEE1C25));
+        star(x + w * 0.17f, y + h * 0.27f, h * 0.17f, 0);
+        star(x + w * 0.34f, y + h * 0.11f, h * 0.06f, 0.5f); star(x + w * 0.40f, y + h * 0.22f, h * 0.06f, 0.2f);
+        star(x + w * 0.40f, y + h * 0.37f, h * 0.06f, 0); star(x + w * 0.34f, y + h * 0.47f, h * 0.06f, 0.4f);
+        break;
+    case 7: // Japanese
+        p.fill(x, y, w, h, juce::Colours::white); p.circle(x + w / 2, y + h / 2, h * 0.3f, rgb(0xBC002D)); break;
+    case 8: { // Korean: the red and blue circle, a bar of the four trigrams at each corner
+        p.fill(x, y, w, h, juce::Colours::white);
+        const float cx = x + w / 2, cy = y + h / 2, r = h * 0.25f;
+        p.circle(cx, cy, r, rgb(0x003478));
+        juce::Path top; top.addPieSegment(cx - r, cy - r, 2 * r, 2 * r, -juce::MathConstants<float>::halfPi, juce::MathConstants<float>::halfPi, 0);
+        g.setColour(rgb(0xCD2E3A)); g.fillPath(top);
+        g.setColour(juce::Colours::black);
+        for (int k = 0; k < 4; ++k) { // three bars across each diagonal, near its corner
+            const float ux0 = (k % 2 ? 1.0f : -1.0f) * w, uy0 = (k < 2 ? -1.0f : 1.0f) * h, len = std::sqrt(ux0 * ux0 + uy0 * uy0);
+            const float ux = ux0 / len, uy = uy0 / len, vx = -uy, vy = ux, at = h * 0.62f, half = h * 0.12f;
+            for (int b = -1; b <= 1; ++b) {
+                const float bx = cx + ux * (at + b * 1.6f), by = cy + uy * (at + b * 1.6f);
+                g.drawLine(bx - vx * half, by - vy * half, bx + vx * half, by + vy * half, 0.9f);
+            }
+        }
+        break;
+    }
+    case 9: bands({0xAE1C28, 0xFFFFFF, 0x21468B}, true); break;            // Nederlands
+    case 10: bands({0xFFFFFF, 0x0039A6, 0xD52B1E}, true); break;           // Russian
+    case 11: bands({0x0057B7, 0xFFD700}, true); break;                     // Ukrainian
+    case 12: // Portugues: green, red, the yellow sphere on the line
+        p.fill(x, y, w * 0.4f, h, rgb(0x006600)); p.fill(x + w * 0.4f, y, w * 0.6f + 0.5f, h, rgb(0xFF0000));
+        p.circle(x + w * 0.4f, y + h / 2, h * 0.24f, rgb(0xFFCC29)); p.circle(x + w * 0.4f, y + h / 2, h * 0.13f, rgb(0xFF0000));
+        break;
+    default: p.fill(x, y, w, h, colour::raised); break;
+    }
+    g.setColour(juce::Colours::black.withAlpha(0.35f)); g.drawRoundedRectangle(box.reduced(0.4f), 2.0f, 0.8f);
+}
+
 void card_sheet(Paint& p, const CardSheet& m) {
     // The page behind goes: the header becomes the sheet's, the picture and knob zones its cards (with `knobs`, the
     // picture zone alone: the knob strip stays).
@@ -236,8 +301,10 @@ void card_sheet(Paint& p, const CardSheet& m) {
             p.fill(cx, cy, card_w, card_h, lit ? colour::raised : colour::panel, 6);
             if (lit) p.ring(cx, cy, card_w, card_h, it.danger ? colour::rec : m.accent, 6, 1.2f);
             auto ink = it.off ? colour::dim : it.danger ? colour::rec : lit ? colour::text : colour::mid;
-            icon(p, it.icon, cx + 10, cy + card_h / 2 - 10, 20, ink, 1.4f);
-            float tx = cx + 38, tw2 = card_w - 38 - 8;
+            if (it.flag >= 0) language_flag(p, unsigned(it.flag), cx + 8, cy + card_h / 2 - 9, 27, 18);
+            else icon(p, it.icon, cx + 10, cy + card_h / 2 - 10, 20, ink, 1.4f);
+            const float indent = it.flag >= 0 ? 42.0f : 38.0f;
+            float tx = cx + indent, tw2 = card_w - indent - 8;
             auto word = caps_text(ink, type::body);
             auto lines = p.wrap(it.word, word, tw2, 2);
             auto sub = caps_text(it.off ? colour::dim : it.danger && lit ? colour::rec : it.on ? m.accent : lit ? colour::sec : colour::mid);
