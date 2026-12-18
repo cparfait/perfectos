@@ -13,7 +13,7 @@ import unittest
 from test_plugin_hosts import FLAGS, OBJ, ROOT
 
 OWN = ["melodee/note_fx_screens/" + name for name in ("screens.o", "strum_screen.o", "echo_screen.o", "scale_screen.o", "random_screen.o")]
-OBJECTS = [*OWN, "melodee/ui/paint.o", "melodee/ui/font_data.o", "melodee/model/note_fx.o", "melodee/engine/effect_info.o",
+OBJECTS = [*OWN, "melodee/ui/paint.o", "melodee/ui/words.o", "melodee/ui/words_tables.o", "melodee/ui/font_data.o", "melodee/model/note_fx.o", "melodee/engine/effect_info.o",
            "juce_core.o", "juce_core_CompilationTime.o", "juce_core_zlib.o", "juce_events.o", "juce_graphics.o"]
 
 

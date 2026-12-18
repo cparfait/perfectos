@@ -74,6 +74,7 @@
 #include "melodee/shell/packs.h"
 #include "melodee/ui/covers.h"
 #include "melodee/ui/words.h"
+#include "melodee/shell/own_names.h"
 #include "melodee/shell/seq_layer.h"
 #include "melodee/shell/step_lane.h"
 #include "melodee/engine/auto_probe.h"
@@ -3970,7 +3971,7 @@ void draw(juce::Graphics& g, const Snapshot& s) {
     show_track_colours(s.project); // issue 69: the colour each track shows
     ui::use_palette(s.ui.settings.palette); // Settings > SCREEN: the colours and the face this frame is drawn in
     ui::use_face(ui::palette().face >= 0 ? unsigned(ui::palette().face) : s.ui.settings.font); // LCD sets its own
-    ui::use_words(s.ui.settings.language, ui::names_in(s.project));
+    ui::use_words(s.ui.settings.language, own_names(s));
     ui::Paint p(g);
     g.fillAll(ui::colour::bg);
     page_spec(s.ui.page).draw(p, s);

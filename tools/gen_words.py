@@ -30,8 +30,11 @@ def read(path):
     return words, errors
 
 
+def quoted(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
 def main():
-    quoted = lambda s: '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
     out = ["// SPDX-License-Identifier: AGPL-3.0-only", "// Copyright (C) 2026 Perfect'OS contributors",
            "// Made by tools/gen_words.py from ui/words/*.txt: edit those.", '#include "melodee/ui/words.h"', "", "namespace melodee::ui {", "namespace {"]
     cases, failed = [], []

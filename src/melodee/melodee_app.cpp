@@ -27,6 +27,7 @@
 #include "melodee/note_fx_screens/screens.h"
 #include "melodee/ui/paint.h"
 #include "melodee/ui/words.h"
+#include "melodee/shell/own_names.h"
 #include <spawn.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -794,7 +795,7 @@ MelodeeApp::Shows MelodeeApp::prepare_screen(uint32_t now) {
     show_track_colours(frame->project); // issue 69: the colour each track shows, as this frame's project has them
     ui::use_palette(frame->ui.settings.palette); // Settings > SCREEN: the colours and the face this frame is drawn in
     ui::use_face(ui::palette().face >= 0 ? unsigned(ui::palette().face) : frame->ui.settings.font); // LCD sets its own
-    ui::use_words(frame->ui.settings.language, ui::names_in(frame->project)); // and in this language
+    ui::use_words(frame->ui.settings.language, own_names(*frame)); // and in this language
     return Shows::Page;
 }
 

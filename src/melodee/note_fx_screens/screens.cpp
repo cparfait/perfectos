@@ -4,6 +4,7 @@
 #include "melodee/model/scales.h"
 #include "melodee/ui/font_data.h"
 #include "melodee/ui/paint.h"
+#include "melodee/ui/words.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -81,6 +82,14 @@ Look shown(const Look& look, bool bypass) {
 
 } // namespace
 
+// In the language of Settings, where the sheet's own face has its letters (Rubik: not Chinese, Japanese or Korean ones).
+std::string in_language(const std::string& english, const juce::Font& font) {
+    const auto words = ui::in_words(juce::String::fromUTF8(english.c_str()));
+    const auto face = font.getTypefacePtr();
+    for (auto c : words) if (c > 0x7e && !face->getNominalGlyphForCodepoint(c)) return english;
+    return words.toStdString();
+}
+
 bool has_second(NoteFxKind kind, bool kit) { return note_fx_has(kind, 3, kit) || note_fx_has(kind, 4, kit) || note_fx_has(kind, 5, kit); }
 
 Sheet::Sheet(juce::Graphics& graphics, float width, float height, const NoteFxScreenState& shown_state, const sample_screen_frame_t& drawn_frame, const Look& asked)
@@ -99,7 +108,8 @@ void Sheet::stroke(const juce::Path& path, juce::Colour c, float thick) const {
     g.strokePath(path, juce::PathStrokeType(thick));
 }
 
-float Sheet::width_of(const std::string& words, const Type& type) const {
+float Sheet::width_of(const std::string& english, const Type& type) const {
+    const auto words = in_language(english, font_of(type));
     return juce::GlyphArrangement::getStringWidth(font_of(type), juce::String::fromUTF8(words.c_str()));
 }
 
@@ -117,7 +127,9 @@ void Sheet::seen(const std::string& words, float asked, float needed, float most
 }
 
 // As filled outlines: JUCE's glyph cache has no lock, and the screen thread may be using it.
-float Sheet::text(const std::string& words, float left, float y, Type type, float most) {
+float Sheet::text(const std::string& english, float left, float y, Type type, float most) {
+    const auto words = in_language(english, font_of(type));
+    const ui::OwnWords own;
     const float asked = type.size;
     float width = width_of(words, type);
     while (width > most && type.size > ui::type::floor) {

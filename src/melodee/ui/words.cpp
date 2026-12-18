@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Perfect'OS contributors
 #include "melodee/ui/words.h"
-#include "melodee/model/project.h"
 #include <algorithm>
+#include <mutex>
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
@@ -14,16 +14,19 @@ struct Table {
     std::vector<std::pair<std::string, std::string>> before, after; // "Saved *", "* pads": the part that stays the same
 };
 struct State {
-    unsigned language = 0, own = 0;
+    std::mutex lock;
+    unsigned language = 0;
     Table table;
     std::unordered_set<std::string> names;
     std::unordered_map<std::string, juce::String> known; // what was asked already
     std::vector<std::string>* out = nullptr;
     std::unordered_set<std::string> seen;
 };
+thread_local unsigned own = 0; // OwnWords
 State& state() { static State s; return s; }
 
 juce::String utf8(const std::string& s) { return juce::String::fromUTF8(s.data(), int(s.size())); }
+std::string small(std::string s) { for (auto& c : s) if (c >= 'A' && c <= 'Z') c = char(c + 32); return s; }
 bool digit(char c) { return c >= '0' && c <= '9'; }
 
 // "3 OF 12" as "# OF #", its numbers apart ("1.5" and "-6" are one number each).
@@ -69,7 +72,9 @@ bool look_up(const std::string& s, std::string& out) {
 
 void use_words(unsigned language, std::vector<std::string> names) {
     auto& s = state();
-    std::unordered_set<std::string> now(std::make_move_iterator(names.begin()), std::make_move_iterator(names.end()));
+    std::lock_guard<std::mutex> guard(s.lock);
+    std::unordered_set<std::string> now;
+    if (language) for (auto& name : names) now.insert(small(std::move(name)));
     now.erase("");
     if (language == s.language && now == s.names) return;
     s.names = std::move(now);
@@ -89,16 +94,10 @@ void use_words(unsigned language, std::vector<std::string> names) {
     std::stable_sort(s.table.after.begin(), s.table.after.end(), longest);
 }
 
-// A track's name is the user's only when it was given (Track::named); else it is its sound's.
-std::vector<std::string> names_in(const Project& project) {
-    std::vector<std::string> names {project.name};
-    for (const auto& track : project.tracks) if (track.used()) names.emplace_back(track.name);
-    return names;
-}
-
 juce::String in_words(const juce::String& english) {
+    if (own) return english;
     auto& s = state();
-    if (s.own) return english;
+    std::lock_guard<std::mutex> guard(s.lock);
     if (!s.out && (!s.language || s.table.exact.empty())) return english;
     const auto key = english.toStdString();
     if (key.size() < 2) return english;
@@ -106,14 +105,14 @@ juce::String in_words(const juce::String& english) {
     if (!s.language) return english;
     if (auto at = s.known.find(key); at != s.known.end()) return at->second;
     std::string word;
-    const auto out = !s.names.count(key) && look_up(key, word) ? utf8(word) : english;
+    const auto out = !s.names.count(small(key)) && look_up(key, word) ? utf8(word) : english;
     if (s.known.size() > 4000) s.known.clear(); // meters and times: never grown without end
     s.known.emplace(key, out);
     return out;
 }
 
-OwnWords::OwnWords() { ++state().own; }
-OwnWords::~OwnWords() { --state().own; }
+OwnWords::OwnWords() { ++own; }
+OwnWords::~OwnWords() { --own; }
 
 void collect_words(std::vector<std::string>* out) { state().out = out; state().seen.clear(); }
 
