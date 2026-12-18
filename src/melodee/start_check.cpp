@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Perfect'OS contributors
+// --start-check DIR: Perfect'OS started on a card with a project to reopen, without its hardware. The language cards
+// must still be there once the project is in, at the first start and at each later one, until B2 turns them off.
+#include "melodee/melodee_app.h"
+#include "melodee/model/project_file.h"
+#include "melodee/shell/menu.h"
+#include "melodee/tools.h"
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <memory>
+#include <sstream>
+#include <thread>
+
+namespace melodee {
+
+int start_check(const char* folder) {
+    namespace fs = std::filesystem;
+    using B = SurfaceButton;
+    const fs::path out = fs::absolute(folder), card = out / "card/PerfectOS", saved = card / "Projects/Mine.mld";
+    std::error_code error;
+    fs::remove_all(out / "card", error);
+    fs::create_directories(card / "Projects");
+    setenv("MELODEE_PROJECTS", (card / "Projects").c_str(), 1);
+
+    auto project = std::make_unique<Project>();
+    auto bank = std::make_unique<PatternBank>();
+    std::snprintf(project->name, sizeof project->name, "Mine");
+    {
+        const auto bytes = save_project(*project, *bank);
+        std::ofstream(saved, std::ios::binary).write(reinterpret_cast<const char*>(bytes.data()), std::streamsize(bytes.size()));
+    }
+    int failures = 0;
+    auto check = [&](bool ok, const std::string& what) {
+        std::printf("%s  %s\n", ok ? "ok  " : "FAIL", what.c_str());
+        if (!ok) ++failures;
+    };
+    auto settings = [&](const std::string& lines) { std::ofstream(card / "settings") << "last=" << saved.string() << '\n' << lines; };
+    auto settings_now = [&] { std::ifstream in(card / "settings"); std::stringstream text; text << in.rdbuf(); return text.str(); };
+
+    // One start: the app as the runtime drives it, the store on its own thread as on the MPC.
+    auto start = [&](const std::string& name, auto then) {
+        auto session = std::make_unique<Session>();
+        session->audio.rate.store(44100);
+        auto app = std::make_unique<MelodeeApp>();
+        app->attach(*session);
+        app->boot_skip.store(true);
+        auto lights = std::make_unique<SurfaceLights>();
+        auto input = std::make_unique<AudioBlock>(), output = std::make_unique<AudioBlock>();
+        std::atomic<bool> run {true};
+        std::thread service([&] { while (run) { app->store.service(Platform()); std::this_thread::sleep_for(std::chrono::milliseconds(10)); } });
+        auto& c = app->shell.context();
+        auto pump = [&](int ms) {
+            const auto until = std::chrono::steady_clock::now() + std::chrono::milliseconds(ms);
+            do {
+                app->render(*input, *output);
+                app->lights(*lights, std::chrono::steady_clock::now());
+                std::this_thread::sleep_for(std::chrono::milliseconds(2));
+            } while (std::chrono::steady_clock::now() < until);
+        };
+        auto press = [&](B b) {
+            SurfaceEvent e;
+            e.input.kind = SurfaceInput::Kind::Button; e.input.index = uint8_t(b); e.input.pressed = true;
+            app->surface(e); pump(30);
+            e.input.pressed = false;
+            app->surface(e); pump(300);
+        };
+        for (int spent = 0; spent < 20000 && (c.project_path != saved.string() || c.ui.loading); spent += 50) pump(50);
+        pump(1500);
+        check(c.project_path == saved.string() && !c.ui.loading, name + ": the last project is in");
+        then(c, press, pump);
+        pump(1500); // the settings reach the card
+        run = false;
+        service.join();
+    };
+    auto again = [&](Context& c, auto& pump) { c.switch_to(*project, *bank, saved.string()); pump(1500); }; // a load that lands late
+
+    settings("language_asked=1\nlanguage=1\n");
+    start("a later start", [&](Context& c, auto& press, auto& pump) {
+        check(c.ui.menu == menu_start_language_view && c.ui.menu_row == 1, "the language cards are up, on the language in use");
+        again(c, pump);
+        check(c.ui.menu == menu_start_language_view && c.ui.menu_row == 1, "a project loaded under them leaves them up");
+        press(B::TopMiddle);
+        check(c.ui.menu == menu_start_language_view && !c.ui.settings.language_at_start, "B2 hides them from the next start");
+        c.ui.menu_row = 4;
+        press(B::TopRight);
+        check(c.ui.menu == menu_closed && c.ui.settings.language == 4, "B3 picks the card in hand, then the page");
+        again(c, pump);
+        check(c.ui.menu == menu_closed, "a project loaded later opens nothing");
+    });
+    check(settings_now().find("language_at_start=0") != std::string::npos, "the card keeps it");
+    start("hidden", [&](Context& c, auto&, auto&) {
+        check(c.ui.menu == menu_closed && c.ui.settings.language == 4, "no cards, the language kept");
+    });
+    settings("");
+    start("the first start", [&](Context& c, auto& press, auto& pump) {
+        check(c.ui.menu == menu_language_view, "the language cards are up");
+        again(c, pump);
+        check(c.ui.menu == menu_language_view, "a project loaded under them leaves them up");
+        press(B::TopRight);
+        again(c, pump);
+        check(c.ui.menu == menu_welcome_view, "then WELCOME, which stays too");
+        press(B::TopLeft);
+        check(c.ui.menu == menu_closed, "B1 skips it");
+    });
+    std::printf(failures ? "start: %d failed\n" : "start ok\n", failures);
+    return failures ? 1 : 0;
+}
+
+} // namespace melodee

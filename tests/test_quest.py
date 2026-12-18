@@ -127,6 +127,12 @@ class Runs(unittest.TestCase):
             run = subprocess.run([str(ROOT / "build/melodee"), "--quest-check", temporary], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
+    @unittest.skipUnless((ROOT / "build/melodee").is_file(), "build/melodee is missing: make")
+    def test_the_language_cards_stay_over_the_start_project(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            run = subprocess.run([str(ROOT / "build/melodee"), "--start-check", temporary], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

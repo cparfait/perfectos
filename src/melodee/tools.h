@@ -41,11 +41,14 @@
 //                                    held step or pattern outlives the hand that held it
 //   --quest-check DIR                the whole app with MPC Quest opened from LEARN, played and left
 //                                    (src/melodee/quest/quest_check.cpp); its screens in DIR
+//   --start-check DIR                a start with a project to reopen: the language cards stay up over it
+//                                    (src/melodee/start_check.cpp); its card in DIR
 // Returns the exit code, or nothing when argv names neither.
 namespace melodee {
 std::optional<int> run_tool(int argc, char** argv);
 int monkey(unsigned first, unsigned seeds, unsigned moves); // --melodee-monkey: seeds first.., the failures' moves printed
 int dsp_bench(int argc, char** argv); // --melodee-dsp-bench
 int quest_check(const char* folder); // --quest-check
+int start_check(const char* folder); // --start-check
 int print_spike(int argc, char** argv); // --melodee-print-spike
 }

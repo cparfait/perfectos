@@ -15,6 +15,7 @@
 #include "melodee/shell/mod_jobs.h"
 #include "melodee/shell/midi_track_jobs.h"
 #include "melodee/shell/context.h"
+#include "melodee/shell/menu.h"
 #include "melodee/shell/pads_in_view.h"
 #include "melodee/shell/project_samples.h"
 #include "melodee/shell/motion_cursor.h"
@@ -231,7 +232,12 @@ void Context::switch_to(const Project& next, const PatternBank& bank, const std:
     const auto files_cursor = ui.files_cursor, files_count = ui.files_count;
     const auto files_drive = ui.files_drive;
     const auto project_cursor = ui.project_cursor, project_rows = ui.project_rows; // the Project list's, as it was left
+    // Perfect'OS: the cards a start opens with (the language, then WELCOME) come up before its project is in, and stay.
+    const bool start_cards = ui.menu == menu_language_view || ui.menu == menu_start_language_view || ui.menu == menu_welcome_view;
+    const auto menu = start_cards ? ui.menu : decltype(ui.menu)(menu_closed);
+    const auto menu_row = start_cards ? ui.menu_row : decltype(ui.menu_row)(0);
     ui = UiState {};
+    ui.menu = menu; ui.menu_row = menu_row;
     ui.pots = keep;
     ui.held_pads = pads_down;
     ui.settings = settings;

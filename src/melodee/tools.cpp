@@ -8969,6 +8969,7 @@ std::optional<int> run_tool(int argc, char** argv) {
         return monkey(arg(2, 1), arg(3, 12), arg(4, 3000));
     }
     if (argc == 3 && !std::strcmp(argv[1], "--quest-check")) return quest_check(argv[2]);
+    if (argc == 3 && !std::strcmp(argv[1], "--start-check")) return start_check(argv[2]);
     if (argc >= 3 && !std::strcmp(argv[1], "--melodee-move-preview")) {
         std::vector<std::string> names(argv + 3, argv + argc);
         return move_preview(argv[2], names);
