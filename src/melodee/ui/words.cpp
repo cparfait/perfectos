@@ -63,7 +63,11 @@ bool look_up(const std::string& s, std::string& out) {
     // A name before or after it: left as it is. The longest part first.
     const auto& t = state().table;
     for (const auto& [head, word] : t.before)
-        if (bare.size() > head.size() && bare.compare(0, head.size(), head) == 0) { out = with_numbers(word + bare.substr(head.size()), numbers); return true; }
+        if (bare.size() > head.size() && bare.compare(0, head.size(), head) == 0) {
+            out = with_numbers(word + bare.substr(head.size()), numbers);
+            if (state().language == 1 && out.back() == '?' && out[out.size() - 2] != ' ') out.insert(out.size() - 1, " "); // French: "Supprimer Project 2 ?"
+            return true;
+        }
     for (const auto& [tail, word] : t.after)
         if (bare.size() > tail.size() && bare.compare(bare.size() - tail.size(), tail.size(), tail) == 0) { out = with_numbers(bare.substr(0, bare.size() - tail.size()) + word, numbers); return true; }
     return false;
