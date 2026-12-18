@@ -119,9 +119,8 @@ abre el lugar iluminado sin el Menu.
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-El Menu se abre en **HERE** cuando la página tiene algo que listar (Stage, las
-páginas del mezclador, Scenes, Clips, Roll, Motion, MOD y Step Edit), y en
-**GO** en los demás casos. Cualquier otro botón cierra el Menu y hace su propia
+El Menu se abre siempre en **GO**. **B2** muestra **HERE** cuando la página tiene algo que listar (Stage, las
+páginas del mezclador, Scenes, Clips, Roll, Motion, MOD y Step Edit), y **HELP**. Cualquier otro botón cierra el Menu y hace su propia
 función. En Basic (mira [Settings](settings.md#basic-y-full)), los pads 8 y
 12 están vacíos.
 
@@ -199,9 +198,8 @@ Durante un curso:
 - El curso muestra las páginas de Basic, también cuando Perfect'OS está en Full.
 - Para salir, mantén la rueda y pulsa el pad 16 (**LEAVE**).
 
-Al final, **DONE** se muestra un momento, se vuelve a abrir tu proyecto y LEARN
-vuelve en el curso siguiente. Un curso que dejas a medias vuelve en LEARN tal
-como estaba.
+Al final, **DONE** se muestra un momento y se vuelve a abrir tu proyecto, con
+el Menu cerrado. Un curso que dejas a medias hace lo mismo.
 
 Los cursos Sample y Stems usan dos bucles libres de derechos, **Lesson Drum
 Loop** y **Lesson Stems Loop**. Perfect'OS los copia en `PerfectOS/Samples`

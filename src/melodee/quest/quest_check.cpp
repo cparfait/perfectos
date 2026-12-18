@@ -143,10 +143,8 @@ int quest_check(const char* folder) {
     pad(4, false);
     pump(200);
     shot("5-left");
-    check(context.ui.menu == menu_learn_view && context.ui.menu_row == learn_quest_row, "LEARN is there again, on its card");
+    check(context.ui.menu == menu_closed && context.ui.page == page, "the page it was opened from is there again, the MENU closed");
     check(!context.ui.shift, "no key is left held");
-    press(B::TopLeft); press(B::TopLeft); // out of LEARN, out of the MENU
-    check(context.ui.menu == menu_closed, "the MENU closes");
     check(bytes() == before, "the project is the same, byte for byte");
     check(context.dirty && context.project_path == path && context.ui.page == page && context.ui.track == track, "unsaved as before, on the same page and track");
     check(fs::is_empty(card / "Projects"), "nothing was written in Projects");

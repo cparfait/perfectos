@@ -116,7 +116,8 @@ void lesson_start(Context& c, unsigned lesson) {
 void quest_start(Context& c) {
     if (c.ui.recording || c.ui.rec_armed) { c.notice(ui::Icon::Ban, "Not in take"); return; }
     if (c.host.playing()) c.stop();
-    c.quest_wanted = true; // MelodeeApp opens it; LEARN stays open behind, there again after it
+    c.quest_wanted = true; // MelodeeApp opens it
+    c.ui.menu = menu_closed; // left, it is back on the page it was opened from, the MENU closed
 }
 
 void lesson_leave(Context& c, bool done) {
@@ -144,10 +145,6 @@ void lesson_leave(Context& c, bool done) {
     else c.new_project();
     if (done) c.notice(ui::Icon::Check, notice_name(lesson_at(lesson).name) + " done");
     else c.notice(ui::Icon::Back, "Lesson left");
-    if (lesson >= lesson_builtin) { // Perfect'OS: a course over, back to LEARN, on the next course (left: the same)
-        ui.menu = menu_learn_view;
-        ui.menu_row = uint8_t(std::min(lesson - lesson_builtin + (done ? 1u : 0u), lesson_shown - 1));
-    }
 }
 
 void lesson_replay(Context& c, uint32_t now) {

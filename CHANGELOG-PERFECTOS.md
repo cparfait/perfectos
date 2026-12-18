@@ -10,6 +10,19 @@ The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
 and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`, `0.4.6`, `0.4.7`.
 
+## 0.4.8 (not released yet)
+
+- **The Menu opens on GO**, the places, every time. **B2** still shows HERE
+  (what the page can do) and HELP.
+- **Back on your page after a lesson or MPC Quest**, the Menu closed, in place
+  of the LEARN list.
+- **SLIP plays a WAV before you load it**: its browser plays the file it stops
+  on, once, and stops on a folder or when it closes. It also finds a card with
+  only Perfect'OS on it, and has a **PerfectOS samples** shortcut. This SLIP is
+  Perfect'OS's modified build (`tools/slip`), not Outside Audio's own.
+- **The SLIP steps in the manual** were wrong about the fader: turning to
+  **Mod Wheel** keeps it; **B2** would let it go.
+
 ## 0.4.7 (not released yet)
 
 - **MPC Quest on LEARN**: the last card opens eight practice games by

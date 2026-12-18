@@ -84,7 +84,7 @@ Previous: [標準のMPC Sampleから移ってきた方へ](coming-from-the-stock
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-ページに一覧にできるものがあるとき（Stage、ミキサーのページ、Scenes、Clips、Roll、Motion、MOD、Step Edit）、Menuは **HERE** で開きます。それ以外は **GO** で開きます。ほかのボタンを押すと、Menuが閉じて、そのボタンの機能が動きます。Basic（[設定](settings.md#basicとfull)を見てください）では、パッド8と12は空です。
+Menuはいつも **GO** で開きます。ページに一覧にできるものがあるとき（Stage、ミキサーのページ、Scenes、Clips、Roll、Motion、MOD、Step Edit）、**B2** で **HERE** を表示します。**B2** では **HELP** も表示できます。ほかのボタンを押すと、Menuが閉じて、そのボタンの機能が動きます。Basic（[設定](settings.md#basicとfull)を見てください）では、パッド8と12は空です。
 
 **ページのヘルプ。** Menuで **B2** を押して、**HELP** にします。4枚のカードが、開いているページの要点（何のためのページか、基本の操作）を教えてくれます。**B2** で **HERE** から **HELP** へ、また **HERE** へ戻ります。エンコーダーを押すと、ページに戻ります。ヘルプは、レッスンの言語で表示されます。
 
@@ -131,7 +131,7 @@ LEARNは、コースをカードで表示して、それぞれにかかる時間
 - コースは、Perfect'OSがFullのときでも、Basicのページで進みます。
 - やめるには、エンコーダーを長押しして、パッド16（**LEAVE**）を押します。
 
-最後に、**DONE** がしばらく表示され、あなたのプロジェクトが開き、LEARNは次のコースに戻ります。途中でやめたコースは、LEARNに、やめたときの状態で残ります。
+最後に、**DONE** がしばらく表示され、あなたのプロジェクトが開き、Menuは閉じます。途中でやめたときも同じです。
 
 SampleのコースとStemsのコースは、ロイヤリティフリーの2つのループ、**Lesson Drum Loop** と **Lesson Stems Loop** を使います。Perfect'OSは、起動するときに、これらを `PerfectOS/Samples` にコピーします。
 

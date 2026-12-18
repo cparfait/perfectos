@@ -135,9 +135,8 @@ bas indique comment ouvrir le lieu allumé sans passer par le Menu.
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-Le Menu s'ouvre sur **HERE** quand la page a quelque chose à lister (Stage,
-les pages du mixer, Scenes, Clips, Roll, Motion, MOD et Step Edit), et
-sur **GO** sinon. N'importe quel autre bouton ferme le Menu et fait sa
+Le Menu s'ouvre toujours sur **GO**. **B2** affiche **HERE** quand la page a quelque chose à lister (Stage,
+les pages du mixer, Scenes, Clips, Roll, Motion, MOD et Step Edit), et **HELP**. N'importe quel autre bouton ferme le Menu et fait sa
 propre action. En mode Basic (voir [Settings](settings.md)), les pads 8 et
 12 sont vides.
 
@@ -171,8 +170,8 @@ appuie sur **B3** (**START**). **B1** revient en arrière. Un cours terminé
 garde une coche. Pendant un cours, tourne l'encodeur vers la gauche pour
 réécouter l'étape (sauf dans une étape où tu te sers de l'encodeur, par
 exemple pour parcourir une liste). Les pads dont parle la voix s'allument
-tant que l'étape t'attend. À la fin d'un cours, tu reviens à la liste
-LEARN.
+tant que l'étape t'attend. À la fin d'un cours, ou si tu le quittes, ton projet revient et le
+Menu se ferme.
 
 Pour les cours Sampler et Stems, Perfect'OS copie deux boucles libres de
 droits dans `PerfectOS/Samples` : **Lesson Drum Loop** et **Lesson Stems
@@ -238,8 +237,7 @@ anglais.
   jouer à deux mains, et en revient.
 - **Quitter** : **SHIFT** + **STOP**, **SHIFT** + appui sur l'encodeur, ou
   **POWER**. Shortcut Dojo demande certains de ces raccourcis comme
-  réponses : là, appuie d'abord sur **B1**, ou utilise **POWER**. Tu reviens
-  sur LEARN.
+  réponses : là, appuie d'abord sur **B1**, ou utilise **POWER**. Tu reviens sur ta page, Menu fermé.
 - **Ton projet** s'arrête quand le jeu s'ouvre et reste chargé derrière. Tu
   le retrouves tel que tu l'as laissé, même s'il n'était pas enregistré. MPC
   Quest ne s'ouvre pas pendant une prise : arrête d'abord l'enregistrement.

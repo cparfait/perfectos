@@ -397,8 +397,10 @@ Pour scratcher avec **SLIP** :
 1. Charge **SLIP** sur une piste plug-in. Au départ, il est vide.
 2. Joue un pad, pousse l'encodeur, choisis un fichier WAV et pousse encore :
    il est chargé sur ce pad.
-3. Fais **SHIFT** + pad 9, choisis **Mod Wheel**, puis **B2** (**PIN**) et
-   **B3** (**FADER**).
+   Dans le navigateur, chaque WAV joue quand tu t'arrêtes dessus.
+3. Fais **SHIFT** + pad 9 et tourne l'encodeur jusqu'à **Mod Wheel** : le fader le
+   garde (**B2** le libérerait). Si le fader est coupé, **B3** le remet. **SHIFT**
+   + pad 9 referme la page.
 4. Tiens le pad et bouge le fader.
 
 Perfect'OS installe aussi **GeneralUser GS** dans

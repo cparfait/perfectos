@@ -133,7 +133,7 @@ void menu_open(Context& c) {
     ui.stop_copying(); // a copy or a move waiting for its pads gives way
     ui.scene_capture = false;
     ui.history = false; // the undo list gives way
-    ui.menu = here_count(c) ? menu_here_view : menu_go_view;
+    ui.menu = menu_go_view; // Perfect'OS: always GO, the places; B2 has HERE (the page's own list) and HELP
     ui.menu_row = 0;
     ui.menu_tile = uint8_t(menu_tile_of(ui.page));
     if (!menu_tile_shown(ui, ui.menu_tile)) ui.menu_tile = 0;

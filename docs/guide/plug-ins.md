@@ -318,8 +318,10 @@ To scratch with **SLIP**:
 1. Load **SLIP** on a plug-in track. It is empty at first.
 2. Play a pad, push the encoder, pick a WAV file and push again to load it on
    that pad.
-3. Press **SHIFT** + pad 9, choose **Mod Wheel**, then press **B2** (**PIN**)
-   and **B3** (**FADER**).
+   In the browser, each WAV plays when you stop on it.
+3. Press **SHIFT** + pad 9 and turn the encoder to **Mod Wheel**: the fader keeps it
+   (**B2** would free it). If the fader is off, **B3** turns it on. **SHIFT** +
+   pad 9 closes the page.
 4. Hold the pad and move the fader.
 
 Perfect'OS also puts **GeneralUser GS** in `PerfectOS/Samples/Instruments`, a

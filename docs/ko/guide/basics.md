@@ -84,7 +84,7 @@ Previous: [기본 MPC Sample에서 넘어오셨나요](coming-from-the-stock-mpc
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-페이지에 나열할 것이 있으면(Stage, 믹서 페이지들, Scenes, Clips, Roll, Motion, MOD, Step Edit) Menu는 **HERE**로 열리고, 그렇지 않으면 **GO**로 열려요. 다른 버튼을 누르면 Menu가 닫히고 그 버튼의 일을 해요. Basic에서는([설정](settings.md#basic과-full) 참고) 패드 8과 12가 비어 있어요.
+Menu는 항상 **GO**로 열려요. 페이지에 나열할 것이 있으면(Stage, 믹서 페이지들, Scenes, Clips, Roll, Motion, MOD, Step Edit) **B2**로 **HERE**를 볼 수 있어요. **B2**로 **HELP**도 볼 수 있어요. 다른 버튼을 누르면 Menu가 닫히고 그 버튼의 일을 해요. Basic에서는([설정](settings.md#basic과-full) 참고) 패드 8과 12가 비어 있어요.
 
 **페이지의 도움말.** Menu에서 **B2**를 **HELP**가 나올 때까지 누르세요. 카드 네 장이 열려 있는 페이지의 핵심(무엇에 쓰는지, 기본 동작)을 알려 줘요. **B2**로 **HERE**에서 **HELP**로, 다시 **HERE**로 오갈 수 있어요. 엔코더를 누르면 페이지로 돌아가요. 도움말은 레슨 언어로 나와요.
 
@@ -131,7 +131,7 @@ LEARN은 코스를 카드로 보여 주고, 코스마다 걸리는 시간도 알
 - 코스는 Perfect'OS가 Full이어도 Basic의 페이지를 보여 줘요.
 - 나가려면 엔코더를 길게 누르고 패드 16(**LEAVE**)을 누르세요.
 
-끝나면 **DONE**이 잠깐 나오고, 내 프로젝트가 다시 열리고, LEARN은 다음 코스로 돌아와요. 중간에 나온 코스는 LEARN에 그 상태 그대로 남아요.
+끝나면 **DONE**이 잠깐 나오고, 내 프로젝트가 다시 열리고, Menu는 닫혀요. 중간에 나와도 똑같아요.
 
 Sample 코스와 Stems 코스는 저작권료 없는 루프 두 개, **Lesson Drum Loop**와 **Lesson Stems Loop**를 써요. Perfect'OS가 시작할 때 `PerfectOS/Samples`에 복사해 둬요.
 

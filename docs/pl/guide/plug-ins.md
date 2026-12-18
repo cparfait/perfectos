@@ -320,8 +320,10 @@ Gdy Perfect'OS startuje po raz pierwszy z kartą, kładzie te darmowe wtyczki w
 1. Wczytaj **SLIP** na ścieżkę z wtyczką. Na początku jest pusty.
 2. Zagraj w pad, wciśnij enkoder, wybierz plik WAV i wciśnij jeszcze raz, żeby
    wczytać go na ten pad.
-3. Naciśnij **SHIFT** + pad 9, wybierz **Mod Wheel**, potem naciśnij **B2**
-   (**PIN**) i **B3** (**FADER**).
+   W przeglądarce każdy WAV gra, gdy się na nim zatrzymasz.
+3. Naciśnij **SHIFT** + pad 9 i obróć enkoder do **Mod Wheel**: fader go
+   zachowa (**B2** by go zwolnił). Jeśli fader jest wyłączony, **B3** go włącza.
+   **SHIFT** + pad 9 zamyka stronę.
 4. Przytrzymaj pad i ruszaj faderem.
 
 Perfect'OS kładzie też **GeneralUser GS** w `PerfectOS/Samples/Instruments`,

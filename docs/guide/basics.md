@@ -115,9 +115,8 @@ the lit place opens without the Menu.
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-The Menu opens on **HERE** when the page has something to list (Stage, the
-mixer's pages, Scenes, Clips, Roll, Motion, MOD and Step Edit), and on
-**GO** otherwise. Any other button closes the Menu and does its own job.
+The Menu always opens on **GO**. **B2** shows **HERE** when the page has something to list (Stage, the
+mixer's pages, Scenes, Clips, Roll, Motion, MOD and Step Edit), and **HELP**. Any other button closes the Menu and does its own job.
 In Basic (see [Settings](settings.md#basic-and-full)), pads 8 and 12 are
 empty.
 
@@ -193,9 +192,8 @@ During a course:
 - The course shows Basic's pages, also when Perfect'OS is on Full.
 - To leave, hold the encoder and press pad 16 (**LEAVE**).
 
-At the end, **DONE** shows a moment, your project opens again and LEARN
-comes back on the next course. A course you leave comes back on LEARN as it
-was.
+At the end, **DONE** shows a moment and your project opens again, the Menu
+closed. A course you leave does the same.
 
 The Sample and Stems courses use two royalty-free loops, **Lesson Drum
 Loop** and **Lesson Stems Loop**. Perfect'OS copies them into
@@ -255,7 +253,7 @@ the names of the games, the keys and the effects stay in English.
   pad 3. **PAD BANK** changes to a mirrored layout, for two hands, and back.
 - **Leave**: **SHIFT** + **STOP**, **SHIFT** + encoder push, or **POWER**.
   Shortcut Dojo asks for some of these shortcuts as answers: there, press
-  **B1** first, or use **POWER**. LEARN comes back.
+  **B1** first, or use **POWER**. You are back on your page, the Menu closed.
 - **Your project** stops when the game opens, stays loaded behind it and is
   as you left it when you come back, unsaved changes included. MPC Quest does
   not open during a take: stop recording first.

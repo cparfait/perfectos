@@ -169,7 +169,8 @@ CLAP 和 64 位 VST2 插件可以当作 MIDI FX。VST3、LV2 和 32 位 VST2 插
 
 1. 在插件音轨上加载 **SLIP**。它一开始是空的。
 2. 弹一个打击垫，按下转轮，选一个 WAV 文件，再按一次，把它加载到这个打击垫上。
-3. 按 **SHIFT** + 9 号打击垫，选 **Mod Wheel**，然后按 **B2**（**PIN**）和 **B3**（**FADER**）。
+   在浏览器里，停在一个 WAV 上，它就会播放。
+3. 按 **SHIFT** + 9 号打击垫，转动转轮到 **Mod Wheel**：推子会一直记住它（按 **B2** 会放开）。推子关着时，按 **B3** 打开。再按 **SHIFT** + 9 号打击垫关闭页面。
 4. 按住打击垫，移动推杆。
 
 Perfect'OS 还会把 **GeneralUser GS** 放进 `PerfectOS/Samples/Instruments`，这是 S. Christian Collins 做的 SoundFont，含有 128 种 General MIDI 乐器和鼓组。在浏览器里把它当作文件夹打开，在键组音轨上加载一个预设。

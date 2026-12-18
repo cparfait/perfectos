@@ -58,6 +58,11 @@ def fetch(url, digest):
 
 def repack(data, folder, inside):
     """One top folder, sorted, one date: the same zip at each run."""
+    return pack(unpack(data, folder, inside))
+
+
+def unpack(data, folder, inside):
+    """The release's files as {path in the zip made: bytes}, all in `folder`."""
     inside = folder + "/" if inside is None else inside
     out = {}
     with zipfile.ZipFile(io.BytesIO(data)) as release:
@@ -68,6 +73,11 @@ def repack(data, folder, inside):
             if where in out or ".." in where.split("/"):
                 raise SystemExit(f"{folder}: {name} has no place of its own")
             out[where] = release.read(name)
+    return out
+
+
+def pack(out):
+    """{path: bytes} as a zip: sorted, one date, the same bytes at each run."""
     made = io.BytesIO()
     with zipfile.ZipFile(made, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name in sorted(out):

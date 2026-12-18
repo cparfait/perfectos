@@ -116,9 +116,8 @@ miejsce otwiera się bez Menu.
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-Menu otwiera się na **HERE**, gdy strona ma coś do wyliczenia (Stage, strony
-miksera, Scenes, Clips, Roll, Motion, MOD i Step Edit), a w przeciwnym razie
-na **GO**. Każdy inny przycisk zamyka Menu i robi swoje. W trybie Basic
+Menu zawsze otwiera się na **GO**. **B2** pokazuje **HERE**, gdy strona ma coś do wyliczenia (Stage, strony
+miksera, Scenes, Clips, Roll, Motion, MOD i Step Edit), oraz **HELP**. Każdy inny przycisk zamyka Menu i robi swoje. W trybie Basic
 (zobacz [Ustawienia](settings.md#basic-i-full)) pady 8 i 12 są puste.
 
 **Pomoc strony.** W Menu naciskaj **B2** aż do **HELP**: cztery kafelki
@@ -193,9 +192,8 @@ Podczas kursu:
 - Kurs pokazuje strony trybu Basic, także gdy Perfect'OS jest w trybie Full.
 - Żeby wyjść, przytrzymaj enkoder i naciśnij pad 16 (**LEAVE**).
 
-Na końcu na chwilę pokazuje się **DONE**, twój projekt otwiera się ponownie, a
-LEARN wraca na następnym kursie. Kurs, który opuścisz, wraca w LEARN taki,
-jaki był.
+Na końcu na chwilę pokazuje się **DONE** i twój projekt otwiera się ponownie,
+a Menu się zamyka. Tak samo, gdy opuścisz kurs.
 
 Kursy Sample i Stems używają dwóch pętli bez opłat licencyjnych, **Lesson Drum
 Loop** i **Lesson Stems Loop**. Perfect'OS kopiuje je do `PerfectOS/Samples`

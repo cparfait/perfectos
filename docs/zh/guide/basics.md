@@ -84,7 +84,7 @@ Previous: [从原厂 MPC Sample 转过来](coming-from-the-stock-mpc-sample.md) 
 | 7 | Step Edit | 15 | Settings |
 | 8 | Motion | 16 | Learn |
 
-当页面有东西可列时（Stage、混音台的页面、Scenes、Clips、Roll、Motion、MOD 和 Step Edit），Menu 打开在 **HERE** 上，否则打开在 **GO** 上。任何其他按键都会关闭 Menu，并做它自己的事。在 Basic 里（见[设置](settings.md#basic-和-full)），8 号和 12 号打击垫是空的。
+Menu 总是打开在 **GO** 上。当页面有东西可列时（Stage、混音台的页面、Scenes、Clips、Roll、Motion、MOD 和 Step Edit），按 **B2** 显示 **HERE**；**B2** 也能显示 **HELP**。任何其他按键都会关闭 Menu，并做它自己的事。在 Basic 里（见[设置](settings.md#basic-和-full)），8 号和 12 号打击垫是空的。
 
 **页面的帮助。** 在 Menu 里，按 **B2** 直到出现 **HELP**：四张卡片给出打开的页面的要点（它是做什么的，有哪些基本操作）。**B2** 在 **HERE** 和 **HELP** 之间来回切换；按下转轮，回到页面。帮助用的是课程的语言。
 
@@ -131,7 +131,7 @@ LEARN 把课程显示成卡片，并标出每门课要多久。转动转轮挑�
 - 课程显示的是 Basic 的页面，即使 Perfect'OS 在 Full 上也是这样。
 - 想离开，按住转轮，按 16 号打击垫（**LEAVE**）。
 
-结束时，**DONE** 会显示片刻，你的工程重新打开，LEARN 回到下一门课上。你中途离开的课程，会在 LEARN 里保持原样。
+结束时，**DONE** 会显示片刻，你的工程重新打开，Menu 关闭。中途离开课程时也一样。
 
 Sample 和 Stems 两门课用了两段免版税的循环，**Lesson Drum Loop** 和 **Lesson Stems Loop**。Perfect'OS 启动时会把它们复制到 `PerfectOS/Samples`。
 

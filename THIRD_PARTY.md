@@ -145,7 +145,7 @@ Perfect'OS.
 
 | What | By | Licence | From |
 | --- | --- | --- | --- |
-| SLIP 1.3.0, Orbit 1.1.0 | Nick Chen (Outside Audio) | GPL-3.0-only, source in the zip; SLIP's fader tracker by Keebz, MIT | https://outside-audio.com |
+| SLIP 1.3.0, Orbit 1.1.0 | Nick Chen (Outside Audio) | GPL-3.0-only, source in the zip; SLIP's fader tracker by Keebz, MIT. SLIP is shipped modified by Perfect'OS (2026-12-18: its browser plays the WAV it stops on, a Perfect'OS card is a card): `tools/slip/perfectos.patch`, built by `tools/slip/build.sh` with inMusic's MPC plug-in SDK (MIT); the changed source is in its zip, its README says so | https://outside-audio.com |
 | Rhythm Slicer 2.0.0 | mattaereal | CC0-1.0 | https://github.com/mattaereal/awesome-mpc-sample |
 | Loopsy 0.1.1 | GreasyCratez | MIT | https://github.com/GreasyCratez/Loopsy |
 | Melodee Poly, PD, Chip 1.0.0 | Kerem Kilic (Ellic Studio) | AGPL-3.0, source at the link | https://github.com/keremimo/mpc-vst-melodee-poly, -pd, -chip |

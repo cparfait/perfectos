@@ -1,0 +1,160 @@
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,10 @@
+ # SLIP — Wax Lab 1.3.0
+ 
++> **Perfect'OS build, modified on 2026-12-18.** This is not Outside Audio's own release. Changes: the WAV
++> browser plays the file under its cursor before you load it (`SampleLibrary::audition`, the preview in
++> `SLIP::process`); a card with a `PerfectOS/Plugins` folder is found like a Melodee card, and `PerfectOS/Samples`
++> is a browser shortcut. The changed source is in `Source/SLIP`, under the same GPL-3.0-only licence.
++
+ A sample-free scratching instrument for **Melodee on MPC Sample**. 64 initially empty slots, four banks, one shared vinyl playhead. This package contains no audio samples and generates no fallback tones. It retains SLIP's Unbranded / UvoV identity, original 85 parameter IDs/order and cream/orange/brown panel. Load Slot remains parameter 85; Scratch Lead is appended as parameter 86. Existing parameter IDs/order and plugin identity are unchanged.
+ 
+ ## Load samples directly on the MPC
+--- a/plugin.json
++++ b/plugin.json
+@@ -10,7 +10,7 @@
+   "category": "Sampler",
+   "file32": "VST/slip-arm32.so",
+   "file64": "VST/slip-arm64.so",
+-  "description": "Wax Lab: Keebz Scratch motion tracker, 64 sample slots, on-device WAV browser and fader scratching.",
++  "description": "Wax Lab: Keebz Scratch motion tracker, 64 sample slots, on-device WAV browser and fader scratching. Perfect'OS build: the browser plays the WAV it stops on.",
+   "author": "Unbranded",
+   "url": "",
+   "license": "GPL-3.0-only"
+--- a/src/SLIP.cpp
++++ b/src/SLIP.cpp
+@@ -1,4 +1,5 @@
+ // SLIP / Wax Lab. Original GPL-3.0-only implementation.
++// Modified for Perfect'OS, 2026-12-18: the WAV browser plays the file the cursor stops on (audition, the preview in process()).
+ // One shared vinyl playhead: last pad wins; CC1 or Scratch parameter moves the record.
+ // Immutable worker-loaded sample snapshots; realtime processing never allocates or reads files.
+ #include "InstrumentUI.h"
+@@ -11,6 +12,9 @@
+  const SampleLibrary::Bank* audioBank=nullptr;
+  const SampleLibrary::Source* playingSource=nullptr;
+  bool browsing=false,confirmClear=false;int clearPad=-1;int browserRow=0;unsigned browserRevision=0;
++ // Perfect'OS: the browser's preview. heard: the path asked for (input thread); previewOn: the browser is open (audio thread reads it)
++ std::string heard;std::atomic<bool> previewOn{false};const SampleLibrary::Source* previewSource=nullptr;double previewPos=0;float previewEnv=0;
++ void hear(const SampleLibrary::Bank&b){std::string p;if(browsing&&!confirmClear&&browserRow<int(b.entries.size())){auto&e=b.entries[browserRow];if(!e.directory&&e.action==SampleLibrary::Open)p=e.path;}previewOn.store(browsing);if(p!=heard){heard=p;library.audition(p);}}
+  StripTracker tracker;float motionGain=0;
+  std::array<float,87> v{};std::array<int,128> held{},order{};std::array<bool,128> deferred{};int serial=0,currentNote=-1,activePad=0,source=0;
+  bool armed=false,pedal=false,grabbed=false,ccKnown=false;float fader=.5f,lastParameter=.5f,bend=1,env=0,volume=.8f,velocity=1;
+@@ -63,7 +67,7 @@
+  }
+  void prepare(double sr,int)override{tracker.prepare(sr);reset();}
+  void reset()override{held.fill(0);deferred.fill(false);order.fill(0);serial=0;currentNote=-1;armed=false;pedal=false;grabbed=false;ccKnown=false;fader=get(4)*.01f;lastParameter=fader;bend=1;env=0;speed=0;motionGain=0;tracker.reset(0);lpL=lpR=hpL=hpR=prevL=prevR=lastL=lastR=tail=0;shownEnv.store(0);shownSpeed.store(0);}
+- ~SLIP()override{library.stop();}
++ ~SLIP()override{previewOn.store(false);library.stop();}
+  void saveExtraState(std::vector<uint8_t>&o)override{
+   SampleLibrary::View bank(library);o={0,'S','L',3};
+   for(int i=0;i<64;i++){const auto&p=bank->sources[i]->path;size_t len=std::min(size_t(4095),p.size());o.push_back(uint8_t(len));o.push_back(uint8_t(len>>8));o.insert(o.end(),p.begin(),p.begin()+len);}
+@@ -106,6 +110,16 @@
+    float drive=1+grit*7;a=lab::soft(a*drive)*(1+grit*.7f);b=lab::soft(b*drive)*(1+grit*.7f);lpL+=(a-lpL)*tone;lpR+=(b-lpR)*tone;hpL=lpL-prevL+dc*hpL;hpR=lpR-prevR+dc*hpR;prevL=lpL;prevR=lpR;
+    volume+=(v[0]*.01f-volume)*.002f;lastL=hpL;lastR=hpR;float l=lab::soft(hpL*volume),r=lab::soft(hpR*volume);c.outputs[0][n]=std::abs(l)>1e-30f?l:0;c.outputs[1][n]=std::abs(r)>1e-30f?r:0;
+   }
++  // Perfect'OS: the browser's preview, over the instrument; it starts again on another file, stops with the browser
++  const SampleLibrary::Source* pv=previewOn.load(std::memory_order_relaxed)?audioBank->preview.get():nullptr;
++  if(pv!=previewSource){previewSource=pv;previewPos=0;previewEnv=0;}
++  if(previewSource&&previewSource->loaded()){
++   auto&w=previewSource->wav;const auto&l0=w.channels[0];const auto&r0=w.channels[std::min(1,w.numChannels()-1)];
++   double step=w.sampleRate/sr;double last=double(w.numFrames()-1);float fadeIn=1-std::exp(-1/(.003f*float(sr))),fadeLen=float(w.sampleRate*.01),level=.7f*v[0]*.01f;
++   for(int n=0;n<c.numFrames&&previewPos<last;n++){size_t i=size_t(previewPos);float f=float(previewPos-double(i));previewEnv+=(1-previewEnv)*fadeIn;
++    float g=level*previewEnv*std::min(1.f,float(last-previewPos)/fadeLen);
++    c.outputs[0][n]+=(l0[i]+(l0[i+1]-l0[i])*f)*g;c.outputs[1][n]+=(r0[i]+(r0[i+1]-r0[i])*f)*g;previewPos+=step;}
++  }
+   shownPos.store(float((pos-start)/std::max(1,end-start)));shownSpeed.store(speed);shownEnv.store(env);shownGrab.store(grabbed);tick(c.numFrames);
+  }
+  bool formatValue(int index,float value,std::string&out)override{if(index!=85)return false;int slot=std::clamp(int(value)-1,0,63);char label[8];snprintf(label,sizeof(label),"%c%02d",'A'+slot/16,slot%16+1);out=label;return true;}
+@@ -134,6 +148,7 @@
+      else{library.assign(src,e.path);notifyHostParameterChanged(sourceParam(slot));}
+     }
+    }else return false;
++   hear(*bank.bank);if(!browsing&&!heard.empty()){heard.clear();library.audition("");}
+   }else if(i.kind==MELODEE_SCREEN_WHEEL)page=mod(page+i.value,10);
+   else if(i.kind==MELODEE_SCREEN_STEP)page=mod(page+i.value,10);
+   else if(i.kind==MELODEE_SCREEN_PUSH){
+@@ -150,6 +165,7 @@
+    if(browserRevision!=bank->revision){browserRevision=bank->revision;browserRow=0;for(int row=0;row<int(bank->entries.size());row++)if(!bank->focusPath.empty()&&bank->entries[row].path==bank->focusPath)browserRow=row;}
+    int slot=std::clamp(getInt(85)-1,0,63),src=std::clamp(getInt(sourceParam(slot)),0,63);
+    char target[48];snprintf(target,sizeof(target),"WAV BROWSER / PAD %c%02d",'A'+slot/16,slot%16+1);c.text(9,39,target,orange,1,48);
++   if(previewOn.load()&&bank->preview&&bank->preview->loaded())c.text(264,39,"PREVIEW",ink,1,7); // Perfect'OS: the file in hand is playing
+    std::string folder=library.root.empty()?"SD CARD NOT FOUND":bank->directory==library.root?"SD CARD / ALL FOLDERS":bank->directory.substr(library.root.size()+1);if(folder.size()>48)folder="..."+folder.substr(folder.size()-45);c.text(9,51,folder.c_str(),ink,1,49);
+    int rows=f.height>=218?7:4,first=std::max(0,browserRow-rows/2);first=std::min(first,std::max(0,int(bank->entries.size())-rows));
+    for(int r=0;r<rows&&first+r<int(bank->entries.size());r++){int index=first+r,y=65+r*13;auto&e=bank->entries[index];if(index==browserRow)c.rect(7,y-2,306,12,orange);std::string label=(e.directory?"> ":"  ")+e.name;if(e.directory&&e.action==SampleLibrary::Open)label+="/";c.text(9,y,label.c_str(),index==browserRow?cream:ink,1,49);}
+--- a/src/SampleLibrary.h
++++ b/src/SampleLibrary.h
+@@ -1,4 +1,6 @@
+ // SLIP sample storage and card browser. GPL-3.0-only.
++// Modified for Perfect'OS, 2026-12-18: a card with a PerfectOS/Plugins folder is a card too, PerfectOS/Samples is a shortcut;
++// audition() decodes the WAV the browser stops on, for SLIP to play it (Bank::preview).
+ // All scans, decoding, allocation and reclamation happen off the audio thread.
+ #pragma once
+ #include "dsp/wav.h"
+@@ -35,6 +37,7 @@
+   std::string directory,status="Choose a WAV; push to load";
+   std::vector<Entry> entries;
+   unsigned revision=0;std::string focusPath;bool truncated=false;
++  std::shared_ptr<const Source> preview; // Perfect'OS: the WAV under the browser's cursor, heard before it is loaded
+  };
+  // Readers use only lock-free atomics. Publication and reader entry are seq_cst:
+  // an old bank cannot be reclaimed until every reader that could see it leaves.
+@@ -57,9 +60,12 @@
+  std::thread worker;
+  std::function<void()> changed;
+  std::atomic<unsigned> epoch{0},pending{0};
++ std::string auditionPath;bool auditionWanted=false; // Perfect'OS: the latest audition asked for (queueMutex); never counted in busy()
+  static std::string canonical(const std::string&p){char b[PATH_MAX];return realpath(p.c_str(),b)?b:std::string();}
+  bool inside(const std::string&p)const{return !root.empty()&&(p==root||(p.size()>root.size()&&p.compare(0,root.size(),root)==0&&(root=="/"||p[root.size()]=='/')));}
+  static bool directory(const std::string&p){struct stat s{};return !stat(p.c_str(),&s)&&S_ISDIR(s.st_mode);}
++ // A card: Melodee's folders, or Perfect'OS's (Perfect'OS)
++ static bool card(const std::string&p){return (directory(p+"/Melodee")&&(directory(p+"/MPC-Sample")||directory(p+"/Melodee/Plugins")))||directory(p+"/PerfectOS/Plugins");}
+  static bool wavFile(std::string p){if(p.size()<4)return false;p=p.substr(p.size()-4);for(char&c:p)c=char(std::tolower((unsigned char)c));return p==".wav";}
+  void publish(std::unique_ptr<Bank>b){
+   Bank*old=current.exchange(b.release());
+@@ -82,7 +88,7 @@
+   closedir(d);std::sort(items.begin(),items.end(),[](const Entry&a,const Entry&c){if(a.directory!=c.directory)return a.directory>c.directory;std::string x=a.name,y=c.name;for(char&z:x)z=char(std::tolower((unsigned char)z));for(char&z:y)z=char(std::tolower((unsigned char)z));return x==y?a.name<c.name:x<y;});
+   std::vector<Entry>nav;
+   if(real!=root){nav.push_back({".. Up one folder",mpc::detail::parentOf(real),true,Up});nav.push_back({"SD CARD - all folders",root,true,Home});}
+-  for(auto pair:{std::pair<const char*,const char*>{"Melodee samples","Melodee/Samples"},{"MPC sample library","MPC-Sample"},{"Samples","Samples"}}){auto link=canonical(root+"/"+pair.second);if(!link.empty()&&inside(link)&&directory(link)&&link!=real)nav.push_back({std::string("Go to ")+pair.first,link,true});}
++  for(auto pair:{std::pair<const char*,const char*>{"PerfectOS samples","PerfectOS/Samples"},{"Melodee samples","Melodee/Samples"},{"MPC sample library","MPC-Sample"},{"Samples","Samples"}}){auto link=canonical(root+"/"+pair.second);if(!link.empty()&&inside(link)&&directory(link)&&link!=real)nav.push_back({std::string("Go to ")+pair.first,link,true});}
+   nav.insert(nav.end(),items.begin(),items.end());
+   nav.push_back({"Clear target slot...","",false,Clear});nav.push_back({"Close browser","",false,Close});
+   b.focusPath=mpc::detail::parentOf(b.directory)==real?b.directory:std::string();b.directory=real;b.entries=std::move(nav);b.status=b.truncated?"First 2048 items - split large folder":"Turn to select / click to open";b.revision++;
+@@ -108,10 +114,10 @@
+  // The host may stage the binary in RAM. Inspect canonical data links and
+  // HOME before looking for mounted cards; never call the RAM copy "CARD".
+  static std::string detectRoot(const std::string&plugin,const std::string&home){
+-  auto ancestor=[](std::string p){p=canonical(p);for(;!p.empty()&&p!="/";p=mpc::detail::parentOf(p))if(directory(p+"/Melodee")&&(directory(p+"/MPC-Sample")||directory(p+"/Melodee/Plugins")))return p;return std::string();};
++  auto ancestor=[](std::string p){p=canonical(p);for(;!p.empty()&&p!="/";p=mpc::detail::parentOf(p))if(card(p))return p;return std::string();};
+   for(auto&seed:{plugin,plugin+"/Content",plugin+"/Plugin Skins",home}){auto found=ancestor(seed);if(!found.empty())return found;}
+   std::vector<std::string>cards;
+-  auto add=[&](const std::string&p){auto c=canonical(p);if(!c.empty()&&directory(c+"/Melodee")&&(directory(c+"/MPC-Sample")||directory(c+"/Melodee/Plugins"))&&std::find(cards.begin(),cards.end(),c)==cards.end())cards.push_back(c);};
++  auto add=[&](const std::string&p){auto c=canonical(p);if(!c.empty()&&card(c)&&std::find(cards.begin(),cards.end(),c)==cards.end())cards.push_back(c);};
+   std::ifstream mounts("/proc/mounts");std::string line;
+   while(std::getline(mounts,line)){std::istringstream in(line);std::string device,mount;in>>device>>mount;for(auto pair:{std::pair<const char*,const char*>{"\\040"," "},{"\\011","\t"},{"\\134","\\"}}){size_t at=0;while((at=mount.find(pair.first,at))!=std::string::npos){mount.replace(at,4,pair.second);at++;}}add(mount);}
+   for(auto base:{"/media","/mnt","/Volumes"})if(DIR*d=opendir(base)){while(auto*e=readdir(d)){if(e->d_name[0]=='.')continue;std::string p=std::string(base)+"/"+e->d_name;add(p);if(DIR*sub=opendir(p.c_str())){while(auto*f=readdir(sub))if(f->d_name[0]!='.')add(p+"/"+f->d_name);closedir(sub);}}closedir(d);}
+@@ -128,8 +134,22 @@
+   if(DIR*d=opendir(samples.c_str())){while(auto*e=readdir(d)){std::string n=e->d_name;if(wavFile(n))factory.push_back(n);}closedir(d);}std::sort(factory.begin(),factory.end());
+   for(auto&n:factory)if(n.size()>3&&std::isdigit((unsigned char)n[0])&&std::isdigit((unsigned char)n[1])&&(n[2]==' '||n[2]=='_'||n[2]=='.')){int slot=(n[0]-'0')*10+n[1]-'0'-1;if(slot>=0&&slot<64&&!b->sources[slot]->loaded()){auto sample=decode(samples+"/"+n,budget-used(*b,slot));if(sample)b->sources[slot]=std::move(sample);}}
+   scan(*b,root);current.store(b.release());
+-  worker=std::thread([this]{for(;;){std::function<void()>job;{std::unique_lock<std::mutex>l(queueMutex);wake.wait(l,[this]{return stopping||!jobs.empty();});if(stopping)return;job=std::move(jobs.front());jobs.pop_front();}job();pending.fetch_sub(1);changed();}});
++  worker=std::thread([this]{for(;;){std::function<void()>job;std::string heard;bool hear=false;
++   {std::unique_lock<std::mutex>l(queueMutex);wake.wait(l,[this]{return stopping||!jobs.empty()||auditionWanted;});if(stopping)return;
++    if(!jobs.empty()){job=std::move(jobs.front());jobs.pop_front();}else{heard=std::move(auditionPath);auditionWanted=false;hear=true;}}
++   if(hear){hearNow(heard);changed();continue;}
++   job();pending.fetch_sub(1);changed();}});
+  }
++ // Perfect'OS: the worker decodes the latest WAV asked for, skipping those the cursor has already left, and publishes it as
++ // Bank::preview ("": none). Loads and folder scans go first. The preview is capped like a slot: 10 s, in the memory left.
++ void hearNow(const std::string&path){
++  std::shared_ptr<const Source>s;
++  if(!path.empty()){size_t available;{std::lock_guard<std::mutex>l(writerMutex);size_t u=used(*current.load(),-1);available=u<budget?budget-u:0;}s=decode(path,available);}
++  {std::lock_guard<std::mutex>l(queueMutex);if(auditionWanted)return;} // the cursor moved on meanwhile
++  std::lock_guard<std::mutex>l(writerMutex);if(current.load()->preview==s)return;
++  auto b=std::make_unique<Bank>(*current.load());b->preview=std::move(s);publish(std::move(b));
++ }
++ void audition(std::string path){std::lock_guard<std::mutex>l(queueMutex);auditionPath=std::move(path);auditionWanted=true;wake.notify_one();}
+  void stop(){{std::lock_guard<std::mutex>l(queueMutex);stopping=true;wake.notify_one();}if(worker.joinable())worker.join();}
+  ~SampleLibrary(){stop();delete current.load();}
+  bool busy()const{return pending.load()!=0;}
