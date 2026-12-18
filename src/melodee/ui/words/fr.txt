@@ -1,4 +1,4 @@
-# The screen's words in French: "English => French", a line each (ui/words.h). '#' is a number; a '*' at the start or the
+# The screen's words in French: "English = French", a line each (ui/words.h). '#' is a number; a '*' at the start or the
 # end is a name, left as it is. Capitals are made from these lines. What is printed on the MPC's keys stays in English.
 # -- general
 Back => Retour
@@ -660,7 +660,6 @@ Held => Tenu
 Duplicate => Dupliquer
 Clip => Clip
 Clips => Clips
-Drop => Poser
 Own clip => Clip propre
 * · # bars => * · # mes.
 Ext clock => Horloge ext.
@@ -815,8 +814,8 @@ Project # is saved first. => Project # sera sauvé d'abord.
 This project => Ce projet
 This project was never saved. => Ce projet n'a pas été sauvé.
 Delete from the card? => Supprimer de la carte ?
-The program and its samples go. => Le programme et ses samples seront supprimés.
-The folder and all in it go. => Le dossier et son contenu seront supprimés.
+The program and its samples go. => Programme et samples seront supprimés.
+The folder and all in it go. => Dossier et contenu seront supprimés.
 Its file goes from the card. => Son fichier sera supprimé de la carte.
 The file goes. => Le fichier sera supprimé.
 The plug-in goes. => Le plug-in sera supprimé.
@@ -1511,3 +1510,5 @@ MOVE · # BARS => PLACER · # MES.
 Move · # BARS => Placer · # MES.
 * · # BARS => * · # MES.
 Steps => Pas
+Drop => Ignorer
+DROP => DROP
