@@ -41,7 +41,8 @@ int start_check(const char* folder) {
     auto settings_now = [&] { std::ifstream in(card / "settings"); std::stringstream text; text << in.rdbuf(); return text.str(); };
 
     // One start: the app as the runtime drives it, the store on its own thread as on the MPC.
-    auto start = [&](const std::string& name, bool opens, auto then) { // `opens`: the last project, without asking
+    int slow = 0; // ms the card takes to be read, as on the MPC
+    auto start_with = [&](const std::string& name, bool opens, auto then, auto before) { // `opens`: the last project, without asking
         auto session = std::make_unique<Session>();
         session->audio.rate.store(44100);
         auto app = std::make_unique<MelodeeApp>();
@@ -49,7 +50,7 @@ int start_check(const char* folder) {
         auto lights = std::make_unique<SurfaceLights>();
         auto input = std::make_unique<AudioBlock>(), output = std::make_unique<AudioBlock>();
         std::atomic<bool> run {true};
-        std::thread service([&] { while (run) { app->store.service(Platform()); std::this_thread::sleep_for(std::chrono::milliseconds(10)); } });
+        std::thread service([&] { std::this_thread::sleep_for(std::chrono::milliseconds(slow)); while (run) { app->store.service(Platform()); std::this_thread::sleep_for(std::chrono::milliseconds(10)); } });
         auto& c = app->shell.context();
         auto pump = [&](int ms) {
             const auto until = std::chrono::steady_clock::now() + std::chrono::milliseconds(ms);
@@ -69,6 +70,8 @@ int start_check(const char* folder) {
             app->surface(e); pump(300);
         };
         draw(); // the logo
+        check(app->shell.start_pending(), name + ": the card is not read yet");
+        before(*app, pump, draw);
         for (int spent = 0; opens && spent < 20000 && (c.project_path != saved.string() || c.ui.loading); spent += 50) pump(50);
         pump(1500);
         const auto menu = c.ui.menu;
@@ -83,6 +86,7 @@ int start_check(const char* folder) {
         run = false;
         service.join();
     };
+    auto start = [&](const std::string& name, bool opens, auto then) { start_with(name, opens, then, [](auto&, auto&, auto&) {}); };
     auto again = [&](Context& c, auto& pump) { c.switch_to(*project, *bank, saved.string()); pump(1500); }; // a load that lands late
 
     settings("language_asked=1\nlanguage=1\nask_project=0\n");
@@ -134,6 +138,27 @@ int start_check(const char* folder) {
         press(B::TopLeft);
         check(c.ui.menu == menu_closed && c.project_path.empty(), "B1 stays on the empty one");
     });
+    // The card read after the logo would have gone: no page before the cards, and no file made of the empty project.
+    settings("language_asked=1\n");
+    slow = 6000;
+    start_with("a slow card", false, [&](Context& c, auto& press, auto& pump) {
+        check(c.ui.menu == menu_start_language_view, "the language cards are up");
+        pump(5000);
+        press(B::TopLeft);
+        pump(700);
+        press(B::TopLeft);
+        pump(5000);
+        int files = 0;
+        for (const auto& f : fs::directory_iterator(card / "Projects")) files += f.is_regular_file();
+        check(files == 1 && c.project_path.empty() && !c.dirty, "the empty project makes no file");
+    }, [&](auto& app, auto& pump, auto& draw) {
+        for (int n = 0; n < 90; ++n) { draw(); pump(50); }
+        check(app.shell.start_pending() && !app.seen_at.load(), "the logo stands while the card is read");
+        for (int spent = 0; app.shell.start_pending() && spent < 14000; spent += 50) { draw(); pump(50); }
+        check(menu_start_cards(app.shell.context().ui.menu), "the first page in view is the cards'");
+    });
+    slow = 0;
+    check(settings_now().find("last=" + saved.string()) != std::string::npos, "the last project is still the last");
     settings("language_asked=1\nlanguage_at_start=0\n");
     start("the project alone", false, [&](Context& c, auto& press, auto&) {
         check(c.ui.menu == menu_resume_view && c.ui.menu_row == 0, "the last project is offered at once");

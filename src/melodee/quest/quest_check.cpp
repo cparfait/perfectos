@@ -81,6 +81,7 @@ int quest_check(const char* folder) {
     using B = SurfaceButton;
 
     control(SurfaceControl::MainVolume, 127, 0);
+    app.shell.start_without_card();
     app.boot_skip.store(true);
     pump(1500);
     // The open project: never saved, changed, playing.

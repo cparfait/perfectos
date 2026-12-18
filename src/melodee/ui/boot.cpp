@@ -38,6 +38,8 @@ bool BootAnimation::covers(uint32_t now) { return !finished(now) && elapsed(now)
 
 void BootAnimation::skip(uint32_t now) { fade_from = std::min(fade_from, elapsed(now)); }
 
+void BootAnimation::hold(uint32_t now) { if (!finished(now)) fade_from = std::max(fade_from, elapsed(now) + 1); }
+
 void BootAnimation::load() {
     loaded = true;
     logo = decode(boot_logo_png);

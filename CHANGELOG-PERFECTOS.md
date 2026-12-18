@@ -14,6 +14,10 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
 
 - **A press that skips the logo no longer answers the start's cards.** The
   language cards were up under it, so it picked the language unseen.
+- **The logo stays until the card is read.** The empty project's page (DRUMS)
+  no longer shows for a moment before the language cards.
+- **A project left empty makes no file.** 0.4.10 saved one at each start, and
+  offered it as the last project.
 
 ## 0.4.10 (not released yet)
 

@@ -80,6 +80,11 @@ void follow_moved_sample(Project& project, unsigned slot, const SampleLibrary& l
 // notices from the service thread ("Updated to v0.2.0").
 // Background save, as on the stock app (shell/autosave.h): once the project has changed, nothing runs and no
 // control has been used for a moment, it goes to its file. A held control counts as in use.
+// Perfect'OS: no file of its own and nothing in it, no track made.
+bool Shell::untouched() const {
+    return context_.project_path.empty() && std::none_of(project_->tracks.begin(), project_->tracks.end(), [](const Track& t) { return t.used(); });
+}
+
 void Shell::autosave_tick(uint32_t now) {
     const auto& ui = ui_;
     if (ui.held_pads || ui.shift || ui.seq_held || ui.pad_bank || ui.sample_held || ui.erase || tap.down) last_input_ = now;
@@ -94,6 +99,7 @@ void Shell::autosave_tick(uint32_t now) {
     f.sheet = ui.ask != UiState::Ask::None || ui.name.open() || ui.exit_open || card_owns_controls(ui) || ui.update.phase != 0;
     f.loading = ui.loading || context_.samples_to_load < sample_slots;
     f.editing = (ui.page == PageId::Chop && ui.chop_take_at) || (ui.page == PageId::Record && !stock_record()) || context_.import_unsaved || ui.lesson; // a lesson's project is never saved; Chop saves between takes
+    f.editing = f.editing || start_pending() || menu_start_cards(ui.menu) || untouched(); // Perfect'OS: an empty project makes no file
     const bool stock = app_profile().stock_projects; // the MPC's own projects: only SAVE writes them; the background save
     if (stock) f.dirty = f.dirty && temp_for_ != last_input_; // goes to the stock app's temp project, once after each input
     f.failed = autosave_failed_;
@@ -374,6 +380,10 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
                 ui_.menu = menu_start_language_view; ui_.menu_row = uint8_t(ui_.settings.language % language_count);
             } else if (!ui_.lesson && !ui_.menu) menu_start_next(context_);
         }
+    }
+    if (start_waits.load(std::memory_order_relaxed) && (start_waived || ((settings_loaded && !ui_.starting) || now - start_seen >= start_most_ms))) {
+        start_waits.store(false, std::memory_order_relaxed);
+        if (untouched()) context_.dirty = false; // what the start told the engine is no change to the empty project
     }
     // The backlight stays as the stock app left it until Screen asks for less (and then follows it).
     if (ui_.settings.screen != 100 || screen_wanted.load(std::memory_order_relaxed)) screen_wanted.store(ui_.settings.screen, std::memory_order_relaxed);

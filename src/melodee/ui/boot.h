@@ -22,6 +22,8 @@ public:
     bool covers(uint32_t now);
     bool finished(uint32_t now);
     void skip(uint32_t now);
+    // Perfect'OS: not out yet, the card still being read: it goes on (or stands whole) until this is no longer called.
+    void hold(uint32_t now);
     // Draws the frame for `now` over whatever the screen holds.
     void draw(juce::Graphics& g, uint32_t now);
 

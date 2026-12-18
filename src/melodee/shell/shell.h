@@ -121,6 +121,9 @@ public:
         power_asked.store(asked, std::memory_order_relaxed);
         power.fetch_add(1, std::memory_order_relaxed);
     }
+    // Any thread: the card's settings, or the project opened at start, are not in yet (start_most_ms at the latest).
+    bool start_pending() const { return start_waits.load(std::memory_order_relaxed); }
+    void start_without_card() { start_waived = true; start_waits.store(false, std::memory_order_relaxed); } // the checks with no store service
     // Any thread: the Exit sheet is open (as the last lights() pass saw it).
     bool exit_shown() const { return exit_now.load(std::memory_order_relaxed); }
     // Any thread: LEAVE was chosen on the Exit sheet.
@@ -149,7 +152,7 @@ public:
     Context& context() { return context_; }
     // The app's sample library (service thread); the shell follows its changes.
     void set_library(SampleLibrary* library) { library_ = library; context_.library = library; }
-    void set_store(ProjectStore* store) { store_ = store; context_.store = store; ui_.starting = store != nullptr; }
+    void set_store(ProjectStore* store) { store_ = store; context_.store = store; ui_.starting = store != nullptr; start_waits.store(store != nullptr, std::memory_order_relaxed); }
     void set_input(InputRoute* input) { input_ = input; context_.input = input; }
     void set_plugins(PluginRack* plugins) { context_.plugins = plugins; } // the app's plug-in rack (plugin/plugin_rack.h)
     void set_printer(PrintEngine* printer) { context_.printer = printer; } // the app's print engine (shell/print_engine.h)
@@ -273,6 +276,7 @@ private:
     bool usage_changed(const UsageMark& mark) const;
     void usage_tick(uint32_t now); // MIDI thread, from lights(): the page, the lesson, edits kept, the lines to the card
     void autosave_tick(uint32_t now); // MIDI thread, from lights()
+    bool untouched() const;
     ProjectStore* store_ = nullptr;
     uint32_t start_seen = 0; // when lights() first ran (ms): UiState::starting ends start_most_ms after it at the latest
     static constexpr uint32_t start_most_ms = 15000; // no card, or a store that never looks: the pages after all
@@ -283,7 +287,8 @@ private:
     void update_tick();       // MIDI thread, from lights(): update question, install start, progress
     MidiIo midi_io;
     unsigned store_seen = ~0u, settings_seen = ~0u, sounds_seen = ~0u;
-    bool settings_loaded = false;
+    bool settings_loaded = false, start_waived = false;
+    std::atomic<bool> start_waits {false};
     int leave_after_save = -1; // the saves count to wait for before leaving
     bool off_after_save = false; // and then turn the MPC off instead of starting the stock app
     uint32_t off_saved_at = 0;   // when the save to turn off after landed (ms): the MPC turns off a second later
