@@ -66,6 +66,7 @@ bool look_up(const std::string& s, std::string& out) {
         if (bare.size() > head.size() && bare.compare(0, head.size(), head) == 0) {
             out = with_numbers(word + bare.substr(head.size()), numbers);
             if (state().language == 1 && out.back() == '?' && out[out.size() - 2] != ' ') out.insert(out.size() - 1, " "); // French: "Supprimer Project 2 ?"
+            if (state().language == 4 && out.back() == '?' && out.rfind("\xc2\xbf", 0) != 0) out = "\xc2\xbf" + out; // Spanish: its opening mark
             return true;
         }
     for (const auto& [tail, word] : t.after)
