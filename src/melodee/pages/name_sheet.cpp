@@ -11,12 +11,14 @@
 // Push keeps it. Opens for Save and Rename on Project, Shift +
 // Push on a Song marker, Save sound, Save Sample and Save Bank (Shift +
 // Sample Select).
+#include "melodee/ui/words.h"
 #include "melodee/shell/project_store.h"
 #include "melodee/engine/engine_info.h"
 #include "melodee/pages/common.h"
 #include "melodee/pages/page.h"
 #include "melodee/ui/app_look.h"
 #include "melodee/ui/pad_grid.h"
+#include <optional>
 #include <iterator>
 #include <cstring>
 
@@ -74,6 +76,7 @@ void draw_name_sheet(Paint& p, const Snapshot& s) {
     float fx = zone::pad, fy = zone::picture_y + 4, fw = zone::width - 2 * zone::pad, fh = 28;
     p.fill(fx, fy, fw, fh, colour::panel, 4);
     juce::String text = juce::String::fromUTF8(e.text, int(e.length));
+    std::optional<OwnWords> typed(std::in_place); // what is typed stays as it is, a word of the pages or not
     auto style = p.fit(text.isEmpty() ? "M" : text, plain(colour::text, type::title, Weight::SemiBold), fw - 20, type::floor);
     float tx = fx + 8, ty = fy + 3;
     p.text(text, tx, ty, fw - 16, 22, style);
@@ -87,6 +90,7 @@ void draw_name_sheet(Paint& p, const Snapshot& s) {
         if (e.reading < e.readings && cx < fx + fw - 56)
             p.text(juce::String(e.reading + 1) + "/" + juce::String(e.readings), fx + fw - 48, fy, 40, fh, plain(colour::sec, type::body, Weight::Medium), juce::Justification::centredRight);
     }
+    typed.reset();
     p.fill(fx, fy + fh + 3, fw, 2, colour::line, 1);
     p.fill(fx, fy + fh + 3, fw * e.length / std::max<float>(1, e.limit), 2, colour::sec, 1);
 

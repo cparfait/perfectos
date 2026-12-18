@@ -8,13 +8,9 @@
 #include <unordered_set>
 
 namespace melodee::ui {
-extern const WordTable french_words; // ui/words_fr.cpp
-
-WordTable words_of(unsigned language) { return language == 1 ? french_words : WordTable {nullptr, 0}; }
-
 namespace {
 struct Table {
-    std::unordered_map<std::string, std::string> exact, capitals; // capitals: the same in capitals
+    std::unordered_map<std::string, std::string> exact;
     std::vector<std::pair<std::string, std::string>> before, after; // "Saved *", "* pads": the part that stays the same
 };
 struct State {
@@ -28,7 +24,6 @@ struct State {
 State& state() { static State s; return s; }
 
 juce::String utf8(const std::string& s) { return juce::String::fromUTF8(s.data(), int(s.size())); }
-std::string upper(const std::string& s) { return utf8(s).toUpperCase().toStdString(); }
 bool digit(char c) { return c >= '0' && c <= '9'; }
 
 // "3 OF 12" as "# OF #", its numbers apart ("1.5" and "-6" are one number each).
@@ -54,7 +49,6 @@ std::string with_numbers(const std::string& s, const std::vector<std::string>& n
 const std::string* find(const std::string& key) {
     const auto& t = state().table;
     if (auto at = t.exact.find(key); at != t.exact.end()) return &at->second;
-    if (auto at = t.capitals.find(key); at != t.capitals.end()) return &at->second;
     return nullptr;
 }
 
@@ -87,10 +81,7 @@ void use_words(unsigned language, std::vector<std::string> names) {
         const std::string english = words.words[n].english, word = words.words[n].word;
         if (english.size() > 1 && english.back() == '*') s.table.before.emplace_back(english.substr(0, english.size() - 1), word.substr(0, word.size() - 1));
         else if (english.size() > 1 && english.front() == '*') s.table.after.emplace_back(english.substr(1), word.substr(1));
-        else {
-            s.table.exact.emplace(english, word);
-            s.table.capitals.emplace(upper(english), upper(word));
-        }
+        else s.table.exact.emplace(english, word);
     }
     auto longest = [](const auto& a, const auto& b) { return a.first.size() > b.first.size(); };
     std::stable_sort(s.table.before.begin(), s.table.before.end(), longest);

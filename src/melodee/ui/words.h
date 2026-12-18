@@ -12,10 +12,10 @@ namespace melodee { struct Project; }
 namespace melodee::ui {
 
 // A table's line. `english` as the page has it, or a pattern: '#' a number, a '*' at its end or its start any text,
-// put back in `word` in the same order. A line in small letters serves the same words in capitals too.
+// put back in `word` in the same order.
 struct Word { const char* english; const char* word; };
 struct WordTable { const Word* words; size_t count; };
-WordTable words_of(unsigned language); // an index in language_codes; none for English (ui/words_<code>.cpp)
+WordTable words_of(unsigned language); // an index in language_codes; none for English (ui/words_tables.cpp)
 
 // The language drawn from now on, and the names that are the user's (a project, a track, a sample), left as they are.
 void use_words(unsigned language, std::vector<std::string> names = {});
