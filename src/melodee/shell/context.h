@@ -810,6 +810,7 @@ public:
     // through the kit's volume, as the stock app plays a preview at the file's own level (40 log10 v + 6 dB).
     uint8_t stock_preview_level() const;
     void save_project();              // to its file, or a new one
+    std::string resume_path; // Perfect'OS: the last project, offered at start; empty once a project is in
     void new_project(bool kit = false); // every track empty (kit: track 1 an empty kit)
     // Parity phase 10 (shell/project_jobs.cpp): New project asks first (B3 / B1); Load Kit.
     void ask_new_project();                   // the question, with what happens to unsaved changes

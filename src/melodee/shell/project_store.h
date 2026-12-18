@@ -220,6 +220,7 @@ public:
         unsigned saves = 0;              // finished saves, so a leave can wait for one
         std::string message;             // the last thing that went wrong, if anything
         std::string settings;            // the settings file's lines but the start one
+        std::string resume;              // Perfect'OS: the project last open, not opened but offered (Settings::ask_project)
         bool settings_read = false;      // the card's settings file has been read (or found missing)
         std::vector<UserSound> sounds;   // Melodee/Sounds, by name
         std::vector<std::string> folders; // every folder under the root, relative ("Live/Set 1"), by name
@@ -229,6 +230,7 @@ public:
     unsigned saves() const { return saved.load(std::memory_order_acquire); }
 
 private:
+    bool offers_last() const; // service thread
     struct Request {
         enum class Kind : uint8_t { List, Find, Save, SaveCopy, Pad, Load, Duplicate, Remove, NewFolder, OpenAtStart, Opened, Settings, Rename, SaveSound, Move, ExportMpc3, Usage, ExportLive, NewStock, SaveTemp, Settle, Relink, Star, Unlist } kind;
         std::string path;

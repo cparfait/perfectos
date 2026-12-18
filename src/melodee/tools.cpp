@@ -1632,6 +1632,8 @@ const Preview previews[] {
     HELP_PREVIEWS("nl", 9), HELP_PREVIEWS("ru", 10), HELP_PREVIEWS("uk", 11), HELP_PREVIEWS("pt", 12),
     {"menulanguageend", [](Shell&, Snapshot& s) { s.ui.menu = menu_language_view; s.ui.menu_row = 12; }},
     {"menustartlanguage", [](Shell&, Snapshot& s) { s.ui.menu = menu_start_language_view; s.ui.menu_row = 7; s.ui.settings.language = 1; }}, // Perfect'OS: a later start
+    {"menuresume", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.settings.language = 1; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }}, // Perfect'OS: the last project offered
+    {"menuresumeoff", [](Shell&, Snapshot& s) { s.ui.menu = menu_resume_view; s.ui.menu_row = 1; s.ui.settings.language = 10; s.ui.settings.ask_project = false; std::snprintf(s.ui.resume_name.data(), s.ui.resume_name.size(), "Night Drive"); }},
     {"menustartlanguageoff", [](Shell&, Snapshot& s) { s.ui.menu = menu_start_language_view; s.ui.menu_row = 10; s.ui.settings.language_at_start = false; }},
     {"menuwelcomefr", [](Shell&, Snapshot& s) { s.ui.menu = menu_welcome_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // Perfect'OS: after the language
     {"menuhelpfr", [](Shell&, Snapshot& s) { s.ui.page = PageId::Stage; s.ui.menu = menu_help_view; s.ui.menu_row = 0; s.ui.settings.language = 1; }}, // HELP on Stage

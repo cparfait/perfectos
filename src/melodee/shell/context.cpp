@@ -236,6 +236,7 @@ void Context::switch_to(const Project& next, const PatternBank& bank, const std:
     const bool start_cards = ui.menu == menu_language_view || ui.menu == menu_start_language_view || ui.menu == menu_welcome_view;
     const auto menu = start_cards ? ui.menu : decltype(ui.menu)(menu_closed);
     const auto menu_row = start_cards ? ui.menu_row : decltype(ui.menu_row)(0);
+    resume_path.clear();
     ui = UiState {};
     ui.menu = menu; ui.menu_row = menu_row;
     ui.pots = keep;

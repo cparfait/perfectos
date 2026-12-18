@@ -46,7 +46,7 @@ inline const char* takeover_name(Takeover t) {
 struct Settings {
     enum Row : uint8_t { Palette, PadResponse, PadPressure, PadLights, KnobTakeover, KnobFxTakeover, FaderTakeover, DoubleSeq, CaptureBars, CaptureQuantize,
                          Screen, PlaceBarRow, SampleRate,
-                         AudioBuffer, RecallGrabRow, RecallGap, RecallTrimEnd, TakeAutoEnd, AutoEndAfter, SilenceBelow, Mirror, MirrorSize, MirrorRate, PadFade, TapLight, RepeatVelocity, SeqFollow, Font, RecQuantize, UsbVolume, UsbDirect, DirectLevel, Autosave, NotePreview, MuteKind, PluginSkins, UsbOut, FileSharingRow, ScreensaverRow, SeqPads, MuteQuantize, FaderLock, RecallLength, ScreensaverArt, Launch, Sequences, ShelfOrder, UsbPort, UsbDevOut, UsbDevLevel, UsbDevGain, SliceFade, StickGesture, KeyRepeat, HintBar, MetronomeSound, PadColours, LanguageRow, LanguageAtStart, Rows };
+                         AudioBuffer, RecallGrabRow, RecallGap, RecallTrimEnd, TakeAutoEnd, AutoEndAfter, SilenceBelow, Mirror, MirrorSize, MirrorRate, PadFade, TapLight, RepeatVelocity, SeqFollow, Font, RecQuantize, UsbVolume, UsbDirect, DirectLevel, Autosave, NotePreview, MuteKind, PluginSkins, UsbOut, FileSharingRow, ScreensaverRow, SeqPads, MuteQuantize, FaderLock, RecallLength, ScreensaverArt, Launch, Sequences, ShelfOrder, UsbPort, UsbDevOut, UsbDevLevel, UsbDevGain, SliceFade, StickGesture, KeyRepeat, HintBar, MetronomeSound, PadColours, LanguageRow, LanguageAtStart, ProjectAtStart, Rows };
     // FEATURES (shell/features.h; Settings' K1): Full shows every page, Basic the stock app's pages plus tracks,
     // plug-ins, the mixer and Song. Full unless the file says Basic: a first install, and a file without the row
     // (from before it, or never saved with a setting changed), start on Full (read()).
@@ -54,6 +54,7 @@ struct Settings {
     uint32_t lessons_done = 0; // a bit a lesson finished (shell/lesson.h): its check on LEARN
     bool welcomed = false;    // Perfect'OS's first start opened LEARN (shell/lights.cpp); kept so it does it once
     uint8_t language = 0;     // Perfect'OS's lessons: an index in language_codes; picked at the first start
+    bool ask_project = true;       // Perfect'OS: the last project offered at start (ProjectStore::View::resume); off: opened at once
     bool language_at_start = true; // Perfect'OS: the language cards at each start (B2 there, or Settings, turns them off)
     bool usage_log = false;   // Settings' doors, K2 USAGE LOG: what the hands do, kept in Melodee/Usage (shell/usage_log.h)
     uint8_t pad_response = 1; // 0 soft, 1 medium, 2 hard, 3 full level (127, Shift + Pad 1)
@@ -279,7 +280,7 @@ struct Settings {
                                     "Recall trim end", "Take auto end", "Auto end after", "Silence below", "Screen mirror", "Resolution", "Frame rate",
                                     "Pad fade", "Tap Tempo light", "Repeat velocity", "Follow", "Font", "Rec quantize", "USB volume",
                                     "USB-C in", "Direct level", "Autosave", "Note preview", "Mute", "Plug-in screens", "USB out", "File sharing", "Screensaver", "Seq + pad", "Mute quantize", "Fader lock", "Recall length", "Screensaver art", "Launch", "Scenes", "Expansions", "USB host", "Out to", "Out level", "In gain", "Slice fade",
-                                    "Right stick", "Key repeat", "Hint bar", "Metronome", "Pad colours", "Language", "Language at start"};
+                                    "Right stick", "Key repeat", "Hint bar", "Metronome", "Pad colours", "Language", "Language at start", "Last project"};
         return names[row % Rows];
     }
     std::string value_text(unsigned row) const {
@@ -328,6 +329,7 @@ struct Settings {
         case MuteQuantize: return mute_quantize ? "On" : "Off";
         case LanguageRow: return language_names[language % language_count];
         case LanguageAtStart: return language_at_start ? "On" : "Off";
+        case ProjectAtStart: return ask_project ? "Ask at start" : "Open at start";
         case Launch: return launch_at_end ? "Clip end" : "Next bar";
         case Sequences: return sequences ? "On" : "Off";
         case ShelfOrder: { static const char* orders[] {"Track type", "Name", "Maker"}; return orders[shelf_order % 3]; }
@@ -396,6 +398,7 @@ struct Settings {
         case MuteQuantize: mute_quantize = !mute_quantize; break;
         case LanguageRow: language = uint8_t(step_in(language % language_count, language_count, way)); break;
         case LanguageAtStart: language_at_start = !language_at_start; break;
+        case ProjectAtStart: ask_project = !ask_project; break;
         case Launch: launch_at_end = !launch_at_end; break;
         case Sequences: sequences = !sequences; break;
         case ShelfOrder: shelf_order = uint8_t(step_in(shelf_order % 3u, 3, way)); break;
@@ -499,6 +502,7 @@ struct Settings {
         case MuteQuantize: return mute_quantize;
         case LanguageRow: return language % language_count;
         case LanguageAtStart: return language_at_start;
+        case ProjectAtStart: return ask_project;
         case Launch: return launch_at_end;
         case Sequences: return sequences;
         case ShelfOrder: return shelf_order % 3u;
@@ -564,6 +568,7 @@ struct Settings {
         case MuteQuantize: mute_quantize = n; break;
         case LanguageRow: language = uint8_t(n % language_count); break;
         case LanguageAtStart: language_at_start = n; break;
+        case ProjectAtStart: ask_project = n; break;
         case Launch: launch_at_end = n; break;
         case Sequences: sequences = n; break;
         case ShelfOrder: shelf_order = uint8_t(n % 3); break;
@@ -624,7 +629,7 @@ struct Settings {
     std::string text() const {
         std::ostringstream out;
         // pickup= stays for the builds before parity phase 8, which know only that.
-        out << "features=" << int(full_features) << "\nlessons=" << int(lessons_done) << "\nusage_log=" << int(usage_log) << "\nlanguage_asked=" << int(welcomed) << "\nlanguage=" << int(language) << "\nlanguage_at_start=" << int(language_at_start) << "\npad_response=" << int(pad_response) << "\npad_lights=" << int(pad_lights) << "\npad_fade=" << int(pad_fade) << "\npad_vivid=" << int(pad_vivid) << "\nslice_fade=" << int(slice_fade) << "\ntap_light=" << int(tap_light) << "\nautosave=" << int(autosave)
+        out << "features=" << int(full_features) << "\nlessons=" << int(lessons_done) << "\nusage_log=" << int(usage_log) << "\nlanguage_asked=" << int(welcomed) << "\nlanguage=" << int(language) << "\nlanguage_at_start=" << int(language_at_start) << "\nask_project=" << int(ask_project) << "\npad_response=" << int(pad_response) << "\npad_lights=" << int(pad_lights) << "\npad_fade=" << int(pad_fade) << "\npad_vivid=" << int(pad_vivid) << "\nslice_fade=" << int(slice_fade) << "\ntap_light=" << int(tap_light) << "\nautosave=" << int(autosave)
             << "\npickup=" << int(knob_takeover != Takeover::Instant) << "\nknob_takeover=" << int(knob_takeover)
             << "\nknob_fx_takeover=" << int(knob_fx_takeover) << "\nfader_takeover=" << int(fader_takeover) << "\nfader_lock=" << int(fader_lock)
             << "\nscreen=" << int(screen) << "\npalette=" << int(palette) << "\nfont=" << int(font) << "\nplace_bar=" << int(place_bottom) << "\ncount_in=" << int(count_in) << "\nrec_quantize=" << int(rec_quantize)
@@ -678,6 +683,7 @@ struct Settings {
             else if (key == "language_asked") welcomed = value != 0; // an older "welcomed" (before the language) asks once more
             else if (key == "language") language = uint8_t(std::clamp(value, 0, int(language_count) - 1));
             else if (key == "language_at_start") language_at_start = value != 0;
+            else if (key == "ask_project") ask_project = value != 0;
             else if (key == "pad_response") pad_response = uint8_t(std::clamp(value, 0, 3));
             else if (key == "pad_lights") pad_lights = uint8_t(std::clamp(value, 0, 2));
             else if (key == "pad_vivid") pad_vivid = value != 0;

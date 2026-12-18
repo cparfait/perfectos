@@ -83,6 +83,35 @@ void draw_menu(Paint& p, const Snapshot& s) {
         card_sheet(p, m);
         return;
     }
+    if (ui.menu == menu_resume_view) { // a start: the last project, opened only if asked
+        SoftKeys keys {{"SKIP", "AT START", "OK"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}};
+        keys.toggles = 2; keys.lit = ui.settings.ask_project ? 2 : 0; // B2: asked at the next start, or opened at once
+        soft_keys(p, keys);
+        static const char* const ways[language_count][5] { // UTF-8: continue, new and its line, another and its line
+            {"Continue", "New project", "START EMPTY", "Another project", "THE PROJECT LIST"},
+            {"Continuer", "Nouveau projet", "PARTIR DE ZÉRO", "Autre projet", "LA LISTE DES PROJETS"},
+            {"Weitermachen", "Neues Projekt", "LEER ANFANGEN", "Anderes Projekt", "DIE PROJEKTLISTE"},
+            {"Continua", "Nuovo progetto", "PARTI DA ZERO", "Altro progetto", "L'ELENCO DEI PROGETTI"},
+            {"Continuar", "Proyecto nuevo", "EMPEZAR DE CERO", "Otro proyecto", "LA LISTA DE PROYECTOS"},
+            {"Kontynuuj", "Nowy projekt", "ZACZNIJ OD ZERA", "Inny projekt", "LISTA PROJEKTÓW"},
+            {"继续", "新建工程", "从空白开始", "其他工程", "工程列表"},
+            {"続ける", "新規プロジェクト", "空の状態から", "別のプロジェクト", "プロジェクト一覧"},
+            {"계속하기", "새 프로젝트", "빈 상태로 시작", "다른 프로젝트", "프로젝트 목록"},
+            {"Doorgaan", "Nieuw project", "LEEG BEGINNEN", "Ander project", "DE PROJECTLIJST"},
+            {"Продолжить", "Новый проект", "НАЧАТЬ С НУЛЯ", "Другой проект", "СПИСОК ПРОЕКТОВ"},
+            {"Продовжити", "Новий проєкт", "ПОЧАТИ З НУЛЯ", "Інший проєкт", "СПИСОК ПРОЄКТІВ"},
+            {"Continuar", "Novo projeto", "COMEÇAR DO ZERO", "Outro projeto", "A LISTA DE PROJETOS"}};
+        const auto& here = ways[ui.settings.language % language_count];
+        CardSheet m;
+        m.chip = "START"; m.title = "PROJECT";
+        m.items[0] = card_item(Icon::Play, juce::String::fromUTF8(here[0]), juce::String::fromUTF8(ui.resume_name.data()));
+        m.items[1] = card_item(Icon::Plus, juce::String::fromUTF8(here[1]), juce::String::fromUTF8(here[2]));
+        m.items[2] = card_item(Icon::Folder, juce::String::fromUTF8(here[3]), juce::String::fromUTF8(here[4]));
+        m.detail = ui.settings.ask_project ? "TURN, THEN PUSH" : "OPENS AT NEXT START"; m.detail_colour = ui.settings.ask_project ? colour::mid : colour::sec;
+        m.count = resume_cards; m.current = ui.menu_row % resume_cards;
+        card_sheet(p, m);
+        return;
+    }
     if (ui.menu == menu_welcome_view) { // Perfect'OS's first start: three ways in, in the lessons' language
         soft_keys(p, SoftKeys {{"SKIP", "", "OK"}, 2, colour::text, {KeyIcon::Back, KeyIcon::None, KeyIcon::Check}});
         CardSheet m;

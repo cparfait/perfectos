@@ -24,7 +24,9 @@ namespace melodee {
 class Context;
 
 constexpr uint32_t menu_hold_ms = 300;
-enum MenuView : uint8_t { menu_closed = 0, menu_here_view = 1, menu_go_view = 2, menu_learn_view = 3, menu_language_view = 4, menu_welcome_view = 5, menu_help_view = 6, menu_start_language_view = 7 }; // UiState::menu. Perfect'OS: 5, the first start's three ways in (demo, first lesson, a kit from a song); 6, HELP (shell/page_help.h); 7, the language cards at a later start (Settings::language_at_start)
+enum MenuView : uint8_t { menu_closed = 0, menu_here_view = 1, menu_go_view = 2, menu_learn_view = 3, menu_language_view = 4, menu_welcome_view = 5, menu_help_view = 6, menu_start_language_view = 7, menu_resume_view = 8 }; // UiState::menu. Perfect'OS: 5, the first start's three ways in (demo, first lesson, a kit from a song); 6, HELP (shell/page_help.h); 7, the language cards at a later start (Settings::language_at_start); 8, the last project offered (Settings::ask_project)
+void menu_start_next(Context& c); // Perfect'OS: the start's cards answered: the last project offered, or the page
+constexpr unsigned resume_cards = 3; // continue, a new project, the Project page
 
 // The encoder's push: a tap or a hold.
 struct EncoderHold {

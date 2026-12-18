@@ -7175,7 +7175,7 @@ void midi_tracks() {
             Settings off; CHECK(off.language_at_start);
             off.language_at_start = false; off.language = 11;
             Settings back; back.read(off.text()); CHECK(!back.language_at_start && back.language == 11);
-            Settings older; older.read("language=3\n"); CHECK(older.language_at_start && older.language == 3);
+            Settings older; older.read("language=3\n"); CHECK(older.language_at_start && older.ask_project && older.language == 3);
         }
         Settings fresh;
         CHECK(fresh.choice(Settings::Screen) == 8 && fresh.choice(Settings::SampleRate) == 0); // 100 %, 44.1 kHz

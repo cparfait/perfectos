@@ -361,6 +361,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
         ProjectStore::View v;
         store_->view(v);
         if (v.settings_read) {
+            context_.resume_path = v.resume;
             ui_.settings.read(v.settings); settings_loaded = true; context_.send_click(); context_.send_repeat_velocity(); context_.send_mute_kind(); context_.send_slice_fade();
             main_volume_from_settings();
             if (ui_.settings.usage_log) context_.usage.start(now, (long long)std::time(nullptr), melodee_version(), ui_.settings.full_features);
@@ -371,7 +372,7 @@ void Shell::lights(SurfaceLights& lights, uint32_t now) {
                 store_->save_settings(ui_.settings.text());
             } else if (ui_.settings.language_at_start && !ui_.lesson && !ui_.menu) { // Perfect'OS: the language at each start, unless turned off
                 ui_.menu = menu_start_language_view; ui_.menu_row = uint8_t(ui_.settings.language % language_count);
-            }
+            } else if (!ui_.lesson && !ui_.menu) menu_start_next(context_);
         }
     }
     // The backlight stays as the stock app left it until Screen asks for less (and then follows it).

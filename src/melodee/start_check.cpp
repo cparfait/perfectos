@@ -41,7 +41,7 @@ int start_check(const char* folder) {
     auto settings_now = [&] { std::ifstream in(card / "settings"); std::stringstream text; text << in.rdbuf(); return text.str(); };
 
     // One start: the app as the runtime drives it, the store on its own thread as on the MPC.
-    auto start = [&](const std::string& name, auto then) {
+    auto start = [&](const std::string& name, bool opens, auto then) { // `opens`: the last project, without asking
         auto session = std::make_unique<Session>();
         session->audio.rate.store(44100);
         auto app = std::make_unique<MelodeeApp>();
@@ -67,9 +67,9 @@ int start_check(const char* folder) {
             e.input.pressed = false;
             app->surface(e); pump(300);
         };
-        for (int spent = 0; spent < 20000 && (c.project_path != saved.string() || c.ui.loading); spent += 50) pump(50);
+        for (int spent = 0; opens && spent < 20000 && (c.project_path != saved.string() || c.ui.loading); spent += 50) pump(50);
         pump(1500);
-        check(c.project_path == saved.string() && !c.ui.loading, name + ": the last project is in");
+        check(opens ? c.project_path == saved.string() && !c.ui.loading : c.project_path.empty(), name + (opens ? ": the last project is in" : ": no project is opened"));
         then(c, press, pump);
         pump(1500); // the settings reach the card
         run = false;
@@ -77,8 +77,8 @@ int start_check(const char* folder) {
     };
     auto again = [&](Context& c, auto& pump) { c.switch_to(*project, *bank, saved.string()); pump(1500); }; // a load that lands late
 
-    settings("language_asked=1\nlanguage=1\n");
-    start("a later start", [&](Context& c, auto& press, auto& pump) {
+    settings("language_asked=1\nlanguage=1\nask_project=0\n");
+    start("a later start", true, [&](Context& c, auto& press, auto& pump) {
         check(c.ui.menu == menu_start_language_view && c.ui.menu_row == 1, "the language cards are up, on the language in use");
         again(c, pump);
         check(c.ui.menu == menu_start_language_view && c.ui.menu_row == 1, "a project loaded under them leaves them up");
@@ -91,11 +91,11 @@ int start_check(const char* folder) {
         check(c.ui.menu == menu_closed, "a project loaded later opens nothing");
     });
     check(settings_now().find("language_at_start=0") != std::string::npos, "the card keeps it");
-    start("hidden", [&](Context& c, auto&, auto&) {
+    start("hidden", true, [&](Context& c, auto&, auto&) {
         check(c.ui.menu == menu_closed && c.ui.settings.language == 4, "no cards, the language kept");
     });
-    settings("");
-    start("the first start", [&](Context& c, auto& press, auto& pump) {
+    settings("ask_project=0\n");
+    start("the first start", true, [&](Context& c, auto& press, auto& pump) {
         check(c.ui.menu == menu_language_view, "the language cards are up");
         again(c, pump);
         check(c.ui.menu == menu_language_view, "a project loaded under them leaves them up");
@@ -105,6 +105,36 @@ int start_check(const char* folder) {
         press(B::TopLeft);
         check(c.ui.menu == menu_closed, "B1 skips it");
     });
+    settings("");
+    start("the first start, asking", false, [&](Context& c, auto& press, auto& pump) {
+        press(B::TopRight);
+        press(B::TopLeft);
+        check(c.ui.menu == menu_resume_view && c.ui.resume_name.data() == std::string("Mine"), "after WELCOME, the last project is offered");
+        press(B::TopRight);
+        pump(3000);
+        check(c.project_path == saved.string() && c.ui.menu == menu_closed, "B3 opens it");
+    });
+    settings("language_asked=1\n");
+    start("the language, then the project", false, [&](Context& c, auto& press, auto&) {
+        check(c.ui.menu == menu_start_language_view, "the language cards first");
+        press(B::TopLeft);
+        check(c.ui.menu == menu_resume_view, "then the last project is offered");
+        press(B::TopLeft);
+        check(c.ui.menu == menu_closed && c.project_path.empty(), "B1 stays on the empty one");
+    });
+    settings("language_asked=1\nlanguage_at_start=0\n");
+    start("the project alone", false, [&](Context& c, auto& press, auto&) {
+        check(c.ui.menu == menu_resume_view && c.ui.menu_row == 0, "the last project is offered at once");
+        press(B::TopMiddle);
+        check(c.ui.menu == menu_resume_view && !c.ui.settings.ask_project, "B2 opens it without asking from the next start");
+        c.ui.menu_row = 1;
+        press(B::TopRight);
+        check(c.ui.menu == menu_closed && c.project_path.empty(), "a new project");
+    });
+    check(settings_now().find("ask_project=0") != std::string::npos && settings_now().find("last=" + saved.string()) != std::string::npos, "the card keeps both the choice and the last project");
+    start("not asked", true, [&](Context& c, auto&, auto&) { check(c.ui.menu == menu_closed, "no cards"); });
+    settings("language_asked=1\nlanguage_at_start=0\nstart=" + saved.string() + '\n');
+    start("OPEN AT START", true, [&](Context& c, auto&, auto&) { check(c.ui.menu == menu_closed, "its own choice: not asked"); });
     std::printf(failures ? "start: %d failed\n" : "start ok\n", failures);
     return failures ? 1 : 0;
 }

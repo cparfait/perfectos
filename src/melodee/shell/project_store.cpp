@@ -661,6 +661,13 @@ void sort_projects(ProjectStore::View& v, bool by_name) {
     });
 }
 
+// The project last open is asked about (Settings::ask_project, on unless the file says not), unless one is set to OPEN AT START.
+bool ProjectStore::offers_last() const {
+    std::error_code error;
+    return !app_profile().stock_projects && !last.empty() && fs::exists(last, error) && (start.empty() || !fs::exists(start, error)) &&
+           ('\n' + settings).find("\nask_project=0\n") == std::string::npos;
+}
+
 void ProjectStore::service(Hardware& hardware) { service(hardware.platform); }
 
 void ProjectStore::service(const Platform& platform) {
@@ -691,6 +698,7 @@ void ProjectStore::service(const Platform& platform) {
             {
                 std::lock_guard<std::mutex> guard(lock);
                 known.settings = settings; known.settings_read = !root.empty();
+                if (!started && offers_last()) known.resume = last; // with the settings: the shell reads both at once
             }
             scan_sounds();
             lists_read();
@@ -708,7 +716,7 @@ void ProjectStore::service(const Platform& platform) {
                 auto* l = new LoadedProject {link, {}, read_file(temp_file), false, {}, {}, card_of(root)};
                 if (!l->bytes.empty()) load_stock(*l, temp_file);
                 if (l->bytes.empty() || !(handed = loaded.push(l))) delete l;
-            } else if (!started && !resume.empty() && fs::exists(resume, error)) {
+            } else if (!started && !offers_last() && !resume.empty() && fs::exists(resume, error)) {
                 auto* l = new LoadedProject {resume, {}, read_file(resume), false, {}, {}, card_of(root)};
                 if (!l->bytes.empty() && stock_project_path(resume)) load_stock(*l); // an .xpj as itself (app_profile.h)
                 if (l->bytes.empty() || !(handed = loaded.push(l))) delete l;

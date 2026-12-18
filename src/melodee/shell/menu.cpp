@@ -19,6 +19,8 @@
 #include "melodee/shell/sample_mode.h"
 #include "melodee/shell/stage_map.h"
 #include "melodee/shell/track_copy.h"
+#include <cstdio>
+#include <filesystem>
 
 namespace melodee {
 namespace {
@@ -140,6 +142,14 @@ void menu_open(Context& c) {
     if (ui.lesson) { ui.menu = menu_go_view; ui.menu_tile = 15; } // a lesson: GO, on LEAVE
 }
 
+void menu_start_next(Context& c) {
+    auto& ui = c.ui;
+    ui.menu = menu_closed; ui.menu_row = 0;
+    if (c.resume_path.empty()) return;
+    std::snprintf(ui.resume_name.data(), ui.resume_name.size(), "%s", std::filesystem::path(c.resume_path).stem().string().c_str());
+    ui.menu = menu_resume_view;
+}
+
 bool menu_button(Context& c, SurfaceButton b) {
     using B = SurfaceButton;
     auto& ui = c.ui;
@@ -154,12 +164,26 @@ bool menu_button(Context& c, SurfaceButton b) {
             if (b != B::TopLeft) ui.settings.language = uint8_t(ui.menu_row % language_count);
             if (c.store) c.store->save_settings(ui.settings.text());
             if (ui.menu == menu_language_view) { ui.menu = menu_welcome_view; ui.menu_row = 0; }
-            else ui.menu = menu_closed;
+            else menu_start_next(c);
+        }
+        return b != B::Play && b != B::Stop && b != B::Shift;
+    }
+    if (ui.menu == menu_resume_view) { // the last project: nothing is opened until asked. B1 SKIP stays on the empty one
+        if (b == B::TopMiddle) {
+            ui.settings.ask_project = !ui.settings.ask_project;
+            if (c.store) c.store->save_settings(ui.settings.text());
+        } else if (b == B::TopLeft) ui.menu = menu_closed;
+        else if (b == B::TopRight || b == B::WheelPush) {
+            const unsigned card = ui.menu_row % resume_cards;
+            ui.menu = menu_closed;
+            if (card == 0) { if (c.store) c.store->load(c.resume_path); }
+            else if (card == 1) c.start_new_project();
+            else c.open(PageId::Project);
         }
         return b != B::Play && b != B::Stop && b != B::Shift;
     }
     if (ui.menu == menu_welcome_view) { // Perfect'OS: the first start's ways in. B1 SKIP; B3 or Push takes the card in hand
-        if (b == B::TopLeft) ui.menu = menu_closed;
+        if (b == B::TopLeft) menu_start_next(c);
         else if (b == B::TopRight || b == B::WheelPush) {
             const unsigned way = ui.menu_row % 3;
             ui.menu = menu_closed;
@@ -213,6 +237,7 @@ void menu_wheel(Context& c, int delta) {
     auto& ui = c.ui;
     if (ui.menu == menu_learn_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % learn_rows) + delta, 0, int(learn_rows) - 1)); return; }
     if (ui.menu == menu_language_view || ui.menu == menu_start_language_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % language_count) + delta, 0, int(language_count) - 1)); return; }
+    if (ui.menu == menu_resume_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % resume_cards) + delta, 0, int(resume_cards) - 1)); return; }
     if (ui.menu == menu_welcome_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % 3) + delta, 0, 2)); return; }
     if (ui.menu == menu_help_view) { ui.menu_row = uint8_t(std::clamp(int(ui.menu_row % help_cards) + delta, 0, int(help_cards) - 1)); return; }
     if (ui.menu == menu_go_view) { ui.menu_tile = uint8_t(menu_tile_turn(ui, ui.menu_tile, delta)); return; }
