@@ -548,7 +548,7 @@ unsigned song_script() {
     auto with_shift = [&](B b) { button(B::Shift, true); tap(b); button(B::Shift, false); };
     auto undo = [&] { with_shift(B::Minus); };
     auto redo = [&] { with_shift(B::Plus); };
-    auto open_menu = [&] { button(B::WheelPush, true); wait(400); button(B::WheelPush, false); wait(20); }; // on HERE's first card
+    auto open_menu = [&] { button(B::WheelPush, true); wait(400); button(B::WheelPush, false); wait(20); tap(B::TopMiddle); }; // GO, then B2: HERE's first card
     auto hand = [&] { return ui.copying == UiState::Copying::Bars; };
     auto said = [&](const char* text) { return std::string(ui.notice) == text; };
 
