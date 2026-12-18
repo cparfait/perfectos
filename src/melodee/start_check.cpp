@@ -128,7 +128,7 @@ int start_check(const char* folder) {
         check(c.project_path == saved.string() && c.ui.menu == menu_closed, "B3 opens it");
     });
     settings("language_asked=1\n");
-    start("the language, then the project", false, [&](Context& c, auto& press, auto&) {
+    start("the language, then the project", false, [&](Context& c, auto& press, auto& pump) {
         check(c.ui.menu == menu_start_language_view, "the language cards first");
         press(B::TopLeft);
         check(c.ui.menu == menu_resume_view, "then the last project is offered");
