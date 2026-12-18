@@ -12,7 +12,7 @@ der AGPL-3.0. Alles, was Melodee kann, kann Perfect'OS auch.
 
 ## Was Perfect'OS ergänzt
 
-- Lektionen in neun Sprachen, beim ersten Start gewählt:
+- Lektionen in dreizehn Sprachen, beim ersten Start gewählt:
   [Sprache der Lektionen](guide/basics.md#sprache-der-lektionen),
   [Sprache](guide/settings.md#sprache)
 - Vertonte Lektionen unter **LEARN**: [Lektionen](guide/basics.md#lektionen)
@@ -24,7 +24,7 @@ der AGPL-3.0. Alles, was Melodee kann, kann Perfect'OS auch.
 - Ein Kit bringt sein Tempo mit: [Kit-Tempo](guide/kits-and-sampling.md#kit-tempo)
 - SD-Karten-Zugriff, der von selbst endet:
   [SD-Karten-Zugriff](guide/projects-and-files.md#sd-card-access)
-- Die Webseite in neun Sprachen, mit dem Display der MPC, Kit-Ordnern, Kit-Zips
+- Die Webseite in dreizehn Sprachen, mit dem Display der MPC, Kit-Ordnern, Kit-Zips
   und Expansions: [Die Webseite](guide/projects-and-files.md#die-webseite)
 - Beat-Train, ein Schlagzeugspiel auf den Pads, mit einem Demo-Song:
   [Beat-Train](guide/beat-train.md)

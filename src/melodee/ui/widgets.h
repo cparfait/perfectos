@@ -83,7 +83,7 @@ struct CardSheet {
     juce::String chip, title, detail;
     std::string picture; // a cover (ui/covers.h) before the title, the path it is for
     juce::Colour chip_colour = colour::text, accent = colour::text, detail_colour = colour::mid;
-    std::array<CardItem, 12> items {};
+    std::array<CardItem, 16> items {}; // Perfect'OS: thirteen languages on the first start's
     unsigned count = 0, current = 0;
     bool knobs = false;
 };

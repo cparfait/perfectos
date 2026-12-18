@@ -54,12 +54,13 @@ Per installare Perfect'OS:
    sulla traccia 1.
 5. La prima volta, Perfect'OS ti chiede la lingua delle lezioni: **English**
    (predefinita), **Français**, **Deutsch**, **Italiano**, **Español**,
-   **Polski**, **简体中文** (cinese), **日本語** (giapponese) o **한국어**
-   (coreano). Gira la manopola su una lingua e premilo (**B1** tiene l'inglese).
-   Poi si apre **LEARN**, l'elenco delle lezioni: premi per avviare la prima,
-   oppure premi **B1** due volte per andare al tuo progetto. Puoi cambiare la
-   lingua più tardi (vedi
-   [Lingua delle lezioni](guide/basics.md#lingua-delle-lezioni)).
+   **Polski**, **简体中文** (cinese), **日本語** (giapponese), **한국어**,
+   **Nederlands**, **Русский** (russo), **Українська** (ucraino) o
+   **Português** (coreano). Gira la manopola su una lingua e premilo (**B1**
+   tiene l'inglese). Poi si apre **LEARN**, l'elenco delle lezioni: premi per
+   avviare la prima, oppure premi **B1** due volte per andare al tuo progetto.
+   Puoi cambiare la lingua più tardi (vedi [Lingua delle
+   lezioni](guide/basics.md#lingua-delle-lezioni)).
 
 Perfect'OS non cambia niente nell'MPC. Per impedirgli di partire, cancella
 dalla scheda la cartella `autorun` e `autorun.sh`.

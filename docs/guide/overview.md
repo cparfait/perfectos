@@ -57,7 +57,7 @@ Around the project:
   **http://perfectos.local** while Perfect'OS runs. Its tabs are **Device**
   (the MPC's screen live, updates and plug-in zips), **Files** (the card's
   files, kits and expansions), **First steps** (the quickstart) and
-  **Manual** (this guide). The page speaks nine languages (see
+  **Manual** (this guide). The page speaks thirteen languages (see
   [The web page](projects-and-files.md#the-web-page)).
 - **Updates**: a release zip copied to the card, or sent from the web page,
   updates Perfect'OS (see [Update Perfect'OS](projects-and-files.md#update-perfectos)).
@@ -66,10 +66,10 @@ Around the project:
 
 On top of Melodee 0.18.1, Perfect'OS adds:
 
-- **Nine languages for the lessons**: English (the default), Français,
-  Deutsch, Italiano, Español, Polski, Chinese, Japanese and Korean. You pick one at first start (see
-  [Lesson language](basics.md#lesson-language) and
-  [Language](settings.md#language)).
+- **Thirteen languages for the lessons**: English (the default), Français,
+  Deutsch, Italiano, Español, Polski, Chinese, Japanese, Korean, Nederlands,
+  Russian, Ukrainian and Português. You pick one at first start (see [Lesson
+  language](basics.md#lesson-language) and [Language](settings.md#language)).
 - **Voiced lessons**: nine courses on **LEARN**, spoken in your language,
   with the pads the voice names lit (see [Lessons](basics.md#lessons)).
 - **MPC Quest**: eight practice games on **LEARN**'s last card, played on the
@@ -88,7 +88,7 @@ On top of Melodee 0.18.1, Perfect'OS adds:
 - **SD card access that ends by itself**: eject the card on the computer, or
   unplug the cable, and the MPC takes it back (see
   [SD card access](projects-and-files.md#sd-card-access)).
-- **A richer web page**: nine languages, the version in the header, the
+- **A richer web page**: thirteen languages, the version in the header, the
   MPC's screen live, whole kit folders, kit zips and MPC expansions sent in
   one go (see [The web page](projects-and-files.md#the-web-page)).
 - **Eleven plug-ins and 128 instruments**, installed on the card for you:

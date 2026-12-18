@@ -6,14 +6,14 @@ Perfect'OSは、Kerem Kilic（Ellic Studio）さんによるMelodee 0.18.1のフ
 
 ## Perfect'OSの追加機能
 
-- 9か国語のレッスン。最初の起動のときに選びます：[レッスンの言語](guide/basics.md#レッスンの言語)、[言語](guide/settings.md#言語)
+- 13か国語のレッスン。最初の起動のときに選びます：[レッスンの言語](guide/basics.md#レッスンの言語)、[言語](guide/settings.md#言語)
 - **LEARN** の音声つきレッスン：[レッスン](guide/basics.md#レッスン)
 - 別のOSで再起動：[ほかのOS](guide/basics.md#other-os)
 - **SHIFT** + **Pad 16** で、どのページからでもProjectを開きます：[Projectページ](guide/projects-and-files.md#projectページ)
 - キットのパッドへのオートサンプル：[パッドへのオートサンプル](guide/instrument-and-midi-tracks.md#パッドへのオートサンプル)
 - キットがテンポを持ってきます：[キットのテンポ](guide/kits-and-sampling.md#キットのテンポ)
 - 自動で終わるSDカードアクセス：[SDカードアクセス](guide/projects-and-files.md#sd-card-access)
-- 9か国語に対応したウェブページ。MPCの画面、キットフォルダ、キットのzip、エクスパンションにも対応しています：[ウェブページ](guide/projects-and-files.md#webページ)
+- 13か国語に対応したウェブページ。MPCの画面、キットフォルダ、キットのzip、エクスパンションにも対応しています：[ウェブページ](guide/projects-and-files.md#webページ)
 - パッドで遊ぶドラムゲームBeat-Train、デモソングつき：[Beat-Train](guide/beat-train.md)
 - MPC Quest、**LEARN** の最後のカードにある 8 つの練習ゲーム：
   [MPC Quest](guide/basics.md#mpc-quest)

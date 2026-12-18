@@ -206,9 +206,9 @@ be saved first (Project, **B1**).
 ### Lesson language
 
 The lessons speak English, Français, Deutsch, Italiano, Español, Polski, 简体中文 (Chinese),
-日本語 (Japanese) or 한국어 (Korean). English is the default.
-The voice, the course titles and the pages' help follow it; the rest of the
-screen stays in English.
+日本語 (Japanese), 한국어 (Korean), Nederlands, Русский (Russian), Українська
+(Ukrainian) or Português. English is the default. The voice, the course titles
+and the pages' help follow it; the rest of the screen stays in English.
 
 At first start, Perfect'OS asks for the language: the **LANGUAGE** cards
 show each language in its own words. Turn the encoder to one and push it, or

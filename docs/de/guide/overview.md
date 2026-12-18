@@ -62,7 +62,7 @@ Rund um das Projekt:
   **http://perfectos.local**, während Perfect'OS läuft. Ihre Tabs sind **Device**
   (das Display der MPC live, Updates und Plug-in-Zips), **Files** (die Dateien
   der Karte, Kits und Expansions), **First steps** (der Schnellstart) und
-  **Manual** (dieses Handbuch). Die Seite spricht neun Sprachen (siehe
+  **Manual** (dieses Handbuch). Die Seite spricht dreizehn Sprachen (siehe
   [Die Webseite](projects-and-files.md#die-webseite)).
 - **Updates**: Eine Release-Zip, auf die Karte kopiert oder von der Webseite
   geschickt, aktualisiert Perfect'OS (siehe
@@ -72,10 +72,11 @@ Rund um das Projekt:
 
 Zusätzlich zu Melodee 0.18.1 ergänzt Perfect'OS:
 
-- **Neun Sprachen für die Lektionen**: English (Standard), Français, Deutsch,
-  Italiano, Español, Polski, Chinesisch, Japanisch und Koreanisch. Du wählst
-  beim ersten Start eine (siehe
-  [Sprache der Lektionen](basics.md#sprache-der-lektionen) und
+- **Dreizehn Sprachen für die Lektionen**: English (Standard), Français, Deutsch,
+  Italiano, Español, Polski, Chinesisch, Japanisch, Koreanisch,
+  Niederländisch, Russisch, Ukrainisch und Portugiesisch. Du wählst beim
+  ersten Start eine (siehe [Sprache der
+  Lektionen](basics.md#sprache-der-lektionen) und
   [Sprache](settings.md#sprache)).
 - **Vertonte Lektionen**: neun Kurse unter **LEARN**, in deiner Sprache
   gesprochen, mit leuchtenden Pads, die die Stimme nennt (siehe
@@ -94,7 +95,7 @@ Zusätzlich zu Melodee 0.18.1 ergänzt Perfect'OS:
 - **SD-Karten-Zugriff, der von selbst endet**: Wirf die Karte am Computer aus
   oder zieh das Kabel, und die MPC nimmt sie zurück (siehe
   [SD-Karten-Zugriff](projects-and-files.md#sd-card-access)).
-- **Eine reichere Webseite**: neun Sprachen, die Version in der Kopfzeile, das
+- **Eine reichere Webseite**: dreizehn Sprachen, die Version in der Kopfzeile, das
   Display der MPC live, ganze Kit-Ordner, Kit-Zips und MPC-Expansions in einem
   Rutsch geschickt (siehe [Die Webseite](projects-and-files.md#die-webseite)).
 - **Elf Plug-ins und 128 Instrumente**, für dich auf der Karte installiert:

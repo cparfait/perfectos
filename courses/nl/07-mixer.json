@@ -1,0 +1,301 @@
+{
+  "id": "07-mixer",
+  "titre": "Mixer",
+  "minutes": 15,
+  "intro": "Je opent de mixer, stelt volume en pan in, deelt een reverb, zet een effect op een track en speelt live effecten.",
+  "lecons": [
+    {
+      "id": "preparer",
+      "titre": "Een beat om te mixen",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Denk aan een koor. Als de bassen twee keer zo hard zingen als nodig is, hoor je de sopranen niet meer. Mixen betekent elke track helpen zijn plek te vinden, zodat het geheel helder klinkt. Eerst hebben we een beat nodig die in een lus speelt.",
+          "termes": [
+            "mixer",
+            "piste"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Druk op Seq Record om klaar te staan voor de opname.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Druk op Play. Een maat metronoom maakt je klaar: dat is de voortel.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Wacht tot de voortel voorbij is."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2,
+            3
+          ],
+          "voix": "Speel een korte beat: de kick op pad 1, de snare op pad 2, de hi-hat op pad 3. Als je hem mooi vindt, druk je op de encoder."
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Druk nog eens op Seq Record om de opname te stoppen. Het afspelen gaat door. Laat het lopen tijdens de hele mix."
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "titre": "Volume en pan",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Houd Pad FX ingedrukt en druk op Knob FX. Dit is de mixer. Elke track is een strip, een verticale reep zoals op een mengpaneel, met zijn nummer, een meter die met het geluid meebeweegt, en zijn fader.",
+          "plus": "De mixer staat ook op pad 9, Mixer, op de pagina Go van het Menu."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "In de mixer spelen de pads geen geluiden: ze kiezen een kanaal. Sla op pad 1 om track 1 te selecteren, je drums. Zijn strip licht op.",
+          "plus": "Aan de encoder draaien gaat ook van de ene track naar de volgende. Een lege trackpad opent de kaartjes voor een nieuwe track."
+        },
+        {
+          "geste": "FADER, PLUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Beweeg de fader, de schuifregelaar op de machine: de track gaat omhoog of omlaag in de mix. Houd dan de plusknop ingedrukt. Het trackkaartje opent, met zijn fader, zijn pan en zijn sends. Houd min ingedrukt om terug te gaan naar de strips, en druk dan op de encoder.",
+          "plus": "Stel in een echt nummer elke track met zijn fader zo in dat geen enkele de andere overstemt. Het kaartje toont ook mute en solo."
+        },
+        {
+          "geste": "SHIFT + K1",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Pan plaatst het geluid tussen de linker en de rechter speaker. Is Sends niet verlicht, druk dan op B1. Houd dan Shift ingedrukt en draai aan K1: de drums schuiven naar links of naar rechts. Druk op de encoder om verder te gaan.",
+          "plus": "Met Shift toont de onderste rij pan, output en send D.",
+          "termes": [
+            "panoramique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "envoi",
+      "titre": "Een reverb delen",
+      "etapes": [
+        {
+          "geste": "PRESS PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Een send haalt een deel van het geluid van een track naar een bus, een apart kanaal met een gedeeld effect, als één concertzaal voor het hele koor. Druk op Pad Bank: de pads kiezen nu de bussen en de master.",
+          "termes": [
+            "envoi",
+            "bus"
+          ]
+        },
+        {
+          "geste": "TAP PAD 9",
+          "controle": {
+            "type": "Pad",
+            "id": 8
+          },
+          "voix": "Sla op pad 9. Bus A is geselecteerd.",
+          "plus": "Na Pad Bank zijn pad 1 tot 8 de submixen, 9 tot 12 de bussen A tot D, pad 15 de input en pad 16 de master."
+        },
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Druk op B1 om FX te tonen, de effectketen van de bus. Ga met de plusknop naar het plusteken en druk op de encoder om de effectkiezer te openen."
+        },
+        {
+          "geste": "PICK SPACE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai de encoder naar de familie Space, de reverbs, en druk erop."
+        },
+        {
+          "geste": "PICK REVERB",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai naar Reverb en druk op de encoder. De mixer komt terug, met de reverb op bus A. De fader stelt nu de return van de bus in, het bewerkte geluid dat in de mix terugkomt.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "SEND A, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1
+          ],
+          "voix": "Druk op Pad Bank om terug te gaan naar de tracks, en sla op pad 1. Druk op B1 tot Sends verlicht is, en draai dan K1 naar ongeveer dertig procent: de drums staan nu in een zaal. Druk op de encoder om verder te gaan.",
+          "plus": "De send van een kittrack stuurt de hele kit door. Gebruik voor één pad de padsends op de pagina Sample."
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "titre": "Effect en master",
+      "etapes": [
+        {
+          "geste": "B1, PLUS, PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Een insert zit midden in het pad van een track, als een filter op een cameralens. Druk op B1 om FX te tonen, ga met de plusknop naar het plusteken en druk dan op de encoder.",
+          "termes": [
+            "insert"
+          ]
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai de encoder naar Dirt, de familie die het geluid ruwer maakt, en druk erop."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Kies Drive en druk op de encoder. Alleen de drums worden vuiler en vervormder. De draaiknoppen K1 tot K3 stellen het effect bij."
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Tik kort op Mute. Het effect wordt grijs: het is omzeild. Tik nog eens om het weer aan te zetten. Heen en weer schakelen is de beste manier om een effect te beoordelen. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "MASTER COMP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            16
+          ],
+          "voix": "De hele mix komt samen in de master, de eindoutput. Druk op Pad Bank, sla op pad 16 en druk dan op B3. Dit is de mastercompressor, die het niveau gelijkmatiger maakt. Druk op de encoder om hem aan te zetten.",
+          "plus": "K1 stelt de hoeveelheid compressie in, K2 de ratio en K3 de snelheid. De lichtjes rechts van het scherm: rood betekent dat je dicht bij clipping zit.",
+          "termes": [
+            "master"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "titre": "Live effecten",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Druk op Sample om de mixer te verlaten. De pads spelen je geluiden weer."
+        },
+        {
+          "geste": "PRESS KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx"
+          },
+          "voix": "Druk op Knob FX. De draaiknoppen bedienen nu een effect dat je live kunt spelen, op elke pagina."
+        },
+        {
+          "geste": "PICK, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai de encoder om een effect te kiezen, en druk erop om het te laden."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Sla op een paar pads om ze door het effect te sturen, en draai dan aan K1, K2 en K3: het geluid verandert live. Druk nog eens op Knob FX om te verlaten, en druk dan op de encoder om verder te gaan.",
+          "plus": "B1 en B2 bewaren twee instellingen, A en B, en de fader gaat van de ene naar de andere. B3 omzeilt het effect."
+        },
+        {
+          "geste": "PAD FX, PUNCH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Druk op Pad FX. Elke pad wordt een eenmalig effect, een punch. Houd een pad ingedrukt: het effect speelt zolang je vasthoudt, dieper als je hard drukt. Druk dan op Sample zodat de pads weer je geluiden spelen, en druk op de encoder.",
+          "plus": "B2 kiest tussen de master en de geselecteerde track. B3, Keep, bewaart de punches van de laatste ronde in de clip."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Druk op Stop. Om een mix te beoordelen stel je jezelf drie vragen. Hoor ik elke track? Neemt één track alle ruimte in? Raken de lichtjes het rood? Luister ook op heel laag volume: een goede mix blijft helder."
+        }
+      ]
+    }
+  ]
+}

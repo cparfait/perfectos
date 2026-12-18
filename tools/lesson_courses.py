@@ -16,7 +16,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSES = sorted((ROOT / "courses/fr").glob("*.json"))
-LANGUAGES = ["en", "fr", "de", "it", "es", "pl", "zh", "ja", "ko"]  # Settings::language's order (shell/settings.h language_codes)
+LANGUAGES = ["en", "fr", "de", "it", "es", "pl", "zh", "ja", "ko", "nl", "ru", "uk", "pt"]  # Settings::language's order (shell/settings.h language_codes)
 # courses/<language>: the same courses in other words (titles and voice), the same steps as courses/fr; a language
 # without a course yet shows its English title.
 OUT = ROOT / "src/melodee/shell/lesson_courses.h"

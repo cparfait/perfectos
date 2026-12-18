@@ -28,21 +28,21 @@ Perfect'OSの**プロジェクト**には、次のものがあります。
 - **BasicとFull**：Perfect'OSは、このガイドのすべてのページが見える **Full** で始まります。**Basic** では、標準アプリのページに加えて、トラック、プラグイン、ミキサー、Songが見えます（[BasicとFull](settings.md#basicとfull)を見てください）。
 - **プラグイン**は、カードの `PerfectOS/Plugins` に入れます。プラグイン選択では、カードのどのフォルダからでも読み込めます（[プラグイン](plug-ins.md)を見てください）。
 - **カード**：Perfect'OSが作るものは、すべて `PerfectOS` フォルダにあります。たとえば、プロジェクトは `PerfectOS/Projects`、サンプルは `PerfectOS/Samples` です。Perfect'OSが、カードの最上位に必要とするフォルダは、ほかには `autorun` だけです（[カードのファイル](projects-and-files.md#カードのファイル)を見てください）。
-- **ウェブページ**：Perfect'OSが動いているあいだに、MPCをUSB-Cでコンピューターにつないで、**http://perfectos.local** を開きます。タブは、**Device**（MPCの画面のライブ表示、アップデート、プラグインのzip）、**Files**（カードのファイル、キット、エクスパンション）、**First steps**（クイックスタート）、**Manual**（このガイド）です。ページは9か国語に対応しています（[ウェブページ](projects-and-files.md#webページ)を見てください）。
+- **ウェブページ**：Perfect'OSが動いているあいだに、MPCをUSB-Cでコンピューターにつないで、**http://perfectos.local** を開きます。タブは、**Device**（MPCの画面のライブ表示、アップデート、プラグインのzip）、**Files**（カードのファイル、キット、エクスパンション）、**First steps**（クイックスタート）、**Manual**（このガイド）です。ページは13か国語に対応しています（[ウェブページ](projects-and-files.md#webページ)を見てください）。
 - **アップデート**：リリースzipをカードにコピーするか、ウェブページから送ると、Perfect'OSがアップデートされます（[Perfect'OSをアップデートする](projects-and-files.md#perfectosをアップデートする)を見てください）。
 
 ## Perfect'OSの追加機能
 
 Melodee 0.18.1に、Perfect'OSは次のものを加えます。
 
-- **レッスンの9か国語対応**：English（初期設定）、Français、Deutsch、Italiano、Español、Polski、中国語、日本語、韓国語。最初の起動のときに選びます（[レッスンの言語](basics.md#レッスンの言語)と[言語](settings.md#言語)を見てください）。
+- **レッスンの13か国語対応**：English（初期設定）、Français、Deutsch、Italiano、Español、Polski、中国語、日本語、韓国語、オランダ語、ロシア語、ウクライナ語、ポルトガル語。最初の起動のときに選びます（[レッスンの言語](basics.md#レッスンの言語)と[言語](settings.md#言語)を見てください）。
 - **音声つきのレッスン**：**LEARN** に9つのコースがあり、あなたの言語で話します。音声が名前を呼んだパッドが光ります（[レッスン](basics.md#レッスン)を見てください）。
 - **Other OS**：SampleBootのようなカードのブートメニューでMPCを再起動して、別のシステムを始めます（[Other OS](basics.md#other-os)と[終了](exit-and-troubleshooting.md#終了)を見てください）。
 - **どこでもSHIFT + Pad 16**：どのページでも、サンプルブラウザーや空のトラックでも、Projectが開きます（[Projectページ](projects-and-files.md#projectページ)を見てください）。
 - **パッドへのオートサンプル**：プラグインやインストゥルメントをサンプリングして、ノートごとに、新しいキットの別々のパッドに入れます（[パッドへのオートサンプル](instrument-and-midi-tracks.md#パッドへのオートサンプル)を見てください）。
 - **キットのテンポ**：キットを読み込むと、プロジェクトのテンポがキットのテンポになります（[キットのテンポ](kits-and-sampling.md#キットのテンポ)を見てください）。
 - **自動で終わるSDカードアクセス**：コンピューターでカードを取り出すか、ケーブルを抜くと、MPCがカードを取り戻します（[SDカードアクセス](projects-and-files.md#sd-card-access)を見てください）。
-- **より充実したウェブページ**：9か国語、ヘッダーのバージョン表示、MPCの画面のライブ表示、キットフォルダ全体、キットのzip、MPCのエクスパンションを、一度に送れます（[ウェブページ](projects-and-files.md#webページ)を見てください）。
+- **より充実したウェブページ**：13か国語、ヘッダーのバージョン表示、MPCの画面のライブ表示、キットフォルダ全体、キットのzip、MPCのエクスパンションを、一度に送れます（[ウェブページ](projects-and-files.md#webページ)を見てください）。
 - **11のプラグインと128のインストゥルメント**：カードに最初からインストールされます。スクラッチ、コード、シンセ、エフェクト、GeneralUser GS SoundFontです（[Perfect'OSに付属のプラグイン](plug-ins.md#perfectosに付いてくるプラグイン)を見てください）。
 - **ブートメニューでのアップデート**：アップデートは、Perfect'OSが動いている場所、つまりカードの最上位か、ブートメニューの下にインストールされます（[アップデートとブートメニュー](projects-and-files.md#アップデートとブートメニュー)を見てください）。
 

@@ -94,7 +94,7 @@ FORCE:
 # file the binary carries.
 WEB_INPUTS := tools/web_bundle.py $(wildcard src/melodee/web/static/*) docs/QUICKSTART.md docs/GUIDE.md \
 	$(wildcard docs/guide/*.md) $(wildcard docs/fr/premiers-pas/*.md) \
-	$(foreach l,fr de it es pl zh ja ko,$(wildcard docs/$(l)/*.md docs/$(l)/guide/*.md)) $(wildcard docs/images/*/*.png docs/images/*.png)
+	$(foreach l,fr de it es pl zh ja ko nl ru uk pt,$(wildcard docs/$(l)/*.md docs/$(l)/guide/*.md)) $(wildcard docs/images/*/*.png docs/images/*.png)
 build/gen/web_bundle.bin: $(WEB_INPUTS)
 	@mkdir -p build/gen
 	python3 tools/web_bundle.py $@

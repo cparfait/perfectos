@@ -6,14 +6,14 @@ Perfect'OS 是 Kerem Kilic（Ellic Studio）的 Melodee 0.18.1 的分支，采�
 
 ## Perfect'OS 增加了什么
 
-- 九种语言的课程，第一次启动时选择：[课程语言](guide/basics.md#课程语言)、[语言](guide/settings.md#语言)
+- 十三种语言的课程，第一次启动时选择：[课程语言](guide/basics.md#课程语言)、[语言](guide/settings.md#语言)
 - **LEARN** 里的配音课程：[课程](guide/basics.md#课程)
 - 重启到另一个系统：[Other OS](guide/basics.md#other-os)
 - **SHIFT** + **Pad 16** 在每个页面上都能打开 Project：[Project 页面](guide/projects-and-files.md#project-页面)
 - 自动采样到鼓组的打击垫上：[自动采样到打击垫](guide/instrument-and-midi-tracks.md#自动采样到打击垫)
 - 鼓组自带速度：[鼓组速度](guide/kits-and-sampling.md#鼓组的速度)
 - 会自动结束的 SD 卡访问：[SD 卡访问](guide/projects-and-files.md#sd-card-access)
-- 九种语言的网页，带 MPC 的屏幕、鼓组文件夹、鼓组 zip 和扩展包：[网页](guide/projects-and-files.md#网页)
+- 十三种语言的网页，带 MPC 的屏幕、鼓组文件夹、鼓组 zip 和扩展包：[网页](guide/projects-and-files.md#网页)
 - Beat-Train，打击垫上的鼓点游戏，带一首演示歌曲：[Beat-Train](guide/beat-train.md)
 - MPC Quest，**LEARN** 最后一张卡片上的八个练习游戏：
   [MPC Quest](guide/basics.md#mpc-quest)

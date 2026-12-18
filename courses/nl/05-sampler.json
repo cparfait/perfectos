@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "Samplen",
+  "minutes": 15,
+  "intro": "Je laadt een lus, bewaart het goede stuk, neemt je eigen geluid op, choppt de lus in slices en maakt er een nieuwe beat van.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Een sample laden",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Ik laad een kit. Stel je een bandrecorder voor met een schaar: je neemt een geluid op, knipt de band in stukken, en elk stuk speelt weer af onder een knop. Dat is samplen, het hart van de MPC. Het opgenomen geluid heet een sample.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Sla op pad 13, linksboven: die krijgt de lus. De browser laadt altijd op de laatste pad waarop je sloeg."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Druk op Sample Select. De samplebrowser opent, en bovenaan staat de pad die het bestand krijgt."
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B2, Preview, speelt elk bestand af zodra je erop staat. B3 wisselt tussen je kaart en de fabrieksgeluiden. Draai aan de encoder om te bladeren, en B1 gaat een map omhoog. Druk op de encoder om verder te gaan.",
+          "plus": "De fader stelt het niveau van de preview in. Bewaar je eigen bestanden het best in PerfectOS, Samples, op de kaart."
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. heeft een drumlus op je kaart gezet, in Samples. Draai de encoder naar het bestand Lesson Drum Loop. Sta je in een map, dan gaat B1 omhoog. Druk op de encoder als het geselecteerd is."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Druk op de encoder om de lus op pad 13 te laden."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Druk nog eens op Sample Select om de browser te sluiten.",
+          "plus": "In de browser laadt Shift plus een pad van 1 tot 15 het bestand op de volgende lege pad. Shift plus pad 16 opent altijd de pagina Project."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "Het goede stuk bewaren",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Trim stelt het begin en het einde van de sample in, om een stilte weg te halen of maar één slag te bewaren. Druk op B1, de linkerknop boven het scherm. De pagina Trim toont de golfvorm.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "Draai de draaiknop K1 om het begin later te zetten. Sla dan op pad 13 om alleen het stuk te horen dat je hebt bewaard.",
+          "plus": "Direct na K1 of K2 verplaatst de encoder het punt heel fijn. Shift plus K1 of K2 zoomt in op dat punt."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Draai K2 om het einde eerder te zetten. Sla na elke wijziging op de pad."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Je eigen geluid opnemen",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "Je kunt ook je eigen geluid opnemen. Druk op Sample Record. De pagina Record opent: K1 kiest de bron, K2 de lengte, K3 de startdrempel.",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "De pagina Record toont ook de ingangen. Voor een opname tekent hij ze als aansluitingen, en degene waarnaar je luistert gloeit. B2, FX, opent de effecten van de ingang: laat dat nu maar. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Draai K1 naar Mic, de ingebouwde microfoon, of naar Rear als er achter een bron is aangesloten. Met de microfoon doe je het best een koptelefoon in: de speaker valt stil terwijl je naar de microfoon luistert.",
+          "plus": "Shift plus K3 stelt de gain in. B1, Monitor, bepaalt hoe je de ingang hoort: Off, Auto of On."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "K3 stelt de drempel in: de opname wacht tot het geluid dit niveau overschrijdt voordat hij begint. Houd Shift ingedrukt en draai K3 om de gain van de ingang in te stellen als het geluid te zacht is. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Draai K2 naar Free: de opname duurt zo lang als nodig, en stopt ook vanzelf na een moment stilte."
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "Sla op pad 14 om de opname op deze pad te starten, en maak dan je geluid: klap in je handen, tik op een tafel, of zeg tsjak. De opname begint zodra het geluid over de drempel gaat.",
+          "plus": "Begint er niets? Zet K3 op Record lager, of verhoog de gain met Shift plus K3. De microfoon en de achteringangen kunnen niet tegelijk worden gebruikt."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Druk op Stop om de opname te beëindigen. Hij wordt op de kaart bewaard, in PerfectOS, Samples, Recorded.",
+          "plus": "Nog eens op de pad tikken stopt de opname ook. Sample Record stopt hem en opent meteen Trim."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Druk op Sample om terug te gaan naar de pagina Stage. Sla op pad 14: je hoort je geluid."
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "Chop in slices",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Terug naar de lus. Sla op pad 13 om hem te kiezen."
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Chop knipt de sample in stukken die slices heten, elk speelbaar op een pad. Druk op Chop. Je ziet de golfvorm en zijn knippunten, en de pads spelen de slices al.",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3 kiest hoe er geknipt wordt. Zet hem op Threshold: de MPC knipt bij elke aanslag, waar het geluid plotseling verandert, zoals bij elke drumslag.",
+          "plus": "Regions knipt in gelijke delen, Beats knipt op de tellen, Manual knipt waar je tikt, en Auto kiest voor je.",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en draai K3 om de drempel in te stellen. Een hoge drempel geeft weinig slices. Een lage drempel geeft er veel. Mik op ongeveer acht slices."
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "Sla een voor een op de pads: elk speelt een slice, in de volgorde van de lus. Elk knippunt valt waar de golf door nul gaat, zodat de slices niet klikken.",
+          "plus": "Een knip op de verkeerde plek? Sla op zijn pad en draai aan de encoder om het begin te verplaatsen. Shift plus de encoder springt van aanslag naar aanslag. Erase plus Chop verwijdert alle knippen.",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Druk op B3, To Pads, de rechterknop boven het scherm. De slices komen meteen op de lege pads, en de pagina Stage opent. Bovenaan staat waar ze naartoe zijn gegaan en hoeveel het er zijn."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "In het begin zijn de slices Poly: ze mogen elkaar overlappen. Om iets anders te kiezen, Mono, Kit of een andere bank, houd je B3 ingedrukt op de pagina Chop: het venster To Pads opent. Shift plus Min maakt ongedaan. Druk op de encoder om verder te gaan.",
+          "plus": "Mono speelt één slice tegelijk. Kit groepeert geluiden die op elkaar lijken. Als het kaartje Clip verlicht is, schrijft hij ook een clip die de oorspronkelijke lus afspeelt."
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "Een nieuwe beat",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "Een gechopte lus wordt een instrument. Start een lege clip: houd Seq ingedrukt en druk op pad 2. De pad licht fel op, en clip 2 loopt.",
+          "plus": "Een lege clip begint met de lengte van de clip die speelde.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Druk op Seq Record om de opname klaar te zetten."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Druk op Play en wacht tot de voortel voorbij is.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Maak je klaar om de slices in een andere volgorde te spelen dan in de oorspronkelijke lus."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Speel de slices door elkaar, sla er een paar over, herhaal er een paar. Stop met Seq Record, dan Stop. Je hebt zojuist echt gesampled. Druk op de encoder om af te sluiten."
+        }
+      ]
+    }
+  ]
+}

@@ -60,8 +60,8 @@ Autour du projet :
   liste les actions de la page et les 16 lieux, et ouvre les leçons (voir
   [Le Menu](basics.md)).
 - **Les leçons** (**LEARN**) : des cours guidés à voix haute, sur le MPC, en
-  neuf langues (English, Français, Deutsch, Italiano, Español, Polski,
-  chinois, japonais et coréen). Perfect'OS
+  treize langues (English, Français, Deutsch, Italiano, Español, Polski,
+  chinois, japonais, coréen, néerlandais, russe, ukrainien et portugais). Perfect'OS
   te demande la langue au premier démarrage (voir
   [La langue des leçons](settings.md#la-langue-des-leçons)). Les pages du MPC
   restent en anglais.

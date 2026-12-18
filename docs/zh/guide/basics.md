@@ -139,7 +139,7 @@ Sample 和 Stems 两门课用了两段免版税的循环，**Lesson Drum Loop** 
 
 ### 课程语言
 
-课程可以讲 English、Français、Deutsch、Italiano、Español、Polski、简体中文（Chinese）、日本語（Japanese）或 한국어（Korean）。English 是默认的。声音、课程标题和页面的帮助都跟着它走；屏幕的其余部分保持英语。
+课程可以讲 English、Français、Deutsch、Italiano、Español、Polski、简体中文（Chinese）、日本語（Japanese）、한국어（Korean）、Nederlands、Русский（Russian）、Українська（Ukrainian）或 Português。English 是默认的。声音、课程标题和页面的帮助都跟着它走；屏幕的其余部分保持英语。
 
 第一次启动时，Perfect'OS 会问语言：**LANGUAGE** 卡片用各自的语言显示每一种语言。转动转轮选一个，再按下，或者按 **B3**（**PICK**）。**B1** 保持英语。接着 **WELCOME** 卡片用课程的语言给出三种开始方式：**Play the demo**（一个新工程，打击垫上是 "Le Cercle" 的鼓组）、**First lesson**（Welcome 课）或 **A kit from a song**（提醒你在电脑上打开 perfectos.local）。转动转轮，再按下，或按 **B3**（**OK**）。**B1**（**SKIP**）跳过。第一次启动时，Perfect'OS 还会切换到 **Basic**（见 [Basic 和 Full](settings.md#basic-和-full)）。
 

@@ -24,8 +24,9 @@ their authors may use, are not in this fork.
 
 The lessons' spoken steps (made by `courses/make_voice.py` into `build/voice/`,
 shipped in release zips as `autorun/perfectos/lessons/`) are synthetic:
-Piper (GPL-3.0) for French, English, German, Italian, Spanish and Polish (the
-English files are CC BY-NC-SA 4.0, non-commercial); Kokoro (Apache-2.0) for Chinese and Japanese;
+Piper (GPL-3.0) for French, English, German, Italian, Spanish, Polish, Dutch,
+Russian, Ukrainian and Portuguese (the English files are CC BY-NC-SA 4.0,
+non-commercial); Kokoro (Apache-2.0) for Chinese and Japanese;
 Supertonic 3 (Open RAIL-M) for Korean. The programs only make the files, and
 neither they nor the voice models are in this repository. `courses/VOICE.txt`
 names each voice, with its licence, and travels with the files as

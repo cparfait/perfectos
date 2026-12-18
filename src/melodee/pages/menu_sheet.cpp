@@ -68,7 +68,8 @@ void draw_menu(Paint& p, const Snapshot& s) {
         static const char* const own[language_count][2] { // each language in its own words, UTF-8
             {"English", "LESSONS IN ENGLISH"}, {"Fran\xc3\xa7" "ais", "LE\xc3\x87ONS EN FRAN\xc3\x87" "AIS"},
             {"Deutsch", "LEKTIONEN AUF DEUTSCH"}, {"Italiano", "LEZIONI IN ITALIANO"}, {"Espa\xc3\xb1" "ol", "LECCIONES EN ESPA\xc3\x91" "OL"},
-            {"Polski", "LEKCJE PO POLSKU"}, {"简体中文", "中文课程"}, {"日本語", "日本語のレッスン"}, {"한국어", "한국어 레슨"}};
+            {"Polski", "LEKCJE PO POLSKU"}, {"简体中文", "中文课程"}, {"日本語", "日本語のレッスン"}, {"한국어", "한국어 레슨"},
+            {"Nederlands", "LESSEN IN HET NEDERLANDS"}, {"Русский", "УРОКИ НА РУССКОМ"}, {"Українська", "УРОКИ УКРАЇНСЬКОЮ"}, {"Português", "LIÇÕES EM PORTUGUÊS"}};
         for (unsigned n = 0; n < language_count; ++n)
             m.items[n] = card_item(Icon::Play, juce::String::fromUTF8(own[n][0]), juce::String::fromUTF8(own[n][1]));
         m.detail = "TURN, THEN PUSH"; m.detail_colour = colour::mid;
@@ -89,7 +90,11 @@ void draw_menu(Paint& p, const Snapshot& s) {
             {{"Zagraj demo", "LE CERCLE NA PADACH"}, {"Pierwsza lekcja", "PODSTAWY"}, {"Zrób zestaw", "NA PC: perfectos.local"}},
             {{"播放演示", "LE CERCLE 鼓组"}, {"第一课", "一步一步学基础"}, {"制作鼓组", "在电脑上：perfectos.local"}},
             {{"デモを鳴らす", "LE CERCLE のキット"}, {"最初のレッスン", "基本を一歩ずつ"}, {"キットを作る", "PC で：perfectos.local"}},
-            {{"데모 연주", "LE CERCLE 킷"}, {"첫 레슨", "기초를 차근차근"}, {"킷 만들기", "PC에서: perfectos.local"}}};
+            {{"데모 연주", "LE CERCLE 킷"}, {"첫 레슨", "기초를 차근차근"}, {"킷 만들기", "PC에서: perfectos.local"}},
+            {{"Demo spelen", "LE CERCLE, KIT OP PADS"}, {"Eerste les", "DE BASIS, STAP VOOR STAP"}, {"Maak een kit", "OP DE PC: perfectos.local"}},
+            {{"Играть демо", "LE CERCLE, КИТ НА ПЭДАХ"}, {"Первый урок", "ОСНОВЫ ШАГ ЗА ШАГОМ"}, {"Сделать кит", "НА ПК: perfectos.local"}},
+            {{"Демо", "LE CERCLE, КІТ НА ПЕДАХ"}, {"Перший урок", "ОСНОВИ КРОК ЗА КРОКОМ"}, {"Створіть кіт", "НА ПК: perfectos.local"}},
+            {{"Tocar a demo", "LE CERCLE, KIT NOS PADS"}, {"Primeira lição", "O BÁSICO, PASSO A PASSO"}, {"Fazer um kit", "NO PC: perfectos.local"}}};
         static const Icon icons[3] {Icon::Play, Icon::Check, Icon::Pads};
         const auto& here = ways[ui.settings.language % language_count];
         for (unsigned n = 0; n < 3; ++n) m.items[n] = card_item(icons[n], juce::String::fromUTF8(here[n][0]), juce::String::fromUTF8(here[n][1]));

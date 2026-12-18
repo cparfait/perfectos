@@ -12,7 +12,7 @@ licenza AGPL-3.0. Tutto quello che fa Melodee, lo fa anche Perfect'OS.
 
 ## Cosa aggiunge Perfect'OS
 
-- Lezioni in nove lingue, scelte al primo avvio:
+- Lezioni in tredici lingue, scelte al primo avvio:
   [Lingua delle lezioni](guide/basics.md#lingua-delle-lezioni),
   [Lingua](guide/settings.md#lingua)
 - Lezioni con la voce su **LEARN**: [Lezioni](guide/basics.md#lezioni)
@@ -24,7 +24,7 @@ licenza AGPL-3.0. Tutto quello che fa Melodee, lo fa anche Perfect'OS.
 - Un kit porta con sé il suo tempo: [Tempo del kit](guide/kits-and-sampling.md#il-tempo-del-kit)
 - Accesso alla scheda SD che finisce da solo:
   [Accesso alla scheda SD](guide/projects-and-files.md#sd-card-access)
-- La pagina web in nove lingue, con lo schermo dell'MPC, le cartelle dei kit,
+- La pagina web in tredici lingue, con lo schermo dell'MPC, le cartelle dei kit,
   gli zip dei kit e le espansioni:
   [La pagina web](guide/projects-and-files.md#la-pagina-web)
 - Beat-Train, un gioco di batteria sui pad, con un brano dimostrativo:

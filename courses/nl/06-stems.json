@@ -1,0 +1,267 @@
+{
+  "id": "06-stems",
+  "titre": "Stems",
+  "minutes": 15,
+  "intro": "Je splitst een lus in drums, bas, muziek en zang, speelt die delen en zet ze op mute, en bevriest dan het geluid van een pad met zijn effecten.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Een lus laden",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Stel je een taart voor die net uit de oven komt: alles zit door elkaar. Een lus uit een plaat is net zo. De functie Stems haalt dat uit elkaar en geeft je de ingrediënten terug: drums, bas, muziek en zang. Het gebeurt allemaal op de MPC, zonder computer. We beginnen met een lus te laden.",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Sla op pad 13, linksboven. Daar komt de lus."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Druk op Sample Select. De bestandsbrowser opent, en bovenaan staat de pad die het bestand gaat krijgen.",
+          "plus": "B3 wisselt van de SD-kaart naar de fabrieksgeluiden van de MPC. B2 zet de preview aan: elk bestand speelt af zodra je erop staat.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Perfect O.S. heeft een testlus op je kaart gezet, in Samples: drums, bas, akkoorden en een stem, alles door elkaar. Draai de encoder naar het bestand Lesson Stems Loop. Sta je in een map, dan gaat B1 omhoog. Druk op de encoder als het geselecteerd is."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Druk op de encoder om de lus op pad 13 te laden. Sla op de pad: je hoort hem."
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "De lus splitsen",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Druk op B1, de linkerknop boven het scherm. De pagina Trim opent, met de golfvorm van je lus.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "Houd Shift ingedrukt en druk op B3, de rechterknop. Het venster Stems toont vier vakken, Drums, Bass, Music en Vocals, met de lege pad waar elk deel naartoe gaat, en hoe lang het duurt.",
+          "plus": "B2, Best, staat in het begin aan: scheiding tot 16 kilohertz in twee rondes. Uit is het ongeveer drie keer sneller, maar beperkt tot 11 kilohertz. Je hebt een sample nodig van minstens één seconde en vier lege pads."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Onthoud de getoonde padnummers en druk dan op B3, Separate. De taak draait op de achtergrond. Reken op minder dan een minuut voor een lus van ongeveer vijftien seconden.",
+          "plus": "Om halverwege te stoppen ga je terug naar het venster Stems en druk je op B1, Cancel."
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "Even geduld. De MPC draait een klein neuraal netwerk, zonder internet. Je kunt intussen gewoon doorspelen."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Het is klaar. De vier delen staan op de lege pads na je lus, vaak in de volgende bank. Druk op de plusknop om van bank te wisselen, en op min om terug te gaan. Sla ze een voor een: drums, bas, muziek, dan zang. Druk op de encoder om verder te gaan.",
+          "plus": "Elke stem speelt zoals de oorspronkelijke pad: hetzelfde begin, hetzelfde einde, dezelfde stemming. De bestanden staan in PerfectOS, Samples, Stems.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Sla nu op alle vier de pads tegelijk. Je hoort je oorspronkelijke lus, weer samengevoegd. Apart laten ze je de zang bewaren zonder de drums, of de drums alleen om ze te choppen. Druk op de encoder om verder te gaan.",
+          "plus": "Eén keer Shift plus min, ongedaan maken, haalt alle vier de pads in één keer weg."
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "Mute en solo",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Druk op Mute. Nu zet een slag op een pad hem op mute of weer aan, in plaats van hem te spelen. Er wordt niets gewist.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Sla op de zangpad. Hij licht rood op: hij staat op mute. Houd dan Shift ingedrukt en sla op de baspad. Dat is solo: je hoort alleen de bas. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Houd Shift ingedrukt en druk op Mute om alles weer aan te zetten, en druk dan op Mute om de mutemodus te verlaten. Sla dan op de drumpad om hem te selecteren, en druk op de encoder."
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "Een pad bevriezen",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Tweede idee: in plaats van te splitsen bevriezen we. Als een pad klinkt zoals je wilt, met zijn effecten, kun je er een nieuwe sample van maken, als een foto van een mooi opgemaakt gerecht. Voor één enkele pad heet dit Flatten. Druk op de encoder om verder te gaan.",
+          "plus": "Bevriezen maakt effectslots en rekenkracht vrij, en laat je een bewerkt geluid weer bewerken als een gloednieuwe sample.",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "Houd Shift ingedrukt en druk op Knob FX. Je ziet een effectketen, een rij slots waar het geluid van het ene effect naar het volgende gaat.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Druk op B3 tot bovenaan de naam van je pad staat, bijvoorbeeld PAD B01. Dat is de eigen keten van de pad, met vier slots. Ga dan met de plusknop naar het plusteken en druk op de encoder.",
+          "plus": "B3 stapt van de ene keten naar de volgende: de track, een bus, de master, en dan de laatste pad waarop je sloeg."
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "De effectkiezer is open. De effecten zijn gesorteerd in families. Draai de encoder naar Dirt, de familie die het geluid ruwer maakt, en druk erop."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Draai de encoder naar Drive en druk erop. Sla op de pad: zijn geluid is nu vervormd."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Draai aan de draaiknop K1, onder het scherm, om het effect bij te stellen. Sla op de pad om te luisteren.",
+          "plus": "K2 en K3 stellen de andere waarden van het effect in."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en druk op B1, Flatten. De MPC speelt de pad één keer af en neemt het geluid, effect inbegrepen, op als nieuwe sample op diezelfde pad. De keten wordt leeggemaakt.",
+          "plus": "Het bevroren geluid wordt bewaard in Samples, Flattened. Het volume, de pan en de sends van de pad veranderen niet."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Sla op de pad. Het is hetzelfde geluid, maar het effect zit er nu in. Bevalt het resultaat niet, houd dan Shift ingedrukt en druk op min om ongedaan te maken. Druk op de encoder om verder te gaan."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "Resamplen",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            11
+          ],
+          "voix": "Nog een laatste gereedschap, resamplen: opnemen wat de MPC speelt om er een sample van te maken. Houd in je project Shift ingedrukt, sla op pad 11, en dan op een lege pad. Je hele clip komt op die pad terecht, klaar om met Chop te choppen. Druk op de encoder om af te sluiten.",
+          "plus": "Resample neemt de geselecteerde clip op met alle tracks die spelen. Op de pagina Song neemt hij het hele nummer op.",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}

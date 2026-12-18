@@ -1,0 +1,150 @@
+{
+  "id": "00-bienvenue",
+  "titre": "Bem-vindo",
+  "minutes": 5,
+  "intro": "Descobre o que é uma MPC, o que o Perfect'OS lhe acrescenta, os teus primeiros sons nos pads e como funcionam as lições.",
+  "lecons": [
+    {
+      "id": "lecons",
+      "titre": "As lições",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Bem-vindo ao Perfect O.S.. Enquanto carrego um kit de bateria, fica à vontade. Liga os auscultadores ou as colunas e põe o grande botão Main Volume, à esquerda do ecrã, a cerca de um quarto.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Eis como funcionam as lições. No topo do ecrã, algumas palavras dizem-te o que fazer, e o botão ou o pad a usar pisca. Entretanto, os outros botões não fazem nada. Para ouvir de novo uma explicação, roda o codificador para a esquerda. Prime o codificador para continuar.",
+          "plus": "B1 a B3, Shift, menos e mais, os botões rotativos e o codificador não têm luz: o seu passo aparece no ecrã."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Nada do que fizeres durante uma lição é guardado: podes experimentar tudo. Para sair, mantém o codificador premido um instante: o Menu abre-se. O pad 16, Leave, pára a lição, e B1 fecha o Menu. Prime o codificador para continuar."
+        }
+      ]
+    },
+    {
+      "id": "mpc",
+      "titre": "A MPC e o Perfect'OS",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Uma MPC são três máquinas numa só caixa. Um sampler, que guarda sons gravados chamados samples. Uma caixa de ritmos, para tocar esses sons em dezasseis pads. E um sequenciador, que repete em loop o que tocaste. Prime o codificador para continuar.",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "A Akai lançou a primeira MPC no final dos anos mil novecentos e oitenta. Os produtores de hip-hop adotaram-na para cortar discos e voltar a tocar os pedaços nos pads. Hoje, encontra-se em quase todos os estilos. Prime o codificador para continuar."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "O Perfect O.S. funciona a partir do cartão microSD, em vez da aplicação original. É uma versão derivada do Melodee, a aplicação criada por Kerem Kiliç, da Ellic Studio. Não muda nada na MPC: tira o cartão e ela volta a ser como era. Prime o codificador para continuar."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "O Perfect O.S. acrescenta dezasseis pistas por projeto, instrumentos plug-in, um mixer, efeitos, um looper e um modo Song para arranjar uma música. Também consegue separar uma música em bateria, baixo, música e vozes. Prime o codificador para continuar.",
+          "plus": "Quando a MPC está ligada por USB-C, a página web http://perfectos.local transfere ficheiros e mostra o manual.",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "titre": "Primeiros sons",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Vamos experimentar já. Bate no pad 1, o quadrado de borracha em baixo à esquerda. Ouves um bombo. Se estiver baixo demais, aumenta devagar o Main Volume.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Agora bate no pad 2, mesmo à sua direita. É a tarola. Bate mais forte, depois mais suave: o pad sente a tua força, como a tecla de um piano.",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "O pad 16 fica mesmo em cima, à direita. Bate nele. Cada pad toca o seu próprio som, e os dezasseis juntos formam um kit.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Toca à vontade nos pads, o tempo que quiseres. Tenta um bum no pad 1 e uma pancada no pad 2, um a seguir ao outro. Quando acabares, prime o codificador para continuar."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "As próximas lições mostram-te a máquina, depois como tocar um kit, gravar um beat, carregar os teus samples, cortá-los e misturar as tuas pistas. Faz por ordem. Encontras as lições no Menu, em B3, Go, depois no pad 16, Learn. Prime o codificador para terminar."
+        }
+      ]
+    }
+  ]
+}

@@ -48,7 +48,8 @@ def slug(text):
 
 def translated(language):
     """docs/<language> holds the whole manual."""
-    return all((DOCS / language / name).is_file() for name in ("GUIDE.md", "QUICKSTART.md"))
+    return all((DOCS / language / name).is_file() for name in ["GUIDE.md", "QUICKSTART.md", "cheat-sheet.md"]
+               + ["guide/" + path.name for path in (DOCS / "guide").glob("*.md")])
 
 
 def page_of(path):

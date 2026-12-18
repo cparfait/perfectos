@@ -431,9 +431,9 @@ Ha queste schede:
   altre lingue questa scheda apre l'avvio rapido) e questa guida, con una
   ricerca. Funzionano senza connessione a internet.
 
-La pagina parla nove lingue. Sceglierne una con **FR**, **EN**, **DE**,
-**IT**, **ES**, **PL**, **中文**, **日本語** o **한국어** in alto a destra; il
-browser la ricorda. Il manuale e l'avvio rapido la seguono.
+La pagina parla tredici lingue. Sceglierne una nell'elenco in alto a destra,
+sotto la sua bandiera; il browser la ricorda. Il manuale e l'avvio rapido la
+seguono.
 
 Per Screen Mirror in un browser o in OBS, apri **perfectos.local/mirror**
 (vedi [Screen Mirror](settings.md#screen-mirror)). **perfectos.local/storage**

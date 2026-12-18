@@ -54,12 +54,14 @@ So installierst du Perfect'OS:
    einem neuen Projekt auf Spur 1.
 5. Beim ersten Mal fragt Perfect'OS nach der Sprache der Lektionen:
    **English** (Standard), **Français**, **Deutsch**, **Italiano**,
-   **Español**, **Polski**, **简体中文** (Chinesisch), **日本語** (Japanisch)
-   oder **한국어** (Koreanisch). Dreh den Drehregler auf eine Sprache und
-   drück ihn (**B1** behält Englisch). Danach öffnet sich **LEARN**, die Liste
-   der Lektionen: Drück, um die erste zu starten, oder drück zweimal **B1**,
-   um zu deinem Projekt zu gehen. Die Sprache kannst du später ändern (siehe
-   [Sprache der Lektionen](guide/basics.md#sprache-der-lektionen)).
+   **Español**, **Polski**, **简体中文** (Chinesisch), **日本語** (Japanisch),
+  **한국어** (Koreanisch), **Nederlands**, **Русский** (Russisch),
+  **Українська** (Ukrainisch) oder **Português**. Dreh den Drehregler auf eine
+  Sprache und drück ihn (**B1** behält Englisch). Danach öffnet sich
+  **LEARN**, die Liste der Lektionen: Drück, um die erste zu starten, oder
+  drück zweimal **B1**, um zu deinem Projekt zu gehen. Die Sprache kannst du
+  später ändern (siehe [Sprache der
+  Lektionen](guide/basics.md#sprache-der-lektionen)).
 
 Perfect'OS ändert nichts an der MPC selbst. Damit es nicht mehr startet,
 lösch den Ordner `autorun` und die Datei `autorun.sh` von der Karte.

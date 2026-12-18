@@ -1,0 +1,267 @@
+{
+  "id": "06-stems",
+  "titre": "Stems",
+  "minutes": 15,
+  "intro": "Vais separar um loop em bateria, baixo, música e vozes, tocar e silenciar essas partes e depois congelar o som de um pad com os seus efeitos.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Carregar um loop",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Imagina um bolo acabado de sair do forno: tudo está misturado. Um loop tirado de um disco é igual. A função Stems desmistura-o e devolve-te os ingredientes: bateria, baixo, música e vozes. Tudo acontece na MPC, sem computador. Comecemos por carregar um loop.",
+          "termes": [
+            "stems",
+            "boucle"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Bate no pad 13, em cima à esquerda. É lá que o loop vai ficar."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Prime Sample Select. O navegador de ficheiros abre-se e o cabeçalho mostra o pad que vai receber o ficheiro.",
+          "plus": "B3 passa do cartão SD para os sons de fábrica da MPC. B2 liga a pré-escuta: cada ficheiro toca quando passas por ele.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "O Perfect O.S. pôs um loop de teste no teu cartão, em Samples: bateria, baixo, acordes e uma voz, tudo misturado. Roda o codificador até ao ficheiro Lesson Stems Loop. Se estiveres dentro de uma pasta, B1 sobe. Quando estiver selecionado, prime o codificador."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Prime o codificador para carregar o loop no pad 13. Bate no pad: ouves-o."
+        }
+      ]
+    },
+    {
+      "id": "separer",
+      "titre": "Separar o loop",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Prime B1, o botão da esquerda por cima do ecrã. A página Trim abre-se, com a forma de onda do teu loop.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "SHIFT + B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight",
+            "avec": "Shift",
+            "page": "Stems"
+          },
+          "voix": "Mantém Shift e prime B3, o botão da direita. A janela Stems mostra quatro caixas, Drums, Bass, Music e Vocals, com o pad vazio onde cada parte vai ficar, e quanto tempo vai demorar.",
+          "plus": "B2, Best, está ligado no início: separação até 16 quilohertz em duas passagens. Em Off, é cerca de três vezes mais rápido mas limitado a 11 quilohertz. Precisas de um sample de pelo menos um segundo e de quatro pads vazios."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Fixa os números dos pads mostrados e depois prime B3, Separate. O trabalho corre em segundo plano. Conta com menos de um minuto para um loop de cerca de quinze segundos.",
+          "plus": "Para parar a meio, volta à janela Stems e prime B1, Cancel."
+        },
+        {
+          "geste": "SEPARATING",
+          "controle": {
+            "type": "Etat",
+            "quoi": "stems_done"
+          },
+          "voix": "Aguarda um pouco. A MPC está a executar uma pequena rede neuronal, sem internet. Podes continuar a tocar entretanto."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Está pronto. As quatro partes estão nos pads vazios a seguir ao teu loop, muitas vezes no banco seguinte. Prime o botão mais para mudar de banco, e menos para voltar. Bate nelas uma a uma: bateria, baixo, música e depois vozes. Prime o codificador para continuar.",
+          "plus": "Cada stem toca como o pad original: mesmo início, mesmo fim, mesma afinação. Os ficheiros ficam guardados em PerfectOS, Samples, Stems.",
+          "termes": [
+            "banque"
+          ]
+        },
+        {
+          "geste": "ALL 4, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Agora bate nos quatro pads ao mesmo tempo. Ouves o teu loop original, reconstituído. Mantidas separadas, permitem-te guardar as vozes sem a bateria, ou só a bateria para a cortares em chops. Prime o codificador para continuar.",
+          "plus": "Um único Shift mais menos, anular, remove os quatro pads de uma vez."
+        }
+      ]
+    },
+    {
+      "id": "couper",
+      "titre": "Mute e solo",
+      "etapes": [
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Prime Mute. Agora bater num pad silencia-o ou volta a ligá-lo, em vez de o tocar. Nada é apagado.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "MUTE, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Bate no pad das vozes. Acende-se a vermelho: está silenciado. Depois mantém Shift e bate no pad do baixo. Isso é solo: só ouves o baixo. Prime o codificador para continuar."
+        },
+        {
+          "geste": "EXIT, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Mantém Shift e prime Mute para voltar a ligar tudo, depois prime Mute para sair do modo mute. Depois bate no pad da bateria para o selecionar e prime o codificador."
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "titre": "Congelar um pad",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Segunda ideia: em vez de separar, congelamos. Quando um pad soa como gostas, com os seus efeitos, podes transformá-lo num sample novo, como uma fotografia de um prato bem apresentado. Para um único pad, chama-se Flatten. Prime o codificador para continuar.",
+          "plus": "Congelar liberta espaços de efeitos e poder de processamento, e permite retrabalhar um som transformado como um sample novo em folha.",
+          "termes": [
+            "flatten",
+            "resample"
+          ]
+        },
+        {
+          "geste": "SHIFT + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "Shift",
+            "page": "Rack"
+          },
+          "voix": "Mantém Shift e prime Knob FX. Vês uma cadeia de efeitos, uma fila de espaços onde o som passa de um efeito para o seguinte.",
+          "termes": [
+            "effet"
+          ]
+        },
+        {
+          "geste": "B3 TO PAD CHAIN",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Prime B3 até o cabeçalho nomear o teu pad, por exemplo PAD B01. É a cadeia própria do pad, com quatro espaços. Depois vai até ao mais com o botão mais, e prime o codificador.",
+          "plus": "B3 passa de uma cadeia à seguinte: a pista, um bus, o master, depois o último pad em que bateste."
+        },
+        {
+          "geste": "PICK DIRT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "O seletor de efeitos está aberto. Os efeitos estão organizados por famílias. Roda o codificador até Dirt, a família que torna o som áspero, e prime-o."
+        },
+        {
+          "geste": "PICK DRIVE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda o codificador até Drive e prime-o. Bate no pad: o seu som está agora distorcido."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Roda o botão K1, por baixo do ecrã, para ajustar o efeito. Bate no pad para ouvir.",
+          "plus": "K2 e K3 ajustam os outros valores do efeito."
+        },
+        {
+          "geste": "SHIFT + B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft",
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e prime B1, Flatten. A MPC toca o pad uma vez e grava o som, efeito incluído, como um sample novo nesse mesmo pad. A cadeia fica vazia.",
+          "plus": "O som congelado fica guardado em Samples, Flattened. O volume, o pan e os sends do pad não mudam."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Bate no pad. É o mesmo som, mas com o efeito incorporado. Se não gostares do resultado, mantém Shift e prime menos para anular. Prime o codificador para continuar."
+        }
+      ]
+    },
+    {
+      "id": "resample",
+      "titre": "Resample",
+      "etapes": [
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            11
+          ],
+          "voix": "Uma última ferramenta, o resampling: gravar o que a MPC toca para o transformar num sample. No teu projeto, mantém Shift, bate no pad 11 e depois num pad vazio. O teu clip inteiro aterra nesse pad, pronto a ser cortado com Chop. Prime o codificador para terminar.",
+          "plus": "Resample apanha o clip selecionado com todas as pistas que estão a tocar. Na página Song, grava a música inteira.",
+          "termes": [
+            "resample",
+            "pattern",
+            "chop"
+          ]
+        }
+      ]
+    }
+  ]
+}

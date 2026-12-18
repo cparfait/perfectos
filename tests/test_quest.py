@@ -26,7 +26,7 @@ CARTRIDGES = ("01-day-one-beats", "02-chop-and-melody", "03-modern-grooves")
 # The hits MPC Quest took from Dirt-Samples (its LICENSE.txt files).
 OWN = ("hat_alt", "perc", "ride", "rim", "tom_hi", "tom_lo")
 DIRT = {"01-day-one-beats": OWN, "02-chop-and-melody": OWN + ("kick", "snare", "hat_closed", "hat_open", "kick_808", "clap")}
-LANGUAGES = ("fr", "de", "it", "es", "pl", "zh", "ja", "ko")
+LANGUAGES = ("fr", "de", "it", "es", "pl", "zh", "ja", "ko", "nl", "ru", "uk", "pt")
 # The letters an exercise's text may have (src/core/types.h, less its end).
 ROOM = {"title": 35, "subtitle": 47, "tip": 95, "scenario": 45, "what": 91, "when": 91, "label": 27, "cue": 43}
 ON_DEVICE_IMAGE = platform.system() == "Linux" and platform.machine() == "aarch64"

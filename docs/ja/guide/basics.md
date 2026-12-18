@@ -139,7 +139,7 @@ SampleのコースとStemsのコースは、ロイヤリティフリーの2つ�
 
 ### レッスンの言語
 
-レッスンは、English、Français、Deutsch、Italiano、Español、Polski、简体中文（中国語）、日本語、한국어で話します。初期設定は英語です。音声、コースのタイトル、ページのヘルプは、この言語に合わせます。画面のそのほかの部分は、英語のままです。
+レッスンは、English、Français、Deutsch、Italiano、Español、Polski、简体中文（中国語）、日本語、한국어、Nederlands、Русский（ロシア語）、Українська（ウクライナ語）、Portuguêsで話します。初期設定は英語です。音声、コースのタイトル、ページのヘルプは、この言語に合わせます。画面のそのほかの部分は、英語のままです。
 
 最初の起動のとき、Perfect'OSが言語をたずねます。**LANGUAGE** のカードに、各言語がその言語の言葉で表示されます。エンコーダーを回して選んで押すか、**B3**（**PICK**）を押します。**B1** は英語のままにします。そのあと **WELCOME** のカードが、レッスンの言語で3つの入口を示します。**Play the demo**（「Le Cercle」のキットがパッドに入った新しいプロジェクト）、**First lesson**（Welcomeのレッスン）、**A kit from a song**（コンピューターでperfectos.localを開くことを思い出させるメッセージ）です。エンコーダーを回して、押すか **B3**（**OK**）を押します。**B1**（**SKIP**）でスキップします。最初の起動のときは、Perfect'OSは **Basic** にも切りかわります（[BasicとFull](settings.md#basicとfull)を見てください）。
 

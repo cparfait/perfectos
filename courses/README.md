@@ -16,7 +16,7 @@ entry it relies on in `termes`, so every lesson explains a word the same way.
 ## Files
 
 - `fr/00-bienvenue.json` to `fr/08-morceau.json`: the « Premiers pas » course (docs/fr/premiers-pas) as nine voiced lessons on the device, the first opened by itself at the first start.
-- `en`, `de`, `it`, `es`, `pl`, `zh`, `ja`, `ko`: the same courses, step for step, in the other languages.
+- `en`, `de`, `it`, `es`, `pl`, `zh`, `ja`, `ko`, `nl`, `ru`, `uk`, `pt`: the same courses, step for step, in the other languages.
 - `make_voice.py`: makes the voice's WAV files from the `voix` texts.
 
 ## A step

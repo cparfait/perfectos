@@ -416,9 +416,9 @@ It has these tabs:
   other languages this tab opens the quickstart) and this guide, with a
   search. They work without an internet connection.
 
-The page speaks nine languages. Pick one with **FR**, **EN**, **DE**, **IT**,
-**ES**, **PL**, **中文**, **日本語** or **한국어** at the top right; the browser
-remembers it. The manual and the quickstart follow it.
+The page speaks thirteen languages. Pick one in the list at the top right,
+under its flag; the browser remembers it. The manual and the quickstart follow
+it.
 
 For Screen Mirror in a browser or OBS, open **perfectos.local/mirror** (see
 [Screen Mirror](settings.md#screen-mirror)). **perfectos.local/storage**

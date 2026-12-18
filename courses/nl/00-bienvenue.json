@@ -1,0 +1,150 @@
+{
+  "id": "00-bienvenue",
+  "titre": "Welkom",
+  "minutes": 5,
+  "intro": "Ontdek wat een MPC is, wat Perfect'OS eraan toevoegt, je eerste geluiden op de pads en hoe de lessen werken.",
+  "lecons": [
+    {
+      "id": "lecons",
+      "titre": "De lessen",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Welkom bij Perfect O.S. Terwijl ik een drumkit laad, kun je rustig gaan zitten. Sluit je koptelefoon of speakers aan en zet de grote draaiknop Main Volume, links van het scherm, op ongeveer een kwart.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Zo werken de lessen. Bovenaan het scherm vertellen een paar woorden wat je moet doen, en de knop of pad die je nodig hebt knippert. De andere knoppen doen intussen niets. Wil je een uitleg nog eens horen, draai dan de encoder naar links. Druk op de encoder om verder te gaan.",
+          "plus": "B1 tot B3, Shift, min en plus, de draaiknoppen en de encoder hebben geen lampje: hun stap staat op het scherm."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Niets wat je tijdens een les doet, wordt bewaard: je mag dus alles proberen. Om te stoppen houd je de encoder even ingedrukt: het Menu gaat open. Pad 16, Leave, beëindigt de les, en B1 sluit het Menu. Druk op de encoder om verder te gaan."
+        }
+      ]
+    },
+    {
+      "id": "mpc",
+      "titre": "De MPC en Perfect'OS",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Een MPC is drie machines in één doos. Een sampler, die opgenomen geluiden bewaart, de samples. Een drumcomputer, om die geluiden op zestien pads te spelen. En een sequencer, die herhaalt wat je gespeeld hebt, in een lus. Druk op de encoder om verder te gaan.",
+          "termes": [
+            "sample",
+            "pad",
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Akai bracht de eerste MPC uit aan het eind van de jaren tachtig. Hiphopproducers gebruikten hem om platen te choppen en de stukjes op de pads opnieuw af te spelen. Tegenwoordig vind je hem in bijna elke muziekstijl. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. draait vanaf de microSD-kaart, in plaats van de originele app. Het is een versie die is afgeleid van Melodee, de app van Kerem Kiliç, van Ellic Studio. Er verandert niets aan de MPC: haal de kaart eruit en alles is weer zoals het was. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Perfect O.S. voegt zestien tracks per project toe, plug-in-instrumenten, een mixer, effecten, een looper en een Song-modus om een nummer op te bouwen. Het kan ook een nummer splitsen in drums, bas, muziek en zang. Druk op de encoder om verder te gaan.",
+          "plus": "Als de MPC via USB-C is aangesloten, kun je op de webpagina http://perfectos.local bestanden overzetten en de handleiding lezen.",
+          "termes": [
+            "piste",
+            "projet",
+            "mixer",
+            "stems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "titre": "Eerste geluiden",
+      "etapes": [
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Laten we meteen beginnen. Sla op pad 1, het rubberen vlakje linksonder. Je hoort een bassdrum. Is het te zacht, draai dan Main Volume langzaam open.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Sla nu op pad 2, direct rechts ervan. Dat is de snare. Sla eerst harder, dan zachter: de pad voelt hoe hard je speelt, net als een pianotoets.",
+          "termes": [
+            "velocite"
+          ]
+        },
+        {
+          "geste": "TAP PAD 16",
+          "controle": {
+            "type": "Pad",
+            "id": 15
+          },
+          "voix": "Pad 16 zit helemaal rechtsboven. Sla erop. Elke pad speelt zijn eigen geluid, en alle zestien samen vormen een kit.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "PLAY FREELY",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Speel vrij op de pads, zo lang je wilt. Probeer een boem op pad 1 en een klap op pad 2, na elkaar. Als je klaar bent, druk je op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "De volgende lessen laten je de machine zien, en daarna hoe je een kit bespeelt, een beat opneemt, je samples laadt, ze choppt en je tracks mixt. Doe ze in volgorde. Je vindt ze in het Menu, op B3, Go, en dan pad 16, Learn. Druk op de encoder om af te sluiten."
+        }
+      ]
+    }
+  ]
+}

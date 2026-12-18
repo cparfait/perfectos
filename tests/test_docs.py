@@ -30,7 +30,7 @@ SCHEME = ("http://", "https://", "mailto:", "#", "/")
 # The docs link into the submodules (base/docs/APPS.md, sdk/melodee-screen):
 # a checkout without `git submodule update --init` cannot check those, so they
 # are skipped rather than reported as broken.
-LANGUAGES = ("en", "de", "it", "es", "pl", "zh", "ja", "ko")  # beside French (shell/settings.h language_codes)
+LANGUAGES = ("en", "de", "it", "es", "pl", "zh", "ja", "ko", "nl", "ru", "uk", "pt")  # beside French (shell/settings.h language_codes)
 SUBMODULES = ("base", "core", "sdk")
 
 

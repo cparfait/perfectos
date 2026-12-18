@@ -8,7 +8,15 @@ Perfect'OS's (NOTICE, section 7(c)).
 Each version is signed and shipped as `PerfectOS-MPC-Sample-<version>.zip`.
 The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
-and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`, `0.4.6`, `0.4.7`.
+and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`, `0.4.6`, `0.4.7`, `0.4.8`.
+
+## 0.4.8 (not released yet)
+
+- **Four more languages on the MPC: Dutch, Russian, Ukrainian and
+  Portuguese**, thirteen in all: the lessons and their voice, the first
+  start, the course titles, **HELP** and MPC Quest. The manual, the
+  quickstart and the cheat sheet of the web page are written in them too.
+  The MPC's own pages stay in English.
 
 ## 0.4.8 (not released yet)
 

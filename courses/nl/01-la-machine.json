@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "De machine",
+  "minutes": 12,
+  "intro": "Een rondleiding langs de knoppen van de MPC Sample: de pagina's, B1 tot B3 boven het scherm, K1 tot K3 eronder, Shift, het Menu en ongedaan maken.",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "Rondleiding langs de knoppen",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "We maken een rondleiding langs de machine. Denk aan het dashboard van een auto: veel knoppen, maar je gebruikt er maar een paar tegelijk, en elke knop heeft zijn plek. Ik laad een kit, zodat we kunnen spelen.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "In het midden zitten de zestien pads, om te spelen. Sla op pad 1, linksonder.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Links van het scherm zit de grote draaiknop Main Volume. Links van de pads zit de verticale schuifregelaar, de fader, met de Shift-knop er vlak boven. Rechts van de pads zit het grote wiel, de encoder: je kunt hem draaien en indrukken. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Rechtsonder zitten de transportknoppen. De driehoek is Play, om af te spelen. Het vierkant is Stop. Seq Record zit net boven Play. Druk op Stop, het vierkant."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Zie je ook Sample, Seq, Pad Bank, Erase en de knoppen min en plus? Je hoeft niet alles te onthouden: we bekijken ze een voor een. Druk op de encoder om verder te gaan."
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "Het scherm en de pagina's",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Het scherm toont een pagina, als een kaart die voor je ligt. Bovenaan horen drie labels bij de knoppen B1, B2 en B3, vlak boven het scherm. Onderaan horen drie kaartjes bij de draaiknoppen K1, K2 en K3, vlak eronder. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "De regel is simpel. Wat je bovenaan leest, kies je met B1 tot B3. Wat je onderaan leest, stel je in met K1 tot K3. Je zit nu op Stage, de geluidspagina, met Trim, Play en Mix bovenaan. Druk op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Druk op B2, de middelste knop boven het scherm. De pagina verandert: het onderstreepte label bovenaan toont de open pagina."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Druk op B3, de rechterknop. Weer een andere pagina. Kleine stipjes onder een label betekenen dat de knop meerdere pagina's heeft: nog eens drukken gaat naar de volgende."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Druk op B1, de linkerknop, om terug te gaan naar de eerste pagina, Trim."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Draai zachtjes aan de draaiknop K1, links onder het scherm. De waarde op het linkerkaartje verandert.",
+          "plus": "Een grijze waarde met een streepje betekent dat de draaiknop niet op dezelfde stand stond als de waarde: blijf draaien, dan haalt de waarde het in."
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shift en ongedaan maken",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "Sommige knoppen hebben een tweede functie, in kleine letters geschreven. Die krijg je door Shift ingedrukt te houden, zoals de shifttoets op een toetsenbord. Houd Shift ingedrukt en druk op min: je maakt ongedaan wat je net deed, en de waarde komt terug."
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Houd Shift ingedrukt en druk op plus: de wijziging komt terug. Perfect O.S. bewaart de laatste vijfhonderdtwaalf stappen van je werk, dus raak niet in paniek als je een fout maakt.",
+          "plus": "Houd je Shift plus min even ingedrukt, dan zie je de lijst met ongedaan te maken stappen; B1, Back, sluit hem."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift werkt ook met de pads. Houd Shift ingedrukt en sla op pad 8: de instellingenpagina opent, met het kaartje Features onderaan."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features kiest tussen Basic, de pagina's van de originele app, en Full, dat alles toont. Een les toont altijd Basic, laat het dus nog even staan. Houd Shift ingedrukt en sla nog eens op pad 8 om de instellingen te sluiten.",
+          "plus": "Blijf buiten de lessen op Full om de cursus te volgen: wisselen wist niets. Overigens gaat Shift plus een druk op de encoder een pagina terug."
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Andere knoppen veranderen wat de pads doen zolang je ze ingedrukt houdt. Houd Pad Bank ingedrukt: bovenaan zie je Tracks, Move en Copy. Zolang je vasthoudt, kiezen de pads een track. Laat los, en de pagina komt terug.",
+          "plus": "Een korte druk op Pad Bank wisselt van bank; ingedrukt gehouden kies je een track.",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "Het Menu en afsluiten",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Het Menu brengt je overal. Houd de encoder even ingedrukt: het opent over de pagina, met Back, Here en Go bovenaan. Tijdens een les werken alleen B1 en pad 16 erin. Druk op B1 om het te sluiten, en druk dan op de encoder om verder te gaan."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "Buiten de lessen toont B3, Go, zestien plekken, gerangschikt als de pads. Pad 1, Stage. Pad 14, Project. Pad 15, Settings. Pad 16, Learn, voor de lessen. De onderste regel herinnert je aan de sneltoets van elke plek. Druk op de encoder om verder te gaan.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Verdwaald tussen de pagina's? Sample brengt je altijd terug naar Stage, de geluidspagina. Druk op Sample."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Nog een laatste knop: Power. Een korte druk opent het afsluitscherm: B1 om te blijven, B2 om uit te schakelen, B3 om je project op te slaan en terug te gaan naar de originele app. Probeer het niet tijdens de les. Druk op de encoder om af te sluiten.",
+          "plus": "Zet de MPC na MPC App uit en weer aan om terug te komen in Perfect'OS; antwoord op firmware 1.4 Yes op de startvraag. Je project gaat dan weer open."
+        }
+      ]
+    }
+  ]
+}

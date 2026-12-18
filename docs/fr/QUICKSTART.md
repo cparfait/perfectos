@@ -60,12 +60,12 @@ Pour installer Perfect'OS :
    un nouveau projet ouvert sur la piste 1.
 5. Au tout premier démarrage, Perfect'OS te demande la langue des leçons
    (**WELCOME** / **LANGUAGE**) : English, Français, Deutsch, Italiano,
-   Español, Polski, chinois, japonais ou coréen. Tourne l'encodeur jusqu'à ta langue et enfonce-le. La liste des
-   leçons (**LEARN**) s'ouvre ensuite : enfonce l'encodeur pour suivre le
+   Español, Polski, chinois, japonais, coréen, néerlandais, russe, ukrainien
+   ou portugais. Tourne l'encodeur jusqu'à ta langue et enfonce-le. La liste
+   des leçons (**LEARN**) s'ouvre ensuite : enfonce l'encodeur pour suivre le
    premier cours, ou appuie sur **SAMPLE** pour la fermer et commencer à
-   jouer. Les pages du MPC
-   restent en anglais. Tu peux changer de langue plus tard (voir
-   [La langue des leçons](guide/settings.md#la-langue-des-leçons)).
+   jouer. Les pages du MPC restent en anglais. Tu peux changer de langue plus
+   tard (voir [La langue des leçons](guide/settings.md#la-langue-des-leçons)).
 
 > **Pour aller plus loin :** si tu utilises le menu de démarrage SampleBoot,
 > ne copie pas `autorun.sh` à la racine. Copie seulement le dossier `autorun`

@@ -1,0 +1,318 @@
+{
+  "id": "05-sampler",
+  "titre": "Sample",
+  "minutes": 15,
+  "intro": "Vais carregar um loop, guardar a parte boa, gravar o teu próprio som, cortar o loop em chops e transformá-los num beat novo.",
+  "lecons": [
+    {
+      "id": "charger",
+      "titre": "Carregar um sample",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Estou a carregar um kit. Imagina um gravador de fita com uma tesoura: gravas um som, cortas a fita em pedaços, e cada pedaço volta a tocar sob um botão. Isso é samplar, o coração da MPC. O som capturado chama-se sample.",
+          "termes": [
+            "sample"
+          ]
+        },
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "Bate no pad 13, em cima à esquerda: é o que vai receber o loop. O navegador carrega sempre no último pad em que bateste."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect",
+            "page": "Samples"
+          },
+          "voix": "Prime Sample Select. O navegador de samples abre-se e o cabeçalho mostra o pad que vai receber o ficheiro."
+        },
+        {
+          "geste": "BROWSE",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "B2, Preview, toca cada ficheiro quando chegas a ele. B3 alterna entre o teu cartão e os sons de fábrica. Roda o codificador para percorrer e B1 sobe uma pasta. Prime o codificador para continuar.",
+          "plus": "O fader acerta o nível da pré-escuta. O melhor é guardares os teus próprios ficheiros em PerfectOS, Samples, no cartão."
+        },
+        {
+          "geste": "FIND THE LOOP",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "O Perfect O.S. pôs um loop de bateria no teu cartão, em Samples. Roda o codificador até ao ficheiro Lesson Drum Loop. Se estiveres dentro de uma pasta, B1 sobe. Quando estiver selecionado, prime o codificador."
+        },
+        {
+          "geste": "PUSH TO LOAD",
+          "controle": {
+            "type": "Push"
+          },
+          "voix": "Prime o codificador para carregar o loop no pad 13."
+        },
+        {
+          "geste": "SAMPLE SELECT",
+          "controle": {
+            "type": "Button",
+            "id": "SampleSelect"
+          },
+          "voix": "Prime outra vez Sample Select para fechar o navegador.",
+          "plus": "No navegador, Shift mais um pad de 1 a 15 carrega o ficheiro no pad vazio seguinte. Shift mais pad 16 abre sempre a página Project."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "titre": "Guardar a parte boa",
+      "etapes": [
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Trim define o início e o fim do sample, para tirar um silêncio ou guardar só uma pancada. Prime B1, o botão da esquerda por cima do ecrã. A página Trim mostra a forma de onda.",
+          "termes": [
+            "trim"
+          ]
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "pads": [
+            13
+          ],
+          "voix": "Roda o botão K1 para atrasar o início. Depois bate no pad 13 para ouvires só a parte que guardaste.",
+          "plus": "Logo a seguir a K1 ou K2, o codificador move o ponto com muita finura. Shift mais K1 ou K2 faz zoom nesse ponto."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Roda K2 para adiantar o fim. Bate no pad depois de cada alteração."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "titre": "Grava o teu som",
+      "etapes": [
+        {
+          "geste": "SAMPLE RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SampleRecord"
+          },
+          "voix": "Também podes capturar o teu próprio som. Prime Sample Record. A página Record abre-se: K1 escolhe a fonte, K2 a duração, K3 o limiar de arranque.",
+          "termes": [
+            "prise"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "A página Record mostra também as entradas. Antes de uma gravação, desenha-as como fichas, e a que estás a ouvir brilha. B2, FX, abre os efeitos da entrada: deixa isso por agora. Prime o codificador para continuar."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Roda K1 para Mic, o microfone integrado, ou para Rear se tiveres uma fonte ligada atrás. Com o microfone, é melhor ligar auscultadores: a coluna fica calada enquanto ouves o microfone.",
+          "plus": "Shift mais K3 acerta o ganho. B1, Monitor, define como ouves a entrada: Off, Auto ou On."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "K3 acerta o limiar: a gravação espera que o som passe este nível antes de começar. Mantém Shift e roda K3 para acertar o ganho da entrada se o som estiver baixo demais. Prime o codificador para continuar."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Roda K2 para Free: a gravação dura o tempo que for preciso, e pára também sozinha depois de um momento de silêncio."
+        },
+        {
+          "geste": "TAP PAD 14",
+          "controle": {
+            "type": "Pad",
+            "id": 13
+          },
+          "voix": "Bate no pad 14 para iniciar a gravação neste pad e depois faz o teu som: bate palmas, dá pancadinhas numa mesa, ou diz chak. A gravação começa quando o som passa o limiar.",
+          "plus": "Nada começa? Baixa K3 em Record, ou aumenta o ganho com Shift mais K3. O microfone e as entradas traseiras não podem ser usados ao mesmo tempo."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Prime Stop para terminar a gravação. Fica guardada no cartão, em PerfectOS, Samples, Recorded.",
+          "plus": "Tocar outra vez no pad também pára a gravação. Sample Record pára-a e abre logo Trim."
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Prime Sample para voltar à página Stage. Bate no pad 14: ouves o teu som."
+        }
+      ]
+    },
+    {
+      "id": "chop",
+      "titre": "Cortar em chops",
+      "etapes": [
+        {
+          "geste": "TAP PAD 13",
+          "controle": {
+            "type": "Pad",
+            "id": 12
+          },
+          "voix": "De volta ao loop. Bate no pad 13 para o escolher."
+        },
+        {
+          "geste": "PRESS CHOP",
+          "controle": {
+            "type": "Button",
+            "id": "Chop",
+            "page": "Chop"
+          },
+          "voix": "Chop corta o sample em pedaços chamados chops, cada um tocável num pad. Prime Chop. Vês a forma de onda e os seus cortes, e os pads já tocam os chops.",
+          "termes": [
+            "chop",
+            "slice"
+          ]
+        },
+        {
+          "geste": "TURN K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2
+          },
+          "voix": "K3 escolhe como cortar. Põe-no em Threshold: a MPC corta em cada ataque, onde o som muda de repente, como cada pancada de bateria.",
+          "plus": "Regions corta em partes iguais, Beats corta nas batidas, Manual corta onde tocas, e Auto escolhe por ti.",
+          "termes": [
+            "threshold"
+          ]
+        },
+        {
+          "geste": "SHIFT + K3",
+          "controle": {
+            "type": "Knob",
+            "id": 2,
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e roda K3 para acertar o limiar. Um limiar alto dá poucos chops. Um limiar baixo dá muitos. Procura cerca de oito chops."
+        },
+        {
+          "geste": "PLAY THE SLICES",
+          "controle": {
+            "type": "Etat",
+            "quoi": "slices>=4"
+          },
+          "voix": "Bate nos pads um por um: cada um toca um chop, pela ordem do loop. Cada corte cai onde a onda cruza o zero, por isso os chops não fazem clique.",
+          "plus": "Um corte no sítio errado? Bate no seu pad e roda o codificador para mover o seu início. Shift mais o codificador salta de um ataque para o seguinte. Erase mais Chop remove todos os cortes.",
+          "termes": [
+            "zero-crossing"
+          ]
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Prime B3, To Pads, o botão da direita por cima do ecrã. Os chops vão logo para os pads vazios, e a página Stage abre-se. O cabeçalho diz para onde foram e quantos são."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "No início os chops são Poly: podem sobrepor-se. Para escolher outra coisa, Mono, Kit ou outro banco, mantém B3 na página Chop: a janela To Pads abre-se. Shift mais menos anula. Prime o codificador para continuar.",
+          "plus": "Mono toca um chop de cada vez. Kit agrupa sons parecidos. Quando o cartão Clip está aceso, escreve também um clip que toca o loop original."
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "titre": "Um beat novo",
+      "etapes": [
+        {
+          "geste": "SEQ + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "Seq"
+          },
+          "voix": "Um loop cortado torna-se um instrumento. Começa um clip vazio: mantém Seq e prime o pad 2. O pad fica brilhante e o clip 2 está a correr.",
+          "plus": "Um clip vazio começa com o comprimento do que estava a tocar.",
+          "termes": [
+            "pattern"
+          ]
+        },
+        {
+          "geste": "PRESS SEQ RECORD",
+          "controle": {
+            "type": "Button",
+            "id": "SeqRecord"
+          },
+          "voix": "Prime Seq Record para armar a gravação."
+        },
+        {
+          "geste": "PRESS PLAY",
+          "controle": {
+            "type": "Button",
+            "id": "Play"
+          },
+          "voix": "Prime Play e espera que a contagem inicial acabe.",
+          "termes": [
+            "decompte"
+          ]
+        },
+        {
+          "geste": "COUNT-IN",
+          "controle": {
+            "type": "Count"
+          },
+          "voix": "Prepara-te para tocar os chops numa ordem diferente da do loop original."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Toca os chops fora de ordem, salta alguns, repete outros. Pára com Seq Record e depois Stop. Acabaste de fazer sampling a sério. Prime o codificador para terminar."
+        }
+      ]
+    }
+  ]
+}

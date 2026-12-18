@@ -1,0 +1,219 @@
+{
+  "id": "01-la-machine",
+  "titre": "A MPC",
+  "minutes": 12,
+  "intro": "Visita aos controlos da MPC Sample: as páginas, B1 a B3 por cima do ecrã, K1 a K3 por baixo, Shift, o Menu e anular.",
+  "lecons": [
+    {
+      "id": "tour",
+      "titre": "Visita aos controlos",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Vamos fazer uma visita à máquina. Pensa no painel de um carro: muitos controlos, mas só usas alguns de cada vez, e cada um tem o seu lugar. Estou a carregar um kit para podermos tocar.",
+          "termes": [
+            "kit"
+          ]
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Ao meio ficam os dezasseis pads, para tocar. Bate no pad 1, em baixo à esquerda.",
+          "termes": [
+            "pad"
+          ]
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "À esquerda do ecrã está o grande botão Main Volume. À esquerda dos pads está o cursor vertical, o fader, com o botão Shift mesmo por cima. À direita dos pads está a grande roda, o codificador: roda e também se prime. Prime o codificador para continuar."
+        },
+        {
+          "geste": "PRESS STOP",
+          "controle": {
+            "type": "Button",
+            "id": "Stop"
+          },
+          "voix": "Em baixo à direita estão os botões de transporte. O triângulo é Play, para iniciar a reprodução. O quadrado é Stop. Seq Record está mesmo por cima de Play. Prime Stop, o quadrado."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Repara também em Sample, Seq, Pad Bank, Erase e nos botões menos e mais. Não é preciso decorar tudo: vamos vê-los um a um. Prime o codificador para continuar."
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "titre": "O ecrã e as páginas",
+      "etapes": [
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "O ecrã mostra uma página, como um cartão pousado à tua frente. No topo, três etiquetas correspondem aos botões B1, B2 e B3, mesmo por cima do ecrã. Em baixo, três cartões correspondem aos botões rotativos K1, K2 e K3, mesmo por baixo. Prime o codificador para continuar."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "A regra é simples. O que lês no topo, escolhes com B1 a B3. O que lês em baixo, ajustas com K1 a K3. Estás em Stage, a página do som, com Trim, Play e Mix no topo. Prime o codificador para continuar."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Prime B2, o botão do meio por cima do ecrã. A página muda: a etiqueta sublinhada no topo mostra a página aberta."
+        },
+        {
+          "geste": "PRESS B3",
+          "controle": {
+            "type": "Button",
+            "id": "TopRight"
+          },
+          "voix": "Prime B3, o botão da direita. Outra página ainda. Pequenos pontos sob uma etiqueta querem dizer que o botão tem várias páginas: premi-lo outra vez passa à seguinte."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Prime B1, o botão da esquerda, para voltar à primeira página, Trim."
+        },
+        {
+          "geste": "TURN K1",
+          "controle": {
+            "type": "Knob",
+            "id": 0
+          },
+          "voix": "Roda devagar o botão K1, por baixo do ecrã, à esquerda. O valor do cartão da esquerda muda.",
+          "plus": "Um valor a cinzento com um pequeno traço quer dizer que o botão não estava na mesma posição que o valor: continua a rodar e o valor apanha-o."
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "titre": "Shift e anular",
+      "etapes": [
+        {
+          "geste": "SHIFT + MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus",
+            "avec": "Shift"
+          },
+          "voix": "Alguns botões têm uma segunda função, escrita em letras pequenas. Obtém-la mantendo Shift premido, como a tecla shift de um teclado. Mantém Shift e prime menos: anulas o que acabaste de fazer e o valor volta."
+        },
+        {
+          "geste": "SHIFT + PLUS",
+          "controle": {
+            "type": "Button",
+            "id": "Plus",
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e prime mais: a alteração volta. O Perfect O.S. guarda os últimos quinhentos e doze passos do teu trabalho, por isso não entres em pânico se te enganares.",
+          "plus": "Manter Shift mais menos durante um instante mostra a lista de anulações; B1, Back, fecha-a."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Shift funciona também com os pads. Mantém Shift e bate no pad 8: abre-se a página das definições, com o cartão Features em baixo."
+        },
+        {
+          "geste": "SHIFT + PAD 8",
+          "controle": {
+            "type": "Pad",
+            "id": 7,
+            "avec": "Shift"
+          },
+          "voix": "Features escolhe entre Basic, as páginas da aplicação original, e Full, que mostra tudo. Uma lição mostra sempre Basic, por isso deixa isso em paz por agora. Mantém Shift e bate outra vez no pad 8 para fechar as definições.",
+          "plus": "Fora das lições, fica em Full para seguir o curso: mudar não apaga nada. Noutros sítios, Shift mais um toque no codificador volta uma página atrás."
+        },
+        {
+          "geste": "HOLD PAD BANK",
+          "controle": {
+            "type": "Button",
+            "id": "PadBank"
+          },
+          "voix": "Outros botões mudam o que os pads fazem enquanto os manténs premidos. Mantém Pad Bank: no topo aparecem Tracks, Move e Copy. Enquanto o manténs, os pads escolhem uma pista. Larga e a página volta.",
+          "plus": "Um toque curto em Pad Bank muda de banco; mantido, escolhe uma pista.",
+          "termes": [
+            "piste",
+            "banque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "titre": "O Menu e a saída",
+      "etapes": [
+        {
+          "geste": "OPEN THE MENU",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "O Menu leva-te a todo o lado. Mantém o codificador premido um instante: abre-se por cima da página, com Back, Here e Go no topo. Durante uma lição, só B1 e o pad 16 funcionam nele. Prime B1 para o fechar e depois prime o codificador para continuar."
+        },
+        {
+          "geste": "PUSH TO GO ON",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "pads": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "voix": "Fora das lições, B3, Go, mostra dezasseis sítios dispostos como os pads. Pad 1, Stage. Pad 14, Project. Pad 15, Settings. Pad 16, Learn, para as lições. A linha de baixo lembra-te o atalho de cada sítio. Prime o codificador para continuar.",
+          "termes": [
+            "projet"
+          ]
+        },
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample"
+          },
+          "voix": "Perdido nas páginas? Sample leva-te sempre de volta a Stage, a página do som. Prime Sample."
+        },
+        {
+          "geste": "PUSH TO FINISH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "explication"
+          },
+          "voix": "Um último controlo: Power. Um toque curto abre o ecrã de saída: B1 para ficar, B2 para desligar, B3 para guardar o teu projeto e voltar à aplicação original. Não experimentes durante a lição. Prime o codificador para terminar.",
+          "plus": "Depois de MPC App, desliga e volta a ligar a MPC para voltares ao Perfect'OS; na firmware 1.4, responde Yes à pergunta do arranque. Ele reabre o teu projeto."
+        }
+      ]
+    }
+  ]
+}

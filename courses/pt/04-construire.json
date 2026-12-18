@@ -1,0 +1,336 @@
+{
+  "id": "04-construire",
+  "titre": "Construir",
+  "minutes": 14,
+  "intro": "Vais pôr os teus sons em várias pistas, construir uma estrofe e um refrão, passar de um para o outro ao vivo, silenciar pistas e fazer dois pratos de choque cortarem-se um ao outro.",
+  "lecons": [
+    {
+      "id": "pistes",
+      "titre": "Uma pista por família",
+      "etapes": [
+        {
+          "geste": "LOADING KIT",
+          "controle": {
+            "type": "Wait"
+          },
+          "voix": "Estou a carregar um kit de bateria na pista 1. Pensa numa pequena banda: cada músico tem um instrumento, e isso é uma pista. Pões uma família de sons em cada pista, para poderes ajustar ou silenciar cada uma sem tocar nas outras.",
+          "termes": [
+            "piste",
+            "kit"
+          ]
+        },
+        {
+          "geste": "RECORD A BEAT",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Primeiro precisas de um loop de bateria. Faz como no módulo anterior: Seq Record, depois Play, toca o bombo e a tarola, depois Seq Record para parar a gravação, e Stop. Depois prime o codificador.",
+          "plus": "Para um loop de dois compassos, mantém Seq e roda K1 antes de gravares.",
+          "termes": [
+            "enregistrement"
+          ]
+        },
+        {
+          "geste": "PAD BANK + PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1,
+            "avec": "PadBank"
+          },
+          "voix": "Mantém Pad Bank e prime o pad 2 para escolher a pista 2. Está vazia, por isso o ecrã propõe os tipos de pista: Drum, Keygroup, Plugin, MIDI e Audio. O último cartão, Learn, leva-te de volta às lições."
+        },
+        {
+          "geste": "CHOOSE DRUM",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda o codificador até Drum, uma pista de kit para outra família de sons, e depois prime o codificador.",
+          "plus": "B1, Cancel, volta à pista mais próxima que não esteja vazia."
+        },
+        {
+          "geste": "CHOOSE CARD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "O ecrã propõe agora as fontes do kit. Roda o codificador até Card e prime-o. O navegador de samples abre-se.",
+          "plus": "Empty cria um kit sem nenhum som. Input abre a gravação do seu primeiro sample. B1, Back, volta aos tipos."
+        },
+        {
+          "geste": "FIND A FOLDER",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Roda o codificador para percorrer a lista. Se o teu cartão estiver vazio, prime B3 para passar aos sons de fábrica. Quando estiveres numa pasta de percussão, prime o codificador para a abrir.",
+          "plus": "B1 sobe uma pasta. B2 toca cada ficheiro à medida que passas por ele."
+        },
+        {
+          "geste": "SHIFT + PAD",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Vai até um som de shaker, pandeireta ou conga, mantém Shift e bate num pad: o som carrega-se no pad vazio seguinte. Carrega dois ou três sons. Prime Sample Select para fechar o navegador e depois prime o codificador."
+        },
+        {
+          "geste": "RECORD PERCS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Prime Play, depois Seq Record, e toca a tua percussão por cima da bateria. Prime Seq Record para parar, depois Stop. Cada pista gravou no seu próprio clip. Depois prime o codificador.",
+          "termes": [
+            "pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "titre": "Estrofe e refrão",
+      "etapes": [
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Cada músico tem uma pasta de partituras: cada folha é um clip, as notas de uma só pista. A cena é o cartão que diz que clip toca em cada pista. Prime Seq: a página Scenes mostra as dezasseis cenas, dispostas como os pads.",
+          "plus": "Se se abrir outra página de cenas, prime Seq outra vez para ir para Scenes.",
+          "termes": [
+            "sequence"
+          ]
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Prime B1, o botão da esquerda por cima do ecrã. Vês a página Clips da pista escolhida, com Scene 1 no cabeçalho. À direita, cada pista e o clip que toca. As caixas coloridas contêm notas."
+        },
+        {
+          "geste": "PRESS B1",
+          "controle": {
+            "type": "Button",
+            "id": "TopLeft"
+          },
+          "voix": "Prime B1 outra vez para voltar a Scenes."
+        },
+        {
+          "geste": "SHIFT + B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle",
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e prime B2, Capture. A cena que escolheres a seguir guardará os clips que estão a tocar agora.",
+          "plus": "B1, Cancel, desiste antes de escolheres o pad. Nenhuma nota é copiada, e uma só anulação chega."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Bate no pad 1. A caixa da cena 1 fica colorida: guarda a tua estrofe."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Bate no pad 2. Não ouves nada mudar, e é normal: uma cena nova não guarda nada. Mas agora é a cena atual, por isso a próxima mudança vai para ela."
+        },
+        {
+          "geste": "PRESS MINUS",
+          "controle": {
+            "type": "Button",
+            "id": "Minus"
+          },
+          "voix": "Nesta página, Menos e Mais escolhem a pista. Prime Menos para voltar à pista 1, a bateria.",
+          "plus": "Noutras páginas, manter Pad Bank mais um pad também escolhe a pista."
+        },
+        {
+          "geste": "COPY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            1,
+            2
+          ],
+          "voix": "Vamos copiar o clip de bateria para o refrão. Mantém Seq, prime Shift mais Erase, depois o pad 1 e o pad 2. Larga tudo. Depois mantém Seq e prime o pad 2: a cópia é lançada. Depois prime o codificador.",
+          "plus": "Com Seq premido, um pad com luz fraca contém notas, e um pad brilhante é o clip que está a tocar. Os clips são partilhados entre cenas: trabalhar numa cópia protege a estrofe."
+        },
+        {
+          "geste": "RECORD CHORUS",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "pads": [
+            2
+          ],
+          "voix": "Prime Sample para voltar a Stage, onde os pads tocam a bateria. Prime Play, depois Seq Record, e acrescenta algumas pancadas de tarola ou de prato de ataque. Prime Seq Record para parar a gravação e deixa a reprodução correr. Depois prime o codificador."
+        },
+        {
+          "geste": "PRESS SEQ",
+          "controle": {
+            "type": "Button",
+            "id": "Seq",
+            "page": "Scenes"
+          },
+          "voix": "Esse é o teu refrão. A estrofe não mudou, pois trabalhaste numa cópia. Prime Seq para voltares à página Scenes.",
+          "plus": "Se Clips se abrir, prime Seq outra vez."
+        },
+        {
+          "geste": "TAP PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0
+          },
+          "voix": "Durante a reprodução, bate no pad 1 para lançar a estrofe. O pad pisca, e a mudança chega no compasso seguinte, para ficares a tempo."
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Ouve um momento e depois bate no pad 2: o refrão volta no compasso seguinte. Estás a passar de uma parte para outra ao vivo.",
+          "plus": "Em qualquer outra página, manter Seq mais Shift mais um pad também lança uma cena."
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "titre": "Mute e solo",
+      "etapes": [
+        {
+          "geste": "PAD FX + KNOB FX",
+          "controle": {
+            "type": "Button",
+            "id": "KnobFx",
+            "avec": "PadFx",
+            "page": "Mixer"
+          },
+          "voix": "Abre o mixer: mantém Pad FX e prime Knob FX. No mixer, os pads representam as pistas.",
+          "termes": [
+            "mixer"
+          ]
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Prime Mute. Silenciar uma pista é como um músico a pousar as mãos nos joelhos: fica calada sem ser apagada.",
+          "termes": [
+            "mute-solo"
+          ]
+        },
+        {
+          "geste": "TAP PAD 2",
+          "controle": {
+            "type": "Pad",
+            "id": 1
+          },
+          "voix": "Bate no pad 2. Fica vermelho e já não ouves a percussão. No modo mute, bater num pad silencia ou reativa a sua pista.",
+          "plus": "Se Mute quantize estiver ligado nas definições, o mute espera pelo passo seguinte da grelha, e o pad pisca."
+        },
+        {
+          "geste": "SHIFT + PAD 1",
+          "controle": {
+            "type": "Pad",
+            "id": 0,
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e bate no pad 1. Fica branco: é o solo, e só ouves a bateria."
+        },
+        {
+          "geste": "SHIFT + MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute",
+            "avec": "Shift"
+          },
+          "voix": "Mantém Shift e prime Mute: todas as pistas voltam de uma vez, sem solo."
+        },
+        {
+          "geste": "PRESS MUTE",
+          "controle": {
+            "type": "Button",
+            "id": "Mute"
+          },
+          "voix": "Prime Mute outra vez para sair do modo mute. Os pads voltam a tocar normalmente."
+        }
+      ]
+    },
+    {
+      "id": "mute-group",
+      "titre": "O prato de choque que corta",
+      "etapes": [
+        {
+          "geste": "PRESS SAMPLE",
+          "controle": {
+            "type": "Button",
+            "id": "Sample",
+            "page": "Stage"
+          },
+          "voix": "Quando o baterista fecha o prato de choque, o prato aberto pára de repente. Copiamos isso com um mute group. Prime Sample para voltar à página Stage da pista 1.",
+          "termes": [
+            "mute-group"
+          ]
+        },
+        {
+          "geste": "TAP PAD 3",
+          "controle": {
+            "type": "Pad",
+            "id": 2
+          },
+          "voix": "Bate no pad 3, o prato de choque fechado. Stage mostra agora as páginas deste pad."
+        },
+        {
+          "geste": "PRESS B2",
+          "controle": {
+            "type": "Button",
+            "id": "TopMiddle"
+          },
+          "voix": "Prime B2, o botão do meio por cima do ecrã, para abrir a página Play. Aí, K1 escolhe Mono ou Poly, e K2 escolhe o mute group."
+        },
+        {
+          "geste": "TURN K2",
+          "controle": {
+            "type": "Knob",
+            "id": 1
+          },
+          "voix": "Roda K2 para o grupo 1. O grupo 0 quer dizer nenhum grupo.",
+          "plus": "O mute group corta os outros pads do mesmo grupo, nunca o próprio pad."
+        },
+        {
+          "geste": "PLAY, THEN PUSH",
+          "controle": {
+            "type": "Etat",
+            "quoi": "libre"
+          },
+          "voix": "Agora bate no pad do teu prato de choque aberto, ou de um prato longo, e põe-no também no grupo 1, com K2. Bate no prato aberto e logo a seguir no fechado: o aberto pára de repente. Prime o codificador para terminar.",
+          "termes": [
+            "mono-poly"
+          ]
+        }
+      ]
+    }
+  ]
+}
