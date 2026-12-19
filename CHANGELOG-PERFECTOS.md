@@ -15,6 +15,8 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
 - **The pages are in the eleven other languages too:** German, Italian, Spanish,
   Polish, Chinese, Japanese, Korean, Dutch, Russian, Ukrainian and Portuguese.
   No native speaker has read them yet: tell us what reads badly.
+- **The boot sound is heard:** it was asked for at 48 kHz, which the sampler
+  refuses at that time of the start. It is played at 44.1 kHz now.
 
 ## 0.4.12 (not released yet)
 

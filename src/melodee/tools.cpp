@@ -9042,7 +9042,7 @@ std::optional<int> run_tool(int argc, char** argv) {
         return 0;
     }
     if (argc == 3 && !std::strcmp(argv[1], "--play")) { // Perfect'OS: SOUND, heard once on the codec's output (the boot sound: autorun.sh)
-        // The file at its own rate where the codec takes it (44.1, 48 or 96 kHz), else made 44.1 kHz; a second of
+        // At 44.1 kHz, the file made so if it is not: the codec refuses another rate at this time of the start. A second of
         // silence first, as the board's output mute opens a second after the codec starts (drivers/audio.cpp).
         melodee::SampleData data;
         if (const auto failed = melodee::read_audio(argv[2], data, 30, nullptr); !failed.empty() || !data.frames) {
@@ -9051,7 +9051,7 @@ std::optional<int> run_tool(int argc, char** argv) {
         }
         unsigned rate = data.rate;
         std::vector<float> left = data.left, right = data.right.empty() ? data.left : data.right;
-        if (std::find(audio_rates.begin(), audio_rates.end(), rate) == audio_rates.end()) {
+        if (rate != 44100) {
             const double step = double(rate) / 44100.0;
             const size_t count = size_t(double(left.size()) / step);
             std::vector<float> l(count), rr(count);
