@@ -569,12 +569,14 @@ void take_in_hand(Context& c, SongSection section) {
 void paste(Context& c) {
     auto& ui = c.ui;
     const auto& section = c.song_section;
+    if (c.song_records()) { c.notice(ui::Icon::Ban, "Take running"); return; }
     Edit edit = c.begin_edit("Song", ui.track, -1, true); // its own step, with the cursor: undone, the next push places it there again
     edit.song_from = int16_t(ui.song_cursor);
     if (!song_paste(c.project.song, section, ui.song_cursor, c.project.tempo)) { c.notice(ui::Icon::Bars, "Song full"); return; }
     ui.song_cursor = uint16_t(std::min<unsigned>(ui.song_cursor + section.bars, song_bars - 1));
     ui.song_view = uint16_t(view_of(ui));
     c.sync_song();
+    c.sync_punches();
     edit.song_to = int16_t(ui.song_cursor);
     if (!ui.recording) c.commit_edit(std::move(edit)); // Seq Record keeps no step, as for any press
     c.dirty = true;
@@ -716,12 +718,14 @@ void song_erase(Context& c) {
     auto& song = c.project.song;
     if (song.looping()) { // issue 60: the loop range's bars out, what comes after moved back (the lane, or every lane)
         const unsigned from = song.loop_start, to = song.loop_end;
+        if (c.song_records()) { c.notice(ui::Icon::Ban, "Take running"); return; }
         if (!song_remove_bars(song, from, to, song_lanes(c.ui.song_all, c.ui.track))) { c.notice(ui::Icon::Bars, "Song full"); return; }
         song.loop_start = song.loop_end = 0;
         c.ui.song_loop_in = -1;
         c.ui.song_cursor = uint16_t(from);
         c.ui.song_view = uint16_t(view_of(c.ui));
         c.sync_song();
+        c.sync_punches();
         c.notice(ui::Icon::Trash, "Bars " + std::to_string(from + 1) + "-" + std::to_string(to));
         return;
     }

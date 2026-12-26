@@ -57,6 +57,7 @@
 #include "melodee/shell/usage_log.h"
 #include "melodee/shell/bindings.h"
 #include "melodee/shell/ask.h"
+#include "melodee/shell/audio_tracks.h"
 #include "melodee/shell/button_jobs.h"
 #include "melodee/shell/levels_keys.h"
 #include "melodee/pages/common.h"
@@ -97,6 +98,7 @@
 #include "melodee/pages/page.h"
 #include "melodee/move_screens/move_screens.h"
 #include "melodee/shell/shell.h"
+#include "melodee/shell/song_take.h"
 #include "melodee/shell/midi_config_rows.h"
 #include "melodee/ui/app_look.h"
 #include "melodee/ui/boot.h"
@@ -6997,6 +6999,126 @@ unsigned project_file_jobs() {
         mixed.samples.edit(0) = SampleRef {};
         check(!samples_in_project_now(mixed, b.at("New")), "a sample in a folder made by hand: as named");
     }
+    { // A name whose file is gone but whose folder of loops, takes, prints or samples is there belongs to that folder:
+      // nothing in it is written over, by a rename, a move, a copy or a save under a new name.
+        Bench b(platform, root);
+        const auto folder = [&](const std::string& name) {
+            fs::create_directories(root / name, error);
+            std::ofstream(root / name / "1.wav") << "not the project's";
+        };
+        const auto kept = [&](const std::string& name) {
+            std::ifstream in(root / name / "1.wav");
+            std::string words;
+            std::getline(in, words);
+            return words == "not the project's";
+        };
+        for (const char* name : {"Night Loops", "Late Audio", "Set/Mine Prints", "Other copy Samples", "Set/Dawn Audio"}) folder(name);
+        fs::create_directories(root / "Mine Loops", error);
+        std::ofstream(root / "Mine Loops" / "1.wav") << "its own";
+        for (const char* name : {"Night", "Late"}) {
+            b.rename(b.at("Mine"), name);
+            b.settle();
+            check(fs::exists(b.at("Mine"), error) && !fs::exists(b.at(name), error) && !b.message().empty(), std::string("renamed to ") + name + ", whose folder is there: refused and said");
+        }
+        check(kept("Night Loops") && kept("Late Audio"), "a refused rename: the folders as they were");
+        b.with([&](Context& c) { c.store->duplicate(b.at("Other")); c.store->list(""); });
+        b.settle();
+        check(kept("Other copy Samples") && !fs::exists(b.at("Other copy"), error) && fs::exists(b.at("Other copy 2"), error), "a copy: the next number");
+        b.move(b.at("Mine"), "Set");
+        b.settle();
+        check(kept("Set/Mine Prints") && !fs::exists(b.at("Set/Mine"), error) && fs::exists(b.at("Set/Mine 2"), error) && fs::exists(root / "Set/Mine 2 Loops/1.wav", error),
+              "moved: the next number, its own folders with it");
+        fs::create_directories(root / "Set/Mine 2 Audio", error);
+        std::ofstream(root / "Set/Mine 2 Audio" / "1.wav") << "its own";
+        b.save_as("Dawn");
+        check(kept("Set/Dawn Audio") && !fs::exists(b.at("Set/Dawn"), error) && fs::exists(b.at("Set/Dawn 2"), error), "saved under a new name: the next number, " + b.path());
+    }
+    { // A project deleted takes its folders with it. The open project plays a sample in one of them: it stays, at the question
+      // and at its yes.
+        Bench b(platform, root);
+        const fs::path its = root / "Other Samples" / "Tom.wav";
+        fs::create_directories(its.parent_path(), error);
+        std::ofstream(its.parent_path() / samples_folder_mark);
+        std::ofstream(its) << "a sound";
+        const auto yes = [&] {
+            b.with([&](Context& c) { c.ui.notice[0] = 0; c.load_asked = b.at("Other"); project_ask_yes(c, UiState::Ask::DeleteProject); });
+            b.settle();
+            return b.with([](Context& c) { return std::string(c.ui.notice); });
+        };
+        const std::string was = b.sample();
+        const auto play = [&](const std::string& path) { b.with([&](Context& c) { std::snprintf(c.project.samples.edit(c.project.tracks[5].pads[0].sample).path, sizeof(SampleRef::path), "%s", path.c_str()); }); };
+        play(its.string());
+        std::string said = yes();
+        check(said == "In use" && fs::exists(its, error) && fs::exists(b.at("Other"), error), "deleted while the open project plays its sample: refused: " + said);
+        play((root / "OTHER samples" / "TOM.wav").string()); // the same file on a card
+        said = yes();
+        check(said == "In use" && fs::exists(b.at("Other"), error), "the same in other letters: " + said);
+        play(was);
+        yes();
+        check(!fs::exists(b.at("Other"), error) && !fs::exists(its, error), "nothing played from it: deleted, its folders with it");
+    }
+    { // A kit or a bank file whose samples moved since it was saved (its project renamed, say): looked for on the card, as
+      // on opening a project. All there: no search. Found nowhere: named as it was, and said.
+        enum class From { Kit, Bank, Banks };
+        enum class Files { There, Moved, Gone };
+        const fs::path root = top / "Card" / "PerfectOS" / "Projects"; // a card of its own: all of it is looked through
+        ::setenv("MELODEE_PROJECTS", root.c_str(), 1);
+        for (From from : {From::Kit, From::Bank, From::Banks}) for (Files files : {Files::There, Files::Moved, Files::Gone}) {
+            Bench b(platform, root);
+            const std::string how = std::string(from == From::Kit ? "a kit" : from == From::Bank ? "a bank file" : "a file of two banks")
+                                  + (files == Files::There ? ", its sample there" : files == Files::Moved ? ", its sample moved" : ", its sample gone");
+            const fs::path was = root / "Source Samples" / "Boom.wav", now = root / "Renamed Samples" / "Boom.wav";
+            fs::create_directories(was.parent_path(), error);
+            SampleData sound;
+            adopt(sound, std::vector<float>(4410, 0.5f), std::vector<float>(4410, 0.5f), 44100);
+            check(write_wav(was.string(), sound).empty(), how + ": its file made");
+            auto kit = std::make_unique<Project>();
+            load_sound(kit->tracks[0], EngineKind::Sampler, 0);
+            for (auto& pad : kit->tracks[0].pads) pad = PadSound {};
+            std::snprintf(kit->samples.edit(0).path, sizeof(SampleRef::path), "%s", was.c_str());
+            std::snprintf(kit->samples.edit(0).name, sizeof(SampleRef::name), "Boom");
+            kit->tracks[0].pads[0].sample = 0;
+            if (from == From::Banks) kit->tracks[0].pads[bank_pads].sample = 0;
+            const std::string file = (root / (from == From::Kit ? "Source.mldp" : "Source.mldb")).string();
+            const auto bytes = from == From::Kit ? save_project(*kit, *std::make_unique<PatternBank>())
+                             : from == From::Bank ? save_bank(bank_of(*kit, 0, 0, "Source")) : save_banks(banks_of(*kit, 0, 3, "Source"));
+            std::ofstream(file, std::ios::binary).write(reinterpret_cast<const char*>(bytes.data()), std::streamsize(bytes.size()));
+            if (files == Files::Moved) fs::rename(was.parent_path(), now.parent_path(), error);
+            if (files == Files::Gone) fs::remove_all(was.parent_path(), error);
+
+            auto library = std::make_unique<SampleLibrary>(*b.host);
+            b.with([&](Context& c) {
+                c.library = library.get();
+                c.select_track(5);
+                if (from == From::Kit) c.load_kit_file(file, "Source"); else c.load_bank_file(file, "Source");
+            });
+            std::vector<int32_t> out(EngineHost::block * 2);
+            auto until = [&](auto&& done) { // the threads' passes, until `done` or five seconds
+                const auto end = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+                while (!done() && std::chrono::steady_clock::now() < end) {
+                    library->service(platform);
+                    b.host->render(out.data(), EngineHost::block, 1.0f);
+                    b.settle();
+                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                }
+                return done();
+            };
+            if (from == From::Banks) {
+                check(until([&] { return b.with([](Context& c) { return bool(c.banks_held); }); }), how + ": LOAD KIT asks");
+                b.with([](Context& c) { c.load_kit_banks(true); });
+            }
+            auto slot = [&] { return b.with([](Context& c) { return unsigned(c.project.tracks[5].pads[0].sample); }); };
+            auto named = [&] { return slot() < sample_slots ? b.sample() : std::string(); };
+            auto said = [&](const char* words) { return b.with([&](Context& c) { return std::string(c.ui.notice).find(words) != std::string::npos; }); };
+            const std::string expected = (files == Files::Moved ? now : was).string();
+            check(until([&] { return named() == expected; }), how + ": named " + expected + ", not " + named());
+            if (files == Files::Gone) check(until([&] { return said("1 not found"); }), how + ": said");
+            else check(until([&] { return slot() < sample_slots && library->slot(slot()).ready; }), how + ": plays");
+            if (files == Files::Moved) check(said("1 sample found") && b.with([](Context& c) { return c.dirty; }), how + ": said, and to be saved");
+            if (files == Files::There) check(!said("found"), how + ": not looked for");
+            b.with([](Context& c) { c.library = nullptr; });
+        }
+    }
     if (env_before.empty()) ::unsetenv("MELODEE_PROJECTS"); else ::setenv("MELODEE_PROJECTS", env_before.c_str(), 1);
     fs::remove_all(top, error);
     return failed;
@@ -7139,12 +7261,66 @@ unsigned save_as_jobs() {
         with([&](Context& c) { c.project.samples.edit(c.pad().sample % sample_slots).frames = frames; });
         const PadSound after = with([](Context& c) { return c.pad(); });
         check(std::memcmp(&before, &after, sizeof(before)) == 0 && !with([](Context& c) { return c.dirty; }), "the pad and the project as they were");
+        { // Flatten: the pad's effects compared by their values. The byte after a slot's last value is nobody's, and a copy need
+          // not have it: the pad is not changed by it.
+            with([](Context& c) {
+                auto& slot = c.track().pad_fx.at[c.track().last_pad % sampler_pads].slots[0];
+                slot = EffectSlot {1};
+                c.flatten_pad();
+                static_assert(sizeof(EffectSlot) == 16);
+                reinterpret_cast<unsigned char*>(&slot)[15] ^= 0x5a;
+            });
+            settle([&] { return with([](Context& c) { return c.ui.flatten_track < 0; }); });
+            settle([&] { return with([](Context& c) { return std::all_of(c.pending_files.begin(), c.pending_files.end(), [](const auto& f) { return f.slot < 0; }); }); });
+            check(with([](Context& c) { return !c.track().pad_fx.at[c.track().last_pad % sampler_pads].slots[0].used() && c.edits.last() && !c.edits.last()->what.compare(0, 7, "Flatten"); }),
+                  "Flatten lands on a pad nobody changed: " + with([](Context& c) { return std::string(c.ui.notice); }));
+        }
         with([&](Context& c) { c.pad() = PadSound {}; c.save_sample(); });
         check(with([](Context& c) { return !c.ui.name.open(); }), "an empty pad: no name asked");
         shell.reset(); printer.reset(); library.reset();
     }
     if (env) ::setenv("MELODEE_SAMPLES", env_before.c_str(), 1); else ::unsetenv("MELODEE_SAMPLES");
     fs::remove_all(top, error);
+    return failed;
+}
+
+// Step Edit's INSERT (Shift + B3): Motion that moves past the clip's end goes, as notes do, at most one point a lane stays there.
+unsigned step_insert_jobs() {
+    unsigned failed = 0;
+    auto check = [&](bool ok, const std::string& what) {
+        if (!ok) { std::printf("MOVE_JOBS failed: edits, %s\n", what.c_str()); ++failed; }
+    };
+    auto host = std::make_unique<EngineHost>();
+    auto shell = std::make_unique<Shell>(*host);
+    starter_project(shell->project(), shell->patterns());
+    uint32_t now = 1000;
+    auto with = [&](auto&& what) { return shell->console(now += 5, what); };
+    const auto insert_at = [&](unsigned step) {
+        with([&](Context& c) { c.open(PageId::StepEdit); c.ui.step_cursor = int16_t(step); c.ui.shift = true; step_edit_page.soft(c, 2); c.ui.shift = false; });
+        return with([](Context& c) { return c.pattern(); });
+    };
+    for (bool ramp : {false, true}) {
+        const std::string how = ramp ? "INSERT, a line: " : "INSERT, steps: ";
+        const Pattern was = with([&](Context& c) {
+            auto& p = c.pattern();
+            p = Pattern {}; p.free = false; p.length = c.project.bar_ticks();
+            const uint32_t q = p.q();
+            for (auto [tick, value] : {std::pair<uint32_t, int> {0, 10}, {p.length / 2, 40}, {p.length - q, 60}, {p.length - q / 2, 90}, {p.length - 2, 100}}) {
+                MotionPoint m; m.tick = tick; m.param = 71; m.value = int16_t(value); m.ramp = ramp; p.motion.push_back(m);
+            }
+            p.sort_motion();
+            return p;
+        });
+        const Pattern now_is = insert_at(4);
+        const auto late = std::count_if(now_is.motion.begin(), now_is.motion.end(), [&](const MotionPoint& m) { return m.tick + now_is.q() > now_is.length; });
+        check(late <= 1, how + "one point of the lane at most at the end: " + std::to_string(late));
+        for (size_t n = 1; n < now_is.motion.size(); ++n) check(now_is.motion[n].tick != now_is.motion[n - 1].tick, how + "no two points on one tick");
+        check(std::all_of(now_is.motion.begin(), now_is.motion.end(), [&](const MotionPoint& m) { return m.within(now_is.length); }), how + "none past the end");
+        for (uint32_t tick = was.length / 2 + was.q(); tick < was.length; tick += 37)
+            check(std::abs(now_is.lane_value(tick, 71, 0, -1) - was.lane_value(tick - was.q(), 71, 0, -1)) <= 1, how + "what was there is heard a step later, at " + std::to_string(tick));
+        with([](Context& c) { c.undo(); });
+        check(with([](Context& c) { return c.pattern(); }) == was, how + "undone");
+    }
     return failed;
 }
 
@@ -7594,6 +7770,109 @@ unsigned undo_jobs() {
         undo();
         check(pattern().events.empty() && pattern().feel.humanize == 66, "undo takes the note, the edit before kept");
     }
+    // An audio track's take onto the song: its file comes in after Seq Record went off, whatever was done in between.
+    {
+        auto with = [&](auto&& job) { now += 20; return shell.console(now, job); };
+        const std::string path = with([](Context& c) { return c.project_path; });
+        with([](Context& c) { c.project_path = "/nowhere/Song.mlds"; c.project.song = Song {}; for (auto& p : c.patterns.at[1]) p = Pattern {}; c.edits.clear(); return 0; });
+        // As record_song_audio() leaves it once two bars were heard; `muted`: another track's clip got a mute meanwhile.
+        auto record = [&](bool muted) {
+            with([&](Context& c) {
+                auto edit = std::make_unique<Edit>(c.begin_edit("Record audio", 1, 5, true));
+                c.project.song.place({1, 5, 4, 2, false});
+                c.song_take = {};
+                c.song_take.track = 1; c.song_take.pattern = 5; c.song_take.bar = 4; c.song_take.last = 5;
+                c.song_take.edit = std::move(edit);
+                if (muted) {
+                    c.take_edit = std::make_unique<Edit>(c.begin_edit("Take", 0, -1, false));
+                    c.take_edit->patterns_before.push_back({0, 0, c.patterns.at[0][0]});
+                    c.patterns.at[0][0].motion.push_back(MotionPoint {});
+                }
+                c.end_song_take();
+                return 0;
+            });
+        };
+        auto lands = [&](const char* error = "") {
+            with([&](Context& c) {
+                AudioTakeDone done;
+                done.job.folder = c.takes_folder(); done.job.take = 7; done.job.track = 1; done.job.tempo = 1200;
+                done.frames = 44100 * 8; done.rate = 44100; done.error = error;
+                *c.ui.notice = 0;
+                c.land_song_take(done);
+                return 0;
+            });
+        };
+        auto take = [&] { return with([](Context& c) { return c.patterns.at[1][5].audio.used() ? int(c.patterns.at[1][5].audio.take) : 0; }); };
+        auto said = [&] { return with([](Context& c) { return std::string(c.ui.notice); }); };
+        auto top = [&] { return with([](Context& c) { return c.edits.last() ? c.edits.last()->what : std::string(); }); };
+        record(true);
+        check(top() == "Record audio", "a track muted in the take: the take is the newest step, " + top());
+        lands();
+        check(take() == 7 && said().find("recorded") != std::string::npos, "a track muted in the take: the take is in its clip, " + said());
+        undo();
+        check(!take() && with([](Context& c) { return c.project.song.count == 0 && !c.patterns.at[0][0].motion.empty(); }), "undone: the clip goes, the mute stays");
+        redo();
+        check(take() == 7, "redone with its take");
+        undo(); undo();
+
+        record(false);
+        with([](Context& c) { Edit e = c.begin_edit("Other", 1, 5, false); c.patterns.at[1][5].motion.push_back(MotionPoint {}); c.commit_edit(std::move(e)); return 0; });
+        undo(); redo();
+        lands();
+        check(take() == 7, "a step of that clip before its file was in");
+        undo();
+        check(take() == 7, "that step undone: the take stays");
+        undo();
+        check(!take(), "and the take's own");
+        redo(); redo();
+        check(take() == 7, "both again");
+        undo(); undo();
+
+        record(false);
+        undo();
+        lands();
+        check(!take() && said().find("recorded") == std::string::npos && said() != "Take not kept", "undone before its file was in: " + said());
+        redo();
+        check(take() == 7, "and redo has the take");
+        undo();
+
+        record(false);
+        undo();
+        with([](Context& c) { Edit e = c.begin_edit("Other", 0, 0, false); c.patterns.at[0][0].motion.push_back(MotionPoint {}); c.commit_edit(std::move(e)); return 0; });
+        lands();
+        check(!take() && said() == "Take not kept", "nowhere to put it: that is said, " + said());
+
+        record(false);
+        lands("cannot write to the card");
+        check(!take() && !with([](Context& c) { return awaits_take(c.patterns.at[1][5]); }) && !said().empty(), "a file that failed leaves no mark: " + said());
+        with([&](Context& c) { c.project_path = path; c.project.song = Song {}; c.sync_song(); c.edits.clear(); return 0; });
+    }
+    // Song's keys while Seq Record writes into the song: no bars in or out.
+    shell.console(now, [&](Context& c) {
+        c.open(PageId::Song); c.ui.song_all = true;
+        c.project.song = Song {};
+        c.project.song.place({0, 0, 0, 8, false});
+        c.project.song.loop_start = 2; c.project.song.loop_end = 4;
+        song_copy_bars(c);
+        c.ui.song_cursor = 4;
+        const bool plays = c.played_song;
+        c.ui.recording = true; c.played_song = true;
+        const auto press = [&](const char* what, auto&& key, unsigned length, bool refused) {
+            *c.ui.notice = 0;
+            key();
+            check(c.project.song.length() == length && (std::string(c.ui.notice) == "Take running") == refused, std::string(what) + ": " + std::to_string(c.project.song.length()) + " bars, " + c.ui.notice);
+        };
+        press("bars placed in a take", [&] { page_spec(PageId::Song).push(c); }, 8, true);
+        press("bars taken out in a take", [&] { song_erase(c); }, 8, true);
+        c.played_song = false; // a take of the clips: the song is free
+        c.project.song.loop_start = 2; c.project.song.loop_end = 4;
+        press("bars taken out in a take of the clips", [&] { song_erase(c); }, 6, false);
+        c.ui.recording = false; c.played_song = plays;
+        press("bars placed after it", [&] { page_spec(PageId::Song).push(c); }, 8, false);
+        c.ui.stop_copying(); c.ui.song_all = false;
+        c.project.song = Song {}; c.sync_song();
+        c.edits.clear();
+    });
     return failed;
 }
 
@@ -11105,6 +11384,7 @@ int move_jobs() {
     failed += move_layout();
     failed += project_file_jobs();
     failed += save_as_jobs();
+    failed += step_insert_jobs();
     failed += overview_unsaved();
     failed += failed_saves();
     failed += new_track_wheel();

@@ -32,6 +32,21 @@ inline bool samples_folder_made(const std::string& folder) {
     return std::filesystem::exists(std::filesystem::path(folder) / samples_folder_mark, e);
 }
 
+// The folders beside a project that are its own: its loops (docs/LOOPER.md), its prints (freeze plan F2a, model/print.h),
+// its audio tracks' takes (freeze plan F3, model/audio_track.h) and its samples. They are not listed and go wherever
+// the project goes.
+constexpr std::array<const char*, 4> project_tails {" Loops", " Prints", " Audio", " Samples"};
+inline std::filesystem::path project_folder_of(const std::filesystem::path& project, const char* tail) { return project.parent_path() / (project.stem().string() + tail); }
+// A project's name is in use where its file is, or one of its folders without it: another project's files, or a folder
+// made by hand, which nothing new of that name may write into.
+inline bool project_there(const std::filesystem::path& project) {
+    std::error_code e;
+    if (std::filesystem::exists(project, e)) return true;
+    if (project.extension() != ".mldp") return false;
+    for (const char* tail : project_tails) if (std::filesystem::exists(project_folder_of(project, tail), e)) return true;
+    return false;
+}
+
 // One sample slot's file and the copy the project names.
 struct CollectedSample {
     unsigned slot = 0;
@@ -161,13 +176,18 @@ struct RelinkedSample {
     std::string from, to;
 };
 
-// The sample files `project` names that are not on the card: plain files only (an instrument names files of its own).
+// Whether a sample's file is not where it is named: plain files only (an instrument names files of its own).
+inline bool sample_missing(const SampleRef& ref) {
+    std::error_code e;
+    return ref.used() && !ref.instrument() && ref.path[0] == '/' && !std::filesystem::exists(ref.path, e);
+}
+
+// The sample files `project` names that are not on the card.
 inline std::vector<std::string> missing_samples(const Project& project) {
     std::vector<std::string> missing;
-    std::error_code e;
     for (size_t n = 0; n < project.samples.size(); ++n) {
         const auto& ref = project.samples[n];
-        if (!ref.used() || ref.instrument() || ref.path[0] != '/' || std::filesystem::exists(ref.path, e)) continue;
+        if (!sample_missing(ref)) continue;
         if (std::find(missing.begin(), missing.end(), ref.path) == missing.end()) missing.emplace_back(ref.path);
     }
     return missing;

@@ -518,14 +518,21 @@ public:
         : instance(std::move(plugin)), instrument(is_instrument), note_fx(for_notes), sample_rate(rate), plugin_rate(plugin_rate > 0 ? plugin_rate : rate) {
         channels = std::max({2, instance->getTotalNumInputChannels(), instance->getTotalNumOutputChannels()});
         memory.assign(size_t(channels) * EngineHost::block, 0.0f);
+        // Its inputs as JUCE lays them out: the main bus's channels, then an effect's sidechain's (the rack left its
+        // second input bus on), which hears what keys its slot (set_key()).
+        main_ins = instance->getBusCount(true) > 0 && instance->getBus(true, 0)->isEnabled() ? instance->getChannelCountOfBus(true, 0) : 0;
+        if (!is_instrument && !for_notes && instance->getBusCount(true) > 1 && instance->getBus(true, 1)->isEnabled())
+            side_ins = std::min(instance->getChannelCountOfBus(true, 1), channels - main_ins);
         bridge.reset(unsigned(std::lround(plugin_rate)), unsigned(std::lround(rate)), is_instrument);
+        bridge.set_side(side_ins > 0);
         // Room for all render_notes() hands over, so nothing allocates, nor what it sends (NoteOutput::room): a message
         // takes 9 bytes in it.
         midi_in.ensureSize(16384);
         auto* bypass = instance->getBypassParameter(); // the slot's own Bypass does that job
         for (auto& p : instance->getParameters()) if (!hidden(*p) && p != bypass) shown.push_back(p->getParameterIndex());
         instance->setPlayHead(&clock);
-        idle.reset(is_instrument, this->plugin_rate, instance->getTailLengthSeconds());
+        idle.reset(is_instrument, this->plugin_rate,
+                   IdleGate::effect_tail(instance->getPluginDescription().pluginFormatName.toStdString(), instance->getTailLengthSeconds()));
         clap = dynamic_cast<ClapInstance*>(instance.get());
         screen_source = waker = dynamic_cast<ScreenSource*>(instance.get());
         has_screen = screen_source && screen_source->hasScreen();
@@ -579,10 +586,14 @@ public:
         warming = false;
         load.store(0.0f, std::memory_order_relaxed); // what it costs to play counts from here
     }
+    void set_key(const float* left, const float* right) override { key_l = left; key_r = right; }
+    bool has_side() const { return side_ins > 0; }
     void render(float* left, float* right, unsigned frames) override {
         frames = std::min(frames, EngineHost::block);
         if (!frames) return;
         follow_clock(frames);
+        if (held_out(frames)) return;
+        const bool stopping = stopped.load(std::memory_order_acquire) == Stopped::Asked;
         // Asleep (plugin/idle_gate.h): not run at all. An effect's input is as quiet as its output; it gives silence.
         // MIDI for it wakes it, and so does a plug-in's own request to be run (CLAP's request_process, a screen input
         // its audio side takes) or a value waiting for it (a pot turned): else neither reaches it until a note does.
@@ -599,12 +610,35 @@ public:
                 measure(quiet.data(), quiet.data(), frames, false);
             }
             load.store(load.load(std::memory_order_relaxed) * 0.95f, std::memory_order_relaxed);
+            if (stopping) let_go();
             return;
         }
         count_load(frames, [&] {
-            if (bridge.converting()) bridge.render(left, right, frames, [&](float* l, float* r, unsigned n) { run(l, r, n, false); });
-            else run(left, right, frames, instrument);
+            if (bridge.converting())
+                bridge.render(left, right, frames, [&](float* l, float* r, unsigned n) { run(l, r, n, false, bridge.key_left(), bridge.key_right()); },
+                              key_l, key_r);
+            else run(left, right, frames, instrument, key_l, key_r);
         });
+        if (!stopping) return;
+        for (unsigned f = 0; f < frames; ++f) {
+            const float fade = 1.0f - float(f + 1) / float(frames);
+            left[f] *= fade; right[f] *= fade;
+        }
+        let_go();
+    }
+    // Stop with the transport stopped (PluginRack::stop_tails()): an effect's tail ends now, whatever it reports. Its
+    // next block fades out; then what it held is cleared, or it would come back with the next sound, and it sleeps. A
+    // CLAP plug-in is cleared by its own next block. The others may allocate as they clear: the rack's thread does that
+    // (clear_stopped()), and render() leaves them alone from Clearing to Cleared.
+    void stop_tail() {
+        auto none = Stopped::None;
+        if (!instrument && !note_fx) stopped.compare_exchange_strong(none, Stopped::Asked, std::memory_order_acq_rel);
+    }
+    bool to_clear() const { return stopped.load(std::memory_order_acquire) == Stopped::Clearing; }
+    void clear() { // the rack's thread, or JUCE's message thread for it
+        if (format == PluginFormat::Lv2) instance->prepareToPlay(plugin_rate, int(EngineHost::block)); // JUCE's LV2 host has no reset(): made again with its state
+        else instance->reset();
+        stopped.store(Stopped::Cleared, std::memory_order_release);
     }
     // Whether its last processBlock() ran it: a CLAP plug-in may refuse to start. Audio thread.
     bool runs() const { return !clap || clap->ran(); }
@@ -637,9 +671,10 @@ public:
         });
         return runs() ? int(made) : -1;
     }
-    // One processBlock of `frames`: an effect's input in left/right; the output added there (`add`) or in their place.
-    void run(float* left, float* right, unsigned frames, bool add) {
-        int ins = instance->getTotalNumInputChannels(), outs = instance->getTotalNumOutputChannels();
+    // One processBlock of `frames`: an effect's input in left/right, its sidechain's in kl/kr (null: silence); the output
+    // added there (`add`) or in their place.
+    void run(float* left, float* right, unsigned frames, bool add, const float* kl = nullptr, const float* kr = nullptr) {
+        int ins = main_ins, outs = instance->getTotalNumOutputChannels();
         std::array<float*, 64> pointers {};
         for (int c = 0; c < channels && c < 64; ++c) pointers[size_t(c)] = memory.data() + size_t(c) * EngineHost::block;
         juce::AudioBuffer<float> buffer(pointers.data(), std::min(channels, 64), int(frames));
@@ -647,6 +682,11 @@ public:
         if (!instrument) {
             if (ins == 1) for (unsigned f = 0; f < frames; ++f) pointers[0][f] = 0.5f * (left[f] + right[f]);
             else if (ins >= 2) { std::copy(left, left + frames, pointers[0]); std::copy(right, right + frames, pointers[1]); }
+            if (side_ins && kl && kr && main_ins + side_ins <= 64) {
+                float* sl = pointers[size_t(main_ins)];
+                if (side_ins == 1) for (unsigned f = 0; f < frames; ++f) sl[f] = 0.5f * (kl[f] + kr[f]);
+                else { std::copy(kl, kl + frames, sl); std::copy(kr, kr + frames, pointers[size_t(main_ins) + 1]); }
+            }
         }
         const bool watching = watched.load(std::memory_order_relaxed) && !warming;
         if (watching && !instrument) measure(left, right, frames, true);
@@ -680,7 +720,36 @@ public:
         idle.heardPeak(peak, frames);
     }
 
+    enum class Stopped : uint8_t { None, Asked, Clearing, Cleared };
+    std::atomic<Stopped> stopped {Stopped::None};
+    unsigned flushed = 0; // blocks since it was let go
+    void let_go() {
+        flushed = 0;
+        if (clap) { clap->reset(); idle.rest(); }
+        stopped.store(clap ? Stopped::None : Stopped::Clearing, std::memory_order_release);
+    }
+    // While the rack's thread clears it, what comes in goes past it; the rate converter is emptied of its last sound.
+    bool held_out(unsigned frames) {
+        const auto now_at = stopped.load(std::memory_order_acquire);
+        if (now_at != Stopped::Clearing && now_at != Stopped::Cleared) return false;
+        if (now_at == Stopped::Cleared && flushed >= 4) {
+            idle.rest();
+            stopped.store(Stopped::None, std::memory_order_release);
+            return false;
+        }
+        ++flushed;
+        if (bridge.converting()) {
+            std::array<float, EngineHost::block> l {}, r {};
+            bridge.render(l.data(), r.data(), frames, [](float* a, float* b, unsigned n) { std::fill(a, a + n, 0.0f); std::fill(b, b + n, 0.0f); });
+        }
+        asleep.store(true, std::memory_order_relaxed);
+        return true;
+    }
+
     std::unique_ptr<juce::AudioPluginInstance> instance;
+    int main_ins = 0, side_ins = 0;       // its main input bus's channels; its sidechain's, 0 none (an effect's alone)
+    const float* key_l = nullptr;         // set_key(): what keys it this block, null none
+    const float* key_r = nullptr;
     // Its companion screen (plugin/companion_screen.h), null none: after `instance`, so it goes first.
     std::unique_ptr<CompanionScreen> companion;
     ClapInstance* clap = nullptr;        // the instance, when it is a CLAP plug-in
@@ -1198,15 +1267,41 @@ void PluginRack::panel(unsigned entry, unsigned row, PluginPanel& out) const {
     out.instrument = h->instrument;
     out.qlinks = h->qlinks;
     const auto& layout = h->layout;
-    out.rows = uint16_t(layout.rows());
+    out.side = h->has_side();
+    const unsigned own_rows = unsigned(layout.rows());
+    out.rows = uint16_t(own_rows + (out.side ? 1u : 0u));
     out.row = uint16_t(out.rows ? std::min<unsigned>(row, out.rows - 1u) : 0);
     out.pages = uint16_t(layout.pages());
-    if (out.pages) {
+    if (out.side && out.row == own_rows) { // its SIDECHAIN row: a page of its own after the plug-in's, nothing of its own on it
+        out.key_row = true;
+        out.page = out.pages;
+        out.pages = uint16_t(out.pages + 1u);
+        out.page_row = 0;
+        out.page_rows = 1;
+        out.prev_page = uint16_t(layout.pages() ? layout.first_rows[layout.pages() - 1u] : 0u);
+        out.next_page = out.row;
+        put(out.page_name, sizeof(out.page_name), "SIDECHAIN");
+        out.has_screen = h->has_screen;
+        for (const auto& other : handles) other->watched.store(other.get() == h, std::memory_order_relaxed);
+        out.measured = true;
+        uint32_t head = h->scope_head.load(std::memory_order_acquire);
+        for (size_t n = 0; n < out.scope.size(); ++n) out.scope[n] = h->scope[(head + n) % h->scope.size()].load(std::memory_order_relaxed);
+        out.level_in = uint16_t(std::clamp(h->level_in.load(std::memory_order_relaxed), 0.0f, 1.0f) * 1000);
+        out.level_out = uint16_t(std::clamp(h->level_out.load(std::memory_order_relaxed), 0.0f, 1.0f) * 1000);
+        out.programs = uint16_t(std::min<size_t>(h->programs.size(), 0xffff));
+        return;
+    }
+    if (out.side) { // on its last page (or its one list): Plus goes on to the SIDECHAIN row
+        out.pages = uint16_t(out.pages + (out.pages ? 1u : 0u));
+        out.next_page = uint16_t(own_rows);
+    }
+    if (layout.pages()) {
         out.page = uint16_t(layout.page_of(out.row));
         out.page_row = uint16_t(out.row - layout.first_rows[out.page]);
         out.page_rows = uint16_t(layout.rows_of(out.page));
         out.prev_page = layout.first_rows[out.page > 0 ? out.page - 1u : out.page];
-        out.next_page = layout.first_rows[out.page + 1u < out.pages ? out.page + 1u : out.page];
+        out.next_page = out.page + 1u < layout.pages() ? layout.first_rows[out.page + 1u]
+                      : out.side ? uint16_t(own_rows) : layout.first_rows[out.page];
         put(out.page_name, sizeof(out.page_name), layout.names[out.page]);
     }
     for (const auto& other : handles) other->watched.store(other.get() == h, std::memory_order_relaxed);
@@ -1636,6 +1731,7 @@ void PluginRack::run() {
             if (jobs.empty()) {
                 held.unlock();
                 free_retired();
+                clear_stopped();
                 idle_plugins();
                 watch_files();
                 retry_put_off();
@@ -1644,6 +1740,7 @@ void PluginRack::run() {
             job = std::move(jobs.front());
             jobs.pop_front();
         }
+        clear_stopped();
         switch (job.kind) {
         case Job::Kind::Load: load(job); break;
         case Job::Kind::Unload: unload(job.entry, job.generation); break;
@@ -2181,9 +2278,13 @@ void PluginRack::load(const Job& job) {
     if (!instance) { std::error_code e; fs::remove_all(stage, e); fail(why.isEmpty() ? "Could not open it" : why.toStdString()); return; }
 
     instance->enableAllBuses();
-    // Only the main buses: a side chain or extra outputs stay off.
+    // The main buses, and with Melodee's own CLAP and VST2 hosts an effect's sidechain (its second input, which hears
+    // what keys its slot): the plug-in sees the same ports either way. A VST3's or LV2's stays off, as turning it on
+    // may make one listen to it for its key. Extra inputs and outputs stay off.
+    const bool own_host = dynamic_cast<ClapInstance*>(instance.get()) || dynamic_cast<Vst2Instance*>(instance.get())
+                       || dynamic_cast<Vst2BridgeInstance*>(instance.get());
     for (bool input : {true, false})
-        for (int b = 1; b < instance->getBusCount(input); ++b) instance->getBus(input, b)->enable(false);
+        for (int b = input && own_host ? 2 : 1; b < instance->getBusCount(input); ++b) instance->getBus(input, b)->enable(false);
     instance->setNonRealtime(false);
     instance->prepareToPlay(rate, block);
     if (!state.empty()) instance->setStateInformation(state.data(), int(state.size()));
@@ -2538,6 +2639,24 @@ uint8_t PluginRack::screen_keys(unsigned entry) const {
     const auto& e = entries[entry];
     if (!e.live || e.status != PluginStatus::Ready || !e.live->has_screen || !e.live->screen_source) return 0;
     return uint8_t(e.live->screen_source->screenKeys() & (screen_key_mute | screen_key_erase | screen_key_back | screen_key_knobs | screen_key_pads | screen_key_up | screen_key_sets));
+}
+
+void PluginRack::stop_tails() {
+    std::lock_guard<std::mutex> held(lock);
+    for (const auto& h : handles) h->stop_tail();
+}
+
+// The effects stop_tails() stopped, once the audio thread has faded them out. The rack's thread, which alone frees them.
+void PluginRack::clear_stopped() {
+    std::vector<PluginHandle*> waiting;
+    {
+        std::lock_guard<std::mutex> held(lock);
+        for (const auto& h : handles) if (h->to_clear()) waiting.push_back(h.get());
+    }
+    for (auto* h : waiting) {
+        if (juce_hosted(h->format)) message_thread().run([&] { h->clear(); });
+        else h->clear();
+    }
 }
 
 void PluginRack::set_unheard(unsigned entry, bool on) {

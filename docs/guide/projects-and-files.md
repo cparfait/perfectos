@@ -399,6 +399,7 @@ again and Perfect'OS asks whether to eject anyway.
 | `PerfectOS/Cache/` | Decoded instrument samples, and long MP3, FLAC, Ogg and AIFF samples as WAV. Safe to delete: Perfect'OS makes them again. |
 | `PerfectOS/Plugins/` | VST3, LV2, CLAP and VST2 plug-ins |
 | `PerfectOS/Plugin Data/` | Plug-in settings and presets |
+| `PerfectOS/iPhone/` | What pairs the MPC with an iPhone for its internet. Delete it to forget every phone. |
 | `PerfectOS/Schwung/` | Schwung modules, their presets and what they save (see [Where modules keep their files](plug-ins.md#where-modules-keep-their-files)) |
 | `PerfectOS/Crashes/` | Crash reports, one file a crash (see [Troubleshooting](exit-and-troubleshooting.md#troubleshooting)) |
 | `PerfectOS/SysEx/` | `.syx` files for MIDI tracks |
@@ -529,8 +530,11 @@ data.
 **Don't Trust**, unplug the phone and plug it in again.
 
 The web page asks for the **PIN** here too, as with a USB Ethernet adapter.
-With both in the hub, Perfect'OS shows the adapter's address. What the MPC
-remembers of the phone stays on its internal storage, never on the card.
+With both in the hub, Perfect'OS shows the adapter's address.
+
+The card remembers the phone, in `PerfectOS/iPhone`, so you tap **Trust** once.
+The files there are keys to the phone: delete the folder before you give the
+card to someone else.
 
 ## From a song to a kit on the web page
 

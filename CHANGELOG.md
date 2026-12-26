@@ -2,6 +2,52 @@
 
 Changes in Melodee for the Akai MPC Sample. Install and update steps, and the notes of earlier versions, are on the [releases page](https://github.com/keremimo/melodee-sample/releases).
 
+## 1.1.0 (2026-12-22)
+
+### New
+
+- **Plug-in effects hear a sidechain.** A plug-in effect with a sidechain input has one more page after its own, **SIDECHAIN**, with **KEY** on **K1**: **Off**, a track 1-16 or a bus A-D. What keys it plays into that input, as a keyed Compressor hears its key, so a dynamic EQ on track 3 can follow the kick on track 1. This works with CLAP plug-ins (their second audio input) and VST2 effects with four inputs (inputs 3 and 4), 32-bit ones too. VST3 and LV2 plug-ins do not get it yet.
+
+### Fixed
+
+- **A loop held in a plug-in effect plays on.** With nothing played into it, an effect such as MoodRing was put to sleep in the first gap of its loop longer than half a second, and the loop stayed silent. An effect that does not report how long it rings now stays awake for 2 minutes after its last sound, and one that reports a longer tail than 10 seconds, such as Driftz or Springz, keeps all of it.
+- **STOP ends the tails of plug-in effects.** Press **STOP** while stopped, and loops, echoes and reverbs in plug-in effects fade out at once and are cleared. **MIDI panic** does the same. Schwung effects fall silent, but cannot be cleared.
+
+## 1.0.4 (2026-12-20)
+
+### New
+
+- **FREE beside other tracks.** On an empty clip, turn **K1** below 1 bar to record it Free, also while other tracks play clips with notes. The take grows from the bar that is playing. A new clip still starts at the length of the longest one playing (#204).
+
+### Changed
+
+- **Roll shows a kit's pads in their own colours.** Pads without a sample are dark, as on Stage. A note on the cursor's step is bright, and the note in focus is white (#215).
+
+### Fixed
+
+- **NEXT and PREV stay with the scene.** With Scenes on, they now stop at an empty clip that a scene keeps beside other tracks' clips with notes. Before, the track passed over it and played a clip of another scene, or its own clip again. It is now silent there until you launch a scene or a clip. The scene in hand follows the tracks that play (#212).
+- **Tap Tempo shows whose BPM it changes.** With **BPM per clip** on, tapping now shows the clip and its BPM, for example **A2 · 128.5 BPM** (#214).
+- **An iPhone's pairing is kept on the card**, in `Melodee/iPhone`. Before, it was on the MPC's internal storage, in `/data/melodee-iphone`. Tap **Trust** on the phone once more after this update.
+
+## 1.0.3 (2026-12-19)
+
+### Fixed
+
+- **A renamed, moved or copied project leaves other folders alone.** A project's loops, prints, audio takes and samples are in folders beside it, for example `Night Loops`. When only such a folder was left, without its project, a rename to **Night** deleted what was in it. A rename now says **A folder has that name**. A move, a copy or a new save takes the next free number.
+- **A project in use is not deleted.** Deleting a project deletes its folders of samples and takes too. When the open project plays a sample from one of them, Melodee now says **In use**. The question names what goes.
+- **Audio takes recorded onto the song stay in the song.** Any change between **STOP** and the end of writing the file could leave an empty clip without a notice. The take now goes into its clip whatever is done meanwhile, and undo and redo keep it. When there is no clip left for it, Melodee says **Take not kept**.
+- **Pad FX recorded into the song move with the bars.** Bars placed or erased on all tracks moved the clips, the markers and the tempo, but not the Pad FX. Pad FX in erased bars are erased with them, and one that lies across the cut is cut there.
+- **Erased song bars leave one marker and one tempo point on a bar.** Two could end up on the bar of the cut. The one that comes after the erased bars stays.
+- **A clip that SEQ RECORD writes into the song is written to its end.** Bars placed or erased meanwhile stopped it without a notice. Melodee now says **Take running**, and the song stays as it is.
+- **INSERT keeps Motion at the clip's end in order.** Points that moved past the end were all put on the clip's last moment. They now go, as notes do, and a line ends at the value it has there.
+- **FLATTEN keeps its result.** It could say **A15 changed** and drop a finished render of a pad that nobody had changed.
+
+## 1.0.2 (2026-12-19)
+
+### Fixed
+
+- **A kit or bank file finds samples that moved.** When a kit or a bank file loads and a sample is not where it was, for example because the project it came from was renamed, Melodee looks for a file of that name on the card, as it does when a project opens. Before, the pad said **cannot open**.
+
 ## 1.0.1 (2026-12-18)
 
 ### Fixed
