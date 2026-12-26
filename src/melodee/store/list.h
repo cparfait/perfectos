@@ -60,6 +60,13 @@ bool id_ok(const std::string& id);
 bool path_ok(const std::string& path);
 std::string folded(const std::string& name);
 
+// The public key Ellic Studio signs its list with: Melodee's own. Perfect'OS's releases have another
+// (release_key_pem, shell/update.h), which that list never verifies against.
+constexpr const char* plugin_list_key_pem =
+    "-----BEGIN PUBLIC KEY-----\n"
+    "MCowBQYDK2VwAyEAzMDuCtv5wbUe9SUfL8g5qiu0+/YEYLB/LwjEEqUlX5w=\n"
+    "-----END PUBLIC KEY-----\n";
+
 // Whether `signature` (the 64 raw bytes of an Ed25519 signature) is of `json` under the public key `key_pem`. Runs
 // `openssl pkeyutl -verify -pubin -rawin`, as base/install/sd-update.sh does: it writes the three to a new folder
 // (mode 0700) in `run_folder`, which must exist, and removes it afterwards. $MELODEE_OPENSSL, where set, names the

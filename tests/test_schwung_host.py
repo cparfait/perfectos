@@ -117,11 +117,11 @@ class SchwungHostTests(unittest.TestCase):
             # then read; its copy's, forked on a thread that plays modules, said by another a moment later.
             # Past 300 libraries never read: a read one's still shared and said, the 300th's plain one said; one
             # Melodee keeps no record of named by its file.
-            for line in ("schwung: fake forks with the C library's fork: its library is not one Melodee read",
-                         "schwung: fake forks shared: its library is one Melodee read",
-                         "schwung: fake-audio forks shared: its library is one Melodee read",
-                         "schwung: fake-late forks shared: its library is one Melodee read",
-                         "schwung: unread-299 forks with the C library's fork: its library is not one Melodee read"):
+            for line in ("schwung: fake forks with the C library's fork: its library is not one Perfect'OS read",
+                         "schwung: fake forks shared: its library is one Perfect'OS read",
+                         "schwung: fake-audio forks shared: its library is one Perfect'OS read",
+                         "schwung: fake-late forks shared: its library is one Perfect'OS read",
+                         "schwung: unread-299 forks with the C library's fork: its library is not one Perfect'OS read"):
                 self.assertEqual(result.stderr.count(line + "\n"), 1, line)
             # A module's state that could not be read (held, or over Schwung's 64 KB): said once for it, not at each read.
             for line in ("melodee: held-slow's state was not read in time: the last kept is saved",

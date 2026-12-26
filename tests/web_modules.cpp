@@ -232,14 +232,14 @@ void test_without_manager() {
     for (const char* path : {"/", "/files", "/docs/quickstart", "/docs/manual"}) {
         const auto got = ask(port, "GET", path);
         CHECK(got.status == 200 && got.body.find("<nav class=\"tabs\"") != std::string::npos);
-        CHECK(got.body.find("/modules") == std::string::npos && got.body.find(">Get more<") == std::string::npos);
+        CHECK(got.body.find("/modules") == std::string::npos && got.body.find(">Get more<") == std::string::npos && got.body.find(">Plus de plug-ins<") == std::string::npos);
     }
     server.stop();
     // The bundle's pages hold the tab; taken out, only its line goes.
     const auto file = bundled("/");
     CHECK(bool(file));
     if (file) {
-        const std::string whole(file.data, file.size), tab = "<a href=\"/modules\">Get more</a>";
+        const std::string whole(file.data, file.size), tab = "<a href=\"/modules\">Plus de plug-ins</a>";
         CHECK(bundled_reply(file, true).body == whole && whole.find(tab) != std::string::npos);
         const auto at = whole.find(tab);
         if (at != std::string::npos) {
@@ -255,7 +255,7 @@ void test_without_manager() {
 
 void test_with_manager(const fs::path& archives, const fs::path& work) {
     const fs::path card = work / "card", cache = card / "PerfectOS/Schwung/manager-cache";
-    fs::create_directories(card / "Perfect'OS");
+    fs::create_directories(card / "PerfectOS");
     std::atomic<uint64_t> room {uint64_t(1) << 40};
     schwung::ManagerLimits limits;
     limits.mounted = [](int) { return true; }; // the card is a folder here
@@ -278,10 +278,10 @@ void test_with_manager(const fs::path& archives, const fs::path& work) {
     // The page and its script; the tab in every page's menu.
     auto got = ask(port, "GET", "/modules");
     CHECK(got.status == 200 && got.type == "text/html; charset=utf-8" && got.body.find("<script src=\"/modules.js\"") != std::string::npos);
-    CHECK(got.body.find("<a href=\"/modules\" aria-current=\"page\">Get more</a>") != std::string::npos);
+    CHECK(got.body.find("<a href=\"/modules\" aria-current=\"page\">Plus de plug-ins</a>") != std::string::npos);
     got = ask(port, "GET", "/modules.js");
     CHECK(got.status == 200 && got.type == "text/javascript; charset=utf-8" && !got.body.empty());
-    CHECK(ask(port, "GET", "/").body.find("<a href=\"/modules\">Get more</a>") != std::string::npos);
+    CHECK(ask(port, "GET", "/").body.find("<a href=\"/modules\">Plus de plug-ins</a>") != std::string::npos);
 
     // The state, the catalog's text in it as text: JSON, never HTML.
     CHECK(wait_until([&] { return bool(state(port)["catalog"]["live"]); }));
@@ -674,7 +674,7 @@ std::atomic<bool> leaving {false};
 
 int serve(uint16_t port, const fs::path& work) {
     const fs::path card = work / "card";
-    fs::create_directories(card / "Perfect'OS");
+    fs::create_directories(card / "PerfectOS");
     schwung::ManagerLimits limits;
     limits.mounted = [](int) { return true; };
     schwung::Manager manager(schwung::schwung_sources(), limits);
@@ -683,7 +683,7 @@ int serve(uint16_t port, const fs::path& work) {
     store::StoreLimits store_limits;
     store_limits.mounted = limits.mounted;
     store_limits.run = work.string();
-    store::Store plugins(melodee::release_key_pem, store::store_sources(), store_limits);
+    store::Store plugins(store::plugin_list_key_pem, store::store_sources(), store_limits);
     plugins.start();
     plugins.set_card(card.string());
     Page page;

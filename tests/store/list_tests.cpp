@@ -155,8 +155,9 @@ void real_list(const fs::path& fixtures, const std::string& run) {
     }
     CHECK(modules && backspinz);
     // The site's own list verifies against the key Melodee carries.
-    CHECK(store::signature_ok(json, slurp(fixtures / "plugins.json.sig"), melodee::release_key_pem, run));
-    CHECK(!store::signature_ok(json + " ", slurp(fixtures / "plugins.json.sig"), melodee::release_key_pem, run));
+    CHECK(store::signature_ok(json, slurp(fixtures / "plugins.json.sig"), store::plugin_list_key_pem, run));
+    CHECK(!store::signature_ok(json, slurp(fixtures / "plugins.json.sig"), melodee::release_key_pem, run)); // Perfect'OS's releases have their own key
+    CHECK(!store::signature_ok(json + " ", slurp(fixtures / "plugins.json.sig"), store::plugin_list_key_pem, run));
 }
 
 void whole_list() {

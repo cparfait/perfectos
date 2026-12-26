@@ -86,7 +86,7 @@ struct Card {
     explicit Card(const std::string& name) : top(fs::path(work) / name) {
         at = name;
         fs::remove_all(top);
-        fs::create_directories(top / "Perfect'OS");
+        fs::create_directories(top / "PerfectOS");
         plugins = top / "PerfectOS/Plugins";
         screens = top / "PerfectOS/Plugin Screens";
         hidden = plugins / ".melodee-store";
@@ -718,7 +718,7 @@ void test_removal_as_asked() {
 void test_no_card() {
     Card card("no card");
     std::string why;
-    fs::remove_all(card.top / "Perfect'OS");
+    fs::remove_all(card.top / "PerfectOS");
     store::finish_interrupted(card.path());
     CHECK(!install(card, entry("one"), "one", why));
     CHECK(why == "no card: it has no Perfect'OS folder");

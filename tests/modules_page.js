@@ -114,7 +114,7 @@ const poll = () => advance(10000); // the page's slowest poll: whatever it asked
   check(links.length === 1 && links[0].href === "https://github.com/someone/fake" && links[0].target === "_blank"
         && links[0].rel === "noopener noreferrer", "one repository link, to GitHub, opened apart");
   for (const a of document.querySelectorAll("a"))
-    check(/^(https:\/\/github\.com\/[\w.-]+\/[\w.-]+|\/files#[^:]*|http:\/\/melodee\.local\/modules)$/.test(a.href), "a link to " + a.href);
+    check(/^(https:\/\/github\.com\/[\w.-]+\/[\w.-]+|\/files#[^:]*|http:\/\/perfectos\.local\/modules)$/.test(a.href), "a link to " + a.href);
 
   // ---- A post made while a poll is out: asked again once that one is in, not at the next poll.
   mpc = stateOf();

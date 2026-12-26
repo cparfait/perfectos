@@ -116,7 +116,7 @@ struct Card {
     explicit Card(const std::string& name) : top(fs::path(work) / name) {
         at = name;
         fs::remove_all(top);
-        fs::create_directories(top / "Perfect'OS");
+        fs::create_directories(top / "PerfectOS");
         plugins = top / "PerfectOS/Plugins";
         screens = top / "PerfectOS/Plugin Screens";
         cache = top / "PerfectOS/Cache/plugin-list";
@@ -566,7 +566,7 @@ void test_refused_jobs() {
     CHECK(blind.ready(unread) && !blind.remove("good").ok && blind.state().last.why == "The list has not been read yet");
 
     Card empty("a card without a Perfect'OS folder");
-    fs::remove(empty.top / "Perfect'OS");
+    fs::remove(empty.top / "PerfectOS");
     Shop shop;
     CHECK(shop.ready(empty) && !shop.install("good").ok && fs::is_empty(empty.top));
 

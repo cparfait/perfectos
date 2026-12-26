@@ -693,7 +693,7 @@ void test_install() {
     CHECK(!schwung::install_archive(archive("good-1.tar.gz"), root, "fake", "1.0.0", id, why));
     CHECK_SAYS(why, "no card");
     CHECK(!fs::exists(fs::path(work) / "card"));
-    fs::create_directories(fs::path(work) / "card/Perfect'OS");
+    fs::create_directories(fs::path(work) / "card/PerfectOS");
     CHECK(schwung::install_archive(archive("good-1.tar.gz"), root, "fake", "1.0.0", id, why));
     if (!why.empty()) std::cerr << "install good-1: " << why << "\n";
     CHECK(id == "fake");
@@ -1007,7 +1007,7 @@ void test_catalog_limits() {
 void test_ids_and_links() {
     CHECK(!schwung::valid_id("fake.") && !schwung::valid_id("fake..") && schwung::valid_id("fake.v2"));
     const fs::path card = fs::path(work) / "ids", root = card / "PerfectOS/Schwung/modules", outside = fs::path(work) / "outside";
-    fs::create_directories(card / "Perfect'OS");
+    fs::create_directories(card / "PerfectOS");
     std::string id, why;
     // The folder named for the id holds another module's module.json: refused, left as it is.
     write(root / "sound_generators/fake/module.json", R"({"id": "other", "component_type": "sound_generator"})");
@@ -1063,7 +1063,7 @@ void test_doubt() {
     std::string id, why;
     const auto fresh = [&](const char* release) {
         fs::remove_all(card);
-        fs::create_directories(card / "Perfect'OS");
+        fs::create_directories(card / "PerfectOS");
         CHECK(schwung::install_archive(archive("good-1.tar.gz"), root.string(), "fake", "1.0.0", id, why));
         if (std::string(release) == "2.0.0") CHECK(schwung::install_archive(archive("good-2.tar.gz"), root.string(), "fake", "2.0.0", id, why));
         add_user_files(fake);
@@ -1163,7 +1163,7 @@ void test_torn() {
     std::string id, why;
     const auto fresh = [&] { // v1 installed, the user's files in it
         fs::remove_all(card);
-        fs::create_directories(card / "Perfect'OS");
+        fs::create_directories(card / "PerfectOS");
         CHECK(schwung::install_archive(archive("good-1.tar.gz"), root.string(), "fake", "1.0.0", id, why));
         add_user_files(fake);
     };
@@ -1364,7 +1364,7 @@ void test_strays() {
     const fs::path fake = root / "sound_generators/fake", installing = root / ".installing";
     std::string id, why;
     fs::remove_all(card);
-    fs::create_directories(card / "Perfect'OS");
+    fs::create_directories(card / "PerfectOS");
     CHECK(schwung::install_archive(archive("good-1.tar.gz"), root.string(), "fake", "1.0.0", id, why));
     add_user_files(fake);
     const auto files = [&] {
@@ -1429,7 +1429,7 @@ void test_cut_removing() {
         for (const std::string order : {"", ":reverse"}) {
             for (int n = 1; n < 200; ++n) {
                 fs::remove_all(card);
-                fs::create_directories(card / "Perfect'OS");
+                fs::create_directories(card / "PerfectOS");
                 if (each.installed) {
                     CHECK(schwung::install_archive(archive("good-1.tar.gz"), root.string(), "fake", "1.0.0", id, why));
                     add_user_files(fake);
@@ -1561,7 +1561,7 @@ schwung::ManagerLimits test_limits() {
 fs::path fresh_card(const std::string& name) {
     const fs::path card = fs::path(work) / name;
     fs::remove_all(card);
-    fs::create_directories(card / "Perfect'OS");
+    fs::create_directories(card / "PerfectOS");
     std::ofstream(card / ".mount") << "";
     return card;
 }

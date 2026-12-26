@@ -67,7 +67,7 @@ struct StoreLimits {
 class Store {
 public:
     // `key_pem`: the public key the list is signed for; kept by address.
-    explicit Store(const char* key_pem = melodee::release_key_pem, StoreSources sources = store_sources(), StoreLimits limits = {});
+    explicit Store(const char* key_pem = plugin_list_key_pem, StoreSources sources = store_sources(), StoreLimits limits = {});
     ~Store(); // stop()
     Store(const Store&) = delete;
     Store& operator=(const Store&) = delete;
