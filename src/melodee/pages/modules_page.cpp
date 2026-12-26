@@ -55,7 +55,8 @@ juce::StringArray lines_of(const Paint& p, const juce::String& english, const Pa
         bool first = true;
         for (int n = 0; n < word.length(); ++n) {
             const juce::juce_wchar ch = word[n];
-            if (part.isNotEmpty() && p.width(part + juce::String::charToString(ch), style) > w) { pieces.push_back({part, first}); first = false; part.clear(); }
+            const bool closes = ch == 0x3001 || ch == 0x3002 || ch == 0xff0c || ch == 0xff09; // no line begins with a comma or a full stop
+            if (part.isNotEmpty() && !closes && p.width(part + juce::String::charToString(ch), style) > w) { pieces.push_back({part, first}); first = false; part.clear(); }
             part += juce::String::charToString(ch);
             if (ch == '/' && n + 1 < word.length()) { pieces.push_back({part, first}); first = false; part.clear(); }
         }
