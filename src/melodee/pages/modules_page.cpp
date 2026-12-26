@@ -107,7 +107,7 @@ SoftKeys keys_of(const Snapshot& s, juce::Colour c) {
 void draw_status(Paint& p, const ManagerState& st) {
     const float y = zone::knobs_y + 5;
     const bool offline = modules_offline(st) && !st.refreshing();
-    p.text(st.card.empty() ? juce::String("NO CARD") : offline ? juce::String("OFFLINE") : juce::String(catalog_words(st.plugin_list).list).toUpperCase(), text_x, y, text_w, 13,
+    p.text(st.card.empty() ? juce::String("NO CARD") : offline ? juce::String("NO INTERNET") : juce::String(catalog_words(st.plugin_list).list).toUpperCase(), text_x, y, text_w, 13,
            caps_text(st.card.empty() || offline ? colour::amber : colour::mid));
     float ly = y + 15;
     for (const auto& line : lines_of(p, u8(module_catalog_words(st)), plain(colour::sec, type::body), text_w)) {

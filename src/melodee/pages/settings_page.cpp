@@ -45,6 +45,7 @@
 #include "melodee/shell/ask.h"
 #include "melodee/shell/update.h"
 #include "melodee/ui/widgets.h"
+#include "melodee/ui/words.h"
 #include <algorithm>
 #include <cmath>
 
@@ -550,7 +551,7 @@ void network_draw(Paint& p, const Snapshot& s) {
     p.text(address, vx, zone::picture_y + 10, w, 24, p.fit(address, plain(colour::text, type::title, Weight::SemiBold), w, type::floor));
     word(zone::picture_y + 38, "OR");
     p.text("perfectos.local", vx, zone::picture_y + 38, w, 24, plain(colour::sec, type::list));
-    p.text("PIN", x, zone::picture_y + 84, vx - x, 36, caps_text(colour::mid));
+    { const OwnWords own; p.text("PIN", x, zone::picture_y + 84, vx - x, 36, caps_text(colour::mid)); } // the code, not the fader's Pin
     p.text(pin.substring(0, 3) + " " + pin.substring(3), vx, zone::picture_y + 84, w, 36, plain(colour::text, type::hero, Weight::SemiBold));
 }
 void network_soft(Context& c, int key) {

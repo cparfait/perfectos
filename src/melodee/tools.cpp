@@ -6666,6 +6666,7 @@ struct ProjectFileBench {
         card();
         with([&](Context& c) { c.project.tempo = 1200; c.project_path = at("Mine"); c.save_project(); });
         settle();
+        with([](Context& c) { c.ui.menu = menu_closed; }); // Perfect'OS: the language cards each start opens with, answered
     }
     std::string at(const std::string& name) const { return (root / (name + ".mldp")).string(); }
     void card() { for (int n = 0; n < 8; ++n) store->service(platform); } // the service thread: every request done
@@ -10041,7 +10042,7 @@ unsigned failed_saves() {
             OverviewBench b(platform, root, true, false);
             b.with([](Context& c) { c.new_project(); });
             b.settle_all();
-            b.with([](Context& c) { c.samples_to_load = sample_slots; });
+            b.with([](Context& c) { c.samples_to_load = sample_slots; c.project.tracks[0].engine = EngineKind::Midi; }); // Perfect'OS: an empty project makes no file
             const std::string name = b.name();
             list(b);
             card.refuse();
