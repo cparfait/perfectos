@@ -3,12 +3,15 @@
 # Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 """Builds the web page's bundle (src/melodee/web/web_bundle.h).
 
-The device page, the quickstart and the user guide are written as HTML pages
-in the shell of src/melodee/web/static/shell.html, beside the style sheet,
-the script and every image the docs show. The docs are converted from their
-Markdown here: headings, paragraphs, lists, tables, images, links, bold and
-code, which is all the user docs use. Links between them become the page's
-own; links to other files go to the repository on GitHub.
+The device page, the Get more page, the quickstart and the user guide are
+written as HTML pages in the shell of src/melodee/web/static/shell.html,
+beside the style sheet, the scripts and every image the docs show. Every
+page's menu has the Get more tab; the server takes it out where there is no
+module manager (melodee/web/schwung_routes.h: melodee-move). The docs are
+converted from their Markdown here: headings, paragraphs, lists, tables,
+images, links, bold and code, which is all the user docs use. Links between
+them become the page's own; links to other files go to the repository on
+GitHub.
 
 Usage: web_bundle.py OUT.bin
 """
@@ -254,6 +257,12 @@ def chapters():
     return out
 
 
+# The Get more page shows text from Schwung's catalog, which anyone can write to: it allows no script but the MPC's own
+# files, and loads nothing from anywhere else (the server sends no policy of its own).
+MODULES_POLICY = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; "
+                  "base-uri 'none'; form-action 'none'")
+
+
 ENGLISH_WORDS = [  # the device and files pages (static/*.html) are written in French; their English pages
     ("Carte SD", "SD card"), ("Écran du MPC", "MPC screen"), (">en direct<", ">live<"), ("L'écran du MPC, en direct", "The MPC's screen, live"),
     ("Mise à jour", "Update"), ("Zip de version", "Release .zip"), ("Dépose ici ou choisis", "Drop here or choose"),
@@ -281,23 +290,25 @@ SONGKIT_TAB = {"fr": "Morceau → Kit", "en": "Song → Kit", "de": "Song → Ki
                "nl": "Nummer → Kit", "ru": "Трек → Кит", "uk": "Трек → Кіт", "pt": "Música → Kit"}
 
 
-def shell(title, active, main, description=""):
+def shell(title, active, main, description="", head=""):
     page = (STATIC / "shell.html").read_text(encoding="utf-8")
-    current = {k: ' aria-current="page"' if k == active else "" for k in ("device", "files", "onboarding", "quickstart", "manual", "beattrain", "songkit")}
+    current = {k: ' aria-current="page"' if k == active else "" for k in ("device", "files", "modules", "onboarding", "quickstart", "manual", "beattrain", "songkit")}
     page = page.replace("{{songkit}}>Morceau → Kit<", "{{songkit}}>%s<" % SONGKIT_TAB[LANG])
     if LANG == "fr":
         page = page.replace('<html lang="en">', '<html lang="fr">')
     else:  # the other languages' pages: their tabs, under /<language>; the manual is French and English (docs/)
-        for key, word in zip(("device", "files", "onboarding", "quickstart", "manual"), TABS[LANG]):
+        for key, word in zip(("device", "files", "modules", "onboarding", "quickstart", "manual"), TABS[LANG]):
             page = re.sub(r"(\{\{%s\}\}>)[^<]+(</a>)" % key, lambda m, word=word: m.group(1) + word + m.group(2), page)
         page = page.replace('href="/"', 'href="/%s"' % LANG).replace('href="/files"', 'href="/%s/files"' % LANG).replace('href="/beattrain"', 'href="/%s/beattrain"' % LANG).replace('href="/songkit"', 'href="/%s/songkit"' % LANG)
         at = LANG if translated(LANG) else "en"  # the manual in this language when docs/<language> has it
         page = page.replace('href="/docs/', 'href="/%s/docs/' % at).replace('href="/%s/docs/premiers-pas"' % at, 'href="/%s/docs/quickstart"' % at)
         page = page.replace('<html lang="en">', '<html lang="%s">' % LANG)
     return (page.replace("{{title}}", html.escape(title))
+                .replace("{{head}}", head)
                 .replace("{{device}}", current["device"])
                 .replace("{{files}}", current["files"])
                 .replace("{{onboarding}}", current["onboarding"])
+                .replace("{{modules}}", current["modules"])
                 .replace("{{quickstart}}", current["quickstart"])
                 .replace("{{manual}}", current["manual"])
                 .replace("{{beattrain}}", current["beattrain"])

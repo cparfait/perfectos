@@ -69,11 +69,27 @@ own the first time: **Project 1**, **Project 2** and so on.
 - To keep an earlier state, press **SHIFT** + **B1** (**SAVE AS**) before
   you go on.
 
+If the card can't take the save (it is full, locked or taken out), nothing
+is lost:
+
+- The project stays open with its changes and the header stays
+  **UNSAVED**. A project with no changes stays saved as it was. A notice says why, such as **Unsaved · card full**, and the
+  Project page says it in full.
+- The background save tries again every ten seconds.
+- **NEW**, **LOAD** and the Exit screen go on only once the project is
+  saved. A **SAVE** still on its way is waited for too, even with
+  Autosave off, before anything is asked. If the card refuses, **NEW** and
+  **LOAD** ask: **B3** leaves without the changes, **B1** stays. On the Exit screen, **POWER OFF** and
+  **MPC APP** then say **DISCARDS**: press one again to leave without saving.
+- Make room on the card, then press **B1** (**SAVE**).
+
 To save only when you choose, turn **Autosave** off: on the Project page,
 press **SHIFT** + **B2** (**AUTOSAVE**). With **SHIFT** held, the key's
 light is lit while Autosave is on. The setting is the same for every project.
 A project opens on the track and the scene that were selected when it was last
-saved. Selecting another track is not a change that Autosave saves.
+saved. It also opens in the mode you saved it in: **SAMPLE**, or **SEQ** (on
+Scenes, or Clips with **Scenes** off). Selecting another track or mode is not
+a change that Autosave saves.
 
 With Autosave off:
 
@@ -203,6 +219,12 @@ marker, scene or track.
   `'` `(` `)`: tap it, then pad 3 for the next sign.
 - Hold a key for its digit. Pad 12 (**123**) switches to digits, one for each
   tap. Press it again (**ABC**) for letters.
+- Pad 8 (**T9**) switches T9 off and on. It is bright while T9 is on. With T9
+  off, tap a key again to change its letter: **2** is A, **2** **2** is B,
+  **2** **2** **2** is C, then 2. For two letters on the same key, wait a
+  moment or press pad 3 between them. At other times pads 1 and 3 move the
+  cursor. Letters typed this way are never changed to a word. FIND has no
+  **T9** pad.
 - Pad 16 deletes a letter. Hold it to delete more, then whole words. Delete
   back to a word to change it with pads 1 and 3.
 - While a word is underlined, **K1** (**WORD**) chooses from the same words,
@@ -337,19 +359,22 @@ access) instead of "no SD card".
 While Perfect'OS runs, a computer connected with USB-C can also open the card
 as a network drive. Perfect'OS keeps working and keeps the card.
 
-1. Connect the MPC to the computer with a USB-C cable.
-2. On a Mac, choose **PERFECTOS** under **Network** in the Finder sidebar,
+1. Turn it on in **SETTINGS** > **SYSTEM** > **FILE SHARING**. It is off
+   when Perfect'OS is new.
+2. Connect the MPC to the computer with a USB-C cable.
+3. On a Mac, choose **PERFECTOS** under **Network** in the Finder sidebar,
    or choose **Go** > **Connect to Server** and enter
    **smb://perfectos.local**. On Windows, open `\\192.168.155.1` in File
    Explorer.
-3. Connect as **Guest**, or enter any name with an empty password.
-4. Open **SD Card**. Copy your files.
-5. Eject **SD Card** on the computer when you are done.
+4. Connect as **Guest**, or enter any name with an empty password.
+5. Open **SD Card**. Copy your files.
+6. Eject **SD Card** on the computer when you are done.
 
-File sharing is on until you turn it off in **SETTINGS** > **SYSTEM** >
-**FILE SHARING**. While the computer has **SD Card** open, SD card access
-does not start; eject it on the computer first. File sharing needs MPC
-firmware 1.3.0.12; on firmware 1.4 it does not start.
+Anyone on the computer can read and change every file on the card while
+file sharing is on. Turn it off when you are done. While the computer has
+**SD Card** open, SD card access does not start; eject it on the computer
+first. File sharing needs MPC firmware 1.3.0.12; on firmware 1.4 it does
+not start.
 
 While the card is mounted on the computer, the pads still play the selected
 track, and **PLAY**, **STOP** and **MAIN VOLUME** still work. The other
@@ -374,6 +399,7 @@ again and Perfect'OS asks whether to eject anyway.
 | `PerfectOS/Cache/` | Decoded instrument samples, and long MP3, FLAC, Ogg and AIFF samples as WAV. Safe to delete: Perfect'OS makes them again. |
 | `PerfectOS/Plugins/` | VST3, LV2, CLAP and VST2 plug-ins |
 | `PerfectOS/Plugin Data/` | Plug-in settings and presets |
+| `PerfectOS/Schwung/` | Schwung modules, their presets and what they save (see [Where modules keep their files](plug-ins.md#where-modules-keep-their-files)) |
 | `PerfectOS/Crashes/` | Crash reports, one file a crash (see [Troubleshooting](exit-and-troubleshooting.md#troubleshooting)) |
 | `PerfectOS/SysEx/` | `.syx` files for MIDI tracks |
 | `PerfectOS/Quest/` | Your scores in [MPC Quest](basics.md#mpc-quest). Its exports go to `PerfectOS/Samples/Quest/`. |
@@ -389,6 +415,8 @@ the new place.
 While Perfect'OS runs, connect the MPC to a computer with USB-C and open
 **http://perfectos.local** (or **http://192.168.155.1**) in a browser. Its
 header shows **Perfect'OS** and the version running while the MPC answers.
+While a Mac shares its internet with the MPC, only **http://perfectos.local**
+opens (see [Share your computer's internet](plug-ins.md#share-your-computers-internet)).
 
 **Start**, at the top of the home page, leads to the essentials: three cards
 (Beat-Train, Song → Kit, learning) and the **project open on the MPC**, with
@@ -412,6 +440,10 @@ It has these tabs:
   The `autorun` folder is not shown. Whole kit folders, kit zips and MPC
   expansions go up in one go (see
   [Send a kit from the web page](#send-a-kit-from-the-web-page)).
+- **Get more**: Ellic Studio's list of plug-ins and Schwung's catalog of
+  modules. Install, update and remove them on the card (see
+  [Get more plug-ins](plug-ins.md#get-more-plug-ins) and
+  [Schwung modules](plug-ins.md#schwung-modules)).
 - **First steps** and **Manual**: step-by-step pages (in French; in the
   other languages this tab opens the quickstart) and this guide, with a
   search. They work without an internet connection.
@@ -447,6 +479,58 @@ On **Files**, open the folder the kit goes in (for example
 
 macOS's hidden files (`._…`, `__MACOSX`) are left out. On the MPC, the kit
 then shows in the sample browser.
+
+### A USB Ethernet adapter
+
+A USB Ethernet adapter puts the MPC on your network and online: **Get
+more**, on the MPC and on the web page, downloads without a computer, and any
+computer, phone or tablet on the network can open the web page.
+
+1. Put the adapter in a powered USB hub and the hub in the MPC's USB-C
+   port. The port gives no power.
+2. Connect the adapter to your router with a network cable.
+3. In **Settings** > **SYSTEM**, set **USB HOST** to **On**.
+4. Wait until **NETWORK** shows an address. Push the encoder on it: the
+   page shows the address and a **PIN**.
+5. Open **http://perfectos.local** or **http://** and that address on a
+   device on the same network, and type the PIN.
+
+![NETWORK: the address and the PIN](../images/screens/network.png)
+
+The browser stays signed in until the MPC restarts or you press **B3
+NEW PIN**. The PIN is another one at each start. After five wrong PINs no
+one can sign in for a minute.
+
+The page is plain HTTP: someone who can read your network's traffic can
+read the PIN too. Use the adapter on a network you trust.
+
+While USB HOST is On, USB audio, MIDI and file sharing to a computer are
+off. Tried with a Realtek adapter (the `r8152` driver) on
+firmware 1.3.
+
+### An iPhone's internet
+
+An iPhone that shares its internet over USB (**Personal Hotspot**) puts the
+MPC online without a router or a computer. Downloads use the phone's mobile
+data.
+
+1. Put a powered USB hub in the MPC's USB-C port and the iPhone in the hub,
+   with its own cable. An iPhone straight in the MPC does not work: the port
+   gives no power.
+2. In **Settings** > **SYSTEM**, set **USB HOST** to **On**.
+3. On the iPhone, open **Settings** > **Personal Hotspot** and turn on
+   **Allow Others to Join**.
+4. When **NETWORK** shows **Tap Trust on the iPhone**, unlock the phone, tap
+   **Trust** and type its passcode. The MPC remembers it: the next time the
+   phone connects on its own.
+5. Wait until **NETWORK** shows an address.
+
+**Turn on Personal Hotspot** means that step 3 is missing. If you tapped
+**Don't Trust**, unplug the phone and plug it in again.
+
+The web page asks for the **PIN** here too, as with a USB Ethernet adapter.
+With both in the hub, Perfect'OS shows the adapter's address. What the MPC
+remembers of the phone stays on its internal storage, never on the card.
 
 ## From a song to a kit on the web page
 

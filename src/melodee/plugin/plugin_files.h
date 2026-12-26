@@ -57,6 +57,13 @@ struct PluginFile {
     // given one plays its pads as Drums.
     std::vector<DrumVoice> drums;
     std::string kind;          // PluginFormat::Device: the kind's tag (plugin/plugin_kinds.h)
+    // Get more (plugin/plugin_kinds.h PluginKind::more): the row ending a device's own folder that opens its catalog
+    // for the slot's kind (pages/modules_page.cpp); `path` that folder, `folder` set so nothing opens it as a plug-in,
+    // `why` "Needs a card" without one.
+    bool more = false;
+    // ...and with it, Ellic Studio's plug-in list (store/store.h) in place of a device's catalog: the last row of the
+    // Plugins folder itself (PluginRack::offer_store()); `path` that folder.
+    bool store = false;
     bool loadable() const { return !folder && why.empty(); }
     bool several() const { return plugins > 1 && id == 0; }
 };

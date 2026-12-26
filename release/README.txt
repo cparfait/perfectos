@@ -68,6 +68,10 @@ the folder "PerfectOS/Plugins" on the card. Or, with the MPC connected to a
 computer by USB-C, open http://perfectos.local (or http://192.168.155.1),
 Device, drop the plug-in's zip on Plug-ins and press Install.
 
+Schwung modules, synths and effects made for Ableton Move: on
+http://perfectos.local, Get more. Share your computer's internet with the
+MPC first; the page shows how. They are kept in PerfectOS/Schwung on the card.
+
 
 Update
 ------
@@ -128,4 +132,13 @@ the other screen fonts under the SIL Open Font License 1.1; see licenses/.
 Stems runs a separate program, stems/melodee-stems, built on SpleeterRT
 (GPL 3.0) and OpenBLAS (BSD), with Deezer's Spleeter model (MIT) beside
 it; see licenses/stems/.
+Record to notes on Guitar and Piano runs notes/melodee-notes on ONNX Runtime
+(MIT), with the guitar and piano networks Xavier Riley publishes (MIT) beside
+it; see licenses/notes/.
+An iPhone's internet runs iphone/usbmuxd (GPL 3.0) and iphone/iphone-link,
+with the libimobiledevice project's libraries and libusb (LGPL 2.1) in them;
+see licenses/iphone/.
+Schwung modules' pages run Schwung's screen code (MIT) on QuickJS (MIT),
+with a font from oled-font-5x7 (MIT); see licenses/Schwung-LICENSE.txt,
+licenses/QuickJS-LICENSE.txt and licenses/oled-font-5x7-LICENSE.txt.
 Not affiliated with or endorsed by inMusic or Akai Professional.

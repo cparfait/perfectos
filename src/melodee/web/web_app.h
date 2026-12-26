@@ -2,13 +2,16 @@
 // Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 #pragma once
 #include "melodee/shell/song_kit.h"
+#include "melodee/net/page_access.h"
 #include "melodee/web/mdns.h"
+#include "melodee/web/schwung_routes.h"
 #include "melodee/web/web_server.h"
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <deque>
 #include <cstdint>
+#include <functional>
 #include <mutex>
 #include <optional>
 #include <string>
@@ -31,6 +34,11 @@
 //
 // The page's thread writes the card only while the base has it home; the
 // service thread says so in publish().
+//
+// Where plug-ins and Schwung's modules are kept on the card (melodee-sample),
+// a Get more tab too: its requests go to the store and the manager
+// (schwung_routes.h); without a manager (melodee-move: Schwung has a page of
+// its own there) the tab is in no menu.
 namespace melodee::web {
 
 // Port 80, which the stock web server gives up while Melodee runs (melodee_app.cpp); 8080 when it is held.
@@ -48,7 +56,18 @@ struct Facts {
     bool card_lent = false;              // Perfect'OS: SD card access has the card on a computer (the pages say so)
     uint16_t mirror_port = 0;            // Screen Mirror's network stream listens there (base drivers/mirror_stream.h)
     bool stems_busy = false;             // Perfect'OS: a STEMS job runs on the MPC (Song to Kit waits for it)
+    bool card_lent = false;              // the card is with the computer (base drivers/card_share.h), not only away
 };
+
+// Who asks, as only_from()'s rule answers: one the page answers; one refused; one refused for now, as the MPC checks
+// whether it is the computer after all (net/usb_lease.h Peer::Checking): told to try again in a moment; or one on a
+// network, answered once it gave the PIN the MPC shows (net/page_access.h).
+enum class Asker { Yes, No, Checking, Pin };
+
+// The rule with a network in it: while there is one (the USB-C port is a USB host, or a USB Ethernet adapter is online)
+// everyone but the MPC itself is asked for the PIN, whatever the address: a home network can have the MPC's own range.
+// Else the computer's cable decides, as `cable` says.
+Asker asker_for(uint32_t peer, bool network, const std::function<Asker(uint32_t)>& cable);
 
 class WebApp {
 public:
@@ -84,6 +103,14 @@ public:
     struct KitLoad { enum Kind : uint8_t { Kit, New, Save, Open, Bank } kind = Kit; std::string bank, name; bool save = false; int pad_bank = -1; };
     void put_project(const std::string& name, bool dirty, bool saved);
     bool take_kit_load(KitLoad& out);
+    // The Get more tab's manager and store, which outlive the page (MelodeeApp stops the page first); no manager: no tab.
+    void use_manager(schwung::Manager* modules) { manager = modules; }
+    void use_store(store::Store* plugins) { plugin_store = plugins; }
+    // Any thread: who may ask (Request::peer, as the MPC's lease says: net/usb_lease.h may_ask()); anyone else is
+    // refused (403) before any route, page or upload body. Unset (melodee-move, the tests): whoever reaches it.
+    void only_from(std::function<Asker(uint32_t peer)> rule);
+    // Any thread: the PIN and the sessions, for whom the rule answers Pin; it outlives the page. null: they are refused.
+    void use_access(net::PageAccess* pins) { access = pins; }
 
 private:
     Reply project_state();                        // GET /project
@@ -95,6 +122,7 @@ private:
     bool project_dirty = false, project_saved = false; // under project_lock
     std::optional<KitLoad> kit_load; // under project_lock
     Reply handle(const Request& request, const Body& body);
+    bool ask_pin(const Request& request, const Body& body, Reply& reply); // true: `reply` is the answer, no session yet
     Reply status();
     Reply plugins();
     Reply mirror(); // /mirror: on to Screen Mirror's own page at its port, or why there is none
@@ -138,6 +166,10 @@ private:
     std::condition_variable pads_came;
     std::deque<PadHit> pad_hits; // under pads_lock, the last 256
     uint64_t pad_seq = 0;        // under pads_lock
+    std::atomic<schwung::Manager*> manager {nullptr};
+    std::atomic<store::Store*> plugin_store {nullptr};
+    std::atomic<net::PageAccess*> access {nullptr};
+    std::function<Asker(uint32_t)> allowed; // under `lock`; empty: anyone
     bool closing = false; // under `lock`
 };
 
