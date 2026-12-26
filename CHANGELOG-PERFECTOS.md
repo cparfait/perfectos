@@ -21,6 +21,8 @@ and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.
 - **File sharing is off until you turn it on** (Settings > **SYSTEM** > **FILE
   SHARING**), as in Melodee: anyone on the connected computer could change
   every file on the card. It is off after this update too.
+- **The boot sound** is played at the main volume last set, and lower: at full
+  level it saturated the built-in speaker.
 - **The new screens, the web page's Get more tab and the guide** speak the
   twelve other languages too.
 

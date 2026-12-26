@@ -12049,7 +12049,18 @@ std::optional<int> run_tool(int argc, char** argv) {
     }
     if (argc == 3 && !std::strcmp(argv[1], "--play")) { // Perfect'OS: SOUND, heard once on the codec's output (the boot sound: autorun.sh)
         // At 44.1 kHz, the file made so if it is not: the codec refuses another rate at this time of the start. A second of
-        // silence first, as the board's output mute opens a second after the codec starts (drivers/audio.cpp).
+        // silence first, as the board's output mute opens a second after the codec starts (drivers/audio.cpp). Nothing
+        // turns it down after this: at the MAIN VOLUME last set on this card, and boot_level under it, as the file's full
+        // level saturates the built-in speaker.
+        constexpr float boot_level = 0.35f; // -9 dB
+        melodee::Settings heard; // its default volume with no settings file
+        for (std::filesystem::path at = std::filesystem::absolute(argv[2]).parent_path(); at.has_relative_path(); at = at.parent_path()) {
+            std::error_code none;
+            if (!std::filesystem::is_directory(at / "PerfectOS/Projects", none)) continue;
+            heard.read(melodee::ProjectStore::read_settings_file((at / "PerfectOS/Projects").string()).settings);
+            break;
+        }
+        const float gain = boot_level * main_volume_gain(heard.main_volume);
         melodee::SampleData data;
         if (const auto failed = melodee::read_audio(argv[2], data, 30, nullptr); !failed.empty() || !data.frames) {
             std::fprintf(stderr, "cannot read %s: %s\n", argv[2], failed.c_str());
@@ -12070,13 +12081,15 @@ std::optional<int> run_tool(int argc, char** argv) {
             }
             left.swap(l); right.swap(rr); rate = 44100;
         }
-        struct Playing { std::vector<float> left, right; size_t at = 0, lead = 0, tail = 0; std::atomic<bool> running {true}; } p;
+        struct Playing { std::vector<float> left, right; float gain = 1; size_t at = 0, lead = 0, tail = 0; std::atomic<bool> running {true}; } p;
+        p.gain = gain;
         p.lead = rate; // the second of silence
         p.tail = size_t(audio_frames) * (audio_max_periods + 2); // what is queued plays out before the device closes
         p.left = std::move(left); p.right = std::move(right);
         std::thread([] { std::this_thread::sleep_for(std::chrono::seconds(40)); std::_Exit(2); }).detach(); // never stuck
         try {
             AudioFormat format; format.rate = rate;
+            format.periods = audio_max_periods; // the start keeps the MPC busy: a late block must not be heard
             AudioDevice device("hw:I2S,0", "off", format);
             std::atomic<bool> failed {false};
             AudioStats stats;
@@ -12085,13 +12098,14 @@ std::optional<int> run_tool(int argc, char** argv) {
                 for (unsigned f = 0; f < audio_frames; ++f) {
                     float l = 0, r = 0;
                     if (q.lead) --q.lead;
-                    else if (q.at < q.left.size()) { l = q.left[q.at]; r = q.right[q.at]; ++q.at; }
+                    else if (q.at < q.left.size()) { l = q.gain * q.left[q.at]; r = q.gain * q.right[q.at]; ++q.at; }
                     else if (q.tail) --q.tail;
                     else q.running.store(false);
                     out[f * 2] = int32_t(std::clamp(l, -1.0f, 1.0f) * 2147483520.0f);
                     out[f * 2 + 1] = int32_t(std::clamp(r, -1.0f, 1.0f) * 2147483520.0f);
                 }
             }, &p);
+            std::printf("played: volume %d, gain %.3f, %u late blocks%s\n", int(heard.main_volume), double(gain), stats.xruns.load(), failed ? ", failed" : "");
         } catch (const std::exception& error) {
             std::fprintf(stderr, "no audio: %s\n", error.what());
             return 1;
