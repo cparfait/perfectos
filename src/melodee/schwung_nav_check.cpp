@@ -641,6 +641,9 @@ int schwung_nav_check(const std::string& modules, const std::string& code, const
         check(wait([&](Context& c) { const auto& p = c.ui.plugin_panel; return p.entry == slow && p.status == PluginStatus::Ready && p.screen; }),
               "a slow synth opens on PANEL");
         card();
+        // Perfect'OS: the settings read at the first lights open the first start's language card, which takes the keys.
+        shell.lights(lights, now += 20);
+        with([](Context& c) { c.ui.menu = menu_closed; c.ui.settings.autosave = false; return 0; });
         quiet();
         with([&](Context& c) { c.save_project_to(path); return 0; });
         card();
@@ -721,8 +724,7 @@ int schwung_nav_check(const std::string& modules, const std::string& code, const
             return -1;
         });
         check(row > 0, "the other project listed");
-        // Perfect'OS: the start cards closed (the language, WELCOME), or they take the keys.
-        with([&](Context& c) { c.ui.menu = menu_closed; c.ui.project_cursor = uint16_t(std::max(row, 0)); c.ui.sheet_open = true; c.ui.sheet_row = 0; return 0; });
+        with([&](Context& c) { c.ui.project_cursor = uint16_t(std::max(row, 0)); c.ui.sheet_open = true; c.ui.sheet_row = 0; return 0; });
         key(B::WheelPush, true); // its LOAD
         key(B::WheelPush, false);
         bool asked = false;
