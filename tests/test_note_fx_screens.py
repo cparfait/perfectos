@@ -28,7 +28,7 @@ class NoteFxScreenTests(unittest.TestCase):
             libraries = subprocess.run(["pkg-config", "--libs", "freetype2", "fontconfig"], capture_output=True, text=True, check=True).stdout.split()
             subprocess.run([os.environ.get("CXX", "g++"), *FLAGS, str(ROOT / "tests/note_fx_screens.cpp"), *[str(OBJ / o) for o in OBJECTS], *parts,
                             *libraries, "-ldl", "-pthread", "-lrt", "-o", str(exe)], check=True)
-            result = subprocess.run([str(exe)], capture_output=True, text=True, timeout=300)
+            result = subprocess.run([str(exe)], capture_output=True, text=True, timeout=2400) # 17 minutes through QEMU
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("note fx screens ok", result.stdout)
 
