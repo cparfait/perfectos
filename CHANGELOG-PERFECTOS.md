@@ -8,7 +8,19 @@ Perfect'OS's (NOTICE, section 7(c)).
 Each version is signed and shipped as `PerfectOS-MPC-Sample-<version>.zip`.
 The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
-and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`, `0.4.6`, `0.4.7`, `0.4.8`, `0.4.9`, `0.4.10`, `0.4.11`, `0.4.12`, `0.4.13`.
+and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`, `0.4.6`, `0.4.7`, `0.4.8`, `0.4.9`, `0.4.10`, `0.4.11`, `0.4.12`, `0.4.13`, `0.4.14`.
+
+## 0.4.14 (not released yet)
+
+- **Melodee 1.1.0 is in** (Perfect'OS was on 0.18.1). What it brings, in
+  Melodee's own words, is in [CHANGELOG.md](CHANGELOG.md): **Get more**
+  plug-ins, Schwung's modules, record to notes, a USB Ethernet adapter's or an
+  iPhone's internet, two more pad loops, a plug-in effect's sidechain.
+- **Get more, Schwung's modules and an iPhone's pairing are kept in
+  `PerfectOS/`** on the card, beside your projects, not in `Melodee/`.
+- **File sharing is off until you turn it on** (Settings > **SYSTEM** > **FILE
+  SHARING**), as in Melodee: anyone on the connected computer could change
+  every file on the card. It is off after this update too.
 
 ## 0.4.13 (not released yet)
 

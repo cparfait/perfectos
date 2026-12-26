@@ -87,13 +87,30 @@ son propre fichier la première fois : **Project 1**, **Project 2**, etc.
 - Pour garder un état antérieur, appuie sur **SHIFT** + **B1** (**SAVE AS**)
   avant de continuer.
 
+Si la carte ne peut pas recevoir l'enregistrement (elle est pleine,
+verrouillée ou retirée), rien n'est perdu :
+
+- Le projet reste ouvert avec ses modifications et l'en-tête reste sur
+  **UNSAVED**. Un projet sans modification reste enregistré comme avant. Un
+  message dit pourquoi, par exemple **Unsaved · card full**, et la page Project
+  l'explique en entier.
+- L'enregistrement en arrière-plan réessaie toutes les dix secondes.
+- **NEW**, **LOAD** et l'écran Exit ne continuent qu'une fois le projet
+  enregistré. Un **SAVE** encore en cours est attendu lui aussi, même avec
+  Autosave désactivé, avant toute question. Si la carte refuse, **NEW** et
+  **LOAD** demandent : **B3** part sans les modifications, **B1** reste. Sur
+  l'écran Exit, **POWER OFF** et **MPC APP** affichent alors **DISCARDS** :
+  appuie une deuxième fois sur l'un d'eux pour partir sans enregistrer.
+- Fais de la place sur la carte, puis appuie sur **B1** (**SAVE**).
+
 Pour n'enregistrer que quand tu le décides, désactive **Autosave** : sur la
 page Project, appuie sur **SHIFT** + **B2** (**AUTOSAVE**). Avec **SHIFT**
 maintenu, la lumière de la touche est allumée tant que l'autosave est actif.
 Le réglage est le même pour tous les projets. Un projet s'ouvre sur la piste
-et la scène qui étaient sélectionnées à son dernier enregistrement.
-Sélectionner une autre piste n'est pas une modification que l'autosave
-enregistre.
+et la scène qui étaient sélectionnées à son dernier enregistrement. Il s'ouvre
+aussi dans le mode où tu l'as enregistré : **SAMPLE**, ou **SEQ** (sur Scenes,
+ou sur Clips avec **Scenes** désactivé). Changer de piste ou de mode n'est pas
+une modification que l'autosave enregistre.
 
 Avec **Autosave** désactivé :
 
@@ -236,6 +253,13 @@ un son, une banque, un marqueur, une scène ou une piste.
   `&` `'` `(` `)` : tape-le, puis le pad 3 pour le signe suivant.
 - Maintiens une touche pour son chiffre. Le pad 12 (**123**) passe aux
   chiffres, un par appui. Appuie de nouveau dessus (**ABC**) pour les lettres.
+- Le pad 8 (**T9**) désactive et réactive T9. Il brille tant que T9 est activé.
+  Avec T9 désactivé, tape de nouveau une touche pour changer sa lettre :
+  **2** donne A, **2** **2** donne B, **2** **2** **2** donne C, puis 2. Pour
+  deux lettres de la même touche, attends un instant ou appuie sur le pad 3
+  entre les deux. Le reste du temps, les pads 1 et 3 déplacent le curseur. Les
+  lettres tapées ainsi ne sont jamais changées en mot. FIND n'a pas de pad
+  **T9**.
 - Le pad 16 efface une lettre. Maintiens-le pour en effacer d'autres, puis des
   mots entiers. Reviens ainsi jusqu'à un mot pour le changer avec les pads 1
   et 3.
@@ -378,19 +402,22 @@ est une deuxième façon d'accéder à la carte. Pendant que Perfect'OS tourne,
 un ordinateur branché en USB-C peut aussi ouvrir la carte comme un disque
 réseau. Perfect'OS continue de fonctionner et garde la carte.
 
-1. Relie le MPC à l'ordinateur avec un câble USB-C.
-2. Sur un Mac, choisis **PERFECTOS** sous **Réseau** (**Network**) dans la
+1. Active-le dans **SETTINGS** > **SYSTEM** > **FILE SHARING**. Il est
+   désactivé quand Perfect'OS est tout neuf.
+2. Relie le MPC à l'ordinateur avec un câble USB-C.
+3. Sur un Mac, choisis **PERFECTOS** sous **Réseau** (**Network**) dans la
    barre latérale du Finder, ou choisis **Aller** > **Se connecter au
    serveur** (**Go** > **Connect to Server**) et saisis
    **smb://perfectos.local**. Sur Windows, ouvre `\\192.168.155.1` dans
    l'Explorateur de fichiers.
-3. Connecte-toi en **Invité** (**Guest**), ou saisis n'importe quel nom
+4. Connecte-toi en **Invité** (**Guest**), ou saisis n'importe quel nom
    avec un mot de passe vide.
-4. Ouvre **SD Card**. Copie tes fichiers.
-5. Éjecte **SD Card** sur l'ordinateur quand tu as fini.
+5. Ouvre **SD Card**. Copie tes fichiers.
+6. Éjecte **SD Card** sur l'ordinateur quand tu as fini.
 
-Le partage de fichiers reste activé jusqu'à ce que tu le désactives dans
-**SETTINGS** > **SYSTEM** > **FILE SHARING**. Tant que l'ordinateur a
+Toute personne qui utilise l'ordinateur peut lire et modifier tous les
+fichiers de la carte tant que le partage est activé. Désactive-le quand tu as
+fini. Tant que l'ordinateur a
 **SD Card** ouvert, l'accès à la carte SD (SD card access) ne démarre pas ;
 éjecte d'abord le disque sur l'ordinateur. Le partage de fichiers demande le
 firmware MPC 1.3.0.12 ; avec le firmware 1.4, il ne démarre pas.
@@ -420,6 +447,8 @@ firmware MPC 1.3.0.12 ; avec le firmware 1.4, il ne démarre pas.
 | `PerfectOS/Cache/` | Les samples d'instruments décodés, et les longs samples MP3, FLAC, Ogg et AIFF convertis en WAV. Tu peux le supprimer sans risque : Perfect'OS les refait. |
 | `PerfectOS/Plugins/` | Les plug-ins VST3, LV2, CLAP et VST2, dont ceux que Perfect'OS fournit et y copie au démarrage (voir [Plug-ins](plug-ins.md#les-effets-hs-fournis-hs-effects)) |
 | `PerfectOS/Plugin Data/` | Les réglages et presets des plug-ins |
+| `PerfectOS/iPhone/` | Ce qui associe le sampleur à un iPhone pour utiliser son internet. Supprime-le pour oublier tous les téléphones. |
+| `PerfectOS/Schwung/` | Les modules Schwung, leurs presets et ce qu'ils enregistrent (voir [Où les modules rangent leurs fichiers](plug-ins.md#où-les-modules-rangent-leurs-fichiers)) |
 | `PerfectOS/Crashes/` | Les rapports de plantage, un fichier par plantage (voir [Quitter et dépanner](exit-and-troubleshooting.md)) |
 | `PerfectOS/Quest/` | Tes scores dans [MPC Quest](basics.md#mpc-quest). Ses exports vont dans `PerfectOS/Samples/Quest/`. |
 | `PerfectOS/SysEx/` | Les fichiers `.syx` pour les pistes MIDI |
@@ -436,7 +465,9 @@ Perfect'OS ne crée aucun autre dossier en haut de la carte.
 
 Pendant que Perfect'OS tourne, relie le MPC à un ordinateur en USB-C et
 ouvre **http://perfectos.local** (ou **http://192.168.155.1**) dans un
-navigateur.
+navigateur. Pendant qu'un Mac partage son internet avec le sampleur, seul
+**http://perfectos.local** s'ouvre (voir
+[Partager l'internet de ton ordinateur](plug-ins.md#partager-linternet-de-ton-ordinateur)).
 
 **Démarrer**, en haut de la page d'accueil, mène à l'essentiel : trois
 cartes (Beat-Train, Morceau → Kit, Premiers pas) et le **projet ouvert sur la
@@ -453,7 +484,7 @@ Le manuel suit la langue choisie ; les Premiers pas n'existent qu'en français.
 Ce guide donne les noms de la page en français, avec les noms anglais entre
 parenthèses.
 
-La page a cinq onglets :
+La page a ces onglets :
 
 - **Appareil** (Device) : en haut, la **Version** de Perfect'OS qui tourne,
   la place libre sur la **Carte SD** et le nombre de **Plug-ins**. Dessous,
@@ -471,6 +502,11 @@ La page a cinq onglets :
   demande confirmation avant de supprimer. Un envoi ne remplace jamais un
   fichier du même nom. Le dossier `autorun` n'est pas affiché. Pour envoyer
   un kit entier, voir juste après.
+- **Plus de plug-ins** (Get more) : la liste de plug-ins d'Ellic Studio et le
+  catalogue de modules de Schwung. Installe-les, mets-les à jour et
+  supprime-les sur la carte (voir
+  [Obtenir d'autres plug-ins](plug-ins.md#obtenir-dautres-plug-ins) et
+  [Modules Schwung](plug-ins.md#modules-schwung)).
 - **Premiers pas** et **Manuel** (Manual) : le parcours pas à pas (avec le
   démarrage rapide) et ce guide, avec une recherche. Ils marchent sans
   connexion internet.
@@ -506,6 +542,64 @@ Dans l'onglet **Fichiers**, ouvre le dossier où ranger le kit (par exemple
 
 Les fichiers cachés de macOS (`._…`, `__MACOSX`) sont laissés de côté. Sur le
 MPC, le kit apparaît ensuite dans le navigateur (**SAMPLE SELECT**).
+
+### Un adaptateur Ethernet USB
+
+Un adaptateur Ethernet USB met le sampleur sur ton réseau et en ligne :
+**Get more**, sur le sampleur et sur la page web, télécharge sans ordinateur,
+et n'importe quel ordinateur, téléphone ou tablette du réseau peut ouvrir la
+page web.
+
+1. Branche l'adaptateur sur un hub USB alimenté, et le hub sur le port USB-C du
+   sampleur. Le port ne fournit pas de courant.
+2. Relie l'adaptateur à ta box (routeur) avec un câble réseau.
+3. Dans **Settings** > **SYSTEM**, mets **USB HOST** sur **On**.
+4. Attends que **NETWORK** affiche une adresse. Appuie sur l'encodeur dessus :
+   la page affiche l'adresse et un **PIN**.
+5. Ouvre **http://perfectos.local**, ou **http://** suivi de cette adresse, sur
+   un appareil du même réseau, et tape le PIN.
+
+![NETWORK : l'adresse et le PIN](../../images/screens/network.png)
+
+Le navigateur reste connecté jusqu'à ce que le sampleur redémarre ou que tu
+appuies sur **B3 NEW PIN**. Le PIN change à chaque démarrage. Après cinq PIN
+faux, personne ne peut se connecter pendant une minute.
+
+La page est en HTTP simple, sans chiffrement : quelqu'un qui peut lire le
+trafic de ton réseau peut aussi lire le PIN. Utilise l'adaptateur sur un réseau
+de confiance.
+
+Tant que USB HOST est sur On, l'audio USB, le MIDI et le partage de fichiers
+avec un ordinateur sont coupés. Essayé avec un adaptateur Realtek (pilote
+`r8152`) sur le firmware 1.3.
+
+### L'internet d'un iPhone
+
+Un iPhone qui partage son internet par USB (**Partage de connexion**,
+**Personal Hotspot**) met le sampleur en ligne sans box ni ordinateur. Les
+téléchargements utilisent les données mobiles du téléphone.
+
+1. Branche un hub USB alimenté sur le port USB-C du sampleur, et l'iPhone sur
+   le hub, avec son propre câble. Un iPhone branché directement sur le sampleur
+   ne marche pas : le port ne fournit pas de courant.
+2. Dans **Settings** > **SYSTEM**, mets **USB HOST** sur **On**.
+3. Sur l'iPhone, ouvre **Réglages** > **Partage de connexion** (**Settings** >
+   **Personal Hotspot**) et active **Autoriser d'autres utilisateurs**
+   (**Allow Others to Join**).
+4. Quand **NETWORK** affiche **Tap Trust on the iPhone**, déverrouille le
+   téléphone, touche **Se fier** (**Trust**) et tape son code. Le sampleur s'en
+   souvient : la fois suivante, le téléphone se connecte tout seul.
+5. Attends que **NETWORK** affiche une adresse.
+
+**Turn on Personal Hotspot** veut dire que l'étape 3 manque. Si tu as touché
+**Ne pas se fier** (**Don't Trust**), débranche le téléphone et rebranche-le.
+
+La page web demande le **PIN** ici aussi, comme avec un adaptateur Ethernet
+USB. Avec les deux sur le hub, Perfect'OS affiche l'adresse de l'adaptateur.
+
+La carte se souvient du téléphone, dans `PerfectOS/iPhone` : tu ne touches donc
+**Se fier** qu'une fois. Les fichiers de ce dossier sont des clés du téléphone :
+supprime le dossier avant de donner la carte à quelqu'un d'autre.
 
 ## D'un morceau à un kit, sur la page web
 

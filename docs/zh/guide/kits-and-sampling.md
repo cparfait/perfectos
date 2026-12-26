@@ -246,6 +246,8 @@ Previous: [音轨](tracks.md) · [Contents](../GUIDE.md) · Next: [插件](plug-
 
 文件里的库会替换它放进去的那个库的全部 16 个打击垫。
 
+库文件只记下它的采样的名字，并不装着采样。某个采样不在原来的位置时，Perfect'OS 会在卡上找同名的文件，和工程一样（见[之前移动过的采样](projects-and-files.md#之前移动过的采样)）。卡上已经没有的采样，保持无声。
+
 在还没有声音的鼓组上，**LOAD KIT** 在 **WHOLE KIT** 上打开：再按一次，加载全部，或者选择库。只有一个库有内容的 MPC 鼓组，马上加载。
 
 ![浏览器里的库文件](../../images/screens/banks.png)
@@ -457,13 +459,15 @@ Record 在等待时，按下转轮会录到的那个打击垫在脉动。按住 
 
 想对 Perfect'OS 的一条音轨采样，选 **Track** 作为来源。录音期间，打击垫弹的是那条音轨。
 
+在插件、keygroup 或 MIDI 音轨上，**SAMPLE RECORD** 则把你弹的录成音符。见[把乐器或人声录成音符](instrument-and-midi-tracks.md#把乐器或人声录成音符)。
+
 ## Audio Recall 和 Resample
 
-- **Audio Recall**（**SHIFT** + **SAMPLE RECORD**）：输入总是被录进一个缓冲区。Audio Recall 把最后一段乐句，放到你最后敲的那个打击垫之后的下一个空打击垫上（在 Record 上，按住 **SHIFT** 时它在脉动）。缓冲区长 25 秒；在 Settings（**SAMPLING**）里把 **Recall length** 设为 1、2 或 4 分钟，可以更长。更长的缓冲区占用更多内存（48 kHz 下 4 分钟：大约 92 MB），新的长度会让缓冲区从空的开始。
+- **Audio Recall**（**SHIFT** + **SAMPLE RECORD**）：输入总是被录进一个缓冲区。Audio Recall 把最后一段乐句，放到你最后敲的那个打击垫之后的下一个空打击垫上（在 Record 上，按住 **SHIFT** 时它在脉动）。缓冲区长 25 秒；在 Settings（**SAMPLING**）里把 **Recall length** 设为 1、2 或 4 分钟，可以更长。更长的缓冲区占用更多内存（48 kHz 下 4 分钟：大约 92 MB），新的长度会让缓冲区从空的开始。在插件、keygroup 或 MIDI 音轨上，这段乐句变成片段里的音符。
 - 把 **Resample** 作为 Input Config 的来源时，缓冲区录的是 **MAIN VOLUME** 之前的混音：正在播放的片段、你做出的效果和采样的变化，以及你通过音频音轨、一个循环或者 MIDI 音轨的 **AUDIO** 输入监听的输入。电脑通过 USB-C 传来的声音，只有在 **USB-C in** 设为 **Tracks**（Settings，**AUDIO**）时才在里面：**Direct** 把它直接播放到插孔。
 - **Resample**（**SHIFT** + **Pad 11**，然后按一个打击垫）：把选中的片段，连同每条正在播放的音轨，录到你按的打击垫上。原来有声音的打击垫会得到默认设置（**pad reset**；**UNDO** 把它们带回来）。在 Song 页面上，它录制歌曲。在插件或 MIDI 音轨上，**SHIFT** + **Pad 11** 改为打开 **AUTO SAMPLE**（见[自动采样一个插件](instrument-and-midi-tracks.md#自动采样一个插件)）。
 - **Trim Sample**（**SHIFT** + **Pad 13**）：把打击垫的区域保存成 `PerfectOS/Samples/Edits` 里的新文件，并把打击垫设为它的全部。
-- **Save Sample**（**SHIFT** + **SAMPLE SELECT**）：马上把打击垫的区域保存成 `PerfectOS/Samples` 里的 WAV 文件，以它的采样命名（名字被占用时加一个数字），和 Trim Sample 一样。
+- **Save Sample**（**SHIFT** + **SAMPLE SELECT**）：把打击垫保存成一个新采样，任何工程都能用。输入名字，按 **B3**（**SAVE**）。WAV 文件放进 `PerfectOS/Samples`，名字被占用时加一个数字。它的层、调音、warp、包络、滤波器、Cloud 和自己的效果都写进文件里，就像用最大力度敲一次那样。音量、声像和发送不写进去。打击垫本身不变。循环打击垫的文件把循环播放两遍：在你用它的地方再打开 **LOOP**。超过 2 分钟的打击垫，保存时不带它的设置。
 
 ## Stems
 
@@ -531,10 +535,25 @@ Chords 开着时，按住 **16 LEVELS** 显示每个打击垫的和弦，排列�
 
 这些在任何页面上都作用在最后那个打击垫上：
 
-- **LOOP**：打击垫的循环开或关。
+- **LOOP**：打击垫的循环。每按一次换到下一个：**On**、**Ping-pong**、**Quantum**、**Off**。
 - **SHIFT** + **LOOP**：把打击垫倒放。
 - **SHIFT** + **CHOP**：在 Note On（按住时才播放）和 One Shot 之间切换。
 - **SHIFT** + **Pad 15**（Warp）：给鼓组用的 Time stretch 或 Pitch。
+
+**On** 播放到 **END**，再从循环点重新开始。
+
+**Ping-pong** 播放到 **END**，倒回循环点，再往前。它的折返不需要交叉淡化，所以 **PLAY** 上的 **SHIFT** + **K3** 是空的。
+
+**Quantum** 保持声音的结尾。起音和衰减照录音播放，然后尾音以它当时的电平一直持续，打击垫响多久它就响多久：Note On 模式下到你松手为止，One Shot 下到你再敲这个打击垫为止。用它把一个贝斯音、一个和弦或一下镲片变成持续的声音。
+
+- **TRIM** 上的 **END** 决定保持尾音的位置。往前移，尾音更响、更亮。
+- Perfect'OS 自己找到循环，你移动 **START** 或 **END** 时会重新找。**TRIM** 用一条色带显示被保持的部分。采样的文件不会改变。
+- 没有尾音可保持的声音，比如很短的敲击声，显示 **No loop**，只播放一次。反向的打击垫和开着 **CLOUD** 的打击垫也是一样。
+- 有层的打击垫上，只保持第 1 层。
+
+**TRIM** 在左下角显示打击垫的循环：圆环是 **On**，两个箭头是 **Ping-pong**，**∞** 是 **Quantum**。从 Song 导出的 MPC 3 工程里，这两种都变成普通循环。
+
+![TRIM：Quantum 循环保持尾音](../../images/screens/trimquantum.png)
 
 ---
 

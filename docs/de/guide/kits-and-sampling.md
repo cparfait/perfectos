@@ -467,6 +467,12 @@ schließt das Fenster, ohne zu sichern.
 
 Eine Bank aus einer Datei ersetzt alle 16 Pads der Bank, in die sie geht.
 
+Eine Bank-Datei nennt ihre Samples und enthält sie nicht. Ist eines nicht mehr
+dort, wo es war, sucht Perfect'OS auf der Karte nach einer Datei mit demselben
+Namen, wie bei einem Projekt (siehe
+[Zuvor verschobene Samples](projects-and-files.md#zuvor-verschobene-samples)). Ein
+Sample, das nicht mehr auf der Karte ist, bleibt stumm.
+
 Bei einem Kit ohne Sounds öffnet sich **LOAD KIT** auf **WHOLE KIT**: Drück
 noch einmal, um alles zu laden, oder wähle Bänke. Ein MPC-Kit mit einer
 gefüllten Bank lädt sofort.
@@ -881,6 +887,10 @@ Eingang nicht.
 Um eine Spur von Perfect'OS zu sampeln, wähle **Track** als Quelle. Während der
 Aufnahme spielen die Pads diese Spur.
 
+Auf einer Plug-in-, Keygroup- oder MIDI-Spur nimmt **SAMPLE RECORD** stattdessen
+als Noten auf, was du spielst. Siehe
+[Ein Instrument oder eine Stimme als Noten aufnehmen](instrument-and-midi-tracks.md#ein-instrument-oder-eine-stimme-als-noten-aufnehmen).
+
 ## Audio Recall und Resample
 
 - **Audio Recall** (**SHIFT** + **SAMPLE RECORD**): Der Eingang wird immer in
@@ -889,7 +899,8 @@ Aufnahme spielen die Pads diese Spur.
   **SHIFT** gehalten wird). Der Puffer ist 25 Sekunden lang; stell **Recall
   length** in den Settings (**SAMPLING**) auf 1, 2 oder 4 Minuten für mehr. Ein
   längerer Puffer braucht mehr Speicher (4 Minuten bei 48 kHz: etwa 92 MB), und
-  eine neue Länge beginnt den Puffer leer.
+  eine neue Länge beginnt den Puffer leer. Auf einer Plug-in-, Keygroup- oder
+  MIDI-Spur wird die Phrase zu Noten in einem Clip.
 - Mit **Resample** als Quelle von Input Config nimmt der Puffer den Mix vor
   **MAIN VOLUME** auf: die laufenden Clips, Effekt- und Sample-Änderungen, wie
   du sie machst, und einen Eingang, den du über eine Audiospur, eine Schleife
@@ -904,9 +915,15 @@ Aufnahme spielen die Pads diese Spur.
   [Ein Plug-in automatisch sampeln](instrument-and-midi-tracks.md#ein-plug-in-automatisch-sampeln)).
 - **Trim Sample** (**SHIFT** + **Pad 13**): die Region des Pads als neue Datei in
   `PerfectOS/Samples/Edits` sichern und das Pad auf die ganze Datei setzen.
-- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): die Region des Pads sofort als
-  WAV-Datei in `PerfectOS/Samples` sichern, nach ihrem Sample benannt (mit einer
-  Zahl, wenn der Name vergeben ist), wie Trim Sample es tut.
+- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): das Pad als neues Sample für
+  jedes Projekt sichern. Tipp einen Namen und drück **B3** (**SAVE**). Die
+  WAV-Datei kommt in `PerfectOS/Samples`, mit einer Zahl, wenn der Name vergeben
+  ist. Seine Layer, Tune, Warp, Hüllkurven, Filter, Cloud und eigenen Effekte
+  stecken in der Datei, wie einmal mit voller Velocity geschlagen. Lautstärke,
+  Pan und Sends nicht. Das Pad selbst ändert sich nicht. Die Datei eines
+  loopenden Pads spielt die Schleife zweimal: Schalte **LOOP** wieder ein, wo du
+  sie benutzt. Ein Pad, das länger als 2 Minuten ist, wird ohne seine
+  Einstellungen gesichert.
 
 ## Stems
 
@@ -1044,11 +1061,39 @@ ein Instrument in seiner wirklichen Tonhöhe.
 
 Diese wirken von jeder Seite aus auf das letzte Pad:
 
-- **LOOP**: das Pad in eine Schleife legen oder die Schleife ausschalten.
+- **LOOP**: die Schleife des Pads. Jeder Druck geht zur nächsten: **On**,
+  **Ping-pong**, **Quantum**, **Off**.
 - **SHIFT** + **LOOP**: das Pad umkehren.
 - **SHIFT** + **CHOP**: zwischen Note On (spielt, solange es gehalten wird) und
   One Shot umschalten.
 - **SHIFT** + **Pad 15** (Warp): Time stretch oder Pitch für das Kit.
+
+**On** spielt bis **END** und beginnt ab dem Loop-Punkt wieder.
+
+**Ping-pong** spielt bis **END**, zurück zum Loop-Punkt und wieder vor. Seine
+Wendepunkte brauchen kein Crossfade, also ist **SHIFT** + **K3** auf **PLAY**
+leer.
+
+**Quantum** hält das Ende des Sounds. Attack und Decay spielen wie aufgenommen,
+dann geht der Ausklang mit dem erreichten Pegel weiter, solange das Pad spielt:
+bei Note On, bis du loslässt, bei One Shot, bis du das Pad noch einmal schlägst.
+Damit wird aus einer Bassnote, einem Akkord oder einem Becken ein gehaltener
+Sound.
+
+- **END** auf **TRIM** legt fest, wo der Ausklang gehalten wird. Schieb es früher
+  für einen lauteren, helleren Ausklang.
+- Perfect'OS findet die Schleife selbst, und erneut, wenn du **START** oder
+  **END** verschiebst. **TRIM** zeigt den gehaltenen Teil als Band. Die Datei des
+  Samples ändert sich nicht.
+- Ein Sound ohne Ausklang zum Halten, etwa ein kurzer Schlag, zeigt **No loop**
+  und spielt einmal. Ebenso ein umgekehrtes Pad und eines mit **CLOUD** an.
+- Bei einem Pad mit Layern wird nur Layer 1 gehalten.
+
+**TRIM** zeigt unten links die Schleife des Pads: einen Ring für **On**, zwei
+Pfeile für **Ping-pong**, **∞** für **Quantum**. Ein aus Song exportiertes
+MPC-3-Projekt hat beide als normale Schleifen.
+
+![TRIM: a Quantum loop holds the tail](../../images/screens/trimquantum.png)
 
 ---
 

@@ -4,7 +4,7 @@ Previous: [Kits and sampling](kits-and-sampling.md) · [Contents](../GUIDE.md) �
 
 Perfect'OS hosts VST3, LV2, CLAP and VST2 plug-ins, instruments and effects.
 CLAP and 64-bit VST2 plug-ins can also be [MIDI FX](#midi-fx-plug-ins).
-Melodee also plays [Schwung modules](#schwung-modules), synths and effects
+Perfect'OS also plays [Schwung modules](#schwung-modules), synths and effects
 made for Ableton Move.
 
 ## What runs
@@ -89,9 +89,9 @@ pick the plug-in again with **SAMPLE SELECT**.
 
 ### Get more plug-ins
 
-Melodee downloads plug-ins from Ellic Studio's list: the Melodee synths, MPC
+Perfect'OS downloads plug-ins from Ellic Studio's list: the Melodee synths, MPC
 Plaits, Neural Amp Modeler and GreasyCratez's effects with their panels. The
-list is signed, and Melodee checks the signature and each download before it
+list is signed, and Perfect'OS checks the signature and each download before it
 installs anything.
 
 It needs a card in the MPC and the internet, either through the computer (see
@@ -122,7 +122,7 @@ the plug-ins for that slot. GreasyCratez's effects are in the
   again.
 - **B1** (**BACK**) goes back.
 
-**In the browser**, open **http://melodee.local** and click **Get more**,
+**In the browser**, open **http://perfectos.local** and click **Get more**,
 then **Ellic Studio**. Search, or click **Instruments**, **Effects**,
 **GreasyCratez**, **Installed** or **Updates** to narrow the list.
 **Install**, **Update** and **Remove** do the same as on the MPC, and
@@ -134,7 +134,7 @@ If a row says **Its panel is missing**, the effect works without its own
 screen. Click **Install again** to download the panel; on the MPC, push the
 encoder on the plug-in and press **B3** (**INSTALL AGAIN**).
 
-**An update of a plug-in in use.** A moment after the update Melodee opens
+**An update of a plug-in in use.** A moment after the update Perfect'OS opens
 the plug-in again, with its settings, and the header shows its name and
 **RELOADED**. While it opens, a track that plays it is silent, and an effect
 lets the sound through unchanged.
@@ -481,7 +481,7 @@ MPC's own controls, on **PANEL**, on an effect's full page and on a MIDI FX's:
 | **−** / **+** | The three before or after, on a page or on a drawn page opened by the push; past the last, the next page (past the first, the page before). In a menu or list, a row. |
 | **SHIFT** + encoder, push, **K1**–**K3** | The module's own **SHIFT** jobs |
 
-A name the page asks for, a search or a preset's name, opens Melodee's naming
+A name the page asks for, a search or a preset's name, opens Perfect'OS's naming
 screen: **OK** gives the name to the page, **CANCEL** leaves it as it was. A
 text the naming screen cannot hold whole (an accented letter, or more than 31
 characters) opens the module's own keyboard instead, so it is never cut.
@@ -514,7 +514,7 @@ Screen makers: [Companion screens](../PLUGIN_COMPANIONS.md).
 ## Schwung modules
 
 [Schwung](https://github.com/charlesvestal/schwung) is a module system for
-Ableton Move. Its synths, audio effects and MIDI effects play in Melodee.
+Ableton Move. Its synths, audio effects and MIDI effects play in Perfect'OS.
 Install them on the MPC itself, from **Get more** in the plug-in picker, or
 from the **Get more** tab of the web page, then pick them as you pick a
 plug-in.
@@ -524,7 +524,7 @@ plug-in.
 1. Connect the MPC to your computer with USB-C, and share the computer's
    internet with the MPC (see
    [Share your computer's internet](#share-your-computers-internet)).
-2. Open **http://melodee.local** and click **Get more**, then **Schwung**.
+2. Open **http://perfectos.local** and click **Get more**, then **Schwung**.
    The tab lists Schwung's catalog.
 3. Search, or click **Synths**, **Audio FX**, **MIDI FX**, **Installed** or
    **Updates** to narrow the list.
@@ -637,12 +637,12 @@ The MPC finds the internet within about a minute. **Try again** on the tab
 asks at once.
 
 - Your computer's address on the cable changes when sharing starts or
-  stops. **http://melodee.local** opens either way, up to about a minute
+  stops. **http://perfectos.local** opens either way, up to about a minute
   after the change. While a Mac shares, **http://192.168.155.1** does not
   open.
 - A Mac can be left without an address on the cable when you turn sharing
-  off. Melodee then turns the MPC's USB network off and on once, within
-  about half a minute, as unplugging the cable would. If melodee.local still
+  off. Perfect'OS then turns the MPC's USB network off and on once, within
+  about half a minute, as unplugging the cable would. If perfectos.local still
   does not open, see
   [Troubleshooting](exit-and-troubleshooting.md#troubleshooting).
 - While your computer shares, the web page answers that computer alone.
@@ -668,8 +668,8 @@ Modules draw their own pages, worked with the MPC's controls (see
 [A plug-in's own screen](#a-plug-ins-own-screen)). The project keeps each
 module's settings. As on any plug-in, undo and motion do not cover a
 module's knobs. Synths and audio effects run at 44.1 kHz: at 48 or 96 kHz
-Melodee converts them, as it does Open MPC plug-ins. MIDI effects run at
-Melodee's own rate.
+Perfect'OS converts them, as it does Open MPC plug-ins. MIDI effects run at
+Perfect'OS's own rate.
 
 A module that listens to the input, such as Belt-In or Smack-In, hears the
 source you chose on Record (**Mic**, **Rear**, or **USB**, left or right) at
@@ -690,14 +690,14 @@ search and every play, and the MPC has none, so Webstream comes with a
 Python of its own: installing it installs that Python too, into its folder
 on the card. Its **Details** say what comes with it: about 26 MB more to
 download, and about 41 MB on the card. Updating Webstream gets that Python
-again; removing Webstream removes it. Melodee prepares it once, as it
+again; removing Webstream removes it. Perfect'OS prepares it once, as it
 installs, so the install takes a little longer than the download. Preparing
 it takes about 160 MB of the MPC's memory for a moment, beside the 300 MB
-Melodee keeps free; where that is not there, the install stops with **Not
+Perfect'OS keeps free; where that is not there, the install stops with **Not
 enough memory to prepare its Python**: try again with fewer modules and
 plug-ins loaded.
 
-A Webstream installed by an earlier Melodee, or copied onto the card, has
+A Webstream installed by an earlier Perfect'OS, or copied onto the card, has
 no Python: it loads, but cannot search or play. Its row says so: click
 **Install again**.
 
@@ -709,7 +709,7 @@ its Python, so share the internet first.
 
 Two of its sources need a key of your own, free, typed in the module's
 settings: on the **Get more** tab, under **Schwung**, click **Details** on
-Webstream's row and type it under **Settings**, then click **Save**. Melodee keeps it on the
+Webstream's row and type it under **Settings**, then click **Save**. Perfect'OS keeps it on the
 card, in Webstream's `secrets` folder, and does not show it again; **Clear**
 deletes it. Updating Webstream keeps it. Webstream reads it as it starts,
 so a key you save is used from the next time Webstream is loaded.
@@ -730,22 +730,22 @@ enough memory for it**, see
 
 ### Where modules keep their files
 
-Modules, and everything they save, are on the card in `Melodee/Schwung`,
+Modules, and everything they save, are on the card in `PerfectOS/Schwung`,
 never on the MPC's internal storage. Without a card, nothing installs.
 
 | Folder | Contents |
 | --- | --- |
-| `Melodee/Schwung/modules/` | The modules, a folder each, in `sound_generators`, `audio_fx` and `midi_fx` |
-| `Melodee/Schwung/presets/` | What you save in a module's **My Presets**, a folder a module |
-| `Melodee/Schwung/UserData/` | What modules keep beside Schwung on the Move, such as `UserLibrary` |
-| `Melodee/Schwung/` | Settings and data modules save, in `config`, `cache` and other folders |
+| `PerfectOS/Schwung/modules/` | The modules, a folder each, in `sound_generators`, `audio_fx` and `midi_fx` |
+| `PerfectOS/Schwung/presets/` | What you save in a module's **My Presets**, a folder a module |
+| `PerfectOS/Schwung/UserData/` | What modules keep beside Schwung on the Move, such as `UserLibrary` |
+| `PerfectOS/Schwung/` | Settings and data modules save, in `config`, `cache` and other folders |
 
 A module that needs files of its own (sound banks, ROM dumps, samples) says
 so on its row in the tab, with the folder they go in: its own folder,
-`Melodee/Schwung/modules/<kind>/<module>/`. Once it is installed, **Open the
+`PerfectOS/Schwung/modules/<kind>/<module>/`. Once it is installed, **Open the
 folder in Files** opens that folder on the **Files** tab. Copy the files
 there, or with SD card access or file sharing. Modules that read the Move's
-User Library find it in `Melodee/Schwung/UserData/UserLibrary`.
+User Library find it in `PerfectOS/Schwung/UserData/UserLibrary`.
 
 ### Not on the MPC
 
@@ -753,8 +753,8 @@ User Library find it in `Melodee/Schwung/UserData/UserLibrary`.
   steps and screen. The tab lists them at the end, under **Move only**, and
   does not install them.
 - **Can't run here**: a few modules show this on their row, with the
-  reason, for example one that crashes Melodee, needs a part of the Move the
-  MPC does not have, or needs a newer Schwung than Melodee carries. The tab
+  reason, for example one that crashes Perfect'OS, needs a part of the Move the
+  MPC does not have, or needs a newer Schwung than Perfect'OS carries. The tab
   does not install them. Structor, StreamRTSP and AirPlay are among them.
   The MPC has no Avahi, which AirPlay needs.
 
@@ -772,7 +772,7 @@ for a module that is there but does not open.
   The slot keeps its settings meanwhile.
 
 - **Not enough memory for it**: a module is copied into the MPC's memory
-  as it loads, and Melodee keeps 300 MB free. Most modules are small; Radio
+  as it loads, and Perfect'OS keeps 300 MB free. Most modules are small; Radio
   Garden takes about 133 MB, Webstream about 390 MB. Remove modules or
   plug-ins the project does not need (a module loaded on two tracks is
   copied once), then pick it again.

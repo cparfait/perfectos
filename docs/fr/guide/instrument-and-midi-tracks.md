@@ -702,6 +702,108 @@ de la piste, comme le son de n'importe quelle autre piste.
 > affiche **IN USE** et reste muette. Deux pistes MIDI peuvent prendre Rear L
 > et Rear R. Input Config et les pistes audio suivent la même règle.
 
+## Enregistrer un instrument ou une voix en notes
+
+Sur une piste plug-in, keygroup ou MIDI, Record écoute ce que tu joues ou
+chantes et l'écrit sous forme de notes dans un clip de la piste.
+
+1. Sélectionne la piste et appuie sur **SAMPLE RECORD**.
+2. Choisis l'entrée avec **K1** (**SOURCE**), la durée avec **K2**
+   (**REC LENGTH**) et le niveau qui démarre la prise avec **K3**
+   (**THRESHOLD**), comme
+   [sur un kit](kits-and-sampling.md#enregistrer-un-sample).
+3. Appuie sur **SHIFT** + **B1** (**NOTES**) et indique ce que tu joues (voir
+   plus bas). **SHIFT** + **B1** à nouveau ramène **SOURCE**.
+4. Appuie sur l'encodeur et joue. La prise démarre quand le son atteint le
+   seuil ; appuie de nouveau pour démarrer tout de suite.
+5. Appuie sur l'encodeur ou sur **STOP** pour la terminer. Avec une
+   **REC LENGTH**, elle se termine toute seule.
+
+![Une prise sur une piste plug-in](../../images/screens/record_notes_take.png)
+
+Les notes vont dans le clip sélectionné s'il est vide, sinon dans le prochain
+clip vide. Elles ne sont pas quantifiées (calées sur la grille). Un seul
+**UNDO** les retire. Une prise peut durer 60 secondes, et son audio n'est pas
+gardé.
+
+| **NOTES** | Valeurs |
+| --- | --- |
+| **K1** (**SOUND**) | **Voice** (voix), **Guitar** (guitare), **Bass** (basse), **Piano**, ou **Other** pour une flûte, une trompette et le reste. |
+| **K2** (**PLAY**) | **Mono** : une note à la fois. **Poly** : des accords. Voice est toujours en Mono. |
+| **K3** (**BENDS**) | **Off** : une corde tirée donne une seule note, à la hauteur où elle commence. **Steps** : chaque demi-ton tenu pendant le bend devient une note. **Bend** : une seule note, avec le bend dans la ligne de pitch bend du clip. Piano est toujours sur Off. |
+| **SHIFT** + **K3** (**RANGE**) | Jusqu'où va **Bend** : 2, 3, 4 ou 12 demi-tons. Mets la même valeur que la plage de pitch bend du synthé. Celle d'un keygroup est toujours de 2. |
+
+Les accords sont un brouillon. Attends-toi à des notes manquantes ou fausses,
+et corrige-les sur [Roll](sequencing.md#les-éditeurs-de-clip). **Piano** et
+**Guitar** trouvent le plus de notes justes dans les accords, et une mélodie
+note par note est plus fidèle que des accords. En **Poly**, **Bend** n'écrit
+un bend que pendant qu'une note sonne seule.
+
+### Guitar et Piano prennent plus de temps
+
+Avec **SOUND** sur **Guitar** ou **Piano**, un réseau de neurones entraîné sur
+cet instrument trouve les notes. Il tourne sur le sampleur lui-même et
+n'envoie rien nulle part.
+
+- Une prise demande à peu près sa propre durée pour être lue, jusqu'au double
+  dans un projet chargé. La ligne du haut affiche le pourcentage. Les autres
+  sons demandent quelques secondes.
+- Tu peux quitter Record et continuer à travailler. Les notes vont dans le
+  clip quand elles sont prêtes.
+- Appuie sur l'encodeur pour abandonner. La prise est alors perdue.
+- Si le message dit **basic**, comme dans **A1 · 12 basic**, le réseau n'a pas
+  tourné, et les notes ont été trouvées comme pour les autres sons. Le projet
+  laisse trop peu de mémoire libre (il en faut environ 600 Mo), ou le dossier
+  `notes` manque dans `autorun/perfectos` sur la carte.
+
+### Après la prise
+
+L'image montre les notes par-dessus le son. Les notes faibles laissées de côté
+sont dessinées en contour. Les boutons modifient le clip que la prise a créé :
+
+- **K1** (**SENSITIVITY**) : monte-le pour faire entrer les notes faibles,
+  baisse-le pour en écarter plus. Si le message dit **Only faint notes**, il
+  n'y a encore rien dans le clip : monte-le.
+- **K2** (**PLAY**) et **K3** (**BENDS**), comme plus haut.
+- **SHIFT** + **B1** passe à **SOUND**, puis à **SOURCE**. Un nouveau
+  **SOUND** ou **PLAY** relit la prise.
+
+Cela dure jusqu'à la prochaine prise, ou jusqu'à ce que tu quittes Record ou
+sélectionnes une autre piste. Si tu modifies le clip toi-même, les boutons ne
+le changent plus.
+
+### Une phrase que tu as déjà jouée
+
+**SHIFT** + **SAMPLE RECORD** (Audio Recall) transforme en notes la dernière
+phrase venue de l'entrée, avec les mêmes réglages. Il remonte aussi loin que
+**Recall length** dans Settings, 60 secondes au plus.
+
+### Jouer la piste en direct avec une guitare ou une basse
+
+Avec **LIVE** activé, la guitare ou la basse branchée à l'entrée joue la piste
+en même temps que toi.
+
+1. Sur Record, appuie sur **SHIFT** + **B1** (**NOTES**) et mets **SOUND** sur
+   **Guitar** ou **Bass**. **LIVE** marche avec ces deux-là.
+2. Appuie sur **SHIFT** + **B3** (**LIVE**) et joue une note à la fois, sans
+   accords.
+3. Si les notes douces ne sortent pas, baisse **THRESHOLD**. Si le bruit joue
+   des notes, monte-le.
+
+L'écran affiche la note, de combien elle est fausse, et les huit dernières
+notes.
+
+- Avec **SEQ RECORD** activé, les notes vont dans le clip, comme avec les pads.
+- **SENSITIVITY** : plus haut, c'est plus rapide, avec plus de fausses notes.
+  Appuie sur **SHIFT** + **B1** pendant que **LIVE** est activé jusqu'à ce
+  qu'il s'affiche.
+- Les notes graves sont plus longues à trouver que les aiguës : une basse
+  répond donc plus tard qu'une guitare.
+- Une corde tirée joue les notes les plus proches. **PLAY** et **BENDS** ne
+  font rien ici.
+- **SHIFT** + **B3** à nouveau l'arrête. Quitter Record, lancer une prise ou
+  sélectionner une autre piste aussi.
+
 ---
 
 Précédent : [Plug-ins](plug-ins.md) · [Sommaire](../GUIDE.md) · Suivant : [Pistes audio](audio-tracks.md)

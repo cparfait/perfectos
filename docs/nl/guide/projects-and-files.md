@@ -69,11 +69,28 @@ bestand: **Project 1**, **Project 2** enzovoort.
 - Om een eerdere toestand te bewaren, druk je op **SHIFT** + **B1** (**SAVE AS**) voordat
   je verdergaat.
 
-Om alleen op te slaan als jij het kiest, zet je **Autosave** uit: druk op de Project-pagina
-op **SHIFT** + **B2** (**AUTOSAVE**). Met **SHIFT** ingedrukt brandt het
-lichtje van de toets zolang Autosave aan staat. De instelling geldt voor elk project.
-Een project opent op de track en de scene die waren gekozen toen het voor het laatst
-werd opgeslagen. Een andere track kiezen is geen wijziging die Autosave opslaat.
+Kan de kaart het opslaan niet aannemen (hij is vol, vergrendeld of eruit
+gehaald), dan gaat er niets verloren:
+
+- Het project blijft open met zijn wijzigingen en de kop blijft **UNSAVED**. Een
+  project zonder wijzigingen blijft opgeslagen zoals het was. Een melding zegt
+  waarom, zoals **Unsaved · card full**, en de Project-pagina zegt het voluit.
+- Het opslaan op de achtergrond probeert het elke tien seconden opnieuw.
+- **NEW**, **LOAD** en het Exit-scherm gaan pas verder als het project is
+  opgeslagen. Ook op een **SAVE** die nog bezig is, wordt gewacht, zelfs met
+  Autosave uit, voordat er iets wordt gevraagd. Weigert de kaart, dan vragen
+  **NEW** en **LOAD**: **B3** gaat weg zonder de wijzigingen, **B1** blijft. Op
+  het Exit-scherm zeggen **POWER OFF** en **MPC APP** dan **DISCARDS**: druk er
+  nog eens op om weg te gaan zonder op te slaan.
+- Maak ruimte op de kaart en druk dan op **B1** (**SAVE**).
+
+Om alleen op te slaan als jij het kiest, zet je **Autosave** uit: druk op de
+Project-pagina op **SHIFT** + **B2** (**AUTOSAVE**). Met **SHIFT** ingedrukt
+brandt het lichtje van de toets zolang Autosave aan staat. De instelling geldt
+voor elk project. Een project opent op de track en de scene die waren gekozen toen
+het voor het laatst werd opgeslagen. Het opent ook in de modus waarin je het
+opsloeg: **SAMPLE**, of **SEQ** (op Scenes, of Clips met **Scenes** uit). Een
+andere track of modus kiezen is geen wijziging die Autosave opslaat.
 
 Met Autosave uit:
 
@@ -202,6 +219,12 @@ marker, scene of track opslaat of hernoemt.
   `'` `(` `)`: tik erop en dan op pad 3 voor het volgende teken.
 - Houd een toets ingedrukt voor zijn cijfer. Pad 12 (**123**) schakelt naar cijfers, een per
   tik. Druk er nogmaals op (**ABC**) voor letters.
+- Pad 8 (**T9**) zet T9 uit en weer aan. Hij is helder zolang T9 aan staat. Met
+  T9 uit tik je opnieuw op een toets om de letter te veranderen: **2** is A, **2**
+  **2** is B, **2** **2** **2** is C, dan 2. Voor twee letters op dezelfde toets
+  wacht je even of druk je ertussen op pad 3. Op andere momenten verplaatsen pad 1
+  en 3 de cursor. Zo getypte letters worden nooit in een woord veranderd. FIND
+  heeft geen **T9**-pad.
 - Pad 16 wist een letter. Houd hem ingedrukt om meer te wissen, dan hele woorden. Wis
   terug tot een woord om het te wijzigen met pad 1 en 3.
 - Terwijl een woord is onderstreept, kiest **K1** (**WORD**) uit dezelfde woorden,
@@ -336,18 +359,21 @@ access) in plaats van "geen SD-kaart".
 Terwijl Perfect'OS draait, kan een computer die met USB-C is verbonden de kaart ook openen
 als netwerkschijf. Perfect'OS blijft werken en houdt de kaart.
 
-1. Verbind de MPC met een USB-C-kabel met de computer.
-2. Kies op een Mac **PERFECTOS** onder **Netwerk** in de zijbalk van de Finder,
+1. Zet het aan in **SETTINGS** > **SYSTEM** > **FILE SHARING**. Het staat uit als
+   Perfect'OS nieuw is.
+2. Verbind de MPC met een USB-C-kabel met de computer.
+3. Kies op een Mac **PERFECTOS** onder **Netwerk** in de zijbalk van de Finder,
    of kies **Ga** > **Verbind met server** en voer
    **smb://perfectos.local** in. Open op Windows `\\192.168.155.1` in de Verkenner.
-3. Verbind als **Gast**, of voer een willekeurige naam in met een leeg wachtwoord.
-4. Open **SD Card**. Kopieer je bestanden.
-5. Werp **SD Card** op de computer uit als je klaar bent.
+4. Verbind als **Gast**, of voer een willekeurige naam in met een leeg wachtwoord.
+5. Open **SD Card**. Kopieer je bestanden.
+6. Werp **SD Card** op de computer uit als je klaar bent.
 
-Bestanden delen staat aan tot je het uitzet in **SETTINGS** > **SYSTEM** >
-**FILE SHARING**. Terwijl de computer **SD Card** open heeft, start SD card access
-niet; werp hem eerst uit op de computer. Bestanden delen heeft MPC-firmware
-1.3.0.12 nodig; op firmware 1.4 start het niet.
+Iedereen aan de computer kan elk bestand op de kaart lezen en wijzigen zolang
+bestanden delen aan staat. Zet het uit als je klaar bent. Terwijl de computer
+**SD Card** open heeft, start SD card access niet; werp hem eerst uit op de
+computer. Bestanden delen heeft MPC-firmware 1.3.0.12 nodig; op firmware 1.4 start
+het niet.
 
 Terwijl de kaart op de computer is gemount, spelen de pads nog steeds de gekozen
 track, en **PLAY**, **STOP** en **MAIN VOLUME** werken nog. De andere
@@ -372,6 +398,8 @@ en Perfect'OS vraagt of het toch moet uitwerpen.
 | `PerfectOS/Cache/` | Gedecodeerde instrumentsamples, en lange MP3-, FLAC-, Ogg- en AIFF-samples als WAV. Veilig te verwijderen: Perfect'OS maakt ze opnieuw. |
 | `PerfectOS/Plugins/` | VST3-, LV2-, CLAP- en VST2-plug-ins |
 | `PerfectOS/Plugin Data/` | Instellingen en presets van plug-ins |
+| `PerfectOS/iPhone/` | Wat de MPC voor zijn internet aan een iPhone koppelt. Wis het om elke telefoon te vergeten. |
+| `PerfectOS/Schwung/` | Schwung-modules, hun presets en wat ze bewaren (zie [Waar modules hun bestanden bewaren](plug-ins.md#waar-modules-hun-bestanden-bewaren)) |
 | `PerfectOS/Crashes/` | Crashrapporten, één bestand per crash (zie [Problemen oplossen](exit-and-troubleshooting.md#problemen-oplossen)) |
 | `PerfectOS/SysEx/` | `.syx`-bestanden voor MIDI-tracks |
 | `PerfectOS/Quest/` | Je scores in [MPC Quest](basics.md#mpc-quest). De exports ervan gaan naar `PerfectOS/Samples/Quest/`. |
@@ -387,6 +415,9 @@ de nieuwe plek.
 Verbind terwijl Perfect'OS draait de MPC met USB-C met een computer en open
 **http://perfectos.local** (of **http://192.168.155.1**) in een browser. De
 kop toont **Perfect'OS** en de versie die draait zolang de MPC antwoordt.
+Terwijl een Mac zijn internet met de MPC deelt, opent alleen
+**http://perfectos.local** (zie
+[Deel het internet van je computer](plug-ins.md#deel-het-internet-van-je-computer)).
 
 **Beginnen**, bovenaan de startpagina, leidt naar de essentie: drie kaarten
 (Beat-Train, Nummer → Kit, leren) en het **project dat op de MPC open is**, met
@@ -410,6 +441,10 @@ Er zijn deze tabbladen:
   De map `autorun` wordt niet getoond. Hele kitmappen, kitzips en MPC-
   expansions gaan in één keer omhoog (zie
   [Een kit vanaf de webpagina versturen](#een-kit-vanaf-de-webpagina-versturen)).
+- **Get more**: de plug-inlijst van Ellic Studio en de modulecatalogus van
+  Schwung. Installeer, werk bij en verwijder ze op de kaart (zie
+  [Meer plug-ins halen](plug-ins.md#meer-plug-ins-halen) en
+  [Schwung-modules](plug-ins.md#schwung-modules)).
 - **Eerste stappen** en **Handleiding**: stapsgewijze pagina's (in het Frans; in de
   andere talen opent dit tabblad de snelstart) en deze handleiding, met een
   zoekfunctie. Ze werken zonder internetverbinding.
@@ -445,6 +480,60 @@ Open op **Bestanden** de map waar de kit in komt (bijvoorbeeld
 
 Verborgen bestanden van macOS (`._…`, `__MACOSX`) worden weggelaten. Op de MPC
 verschijnt de kit dan in de samplebrowser.
+
+### Een USB-ethernetadapter
+
+Een USB-ethernetadapter zet de MPC in je netwerk en online: **Get more**, op de
+MPC en op de webpagina, downloadt zonder computer, en elke computer, telefoon of
+tablet in het netwerk kan de webpagina openen.
+
+1. Steek de adapter in een USB-hub met eigen voeding en de hub in de USB-C-poort
+   van de MPC. De poort geeft geen stroom.
+2. Verbind de adapter met een netwerkkabel met je router.
+3. Zet in **Settings** > **SYSTEM** **USB HOST** op **On**.
+4. Wacht tot **NETWORK** een adres toont. Druk er de encoder op: de pagina toont
+   het adres en een **PIN**.
+5. Open **http://perfectos.local** of **http://** en dat adres op een apparaat in
+   hetzelfde netwerk en typ de PIN.
+
+![NETWORK: the address and the PIN](../../images/screens/network.png)
+
+De browser blijft aangemeld tot de MPC herstart of je op **B3 NEW PIN** drukt. De
+PIN is bij elke start een andere. Na vijf foute PINs kan niemand zich een minuut
+lang aanmelden.
+
+De pagina is gewone HTTP: wie het verkeer van je netwerk kan lezen, kan ook de PIN
+lezen. Gebruik de adapter op een netwerk dat je vertrouwt.
+
+Zolang USB HOST On is, zijn USB-audio, MIDI en bestanden delen met een computer
+uit. Getest met een Realtek-adapter (de driver `r8152`) op firmware 1.3.
+
+### Het internet van een iPhone
+
+Een iPhone die zijn internet over USB deelt (**Personal Hotspot**) zet de MPC
+online zonder router of computer. Downloads gebruiken de mobiele data van de
+telefoon.
+
+1. Steek een USB-hub met eigen voeding in de USB-C-poort van de MPC en de iPhone
+   met zijn eigen kabel in de hub. Een iPhone rechtstreeks in de MPC werkt niet:
+   de poort geeft geen stroom.
+2. Zet in **Settings** > **SYSTEM** **USB HOST** op **On**.
+3. Open op de iPhone **Settings** > **Personal Hotspot** en zet **Allow Others to
+   Join** aan.
+4. Toont **NETWORK** **Tap Trust on the iPhone**, ontgrendel de telefoon, tik op
+   **Trust** en typ de toegangscode. De MPC onthoudt het: de volgende keer
+   verbindt de telefoon vanzelf.
+5. Wacht tot **NETWORK** een adres toont.
+
+**Turn on Personal Hotspot** betekent dat stap 3 ontbreekt. Tikte je op **Don't
+Trust**, trek de telefoon los en steek hem er weer in.
+
+De webpagina vraagt ook hier om de **PIN**, zoals bij een USB-ethernetadapter.
+Zitten ze allebei in de hub, dan toont Perfect'OS het adres van de adapter.
+
+De kaart onthoudt de telefoon, in `PerfectOS/iPhone`, dus je tikt één keer op
+**Trust**. De bestanden daar zijn sleutels tot de telefoon: wis de map voordat je
+de kaart aan iemand anders geeft.
 
 ## Van een nummer naar een kit op de webpagina
 

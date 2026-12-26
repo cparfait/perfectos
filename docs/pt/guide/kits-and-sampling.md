@@ -467,6 +467,12 @@ a folha sem guardar.
 
 Um banco de um ficheiro substitui os 16 pads do banco para onde vai.
 
+Um ficheiro de banco nomeia os seus samples e não os contém. Quando um já não
+está onde estava, o Perfect'OS procura no cartão um ficheiro com o mesmo nome,
+como num projeto (vê
+[Samples movidos antes](projects-and-files.md#samples-movidos-antes)). Um sample
+que já não está no cartão fica em silêncio.
+
 Num kit ainda sem sons, **LOAD KIT** abre em **WHOLE KIT**: carrega outra vez
 para carregar tudo, ou escolhe bancos. Um kit da MPC com um só banco
 preenchido carrega de imediato.
@@ -864,6 +870,10 @@ está vazio, toca ou está parado não ocupa a sua entrada.
 Para fazer sampling de uma pista do Perfect'OS, escolhe **Track** como fonte.
 Durante a gravação, os pads tocam essa pista.
 
+Numa pista de plug-in, keygroup ou MIDI, **SAMPLE RECORD** grava antes como notas
+o que tocas. Vê
+[Gravar um instrumento ou uma voz como notas](instrument-and-midi-tracks.md#gravar-um-instrumento-ou-uma-voz-como-notas).
+
 ## Audio Recall e Resample
 
 - **Audio Recall** (**SHIFT** + **SAMPLE RECORD**): a entrada é sempre gravada
@@ -872,7 +882,7 @@ Durante a gravação, os pads tocam essa pista.
   buffer tem 25 segundos; define **Recall length** em Settings (**SAMPLING**)
   como 1, 2 ou 4 minutos para mais. Um buffer mais longo ocupa mais memória (4
   minutos a 48 kHz: cerca de 92 MB), e uma duração nova começa com o buffer
-  vazio.
+  vazio. Numa pista de plug-in, keygroup ou MIDI, a frase torna-se notas num clip.
 - Com **Resample** como fonte do Input Config, o buffer grava a mistura antes
   do **MAIN VOLUME**: os clips a tocar, as mudanças de efeitos e de samples à
   medida que as fazes, e uma entrada que monitorizas através de uma pista de
@@ -887,9 +897,14 @@ Durante a gravação, os pads tocam essa pista.
   [Auto sample de um plug-in](instrument-and-midi-tracks.md#auto-sample-de-um-plug-in)).
 - **Trim Sample** (**SHIFT** + **Pad 13**): guarda a região do pad como um
   ficheiro novo em `PerfectOS/Samples/Edits` e define o pad para toda ela.
-- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): guarda de imediato a região
-  do pad como um ficheiro WAV em `PerfectOS/Samples`, com o nome do seu sample
-  (com um número quando esse nome já existe), como o Trim Sample faz.
+- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): guarda o pad como um sample
+  novo para qualquer projeto. Escreve um nome e prime **B3** (**SAVE**). O
+  ficheiro WAV vai para `PerfectOS/Samples`, com um número quando o nome já
+  existe. As suas camadas, tune, warp, envelopes, filtro, Cloud e efeitos
+  próprios estão no ficheiro, como se batido uma vez com velocity máxima. Volume,
+  pan e sends não. O pad em si não muda. O ficheiro de um pad em loop toca o loop
+  duas vezes: volta a ligar **LOOP** onde o usares. Um pad com mais de 2 minutos
+  é guardado sem as suas definições.
 
 ## Stems
 
@@ -1025,11 +1040,38 @@ sample como o pad o toca, com o **TUNE** do pad. Em Zones, um instrumento toca
 
 Estes atuam no último pad a partir de qualquer página:
 
-- **LOOP**: liga ou desliga o loop do pad.
+- **LOOP**: o loop do pad. Cada toque passa ao seguinte: **On**, **Ping-pong**,
+  **Quantum**, **Off**.
 - **SHIFT** + **LOOP**: inverte o pad.
 - **SHIFT** + **CHOP**: alterna entre Note On (toca enquanto premido) e One
   Shot.
 - **SHIFT** + **Pad 15** (Warp): Time stretch ou Pitch para o kit.
+
+**On** toca até **END** e volta a partir do ponto de loop.
+
+**Ping-pong** toca até **END**, volta ao ponto de loop e sobe de novo. Os pontos
+de inversão não precisam de crossfade, por isso **SHIFT** + **K3** em **PLAY**
+está vazio.
+
+**Quantum** segura o fim do som. O ataque e o decay tocam como foram gravados,
+depois a cauda continua ao nível que tinha, enquanto o pad tocar: até largares no
+modo Note On, até voltares a bater no pad como One Shot. Usa-o para transformar
+uma nota de baixo, um acorde ou um prato num som sustentado.
+
+- **END** em **TRIM** define onde a cauda é segurada. Puxa-o para mais cedo para
+  uma cauda mais alta e mais brilhante.
+- O Perfect'OS encontra o loop sozinho, e outra vez quando moves **START** ou
+  **END**. **TRIM** mostra a parte segurada como uma faixa. O ficheiro do sample
+  não muda.
+- Um som sem cauda para segurar, como um toque curto, mostra **No loop** e toca
+  uma vez. O mesmo num pad invertido e num com **CLOUD** ligado.
+- Num pad com camadas, só a camada 1 é segurada.
+
+**TRIM** mostra o loop do pad em baixo à esquerda: um anel para **On**, duas
+setas para **Ping-pong**, **∞** para **Quantum**. Um projeto MPC 3 exportado da
+Song tem ambos como loops simples.
+
+![TRIM: a Quantum loop holds the tail](../../images/screens/trimquantum.png)
 
 ---
 

@@ -61,11 +61,22 @@ scelta).
 **Un plug-in non si carica.** La scelta mostra il motivo, per esempio
 "Windows and Mac builds only". Perfect'OS fa girare solo versioni Linux ARM.
 Un plug-in che si carica ma non si può aprire mostra **WON'T OPEN** o
-**MISSING LIBRARY** nella pagina **EDIT** di Stage. Se un plug-in a 32 bit si
+**MISSING LIBRARY** nella pagina **EDIT** di Stage. Uno slot il cui plug-in o
+modulo non è più sulla scheda mostra **NOT INSTALLED**: rimettilo, o installalo
+di nuovo, poi carica di nuovo il progetto. Se un plug-in a 32 bit si
 blocca, la sua pagina dice **STOPPED**: sceglilo di nuovo per riaprirlo. Un
 plug-in con **Stopped Perfect'OS** sulla sua riga ha fermato Perfect'OS mentre
 l'elenco lo guardava (vedi
-[Strumenti plug-in](plug-ins.md#plug-in-strumento)).
+[Strumenti plug-in](plug-ins.md#plug-in-strumento)). Per un modulo Schwung, vedi
+[Quando un modulo non si carica](plug-ins.md#quando-un-modulo-non-si-carica).
+
+**perfectos.local non si apre dopo che un Mac smette di condividere internet.**
+Il Mac può restare senza un indirizzo sul cavo. Quando niente sul cavo risponde
+all'MPC dopo la fine della condivisione, Perfect'OS spegne la rete USB dell'MPC
+per cinque secondi e la riaccende, una volta sola, come se staccassi il cavo.
+Succede entro circa mezzo minuto da quando spegni la condivisione, senza premere
+niente. Se dopo perfectos.local non si apre ancora, stacca il cavo USB-C, aspetta
+qualche secondo e ricollegalo.
 
 **Uno strumento o un campione lungo si carica lentamente.** I campioni FLAC,
 Ogg, AIFF e SoundFont di uno strumento, e i campioni lunghi MP3, FLAC, Ogg e

@@ -614,6 +614,100 @@ tylnych wejść, ścieżka ustawiona na **Mic** pokazuje **IN USE** i milczy. Dw
 ścieżki MIDI mogą brać Rear L i Rear R. Input Config i ścieżki audio podlegają
 tej samej zasadzie.
 
+## Nagraj instrument lub głos jako nuty
+
+Na ścieżce z wtyczką, keygroup albo MIDI Record słucha tego, co grasz lub
+śpiewasz, i zapisuje to jako nuty w klipie tej ścieżki.
+
+1. Wybierz ścieżkę i naciśnij **SAMPLE RECORD**.
+2. Wybierz wejście gałką **K1** (**SOURCE**), długość gałką **K2**
+   (**REC LENGTH**), a poziom, który zaczyna nagranie, gałką **K3**
+   (**THRESHOLD**), tak [jak na zestawie](kits-and-sampling.md#nagraj-sampel).
+3. Naciśnij **SHIFT** + **B1** (**NOTES**) i ustaw, na czym grasz (niżej).
+   **SHIFT** + **B1** jeszcze raz przywraca **SOURCE**.
+4. Wciśnij enkoder i graj. Nagranie zaczyna się od progu; wciśnij jeszcze raz,
+   żeby zacząć od razu.
+5. Wciśnij enkoder albo naciśnij **STOP**, żeby skończyć. Przy ustawionym
+   **REC LENGTH** kończy się samo.
+
+![Nagranie na ścieżce z wtyczką](../../images/screens/record_notes_take.png)
+
+Nuty trafiają do wybranego klipu, jeśli jest pusty, a jeśli nie, do następnego
+pustego. Nie są kwantyzowane. Jedno **UNDO** je usuwa. Nagranie może trwać 60
+sekund, a jego dźwięk nie jest zachowywany.
+
+| **NOTES** | Wartości |
+| --- | --- |
+| **K1** (**SOUND**) | **Voice**, **Guitar**, **Bass**, **Piano** albo **Other** dla fletu, trąbki i reszty. |
+| **K2** (**PLAY**) | **Mono**: po jednej nucie. **Poly**: akordy. Voice jest zawsze Mono. |
+| **K3** (**BENDS**) | **Off**: podciągnięta struna to jedna nuta, o wysokości, od której się zaczyna. **Steps**: każdy półton, na którym podciągnięcie się zatrzyma, to osobna nuta. **Bend**: jedna nuta, a podciągnięcie trafia na tor pitch bend klipu. Piano jest zawsze Off. |
+| **SHIFT** + **K3** (**RANGE**) | Jak daleko sięga **Bend**: 2, 3, 4 albo 12 półtonów. Ustaw tak jak zakres pitch bend w syntezatorze. W keygroup zawsze 2. |
+
+Akordy są tylko szkicem. Spodziewaj się, że części nut zabraknie albo będą złe,
+i popraw je na [Roll](sequencing.md#edytory-klipów). **Piano** i **Guitar**
+trafiają najwięcej nut w akordach, a pojedyncze linie wychodzą dokładniej niż
+akordy. W **Poly** **Bend** zapisuje podciągnięcie tylko wtedy, gdy brzmi jedna
+nuta.
+
+### Guitar i Piano trwają dłużej
+
+Gdy **SOUND** to **Guitar** albo **Piano**, nuty znajduje sieć wytrenowana na
+tym instrumencie. Działa na samym MPC i niczego nigdzie nie wysyła.
+
+- Odczytanie nagrania trwa mniej więcej tyle, ile samo nagranie, a w dużym
+  projekcie do dwóch razy dłużej. Górna linia pokazuje procenty. Pozostałe
+  dźwięki potrzebują kilku sekund.
+- Możesz wyjść z Record i pracować dalej. Nuty trafią do klipu, gdy będą
+  gotowe.
+- Wciśnij enkoder, żeby przerwać. Nagranie wtedy przepada.
+- Jeśli komunikat mówi **basic**, jak w **A1 · 12 basic**, sieć nie ruszyła i
+  nuty znaleziono tak jak dla pozostałych dźwięków. Projekt zostawia za mało
+  wolnej pamięci (potrzeba około 600 MB) albo w `autorun/perfectos` na karcie
+  brakuje folderu `notes`.
+
+### Po nagraniu
+
+Obrazek pokazuje nuty na tle dźwięku. Ciche nuty, które pominięto, to same
+obrysy. Gałki zmieniają klip utworzony z nagrania:
+
+- **K1** (**SENSITIVITY**): w górę, żeby dodać ciche nuty, w dół, żeby więcej
+  pominąć. Jeśli komunikat mówi **Only faint notes**, w klipie jeszcze nic nie
+  ma: podkręć.
+- **K2** (**PLAY**) i **K3** (**BENDS**), jak wyżej.
+- **SHIFT** + **B1** przechodzi do **SOUND**, a potem do **SOURCE**. Nowe
+  **SOUND** albo **PLAY** odczytuje nagranie jeszcze raz.
+
+Tak jest do następnego nagrania albo dopóki nie wyjdziesz z Record lub nie
+wybierzesz innej ścieżki. Jeśli sam zmienisz klip, gałki przestają go ruszać.
+
+### Fraza, którą już zagrałeś
+
+**SHIFT** + **SAMPLE RECORD** (Audio Recall) zamienia ostatnią frazę z wejścia
+w nuty, z tymi samymi ustawieniami. Sięga wstecz tak daleko, jak **Recall
+length** w Settings, najwyżej 60 sekund.
+
+### Graj na żywo ścieżką gitarą lub basem
+
+Przy włączonym **LIVE** gitara albo bas na wejściu grają ścieżką tak, jak grasz.
+
+1. Na Record naciśnij **SHIFT** + **B1** (**NOTES**) i ustaw **SOUND** na
+   **Guitar** albo **Bass**. **LIVE** działa z tymi dwoma.
+2. Naciśnij **SHIFT** + **B3** (**LIVE**) i graj po jednej nucie, bez akordów.
+3. Jeśli ciche nuty nie grają, zmniejsz **THRESHOLD**. Jeśli szum gra nuty,
+   zwiększ go.
+
+Ekran pokazuje nutę, jak bardzo jest rozstrojona, i osiem ostatnich nut.
+
+- Przy włączonym **SEQ RECORD** nuty trafiają do klipu, jak z padów.
+- **SENSITIVITY**: wyżej to szybciej, ale więcej złych nut. Przy włączonym
+  **LIVE** naciskaj **SHIFT** + **B1**, aż się pokaże.
+- Niskie nuty znajduje się dłużej niż wysokie, więc bas reaguje później niż
+  gitara.
+- Podciągnięta struna gra najbliższe nuty. **PLAY** i **BENDS** nic tu nie
+  robią.
+- **SHIFT** + **B3** jeszcze raz to wyłącza. Tak samo wyjście z Record,
+  rozpoczęcie nagrania albo wybranie innej ścieżki.
+
 ---
 
 Previous: [Wtyczki](plug-ins.md) · [Contents](../GUIDE.md) · Next: [Ścieżki audio](audio-tracks.md)

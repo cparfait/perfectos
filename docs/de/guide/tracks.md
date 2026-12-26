@@ -133,8 +133,8 @@ eingefrorene Spur spielt die Prints statt ihres Sounds und ihrer Effektkette. Da
 spart CPU. Die Pads spielen den Sound weiterhin live.
 
 1. Wähl die Spur.
-2. Drück **SAMPLE RECORD**, um das **PRINT**-Blatt zu öffnen. Bei einem Kit drück
-   **SAMPLE RECORD** für Record, dann **B3** (**PRINT**).
+2. Drück **SAMPLE RECORD** für Record, dann **B3** (**PRINT**), um das
+   **PRINT**-Blatt zu öffnen.
 3. Die Pads sind die Clips der Spur. Leuchtende Pads werden gerendert. Tipp ein
    Pad, um seinen Clip auszulassen oder wieder aufzunehmen. **B2** (**ALL**) lässt
    jeden Clip mit Noten leuchten. **−** / **+** wechseln die Bank der Clips.

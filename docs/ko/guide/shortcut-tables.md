@@ -15,15 +15,15 @@ Previous: [끝내기와 문제 해결](exit-and-troubleshooting.md) · [Contents
 | **NOTE REPEAT** | 짧게 누르면 유지, 길게 누르면 누르는 동안만. 누르고 있으면: **B1**–**B3**이 속도를 골라요(1/8, 1/16, 1/32. **SHIFT**와 함께: 셋잇단). 유지 상태에서는 Roll과 Step Edit(PLAY의 패드)에서만 그래요. Roll에서: 표시한 노트를 래칫. Song에서: 다음 마커까지 클립 반복. | Roll과 Step Edit에서: 아르페지오를 노트로 쓰기 |
 | **CHOP** | 마지막 패드를 Chop. Chop에서는 Trim으로 돌아가요. Roll과 Step Edit에서: 노트 나누기. Song에서: 클립 나누기. | Note On / One Shot. Roll과 Step Edit에서: 레가토. |
 | **MUTE** | 뮤트 모드. 짧게 누르면 유지, 길게 누르면 누르는 동안만. Roll에서: 표시한 노트 뮤트. 믹서의 FX에서: 켜진 이펙트를 끄거나 켜요. | 모두 뮤트 해제 |
-| **LOOP** | 마지막 패드 루프. Roll과 Step Edit에서: 보이는 마디를 루프. Song에서: 루프의 첫 마디를 정하고, 그다음 마지막 마디(클립에서 두 번 누르면: 클립의 마디). 누르고 있으면: 패드가 Looper를 조작해요. **16 LEVELS**와 함께: Looper 열기. | 리버스(Roll과 Step Edit에서는 노트, Clips에서는 트랙의 방향 FWD, REV, RND). 0.5초 누르기: Looper 켜기 또는 끄기. |
+| **LOOP** | 마지막 패드 루프: On, Ping-pong, Quantum, Off. Roll과 Step Edit에서: 보이는 마디를 루프. Song에서: 루프의 첫 마디를 정하고, 그다음 마지막 마디(클립에서 두 번 누르면: 클립의 마디). 누르고 있으면: 패드가 Looper를 조작해요. **16 LEVELS**와 함께: Looper 열기. | 리버스(Roll과 Step Edit에서는 노트, Clips에서는 트랙의 방향 FWD, REV, RND). 0.5초 누르기: Looper 켜기 또는 끄기. |
 | **16 LEVELS** | 16 Levels 켜기 또는 끄기. 누르고 있으면: **K1**–**K3**이 그 설정, **−** / **+**가 옥타브, **B1** **SCALE**, **B2** **CHORDS**. Chords에서는 **B2** **FILE**, **B3** **SET**. | 16 Levels 종류 |
-| **SAMPLE SELECT** | 킷이나 키그룹 트랙에서는 샘플 브라우저, 플러그인 트랙에서는 플러그인 선택, MIDI 트랙에서는 사운드. 스텝을 누른 채 Step Edit에서: 그 스텝에 쓸 패드의 사운드. 다시 누르면 닫혀요. | Save Sample. 브라우저에서: Save Bank. MIDI 트랙에서: Save sound. |
+| **SAMPLE SELECT** | 킷이나 키그룹 트랙에서는 샘플 브라우저, 플러그인 트랙에서는 플러그인 선택, MIDI 트랙에서는 사운드. 스텝을 누른 채 Step Edit에서: 그 스텝에 쓸 패드의 사운드. 다시 누르면 닫혀요. | Save Sample: 이름을 물어요. 브라우저에서: Save Bank. MIDI 트랙에서: Save sound. |
 | **TAP TEMPO** | 탭 템포. 누른 채 + 엔코더: 템포. 혼자 누르고 있으면: Tempo 페이지. 거기서 다시 누르고 있으면 닫혀요. | 메트로놈 Off, On, Rec |
 | 엔코더 누르기 | 열기 또는 다음 카드(손을 뗄 때 동작). 길게 누르기: Menu. | 뒤로 |
 | **−** / **+** | 옥타브, 뱅크, 목록. Stage의 **FX**와 **MIDI FX**에서: 앞 또는 뒤 이펙트. Motion에서: 현재 레인. 믹서에서: 누르고 있으면 카드(**+**) 또는 스트립(**−**). | 실행 취소 / 다시 실행. **SHIFT** + **−**를 길게 누르기: 실행 취소 목록. |
-| **SAMPLE RECORD** | 킷에서: 패드에 녹음. 키그룹, 플러그인, MIDI 트랙에서: PRINT 시트. 오디오 트랙에서: 그 트랙의 **INPUT**. **SEQ**를 누른 채: 클립 굳히기. | Audio Recall |
+| **SAMPLE RECORD** | 킷에서: 패드에 녹음. 키그룹, 플러그인, MIDI 트랙에서: 연주를 노트로 녹음. 오디오 트랙에서: 그 트랙의 **INPUT**. **SEQ**를 누른 채: 클립 굳히기. | Audio Recall: 킷에서는 패드로, 키그룹, 플러그인, MIDI 트랙에서는 노트로 |
 | **SEQ RECORD** | 녹음 준비 또는 멈추기 | Recall |
-| **STOP** | 정지. 정지 중에 다시 누르면: all notes off. | All notes off |
+| **STOP** | 정지. 정지 중에 다시 누르면: all notes off. 플러그인 이펙트의 루프와 꼬리도 끝나요. | All notes off 정지 중에는 꼬리도. |
 | **PLAY** | 처음부터 재생(Song에서는 커서부터). 재생 중에 누르고 있으면: Fill. | 이어서 재생 |
 
 Roll에서 표시한 노트는 [클립 에디터](sequencing.md#클립-에디터)에 있어요. 라이트 쇼는 [라이트 쇼](basics.md#라이트-쇼)에 있어요.

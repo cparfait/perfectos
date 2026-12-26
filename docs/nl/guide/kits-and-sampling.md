@@ -456,6 +456,12 @@ blad zonder op te slaan.
 
 Een bank uit een bestand vervangt alle 16 pads van de bank waarin hij komt.
 
+Een bankbestand noemt zijn samples en bevat ze niet. Staat er een niet meer waar
+hij was, dan zoekt Perfect'OS op de kaart naar een bestand met dezelfde naam,
+zoals bij een project (zie
+[Eerder verplaatste samples](projects-and-files.md#eerder-verplaatste-samples)).
+Een sample dat niet meer op de kaart staat, blijft stil.
+
 Op een kit zonder geluiden opent **LOAD KIT** op **WHOLE KIT**: druk nog eens om
 alles te laden, of kies banken. Een MPC-kit met één gevulde bank laadt meteen.
 
@@ -844,6 +850,10 @@ houdt zijn ingang niet vast.
 Om een track van Perfect'OS te samplen kies je **Track** als bron. Tijdens de
 opname spelen de pads die track.
 
+Op een plug-in-, keygroup- of MIDI-track neemt **SAMPLE RECORD** in plaats daarvan
+als noten op wat je speelt. Zie
+[Neem een instrument of een stem op als noten](instrument-and-midi-tracks.md#neem-een-instrument-of-een-stem-op-als-noten).
+
 ## Audio Recall en Resample
 
 - **Audio Recall** (**SHIFT** + **SAMPLE RECORD**): de ingang wordt altijd in een
@@ -852,7 +862,8 @@ opname spelen de pads die track.
   is). De buffer is 25 seconden lang; stel **Recall length** in Settings
   (**SAMPLING**) in op 1, 2 of 4 minuten voor meer. Een langere buffer kost meer
   geheugen (4 minuten op 48 kHz: ongeveer 92 MB), en een nieuwe lengte start de
-  buffer leeg.
+  buffer leeg. Op een plug-in-, keygroup- of MIDI-track wordt de frase noten in
+  een clip.
 - Met **Resample** als bron van Input Config neemt de buffer de mix vóór **MAIN
   VOLUME** op: de spelende clips, effect- en samplewijzigingen terwijl je ze
   maakt, en een ingang die je monitort via een audiotrack, een loop of de
@@ -867,9 +878,14 @@ opname spelen de pads die track.
   [Een plug-in auto-samplen](instrument-and-midi-tracks.md#een-plug-in-auto-samplen)).
 - **Trim Sample** (**SHIFT** + **Pad 13**): bewaar het gebied van de pad als een
   nieuw bestand in `PerfectOS/Samples/Edits` en zet de pad op het geheel.
-- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): bewaar het gebied van de pad
-  meteen als een WAV-bestand in `PerfectOS/Samples`, genoemd naar zijn sample (met
-  een nummer als die naam bezet is), zoals Trim Sample doet.
+- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): bewaar de pad als een nieuwe
+  sample voor elk project. Typ een naam en druk op **B3** (**SAVE**). Het
+  WAV-bestand komt in `PerfectOS/Samples`, met een nummer als die naam bezet is.
+  Zijn lagen, tune, warp, envelopes, filter, Cloud en eigen effecten zitten in het
+  bestand, alsof hij één keer op volle velocity is geslagen. Volume, pan en sends
+  niet. De pad zelf verandert niet. Het bestand van een loopende pad speelt de
+  loop twee keer: zet **LOOP** weer aan waar je het gebruikt. Een pad langer dan
+  2 minuten wordt zonder zijn instellingen bewaard.
 
 ## Stems
 
@@ -1001,11 +1017,39 @@ toonhoogte.
 
 Deze werken vanaf elke pagina op de laatste pad:
 
-- **LOOP**: zet de loop van de pad aan of uit.
+- **LOOP**: de loop van de pad. Elke druk gaat naar de volgende: **On**,
+  **Ping-pong**, **Quantum**, **Off**.
 - **SHIFT** + **LOOP**: speel de pad omgekeerd.
 - **SHIFT** + **CHOP**: wissel tussen Note On (speelt zolang hij ingedrukt is) en
   One Shot.
 - **SHIFT** + **Pad 15** (Warp): Time stretch of Pitch voor de kit.
+
+**On** speelt tot **END** en gaat weer rond vanaf het looppunt.
+
+**Ping-pong** speelt tot **END**, terug naar het looppunt en weer omhoog. De
+keerpunten hebben geen crossfade nodig, dus **SHIFT** + **K3** op **PLAY** is
+leeg.
+
+**Quantum** houdt het einde van het geluid vast. De attack en decay spelen zoals
+opgenomen, daarna gaat de staart door op het niveau dat hij had, zolang de pad
+speelt: tot je loslaat bij Note On, tot je de pad nog eens slaat bij One Shot.
+Gebruik het om van een basnoot, een akkoord of een bekken een aangehouden geluid
+te maken.
+
+- **END** op **TRIM** bepaalt waar de staart wordt vastgehouden. Zet het eerder
+  voor een luidere, helderdere staart.
+- Perfect'OS vindt de loop zelf, en opnieuw als je **START** of **END**
+  verplaatst. **TRIM** toont het vastgehouden deel als een band. Het bestand van
+  de sample verandert niet.
+- Een geluid zonder staart om vast te houden, zoals een korte hit, toont
+  **No loop** en speelt één keer. Een omgekeerde pad en een met **CLOUD** aan ook.
+- Bij een pad met lagen wordt alleen laag 1 vastgehouden.
+
+**TRIM** toont linksonder de loop van de pad: een ring voor **On**, twee pijlen
+voor **Ping-pong**, **∞** voor **Quantum**. Een MPC 3-project dat vanuit Song is
+geëxporteerd, heeft beide als gewone loops.
+
+![TRIM: a Quantum loop holds the tail](../../images/screens/trimquantum.png)
 
 ---
 

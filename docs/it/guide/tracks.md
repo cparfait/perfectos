@@ -134,8 +134,8 @@ traccia congelata suona le stampe invece del suo suono e della sua catena di
 effetti. Questo risparmia CPU. I pad suonano ancora il suono dal vivo.
 
 1. Scegli la traccia.
-2. Premi **SAMPLE RECORD** per aprire il foglio **PRINT**. Su un kit, premi
-   **SAMPLE RECORD** per Record, poi **B3** (**PRINT**).
+2. Premi **SAMPLE RECORD** per Record, poi **B3** (**PRINT**) per aprire il
+   foglio **PRINT**.
 3. I pad sono le clip della traccia. I pad accesi vengono stampati. Tocca un
    pad per lasciare fuori la sua clip o riprenderla. **B2** (**ALL**) accende
    ogni clip con note. **−** / **+** cambiano il banco delle clip.

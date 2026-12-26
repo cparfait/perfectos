@@ -29,7 +29,9 @@ Perfect'OS 下次启动时，会打开设为开机打开的那个工程，否则
 
 ![带有音频中断和卡读取问题的 System](../../images/screens/abouttrouble.png)
 
-**插件加载不了。** 选择器会显示原因，比如 "Windows and Mac builds only"。Perfect'OS 只运行 Linux ARM 版本。一个能加载但打不开的插件，会在 Stage 的 **EDIT** 页面上显示 **WON'T OPEN** 或 **MISSING LIBRARY**。如果 32 位插件崩溃，它的页面会显示 **STOPPED**：再选一次它，就能重新打开。一个行上带着 **Stopped Perfect'OS** 的插件，说明在列表查看它的时候，Perfect'OS 停了（见[插件乐器](plug-ins.md#插件乐器)）。
+**插件加载不了。** 选择器会显示原因，比如 "Windows and Mac builds only"。Perfect'OS 只运行 Linux ARM 版本。一个能加载但打不开的插件，会在 Stage 的 **EDIT** 页面上显示 **WON'T OPEN** 或 **MISSING LIBRARY**。插件或模块已经不在卡上的槽，会显示 **NOT INSTALLED**：把它放回去，或者重新安装，然后重新加载工程。如果 32 位插件崩溃，它的页面会显示 **STOPPED**：再选一次它，就能重新打开。一个行上带着 **Stopped Perfect'OS** 的插件，说明在列表查看它的时候，Perfect'OS 停了（见[插件乐器](plug-ins.md#插件乐器)）。Schwung 模块的问题，见[模块加载不了时](plug-ins.md#模块加载不了时)。
+
+**Mac 停止共享网络后，perfectos.local 打不开。** Mac 在这条线上可能会没有地址。如果停止共享后，线上没有任何东西回应 MPC，Perfect'OS 会把 MPC 的 USB 网络关掉五秒再打开，只做一次，效果和拔线一样。这在关闭共享后大约半分钟内发生，你什么都不用按。如果之后 perfectos.local 还是打不开，拔掉 USB-C 线，等几秒，再插回去。
 
 **乐器或很长的采样加载得慢。** 乐器的 FLAC、Ogg、AIFF 和 SoundFont 采样，以及很长的 MP3、FLAC、Ogg 和 AIFF 采样，第一次会被解码到 `PerfectOS/Cache` 里。以后的加载就快了。WAV 采样不需要解码。
 

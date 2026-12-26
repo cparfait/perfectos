@@ -132,8 +132,8 @@ tarjeta. La pista congelada toca los prints en lugar de su sonido y su cadena de
 efectos. Esto ahorra CPU. Los pads siguen tocando el sonido en directo.
 
 1. Elige la pista.
-2. Pulsa **SAMPLE RECORD** para abrir la hoja **PRINT**. En un kit, pulsa
-   **SAMPLE RECORD** para Record, y después **B3** (**PRINT**).
+2. Pulsa **SAMPLE RECORD** para Record, y después **B3** (**PRINT**) para abrir
+   la hoja **PRINT**.
 3. Los pads son los clips de la pista. Los pads iluminados se imprimen. Toca un
    pad para dejar fuera su clip o volver a incluirlo. **B2** (**ALL**) ilumina
    todos los clips con notas. **−** / **+** cambian el banco de clips.

@@ -63,10 +63,23 @@ Last (die Kopfzeile des Menus zeigt die CPU und die Last der gewählten Spur).
 **Ein Plug-in lädt nicht.** Die Auswahl nennt den Grund, zum Beispiel „Windows
 and Mac builds only“. Perfect'OS führt nur Linux-ARM-Builds aus. Ein Plug-in, das
 lädt, sich aber nicht öffnen lässt, zeigt auf der Seite **EDIT** von Stage
-**WON'T OPEN** oder **MISSING LIBRARY**. Stürzt ein 32-Bit-Plug-in ab, steht auf
-seiner Seite **STOPPED**: Wähl es noch einmal, um es neu zu öffnen. Ein Plug-in
-mit **Stopped Perfect'OS** in seiner Zeile hat Perfect'OS angehalten, während die
-Liste es ansah (siehe [Plug-in-Instrumente](plug-ins.md#plug-in-instrumente)).
+**WON'T OPEN** oder **MISSING LIBRARY**. Ein Slot, dessen Plug-in oder Modul
+nicht mehr auf der Karte ist, zeigt **NOT INSTALLED**: Leg es zurück oder
+installiere es neu und lade dann das Projekt neu. Stürzt ein 32-Bit-Plug-in ab,
+steht auf seiner Seite **STOPPED**: Wähl es noch einmal, um es neu zu öffnen. Ein
+Plug-in mit **Stopped Perfect'OS** in seiner Zeile hat Perfect'OS angehalten,
+während die Liste es ansah (siehe
+[Plug-in-Instrumente](plug-ins.md#plug-in-instrumente)). Zu einem Schwung-Modul
+siehe [Wenn ein Modul nicht lädt](plug-ins.md#wenn-ein-modul-nicht-lädt).
+
+**perfectos.local öffnet sich nicht, nachdem ein Mac sein Internet nicht mehr
+teilt.** Der Mac kann ohne Adresse am Kabel bleiben. Wenn nach dem Ende der
+Freigabe nichts am Kabel dem MPC antwortet, schaltet Perfect'OS das USB-Netzwerk
+des MPC einmal für fünf Sekunden aus und wieder ein, so wie beim Abziehen des
+Kabels. Das geschieht innerhalb etwa einer halben Minute nach dem Ausschalten der
+Freigabe, ohne dass du etwas drücken musst. Öffnet sich perfectos.local danach
+immer noch nicht, zieh das USB-C-Kabel ab, warte ein paar Sekunden und steck es
+wieder ein.
 
 **Ein Instrument oder ein langes Sample lädt langsam.** Die FLAC-, Ogg-, AIFF-
 und SoundFont-Samples eines Instruments und lange MP3-, FLAC-, Ogg- und

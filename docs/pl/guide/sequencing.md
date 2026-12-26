@@ -252,10 +252,11 @@ Nowy klip jest **Free**: nie ustawiasz jego długości przed nagraniem. Karta
 
 - Gdy naciśniesz w pierwszej ósemce taktu, klip kończy się na linii taktu, którą
   właśnie minąłeś. To, co zagrałeś po linii, przenosi się na początek.
-- Gdy inne ścieżki grają klipy z nutami, klip Free przyjmuje długość
-  najdłuższego z nich, a **K1** pokazuje tę długość. Free nie jest wtedy
-  oferowane: pierwsze nagranie ustawia długość, a pozostałe ścieżki za nią
-  idą.
+- Gdy inne ścieżki grają klipy z nutami, nowy klip przyjmuje długość
+  najdłuższego z nich, a **K1** pokazuje tę długość. Żeby zamiast tego nagrać
+  go jako Free, obróć **K1** poniżej 1 taktu: kafelek pokazuje **Free**, a
+  nagranie rośnie od grającego taktu. Klip zostaje Free, gdy uruchomisz go
+  ponownie.
 - Klip uruchomiony na Clips albo przy trzymanym **SEQ** przyjmuje długość
   grającego klipu, jak dawniej.
 - Obróć **K1** na liczbę taktów albo użyj Half lub Double Seq, żeby ustawić
@@ -299,7 +300,8 @@ Roll to piano roll. Na zestawie każdy rząd to pad.
 - Obracaj enkoder, żeby przechodzić po nutach kroku od niskiej do wysokiej, a
   potem do następnego kroku. **−** / **+** przechodzą po akordzie w kroku, potem
   przesuwają wysokość kursora o półton.
-- Nuta pod kursorem jest biała i nazwana w nagłówku.
+- Nuta pod kursorem jest biała i nazwana w nagłówku. Linijka
+  pokazuje miejsce kursora w kolorze ścieżki: takt, miara i krok (**3.4.2**).
 - Żeby pisać nuty padami, zatrzymaj grę i naciśnij **SEQ RECORD** (jego światło
   miga). Pad zapisuje wtedy nutę przy kursorze, długą na jeden krok. Naciśnij
   **SEQ RECORD** jeszcze raz, gdy skończysz. **PLAY**, gdy miga, zaczyna
@@ -465,8 +467,8 @@ W obu trybach:
 
 - **B1** przechodzi po zestawach kafelków: **NOTE**, **LOCK** (tory Motion
   zablokowane na kroku kursora; **ERASE** + gałka czyści jeden), **TRIG**, na
-  zestawie albo keygroup **SOUND** (zobacz
-  [Własny dźwięk kroku](#własny-dźwięk-kroku)) oraz na zestawie albo torze Drums
+  zestawie albo keygroup **SOUND** (zobacz **Własny dźwięk
+  kroku** niżej) oraz na zestawie albo torze Drums
   **EUCLID**.
 - **TRIG**: **K1** ratchet (1–8 uderzeń), **K2** ramp, **K3** warunek trig
   (Always, n:m, Fill, First, Pre, Nei i ich odwrotności). Na zestawie **SHIFT** +
@@ -774,6 +776,11 @@ klip robi po tym, jak pograł przez jakiś czas.
   ustawionego na Return wraca do klipu sprzed obu. Jeśli ścieżka była wcześniej
   wyłączona albo zatrzymana, znów milknie. Gdy nic wcześniej nie grało, klip
   gra dalej.
+  Next, Previous i Any idą po klipach ścieżki z nutami. Pusty klip też się
+  liczy, gdy ma własną akcję następczą: ścieżka milczy tak długo, jak mówi
+  **AFTER**. Przy włączonym **Scenes** Next i Previous zatrzymują się też na
+  pustym klipie, który scena trzyma obok klipów z nutami innych ścieżek. Bez
+  własnej akcji następczej ścieżka milczy tam, aż uruchomisz scenę albo klip.
 - **K2** (**AFTER**): po 1–64 taktach albo 1–64 odtworzeniach.
 - **K3** (**CHANCE**): szansa pierwszej akcji. **SHIFT** + **K1** (**OR**)
   ustawia drugą akcję.
@@ -825,7 +832,9 @@ Przy włączonych **Scenes** **SEQ** otwiera **Scenes**. Na Clips naciśnij **B1
 
 ## Tempo
 
-Stuknij **TAP TEMPO**, żeby ustawić tempo stukaniem. Przytrzymaj **TAP TEMPO** i
+Stuknij **TAP TEMPO**, żeby ustawić tempo stukaniem. Przy
+włączonym **BPM per clip** stuknięcia ustawiają BPM grającego klipu, a ekran
+pokazuje którego: **A2 · 128.5 BPM**. Przytrzymaj **TAP TEMPO** i
 obróć enkoder, żeby ustawić je pełnym BPM, jak w fabrycznej aplikacji: strona
 **Tempo** pokazuje się, gdy trzymasz, i wraca, gdy puścisz.
 

@@ -446,7 +446,7 @@ closes the sheet without saving.
 A bank from a file replaces all 16 pads of the bank it goes into.
 
 A bank file names its samples and does not hold them. When one is not where
-it was, Melodee looks for a file of the same name on the card, as for a
+it was, Perfect'OS looks for a file of the same name on the card, as for a
 project (see [Samples moved before](projects-and-files.md#samples-moved-before)).
 A sample that is no longer on the card stays silent.
 
@@ -1017,7 +1017,7 @@ Shot. Use it to turn a bass note, a chord or a cymbal into a sustained sound.
 
 - **END** on **TRIM** sets where the tail is held. Move it earlier for a
   louder, brighter tail.
-- Melodee finds the loop by itself, and again when you move **START** or
+- Perfect'OS finds the loop by itself, and again when you move **START** or
   **END**. **TRIM** shows the part that is held as a band. The sample's file
   does not change.
 - A sound with no tail to hold, such as a short hit, shows **No loop** and

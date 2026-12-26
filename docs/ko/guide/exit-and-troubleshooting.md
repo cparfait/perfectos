@@ -29,7 +29,23 @@ Previous: [설정](settings.md) · [Contents](../GUIDE.md) · Next: [단축키 �
 
 ![끊김과 카드 읽기 문제가 나오는 System](../../images/screens/abouttrouble.png)
 
-**플러그인이 불러와지지 않아요.** 선택 화면이 이유를 알려 줘요. 예를 들면 "Windows and Mac builds only"예요. Perfect'OS는 Linux ARM 빌드만 돌려요. 불러와졌지만 열 수 없는 플러그인은 Stage의 **EDIT** 페이지에 **WON'T OPEN** 또는 **MISSING LIBRARY**가 나와요. 32비트 플러그인이 멈추면 그 페이지에 **STOPPED**가 나와요. 다시 고르면 다시 열려요. 줄에 **Stopped Perfect'OS**가 붙은 플러그인은 목록이 그것을 살펴보는 동안 Perfect'OS를 멈추게 했어요([플러그인 악기](plug-ins.md#플러그인-악기) 참고).
+**플러그인이 불러와지지 않아요.** 선택 화면이 이유를 알려 줘요. 예를 들면
+"Windows and Mac builds only"예요. Perfect'OS는 Linux ARM 빌드만 돌려요.
+불러와졌지만 열 수 없는 플러그인은 Stage의 **EDIT** 페이지에 **WON'T OPEN** 또는
+**MISSING LIBRARY**가 나와요. 플러그인이나 모듈이 카드에서 없어진 슬롯에는 **NOT
+INSTALLED**가 나와요. 다시 넣거나 다시 설치한 다음 프로젝트를 다시 불러오세요.
+32비트 플러그인이 멈추면 그 페이지에 **STOPPED**가 나와요. 다시 고르면 다시
+열려요. 줄에 **Stopped Perfect'OS**가 붙은 플러그인은 목록이 그것을 살펴보는
+동안 Perfect'OS를 멈추게 했어요([플러그인 악기](plug-ins.md#플러그인-악기)
+참고). Schwung 모듈은 [모듈이 불러와지지 않을
+때](plug-ins.md#모듈이-불러와지지-않을-때)를 참고하세요.
+
+**Mac이 인터넷 공유를 멈춘 뒤 perfectos.local이 안 열려요.** Mac이 케이블에서
+주소 없이 남을 수 있어요. 공유가 멈춘 뒤 케이블 너머에서 MPC에 아무도 응답하지
+않으면, Perfect'OS가 MPC의 USB 네트워크를 5초 동안 껐다가 다시 켜요. 한 번만
+그러고, 케이블을 뽑았다 꽂는 것과 같아요. 공유를 끈 뒤 30초쯤 안에 일어나고,
+누를 것은 없어요. 그래도 perfectos.local이 안 열리면 USB-C 케이블을 뽑고 몇 초
+기다렸다가 다시 꽂으세요.
 
 **악기나 긴 샘플을 불러오는 게 느려요.** 악기의 FLAC, Ogg, AIFF, SoundFont 샘플과 긴 MP3, FLAC, Ogg, AIFF 샘플은 처음에 `PerfectOS/Cache`로 디코딩돼요. 그다음부터는 빨라요. WAV 샘플은 디코딩이 필요 없어요.
 

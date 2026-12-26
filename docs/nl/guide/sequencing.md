@@ -259,9 +259,10 @@ kaart **K1** toont **Free**.
 - Als je in het eerste achtste van een maat indrukt, eindigt de clip aan de
   maatstreep die net voorbij is. Wat je na de streep speelde, gaat naar het
   begin.
-- Als andere tracks clips met noten spelen, neemt een Free-clip de lengte van de
-  langste ervan aan, en toont **K1** die lengte. Free wordt dan niet aangeboden:
-  de eerste opname bepaalt de lengte en de andere tracks volgen hem.
+- Als andere tracks clips met noten spelen, neemt een nieuwe clip de lengte van
+  de langste ervan aan, en toont **K1** die lengte. Wil je hem toch Free opnemen,
+  draai **K1** onder 1 maat: de kaart toont **Free**, en de opname groeit vanaf
+  de maat die speelt. De clip blijft Free als je hem weer start.
 - Een clip die je start op Clips of met **SEQ** ingedrukt, neemt de lengte aan
   van de clip die speelt, zoals eerder.
 - Draai **K1** naar een aantal maten, of gebruik Half of Double Seq, om de lengte
@@ -305,7 +306,8 @@ Roll is een pianoroll. Op een kit is elke rij een pad.
 - Draai aan de encoder om langs de noten van een stap te gaan, laag naar hoog,
   dan door naar de volgende stap. **−** / **+** gaan langs het akkoord in de stap
   en verplaatsen dan de toonhoogte van de cursor een halve toon.
-- De noot onder de cursor is wit en wordt in de kop genoemd.
+- De noot onder de cursor is wit en wordt in de kop genoemd. De liniaal toont de
+  plaats van de cursor in de kleur van de track: maat, tel en stap (**3.4.2**).
 - Om noten met de pads te schrijven stop je en druk je op **SEQ RECORD** (zijn
   lampje knippert). Een pad schrijft dan een noot bij de cursor, één stap lang.
   Druk nog eens op **SEQ RECORD** als je klaar bent. **PLAY** terwijl het
@@ -480,7 +482,7 @@ In beide modi:
 - **B1** stapt door de kaartensets: **NOTE**, **LOCK** (de Motion-banen die op de
   stap van de caret zijn vergrendeld; **ERASE** + draaiknop wist er een),
   **TRIG**, op een kit of keygroup **SOUND** (zie
-  [Het eigen geluid van een stap](#het-eigen-geluid-van-een-stap)) en, op een kit- of
+  **Het eigen geluid van een stap**, hieronder) en, op een kit- of
   Drums-baan, **EUCLID**.
 - **TRIG**: **K1** ratchet (1–8 hits), **K2** ramp, **K3** trig-voorwaarde
   (Always, n:m, Fill, First, Pre, Nei en hun tegenhangers). Op een kit stelt
@@ -799,6 +801,11 @@ in: wat de clip doet nadat hij een tijdje heeft gespeeld.
   vanuit een andere clip op Return wordt gestart, gaat terug naar de clip vóór
   beide. Als de track daarvoor uit of gestopt was, wordt hij weer stil. Als er
   niets eerder werd gespeeld, speelt de clip door.
+  Next, Previous en Any gaan langs de clips van de track met noten. Een lege clip
+  telt ook mee als hij een eigen follow action heeft: de track is stil zolang als
+  **AFTER** zegt. Met **Scenes** aan stoppen Next en Previous ook bij een lege
+  clip die een scene naast clips met noten van andere tracks houdt. Zonder eigen
+  follow action blijft de track daar stil tot je een scene of clip start.
 - **K2** (**AFTER**): na 1–64 maten, of 1–64 keer afspelen.
 - **K3** (**CHANCE**): de kans op de eerste actie. **SHIFT** + **K1** (**OR**)
   stelt de tweede actie in.
@@ -852,7 +859,9 @@ Met **Scenes** aan opent **SEQ** **Scenes**. Druk op Clips op **B1**.
 
 ## Tempo
 
-Tik op **TAP TEMPO** om het tempo door te tikken. Houd **TAP TEMPO** ingedrukt en
+Tik op **TAP TEMPO** om het tempo door te tikken. Met **BPM per clip** aan stellen
+de tikken de BPM in van de clip die speelt, en het scherm toont welke: **A2 ·
+128.5 BPM**. Houd **TAP TEMPO** ingedrukt en
 draai aan de encoder om het met een heel BPM in te stellen, zoals in de
 standaard-app: de pagina **Tempo** verschijnt terwijl je ingedrukt houdt, en gaat
 terug als je loslaat.

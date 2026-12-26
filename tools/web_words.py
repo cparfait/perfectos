@@ -4,18 +4,18 @@
 web_bundle.ENGLISH_WORDS, and these from the English ones. Their manuals are docs/<language>. Messages the page's script shows are in static/app.js (TR)."""
 
 TABS = {
-    "en": ("Device", "Files", "First steps", "Quickstart", "Manual"),
-    "de": ("Gerät", "Dateien", "Erste Schritte", "Schnellstart", "Handbuch"),
-    "it": ("Dispositivo", "File", "Primi passi", "Avvio rapido", "Manuale"),
-    "es": ("Dispositivo", "Archivos", "Primeros pasos", "Inicio rápido", "Manual"),
-    "pl": ("Urządzenie", "Pliki", "Pierwsze kroki", "Szybki start", "Instrukcja"),
-    "zh": ("设备", "文件", "入门", "快速入门", "手册"),
-    "ja": ("デバイス", "ファイル", "はじめに", "クイックスタート", "マニュアル"),
-    "ko": ("기기", "파일", "첫걸음", "빠른 시작", "설명서"),
-    "nl": ("Apparaat", "Bestanden", "Eerste stappen", "Snelstart", "Handleiding"),
-    "ru": ("Устройство", "Файлы", "Первые шаги", "Быстрый старт", "Руководство"),
-    "uk": ("Пристрій", "Файли", "Перші кроки", "Швидкий старт", "Посібник"),
-    "pt": ("Dispositivo", "Ficheiros", "Primeiros passos", "Início rápido", "Manual"),
+    "en": ("Device", "Files", "Get more", "First steps", "Quickstart", "Manual"),
+    "de": ("Gerät", "Dateien", "Mehr Plug-ins", "Erste Schritte", "Schnellstart", "Handbuch"),
+    "it": ("Dispositivo", "File", "Altri plug-in", "Primi passi", "Avvio rapido", "Manuale"),
+    "es": ("Dispositivo", "Archivos", "Más plug-ins", "Primeros pasos", "Inicio rápido", "Manual"),
+    "pl": ("Urządzenie", "Pliki", "Więcej wtyczek", "Pierwsze kroki", "Szybki start", "Instrukcja"),
+    "zh": ("设备", "文件", "更多插件", "入门", "快速入门", "手册"),
+    "ja": ("デバイス", "ファイル", "プラグイン追加", "はじめに", "クイックスタート", "マニュアル"),
+    "ko": ("기기", "파일", "플러그인 추가", "첫걸음", "빠른 시작", "설명서"),
+    "nl": ("Apparaat", "Bestanden", "Meer plug-ins", "Eerste stappen", "Snelstart", "Handleiding"),
+    "ru": ("Устройство", "Файлы", "Ещё плагины", "Первые шаги", "Быстрый старт", "Руководство"),
+    "uk": ("Пристрій", "Файли", "Ще плагіни", "Перші кроки", "Швидкий старт", "Посібник"),
+    "pt": ("Dispositivo", "Ficheiros", "Mais plug-ins", "Primeiros passos", "Início rápido", "Manual"),
 }
 
 _EN = ["SD card", "MPC screen", ">live<", "The MPC's screen, live", ">Update<", "Release .zip", "Drop here or choose",

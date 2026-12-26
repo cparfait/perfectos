@@ -135,8 +135,8 @@ kaart. De bevroren track speelt de prints in plaats van zijn geluid en zijn
 effectketen. Dat bespaart CPU. De pads spelen het geluid nog steeds live.
 
 1. Kies de track.
-2. Druk op **SAMPLE RECORD** om het blad **PRINT** te openen. Op een kit druk
-   je op **SAMPLE RECORD** voor Record, en dan op **B3** (**PRINT**).
+2. Druk op **SAMPLE RECORD** voor Record, dan op **B3** (**PRINT**) om het blad
+   **PRINT** te openen.
 3. De pads zijn de clips van de track. Verlichte pads worden geprint. Tik op
    een pad om zijn clip weg te laten of terug te nemen. **B2** (**ALL**)
    verlicht elke clip met noten. **−** / **+** wijzigen de bank van de clips.

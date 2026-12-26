@@ -448,6 +448,12 @@ Zestaw z jednym wypełnionym bankiem przechodzi prosto do nazwy. **B1**
 
 Bank z pliku zastępuje wszystkie 16 padów banku, do którego trafia.
 
+Plik banku tylko wymienia swoje sample z nazwy, nie zawiera ich. Gdy któregoś
+nie ma tam, gdzie był, Perfect'OS szuka na karcie pliku o tej samej nazwie, tak
+jak dla projektu (zobacz
+[Sample przeniesione wcześniej](projects-and-files.md#sample-przeniesione-wcześniej)).
+Sampel, którego nie ma już na karcie, milczy.
+
 Na zestawie jeszcze bez dźwięków **LOAD KIT** otwiera się na **WHOLE KIT**:
 wciśnij jeszcze raz, żeby wczytać wszystko, albo wybierz banki. Zestaw MPC z
 jednym wypełnionym bankiem wczytuje się od razu.
@@ -831,6 +837,10 @@ Pętla pusta, grająca albo zatrzymana nie trzyma swojego wejścia.
 Żeby samplować ścieżkę Perfect'OS, wybierz **Track** jako źródło. Podczas
 nagrania pady grają tą ścieżką.
 
+Na ścieżce z wtyczką, keygroup albo MIDI **SAMPLE RECORD** nagrywa zamiast
+tego to, co grasz, jako nuty. Zobacz [Nagraj instrument lub głos jako
+nuty](instrument-and-midi-tracks.md#nagraj-instrument-lub-głos-jako-nuty).
+
 ## Audio Recall i Resample
 
 - **Audio Recall** (**SHIFT** + **SAMPLE RECORD**): wejście jest zawsze nagrywane
@@ -838,7 +848,8 @@ nagrania pady grają tą ścieżką.
   ostatnio uderzonym (na Record pulsuje, gdy **SHIFT** jest trzymany). Bufor ma
   25 sekund; ustaw **Recall length** w Settings (**SAMPLING**) na 1, 2 albo 4
   minuty, żeby mieć więcej. Dłuższy bufor zajmuje więcej pamięci (4 minuty przy 48
-  kHz: około 92 MB), a nowa długość zaczyna bufor pusty.
+  kHz: około 92 MB), a nowa długość zaczyna bufor pusty. Na ścieżce z
+  wtyczką, keygroup albo MIDI fraza staje się nutami w klipie.
 - Przy **Resample** jako źródle Input Config bufor nagrywa miks przed
   **MAIN VOLUME**: grające klipy, zmiany efektów i sampli w miarę ich robienia oraz
   wejście, które odsłuchujesz przez ścieżkę audio, pętlę albo wejście **AUDIO**
@@ -853,9 +864,14 @@ nagrania pady grają tą ścieżką.
   [Auto sample wtyczki](instrument-and-midi-tracks.md#auto-sample-wtyczki)).
 - **Trim Sample** (**SHIFT** + **Pad 13**): zapisz region padu jako nowy plik w
   `PerfectOS/Samples/Edits` i ustaw pad na cały.
-- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): zapisz region padu jako plik
-  WAV w `PerfectOS/Samples` od razu, nazwany od jego sampla (z numerem, gdy ta
-  nazwa jest zajęta), tak jak robi Trim Sample.
+- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): zapisz pad jako nowy sampel
+  do każdego projektu. Wpisz nazwę i naciśnij **B3** (**SAVE**). Plik WAV trafia
+  do `PerfectOS/Samples`, z numerem, gdy ta nazwa jest zajęta. Jego warstwy,
+  tune, warp, obwiednie, filtr, Cloud i własne efekty są w pliku, jak po jednym
+  uderzeniu z pełną siłą. Głośność, panorama i wysyłki nie. Sam pad się nie
+  zmienia. Plik zapętlonego pada gra pętlę dwa razy: tam, gdzie go użyjesz,
+  włącz **LOOP** jeszcze raz. Pad dłuższy niż 2 minuty zapisuje się bez
+  ustawień.
 
 ## Stems
 
@@ -988,10 +1004,36 @@ gra go pad, z **TUNE** padu. W Zones instrument gra z prawdziwą wysokością.
 
 Działają na ostatni pad z dowolnej strony:
 
-- **LOOP**: pętla padu włączona albo wyłączona.
+- **LOOP**: pętla padu. Każde naciśnięcie przechodzi do następnej: **On**,
+  **Ping-pong**, **Quantum**, **Off**.
 - **SHIFT** + **LOOP**: odwróć pad.
 - **SHIFT** + **CHOP**: przełącz między Note On (gra, gdy trzymany) i One Shot.
 - **SHIFT** + **Pad 15** (Warp): Time stretch albo Pitch dla zestawu.
+
+**On** gra do **END** i wraca od punktu pętli.
+
+**Ping-pong** gra do **END**, wstecz do punktu pętli i znowu w górę. Zawroty
+nie potrzebują crossfade, więc **SHIFT** + **K3** na **PLAY** jest puste.
+
+**Quantum** podtrzymuje koniec dźwięku. Atak i wybrzmiewanie grają tak, jak
+nagrano, a potem ogon trwa na osiągniętym poziomie tak długo, jak gra pad: aż
+puścisz w trybie Note On, a jako One Shot aż uderzysz pad ponownie. Użyj tego,
+żeby zmienić nutę basu, akord albo talerz w przeciągły dźwięk.
+
+- **END** na **TRIM** ustawia, gdzie ogon jest trzymany. Przesuń je wcześniej,
+  żeby ogon był głośniejszy i jaśniejszy.
+- Perfect'OS sam znajduje pętlę, i znowu, gdy przesuniesz **START** albo
+  **END**. **TRIM** pokazuje trzymaną część jako pas. Plik sampla się nie
+  zmienia.
+- Dźwięk bez ogona do trzymania, na przykład krótkie uderzenie, pokazuje
+  **No loop** i gra raz. Tak samo odwrócony pad i pad z włączonym **CLOUD**.
+- Na padzie z warstwami trzymana jest tylko warstwa 1.
+
+**TRIM** pokazuje pętlę pada na dole po lewej: kółko dla **On**, dwie strzałki
+dla **Ping-pong**, **∞** dla **Quantum**. Projekt MPC 3 wyeksportowany z Song
+ma jedno i drugie jako zwykłe pętle.
+
+![TRIM: pętla Quantum trzyma ogon](../../images/screens/trimquantum.png)
 
 ---
 

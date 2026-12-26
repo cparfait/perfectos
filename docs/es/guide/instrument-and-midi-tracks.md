@@ -650,6 +650,100 @@ bucle del Looper usa las entradas traseras, una pista puesta en **Mic**
 muestra **IN USE** y queda en silencio. Dos pistas MIDI pueden tomar Rear L y
 Rear R. Input Config y las pistas de audio siguen la misma regla.
 
+## Grabar un instrumento o una voz como notas
+
+En una pista de plug-in, keygroup o MIDI, Record escucha lo que tocas o cantas y lo
+escribe como notas en un clip de la pista.
+
+1. Selecciona la pista y pulsa **SAMPLE RECORD**.
+2. Elige la entrada con **K1** (**SOURCE**), la duración con **K2**
+   (**REC LENGTH**) y el nivel que inicia la toma con **K3** (**THRESHOLD**), igual
+   que [en un kit](kits-and-sampling.md#grabar-un-sample).
+3. Pulsa **SHIFT** + **B1** (**NOTES**) y ajusta lo que tocas (más abajo).
+   **SHIFT** + **B1** otra vez vuelve a mostrar **SOURCE**.
+4. Pulsa la rueda y toca. La toma empieza al llegar al umbral; pulsa otra vez para
+   empezar al instante.
+5. Pulsa la rueda o **STOP** para terminarla. Con una **REC LENGTH** termina sola.
+
+![Una toma en una pista de plug-in](../../images/screens/record_notes_take.png)
+
+Las notas van al clip seleccionado si está vacío, y si no, al siguiente vacío. No se
+cuantizan. Un solo **UNDO** las quita. Una toma puede durar 60 segundos, y su sonido
+no se conserva.
+
+| **NOTES** | Valores |
+| --- | --- |
+| **K1** (**SOUND**) | **Voice** (voz), **Guitar** (guitarra), **Bass** (bajo), **Piano**, u **Other** para una flauta, una trompeta y lo demás. |
+| **K2** (**PLAY**) | **Mono**: una nota cada vez. **Poly**: acordes. Voice es siempre Mono. |
+| **K3** (**BENDS**) | **Off**: una cuerda estirada es una sola nota, con la altura en la que empieza. **Steps**: cada semitono que mantiene un bend es una nota propia. **Bend**: una sola nota, con el bend en el carril de pitch bend del clip. Piano está siempre en Off. |
+| **SHIFT** + **K3** (**RANGE**) | Hasta dónde llega **Bend**: 2, 3, 4 o 12 semitonos. Ponlo igual que el rango de pitch bend del sintetizador. El de un keygroup es siempre 2. |
+
+Los acordes son un borrador. Cuenta con que falten notas o haya alguna equivocada, y
+corrígelas en [Roll](sequencing.md#los-editores-de-clip). **Piano** y **Guitar** son
+los que más notas aciertan en los acordes, y las melodías de una sola nota salen más
+fieles que los acordes. En **Poly**, **Bend** escribe un bend solo mientras una nota
+suena sola.
+
+### Guitar y Piano tardan más
+
+Con **SOUND** en **Guitar** o **Piano**, una red neuronal entrenada con ese
+instrumento encuentra las notas. Funciona en la propia MPC y no envía nada a ningún
+sitio.
+
+- Leer una toma tarda más o menos lo que dura, y hasta el doble en un proyecto
+  cargado. La línea de arriba muestra el porcentaje. Los demás sonidos tardan unos
+  segundos.
+- Puedes salir de Record y seguir trabajando. Las notas van al clip cuando están
+  listas.
+- Pulsa la rueda para cancelarlo. Entonces la toma se pierde.
+- Si el mensaje dice **basic**, como en **A1 · 12 basic**, la red no se ejecutó, y
+  las notas se encontraron como las de los demás sonidos. El proyecto deja muy poca
+  memoria libre (hacen falta unos 600 MB), o falta la carpeta `notes` en
+  `autorun/perfectos` en la tarjeta.
+
+### Después de la toma
+
+La imagen muestra las notas sobre el sonido. Las notas débiles que se dejaron fuera
+son solo contornos. Los mandos cambian el clip que hizo la toma:
+
+- **K1** (**SENSITIVITY**): súbelo para que entren las notas débiles, bájalo para
+  dejar más fuera. Si el mensaje dice **Only faint notes**, todavía no hay nada en el
+  clip: súbelo.
+- **K2** (**PLAY**) y **K3** (**BENDS**), como arriba.
+- **SHIFT** + **B1** pasa a **SOUND**, y luego a **SOURCE**. Un **SOUND** o un
+  **PLAY** nuevo vuelve a leer la toma.
+
+Esto dura hasta la siguiente toma, o hasta que sales de Record o seleccionas otra
+pista. Si editas tú el clip, los mandos dejan de cambiarlo.
+
+### Una frase que ya tocaste
+
+**SHIFT** + **SAMPLE RECORD** (Audio Recall) convierte en notas la última frase de la
+entrada, con los mismos ajustes. Llega hacia atrás tanto como **Recall length** en
+Settings, 60 segundos como máximo.
+
+### Tocar la pista en directo con una guitarra o un bajo
+
+Con **LIVE** activado, la guitarra o el bajo de la entrada toca la pista mientras lo
+tocas.
+
+1. En Record, pulsa **SHIFT** + **B1** (**NOTES**) y pon **SOUND** en **Guitar** o
+   **Bass**. **LIVE** funciona con estos dos.
+2. Pulsa **SHIFT** + **B3** (**LIVE**) y toca una nota cada vez, sin acordes.
+3. Si las notas suaves no suenan, baja **THRESHOLD**. Si el ruido toca notas, súbelo.
+
+La pantalla muestra la nota, cuánto está desafinada y las últimas ocho notas.
+
+- Con **SEQ RECORD** activado, las notas van al clip, como hacen los pads.
+- **SENSITIVITY**: más alta es más rápida, con más notas equivocadas. Pulsa
+  **SHIFT** + **B1** con **LIVE** activado hasta que aparezca.
+- Las notas graves tardan más en encontrarse que las agudas, así que un bajo responde
+  más tarde que una guitarra.
+- Una cuerda estirada toca las notas más cercanas. **PLAY** y **BENDS** no hacen nada
+  aquí.
+- **SHIFT** + **B3** otra vez lo termina. También lo termina salir de Record, empezar
+  una toma o seleccionar otra pista.
+
 ---
 
 Previous: [Plug-ins](plug-ins.md) · [Contents](../GUIDE.md) · Next: [Pistas de audio](audio-tracks.md)

@@ -46,7 +46,14 @@ Previous: [MIDI 和同步](midi-and-sync.md) · [Contents](../GUIDE.md) · Next:
 - 撤销和重做不会随工程保存。
 - 想保留一个较早的状态，在继续之前按 **SHIFT** + **B1**（**SAVE AS**）。
 
-想只在你决定时才保存，就把 **Autosave** 关掉：在 Project 页面上，按 **SHIFT** + **B2**（**AUTOSAVE**）。按住 **SHIFT** 时，Autosave 开着，这个键的灯就是亮的。这个设置对每个工程都一样。工程打开时，在上次保存时选中的音轨和场景上。选择另一条音轨不属于 Autosave 会保存的修改。
+如果卡存不了（满了、写保护或被拔出），什么都不会丢：
+
+- 工程带着它的修改保持打开，顶部一直显示 **UNSAVED**。没有修改的工程保持原来的已保存状态。会有提示说明原因，比如 **Unsaved · card full**，Project 页面上写着完整内容。
+- 后台保存每十秒再试一次。
+- **NEW**、**LOAD** 和 Exit 屏幕只在工程保存好之后才继续。即使 Autosave 关着，还在进行中的 **SAVE** 也会先等它完成，然后才提问。如果卡拒绝写入，**NEW** 和 **LOAD** 会问：**B3** 不保存修改就离开，**B1** 留下。在 Exit 屏幕上，**POWER OFF** 和 **MPC APP** 会显示 **DISCARDS**：再按一次就不保存离开。
+- 在卡上腾出空间，然后按 **B1**（**SAVE**）。
+
+想只在你决定时才保存，就把 **Autosave** 关掉：在 Project 页面上，按 **SHIFT** + **B2**（**AUTOSAVE**）。按住 **SHIFT** 时，Autosave 开着，这个键的灯就是亮的。这个设置对每个工程都一样。工程打开时，在上次保存时选中的音轨和场景上。它打开时的模式也和你保存时一样：**SAMPLE**，或者 **SEQ**（在 Scenes 上，**Scenes** 关闭时在 Clips 上）。选择另一条音轨或模式不属于 Autosave 会保存的修改。
 
 Autosave 关掉时：
 
@@ -119,6 +126,7 @@ Autosave 关掉时：
 - 如果没有合适的单词，只有最后一个字母带下划线。3 号打击垫把这个字母换成同一个键上的下一个，数字排在最后。任何名字都可以这样输入。
 - **0** 输入一个空格，并结束这个单词。**1** 有符号 `-` `_` `.` `&` `'` `(` `)`：轻按它，再按 3 号打击垫换下一个符号。
 - 按住一个键，得到它的数字。12 号打击垫（**123**）切换到数字，每轻按一次一个。再按一次（**ABC**）回到字母。
+- 8 号打击垫（**T9**）关闭或打开 T9。T9 开着时它很亮。T9 关掉时，再点同一个键换字母：**2** 是 A，**2** **2** 是 B，**2** **2** **2** 是 C，再下一个是 2。同一个键上连打两个字母时，稍等一下，或在中间按 3 号打击垫。其他时候 1 号和 3 号打击垫移动光标。这样输入的字母不会被改成单词。FIND 没有 **T9** 打击垫。
 - 16 号打击垫删除一个字母。按住它可以删得更多，然后是整个单词。删回到一个单词，就可以用 1 号和 3 号打击垫修改它。
 - 单词带下划线时，**K1**（**WORD**）从同样的单词里选，然后从以它开头的更长的单词里选。其他时候，**K1**（**SUGGEST**）选一个现成的名字，例如同样的名字加上下一个数字。
 - Perfect'OS 会记住你保存的名字里的单词，下次先显示它们。它也会找你的工程、音轨、场景、标记和音色的名字里的单词。
@@ -193,13 +201,14 @@ Perfect'OS 会先关闭它在卡上自己的文件，所以在卡回来之前，
 
 Perfect'OS 运行时，用 USB-C 连接的电脑也可以把卡当作网络磁盘打开。Perfect'OS 继续工作，卡仍然归它。
 
-1. 用 USB-C 线把 MPC 连到电脑。
-2. 在 Mac 上，在 Finder 侧边栏的 **Network** 下选 **PERFECTOS**，或者选 **Go** > **Connect to Server**，输入 **smb://perfectos.local**。在 Windows 上，在文件资源管理器里打开 `\\192.168.155.1`。
-3. 以 **Guest** 身份连接，或者输入任意名字，密码留空。
-4. 打开 **SD Card**。复制你的文件。
-5. 完成后，在电脑上弹出 **SD Card**。
+1. 在 **SETTINGS** > **SYSTEM** > **FILE SHARING** 里打开它。刚装好的 Perfect'OS 里它是关着的。
+2. 用 USB-C 线把 MPC 连到电脑。
+3. 在 Mac 上，在 Finder 侧边栏的 **Network** 下选 **PERFECTOS**，或者选 **Go** > **Connect to Server**，输入 **smb://perfectos.local**。在 Windows 上，在文件资源管理器里打开 `\\192.168.155.1`。
+4. 以 **Guest** 身份连接，或者输入任意名字，密码留空。
+5. 打开 **SD Card**。复制你的文件。
+6. 完成后，在电脑上弹出 **SD Card**。
 
-文件共享一直开着，直到你在 **SETTINGS** > **SYSTEM** > **FILE SHARING** 里把它关掉。电脑打开着 **SD Card** 时，SD card access 不会启动；先在电脑上弹出它。文件共享需要 MPC 固件 1.3.0.12；在固件 1.4 上它不会启动。
+文件共享开着时，电脑上的任何人都能读取和改动卡上的所有文件。用完就关掉。电脑打开着 **SD Card** 时，SD card access 不会启动；先在电脑上弹出它。文件共享需要 MPC 固件 1.3.0.12；在固件 1.4 上它不会启动。
 
 卡挂载在电脑上期间，打击垫仍然弹选中的音轨，**PLAY**、**STOP** 和 **MAIN VOLUME** 仍然有效。其他控制要等一等。USB 音频和 USB MIDI 继续工作。如果你在弹出磁盘之前按 **B1**，页面显示 **STILL MOUNTED**。再按一次 **B1**，Perfect'OS 会问是否仍要弹出。
 
@@ -220,6 +229,8 @@ Perfect'OS 运行时，用 USB-C 连接的电脑也可以把卡当作网络磁�
 | `PerfectOS/Cache/` | 解码后的乐器采样，以及转成 WAV 的长 MP3、FLAC、Ogg 和 AIFF 采样。可以放心删除：Perfect'OS 会重新做出来。 |
 | `PerfectOS/Plugins/` | VST3、LV2、CLAP 和 VST2 插件 |
 | `PerfectOS/Plugin Data/` | 插件的设置和预设 |
+| `PerfectOS/iPhone/` | MPC 和 iPhone 配对上网用的数据。删除它就忘掉所有手机。 |
+| `PerfectOS/Schwung/` | Schwung 模块、它们的预设和保存的内容（见[模块的文件放在哪里](plug-ins.md#模块的文件放在哪里)） |
 | `PerfectOS/Crashes/` | 崩溃报告，每次崩溃一个文件（见[故障排除](exit-and-troubleshooting.md#故障排除)） |
 | `PerfectOS/SysEx/` | MIDI 音轨用的 `.syx` 文件 |
 | `PerfectOS/settings` | Perfect'OS 的设置 |
@@ -228,12 +239,13 @@ Perfect'OS 不会在卡的最上层建任何其他文件夹。老版本放在那
 
 ## 网页
 
-Perfect'OS 运行时，用 USB-C 把 MPC 连到电脑，在浏览器里打开 **http://perfectos.local**（或 **http://192.168.155.1**）。MPC 有回应时，页面顶部显示 **Perfect'OS** 和正在运行的版本。
+Perfect'OS 运行时，用 USB-C 把 MPC 连到电脑，在浏览器里打开 **http://perfectos.local**（或 **http://192.168.155.1**）。MPC 有回应时，页面顶部显示 **Perfect'OS** 和正在运行的版本。Mac 把网络共享给 MPC 期间，只有 **http://perfectos.local** 打得开（见[共享电脑的网络](plug-ins.md#共享电脑的网络)）。
 
 首页顶部的 **Start** 通向最重要的东西：三张卡片（Beat-Train、Song → Kit、学习），以及 **MPC 上打开的工程**，带着它的名字，以及它是否有未保存的修改。**New project** 打开一个新工程（1 号音轨上带原厂鼓组），**保存** 保存打开的工程，**Open…** 列出卡上的工程。离开有修改的工程之前，页面会问：**Save first**、**Go on without saving** 或 **Cancel**。**One-page sheet** 链接打开可以打印的一页纸。它有这些标签页：
 
 - **设备**：MPC 的屏幕，实时的（每秒大约六张图），正在运行的版本，卡的剩余空间，以及 `PerfectOS/Plugins` 里的插件。把 Perfect'OS 的发布 zip 拖到 **更新** 上，按 **发送**（见[更新 Perfect'OS](#更新-perfectos)），或者把插件的 `-mpc-sample.zip` 拖到 **Plug-ins** 上，按 **安装**（见[能运行什么](plug-ins.md#能运行什么)）。
 - **文件**：卡上的文件夹。可以在浏览器里播放音频文件、下载文件、上传文件（用 **上传**，或者把它们拖到列表上）、建文件夹（**文件夹**）以及删除文件或文件夹。浏览器在删除之前会先问。上传从来不会替换同名的文件。`autorun` 文件夹不显示。整个鼓组文件夹、鼓组 zip 和 MPC 扩展包可以一次传上去（见[从网页发送鼓组](#从网页发送鼓组)）。
+- **Get more**：Ellic Studio 的插件列表和 Schwung 的模块目录。在卡上安装、更新和删除它们（见[获取更多插件](plug-ins.md#获取更多插件)和 [Schwung 模块](plug-ins.md#schwung-模块)）。
 - **入门** 和 **手册**：一步一步的页面（法语的；在其他语言里，这个标签页打开快速入门）和这本指南，带搜索。它们不需要联网就能用。
 
 页面有十三种语言。在右上角旗帜下的列表里选一种；浏览器会记住它。手册和快速入门跟着它走。
@@ -252,6 +264,40 @@ Perfect'OS 运行时，用 USB-C 把 MPC 连到电脑，在浏览器里打开 **
 - 或者发送 **MPC 扩展包**（`.xpn`），一个或同时几个。页面只问一次，然后把每个都安装在这里，放在以它的名字命名的文件夹里。**Cancel** 原样发送 `.xpn`。受保护（加密）的扩展包原样发送：在 MPC 上，在采样浏览器里选中它，按下转轮来安装（见[扩展包和封面](kits-and-sampling.md#扩展包和封面)）。
 
 macOS 的隐藏文件（`._…`、`__MACOSX`）会被略过。之后在 MPC 上，鼓组就显示在采样浏览器里。
+
+### USB 以太网适配器
+
+USB 以太网适配器让 MPC 接入你的网络并上网：MPC 上和网页上的 **Get more** 不用电脑就能下载，网络上的任何电脑、手机或平板都能打开网页。
+
+1. 把适配器插到有源 USB 集线器上，再把集线器插到 MPC 的 USB-C 端口。这个端口不供电。
+2. 用网线把适配器连到路由器。
+3. 在 **Settings** > **SYSTEM** 里把 **USB HOST** 设为 **On**。
+4. 等到 **NETWORK** 显示一个地址。在它上面按下转轮：页面显示地址和一个 **PIN**。
+5. 在同一网络的设备上打开 **http://perfectos.local**，或 **http://** 加那个地址，然后输入 PIN。
+
+![NETWORK：地址和 PIN](../../images/screens/network.png)
+
+浏览器保持登录，直到 MPC 重启或你按 **B3 NEW PIN**。每次启动 PIN 都不一样。输错五次后，一分钟内谁都不能登录。
+
+网页是普通的 HTTP：能读到你网络流量的人，也能读到 PIN。请在你信任的网络上使用适配器。
+
+USB HOST 为 On 时，到电脑的 USB 音频、MIDI 和文件共享都是关闭的。已用 Realtek 适配器（`r8152` 驱动）在固件 1.3 上试过。
+
+### iPhone 的网络
+
+通过 USB 共享网络（**Personal Hotspot**）的 iPhone，不用路由器和电脑就能让 MPC 上网。下载用的是手机的移动数据。
+
+1. 把有源 USB 集线器插到 MPC 的 USB-C 端口，再把 iPhone 用它自己的线插到集线器上。iPhone 直接插在 MPC 上不行：这个端口不供电。
+2. 在 **Settings** > **SYSTEM** 里把 **USB HOST** 设为 **On**。
+3. 在 iPhone 上打开 **Settings** > **Personal Hotspot**，打开 **Allow Others to Join**。
+4. 当 **NETWORK** 显示 **Tap Trust on the iPhone** 时，解锁手机，点 **Trust**，输入手机密码。MPC 会记住它：下次手机自动连接。
+5. 等到 **NETWORK** 显示一个地址。
+
+**Turn on Personal Hotspot** 表示第 3 步没做。如果你点了 **Don't Trust**，把手机拔掉再插上。
+
+网页在这里也要求 **PIN**，和 USB 以太网适配器一样。集线器上两者都接着时，Perfect'OS 显示适配器的地址。
+
+卡会在 `PerfectOS/iPhone` 里记住手机，所以你只需点一次 **Trust**。那里的文件是访问手机的钥匙：把卡给别人之前，删除这个文件夹。
 
 ## 在网页上把歌曲做成鼓组
 

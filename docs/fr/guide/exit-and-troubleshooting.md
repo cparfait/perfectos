@@ -108,11 +108,24 @@ Menu montre le CPU et la charge de la piste sélectionnée).
 **Un plug-in ne se charge pas.** Le sélecteur affiche la raison, par
 exemple « Windows and Mac builds only ». Perfect'OS ne fait tourner que les
 versions Linux ARM. Un plug-in qui se charge mais ne s'ouvre pas affiche
-**WON'T OPEN** ou **MISSING LIBRARY** sur la page **EDIT** de Stage. Si un
-plug-in 32 bits plante, sa page affiche **STOPPED** : choisis-le de nouveau
+**WON'T OPEN** ou **MISSING LIBRARY** sur la page **EDIT** de Stage. Un
+emplacement dont le plug-in ou le module n'est plus sur la carte affiche
+**NOT INSTALLED** : remets-le, ou installe-le de nouveau, puis recharge le
+projet. Si un plug-in 32 bits plante, sa page affiche **STOPPED** : choisis-le de nouveau
 pour le rouvrir. Un plug-in dont la ligne affiche **Stopped Perfect'OS** a
 arrêté Perfect'OS pendant que la liste l'examinait (voir
-[Instruments plug-ins](plug-ins.md#instruments-plug-ins)).
+[Instruments plug-ins](plug-ins.md#instruments-plug-ins)). Pour un module
+Schwung, voir
+[Quand un module ne se charge pas](plug-ins.md#quand-un-module-ne-se-charge-pas).
+
+**perfectos.local ne s'ouvre plus quand un Mac arrête de partager son
+internet.** Le Mac peut se retrouver sans adresse sur le câble. Quand rien ne
+répond au sampleur sur le câble après l'arrêt du partage, Perfect'OS coupe le
+réseau USB du sampleur pendant cinq secondes et le rallume, une seule fois,
+comme si tu débranchais le câble. Cela arrive environ une demi-minute au plus
+après l'arrêt du partage, sans rien toucher. Si perfectos.local ne s'ouvre
+toujours pas ensuite, débranche le câble USB-C, attends quelques secondes et
+rebranche-le.
 
 **La carte ne revient pas de l'ordinateur.** Après SD card access, la
 carte revient toute seule au MPC dès que tu l'éjectes sur l'ordinateur, ou

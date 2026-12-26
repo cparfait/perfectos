@@ -278,6 +278,13 @@ ENGLISH_WORDS = [  # the device and files pages (static/*.html) are written in F
 ]
 
 
+# The Get more tab (modules.html, in English; modules-words.js puts it in the page's language), in each language.
+def modules_page():
+    return shell(TABS[LANG][2] + " · Perfect'OS" if LANG != "fr" else "Plus de plug-ins · Perfect'OS", "modules",
+                 (STATIC / "modules.html").read_text(encoding="utf-8"),
+                 head='\n<meta http-equiv="Content-Security-Policy" content="%s">' % MODULES_POLICY)
+
+
 def to_english(page):
     for fr, en in ENGLISH_WORDS:
         page = page.replace(fr, en)
@@ -299,7 +306,7 @@ def shell(title, active, main, description="", head=""):
     else:  # the other languages' pages: their tabs, under /<language>; the manual is French and English (docs/)
         for key, word in zip(("device", "files", "modules", "onboarding", "quickstart", "manual"), TABS[LANG]):
             page = re.sub(r"(\{\{%s\}\}>)[^<]+(</a>)" % key, lambda m, word=word: m.group(1) + word + m.group(2), page)
-        page = page.replace('href="/"', 'href="/%s"' % LANG).replace('href="/files"', 'href="/%s/files"' % LANG).replace('href="/beattrain"', 'href="/%s/beattrain"' % LANG).replace('href="/songkit"', 'href="/%s/songkit"' % LANG)
+        page = page.replace('href="/"', 'href="/%s"' % LANG).replace('href="/files"', 'href="/%s/files"' % LANG).replace('href="/modules"', 'href="/%s/modules"' % LANG).replace('href="/beattrain"', 'href="/%s/beattrain"' % LANG).replace('href="/songkit"', 'href="/%s/songkit"' % LANG)
         at = LANG if translated(LANG) else "en"  # the manual in this language when docs/<language> has it
         page = page.replace('href="/docs/', 'href="/%s/docs/' % at).replace('href="/%s/docs/premiers-pas"' % at, 'href="/%s/docs/quickstart"' % at)
         page = page.replace('<html lang="en">', '<html lang="%s">' % LANG)
@@ -570,6 +577,9 @@ def main():
     files, images = {}, set()
 
     files["/files"] = shell(L["files"] + " · Perfect'OS", "files", (STATIC / "files.html").read_text(encoding="utf-8"))
+    files["/modules"] = modules_page()
+    files["/modules-words.js"] = (STATIC / "modules-words.js").read_text(encoding="utf-8")
+    files["/modules.js"] = (STATIC / "modules.js").read_text(encoding="utf-8")
     files["/app.css"] = (STATIC / "app.css").read_text(encoding="utf-8")
     files["/app.js"] = (STATIC / "app.js").read_text(encoding="utf-8")
     files["/beattrain.js"] = (STATIC / "beattrain.js").read_text(encoding="utf-8")
@@ -605,6 +615,7 @@ def main():
                              .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                              .replace("{{chapter_count}}", str(len(parts_en))))
         english["/files"] = shell("Files · Perfect'OS", "files", to_english((STATIC / "files.html").read_text(encoding="utf-8")))
+        english["/modules"] = modules_page()
         english["/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
         english["/songkit"] = shell("Song → Kit · Perfect'OS", "songkit", (STATIC / "songkit.html").read_text(encoding="utf-8"))
         for path, page in english.items():
@@ -627,6 +638,7 @@ def main():
                              .replace("{{quickstart_steps}}", steps).replace("{{chapter_names}}", names)
                              .replace("{{chapter_count}}", str(len(parts_en))), language))
             own["/files"] = shell("Perfect'OS", "files", from_english(to_english((STATIC / "files.html").read_text(encoding="utf-8")), language))
+            own["/modules"] = modules_page()
             own["/beattrain"] = shell("Beat-Train · Perfect'OS", "beattrain", (STATIC / "beattrain.html").read_text(encoding="utf-8"))
             own["/songkit"] = shell(SONGKIT_TAB[language] + " · Perfect'OS", "songkit", (STATIC / "songkit.html").read_text(encoding="utf-8"))
             for path, page in own.items():

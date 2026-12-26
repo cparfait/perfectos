@@ -160,9 +160,8 @@ de sa chaîne d'effets. Ça économise le processeur (CPU). Les pads, eux,
 jouent toujours le son en direct.
 
 1. Choisis la piste.
-2. Appuie sur **SAMPLE RECORD** pour ouvrir le panneau **PRINT**. Sur un
-   kit, appuie sur **SAMPLE RECORD** pour Record, puis sur **B3**
-   (**PRINT**).
+2. Appuie sur **SAMPLE RECORD** pour Record, puis sur **B3** (**PRINT**)
+   pour ouvrir le panneau **PRINT**.
 3. Les pads sont les clips de la piste. Les pads allumés seront rendus.
    Tape sur un pad pour exclure son clip ou le reprendre. **B2**
    (**ALL**) allume tous les clips qui ont des notes. **−** / **+**

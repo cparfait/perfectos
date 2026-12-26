@@ -650,7 +650,7 @@ finds the notes. It runs on the MPC itself and sends nothing anywhere.
 - If the message says **basic**, as in **A1 · 12 basic**, the network did not run, and the notes were
   found the way the other sounds' are. The project leaves too little memory free
   (about 600 MB is needed), or the `notes` folder is missing from
-  `autorun/melodee` on the card.
+  `autorun/perfectos` on the card.
 
 ### After the take
 

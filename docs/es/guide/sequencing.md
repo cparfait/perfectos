@@ -263,9 +263,10 @@ Un clip nuevo es **Free**: no fijas su longitud antes de grabar. La tarjeta
 - Si se pulsa en la primera corchea de un compás, el clip termina en la línea
   de compás que acaba de pasar. Lo que tocaste después de la línea pasa al
   principio.
-- Cuando otras pistas tocan clips con notas, un clip Free toma la longitud del
-  más largo de ellos, y **K1** muestra esa longitud. Free ya no se ofrece
-  entonces: la primera toma fija la longitud y las demás pistas la siguen.
+- Cuando otras pistas tocan clips con notas, un clip nuevo toma la longitud del
+  más largo de ellos, y **K1** muestra esa longitud. Para grabarlo en Free, gira
+  **K1** por debajo de 1 compás: la tarjeta muestra **Free**, y la toma crece desde
+  el compás que está sonando. El clip sigue en Free cuando lo lanzas otra vez.
 - Un clip que lanzas en Clips o con **SEQ** mantenido toma la longitud del
   clip que suena, como antes.
 - Gira **K1** hasta un número de compases, o usa Half o Double Seq, para fijar
@@ -311,7 +312,9 @@ Roll es un piano roll. En un kit, cada fila es un pad.
 - Gira la rueda para recorrer las notas de un paso, de grave a agudo, y luego
   pasar al paso siguiente. **−** / **+** recorren el acorde del paso, y luego
   mueven la altura del cursor un semitono.
-- La nota bajo el cursor es blanca y su nombre aparece en la cabecera.
+- La nota bajo el cursor es blanca y su nombre aparece en la cabecera. La regla
+  muestra el lugar del cursor con el color de la pista: compás, tiempo y paso
+  (**3.4.2**).
 - Para escribir notas con los pads, detén la reproducción y pulsa **SEQ
   RECORD** (su luz parpadea). Un pad escribe entonces una nota en el cursor,
   de un paso de duración. Pulsa **SEQ RECORD** otra vez cuando termines.
@@ -807,6 +810,12 @@ seleccionado: lo que hace el clip después de haber sonado un tiempo.
   clip puesto en Return vuelve al clip anterior a los dos. Si la pista estaba
   apagada o detenida antes, vuelve a quedar en silencio. Si no había tocado
   nada antes, el clip sigue sonando.
+  Next, Previous y Any recorren los clips de la pista que tienen notas. Un clip
+  vacío también cuenta cuando tiene su propia acción de seguimiento: la pista está
+  en silencio tanto como diga **AFTER**. Con **Scenes** activado, Next y Previous
+  también se detienen en un clip vacío que una escena guarda junto a clips con notas
+  de otras pistas. Sin una acción de seguimiento propia, la pista se queda ahí en
+  silencio hasta que lanzas una escena o un clip.
 - **K2** (**AFTER**): después de 1–64 compases, o de 1–64 reproducciones.
 - **K3** (**CHANCE**): la probabilidad de la primera acción. **SHIFT** + **K1**
   (**OR**) fija la segunda acción.
@@ -862,7 +871,9 @@ Con **Scenes** activado, **SEQ** abre **Scenes**. En Clips, pulsa **B1**.
 
 ## Tempo
 
-Toca **TAP TEMPO** para fijar el tempo tocando. Mantén **TAP TEMPO** y gira la
+Toca **TAP TEMPO** para fijar el tempo tocando. Con **BPM per clip** activado, los
+toques fijan los BPM del clip que suena, y la pantalla muestra cuál:
+**A2 · 128.5 BPM**. Mantén **TAP TEMPO** y gira la
 rueda para fijarlo en BPM enteros, como en la app original: la página
 **Tempo** se muestra mientras mantienes, y vuelve cuando sueltas.
 

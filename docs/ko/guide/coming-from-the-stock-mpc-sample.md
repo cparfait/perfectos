@@ -37,7 +37,7 @@ Perfect'OS는 모든 페이지를 보여 주는 **Full**로 시작해요. **Basi
 | 프로젝트는 내부 드라이브에 있어요. | Perfect'OS의 프로젝트는 카드의 `PerfectOS/Projects`에 있어요. 프로젝트 목록에서 **B2**(**INTERNAL**)는 내부 드라이브를 보여 줘요. 기본 프로젝트는 복사본으로 열려요([MPC Sample 프로젝트](projects-and-files.md#mpc-sample-프로젝트) 참고). |
 | **SHIFT** + **KNOB FX**(FX Select)는 패드 이펙트를 골라요. | **SHIFT** + **KNOB FX**는 이펙트 체인을 열어요. Track, Bus, Master, 그리고 킷에서는 Pad예요. |
 | **SHIFT** + **SEQ RECORD**는 마지막 루프를 시퀀스로 가져와요. | **SHIFT** + **SEQ RECORD**(Recall)는 모든 트랙에서 마지막으로 연주한 구절을 각 트랙의 다음 빈 클립에 넣어요. |
-| **SAMPLE RECORD**는 샘플을 녹음해요. | 킷에서는 같아요. 키그룹, 플러그인, MIDI 트랙에서는 **SAMPLE RECORD**가 **PRINT** 시트를 열어 트랙을 오디오로 굳혀요([트랙 굳히기](tracks.md#트랙-굳히기) 참고). 오디오 트랙에서는 트랙의 **INPUT**을 열어요. |
+| **SAMPLE RECORD**는 샘플을 녹음해요. | 킷에서는 같아요. 키그룹, 플러그인, MIDI 트랙에서는 연주하거나 부른 것을 노트로 녹음해요([악기나 목소리를 노트로 녹음하기](instrument-and-midi-tracks.md#악기나-목소리를-노트로-녹음하기) 참고). 오디오 트랙에서는 그 트랙의 **INPUT**을 열어요. |
 | 루퍼가 없어요. | **LOOP**와 **16 LEVELS**를 함께 누르면 **Looper**가 열려요(Full에서). |
 | 믹서가 없어요. | **PAD FX**와 **KNOB FX**를 함께 누르면 [믹서](mixer-and-effects.md#믹서)가 열려요. 모든 트랙, 서브믹스, 버스, 입력, 마스터에 센드, 이펙트, EQ, 컴프레서가 있어요. |
 | **POWER**로 전원을 꺼요. | **POWER**를 짧게 누르면 Exit 화면이 열려요. 머무르기, 전원 끄기, 기본 앱으로 돌아가기 중에서 골라요. |

@@ -4,6 +4,8 @@ Anterior: [Kits e sampling](kits-and-sampling.md) · [Índice](../GUIDE.md) · S
 
 O Perfect'OS aloja plug-ins VST3, LV2, CLAP e VST2, instrumentos e efeitos. Os
 plug-ins CLAP e VST2 de 64 bits também podem ser [MIDI FX](#plug-ins-midi-fx).
+O Perfect'OS também toca [módulos Schwung](#módulos-schwung), sintetizadores e
+efeitos feitos para o Ableton Move.
 
 ## O que funciona
 
@@ -14,7 +16,9 @@ uma pasta `Plugins` no nível superior do cartão: move o seu conteúdo para
 seus plug-ins.
 
 O seletor de plug-ins abre em `PerfectOS/Plugins` (o cabeçalho diz **PLUGINS**) e,
-depois disso, na pasta e na linha em que o deixaste. Prime **B1** (**BACK**) para
+depois disso, na pasta e na linha em que o deixaste. Os instrumentos e os efeitos lembram cada um a sua pasta, e a
+lista de MIDI FX tem a sua própria lista. Depois de um reinício, o seletor volta a
+começar no topo. Prime **B1** (**BACK**) para
 subir uma pasta, até ao topo do cartão, para carregares um plug-in guardado noutro
 sítio do cartão. No topo do cartão, o cabeçalho diz **CARD** e **B1** diz
 **CANCEL**.
@@ -84,6 +88,66 @@ olha para o ficheiro do próprio plug-in (a biblioteca de um bundle), não para 
 pastas ao lado: depois de as alterares, escolhe o plug-in outra vez com **SAMPLE
 SELECT**.
 
+### Obter mais plug-ins
+
+O Perfect'OS transfere plug-ins da lista da Ellic Studio: os sintetizadores
+Melodee, MPC Plaits, Neural Amp Modeler e os efeitos do GreasyCratez com os seus
+painéis. A lista é assinada, e o Perfect'OS verifica a assinatura e cada
+transferência antes de instalar o que quer que seja.
+
+Precisa de um cartão na MPC e de internet, seja pelo computador (vê
+[Partilhar a internet do computador](#partilhar-a-internet-do-computador)), por
+[um adaptador USB Ethernet](projects-and-files.md#um-adaptador-usb-ethernet) ou
+por [um iPhone](projects-and-files.md#a-internet-de-um-iphone).
+
+**Na MPC**, abre o seletor de plug-ins para um slot de instrumento ou de efeito.
+A lista principal termina com **Get more**. Carrega no codificador em cima dele: a
+MPC lista os plug-ins para esse slot. Os efeitos do GreasyCratez estão na pasta
+**GreasyCratez**.
+
+![Get more, with a download in progress](../../images/screens/getmore.png)
+
+- Roda o codificador para percorrer a lista. Carrega nele para ler sobre o
+  plug-in; carrega outra vez para voltar.
+- **B3** (**INSTALL**) instala o plug-in enquanto a song toca. A sua linha mostra
+  quanto já foi.
+- Depois de instalado, **B3** diz **LOAD**: carrega o plug-in no slot para que
+  abriste o seletor.
+- **B3** diz **UPDATE** quando há outra versão. Os ficheiros que juntaste à pasta
+  do plug-in ficam.
+- **B2** (**REMOVE**) remove o plug-in do cartão, depois de confirmares. A
+  pergunta diz se os ficheiros que juntaste ficam ou também vão. Vão com um
+  plug-in que tenhas copiado para o cartão tu próprio. Se a pergunta disser que
+  ficam e o cartão mudar antes de confirmares, de modo que iriam, nada é removido:
+  a MPC diz **Card changed** ou **Not removed**. Prime **B2** outra vez.
+- **B1** (**BACK**) volta atrás.
+
+**No navegador**, abre **http://perfectos.local** e clica em **Mais plug-ins** (Get more), depois
+em **Ellic Studio**. Pesquisa, ou clica em **Instruments**, **Effects**,
+**GreasyCratez**, **Installed** ou **Updates** para reduzir a lista.
+**Install**, **Update** e **Remove** fazem o mesmo que na MPC, e **Update all**
+instala as atualizações, exceto as de plug-ins que copiaste para o cartão tu
+próprio: clica em **Update** em cada um desses. Carrega o plug-in na MPC, a partir
+do seletor de plug-ins.
+
+Se uma linha disser **Its panel is missing**, o efeito funciona sem o seu próprio
+ecrã. Clica em **Install again** para transferir o painel; na MPC, carrega no
+codificador em cima do plug-in e prime **B3** (**INSTALL AGAIN**).
+
+**Atualizar um plug-in em uso.** Um momento depois da atualização, o Perfect'OS
+abre o plug-in outra vez, com as suas definições, e o cabeçalho mostra o nome e
+**RELOADED**. Enquanto abre, uma pista que o toca fica em silêncio, e um efeito
+deixa passar o som sem o alterar.
+
+**Um plug-in removido em uso.** O projeto aberto continua a tocar o plug-in até
+ele ter de abrir outra vez, por exemplo quando carregas o projeto de novo. Então o
+seu slot fica e mostra **NOT INSTALLED**: um instrumento fica em silêncio, um
+efeito deixa passar o som sem o alterar. O projeto guarda as definições do
+plug-in. Instala o plug-in outra vez e carrega o projeto de novo para o
+recuperares.
+
+Sem internet, a lista é a que a MPC leu pela última vez, e diz a sua idade.
+
 ## Plug-ins de instrumento
 
 1. Escolhe uma pista vazia com **PAD BANK** + pad. O Stage mostra os tipos de
@@ -93,7 +157,8 @@ SELECT**.
 
 ![O seletor de plug-ins](../../images/screens/plugins.png)
 
-O seletor marca cada plug-in com o seu formato (VST3, LV2, CLAP, VST2, ARMV7) e
+O seletor marca cada plug-in com o seu formato (VST3, LV2, CLAP, VST2, ARMV7,
+SCHWUNG) e
 mostra um teclado para os instrumentos ou cursores para os efeitos. Um visto marca
 o plug-in carregado. Um bundle com muitos plug-ins aparece como uma só linha com
 uma contagem; prime para o abrir. **K1** salta pela lista.
@@ -218,7 +283,29 @@ e o Knob FX não aceitam plug-ins.
 Um plug-in de efeito que desenha o seu próprio ecrã desenha-o sob os slots (vê
 [O ecrã próprio de um plug-in](#o-ecrã-próprio-de-um-plug-in)).
 
+Um loop, um eco ou uma reverberação num plug-in de efeito continua a soar depois
+de a song parar. Prime **STOP** outra vez para acabar com ele.
+
 ![A folha de um plug-in de efeito](../../images/screens/rackpluginsheet.png)
+
+### Sidechain
+
+Um plug-in de efeito com uma entrada de sidechain pode ouvir nela outra pista ou
+um bus, por exemplo um EQ dinâmico na pista 3 que segue o kick da pista 1.
+
+1. Abre os parâmetros do plug-in de efeito.
+2. Roda o codificador para além da última linha até à página **SIDECHAIN**.
+3. Roda **K1**, **KEY**: **Off**, uma pista 1-16 ou um bus A-D.
+
+A key é ouvida como por um compressor com key: uma pista tal como sai da sua
+cadeia e nível, um bus depois da sua cadeia. Enquanto **KEY** está em **Off**, a
+entrada de sidechain está em silêncio.
+
+| Formato | Entrada de sidechain |
+| --- | --- |
+| CLAP | A sua segunda entrada de áudio |
+| Efeito VST2 com quatro entradas, também os de 32 bits | Entradas 3 e 4 |
+| VST3, LV2 | Ainda nenhuma |
 
 ## Plug-ins MIDI FX
 
@@ -265,10 +352,11 @@ seguintes.
 | Toque em **ERASE** | Remove o plug-in da cadeia |
 
 Na sua página completa, o codificador, o seu toque e **−** / **+** são do plug-in.
-Uma página também pode receber toques em **MUTE** e **ERASE** e acender os pads (os
-pads de um kit mantêm as suas próprias luzes). Os pads continuam a tocar a pista. Um
-plug-in sem ecrã próprio mostra aí as suas páginas de parâmetros, e premir fecha a
-página.
+Na página completa de um módulo Schwung, **SHIFT** + carregar no codificador
+também é do módulo: abre a folha a partir da página MIDI FX. Uma página também
+pode receber toques em **MUTE** e **ERASE** e acender os pads (os pads de um kit
+mantêm as suas próprias luzes). Os pads continuam a tocar a pista. Um plug-in sem
+ecrã próprio mostra aí as suas páginas de parâmetros, e premir fecha a página.
 
 **TRANSPORT** define se o plug-in ouve o Play e o Stop, como **SHIFT** + **B3** faz
 numa pista de plug-in.
@@ -370,7 +458,7 @@ página completa e voltam a ser do Knob FX quando a deixas.
 ![PANEL: a página própria de um plug-in](../../images/screens/stagepluginpanel.png)
 
 - **Como efeito**: numa cadeia, o plug-in desenha tudo sob os slots, sem cartões.
-  Premir abre a sua página completa; **B3** ou **SHIFT** + premir volta atrás.
+  Premir abre a sua página completa; **B3** ou **SHIFT** + premir volta atrás (na página de um módulo Schwung, só **B3**).
   **SHIFT** + **B3** (**OPTIONS**) abre a folha do slot, como em todos os efeitos de
   uma pista, submistura, bus, loop ou do master.
 
@@ -380,6 +468,26 @@ página completa e voltam a ser do Knob FX quando a deixas.
 
 - Settings > SCREEN > **Plug-in screens** desligado: as páginas do próprio
   Perfect'OS para todos os plug-ins.
+
+A página de um módulo Schwung (os seus menus, listas e até oito botões) funciona
+com os comandos da própria MPC, em **PANEL**, na página completa de um efeito e na
+de um MIDI FX:
+
+| Comando | Ação |
+| --- | --- |
+| Codificador | A página seguinte; num menu ou numa lista, a linha seguinte |
+| Carregar no codificador | Abre o que está por baixo: um menu, uma lista, as secções da página |
+| **B1** | **BACK** enquanto um menu, uma lista ou as secções estão abertos: sobe um nível. No topo, **B1** mantém a sua própria função. |
+| **K1**–**K3** | Três dos botões da página. Os cartões sob a página dão-lhes o nome; as pintas mostram quais três: 1–3, 4–6, 7–8. Um potenciómetro apanha um valor antes de o rodar. Numa lista, um potenciómetro percorre-a. Num ficheiro, um potenciómetro abre os ficheiros da pasta, e aquele em que está carrega um segundo depois de o potenciómetro parar. |
+| **−** / **+** | Os três anteriores ou seguintes, numa página ou numa página desenhada aberta ao carregar; depois do último, a página seguinte (antes do primeiro, a anterior). Num menu ou lista, uma linha. |
+| **SHIFT** + codificador, carregar, **K1**–**K3** | As funções **SHIFT** do próprio módulo |
+
+Um nome que a página peça, uma pesquisa ou o nome de um preset, abre o ecrã de
+nomes do Perfect'OS: **OK** dá o nome à página, **CANCEL** deixa-o como estava. Um
+texto que o ecrã de nomes não consiga conter por inteiro (uma letra acentuada, ou
+mais de 31 carateres) abre antes o teclado do próprio módulo, para nunca ser
+cortado. Guardar em My Presets continua a usar o teclado do próprio módulo: o
+codificador escolhe uma letra, carregar escreve-a, **B1** cancela.
 
 Para autores de plug-ins: [Ecrãs de plug-ins](../../PLUGIN_SCREENS.md).
 
@@ -402,6 +510,270 @@ ecrã instala os dois. Também podes copiar tu as pastas para lá.
   precisam do ecrã.
 
 Para autores de ecrãs: [Ecrãs de acompanhamento](../../PLUGIN_COMPANIONS.md).
+
+## Módulos Schwung
+
+[Schwung](https://github.com/charlesvestal/schwung) é um sistema de módulos para o
+Ableton Move. Os seus sintetizadores, efeitos de áudio e efeitos MIDI tocam no
+Perfect'OS. Instala-os na própria MPC, em **Get more** no seletor de plug-ins, ou
+no separador **Get more** da página web, e depois escolhe-os como escolhes um
+plug-in.
+
+### Instalar um módulo
+
+1. Liga a MPC ao computador por USB-C e partilha a internet do computador com a
+   MPC (vê
+   [Partilhar a internet do computador](#partilhar-a-internet-do-computador)).
+2. Abre **http://perfectos.local** e clica em **Mais plug-ins** (Get more), depois em
+   **Schwung**. O separador lista o catálogo da Schwung.
+3. Pesquisa, ou clica em **Synths**, **Audio FX**, **MIDI FX**, **Installed** ou
+   **Updates** para reduzir a lista.
+4. Clica em **Install**. Os módulos de que ele precisa são instalados primeiro.
+
+A MPC instala um módulo de cada vez, no cartão, e o separador mostra quanto já
+foi. Podes fechar a página entretanto e continuar a tocar: instalar, atualizar e
+remover módulos não para a song. Os módulos só se instalam com o cartão na MPC,
+não enquanto o SD card access o empresta ao computador.
+
+- **Update** instala a versão mais recente de um módulo, **Update all** todos.
+  Os ficheiros que juntaste à pasta de um módulo ficam.
+- **Remove** apaga a pasta de um módulo do cartão, incluindo os ficheiros que
+  juntaste, depois de confirmares. Um módulo de que outro módulo instalado precisa
+  fica: remove esse primeiro. Um projeto aberto com o módulo continua a tocá-lo
+  até fechares o projeto. Aberto outra vez, o projeto mantém o slot do módulo, em
+  silêncio, com **NOT INSTALLED**: instala o módulo outra vez e abre o projeto de
+  novo para o recuperares com as definições.
+- **Check again** lê o catálogo outra vez. Sem internet, o separador mostra o
+  catálogo tal como a MPC o leu pela última vez, e a sua idade.
+
+Os módulos precisam de internet para serem encontrados e instalados, não para
+tocar. Um módulo que use a internet, como o Radio Garden, precisa da internet do
+computador enquanto toca.
+
+**Install from a file**, por baixo da lista, recebe o arquivo de um módulo
+(`.tar.gz` ou `.tgz`) que transferiste no computador: larga-o na página ou clica
+para o escolher. A MPC não precisa de internet para isso. Os módulos de que ele
+precisa não vêm com ele: instala-os também.
+
+### Instalar a partir da MPC
+
+A pasta **Schwung** do seletor de plug-ins termina com **Get more**, mesmo antes de
+haver algum módulo instalado. Carrega no codificador em cima dele: a MPC lista os
+módulos da Schwung para o slot para que abriste o seletor. O instrumento de uma
+pista lista sintetizadores, um slot de efeito efeitos de áudio, um slot MIDI FX
+efeitos MIDI. Os módulos já instalados também estão na lista, e no fim os que não
+podem correr nesse slot, como os que só correm no Move.
+
+- Roda o codificador para percorrer a lista. Carrega nele para ler sobre o
+  módulo: o que faz, quem o fez, a versão e o que precisa (ficheiros teus, um
+  Python próprio e o seu tamanho, outro módulo que instala primeiro). Roda o
+  codificador para ler mais; carrega outra vez para voltar.
+- **B3** (**INSTALL**) instala o módulo. A sua linha mostra quanto já foi
+  (**Downloading 1.3 of 3.4 MB**, depois **Installing**). A song continua a tocar.
+  Instala outros entretanto: esperam a sua vez (**Queued**). Também podes sair da
+  lista; o cabeçalho diz **Installing** até acabar.
+- Depois de instalado um módulo, a mesma tecla diz **LOAD**: carrega o módulo no
+  slot para que abriste o seletor. Nada carrega sozinho.
+- **B3** diz **UPDATE** num módulo com uma versão mais recente.
+- **B2** (**REMOVE**) remove um módulo instalado do cartão, depois de confirmares.
+  Um módulo de que outro módulo instalado precisa fica: a MPC diz qual, e removes
+  esse primeiro. Um projeto que toque o módulo continua como depois de o removeres
+  na página web.
+- **B1** (**BACK**) volta ao seletor.
+
+Um módulo que só corre no Move, ou que não corre na MPC, aparece a cinzento e diz
+porquê quando o abres. Não tem tecla de instalação.
+
+Sem internet, a lista é o catálogo tal como a MPC o leu pela última vez, e diz a
+sua idade. **INSTALL** diz então como a MPC fica online: com o cabo USB ligado e o
+computador a partilhar a internet (em baixo). **TRY AGAIN** pergunta outra vez.
+Sem nenhum catálogo lido, a lista mostra os mesmos passos.
+
+Sem cartão, **Get more** diz **Needs a card**: os módulos ficam no cartão.
+
+### Partilhar a internet do computador
+
+A MPC não tem Wi-Fi: fica online através do computador a que está ligada por
+USB-C. Liga a partilha uma vez. O separador **Get more** mostra estes passos quando
+a MPC não tem internet.
+
+Partilha só com a rede USB da MPC: não também com o Wi-Fi, nem como ponte. Todos
+os dispositivos na rede com que partilhas poderiam chegar à MPC.
+
+**macOS**
+
+1. Abre **System Settings**, depois **General**, depois **Sharing**.
+2. Clica no **i** ao lado de **Internet Sharing**.
+3. Em **Share your connection from**, escolhe como o teu Mac está online, por
+   exemplo Wi-Fi.
+4. Em **To devices using**, liga apenas a rede USB que apareceu quando ligaste a
+   MPC.
+5. Clica em **Done** e depois liga **Internet Sharing**.
+
+**Windows**
+
+1. Prime Windows+R, escreve `ncpa.cpl` e prime Enter.
+2. Clica com o botão direito na ligação com que o computador está online, como o
+   Wi-Fi, e escolhe **Properties**.
+3. No separador **Sharing**, marca **Allow other network users to connect through
+   this computer's Internet connection**. Não uses **Bridge Connections**.
+4. Se pedir uma **Home networking connection**, escolhe a rede USB que apareceu
+   quando ligaste a MPC. Clica em **OK**.
+
+**Linux**
+
+1. Abre as definições de rede e encontra a ligação com fios que apareceu quando
+   ligaste a MPC (`nm-connection-editor` mostra-a na maioria dos ambientes).
+2. Nas suas definições **IPv4**, define o método como **Shared to other
+   computers** e guarda.
+3. Desliga essa ligação e liga-a outra vez, ou desliga o cabo e volta a ligá-lo.
+
+A MPC encontra a internet em cerca de um minuto. **Try again** no separador
+pergunta logo.
+
+- O endereço do computador no cabo muda quando a partilha começa ou para.
+  **http://perfectos.local** abre em ambos os casos, até cerca de um minuto depois
+  da mudança. Enquanto um Mac partilha, **http://192.168.155.1** não abre.
+- Um Mac pode ficar sem endereço no cabo quando desligas a partilha. O Perfect'OS
+  desliga então a rede USB da MPC e liga-a outra vez, cerca de meio minuto depois,
+  como faria se desligasses o cabo. Se perfectos.local continuar sem abrir, vê
+  [Resolução de problemas](exit-and-troubleshooting.md#resolução-de-problemas).
+- Enquanto o computador partilha, a página web responde só a esse computador. A
+  partilha de ficheiros, e o Screen Mirror pela rede enquanto está ligado,
+  respondem a qualquer dispositivo na rede com que o computador partilha. Um
+  dispositivo feito para copiar os endereços do teu computador poderia mesmo assim
+  chegar à página.
+
+### Tocar um módulo
+
+Os módulos instalados estão na pasta **Schwung** do seletor de plug-ins, no topo de
+**PLUGINS**: **Synths**, **Audio FX** e **MIDI FX**, cada uma enquanto houver um
+desse tipo instalado. As suas linhas dizem **SCHWUNG**.
+
+- Um sintetizador é o instrumento de uma pista: escolhe-o como qualquer
+  [plug-in de instrumento](#plug-ins-de-instrumento).
+- Um efeito de áudio vai para uma cadeia de efeitos: abre no seletor de efeitos
+  **Plug-ins**, depois **Schwung** (vê [Plug-ins de efeitos](#plug-ins-de-efeitos)).
+- Um efeito MIDI vai para o MIDI FX de uma pista: a lista MIDI FX tem todos os
+  instalados (vê [Plug-ins MIDI FX](#plug-ins-midi-fx)). No seletor de plug-ins
+  aparece esbatido, com **MIDI FX only**.
+
+Os módulos desenham as suas próprias páginas, usadas com os comandos da MPC (vê
+[O ecrã próprio de um plug-in](#o-ecrã-próprio-de-um-plug-in)). O projeto guarda as
+definições de cada módulo. Como em qualquer plug-in, o anular e o motion não
+abrangem os botões de um módulo. Os sintetizadores e os efeitos de áudio correm a
+44.1 kHz: a 48 ou 96 kHz o Perfect'OS converte-os, como faz com os plug-ins Open
+MPC. Os efeitos MIDI correm à taxa do próprio Perfect'OS.
+
+Um módulo que ouve a entrada, como Belt-In ou Smack-In, ouve a fonte que escolheste
+no Record (**Mic**, **Rear** ou **USB**, esquerda ou direita) com o ganho definido
+aí (vê [Kits e sampling](kits-and-sampling.md)). Só o faz enquanto Settings >
+AUDIO > **Sample rate** for 44.1 kHz: a 48 ou 96 kHz ouve silêncio. Com
+**Resample** ou uma pista como fonte também ouve silêncio, e os efeitos na entrada
+não estão no que ele ouve.
+
+Os sintetizadores grandes feitos para o Move, como Helm, Vial e Surge XT, podem
+usar a maior parte da potência da MPC: se o som falhar, toca menos notas ou
+[congela a pista](tracks.md#congelar-uma-pista).
+
+### Webstream
+
+O Webstream pesquisa no YouTube, SoundCloud, archive.org e Freesound, vasculha
+caixas de discos no Discogs e toca o que encontra. Precisa de Python para cada
+pesquisa e cada reprodução, e a MPC não o tem, por isso o Webstream traz o seu
+próprio Python: instalá-lo instala também esse Python, na sua pasta no cartão. Os
+seus **Details** dizem o que traz: cerca de 26 MB a mais para transferir e cerca
+de 41 MB no cartão. Atualizar o Webstream volta a buscar esse Python; remover o
+Webstream remove-o. O Perfect'OS prepara-o uma vez, ao instalar, por isso a
+instalação demora um pouco mais do que a transferência. A preparação usa por um
+momento cerca de 160 MB da memória da MPC, além dos 300 MB que o Perfect'OS
+mantém livres; se não houver, a instalação para com **Not enough memory to prepare
+its Python**: tenta outra vez com menos módulos e plug-ins carregados.
+
+Um Webstream instalado por um Perfect'OS anterior, ou copiado para o cartão, não
+tem Python: carrega, mas não consegue pesquisar nem tocar. A sua linha di-lo:
+clica em **Install again**.
+
+O Webstream precisa da internet do computador (vê
+[Partilhar a internet do computador](#partilhar-a-internet-do-computador))
+enquanto pesquisa e toca: chega aos sites que pesquisa e, ao instalar, ao GitHub,
+de onde vem o seu Python. Mesmo instalado a partir de um ficheiro, vai buscar o
+Python, por isso partilha primeiro a internet.
+
+Duas das suas fontes precisam de uma chave tua, gratuita, escrita nas definições
+do módulo: no separador **Get more**, em **Schwung**, clica em **Details** na
+linha do Webstream, escreve-a em **Settings** e clica em **Save**. O Perfect'OS
+guarda-a no cartão, na pasta `secrets` do Webstream, e não a volta a mostrar;
+**Clear** apaga-a. Atualizar o Webstream mantém-na. O Webstream lê-a ao arrancar,
+por isso uma chave guardada é usada a partir do próximo carregamento do Webstream.
+
+- **Crate Dig** precisa de um token do Discogs: sem ele, o Discogs recusa as
+  pesquisas. A ajuda do próprio Webstream diz que é opcional, mas na MPC não é.
+  Cria um em discogs.com, com a sessão iniciada: **Settings**, **Developers**,
+  **Generate new token**. Escreve-o em **Discogs Token**.
+- **Freesound** precisa de uma chave de API. Pede uma, com a sessão iniciada em
+  freesound.org, em freesound.org/apiv2/apply, e escreve-a em **FreeSound API
+  Key**.
+
+YouTube, SoundCloud e archive.org não precisam de chave.
+
+O Webstream é grande: ao carregar, os seus programas (ffmpeg, o seu Python e os
+outros) são copiados para a memória da MPC, cerca de 390 MB. Se mostrar **Not
+enough memory for it**, vê
+[Quando um módulo não carrega](#quando-um-módulo-não-carrega).
+
+### Onde os módulos guardam os ficheiros
+
+Os módulos, e tudo o que guardam, ficam no cartão em `PerfectOS/Schwung`, nunca no
+armazenamento interno da MPC. Sem cartão, nada se instala.
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `PerfectOS/Schwung/modules/` | Os módulos, uma pasta cada, em `sound_generators`, `audio_fx` e `midi_fx` |
+| `PerfectOS/Schwung/presets/` | O que guardas em **My Presets** de um módulo, uma pasta por módulo |
+| `PerfectOS/Schwung/UserData/` | O que os módulos guardam ao lado da Schwung no Move, como `UserLibrary` |
+| `PerfectOS/Schwung/` | Definições e dados que os módulos guardam, em `config`, `cache` e outras pastas |
+
+Um módulo que precise de ficheiros teus (bancos de sons, dumps de ROM, samples)
+di-lo na sua linha no separador, com a pasta onde vão: a sua própria pasta,
+`PerfectOS/Schwung/modules/<kind>/<module>/`. Depois de instalado, **Open the
+folder in Files** abre essa pasta no separador **Ficheiros**. Copia os ficheiros
+para lá, ou com SD card access ou partilha de ficheiros. Os módulos que leem a
+User Library do Move encontram-na em `PerfectOS/Schwung/UserData/UserLibrary`.
+
+### Não na MPC
+
+- **Move only**: as ferramentas e os módulos de overtake tomam conta dos pads,
+  passos e ecrã do Move. O separador lista-os no fim, em **Move only**, e não os
+  instala.
+- **Can't run here**: alguns módulos mostram isto na sua linha, com o motivo, por
+  exemplo um que faz falhar o Perfect'OS, precisa de uma parte do Move que a MPC
+  não tem, ou precisa de uma Schwung mais recente do que a que o Perfect'OS traz.
+  O separador não os instala. Structor, StreamRTSP e AirPlay estão entre eles. A
+  MPC não tem Avahi, de que o AirPlay precisa.
+
+### Quando um módulo não carrega
+
+O seletor mostra esbatido um módulo que não pode carregar, com o motivo. Um módulo
+que não abre mostra **WON'T OPEN** na sua página, com o motivo. Um slot cujo
+módulo já não está no cartão mostra **NOT INSTALLED**, na página FX, na página MIDI
+FX e na página do próprio módulo. **WON'T OPEN** é para um módulo que existe mas
+não abre.
+
+- **NOT INSTALLED**: a pasta do módulo não está no cartão, por exemplo porque foi
+  removido, ou o cartão é outro. Volta a pô-la, ou instala-o outra vez (vê
+  [Instalar um módulo](#instalar-um-módulo)), e depois carrega o projeto de novo.
+  O slot mantém as definições entretanto.
+
+- **Not enough memory for it**: um módulo é copiado para a memória da MPC ao
+  carregar, e o Perfect'OS mantém 300 MB livres. A maioria dos módulos é pequena;
+  o Radio Garden ocupa cerca de 133 MB, o Webstream cerca de 390 MB. Remove módulos
+  ou plug-ins de que o projeto não precise (um módulo carregado em duas pistas é
+  copiado uma vez) e escolhe-o outra vez.
+- **Needs Schwung's v2 API**: o módulo foi feito para uma Schwung mais antiga.
+  Procura uma versão mais recente.
+- **No dsp library**: falta o código de som na pasta do módulo. Instala-o outra
+  vez.
 
 ## Neural Amp Modeler
 

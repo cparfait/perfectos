@@ -73,12 +73,30 @@ subito un file proprio: **Project 1**, **Project 2** e così via.
 - Per conservare uno stato precedente, premi **SHIFT** + **B1** (**SAVE AS**)
   prima di andare avanti.
 
+Se la scheda non può ricevere il salvataggio (è piena, bloccata o tolta), non si
+perde niente:
+
+- Il progetto resta aperto con le sue modifiche e l'intestazione resta su
+  **UNSAVED**. Un progetto senza modifiche resta salvato com'era. Un avviso dice
+  perché, per esempio **Unsaved · card full**, e la pagina Project lo dice per
+  intero.
+- Il salvataggio in background riprova ogni dieci secondi.
+- **NEW**, **LOAD** e la schermata Exit vanno avanti solo quando il progetto è
+  salvato. Si aspetta anche un **SAVE** ancora in corso, persino con Autosave
+  spento, prima di chiedere qualcosa. Se la scheda rifiuta, **NEW** e **LOAD**
+  chiedono: **B3** va via senza le modifiche, **B1** resta. Nella schermata Exit,
+  **POWER OFF** e **MPC APP** dicono allora **DISCARDS**: premi di nuovo uno dei
+  due per uscire senza salvare.
+- Fai spazio sulla scheda, poi premi **B1** (**SAVE**).
+
 Per salvare solo quando scegli tu, spegni **Autosave**: sulla pagina Project,
 premi **SHIFT** + **B2** (**AUTOSAVE**). Con **SHIFT** tenuto premuto, la luce
 del tasto è accesa mentre Autosave è acceso. L'impostazione è la stessa per
 ogni progetto. Un progetto si apre sulla traccia e sulla scena che erano
-selezionate quando è stato salvato l'ultima volta. Selezionare un'altra
-traccia non è una modifica che Autosave salva.
+selezionate quando è stato salvato l'ultima volta. Si apre anche nel modo in cui
+l'hai salvato: **SAMPLE**, o **SEQ** (su Scenes, o su Clips con **Scenes**
+spento). Selezionare un'altra traccia o un altro modo non è una modifica che
+Autosave salva.
 
 Con Autosave spento:
 
@@ -211,6 +229,12 @@ suono, un banco, un marker, una scena o una traccia.
   `'` `(` `)`: toccalo, poi il pad 3 per il segno successivo.
 - Tieni premuto un tasto per la sua cifra. Il pad 12 (**123**) passa alle
   cifre, una per ogni tocco. Premilo di nuovo (**ABC**) per le lettere.
+- Il pad 8 (**T9**) spegne e accende T9. È luminoso finché T9 è acceso. Con T9
+  spento, tocca di nuovo un tasto per cambiare la sua lettera: **2** è A, **2**
+  **2** è B, **2** **2** **2** è C, poi 2. Per due lettere sullo stesso tasto,
+  aspetta un momento o premi il pad 3 tra l'una e l'altra. In altri momenti i pad
+  1 e 3 spostano il cursore. Le lettere scritte così non vengono mai cambiate in
+  una parola. FIND non ha il pad **T9**.
 - Il pad 16 cancella una lettera. Tienilo premuto per cancellarne di più, poi
   parole intere. Cancella fino a una parola per cambiarla con i pad 1 e 3.
 - Finché una parola è sottolineata, **K1** (**WORD**) sceglie tra le stesse
@@ -350,18 +374,20 @@ Mentre Perfect'OS gira, un computer collegato con USB-C può anche aprire la
 scheda come un'unità di rete. Perfect'OS continua a funzionare e tiene la
 scheda.
 
-1. Collega l'MPC al computer con un cavo USB-C.
-2. Su un Mac, scegli **PERFECTOS** sotto **Network** nella barra laterale del
+1. Accendila in **SETTINGS** > **SYSTEM** > **FILE SHARING**. È spenta quando
+   Perfect'OS è nuovo.
+2. Collega l'MPC al computer con un cavo USB-C.
+3. Su un Mac, scegli **PERFECTOS** sotto **Network** nella barra laterale del
    Finder, oppure scegli **Go** > **Connect to Server** e inserisci
    **smb://perfectos.local**. Su Windows, apri `\\192.168.155.1` in File
    Explorer.
-3. Collegati come **Guest**, o inserisci un nome qualsiasi con una password
+4. Collegati come **Guest**, o inserisci un nome qualsiasi con una password
    vuota.
-4. Apri **SD Card**. Copia i tuoi file.
-5. Espelli **SD Card** sul computer quando hai finito.
+5. Apri **SD Card**. Copia i tuoi file.
+6. Espelli **SD Card** sul computer quando hai finito.
 
-La condivisione dei file è accesa finché non la spegni in **SETTINGS** >
-**SYSTEM** > **FILE SHARING**. Finché il computer ha **SD Card** aperta, SD
+Chiunque usi il computer può leggere e cambiare ogni file sulla scheda finché la
+condivisione dei file è accesa. Spegnila quando hai finito. Finché il computer ha **SD Card** aperta, SD
 card access non parte; espelli prima sul computer. La condivisione dei file ha
 bisogno del firmware MPC 1.3.0.12; sul firmware 1.4 non parte.
 
@@ -388,6 +414,8 @@ Premi di nuovo **B1** e Perfect'OS chiede se espellere comunque.
 | `PerfectOS/Cache/` | I campioni di strumenti decodificati, e i campioni lunghi MP3, FLAC, Ogg e AIFF come WAV. Si può cancellare: Perfect'OS li rifà. |
 | `PerfectOS/Plugins/` | Plug-in VST3, LV2, CLAP e VST2 |
 | `PerfectOS/Plugin Data/` | Impostazioni e preset dei plug-in |
+| `PerfectOS/iPhone/` | Quello che associa l'MPC a un iPhone per usare il suo internet. Cancellala per dimenticare tutti i telefoni. |
+| `PerfectOS/Schwung/` | I moduli Schwung, i loro preset e quello che salvano (vedi [Dove i moduli tengono i loro file](plug-ins.md#dove-i-moduli-tengono-i-loro-file)) |
 | `PerfectOS/Crashes/` | I rapporti di crash, un file per ogni crash (vedi [Risoluzione dei problemi](exit-and-troubleshooting.md#risoluzione-dei-problemi)) |
 | `PerfectOS/SysEx/` | File `.syx` per le tracce MIDI |
 | `PerfectOS/settings` | Le impostazioni di Perfect'OS |
@@ -402,7 +430,9 @@ campioni nel posto nuovo.
 Mentre Perfect'OS gira, collega l'MPC a un computer con USB-C e apri
 **http://perfectos.local** (o **http://192.168.155.1**) in un browser. La sua
 intestazione mostra **Perfect'OS** e la versione in esecuzione finché l'MPC
-risponde.
+risponde. Mentre un Mac condivide internet con l'MPC, si apre solo
+**http://perfectos.local** (vedi
+[Condividere internet del computer](plug-ins.md#condividere-internet-del-computer)).
 
 **Inizia**, in cima alla pagina iniziale, porta all'essenziale: tre schede
 (Beat-Train, Brano → Kit, imparare) e il **progetto aperto sull'MPC**, con il
@@ -427,6 +457,10 @@ Ha queste schede:
   La cartella `autorun` non è mostrata. Cartelle intere di kit, zip di kit ed
   espansioni MPC salgono in un colpo solo (vedi
   [Inviare un kit dalla pagina web](#inviare-un-kit-dalla-pagina-web)).
+- **Get more**: la lista di plug-in di Ellic Studio e il catalogo di moduli di
+  Schwung. Installali, aggiornali e rimuovili sulla scheda (vedi
+  [Avere altri plug-in](plug-ins.md#avere-altri-plug-in) e
+  [Moduli Schwung](plug-ins.md#moduli-schwung)).
 - **Primi passi** e **Manuale**: pagine passo dopo passo (in francese; nelle
   altre lingue questa scheda apre l'avvio rapido) e questa guida, con una
   ricerca. Funzionano senza connessione a internet.
@@ -463,6 +497,62 @@ Su **File**, apri la cartella in cui va il kit (per esempio
 
 I file nascosti di macOS (`._…`, `__MACOSX`) sono lasciati fuori. Sull'MPC, il
 kit appare poi nel browser dei campioni.
+
+### Un adattatore Ethernet USB
+
+Un adattatore Ethernet USB mette l'MPC sulla tua rete e online: **Get more**,
+sull'MPC e sulla pagina web, scarica senza un computer, e qualsiasi computer,
+telefono o tablet della rete può aprire la pagina web.
+
+1. Collega l'adattatore a un hub USB alimentato e l'hub alla porta USB-C
+   dell'MPC. La porta non dà corrente.
+2. Collega l'adattatore al router con un cavo di rete.
+3. In **Settings** > **SYSTEM**, metti **USB HOST** su **On**.
+4. Aspetta che **NETWORK** mostri un indirizzo. Premi la manopola su di esso: la
+   pagina mostra l'indirizzo e un **PIN**.
+5. Apri **http://perfectos.local**, oppure **http://** e quell'indirizzo, su un
+   dispositivo della stessa rete, e scrivi il PIN.
+
+![NETWORK: l'indirizzo e il PIN](../../images/screens/network.png)
+
+Il browser resta collegato finché l'MPC non riparte o non premi **B3 NEW PIN**.
+Il PIN cambia a ogni avvio. Dopo cinque PIN sbagliati nessuno può collegarsi per
+un minuto.
+
+La pagina è in HTTP semplice, non cifrato: chi può leggere il traffico della tua
+rete può leggere anche il PIN. Usa l'adattatore su una rete di cui ti fidi.
+
+Finché USB HOST è On, l'audio USB, il MIDI e la condivisione dei file con un
+computer sono spenti. Provato con un adattatore Realtek (il driver `r8152`) sul
+firmware 1.3.
+
+### Internet di un iPhone
+
+Un iPhone che condivide il suo internet via USB (**Personal Hotspot**, Hotspot
+personale) mette l'MPC online senza router né computer. I download usano i dati
+mobili del telefono.
+
+1. Collega un hub USB alimentato alla porta USB-C dell'MPC e l'iPhone all'hub, con
+   il suo cavo. Un iPhone collegato direttamente all'MPC non funziona: la porta
+   non dà corrente.
+2. In **Settings** > **SYSTEM**, metti **USB HOST** su **On**.
+3. Sull'iPhone, apri **Settings** (Impostazioni) > **Personal Hotspot** (Hotspot
+   personale) e accendi **Allow Others to Join** (Consenti agli altri di
+   accedere).
+4. Quando **NETWORK** mostra **Tap Trust on the iPhone**, sblocca il telefono,
+   tocca **Trust** (Autorizza) e scrivi il suo codice. L'MPC lo ricorda: la volta
+   dopo il telefono si collega da solo.
+5. Aspetta che **NETWORK** mostri un indirizzo.
+
+**Turn on Personal Hotspot** vuol dire che manca il passo 3. Se hai toccato
+**Don't Trust** (Non autorizzare), stacca il telefono e ricollegalo.
+
+La pagina web chiede il **PIN** anche qui, come con un adattatore Ethernet USB.
+Con tutti e due nell'hub, Perfect'OS mostra l'indirizzo dell'adattatore.
+
+La scheda ricorda il telefono, in `PerfectOS/iPhone`, quindi tocchi **Trust** una
+volta sola. I file lì sono chiavi del telefono: cancella la cartella prima di dare
+la scheda a qualcun altro.
 
 ## Da un brano a un kit sulla pagina web
 

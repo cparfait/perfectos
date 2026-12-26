@@ -11,6 +11,8 @@ les installer, les jouer, régler leurs paramètres et charger leurs presets.
 Perfect'OS accueille des plug-ins aux formats VST3, LV2, CLAP et VST2, qu'il
 s'agisse d'instruments ou d'effets. Les plug-ins CLAP et VST2 64 bits peuvent
 aussi être des [MIDI FX](#plug-ins-midi-fx).
+Perfect'OS joue aussi les [modules Schwung](#modules-schwung), des synthés et
+des effets faits pour l'Ableton Move.
 
 - Un **plug-in** est un module de son qu'on ajoute au système, comme une
   application qu'on installe.
@@ -35,7 +37,9 @@ ranger dans des sous-dossiers.
 
 Le sélecteur de plug-ins s'ouvre sur `PerfectOS/Plugins` (l'en-tête affiche
 **PLUGINS**). Ensuite, il se rouvre sur le dossier et la ligne où tu l'as
-laissé. Appuie sur **B1** (**BACK**) pour remonter d'un dossier, jusqu'à la
+laissé. Les instruments et les effets retiennent chacun leur dossier, et les
+MIDI FX ont leur propre liste. Après un redémarrage, le sélecteur repart du
+début. Appuie sur **B1** (**BACK**) pour remonter d'un dossier, jusqu'à la
 racine de la carte : tu peux ainsi charger un plug-in rangé n'importe où
 ailleurs sur la carte. À la racine, l'en-tête affiche **CARD** et **B1**
 indique **CANCEL**.
@@ -131,6 +135,69 @@ La même page met Perfect'OS à jour : dépose le zip de la version sur
 > plug-in lui-même (la bibliothèque d'un bundle), pas les dossiers à côté :
 > si tu modifies ceux-ci, choisis à nouveau le plug-in avec **SAMPLE SELECT**.
 
+### Obtenir d'autres plug-ins
+
+Perfect'OS télécharge des plug-ins depuis la liste d'Ellic Studio : les synthés
+Melodee, MPC Plaits, Neural Amp Modeler et les effets de GreasyCratez avec
+leurs panneaux. La liste est signée, et Perfect'OS vérifie la signature et
+chaque téléchargement avant d'installer quoi que ce soit.
+
+Il faut une carte dans le sampleur et internet, soit par l'ordinateur (voir
+[Partager l'internet de ton ordinateur](#partager-linternet-de-ton-ordinateur)),
+soit par [un adaptateur Ethernet USB](projects-and-files.md#un-adaptateur-ethernet-usb),
+soit par [un iPhone](projects-and-files.md#linternet-dun-iphone).
+
+**Sur le sampleur**, ouvre le sélecteur de plug-ins pour un instrument ou un
+emplacement d'effet. La liste principale se termine par **Get more**. Appuie
+sur l'encodeur dessus : le sampleur liste les plug-ins pour cet emplacement.
+Les effets de GreasyCratez sont dans le dossier **GreasyCratez**.
+
+![Get more, avec un téléchargement en cours](../../images/screens/getmore.png)
+
+- Tourne l'encodeur pour parcourir la liste. Appuie dessus pour lire la
+  description du plug-in ; appuie de nouveau pour revenir.
+- **B3** (**INSTALL**) installe le plug-in pendant que le morceau joue. Sa
+  ligne montre où il en est.
+- Une fois le plug-in installé, **B3** affiche **LOAD** : il charge le plug-in
+  dans l'emplacement pour lequel tu as ouvert le sélecteur.
+- **B3** affiche **UPDATE** quand il y a une autre version. Les fichiers que tu
+  as ajoutés au dossier du plug-in restent.
+- **B2** (**REMOVE**) supprime le plug-in de la carte, après ta confirmation.
+  La question dit si les fichiers que tu as ajoutés restent ou partent aussi.
+  Ils partent avec un plug-in que tu as copié toi-même sur la carte. Si la
+  question dit qu'ils restent et que la carte change avant ta confirmation, au
+  point qu'ils partiraient, rien n'est supprimé : le sampleur affiche **Card
+  changed** ou **Not removed**. Appuie de nouveau sur **B2**.
+- **B1** (**BACK**) revient en arrière.
+
+**Dans le navigateur**, ouvre **http://perfectos.local** et clique sur
+**Plus de plug-ins** (Get more), puis sur **Ellic Studio**. Fais une recherche,
+ou clique sur **Instruments**, **Effects**, **GreasyCratez**, **Installed** ou
+**Updates** pour réduire la liste. **Install**, **Update** et **Remove** font la
+même chose que sur le sampleur, et **Update all** installe les mises à jour,
+sauf celles des plug-ins que tu as copiés toi-même sur la carte : clique sur
+**Update** pour chacun d'eux. Charge le plug-in sur le sampleur, depuis le
+sélecteur de plug-ins.
+
+Si une ligne dit **Its panel is missing**, l'effet marche sans son propre
+écran. Clique sur **Install again** pour télécharger le panneau ; sur le
+sampleur, appuie sur l'encodeur sur le plug-in, puis sur **B3**
+(**INSTALL AGAIN**).
+
+**Mise à jour d'un plug-in utilisé.** Un instant après la mise à jour,
+Perfect'OS rouvre le plug-in, avec ses réglages, et l'en-tête affiche son nom et
+**RELOADED**. Pendant l'ouverture, une piste qui le joue est muette, et un effet
+laisse passer le son tel quel.
+
+**Suppression d'un plug-in utilisé.** Le projet ouvert continue de jouer le
+plug-in jusqu'à ce qu'il doive le rouvrir, par exemple quand tu recharges le
+projet. Son emplacement reste alors et affiche **NOT INSTALLED** : un instrument
+est muet, un effet laisse passer le son tel quel. Le projet garde les réglages
+du plug-in. Réinstalle le plug-in et recharge le projet pour le retrouver.
+
+Sans internet, la liste est la dernière que le sampleur a lue, et elle dit de
+quand elle date.
+
 ## Instruments plug-ins
 
 1. Sélectionne une piste vide avec **PAD BANK** + pad. Stage affiche les types
@@ -143,7 +210,7 @@ La même page met Perfect'OS à jour : dépose le zip de la version sur
 ![Le sélecteur de plug-ins](../../images/screens/plugins.png)
 
 Le sélecteur indique le format de chaque plug-in (VST3, LV2, CLAP, VST2,
-ARMV7). Il affiche un clavier pour les instruments et des curseurs pour les
+ARMV7, SCHWUNG). Il affiche un clavier pour les instruments et des curseurs pour les
 effets. Une coche marque le plug-in chargé. Un bundle qui contient plusieurs
 plug-ins tient sur une seule ligne, avec leur nombre : appuie pour l'ouvrir.
 **K1** fait défiler la liste rapidement.
@@ -287,7 +354,30 @@ Un effet plug-in qui dessine son propre écran le dessine sous les
 emplacements à la place (voir
 [L'écran propre d'un plug-in](#lécran-propre-dun-plug-in)).
 
+Une boucle, un écho ou une réverbération dans un effet plug-in continue de
+sonner après l'arrêt du morceau. Appuie de nouveau sur **STOP** pour l'arrêter.
+
 ![La fiche d'un effet plug-in](../../images/screens/rackpluginsheet.png)
+
+### Sidechain
+
+Un effet plug-in qui a une entrée sidechain peut y écouter une autre piste ou un
+bus : par exemple, un égaliseur dynamique sur la piste 3 qui suit le kick de la
+piste 1.
+
+1. Ouvre les paramètres de l'effet plug-in.
+2. Tourne l'encodeur après la dernière ligne, jusqu'à la page **SIDECHAIN**.
+3. Tourne **K1**, **KEY** : **Off**, une piste de 1 à 16 ou un bus de A à D.
+
+La source est entendue comme par un Compressor piloté par une autre piste : une
+piste telle qu'elle sort de sa chaîne et de son niveau, un bus après sa chaîne.
+Tant que **KEY** est sur **Off**, l'entrée sidechain est muette.
+
+| Format | Entrée sidechain |
+| --- | --- |
+| CLAP | Sa deuxième entrée audio |
+| Effet VST2 à quatre entrées, 32 bits compris | Entrées 3 et 4 |
+| VST3, LV2 | Aucune pour l'instant |
 
 ## Plug-ins MIDI FX
 
@@ -335,7 +425,8 @@ trois suivants.
 | **ERASE**, appui bref | Retire le plug-in de la chaîne |
 
 Sur sa page entière, l'encodeur, son appui et **−** / **+** sont ceux du
-plug-in. Une page peut aussi prendre les appuis brefs sur **MUTE** et
+plug-in. Sur la page entière d'un module Schwung, **SHIFT** + appui sur
+l'encodeur est aussi au module : ouvre la fiche depuis la page MIDI FX. Une page peut aussi prendre les appuis brefs sur **MUTE** et
 **ERASE**, et allumer les pads (les pads d'un kit gardent leurs propres
 lumières). Les pads jouent toujours la piste. Un plug-in sans écran propre y
 montre ses pages de paramètres, et un appui sur l'encodeur ferme la page.
@@ -457,7 +548,8 @@ désigne.
 
 - **Comme effet** : sur une chaîne, le plug-in dessine tout sous les
   emplacements, sans cartes. Appuyer sur l'encodeur ouvre sa page entière ;
-  **B3** ou **SHIFT** + appui revient en arrière. **SHIFT** + **B3** (**OPTIONS**)
+  **B3** ou **SHIFT** + appui revient en arrière (sur la page d'un module
+  Schwung, **B3** seulement). **SHIFT** + **B3** (**OPTIONS**)
   ouvre la fiche de l'emplacement, comme sur tous les effets d'une piste, d'un
   submix, d'un bus, d'une boucle ou du master.
 
@@ -467,6 +559,27 @@ désigne.
 
 - Settings > SCREEN > **Plug-in screens** désactivé : les pages de Perfect'OS
   pour tous les plug-ins.
+
+La page d'un module Schwung (ses menus, ses listes et jusqu'à huit boutons) se
+règle avec les commandes du sampleur, sur **PANEL**, sur la page entière d'un
+effet et sur celle d'un MIDI FX :
+
+| Commande | Action |
+| --- | --- |
+| Encodeur | La page suivante ; dans un menu ou une liste, la ligne suivante |
+| Appui sur l'encodeur | Ouvre ce qui est dessous : un menu, une liste, les sections de la page |
+| **B1** | **BACK** tant qu'un menu, une liste ou les sections sont ouverts : remonte d'un niveau. Tout en haut, **B1** garde son propre rôle. |
+| **K1**–**K3** | Trois des boutons de la page. Les cartes sous la page donnent leur nom ; les pastilles montrent lesquels : 1–3, 4–6, 7–8. Un potentiomètre doit d'abord rejoindre la valeur avant de la changer. Dans une liste, il la fait défiler. Sur un fichier, il ouvre les fichiers du même dossier, et celui où il s'arrête se charge une seconde après. |
+| **−** / **+** | Les trois boutons d'avant ou d'après, sur une page ou sur une page dessinée ouverte par l'appui ; après les derniers, la page suivante (avant les premiers, la page précédente). Dans un menu ou une liste, une ligne. |
+| **SHIFT** + encodeur, appui, **K1**–**K3** | Les fonctions **SHIFT** du module lui-même |
+
+Quand la page demande un texte, pour une recherche ou le nom d'un preset, elle
+ouvre l'écran de Perfect'OS pour taper un nom : **OK** donne le nom à la page,
+**CANCEL** la laisse comme elle était. Un texte que cet écran ne peut pas
+contenir en entier (une lettre accentuée, ou plus de 31 caractères) ouvre à la
+place le clavier du module, pour ne jamais être coupé. L'enregistrement dans My
+Presets utilise encore le clavier du module : l'encodeur choisit une lettre,
+l'appui la tape, **B1** annule.
 
 Fabricants de plug-ins : [Plug-in screens](../../PLUGIN_SCREENS.md).
 
@@ -491,6 +604,294 @@ aussi y copier les dossiers toi-même.
   projets n'ont jamais besoin de l'écran.
 
 Créateurs d'écrans : [Companion screens](../../PLUGIN_COMPANIONS.md).
+
+## Modules Schwung
+
+[Schwung](https://github.com/charlesvestal/schwung) est un système de modules
+pour l'Ableton Move. Ses synthés, ses effets audio et ses effets MIDI jouent
+dans Perfect'OS. Installe-les sur le sampleur lui-même, depuis **Get more** dans
+le sélecteur de plug-ins, ou depuis l'onglet **Plus de plug-ins** (Get more) de
+la page web, puis choisis-les comme un plug-in.
+
+### Installer un module
+
+1. Relie le sampleur à ton ordinateur en USB-C, et partage l'internet de
+   l'ordinateur avec le sampleur (voir
+   [Partager l'internet de ton ordinateur](#partager-linternet-de-ton-ordinateur)).
+2. Ouvre **http://perfectos.local** et clique sur **Plus de plug-ins**
+   (Get more), puis sur **Schwung**. L'onglet affiche le catalogue de Schwung.
+3. Fais une recherche, ou clique sur **Synths**, **Audio FX**, **MIDI FX**,
+   **Installed** ou **Updates** pour réduire la liste.
+4. Clique sur **Install**. Les modules dont il a besoin s'installent d'abord.
+
+Le sampleur installe un module à la fois, sur la carte, et l'onglet montre où il
+en est. Tu peux fermer la page pendant ce temps, et continuer à jouer :
+installer, mettre à jour et supprimer des modules n'arrête pas le morceau. Les
+modules ne s'installent que lorsque la carte est dans le sampleur, pas quand SD
+card access la prête à l'ordinateur.
+
+- **Update** installe la version plus récente d'un module, **Update all**
+  toutes. Les fichiers que tu as ajoutés au dossier d'un module restent.
+- **Remove** supprime de la carte le dossier d'un module, avec les fichiers que
+  tu y as ajoutés, après ta confirmation. Un module dont un autre module
+  installé a besoin reste : supprime d'abord l'autre. Un projet ouvert avec le
+  module continue de le jouer jusqu'à ce que tu fermes le projet. Rouvert, le
+  projet garde l'emplacement du module, muet, avec **NOT INSTALLED** : réinstalle
+  le module et rouvre le projet pour le retrouver avec ses réglages.
+- **Check again** relit le catalogue. Sans internet, l'onglet montre le dernier
+  catalogue que le sampleur a lu, et de quand il date.
+
+Les modules ont besoin d'internet pour être trouvés et installés, pas pour
+jouer. Un module qui utilise lui-même internet, comme Radio Garden, a besoin de
+l'internet de l'ordinateur pendant qu'il joue.
+
+**Install from a file**, sous la liste, accepte l'archive d'un module (`.tar.gz`
+ou `.tgz`) que tu as téléchargée sur l'ordinateur : dépose-la sur la page ou
+clique pour la choisir. Le sampleur n'a pas besoin d'internet pour ça. Les
+modules dont il a besoin ne viennent pas avec : installe-les aussi.
+
+### Installer depuis le sampleur
+
+Le dossier **Schwung** du sélecteur de plug-ins se termine par **Get more**,
+même avant qu'un module soit installé. Appuie sur l'encodeur dessus : le
+sampleur liste les modules de Schwung pour l'emplacement pour lequel tu as
+ouvert le sélecteur. L'instrument d'une piste liste les synthés, un emplacement
+d'effet les effets audio, un emplacement MIDI FX les effets MIDI. Les modules
+déjà installés sont aussi dans la liste et, à la fin, ceux qui ne peuvent pas
+tourner dans cet emplacement, comme ceux qui ne marchent que sur le Move.
+
+- Tourne l'encodeur pour parcourir la liste. Appuie dessus pour lire la
+  description du module : ce qu'il fait, qui l'a créé, sa version et ce dont il
+  a besoin (des fichiers à toi, un Python à lui et sa taille, un autre module
+  qu'il installe d'abord). Tourne l'encodeur pour lire la suite ; appuie de
+  nouveau pour revenir.
+- **B3** (**INSTALL**) installe le module. Sa ligne montre où il en est
+  (**Downloading 1.3 of 3.4 MB**, puis **Installing**). Le morceau continue de
+  jouer. Installe-en d'autres pendant ce temps : ils attendent leur tour
+  (**Queued**). Tu peux aussi quitter la liste ; l'en-tête affiche
+  **Installing** jusqu'à la fin.
+- Une fois un module installé, la même touche affiche **LOAD** : elle charge le
+  module dans l'emplacement pour lequel tu as ouvert le sélecteur. Rien ne se
+  charge tout seul.
+- **B3** affiche **UPDATE** pour un module qui a une version plus récente.
+- **B2** (**REMOVE**) supprime de la carte un module installé, après ta
+  confirmation. Un module dont un autre module installé a besoin reste : le
+  sampleur dit lequel, et tu supprimes celui-là d'abord. Un projet qui joue le
+  module continue comme après une suppression sur la page web.
+- **B1** (**BACK**) revient au sélecteur.
+
+Un module qui ne marche que sur le Move, ou qui ne marche pas sur le sampleur,
+est grisé et dit pourquoi quand tu l'ouvres. Il n'a pas de touche pour
+l'installer.
+
+Sans internet, la liste est le dernier catalogue que le sampleur a lu, et elle
+dit de quand il date. **INSTALL** explique alors comment mettre le sampleur en
+ligne : avec le câble USB branché, et ton ordinateur qui partage son internet
+(voir plus bas). **TRY AGAIN** redemande. Si aucun catalogue n'a encore été lu,
+la liste montre les mêmes étapes.
+
+Sans carte, **Get more** affiche **Needs a card** : les modules sont gardés sur
+la carte.
+
+### Partager l'internet de ton ordinateur
+
+Le sampleur n'a pas de Wi-Fi : il va en ligne par l'ordinateur auquel il est
+relié en USB-C. Active le partage une seule fois. L'onglet **Plus de plug-ins**
+(Get more) montre ces étapes quand le sampleur n'a pas internet.
+
+Partage seulement vers le réseau USB du sampleur : pas vers le Wi-Fi en plus, et
+pas sous forme de pont (bridge). Tous les appareils du réseau vers lequel tu
+partages pourraient atteindre le sampleur.
+
+**macOS**
+
+1. Ouvre **Réglages Système** (**System Settings**), puis **Général**
+   (**General**), puis **Partage** (**Sharing**).
+2. Clique sur le **i** à côté de **Partage Internet** (**Internet Sharing**).
+3. Sous **Partager votre connexion depuis** (**Share your connection from**),
+   choisis comment ton Mac est en ligne, par exemple le Wi-Fi.
+4. Dans la liste des appareils (**To devices using**), active seulement le
+   réseau USB qui est apparu quand tu as branché le sampleur.
+5. Clique sur **Terminé** (**Done**), puis active **Partage Internet**
+   (**Internet Sharing**).
+
+**Windows**
+
+1. Appuie sur Windows+R, tape `ncpa.cpl` et appuie sur Entrée.
+2. Fais un clic droit sur la connexion par laquelle ton ordinateur est en ligne,
+   par exemple le Wi-Fi, et choisis **Propriétés** (**Properties**).
+3. Dans l'onglet **Partage** (**Sharing**), coche la case qui autorise d'autres
+   utilisateurs du réseau à se connecter par la connexion Internet de cet
+   ordinateur (**Allow other network users to connect through this computer's
+   Internet connection**). N'utilise pas les ponts réseau (**Bridge
+   Connections**).
+4. S'il demande une connexion réseau domestique (**Home networking
+   connection**), choisis le réseau USB qui est apparu quand tu as branché le
+   sampleur. Clique sur **OK**.
+
+**Linux**
+
+1. Ouvre les réglages réseau et trouve la connexion filaire qui est apparue quand
+   tu as branché le sampleur (`nm-connection-editor` la montre sur la plupart
+   des bureaux).
+2. Dans ses réglages **IPv4**, mets la méthode sur **Partagé avec d'autres
+   ordinateurs** (**Shared to other computers**) et enregistre.
+3. Coupe cette connexion et rallume-la, ou débranche le câble et rebranche-le.
+
+Le sampleur trouve internet en une minute environ. **Try again** sur l'onglet
+vérifie tout de suite.
+
+- L'adresse de ton ordinateur sur le câble change quand le partage commence ou
+  s'arrête. **http://perfectos.local** s'ouvre dans les deux cas, jusqu'à une
+  minute environ après le changement. Pendant qu'un Mac partage,
+  **http://192.168.155.1** ne s'ouvre pas.
+- Un Mac peut se retrouver sans adresse sur le câble quand tu coupes le partage.
+  Perfect'OS coupe alors le réseau USB du sampleur et le rallume une fois, en une
+  demi-minute environ, comme si tu débranchais le câble. Si perfectos.local ne
+  s'ouvre toujours pas, voir
+  [Dépannage](exit-and-troubleshooting.md#dépannage).
+- Pendant que ton ordinateur partage, la page web ne répond qu'à cet ordinateur.
+  Le partage de fichiers, et Screen Mirror par le réseau tant qu'il est activé,
+  répondent à tous les appareils du réseau vers lequel ton ordinateur partage. Un
+  appareil réglé pour copier les adresses de ton ordinateur pourrait quand même
+  atteindre la page.
+
+### Jouer un module
+
+Les modules installés sont dans le dossier **Schwung** du sélecteur de plug-ins,
+en haut de **PLUGINS** : **Synths**, **Audio FX** et **MIDI FX**, chacun présent
+tant qu'un module de ce type est installé. Leurs lignes affichent **SCHWUNG**.
+
+- Un synthé est l'instrument d'une piste : choisis-le comme n'importe quel
+  [instrument plug-in](#instruments-plug-ins).
+- Un effet audio va sur une chaîne d'effets : ouvre **Plug-ins** dans le
+  sélecteur d'effets, puis **Schwung** (voir
+  [Effets plug-ins](#effets-plug-ins)).
+- Un effet MIDI va dans les MIDI FX d'une piste : la liste MIDI FX contient tous
+  ceux qui sont installés (voir [Plug-ins MIDI FX](#plug-ins-midi-fx)). Dans le
+  sélecteur de plug-ins, il est grisé, avec **MIDI FX only**.
+
+Les modules dessinent leurs propres pages, qui se règlent avec les commandes du
+sampleur (voir [L'écran propre d'un plug-in](#lécran-propre-dun-plug-in)). Le
+projet garde les réglages de chaque module. Comme pour tout plug-in,
+l'annulation (undo) et Motion ne s'appliquent pas aux boutons d'un module. Les
+synthés et les effets audio tournent à 44,1 kHz : à 48 ou 96 kHz, Perfect'OS les
+convertit, comme les plug-ins Open MPC. Les effets MIDI tournent à la fréquence
+de Perfect'OS.
+
+Un module qui écoute l'entrée, comme Belt-In ou Smack-In, entend la source que tu
+as choisie sur Record (**Mic**, **Rear** ou **USB**, gauche ou droite) au gain
+réglé là (voir [Kits et sampling](kits-and-sampling.md)). Cela ne marche que si
+Settings > AUDIO > **Sample rate** est sur 44,1 kHz : à 48 ou 96 kHz, il n'entend
+que du silence. Avec **Resample** ou une piste comme source, il n'entend que du
+silence aussi, et les effets de l'entrée ne sont pas dans ce qu'il entend.
+
+Les gros synthés faits pour le Move, comme Helm, Vial et Surge XT, peuvent
+prendre presque toute la puissance du sampleur : si le son craque, joue moins de
+notes ou [gèle la piste](tracks.md#geler-une-piste).
+
+### Webstream
+
+Webstream cherche dans YouTube, SoundCloud, archive.org et Freesound, fouille
+les bacs à disques de Discogs, et joue ce qu'il trouve. Il a besoin de Python à
+chaque recherche et à chaque lecture, et le sampleur n'en a pas : Webstream vient
+donc avec son propre Python. L'installer installe aussi ce Python, dans son
+dossier sur la carte. Ses **Details** disent ce qui vient avec : environ 26 Mo de
+plus à télécharger, et environ 41 Mo sur la carte. Mettre Webstream à jour
+retélécharge ce Python ; supprimer Webstream le supprime. Perfect'OS le prépare
+une fois, pendant l'installation, qui dure donc un peu plus longtemps que le
+téléchargement. Cette préparation prend environ 160 Mo de la mémoire du sampleur
+pendant un moment, en plus des 300 Mo que Perfect'OS garde libres ; s'ils
+manquent, l'installation s'arrête avec **Not enough memory to prepare its
+Python** : réessaie avec moins de modules et de plug-ins chargés.
+
+Un Webstream installé par une version plus ancienne de Perfect'OS, ou copié sur
+la carte, n'a pas de Python : il se charge, mais ne peut ni chercher ni jouer. Sa
+ligne le dit : clique sur **Install again**.
+
+Webstream a besoin de l'internet de l'ordinateur (voir
+[Partager l'internet de ton ordinateur](#partager-linternet-de-ton-ordinateur))
+pendant qu'il cherche et joue : il contacte les sites où il cherche et, pendant
+son installation, GitHub, d'où vient son Python. Même installé depuis un fichier,
+il va chercher son Python : partage donc internet d'abord.
+
+Deux de ses sources ont besoin d'une clé à toi, gratuite, à taper dans les
+réglages du module : dans l'onglet **Plus de plug-ins** (Get more), sous
+**Schwung**, clique sur **Details** sur la ligne de Webstream, tape-la sous
+**Settings**, puis clique sur **Save**. Perfect'OS la garde sur la carte, dans le
+dossier `secrets` de Webstream, et ne la montre plus ; **Clear** la supprime.
+Mettre Webstream à jour la garde. Webstream la lit à son démarrage : une clé que
+tu enregistres sert donc à partir du prochain chargement de Webstream.
+
+- **Crate Dig** a besoin d'un jeton (token) Discogs : sans lui, Discogs refuse
+  ses recherches. L'aide de Webstream le dit facultatif, mais sur le sampleur il
+  ne l'est pas. Crée-le sur discogs.com, une fois connecté : **Settings**,
+  **Developers**, **Generate new token**. Tape-le sous **Discogs Token**.
+- **Freesound** a besoin d'une clé d'API. Demande-la, une fois connecté à
+  freesound.org, sur freesound.org/apiv2/apply, puis tape-la sous
+  **FreeSound API Key**.
+
+YouTube, SoundCloud et archive.org n'ont besoin d'aucune clé.
+
+Webstream est gros : à son chargement, ses programmes (ffmpeg, son Python et les
+autres) sont copiés dans la mémoire du sampleur, environ 390 Mo. S'il affiche
+**Not enough memory for it**, voir
+[Quand un module ne se charge pas](#quand-un-module-ne-se-charge-pas).
+
+### Où les modules rangent leurs fichiers
+
+Les modules, et tout ce qu'ils enregistrent, sont sur la carte dans
+`PerfectOS/Schwung`, jamais dans la mémoire interne du sampleur. Sans carte, rien
+ne s'installe.
+
+| Dossier | Contenu |
+| --- | --- |
+| `PerfectOS/Schwung/modules/` | Les modules, un dossier chacun, dans `sound_generators`, `audio_fx` et `midi_fx` |
+| `PerfectOS/Schwung/presets/` | Ce que tu enregistres dans **My Presets** d'un module, un dossier par module |
+| `PerfectOS/Schwung/UserData/` | Ce que les modules gardent à côté de Schwung sur le Move, comme `UserLibrary` |
+| `PerfectOS/Schwung/` | Les réglages et les données que les modules enregistrent, dans `config`, `cache` et d'autres dossiers |
+
+Un module qui a besoin de fichiers à toi (banques de sons, copies de ROM,
+samples) le dit sur sa ligne dans l'onglet, avec le dossier où les mettre : son
+propre dossier, `PerfectOS/Schwung/modules/<kind>/<module>/`. Une fois le module
+installé, **Open the folder in Files** ouvre ce dossier dans l'onglet
+**Fichiers** (Files). Copie les fichiers là, ou avec SD card access ou le partage
+de fichiers. Les modules qui lisent la User Library du Move la trouvent dans
+`PerfectOS/Schwung/UserData/UserLibrary`.
+
+### Ce qui ne marche pas sur le sampleur
+
+- **Move only** : les modules de type « tool » et « overtake » prennent le
+  contrôle des pads, des pas et de l'écran du Move. L'onglet les liste à la fin,
+  sous **Move only**, et ne les installe pas.
+- **Can't run here** : quelques modules affichent ceci sur leur ligne, avec la
+  raison. Par exemple, l'un fait planter Perfect'OS, un autre a besoin d'une
+  partie du Move que le sampleur n'a pas, ou d'un Schwung plus récent que celui
+  de Perfect'OS. L'onglet ne les installe pas. Structor, StreamRTSP et AirPlay en
+  font partie. Le sampleur n'a pas Avahi, dont AirPlay a besoin.
+
+### Quand un module ne se charge pas
+
+Le sélecteur montre en grisé un module qui ne peut pas se charger, avec la
+raison. Un module qui ne s'ouvre pas affiche **WON'T OPEN** sur sa page, avec la
+raison. Un emplacement dont le module n'est plus sur la carte affiche
+**NOT INSTALLED**, sur la page FX, la page MIDI FX et la page du module.
+**WON'T OPEN** concerne un module qui est bien là mais ne s'ouvre pas.
+
+- **NOT INSTALLED** : le dossier du module n'est pas sur la carte, par exemple
+  parce qu'il a été supprimé, ou que c'est une autre carte. Remets-le, ou
+  installe-le de nouveau (voir [Installer un module](#installer-un-module)),
+  puis recharge le projet. L'emplacement garde ses réglages en attendant.
+
+- **Not enough memory for it** : un module est copié dans la mémoire du sampleur
+  quand il se charge, et Perfect'OS garde 300 Mo libres. La plupart des modules
+  sont petits ; Radio Garden prend environ 133 Mo, Webstream environ 390 Mo.
+  Retire les modules ou les plug-ins dont le projet n'a pas besoin (un module
+  chargé sur deux pistes n'est copié qu'une fois), puis choisis-le de nouveau.
+- **Needs Schwung's v2 API** : le module est fait pour un Schwung plus ancien.
+  Cherche une version plus récente du module.
+- **No dsp library** : il manque au dossier du module le code qui fait son son.
+  Installe-le de nouveau.
 
 ## Neural Amp Modeler
 

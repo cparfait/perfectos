@@ -58,10 +58,21 @@ escolhida).
 **Um plug-in não carrega.** O seletor mostra o motivo, por exemplo "Windows and Mac
 builds only". O Perfect'OS só corre builds para Linux ARM. Um plug-in que carrega mas
 não consegue abrir mostra **WON'T OPEN** ou **MISSING LIBRARY** na página **EDIT** do
-Stage. Se um plug-in de 32 bits falhar, a sua página diz **STOPPED**: escolhe-o outra
-vez para o reabrir. Um plug-in com **Stopped Perfect'OS** na sua linha parou o
-Perfect'OS enquanto a lista olhava para ele (vê
-[Plug-ins de instrumento](plug-ins.md#plug-ins-de-instrumento)).
+Stage. Um slot cujo plug-in ou módulo já não está no cartão mostra
+**NOT INSTALLED**: volta a pô-lo, ou instala-o outra vez, e depois carrega o
+projeto de novo. Se um plug-in de 32 bits falhar, a sua página diz **STOPPED**:
+escolhe-o outra vez para o reabrir. Um plug-in com **Stopped Perfect'OS** na sua
+linha parou o Perfect'OS enquanto a lista olhava para ele (vê
+[Plug-ins de instrumento](plug-ins.md#plug-ins-de-instrumento)). Para um módulo
+Schwung, vê [Quando um módulo não carrega](plug-ins.md#quando-um-módulo-não-carrega).
+
+**perfectos.local não abre depois de um Mac deixar de partilhar a internet.** O
+Mac pode ficar sem endereço no cabo. Quando nada no cabo responde à MPC depois de
+a partilha parar, o Perfect'OS desliga a rede USB da MPC durante cinco segundos e
+volta a ligá-la, uma vez, como faria se desligasses o cabo. Isto acontece cerca de
+meio minuto depois de desligares a partilha, sem teres de premir nada. Se
+perfectos.local continuar sem abrir, desliga o cabo USB-C, espera uns segundos e
+volta a ligá-lo.
 
 **Um instrumento ou um sample longo carrega devagar.** Os samples FLAC, Ogg, AIFF e
 SoundFont de um instrumento, e os samples longos MP3, FLAC, Ogg e AIFF, são

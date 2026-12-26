@@ -15,15 +15,15 @@ Previous: [退出和故障排除](exit-and-troubleshooting.md) · [Contents](../
 | **NOTE REPEAT** | 轻点锁定，按住是临时的。按住时：**B1**–**B3** 选速率（1/8、1/16、1/32；加 **SHIFT**：三连音）；锁定时，只在 Roll 和 Step Edit（PLAY 上的打击垫）里这样。在 Roll 上：对标记的音符做连击。在 Song 上：把片段重复到下一个标记。 | 在 Roll 和 Step Edit 上：把琶音写成音符 |
 | **CHOP** | 切最后一个打击垫；在 Chop 上，回到 Trim。在 Roll 和 Step Edit 上：切分音符。在 Song 上：切分片段。 | Note On / One Shot。在 Roll 和 Step Edit 上：连奏。 |
 | **MUTE** | 静音模式。轻点锁定，按住是临时的。在 Roll 上：把标记的音符静音。在混音台的 FX 上：把亮着的效果关闭或打开。 | 取消全部静音 |
-| **LOOP** | 循环最后一个打击垫。在 Roll 和 Step Edit 上：循环视野内的小节。在 Song 上：先设循环的第一小节，再设它的最后一小节（在片段上按两次：片段的小节）。按住：打击垫控制 Looper。和 **16 LEVELS** 一起：打开 Looper。 | Reverse（在 Roll 和 Step Edit 上是音符；在 Clips 上是音轨的方向 FWD、REV、RND）。按住 0.5 秒：打开或关闭 Looper。 |
+| **LOOP** | 循环最后一个打击垫：On、Ping-pong、Quantum、Off。在 Roll 和 Step Edit 上：循环视野内的小节。在 Song 上：先设循环的第一小节，再设它的最后一小节（在片段上按两次：片段的小节）。按住：打击垫控制 Looper。和 **16 LEVELS** 一起：打开 Looper。 | Reverse（在 Roll 和 Step Edit 上是音符；在 Clips 上是音轨的方向 FWD、REV、RND）。按住 0.5 秒：打开或关闭 Looper。 |
 | **16 LEVELS** | 打开或关闭 16 Levels。按住：**K1**–**K3** 它的设置，**−** / **+** 它的八度，**B1** **SCALE**，**B2** **CHORDS**；在 Chords 上 **B2** **FILE**，**B3** **SET**。 | 16 Levels 类型 |
-| **SAMPLE SELECT** | 在鼓组或 keygroup 音轨上是采样浏览器，在插件音轨上是插件选择器，在 MIDI 音轨上是声音。在 Step Edit 上按住一步时：这一步用的打击垫上的声音。再按一次：关闭它。 | Save Sample。在浏览器里：Save Bank。在 MIDI 音轨上：Save sound。 |
+| **SAMPLE SELECT** | 在鼓组或 keygroup 音轨上是采样浏览器，在插件音轨上是插件选择器，在 MIDI 音轨上是声音。在 Step Edit 上按住一步时：这一步用的打击垫上的声音。再按一次：关闭它。 | Save Sample：会要求输入名字。在浏览器里：Save Bank。在 MIDI 音轨上：Save sound。 |
 | **TAP TEMPO** | 敲击速度。按住 + 转轮：速度。单独按住：Tempo 页面；在那里再按住：关闭它。 | 节拍器 Off、On、Rec |
 | 转轮按下 | 打开，或下一张卡片（松手时生效）。按住：Menu。 | 返回 |
 | **−** / **+** | 八度、库或列表。在 Stage 的 **FX** 和 **MIDI FX** 上：前一个或后一个效果。在 Motion 上：当前的通道。在混音台上：按住时，是卡片（**+**）或通道条（**−**）。 | 撤销 / 重做。按住 **SHIFT** + **−**：撤销列表。 |
-| **SAMPLE RECORD** | 在鼓组上：录到一个打击垫上。在 keygroup、插件或 MIDI 音轨上：PRINT 表单。在音频音轨上：它的 **INPUT**。按住 **SEQ** 时：冻结片段。 | Audio Recall |
+| **SAMPLE RECORD** | 在鼓组上：录到一个打击垫上。在 keygroup、插件或 MIDI 音轨上：把你弹的录成音符。在音频音轨上：它的 **INPUT**。按住 **SEQ** 时：冻结片段。 | Audio Recall：鼓组上录到打击垫，keygroup、插件或 MIDI 音轨上录成音符 |
 | **SEQ RECORD** | 待命或停止录音 | Recall |
-| **STOP** | 停止。停止状态下再按：all notes off。 | All notes off |
+| **STOP** | 停止。停止状态下再按：all notes off，插件效果的循环和尾音也结束。 | All notes off。停止状态下尾音也结束。 |
 | **PLAY** | 从头播放（在 Song 上，从光标处）。播放时按住：Fill。 | 继续 |
 
 Roll 里标记的音符在[片段编辑器](sequencing.md#片段编辑器)里讲。灯光秀在[灯光秀](basics.md#灯光秀)里讲。

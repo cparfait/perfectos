@@ -142,7 +142,7 @@ def is_glyph(toks):
     t = ternary(toks)
     if t:
         return is_glyph(t[1]) and is_glyph(t[2])
-    return re.fullmatch(r"(?:ui::)?Icon::\w+|(?:\w+(?:\.|->))*\w*glyph\w*(?:\(.*\))?", "".join(toks)) is not None
+    return re.fullmatch(r"(?:melodee::)?(?:ui::)?Icon::\w+|(?:\w+(?:\.|->))*\w*glyph\w*(?:\(.*\))?", "".join(toks)) is not None
 
 
 def balanced(toks):

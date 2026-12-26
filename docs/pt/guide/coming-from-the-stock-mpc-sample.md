@@ -68,7 +68,7 @@ mixer e a Song (ver [Basic e Full](settings.md#basic-e-full)).
 | Os projetos estão na unidade interna. | Os projetos do Perfect'OS estão no cartão, em `PerfectOS/Projects`. Na lista de projetos, **B2** (**INTERNAL**) mostra a unidade interna. Os projetos originais abrem como cópias (ver [Projetos da MPC Sample](projects-and-files.md#projetos-da-mpc-sample)). |
 | **SHIFT** + **KNOB FX** (FX Select) escolhe os efeitos de pad. | **SHIFT** + **KNOB FX** abre as cadeias de efeitos: Track, Bus, Master e, num kit, Pad. |
 | **SHIFT** + **SEQ RECORD** traz o último loop para a sequência. | **SHIFT** + **SEQ RECORD** (Recall) coloca a última frase que tocaste em cada pista no próximo clip vazio dessa pista. |
-| **SAMPLE RECORD** grava um sample. | Num kit, o mesmo. Numa pista keygroup, plug-in ou MIDI, **SAMPLE RECORD** abre a folha **PRINT**, que congela a pista em áudio (ver [Congelar uma pista](tracks.md#congelar-uma-pista)). Numa pista de áudio abre o **INPUT** da pista. |
+| **SAMPLE RECORD** grava um sample. | Num kit, o mesmo. Numa pista keygroup, plug-in ou MIDI grava como notas o que tocas ou cantas (ver [Gravar um instrumento ou uma voz como notas](instrument-and-midi-tracks.md#gravar-um-instrumento-ou-uma-voz-como-notas)). Numa pista de áudio abre o **INPUT** da pista. |
 | Não tem looper. | Prime **LOOP** e **16 LEVELS** em simultâneo para abrir o **Looper** (em Full). |
 | Não tem mixer. | Prime **PAD FX** e **KNOB FX** em simultâneo para abrir o [mixer](mixer-and-effects.md#o-mixer): todas as pistas, submisturas, buses, a entrada e o master, com sends, efeitos, EQ e um compressor. |
 | Desliga-se com **POWER**. | Uma pressão curta em **POWER** abre o ecrã Exit: ficar, desligar ou voltar à aplicação original. |

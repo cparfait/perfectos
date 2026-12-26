@@ -600,6 +600,103 @@ ingangen aan de achterkant gebruikt, toont een track die op **Mic** staat **IN U
 MIDI-tracks kunnen Rear L en Rear R nemen. Input Config en audiotracks volgen
 dezelfde regel.
 
+## Neem een instrument of een stem op als noten
+
+Op een plug-in-, keygroup- of MIDI-track luistert Record naar wat je speelt of
+zingt en schrijft het als noten in een clip van de track.
+
+1. Kies de track en druk op **SAMPLE RECORD**.
+2. Kies de ingang met **K1** (**SOURCE**), de lengte met **K2**
+   (**REC LENGTH**) en het niveau dat de opname start met **K3**
+   (**THRESHOLD**), zoals [op een kit](kits-and-sampling.md#een-sample-opnemen).
+3. Druk op **SHIFT** + **B1** (**NOTES**) en stel in wat je speelt (hieronder).
+   **SHIFT** + **B1** nog eens brengt **SOURCE** terug.
+4. Druk op de encoder en speel. De opname begint bij de drempel; druk nog eens om
+   meteen te beginnen.
+5. Druk op de encoder of op **STOP** om te stoppen. Met een **REC LENGTH** stopt
+   de opname vanzelf.
+
+![A take on a plug-in track](../../images/screens/record_notes_take.png)
+
+De noten gaan naar de gekozen clip als die leeg is, anders naar de volgende lege.
+Ze worden niet gequantized. Eén keer **UNDO** haalt ze er weer uit. Een opname
+kan 60 seconden lang zijn, en het geluid ervan wordt niet bewaard.
+
+| **NOTES** | Waarden |
+| --- | --- |
+| **K1** (**SOUND**) | **Voice**, **Guitar**, **Bass**, **Piano**, of **Other** voor een fluit, een trompet en de rest. |
+| **K2** (**PLAY**) | **Mono**: één noot tegelijk. **Poly**: akkoorden. Voice is altijd Mono. |
+| **K3** (**BENDS**) | **Off**: een opgedrukte snaar is één noot, op de toonhoogte waarop hij begint. **Steps**: elke halve toon die een bend vasthoudt is een eigen noot. **Bend**: één noot, met de bend in de pitch-bend-baan van de clip. Piano is altijd Off. |
+| **SHIFT** + **K3** (**RANGE**) | Hoe ver **Bend** reikt: 2, 3, 4 of 12 halve tonen. Stel het in op het pitch-bend-bereik van de synth. Dat van een keygroup is altijd 2. |
+
+Akkoorden zijn een ruwe versie. Reken erop dat sommige noten ontbreken of fout
+zijn, en corrigeer ze op [Roll](sequencing.md#de-clipeditors). **Piano** en
+**Guitar** krijgen de meeste akkoordnoten goed, en enkele lijnen komen
+nauwkeuriger uit dan akkoorden. Bij **Poly** schrijft **Bend** alleen een bend
+als er één noot alleen klinkt.
+
+### Gitaar en Piano duren langer
+
+Met **SOUND** op **Guitar** of **Piano** vindt een netwerk dat op dat instrument
+is getraind de noten. Het draait op de MPC zelf en stuurt niets ergens heen.
+
+- Een opname heeft ongeveer zijn eigen lengte nodig om gelezen te worden, in een
+  druk project tot het dubbele. De bovenste regel toont het percentage. De andere
+  geluiden hebben een paar seconden nodig.
+- Je kunt Record verlaten en doorwerken. De noten gaan in de clip als ze klaar
+  zijn.
+- Druk op de encoder om het af te breken. De opname is dan weg.
+- Zegt de melding **basic**, zoals in **A1 · 12 basic**, dan is het netwerk niet
+  gedraaid en zijn de noten gevonden zoals bij de andere geluiden. Het project
+  laat te weinig geheugen vrij (er is ongeveer 600 MB nodig), of de map `notes`
+  ontbreekt in `autorun/perfectos` op de kaart.
+
+### Na de opname
+
+Het plaatje toont de noten boven het geluid. Zwakke noten die zijn weggelaten,
+staan als omtrekken. De draaiknoppen wijzigen de clip die de opname maakte:
+
+- **K1** (**SENSITIVITY**): draai omhoog om de zwakke noten erbij te halen,
+  omlaag om er meer weg te laten. Zegt de melding **Only faint notes**, dan staat
+  er nog niets in de clip: draai omhoog.
+- **K2** (**PLAY**) en **K3** (**BENDS**), zoals hierboven.
+- **SHIFT** + **B1** gaat door naar **SOUND**, dan naar **SOURCE**. Een nieuwe
+  **SOUND** of **PLAY** leest de opname opnieuw.
+
+Dit geldt tot de volgende opname, of tot je Record verlaat of een andere track
+kiest. Bewerk je de clip zelf, dan laten de draaiknoppen hem los.
+
+### Een frase die je al speelde
+
+**SHIFT** + **SAMPLE RECORD** (Audio Recall) maakt van de laatste frase van de
+ingang noten, met dezelfde instellingen. Het reikt zo ver terug als
+**Recall length** in Settings, hoogstens 60 seconden.
+
+### De track live spelen met een gitaar of bas
+
+Met **LIVE** aan bespeelt de gitaar of bas op de ingang de track terwijl je
+speelt.
+
+1. Druk op Record op **SHIFT** + **B1** (**NOTES**) en zet **SOUND** op
+   **Guitar** of **Bass**. **LIVE** werkt met deze twee.
+2. Druk op **SHIFT** + **B3** (**LIVE**) en speel één noot tegelijk, geen
+   akkoorden.
+3. Spelen zachte noten niet, zet **THRESHOLD** lager. Speelt ruis noten, zet hem
+   hoger.
+
+Het scherm toont de noot, hoe ver die van de toon af zit, en de laatste acht
+noten.
+
+- Met **SEQ RECORD** aan gaan de noten in de clip, zoals bij pads.
+- **SENSITIVITY**: hoger is sneller, met meer foute noten. Druk op **SHIFT** +
+  **B1** met **LIVE** aan tot het verschijnt.
+- Lage noten worden langzamer gevonden dan hoge, dus een bas reageert later dan
+  een gitaar.
+- Een opgedrukte snaar speelt de dichtstbijzijnde noten. **PLAY** en **BENDS**
+  doen hier niets.
+- **SHIFT** + **B3** nog eens stopt het. Ook Record verlaten, een opname starten
+  of een andere track kiezen doet dat.
+
 ---
 
 Vorige: [Plug-ins](plug-ins.md) · [Inhoud](../GUIDE.md) · Volgende: [Audiotracks](audio-tracks.md)

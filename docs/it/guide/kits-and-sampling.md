@@ -473,6 +473,12 @@ chiude la scheda senza salvare.
 
 Un banco da un file sostituisce tutti i 16 pad del banco in cui va.
 
+Un file di banco contiene i nomi dei suoi campioni, non i campioni. Quando uno
+non è più dov'era, Perfect'OS cerca sulla scheda un file con lo stesso nome, come
+per un progetto (vedi
+[Campioni spostati prima](projects-and-files.md#campioni-spostati-prima)). Un
+campione che non è più sulla scheda resta muto.
+
 Su un kit senza ancora suoni, **LOAD KIT** si apre su **WHOLE KIT**: premi di
 nuovo per caricarlo tutto, oppure scegli dei banchi. Un kit MPC con un solo
 banco riempito si carica subito.
@@ -875,6 +881,10 @@ o è fermo non tiene occupato il suo ingresso.
 Per campionare una traccia di Perfect'OS, scegli **Track** come sorgente.
 Durante la take i pad suonano quella traccia.
 
+Su una traccia plug-in, keygroup o MIDI, **SAMPLE RECORD** registra invece quello
+che suoni come note. Vedi
+[Registrare uno strumento o una voce come note](instrument-and-midi-tracks.md#registrare-uno-strumento-o-una-voce-come-note).
+
 ## Audio Recall e Resample
 
 - **Audio Recall** (**SHIFT** + **SAMPLE RECORD**): l'ingresso è sempre
@@ -883,7 +893,8 @@ Durante la take i pad suonano quella traccia.
   **SHIFT** è tenuto premuto). Il buffer è lungo 25 secondi; imposta **Recall
   length** in Settings (**SAMPLING**) su 1, 2 o 4 minuti per averne di più.
   Un buffer più lungo prende più memoria (4 minuti a 48 kHz: circa 92 MB), e
-  una nuova lunghezza fa partire il buffer vuoto.
+  una nuova lunghezza fa partire il buffer vuoto. Su una traccia plug-in,
+  keygroup o MIDI la frase diventa note in una clip.
 - Con **Resample** come sorgente di Input Config, il buffer registra il mix
   prima di **MAIN VOLUME**: le clip che suonano, i cambi di effetti e di
   campioni mentre li fai, e un ingresso che monitori attraverso una traccia
@@ -898,9 +909,14 @@ Durante la take i pad suonano quella traccia.
   [Auto sample di un plug-in](instrument-and-midi-tracks.md#auto-sample-di-un-plug-in)).
 - **Trim Sample** (**SHIFT** + **Pad 13**): salva la regione del pad come
   nuovo file in `PerfectOS/Samples/Edits` e imposta il pad su tutta intera.
-- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): salva subito la regione del
-  pad come file WAV in `PerfectOS/Samples`, con il nome del suo campione (con
-  un numero quando quel nome è già usato), come fa Trim Sample.
+- **Save Sample** (**SHIFT** + **SAMPLE SELECT**): salva il pad come nuovo
+  campione per qualsiasi progetto. Scrivi un nome e premi **B3** (**SAVE**). Il
+  file WAV va in `PerfectOS/Samples`, con un numero quando quel nome è già usato.
+  I layer del pad, l'intonazione, il warp, gli inviluppi, il filtro, Cloud e i
+  suoi effetti propri sono nel file, come se lo colpissi una volta a piena forza.
+  Volume, panoramica e mandate no. Il pad non cambia. Il file di un pad in loop
+  suona il loop due volte: riaccendi **LOOP** dove lo usi. Un pad più lungo di 2
+  minuti viene salvato senza le sue impostazioni.
 
 ## Stems
 
@@ -1037,11 +1053,39 @@ strumento suona alla sua intonazione reale.
 
 Agiscono sull'ultimo pad da qualsiasi pagina:
 
-- **LOOP**: accende o spegne il loop del pad.
+- **LOOP**: il loop del pad. Ogni pressione passa al successivo: **On**,
+  **Ping-pong**, **Quantum**, **Off**.
 - **SHIFT** + **LOOP**: inverte il pad.
 - **SHIFT** + **CHOP**: passa tra Note On (suona finché è tenuto premuto) e
   One Shot.
 - **SHIFT** + **Pad 15** (Warp): Time stretch o Pitch per il kit.
+
+**On** suona fino a **END** e ricomincia dal punto di loop.
+
+**Ping-pong** suona fino a **END**, torna indietro al punto di loop e riparte in
+avanti. Quando gira non ha bisogno di dissolvenza incrociata, quindi **SHIFT** +
+**K3** su **PLAY** è vuoto.
+
+**Quantum** tiene la fine del suono. L'attacco e il decadimento suonano come
+registrati, poi la coda continua al livello che aveva, finché il pad suona: finché
+non lasci in modo Note On, finché non colpisci di nuovo il pad in One Shot. Usalo
+per trasformare una nota di basso, un accordo o un piatto in un suono tenuto.
+
+- **END** su **TRIM** decide dove si tiene la coda. Spostalo prima per una coda
+  più forte e più brillante.
+- Perfect'OS trova il loop da solo, e di nuovo quando sposti **START** o **END**.
+  **TRIM** mostra come una fascia la parte tenuta. Il file del campione non
+  cambia.
+- Un suono senza una coda da tenere, come un colpo breve, mostra **No loop** e
+  suona una volta. Lo stesso vale per un pad invertito e per uno con **CLOUD**
+  acceso.
+- Su un pad con più layer, si tiene solo il layer 1.
+
+**TRIM** mostra il loop del pad in basso a sinistra: un anello per **On**, due
+frecce per **Ping-pong**, **∞** per **Quantum**. Un progetto MPC 3 esportato da
+Song ha questi ultimi due come loop semplici.
+
+![TRIM: un loop Quantum tiene la coda](../../images/screens/trimquantum.png)
 
 ---
 

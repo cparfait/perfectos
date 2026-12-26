@@ -276,10 +276,11 @@ fest. Die Karte **K1** zeigt **Free**.
 - Wenn du im ersten Achtel eines Takts drückst, endet der Clip am Taktstrich,
   den du gerade passiert hast. Was du nach dem Strich gespielt hast, rückt an
   den Anfang.
-- Wenn andere Spuren Clips mit Noten spielen, übernimmt ein Free-Clip die
-  Länge des längsten davon, und **K1** zeigt diese Länge. Free wird dann nicht
-  angeboten: Die erste Aufnahme legt die Länge fest, und die anderen Spuren
-  folgen ihr.
+- Wenn andere Spuren Clips mit Noten spielen, übernimmt ein neuer Clip die
+  Länge des längsten davon, und **K1** zeigt diese Länge. Um ihn stattdessen
+  Free aufzunehmen, dreh **K1** unter 1 Takt: Die Karte zeigt **Free**, und die
+  Aufnahme wächst ab dem laufenden Takt. Der Clip bleibt Free, wenn du ihn
+  erneut startest.
 - Ein Clip, den du auf Clips oder bei gehaltener **SEQ** startest, übernimmt
   die Länge des laufenden Clips, wie bisher.
 - Dreh **K1** auf eine Anzahl Takte oder nimm Half oder Double Seq, um die
@@ -328,7 +329,9 @@ Roll ist eine Piano-Roll. Auf einem Kit ist jede Zeile ein Pad.
   nach hoch, dann weiter zum nächsten Schritt. **−** / **+** gehen durch den
   Akkord im Schritt und bewegen dann die Tonhöhe des Cursors um einen
   Halbton.
-- Die Note unter dem Cursor ist weiß und steht im Kopf mit Namen.
+- Die Note unter dem Cursor ist weiß und steht im Kopf mit Namen. Das Lineal
+  zeigt die Position des Cursors in der Farbe der Spur: Takt, Beat und Schritt
+  (**3.4.2**).
 - Um Noten mit den Pads zu schreiben, stopp und drück **SEQ RECORD** (sein
   Licht blinkt). Ein Pad schreibt dann eine Note an den Cursor, einen Schritt
   lang. Drück **SEQ RECORD** noch einmal, wenn du fertig bist. **PLAY**, während
@@ -513,7 +516,7 @@ In beiden Modi:
 - **B1** schaltet durch die Kartensätze: **NOTE**, **LOCK** (die Motion-Lanes,
   die auf dem Schritt der Eingabemarke festgelegt sind; **ERASE** + Regler
   löscht eine), **TRIG**, auf einem Kit oder einer Keygroup **SOUND** (siehe
-  [Der eigene Sound eines Schritts](#der-eigene-sound-eines-schritts)) und auf einem Kit
+  **Der eigene Sound eines Schritts** unten) und auf einem Kit
   oder einer Drums-Lane **EUCLID**.
 - **TRIG**: **K1** Ratchet (1–8 Schläge), **K2** Ramp, **K3** Trig-Bedingung
   (Always, n:m, Fill, First, Pre, Nei und ihre Gegenteile). Auf einem Kit
@@ -836,6 +839,12 @@ ein: was der Clip tut, nachdem er eine Weile gespielt hat.
   wird, geht zurück zum Clip vor beiden. War die Spur vorher aus oder
   gestoppt, wird sie wieder still. Wenn vorher nichts gespielt wurde, spielt
   der Clip weiter.
+  Next, Previous und Any gehen durch die Clips der Spur mit Noten. Ein leerer
+  Clip zählt auch, wenn er eine eigene Folgeaktion hat: Die Spur ist so lange
+  still, wie **AFTER** sagt. Bei eingeschalteten **Scenes** halten Next und
+  Previous auch auf einem leeren Clip, den eine Szene neben Clips mit Noten
+  anderer Spuren hält. Ohne eigene Folgeaktion bleibt die Spur dort still, bis du
+  eine Szene oder einen Clip startest.
 - **K2** (**AFTER**): nach 1–64 Takten oder 1–64 Durchläufen.
 - **K3** (**CHANCE**): die Wahrscheinlichkeit der ersten Aktion. **SHIFT** +
   **K1** (**OR**) legt die zweite Aktion fest.
@@ -891,8 +900,9 @@ Bei **Scenes** auf On öffnet **SEQ** **Scenes**. Drück auf Clips **B1**.
 
 ## Tempo
 
-Tipp **TAP TEMPO** an, um das Tempo durch Tippen einzustellen. Halte **TAP
-TEMPO** und dreh den Drehregler, um es in ganzen BPM einzustellen, wie in der
+Tipp **TAP TEMPO** an, um das Tempo durch Tippen einzustellen. Bei **BPM per
+clip** an stellen die Taps das BPM des spielenden Clips ein, und das Display
+zeigt, welcher: **A2 · 128.5 BPM**. Halte **TAP TEMPO** und dreh den Drehregler, um es in ganzen BPM einzustellen, wie in der
 Original-App: Die Seite **Tempo** erscheint, solange du hältst, und geht
 zurück, wenn du loslässt.
 

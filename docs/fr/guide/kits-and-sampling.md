@@ -551,6 +551,12 @@ Un kit qui n'a qu'une banque remplie passe directement au nom. **B1**
 
 Une banque venue d'un fichier remplace les 16 pads de la banque où elle va.
 
+Un fichier de banque contient le nom de ses samples, pas les samples
+eux-mêmes. Quand l'un d'eux n'est plus à sa place, Perfect'OS cherche sur la
+carte un fichier du même nom, comme pour un projet (voir
+[Les samples d'un projet](projects-and-files.md#les-samples-dun-projet)). Un
+sample qui n'est plus sur la carte reste muet.
+
 Sur un kit qui n'a encore aucun son, **LOAD KIT** s'ouvre sur **WHOLE KIT** :
 appuie de nouveau pour tout charger, ou choisis des banques. Un kit MPC qui
 n'a qu'une banque remplie se charge tout de suite.
@@ -991,6 +997,10 @@ réglages.
 Pour sampler une piste Perfect'OS, choisis **Track** comme source. Pendant la
 prise, les pads jouent cette piste.
 
+Sur une piste plug-in, keygroup ou MIDI, **SAMPLE RECORD** enregistre plutôt
+ce que tu joues sous forme de notes. Voir
+[Enregistrer un instrument ou une voix en notes](instrument-and-midi-tracks.md#enregistrer-un-instrument-ou-une-voix-en-notes).
+
 ## Audio Recall et Resample
 
 - **Audio Recall** (**SHIFT** + **SAMPLE RECORD**) : l'entrée est toujours
@@ -1001,7 +1011,8 @@ prise, les pads jouent cette piste.
   25 secondes ; règle **Recall length** dans Settings (**SAMPLING**) sur 1, 2
   ou 4 minutes pour en avoir plus. Une mémoire plus longue prend plus de
   mémoire vive (4 minutes à 48 kHz : environ 92 Mo), et une nouvelle durée
-  repart d'une mémoire vide.
+  repart d'une mémoire vide. Sur une piste plug-in, keygroup ou MIDI, la
+  phrase devient des notes dans un clip.
 - Avec **Resample** comme source dans Input Config, la mémoire tampon
   enregistre le mix avant **MAIN VOLUME** : les clips qui jouent, les
   changements d'effets et de samples au moment où tu les fais, et une entrée
@@ -1020,9 +1031,16 @@ prise, les pads jouent cette piste.
 - **Trim Sample** (**SHIFT** + **Pad 13**) : enregistrer la région du pad comme
   nouveau fichier dans `PerfectOS/Samples/Edits` et régler le pad sur tout ce
   fichier.
-- **Save Sample** (**SHIFT** + **SAMPLE SELECT**) : enregistrer tout de suite
-  la région du pad comme fichier WAV dans `PerfectOS/Samples`, nommé d'après
-  son sample (avec un numéro si ce nom est déjà pris), comme Trim Sample.
+- **Save Sample** (**SHIFT** + **SAMPLE SELECT**) : enregistrer le pad comme
+  un nouveau sample, utilisable dans n'importe quel projet. Tape un nom et
+  appuie sur **B3** (**SAVE**). Le fichier WAV va dans `PerfectOS/Samples`,
+  avec un numéro si ce nom est déjà pris. Les couches du pad, son accordage
+  (tune), son warp, ses enveloppes, son filtre, Cloud et ses propres effets
+  sont dans le fichier, comme si tu frappais le pad une fois à pleine force. Le
+  volume, le panoramique et les envois n'y sont pas. Le pad lui-même ne change
+  pas. Le fichier d'un pad en boucle joue la boucle deux fois : rallume
+  **LOOP** là où tu l'utilises. Un pad de plus de 2 minutes est enregistré
+  sans ses réglages.
 
 ## Stems
 
@@ -1167,13 +1185,41 @@ maintien n'allume ni n'éteint 16 Levels.
 
 Ces commandes agissent sur le dernier pad, depuis n'importe quelle page :
 
-- **LOOP** : allumer ou éteindre la boucle du pad.
+- **LOOP** : la boucle du pad. Chaque appui passe à la suivante : **On**,
+  **Ping-pong**, **Quantum**, **Off**.
 - **SHIFT** + **LOOP** : inverser le pad (lecture à l'envers).
 - **SHIFT** + **CHOP** : passer de Note On (le son joue tant que tu maintiens
   le pad) à One Shot (le son joue en entier dès que tu frappes), et
   inversement.
 - **SHIFT** + **Pad 15** (Warp) : Time stretch (changer la durée sans changer
   la hauteur) ou Pitch (la hauteur suit la vitesse) pour le kit.
+
+**On** joue jusqu'à **END**, puis repart du point de boucle.
+
+**Ping-pong** joue jusqu'à **END**, revient en arrière jusqu'au point de
+boucle, puis repart en avant. Ses demi-tours n'ont pas besoin de fondu
+enchaîné (crossfade) : **SHIFT** + **K3** sur **PLAY** est donc vide.
+
+**Quantum** tient la fin du son. L'attaque et le déclin (decay) jouent comme
+enregistrés, puis la fin du son continue au niveau qu'elle avait, aussi
+longtemps que le pad joue : jusqu'à ce que tu relâches en mode Note On, jusqu'à
+ce que tu frappes de nouveau le pad en One Shot. Sers-t'en pour transformer une
+note de basse, un accord ou une cymbale en son tenu.
+
+- **END** sur **TRIM** règle l'endroit où la fin du son est tenue. Avance-le
+  pour une fin plus forte et plus brillante.
+- Perfect'OS trouve la boucle tout seul, et recommence quand tu déplaces
+  **START** ou **END**. **TRIM** montre la partie tenue par une bande. Le
+  fichier du sample ne change pas.
+- Un son sans fin à tenir, comme une frappe courte, affiche **No loop** et joue
+  une seule fois. Un pad inversé et un pad avec **CLOUD** activé aussi.
+- Sur un pad avec des couches, seule la couche 1 est tenue.
+
+**TRIM** montre la boucle du pad en bas à gauche : un anneau pour **On**, deux
+flèches pour **Ping-pong**, **∞** pour **Quantum**. Un projet MPC 3 exporté
+depuis Song contient ces deux dernières comme de simples boucles.
+
+![TRIM : une boucle Quantum tient la fin du son](../../images/screens/trimquantum.png)
 
 ---
 

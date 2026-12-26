@@ -59,11 +59,22 @@ w **AUDIO** albo usuń efekty lub wtyczki z najbardziej obciążonej ścieżki
 **Wtyczka się nie wczytuje.** Wybór wtyczek pokazuje powód, na przykład
 "Windows and Mac builds only". Perfect'OS uruchamia tylko wersje na Linux ARM.
 Wtyczka, która się wczytuje, ale nie może się otworzyć, pokazuje **WON'T
-OPEN** albo **MISSING LIBRARY** na stronie **EDIT** w Stage. Jeśli 32-bitowa
-wtyczka się zawiesi, jej strona mówi **STOPPED**: wybierz ją ponownie, żeby
-otworzyć od nowa. Wtyczka z **Stopped Perfect'OS** w wierszu zatrzymała
-Perfect'OS, gdy lista na nią patrzyła (zobacz
-[Instrumenty wtyczkowe](plug-ins.md#instrumenty-wtyczki)).
+OPEN** albo **MISSING LIBRARY** na stronie **EDIT** w Stage. Miejsce, którego
+wtyczki albo modułu nie ma już na karcie, pokazuje **NOT INSTALLED**: włóż je
+z powrotem albo zainstaluj ponownie, a potem wczytaj projekt jeszcze raz. Jeśli
+32-bitowa wtyczka się zawiesi, jej strona mówi **STOPPED**: wybierz ją
+ponownie, żeby otworzyć od nowa. Wtyczka z **Stopped Perfect'OS** w wierszu
+zatrzymała Perfect'OS, gdy lista na nią patrzyła (zobacz
+[Instrumenty wtyczkowe](plug-ins.md#instrumenty-wtyczki)). O module Schwung
+czytaj w [Gdy moduł się nie wczytuje](plug-ins.md#gdy-moduł-się-nie-wczytuje).
+
+**perfectos.local nie otwiera się, gdy Mac przestał udostępniać internet.**
+Mac może zostać bez adresu na kablu. Gdy po wyłączeniu udostępniania nic na
+kablu nie odpowiada MPC, Perfect'OS raz wyłącza sieć USB MPC na pięć sekund i
+włącza ją znowu, tak jak zrobiłoby to odłączenie kabla. Dzieje się to w ciągu
+około pół minuty od wyłączenia udostępniania, nie musisz nic naciskać. Jeśli
+perfectos.local nadal się nie otwiera, odłącz kabel USB-C, poczekaj kilka
+sekund i podłącz go z powrotem.
 
 **Instrument albo długi sampel wczytuje się wolno.** Sample instrumentu w
 FLAC, Ogg, AIFF i SoundFont oraz długie sample MP3, FLAC, Ogg i AIFF są za

@@ -332,9 +332,10 @@ avant d'enregistrer. La carte **K1** affiche **Free**.
   termine sur la barre de mesure que tu viens de passer. Ce que tu as joué
   après cette barre est déplacé au début.
 - Quand d'autres pistes jouent des clips qui contiennent des notes, un
-  clip Free prend la longueur du plus long d'entre eux, et **K1** affiche
-  cette longueur. Free n'est alors pas proposé : la première prise fixe la
-  longueur et les autres pistes la suivent.
+  nouveau clip prend la longueur du plus long d'entre eux, et **K1** affiche
+  cette longueur. Pour l'enregistrer quand même en Free, tourne **K1** sous
+  1 mesure : la carte affiche **Free**, et la prise s'allonge à partir de la
+  mesure en cours. Le clip reste Free quand tu le relances.
 - Un clip que tu lances sur Clips ou en maintenant **SEQ** prend la
   longueur du clip qui joue, comme avant.
 - Tourne **K1** sur un nombre de mesures, ou utilise Half Seq ou Double Seq,
@@ -388,7 +389,9 @@ Roll est un piano roll. Sur un kit, chaque ligne est un pad.
 - Tourne l'encodeur pour parcourir les notes d'un pas, de la plus grave à la
   plus aiguë, puis passer au pas suivant. **−** / **+** parcourent l'accord du
   pas, puis déplacent la hauteur du curseur d'un demi-ton.
-- La note sous le curseur est blanche et nommée dans l'en-tête.
+- La note sous le curseur est blanche et nommée dans l'en-tête. La règle
+  affiche la position du curseur dans la couleur de la piste : mesure, temps
+  et pas (**3.4.2**).
 - Pour écrire des notes avec les pads, arrête la lecture et appuie sur **SEQ
   RECORD** (sa lumière clignote). Un pad écrit alors une note au curseur,
   longue d'un pas. Appuie de nouveau sur **SEQ RECORD** quand tu as fini.
@@ -924,6 +927,12 @@ au suivant, rejouer, s'arrêter...).
   seule. Un fill lancé depuis un autre clip réglé sur Return revient au clip
   d'avant les deux. Si la piste était éteinte ou arrêtée avant, elle se tait
   de nouveau. Si rien n'a joué avant, le clip continue.
+  Next, Previous et Any parcourent les clips de la piste qui ont des notes. Un
+  clip vide compte aussi quand il a sa propre follow action : la piste se tait
+  aussi longtemps que le dit **AFTER**. Avec **Scenes** sur On, Next et
+  Previous s'arrêtent aussi sur un clip vide qu'une scène garde à côté de clips
+  avec des notes sur d'autres pistes. Sans follow action à lui, la piste y
+  reste muette jusqu'à ce que tu lances une scène ou un clip.
 - **K2** (**AFTER**) : après 1 à 64 mesures, ou 1 à 64 lectures.
 - **K3** (**CHANCE**) : la probabilité de la première action. **SHIFT** +
   **K1** (**OR**) règle la seconde action.
@@ -982,7 +991,9 @@ sur **B1**.
 ## Tempo
 
 Le tempo, c'est la vitesse du morceau, en BPM (battements par minute). Tape
-sur **TAP TEMPO** en rythme pour régler le tempo. Maintiens **TAP TEMPO** et
+sur **TAP TEMPO** en rythme pour régler le tempo. Avec **BPM per clip** activé,
+tu règles ainsi le BPM du clip qui joue, et l'écran montre lequel :
+**A2 · 128.5 BPM**. Maintiens **TAP TEMPO** et
 tourne l'encodeur pour le régler par BPM entier, comme sur l'appli d'origine :
 la page **Tempo** s'affiche pendant que tu maintiens, puis disparaît quand tu
 relâches.

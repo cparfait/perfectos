@@ -611,6 +611,101 @@ do Looper usa as entradas traseiras, uma pista definida em **Mic** mostra **IN U
 e fica em silêncio. Duas pistas MIDI podem usar Rear L e Rear R. O Input Config e as
 pistas de áudio seguem a mesma regra.
 
+## Gravar um instrumento ou uma voz como notas
+
+Numa pista de plug-in, keygroup ou MIDI, o Record ouve o que tocas ou cantas e
+escreve-o como notas num clip da pista.
+
+1. Seleciona a pista e prime **SAMPLE RECORD**.
+2. Escolhe a entrada com **K1** (**SOURCE**), a duração com **K2**
+   (**REC LENGTH**) e o nível que inicia a gravação com **K3** (**THRESHOLD**),
+   como [num kit](kits-and-sampling.md#gravar-um-sample).
+3. Prime **SHIFT** + **B1** (**NOTES**) e define o que tocas (em baixo).
+   **SHIFT** + **B1** outra vez traz de volta o **SOURCE**.
+4. Carrega no codificador e toca. A gravação começa no limiar; carrega outra vez
+   para começar logo.
+5. Carrega no codificador ou prime **STOP** para terminar. Com uma
+   **REC LENGTH** termina sozinha.
+
+![A take on a plug-in track](../../images/screens/record_notes_take.png)
+
+As notas vão para o clip selecionado se estiver vazio, senão para o próximo
+vazio. Não são quantizadas. Um **UNDO** volta a tirá-las. Uma gravação pode ter
+60 segundos, e o seu som não é guardado.
+
+| **NOTES** | Valores |
+| --- | --- |
+| **K1** (**SOUND**) | **Voice**, **Guitar**, **Bass**, **Piano**, ou **Other** para uma flauta, um trompete e o resto. |
+| **K2** (**PLAY**) | **Mono**: uma nota de cada vez. **Poly**: acordes. Voice é sempre Mono. |
+| **K3** (**BENDS**) | **Off**: uma corda puxada é uma nota, à altura em que começa. **Steps**: cada meio-tom que um bend mantém é uma nota própria. **Bend**: uma nota, com o bend na faixa de pitch bend do clip. Piano é sempre Off. |
+| **SHIFT** + **K3** (**RANGE**) | Até onde chega o **Bend**: 2, 3, 4 ou 12 meios-tons. Define-o para o alcance de pitch bend do sintetizador. O de um keygroup é sempre 2. |
+
+Os acordes são um rascunho. Conta com algumas notas em falta ou erradas e
+corrige-as no [Roll](sequencing.md#os-editores-de-clip). **Piano** e **Guitar**
+acertam na maior parte das notas dos acordes, e as linhas simples saem mais
+certas do que os acordes. Em **Poly**, o **Bend** só escreve um bend enquanto uma
+nota soa sozinha.
+
+### Guitar e Piano demoram mais
+
+Com **SOUND** em **Guitar** ou **Piano**, uma rede treinada nesse instrumento
+encontra as notas. Corre na própria MPC e não envia nada para lado nenhum.
+
+- Uma gravação precisa de cerca da sua própria duração para ser lida, até ao
+  dobro num projeto carregado. A linha de cima mostra a percentagem. Os outros
+  sons precisam de poucos segundos.
+- Podes sair do Record e continuar a trabalhar. As notas entram no clip quando
+  estiverem prontas.
+- Carrega no codificador para cancelar. A gravação perde-se.
+- Se a mensagem disser **basic**, como em **A1 · 12 basic**, a rede não correu e
+  as notas foram encontradas como as dos outros sons. O projeto deixa pouca
+  memória livre (são precisos cerca de 600 MB), ou falta a pasta `notes` em
+  `autorun/perfectos` no cartão.
+
+### Depois da gravação
+
+A imagem mostra as notas sobre o som. As notas fracas que ficaram de fora
+aparecem como contornos. Os botões mudam o clip que a gravação criou:
+
+- **K1** (**SENSITIVITY**): roda para cima para incluir as notas fracas, para
+  baixo para deixar mais de fora. Se a mensagem disser **Only faint notes**, ainda
+  não há nada no clip: roda para cima.
+- **K2** (**PLAY**) e **K3** (**BENDS**), como acima.
+- **SHIFT** + **B1** passa para **SOUND**, depois para **SOURCE**. Um novo
+  **SOUND** ou **PLAY** volta a ler a gravação.
+
+Isto dura até à gravação seguinte, ou até saíres do Record ou selecionares outra
+pista. Se editares o clip tu próprio, os botões largam-no.
+
+### Uma frase que já tocaste
+
+**SHIFT** + **SAMPLE RECORD** (Audio Recall) transforma em notas a última frase
+da entrada, com as mesmas definições. Recua até à **Recall length** de Settings,
+no máximo 60 segundos.
+
+### Tocar a pista ao vivo com uma guitarra ou um baixo
+
+Com **LIVE** ligado, a guitarra ou o baixo na entrada toca a pista enquanto
+tocas.
+
+1. No Record, prime **SHIFT** + **B1** (**NOTES**) e define **SOUND** como
+   **Guitar** ou **Bass**. O **LIVE** funciona com estes dois.
+2. Prime **SHIFT** + **B3** (**LIVE**) e toca uma nota de cada vez, sem acordes.
+3. Se as notas suaves não tocarem, baixa o **THRESHOLD**. Se o ruído tocar notas,
+   sobe-o.
+
+O ecrã mostra a nota, o quanto está desafinada e as últimas oito notas.
+
+- Com **SEQ RECORD** ligado, as notas entram no clip, como com os pads.
+- **SENSITIVITY**: mais alto é mais rápido, com mais notas erradas. Prime
+  **SHIFT** + **B1** com **LIVE** ligado até aparecer.
+- As notas graves demoram mais a encontrar do que as agudas, por isso um baixo
+  responde mais tarde do que uma guitarra.
+- Uma corda puxada toca as notas mais próximas. **PLAY** e **BENDS** não fazem
+  nada aqui.
+- **SHIFT** + **B3** outra vez termina. Sair do Record, começar uma gravação ou
+  selecionar outra pista também.
+
 ---
 
 Anterior: [Plug-ins](plug-ins.md) · [Índice](../GUIDE.md) · Seguinte: [Pistas de áudio](audio-tracks.md)

@@ -267,10 +267,11 @@ riquadro **K1** mostra **Free**.
 - Se premi nel primo ottavo di una battuta, la clip finisce alla linea di
   battuta appena passata. Quello che hai suonato dopo la linea passa
   all'inizio.
-- Quando altre tracce suonano clip con note, una clip Free prende la
-  lunghezza della più lunga tra loro, e **K1** mostra quella lunghezza. Free
-  non è più offerta: la prima take decide la lunghezza e le altre tracce la
-  seguono.
+- Quando altre tracce suonano clip con note, una clip nuova prende la
+  lunghezza della più lunga tra loro, e **K1** mostra quella lunghezza. Per
+  registrarla invece Free, gira **K1** sotto 1 battuta: il riquadro mostra
+  **Free**, e la take cresce dalla battuta che sta suonando. La clip resta Free
+  quando la lanci di nuovo.
 - Una clip che lanci su Clips o con **SEQ** tenuto premuto prende la
   lunghezza della clip che suona, come prima.
 - Gira **K1** su un numero di battute, o usa Half o Double Seq, per decidere
@@ -316,7 +317,9 @@ Roll è un piano roll. Su un kit, ogni riga è un pad.
 - Gira la manopola per percorrere le note di uno step, dalla più bassa alla più
   alta, poi passa allo step successivo. **−** / **+** percorrono l'accordo
   nello step, poi spostano l'intonazione del cursore di un semitono.
-- La nota sotto il cursore è bianca e nominata nell'intestazione.
+- La nota sotto il cursore è bianca e nominata nell'intestazione. Il righello
+  mostra il posto del cursore nel colore della traccia: battuta, movimento e
+  step (**3.4.2**).
 - Per scrivere note con i pad, fermati e premi **SEQ RECORD** (la sua luce
   lampeggia). Un pad scrive allora una nota al cursore, lunga uno step. Premi
   di nuovo **SEQ RECORD** quando hai finito. **PLAY** mentre lampeggia avvia
@@ -812,6 +815,12 @@ selezionata: cosa fa la clip dopo che ha suonato per un po'.
   Un fill lanciato da un'altra clip impostata su Return torna alla clip prima
   di entrambe. Se la traccia era spenta o ferma prima, torna di nuovo
   silenziosa. Se prima non suonava niente, la clip continua a suonare.
+  Next, Previous e Any passano per le clip della traccia che hanno note. Conta
+  anche una clip vuota, quando ha una follow action propria: la traccia tace per
+  quanto dice **AFTER**. Con **Scenes** acceso, Next e Previous si fermano anche
+  su una clip vuota che una scena conserva accanto a clip con note di altre
+  tracce. Senza una follow action propria, lì la traccia resta muta finché non
+  lanci una scena o una clip.
 - **K2** (**AFTER**): dopo 1–64 battute, o 1–64 esecuzioni.
 - **K3** (**CHANCE**): la probabilità della prima azione. **SHIFT** + **K1**
   (**OR**) imposta la seconda azione.
@@ -867,7 +876,9 @@ Con **Scenes** acceso, **SEQ** apre **Scenes**. Su Clips, premi **B1**.
 
 ## Tempo
 
-Tocca **TAP TEMPO** per impostare il tempo battendo. Tieni premuto **TAP
+Tocca **TAP TEMPO** per impostare il tempo battendo. Con **BPM per clip** acceso,
+i tocchi impostano i BPM della clip che suona, e lo schermo mostra quale:
+**A2 · 128.5 BPM**. Tieni premuto **TAP
 TEMPO** e gira la manopola per impostarlo a BPM interi, come sull'app
 originale: la pagina **Tempo** appare mentre tieni premuto, e torna indietro
 quando lasci.

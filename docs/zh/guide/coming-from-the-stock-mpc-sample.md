@@ -37,7 +37,7 @@ Perfect'OS 启动时是 **Full**，会显示所有页面。**Basic** 显示原�
 | 工程在内部存储器上。 | Perfect'OS 的工程在卡上的 `PerfectOS/Projects` 里。在工程列表上，**B2**（**INTERNAL**）显示内部存储器。原厂工程会以副本的形式打开（见 [MPC Sample 工程](projects-and-files.md#mpc-sample-工程)）。 |
 | **SHIFT** + **KNOB FX**（FX Select）选择打击垫效果。 | **SHIFT** + **KNOB FX** 打开效果链：Track、Bus、Master，在鼓组上还有 Pad。 |
 | **SHIFT** + **SEQ RECORD** 把最后一段循环带进序列。 | **SHIFT** + **SEQ RECORD**（Recall）把你在每条音轨上最后弹的乐句，放进每条音轨的下一个空片段。 |
-| **SAMPLE RECORD** 录采样。 | 在鼓组上，一样。在 keygroup、插件或 MIDI 音轨上，**SAMPLE RECORD** 打开 **PRINT** 表单，把音轨冻结成音频（见[冻结音轨](tracks.md#冻结音轨)）。在音频音轨上，它打开这条音轨的 **INPUT**。 |
+| **SAMPLE RECORD** 录采样。 | 在鼓组上，一样。在 keygroup、插件或 MIDI 音轨上，它把你弹的或唱的录成音符（见[把乐器或人声录成音符](instrument-and-midi-tracks.md#把乐器或人声录成音符)）。在音频音轨上，它打开这条音轨的 **INPUT**。 |
 | 没有 Looper。 | 同时按 **LOOP** 和 **16 LEVELS**，打开 **Looper**（在 Full 里）。 |
 | 没有混音台。 | 同时按 **PAD FX** 和 **KNOB FX**，打开[混音台](mixer-and-effects.md#混音台)：每条音轨、子混音、总线、输入和总输出，都有发送、效果、EQ 和压缩器。 |
 | 用 **POWER** 关机。 | 短按 **POWER** 打开 Exit 屏幕：留下、关机，或者回到原厂应用。 |

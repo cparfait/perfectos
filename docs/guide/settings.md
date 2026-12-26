@@ -207,7 +207,7 @@ sends the screen as a video stream over the USB-C network instead:
   opens the same address (**File** > **Open Network**).
 
 With a [USB Ethernet adapter](projects-and-files.md#a-usb-ethernet-adapter)
-or [an iPhone's internet](projects-and-files.md#an-iphones-internet), open **melodee.local/mirror** in a browser that has given the PIN. OBS and
+or [an iPhone's internet](projects-and-files.md#an-iphones-internet), open **perfectos.local/mirror** in a browser that has given the PIN. OBS and
 VLC cannot give it, so they need the USB-C cable.
 
 Apps that only take cameras, such as QuickTime Player or a video call, do

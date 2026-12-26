@@ -56,7 +56,6 @@ struct Facts {
     bool card_lent = false;              // Perfect'OS: SD card access has the card on a computer (the pages say so)
     uint16_t mirror_port = 0;            // Screen Mirror's network stream listens there (base drivers/mirror_stream.h)
     bool stems_busy = false;             // Perfect'OS: a STEMS job runs on the MPC (Song to Kit waits for it)
-    bool card_lent = false;              // the card is with the computer (base drivers/card_share.h), not only away
 };
 
 // Who asks, as only_from()'s rule answers: one the page answers; one refused; one refused for now, as the MPC checks

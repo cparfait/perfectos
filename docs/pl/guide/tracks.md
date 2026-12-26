@@ -134,8 +134,8 @@ Zamrożona ścieżka gra wydruki zamiast swojego dźwięku i łańcucha efektów
 oszczędza procesor. Pady nadal grają dźwięk na żywo.
 
 1. Wybierz ścieżkę.
-2. Naciśnij **SAMPLE RECORD**, żeby otworzyć arkusz **PRINT**. Na zestawie
-   naciśnij **SAMPLE RECORD** dla Record, potem **B3** (**PRINT**).
+2. Naciśnij **SAMPLE RECORD**, żeby wejść do Record, potem **B3** (**PRINT**),
+   żeby otworzyć arkusz **PRINT**.
 3. Pady to klipy ścieżki. Zapalone pady zostaną wydrukowane. Dotknij pada,
    żeby pominąć jego klip albo go przywrócić. **B2** (**ALL**) zapala każdy
    klip z nutami. **−** / **+** zmieniają bank klipów.

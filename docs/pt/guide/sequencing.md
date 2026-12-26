@@ -262,9 +262,11 @@ cartão **K1** mostra **Free**.
 - Se premires no primeiro oitavo de nota de um compasso, o clip termina na
   linha de compasso que acabou de passar. O que tocaste depois da linha passa
   para o início.
-- Quando outras pistas tocam clips com notas, um clip Free assume a duração
-  do mais longo deles, e **K1** mostra essa duração. Free deixa então de ser
-  oferecido: a primeira gravação define a duração e as outras pistas seguem-na.
+- Quando outras pistas tocam clips com notas, um clip novo assume a duração
+  do mais longo deles, e **K1** mostra essa duração. Para o gravar antes Free,
+  roda **K1** abaixo de 1 compasso: o cartão mostra **Free**, e a gravação
+  cresce a partir do compasso que está a tocar. O clip continua Free quando o
+  lanças outra vez.
 - Um clip que lanças em Clips ou com **SEQ** premido assume a duração do clip
   em reprodução, como antes.
 - Roda **K1** para um número de compassos, ou usa Half ou Double Seq, para
@@ -308,7 +310,8 @@ O Roll é um piano roll. Num kit, cada linha é um pad.
 - Roda o codificador para percorrer as notas de um passo, de baixo para
   cima, e depois passar ao passo seguinte. **−** / **+** percorrem o acorde
   do passo e depois movem a altura do cursor um semitom.
-- A nota sob o cursor é branca e vem nomeada no cabeçalho.
+- A nota sob o cursor é branca e vem nomeada no cabeçalho. A régua mostra o
+  lugar do cursor na cor da pista: compasso, tempo e passo (**3.4.2**).
 - Para escrever notas com os pads, pára e prime **SEQ RECORD** (a sua luz
   pisca). Um pad escreve então uma nota no cursor, com a duração de um passo.
   Prime **SEQ RECORD** outra vez quando acabares. **PLAY** enquanto pisca
@@ -484,7 +487,7 @@ Nos dois modos:
 - **B1** percorre os conjuntos de cartões: **NOTE**, **LOCK** (as faixas de
   Motion fixadas no passo do cursor de edição; **ERASE** + botão limpa uma),
   **TRIG**, num kit ou keygroup **SOUND** (ver
-  [O som próprio de um passo](#o-som-próprio-de-um-passo)) e, num kit ou faixa Drums,
+  **O som próprio de um passo**, em baixo) e, num kit ou faixa Drums,
   **EUCLID**.
 - **TRIG**: **K1** ratchet (1–8 toques), **K2** ramp, **K3** condição de trig
   (Always, n:m, Fill, First, Pre, Nei e os seus opostos). Num kit, **SHIFT**
@@ -799,6 +802,12 @@ selecionado: o que o clip faz depois de ter tocado durante algum tempo.
   partir de outro clip definido como Return volta ao clip anterior a ambos.
   Se a pista estava desligada ou parada antes, volta a ficar em silêncio. Sem
   nada tocado antes, o clip continua a tocar.
+  Next, Previous e Any percorrem os clips da pista com notas. Um clip vazio
+  também conta quando tem uma follow action própria: a pista fica em silêncio
+  durante o que **AFTER** diz. Com **Scenes** ligado, Next e Previous também param
+  num clip vazio que uma cena mantém ao lado de clips com notas de outras pistas.
+  Sem follow action própria, a pista fica ali em silêncio até lançares uma cena ou
+  um clip.
 - **K2** (**AFTER**): após 1–64 compassos, ou 1–64 reproduções.
 - **K3** (**CHANCE**): a probabilidade da primeira ação. **SHIFT** + **K1**
   (**OR**) define a segunda ação.
@@ -851,7 +860,9 @@ Com **Scenes** ligado, **SEQ** abre **Scenes**. Em Clips, prime **B1**.
 
 ## Tempo
 
-Toca em **TAP TEMPO** para definir o tempo tocando. Mantém **TAP TEMPO**
+Toca em **TAP TEMPO** para definir o tempo tocando. Com **BPM per clip** ligado,
+os toques definem o BPM do clip que toca, e o ecrã mostra qual:
+**A2 · 128.5 BPM**. Mantém **TAP TEMPO**
 premido e roda o codificador para o definir em BPM inteiros, como na
 aplicação original: a página **Tempo** aparece enquanto manténs premido, e
 volta atrás quando largas.

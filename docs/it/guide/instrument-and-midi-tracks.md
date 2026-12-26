@@ -643,6 +643,103 @@ impostata su **Mic** mostra **IN USE** ed è muta. Due tracce MIDI possono
 prendere Rear L e Rear R. Input Config e le tracce audio seguono la stessa
 regola.
 
+## Registrare uno strumento o una voce come note
+
+Su una traccia plug-in, keygroup o MIDI, Record ascolta quello che suoni o canti
+e lo scrive come note in una clip della traccia.
+
+1. Seleziona la traccia e premi **SAMPLE RECORD**.
+2. Scegli l'ingresso con **K1** (**SOURCE**), la lunghezza con **K2**
+   (**REC LENGTH**) e il livello che fa partire la take con **K3**
+   (**THRESHOLD**), come [su un kit](kits-and-sampling.md#registrare-un-campione).
+3. Premi **SHIFT** + **B1** (**NOTES**) e imposta quello che suoni (vedi sotto).
+   **SHIFT** + **B1** di nuovo riporta **SOURCE**.
+4. Premi la manopola e suona. La take parte alla soglia; premi di nuovo per
+   partire subito.
+5. Premi la manopola o **STOP** per finirla. Con una **REC LENGTH** finisce da
+   sola.
+
+![Una take su una traccia plug-in](../../images/screens/record_notes_take.png)
+
+Le note vanno nella clip selezionata se è vuota, altrimenti nella prossima clip
+vuota. Non sono quantizzate. Un solo **UNDO** le toglie. Una take può durare 60
+secondi, e il suo suono non viene conservato.
+
+| **NOTES** | Valori |
+| --- | --- |
+| **K1** (**SOUND**) | **Voice** (voce), **Guitar** (chitarra), **Bass** (basso), **Piano**, o **Other** per un flauto, una tromba e il resto. |
+| **K2** (**PLAY**) | **Mono**: una nota alla volta. **Poly**: accordi. Voice è sempre Mono. |
+| **K3** (**BENDS**) | **Off**: una corda tirata è una nota sola, all'altezza da cui parte. **Steps**: ogni semitono tenuto da un bend è una nota a sé. **Bend**: una nota sola, con il bend nella corsia del pitch bend della clip. Piano è sempre Off. |
+| **SHIFT** + **K3** (**RANGE**) | Fin dove arriva **Bend**: 2, 3, 4 o 12 semitoni. Impostalo come l'estensione del pitch bend del sintetizzatore. Quella di un keygroup è sempre 2. |
+
+Gli accordi sono una bozza. Aspettati che qualche nota manchi o sia sbagliata, e
+correggile su [Roll](sequencing.md#gli-editor-di-clip). **Piano** e **Guitar**
+indovinano più note degli accordi, e le melodie a una nota vengono più fedeli
+degli accordi. In **Poly**, **Bend** scrive un bend solo mentre una nota suona da
+sola.
+
+### Guitar e Piano richiedono più tempo
+
+Con **SOUND** su **Guitar** o **Piano**, una rete neurale addestrata su quello
+strumento trova le note. Gira sull'MPC stesso e non manda niente da nessuna
+parte.
+
+- Per leggere una take ci vuole circa la sua durata, fino al doppio in un
+  progetto carico. La riga in alto mostra la percentuale. Gli altri suoni
+  richiedono qualche secondo.
+- Puoi lasciare Record e continuare a lavorare. Le note vanno nella clip quando
+  sono pronte.
+- Premi la manopola per annullare. La take allora è persa.
+- Se il messaggio dice **basic**, come in **A1 · 12 basic**, la rete non ha
+  girato, e le note sono state trovate come per gli altri suoni. Il progetto
+  lascia troppa poca memoria libera (servono circa 600 MB), oppure manca la
+  cartella `notes` in `autorun/perfectos` sulla scheda.
+
+### Dopo la take
+
+L'immagine mostra le note sopra il suono. Le note deboli lasciate fuori sono
+solo contorni. I potenziometri cambiano la clip fatta dalla take:
+
+- **K1** (**SENSITIVITY**): alzalo per far entrare le note deboli, abbassalo per
+  lasciarne fuori di più. Se il messaggio dice **Only faint notes**, nella clip
+  non c'è ancora niente: alzalo.
+- **K2** (**PLAY**) e **K3** (**BENDS**), come sopra.
+- **SHIFT** + **B1** passa a **SOUND**, poi a **SOURCE**. Un nuovo **SOUND** o
+  **PLAY** legge di nuovo la take.
+
+Questo dura fino alla prossima take, o finché non lasci Record o selezioni
+un'altra traccia. Se modifichi tu la clip, i potenziometri non la cambiano più.
+
+### Una frase che hai già suonato
+
+**SHIFT** + **SAMPLE RECORD** (Audio Recall) trasforma in note l'ultima frase
+dell'ingresso, con le stesse impostazioni. Torna indietro quanto dice
+**Recall length** in Settings, al massimo 60 secondi.
+
+### Suonare la traccia dal vivo con una chitarra o un basso
+
+Con **LIVE** acceso, la chitarra o il basso all'ingresso suona la traccia mentre
+lo suoni.
+
+1. Su Record, premi **SHIFT** + **B1** (**NOTES**) e metti **SOUND** su
+   **Guitar** o **Bass**. **LIVE** funziona con questi due.
+2. Premi **SHIFT** + **B3** (**LIVE**) e suona una nota alla volta, senza
+   accordi.
+3. Se le note leggere non suonano, abbassa **THRESHOLD**. Se il rumore suona
+   delle note, alzalo.
+
+Lo schermo mostra la nota, di quanto è stonata e le ultime otto note.
+
+- Con **SEQ RECORD** acceso, le note vanno nella clip, come fanno i pad.
+- **SENSITIVITY**: più alta è più rapida, con più note sbagliate. Premi
+  **SHIFT** + **B1** con **LIVE** acceso finché non appare.
+- Per trovare le note basse ci vuole più tempo che per quelle alte, quindi un
+  basso risponde più tardi di una chitarra.
+- Una corda tirata suona le note più vicine. **PLAY** e **BENDS** qui non fanno
+  niente.
+- **SHIFT** + **B3** di nuovo lo spegne. Lo spegne anche lasciare Record, far
+  partire una take o selezionare un'altra traccia.
+
 ---
 
 Previous: [Plug-in](plug-ins.md) · [Contents](../GUIDE.md) · Next: [Tracce audio](audio-tracks.md)

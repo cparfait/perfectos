@@ -66,7 +66,7 @@ pokazuje strony oryginalnej aplikacji oraz ścieżki, wtyczki, mikser i Song
 | Projekty są na dysku wewnętrznym. | Projekty Perfect'OS są na karcie w `PerfectOS/Projects`. Na liście projektów **B2** (**INTERNAL**) pokazuje dysk wewnętrzny. Oryginalne projekty otwierają się jako kopie (zobacz [Projekty MPC Sample](projects-and-files.md#projekty-mpc-sample)). |
 | **SHIFT** + **KNOB FX** (FX Select) wybiera efekty padów. | **SHIFT** + **KNOB FX** otwiera łańcuchy efektów: Track, Bus, Master i, na zestawie, Pad. |
 | **SHIFT** + **SEQ RECORD** wprowadza ostatnią pętlę do sekwencji. | **SHIFT** + **SEQ RECORD** (Recall) wkłada ostatnią zagraną frazę na każdej ścieżce do następnego pustego klipu każdej ścieżki. |
-| **SAMPLE RECORD** nagrywa sampel. | Na zestawie to samo. Na ścieżce keygroup, z wtyczką albo MIDI **SAMPLE RECORD** otwiera arkusz **PRINT**, który zamraża ścieżkę do audio (zobacz [Zamrażanie ścieżki](tracks.md#zamrażanie-ścieżki)). Na ścieżce audio otwiera **INPUT** ścieżki. |
+| **SAMPLE RECORD** nagrywa sampel. | Na zestawie to samo. Na ścieżce keygroup, z wtyczką albo MIDI nagrywa to, co grasz lub śpiewasz, jako nuty (zobacz [Nagraj instrument lub głos jako nuty](instrument-and-midi-tracks.md#nagraj-instrument-lub-głos-jako-nuty)). Na ścieżce audio otwiera **INPUT** ścieżki. |
 | Brak looper. | Naciśnij razem **LOOP** i **16 LEVELS**, żeby otworzyć **Looper** (w trybie Full). |
 | Brak miksera. | Naciśnij razem **PAD FX** i **KNOB FX**, żeby otworzyć [mikser](mixer-and-effects.md#mikser): każdą ścieżkę, podmiks, bus, wejście i master, z wysyłkami, efektami, EQ i kompresorem. |
 | Wyłączanie przyciskiem **POWER**. | Krótkie naciśnięcie **POWER** otwiera ekran Exit: zostań, wyłącz albo wróć do oryginalnej aplikacji. |

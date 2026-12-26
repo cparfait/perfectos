@@ -158,6 +158,9 @@ def bundle():
     return files
 
 
+sys.path.insert(0, str(ROOT / "tools"))
+import web_words  # noqa: E402: the menu's words
+
 class ModulesPageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -174,10 +177,16 @@ class ModulesPageTests(unittest.TestCase):
         for path in pages:
             nav = re.search(r'<nav class="tabs".*?</nav>', self.text(path), re.S).group(0)
             names = re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', nav)
-            self.assertEqual([n for _, n in names], ["Device", "Files", "Get more", "Quickstart", "Manual"], path)
+            # Perfect'OS: a menu in each language (tools/web_words.py), its link the language's own page
+            code = path.split("/")[1] if path.split("/")[1] in web_words.TABS else ""
+            here = f"/{code}/modules" if code else "/modules"
+            label = web_words.TABS[code][2] if code else "Plus de plug-ins"
+            self.assertEqual([(a, n) for a, n in names][2], (here, label), path)
             current = re.findall(r'<a href="([^"]+)" aria-current="page">', nav)
-            self.assertEqual(current == ["/modules"], path == "/modules", path)
-            self.assertEqual(nav.count('<a href="/modules">Get more</a>'), 0 if path == "/modules" else 1, path)
+            self.assertEqual(current == [here], path == here, path)
+            self.assertEqual(nav.count(f'<a href="{here}">{label}</a>'), 0 if path == here else 1, path)
+        for code in web_words.TABS:
+            self.assertIn(f"/{code}/modules", pages)
 
     def test_ellic_studio_comes_first(self):
         page = self.text("/modules")
@@ -201,7 +210,7 @@ class ModulesPageTests(unittest.TestCase):
         # Offline: no font, script, style or image from anywhere but the MPC (the scripts' own addresses below); the one
         # address written in the page is the MPC's own, for after internet sharing is turned on.
         for attribute, address in re.findall(r"""\b(src|href|action)\s*=\s*["']?((?:https?:)?//[^"'\s>]*)""", page):
-            self.assertEqual((attribute, address), ("href", "http://melodee.local/modules"))
+            self.assertEqual((attribute, address), ("href", "http://perfectos.local/modules"))
         css = self.text("/app.css")
         self.assertIsNone(re.search(r"url\(\s*['\"]?(https?:)?//", css))
         self.assertNotIn("@import", css)

@@ -59,10 +59,22 @@ track (de kop van het Menu toont de CPU en de belasting van de gekozen track).
 **Een plug-in laadt niet.** De kiezer toont de reden, bijvoorbeeld
 "Windows and Mac builds only". Perfect'OS draait alleen Linux ARM-builds. Een
 plug-in die laadt maar niet kan openen toont **WON'T OPEN** of **MISSING
-LIBRARY** op de pagina **EDIT** van Stage. Crasht een 32-bit-plug-in, dan zegt zijn pagina
-**STOPPED**: kies hem opnieuw om hem opnieuw te openen. Een plug-in met **Stopped Perfect'OS** op
-zijn rij heeft Perfect'OS gestopt terwijl de lijst ernaar keek (zie
-[Plug-in-instrumenten](plug-ins.md#plug-in-instrumenten)).
+LIBRARY** op de pagina **EDIT** van Stage. Een slot waarvan de plug-in of module
+niet meer op de kaart staat, toont **NOT INSTALLED**: zet hem terug, of
+installeer hem opnieuw, en laad dan het project opnieuw. Crasht een
+32-bit-plug-in, dan zegt zijn pagina **STOPPED**: kies hem opnieuw om hem opnieuw
+te openen. Een plug-in met **Stopped Perfect'OS** op zijn rij heeft Perfect'OS
+gestopt terwijl de lijst ernaar keek (zie
+[Plug-in-instrumenten](plug-ins.md#plug-in-instrumenten)). Voor een Schwung-module
+zie [Als een module niet laadt](plug-ins.md#als-een-module-niet-laadt).
+
+**perfectos.local opent niet nadat een Mac zijn internet niet meer deelt.** De Mac
+kan zonder adres op de kabel achterblijven. Als na het stoppen van het delen niets
+op de kabel de MPC antwoordt, zet Perfect'OS het USB-netwerk van de MPC één keer
+vijf seconden uit en weer aan, zoals het lostrekken van de kabel zou doen. Dat
+gebeurt binnen ongeveer een halve minuut na het uitzetten van het delen, zonder
+dat je iets hoeft in te drukken. Opent perfectos.local daarna nog steeds niet,
+trek dan de USB-C-kabel los, wacht een paar seconden en steek hem er weer in.
 
 **Een instrument of een lange sample laadt langzaam.** De FLAC-, Ogg-, AIFF- en SoundFont-samples van een instrument,
 en lange MP3-, FLAC-, Ogg- en AIFF-samples,

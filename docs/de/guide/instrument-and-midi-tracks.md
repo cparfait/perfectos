@@ -652,6 +652,104 @@ andere MIDI-Spur oder eine Looper-Schleife die rückseitigen Eingänge nutzt,
 zeigt eine Spur auf **Mic** **IN USE** und ist still. Zwei MIDI-Spuren können
 Rear L und Rear R nehmen. Input Config und Audiospuren folgen derselben Regel.
 
+## Ein Instrument oder eine Stimme als Noten aufnehmen
+
+Auf einer Plug-in-, Keygroup- oder MIDI-Spur hört Record zu, was du spielst oder
+singst, und schreibt es als Noten in einen Clip der Spur.
+
+1. Wähl die Spur und drück **SAMPLE RECORD**.
+2. Wähl den Eingang mit **K1** (**SOURCE**), die Länge mit **K2**
+   (**REC LENGTH**) und den Pegel, der die Aufnahme startet, mit **K3**
+   (**THRESHOLD**), wie [bei einem Kit](kits-and-sampling.md#ein-sample-aufnehmen).
+3. Drück **SHIFT** + **B1** (**NOTES**) und stell ein, was du spielst (unten).
+   **SHIFT** + **B1** noch einmal bringt **SOURCE** zurück.
+4. Drück den Drehregler und spiel. Die Aufnahme startet ab dem Schwellwert; drück
+   noch einmal, um sofort zu starten.
+5. Drück den Drehregler oder **STOP**, um sie zu beenden. Mit einer
+   **REC LENGTH** endet sie von selbst.
+
+![A take on a plug-in track](../../images/screens/record_notes_take.png)
+
+Die Noten kommen in den gewählten Clip, wenn er leer ist, sonst in den nächsten
+leeren. Sie werden nicht quantisiert. Ein **UNDO** nimmt sie wieder heraus. Eine
+Aufnahme kann 60 Sekunden lang sein, und ihr Ton wird nicht behalten.
+
+| **NOTES** | Werte |
+| --- | --- |
+| **K1** (**SOUND**) | **Voice**, **Guitar**, **Bass**, **Piano** oder **Other** für eine Flöte, eine Trompete und alles andere. |
+| **K2** (**PLAY**) | **Mono**: eine Note nach der anderen. **Poly**: Akkorde. Voice ist immer Mono. |
+| **K3** (**BENDS**) | **Off**: Eine gezogene Saite ist eine Note, in der Tonhöhe, mit der sie beginnt. **Steps**: Jeder Halbton, den ein Bend hält, ist eine eigene Note. **Bend**: eine Note, mit dem Bend in der Pitch-Bend-Lane des Clips. Piano ist immer Off. |
+| **SHIFT** + **K3** (**RANGE**) | Wie weit **Bend** reicht: 2, 3, 4 oder 12 Halbtöne. Stell es auf die Pitch-Bend-Range des Synths ein. Die einer Keygroup ist immer 2. |
+
+Akkorde sind ein Entwurf. Rechne damit, dass manche Noten fehlen oder falsch
+sind, und korrigiere sie auf [Roll](sequencing.md#die-clip-editoren). **Piano**
+und **Guitar** treffen die meisten Akkordnoten, und einzelne Linien werden
+genauer als Akkorde. Bei **Poly** schreibt **Bend** nur dann einen Bend, wenn
+eine Note allein klingt.
+
+### Gitarre und Piano brauchen länger
+
+Steht **SOUND** auf **Guitar** oder **Piano**, findet ein auf dieses Instrument
+trainiertes Netz die Noten. Es läuft auf dem MPC selbst und sendet nichts
+irgendwohin.
+
+- Eine Aufnahme braucht etwa so lange zum Lesen, wie sie dauert, in einem vollen
+  Projekt bis zum Doppelten. Die oberste Zeile zeigt den Prozentwert. Die anderen
+  Sounds brauchen ein paar Sekunden.
+- Du kannst Record verlassen und weiterarbeiten. Die Noten kommen in den Clip,
+  wenn sie fertig sind.
+- Drück den Drehregler, um abzubrechen. Die Aufnahme ist dann weg.
+- Sagt die Meldung **basic**, wie in **A1 · 12 basic**, ist das Netz nicht
+  gelaufen, und die Noten wurden so gefunden wie bei den anderen Sounds. Das
+  Projekt lässt zu wenig Speicher frei (etwa 600 MB sind nötig), oder der Ordner
+  `notes` fehlt in `autorun/perfectos` auf der Karte.
+
+### Nach der Aufnahme
+
+Das Bild zeigt die Noten über dem Ton. Schwache Noten, die weggelassen wurden,
+sind nur Umrisse. Die Regler ändern den Clip, den die Aufnahme gemacht hat:
+
+- **K1** (**SENSITIVITY**): dreh es auf, um die schwachen Noten dazuzunehmen,
+  herunter, um mehr wegzulassen. Sagt die Meldung **Only faint notes**, ist noch
+  nichts im Clip: Dreh es auf.
+- **K2** (**PLAY**) und **K3** (**BENDS**), wie oben.
+- **SHIFT** + **B1** geht weiter zu **SOUND**, dann zu **SOURCE**. Ein neuer
+  **SOUND** oder **PLAY** liest die Aufnahme noch einmal.
+
+Das gilt bis zur nächsten Aufnahme oder bis du Record verlässt oder eine andere
+Spur wählst. Bearbeitest du den Clip selbst, lassen die Regler ihn los.
+
+### Eine schon gespielte Phrase
+
+**SHIFT** + **SAMPLE RECORD** (Audio Recall) macht aus der letzten Phrase vom
+Eingang Noten, mit denselben Einstellungen. Es reicht so weit zurück wie
+**Recall length** in den Settings, höchstens 60 Sekunden.
+
+### Die Spur live mit Gitarre oder Bass spielen
+
+Mit **LIVE** an spielt die Gitarre oder der Bass am Eingang die Spur, während du
+spielst.
+
+1. Drück auf Record **SHIFT** + **B1** (**NOTES**) und stell **SOUND** auf
+   **Guitar** oder **Bass**. **LIVE** funktioniert mit diesen beiden.
+2. Drück **SHIFT** + **B3** (**LIVE**) und spiel eine Note nach der anderen,
+   keine Akkorde.
+3. Spielen leise Noten nicht, senk **THRESHOLD**. Spielt Rauschen Noten, heb ihn
+   an.
+
+Das Display zeigt die Note, wie weit sie verstimmt ist, und die letzten acht
+Noten.
+
+- Mit **SEQ RECORD** an kommen die Noten in den Clip, wie bei Pads.
+- **SENSITIVITY**: höher ist schneller, mit mehr falschen Noten. Drück
+  **SHIFT** + **B1** bei **LIVE** an, bis es erscheint.
+- Tiefe Noten brauchen länger als hohe, ein Bass reagiert also später als eine
+  Gitarre.
+- Eine gezogene Saite spielt die nächstliegenden Noten. **PLAY** und **BENDS**
+  bewirken hier nichts.
+- **SHIFT** + **B3** noch einmal beendet es. Ebenso, wenn du Record verlässt,
+  eine Aufnahme startest oder eine andere Spur wählst.
+
 ---
 
 Previous: [Plug-ins](plug-ins.md) · [Contents](../GUIDE.md) · Next: [Audiospuren](audio-tracks.md)
