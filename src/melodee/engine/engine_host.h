@@ -125,6 +125,14 @@ public:
     // shell plays it, records and lights it) is dropped when it comes. Only a plain note: what a pad does past that
     // (16 Levels, a chord, the arp, Note Repeat) stays the MIDI thread's. False when hand_slots wait already.
     bool hand_note(unsigned track, uint16_t key, int16_t velocity);
+    // The input before its effects, in mono, while `on`: for a thread that finds its notes as they sound (LIVE).
+    struct LiveTap {
+        static constexpr unsigned size = 16384;
+        std::atomic<bool> on {false};
+        std::atomic<uint64_t> written {0};
+        std::atomic<float> rate {48000};
+        float ring[size] {};
+    } live_tap;
     static constexpr unsigned hand_slots = 16;
     // Any thread: notes handed so, and the MIDI thread's NoteOns dropped for them (status, the tests).
     uint32_t notes_handed() const { return handed_total.load(std::memory_order_relaxed); }
@@ -303,6 +311,8 @@ public:
     // Roadmap P5: how many follow actions have come on a track, and the tracks a STOP left silent (a bit each).
     uint32_t follows_of(unsigned track) const { return follows_now[track % track_count].load(std::memory_order_relaxed); }
     uint32_t stopped_tracks() const { return stopped_now.load(std::memory_order_relaxed); }
+    // The tracks with a launch waiting for its bar as of the last block (a bit each), the pattern playing launched again too (issue 195).
+    uint32_t launches_waiting() const { return launch_waits_now.load(std::memory_order_relaxed); }
     // Issue 40: the tracks whose mute or solo waits for its step (Rec quantize's Q, a bit each), and a kit track's
     // pads whose mute waits (a bit each, 64 to a word).
     uint32_t mutes_waiting() const { return mute_waits_now.load(std::memory_order_relaxed); }
@@ -1129,6 +1139,7 @@ private:
     void strike_click(bool first, unsigned wait); // a beat's hit, `first` the bar's, after `wait` frames
     float click_fall = 0.9985f; // the blip's fall a frame: 0.9985 a 44.1 kHz frame, the same time at any rate
     float record_l[block] {}, record_r[block] {};
+    float clean_l[block] {}, clean_r[block] {}; // the same before Rec Input FX, its chain and strip, for a take of notes
     float tap_l[block] {}, tap_r[block] {}; // the Track source this block
     float tap_send_l[bus_count][block] {}, tap_send_r[bus_count][block] {}; // a print host: the tapped kit's pad sends
     unsigned tap_sends = 0;
@@ -1478,6 +1489,7 @@ private:
     std::atomic<unsigned> kept_on {0}; // pad-fx C
     std::array<std::atomic<uint32_t>, track_count> follows_now {}; // roadmap P5
     std::atomic<uint32_t> stopped_now {0};
+    std::atomic<uint32_t> launch_waits_now {0};
     std::atomic<uint32_t> mute_waits_now {0};
     std::atomic<uint32_t> track_mutes_now {0}; // issue 179: the tracks muted by Motion, from bit 16 those it moved
     std::array<std::array<std::atomic<uint64_t>, pad_wait_words>, track_count> pad_waits_now {};

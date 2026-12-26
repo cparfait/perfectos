@@ -26,6 +26,10 @@
 #include "melodee/engine/sample_data.h"
 #include "melodee/engine/onsets.h"
 #include "melodee/engine/root_find.h"
+#include "melodee/engine/audio_notes.h"
+#include "melodee/engine/live_notes.h"
+#include "melodee/engine/note_sections.h"
+#include "melodee/shell/note_pattern.h"
 #include "melodee/engine/sampler.h"
 #include "melodee/engine/sfz.h"
 #include "melodee/engine/keygroup.h"
@@ -50,6 +54,7 @@
 #include "melodee/model/card_folders.h"
 #include "melodee/shell/auto_sample.h"
 #include "melodee/engine/loop_find.h"
+#include "melodee/engine/quantum_find.h"
 #include "melodee/engine/engine_host.h"
 #include "melodee/engine/note_fx.h"
 #include "melodee/engine/print_player.h"
@@ -118,6 +123,10 @@
 #include <cstring>
 #include <fstream>
 #include <unistd.h>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include "melodee/web/web_server.h"
 #include <memory>
 #include <string>
 #include <vector>
@@ -4700,6 +4709,289 @@ void loop_finder() {
     const size_t w = size_t(0.02f * rate);
     CHECK(std::fabs(rms(fading.start - w, w) - rms(fading.end - w, w)) < 0.3);
     CHECK(std::fabs(rms(fading.end - w, w) - rms(fading.end, w)) < 0.3);
+}
+
+// Quantum, LOOP's third setting: a pad's sound plays to its tail and the tail is held at its level, from the numbers
+// find_quantum() gives, at any device rate and pitch; what has no tail plays once; the files keep it.
+void quantum_loops() {
+    const unsigned rate = 48000;
+    const size_t frames = rate * 4;
+    auto make = [&](auto&& sound) {
+        SampleData d;
+        d.rate = rate; d.frames = uint32_t(frames);
+        d.left.resize(frames);
+        for (size_t f = 0; f < frames; ++f) d.left[f] = float(sound(double(f) / rate));
+        d.right = d.left;
+        return d;
+    };
+    uint32_t seed = 7;
+    double before = 0, high = 0;
+    auto tone = [](double hz, double t) { return std::sin(2 * M_PI * hz * t); };
+    SampleData bass = make([&](double t) { return 0.6 * std::exp(-1.2 * t) * (tone(55, t) + 0.3 * tone(110, t) * std::exp(-t)); });
+    SampleData chord = make([&](double t) { return 0.15 * std::exp(-0.7 * t) * (tone(220, t) + tone(277.18, t) + tone(329.63, t) + tone(415.3, t)); });
+    SampleData cymbal = make([&](double t) {
+        seed = seed * 1664525 + 1013904223;
+        const double white = double(seed >> 8) / (1 << 23) - 1;
+        high = 0.8 * (high + white - before); before = white;
+        return 0.4 * high * std::exp(-1.5 * t);
+    });
+    SampleData beating = make([&](double t) { return 0.3 * std::exp(-0.9 * t) * (tone(110, t) + tone(110.9, t)); });
+    SampleData click = make([&](double t) { return 0.8 * std::exp(-40 * t) * tone(180, t); });
+
+    auto pad_for = [&](const SampleData& d, uint32_t end) {
+        PadSound pad;
+        pad.sample = 1; pad.decay = 100; pad.velocity_sense = 0; pad.end = end;
+        pad.set_loop(LoopWay::Quantum);
+        const size_t last = end ? std::min<size_t>(frames, size_t(std::llround(end * double(rate) / 44100))) : frames;
+        const auto found = find_quantum({d.left.begin(), d.left.begin() + long(last)}, {d.right.begin(), d.right.begin() + long(last)}, float(rate));
+        pad.tail.is = found.found() ? QuantumLoop::Is::Found : QuantumLoop::Is::None;
+        pad.tail.start = found.start * 44100.0 / rate; pad.tail.end = found.end * 44100.0 / rate;
+        pad.tail.to = end; pad.tail.sample = 1;
+        pad.tail.fade = uint16_t(std::lround(found.fade * 44100.0 / rate)); pad.tail.gain = int16_t(std::lround(found.gain * 100)); pad.tail.equal = found.equal;
+        return pad;
+    };
+    struct Heard { std::vector<float> l; bool sounding = false; };
+    auto play = [&](const SampleData& d, const PadSound& pad, double seconds, double let_go = -1) {
+        SamplerEngine::Table table {};
+        table[1] = &d;
+        auto engine = std::make_unique<SamplerEngine>();
+        engine->set_samples(&table);
+        engine->set_pad(0, pad);
+        engine->note_on(int(sampler_first_note), 127);
+        Heard h;
+        std::vector<float> l(128), r(128);
+        const size_t count = size_t(seconds * dsp::sample_rate());
+        bool off = false;
+        while (h.l.size() < count) {
+            if (!off && let_go >= 0 && h.l.size() >= size_t(let_go * dsp::sample_rate())) { engine->note_off(int(sampler_first_note)); off = true; }
+            std::fill(l.begin(), l.end(), 0.0f); std::fill(r.begin(), r.end(), 0.0f);
+            engine->render_stereo(l.data(), r.data(), 128);
+            h.l.insert(h.l.end(), l.begin(), l.end());
+        }
+        for (size_t f = h.l.size() - 4096; f < h.l.size(); ++f) h.sounding |= std::fabs(h.l[f]) > 1e-5f;
+        return h;
+    };
+    auto level = [](const std::vector<float>& x, size_t at, size_t n) {
+        double sum = 0;
+        for (size_t f = at; f < at + n; ++f) sum += double(x[f]) * x[f];
+        return 10 * std::log10(sum / double(n) + 1e-20);
+    };
+    // How far apart the quietest and the loudest tenth of a second are from the tail's end on, dB.
+    auto swing = [&](const Heard& h, const PadSound& pad) {
+        const size_t n = size_t(dsp::sample_rate() / 10);
+        double low = 1e9, top = -1e9;
+        for (size_t at = size_t(pad.tail.end / 44100 * dsp::sample_rate()) + n; at + n <= h.l.size(); at += n) {
+            const double db = level(h.l, at, n);
+            low = std::min(low, db); top = std::max(top, db);
+        }
+        return top - low;
+    };
+    const struct { const char* name; const SampleData* data; double most; } tails[] {{"bass", &bass, 0.5}, {"chord", &chord, 1.5}, {"cymbal", &cymbal, 4.0}};
+    for (const auto& one : tails)
+        for (uint32_t end : {44100u, 88200u, 0u}) {
+            const PadSound pad = pad_for(*one.data, end);
+            CHECK(pad.tail_held() && pad.loops());
+            const Heard h = play(*one.data, pad, 14);
+            const double moved = swing(h, pad);
+            if (moved > one.most || !h.sounding) std::printf("quantum %s end %u: swing %.1f dB, loop %.0f..%.0f fade %u gain %d\n", one.name, end, moved, pad.tail.start, pad.tail.end, pad.tail.fade, pad.tail.gain);
+            CHECK(h.sounding && moved <= one.most);
+        }
+    { // two strings beating keep their beat, and each of its turns is as loud as the one before
+        const PadSound pad = pad_for(beating, 0);
+        CHECK(pad.tail_held());
+        const Heard h = play(beating, pad, 14);
+        const size_t span = size_t((pad.tail.end - pad.tail.start) / 44100 * dsp::sample_rate()), from = size_t(pad.tail.end / 44100 * dsp::sample_rate());
+        CHECK(h.sounding && std::fabs(level(h.l, from, span) - level(h.l, from + 2 * span, span)) < 0.5);
+    }
+    { // a smooth sound goes round without a step, and up to the tail it is the pad's own sound
+        const PadSound pad = pad_for(bass, 44100);
+        const Heard h = play(bass, pad, 6);
+        float own = 0, round = 0;
+        const size_t end = size_t(pad.tail.end / 44100 * dsp::sample_rate());
+        for (size_t f = 4000; f + 1 < h.l.size(); ++f) {
+            float& most = f < end - 2000 ? own : round;
+            most = std::max(most, std::fabs(h.l[f + 1] - h.l[f]));
+        }
+        CHECK(round < own);
+        PadSound plain = pad;
+        plain.set_loop(LoopWay::Off);
+        const Heard once = play(bass, plain, 6);
+        float apart = 0;
+        for (size_t f = 0; f < size_t(pad.tail.start / 44100 * dsp::sample_rate()) - 200; ++f) apart = std::max(apart, std::fabs(once.l[f] - h.l[f]));
+        CHECK(apart < 1e-5f && !once.sounding);
+    }
+    { // Note On: held while the pad is, then its release
+        PadSound pad = pad_for(chord, 44100);
+        pad.play = PadPlay::Gate;
+        CHECK(play(chord, pad, 8).sounding && !play(chord, pad, 8, 5).sounding);
+    }
+    { // what cannot be held plays once: no tail, reversed, another sample or region, the pad's other layers, a slice
+        const PadSound none = pad_for(click, 0);
+        CHECK(none.tail_known() && !none.loops() && !play(click, none, 6).sounding);
+        PadSound pad = pad_for(bass, 44100);
+        pad.reverse = true; CHECK(!pad.loops() && !play(bass, pad, 6).sounding); pad.reverse = false;
+        pad.end = 50000; CHECK(!pad.tail_known() && !play(bass, pad, 6).sounding); pad.end = 44100;
+        pad.start = 2000; CHECK(pad.tail_held()); // a Start moved about before the tail keeps it
+        pad.start = 44000; CHECK(!pad.tail_known()); pad.start = 0;
+        pad.sample = 2; CHECK(!pad.loops()); pad.sample = 1;
+        CHECK(!slice_sound(pad, 0, 44100, 44100).loops() && layer_sound(pad, 0).loops());
+        pad.layers[0].sample = 1; pad.layers[0].end = 44100;
+        CHECK(!layer_sound(pad, 1).loops());
+    }
+    { // stretched (Warp 150 %) and an octave up, it is held too
+        PadSound pad = pad_for(bass, 44100);
+        pad.warp = 150;
+        CHECK(play(bass, pad, 12).sounding);
+        pad.warp = warp_off; pad.pitch = 12;
+        const Heard h = play(bass, pad, 8);
+        CHECK(h.sounding && swing(h, pad) < 0.5);
+    }
+    { // the files: the numbers to the frame; without the section a plain loop
+        auto project = std::make_unique<Project>();
+        const auto bank = std::make_unique<PatternBank>();
+        load_sound(project->tracks[0], EngineKind::Sampler, 0);
+        std::strcpy(project->samples.edit(1).path, "/card/Bass.wav");
+        project->tracks[0].pads[3] = pad_for(bass, 44100);
+        const PadSound was = project->tracks[0].pads[3];
+        auto same = [&](const PadSound& p) {
+            return p.quantum && p.loop && p.tail_held() && std::fabs(p.tail.start - was.tail.start) < 1e-4 && std::fabs(p.tail.end - was.tail.end) < 1e-4
+                && p.tail.fade == was.tail.fade && p.tail.gain == was.tail.gain && p.tail.equal == was.tail.equal;
+        };
+        auto file = save_project(*project, *bank);
+        const auto back = std::make_unique<Project>();
+        const auto back_bank = std::make_unique<PatternBank>();
+        CHECK(load_project(file, *back, *back_bank).empty() && same(back->tracks[0].pads[3]) && !back->tracks[0].pads[4].quantum);
+        BankFile kit;
+        CHECK(load_bank(save_bank(bank_of(*project, 0, 0, "Held")), kit) && same(kit.pads[3]));
+        const std::string text(file.begin(), file.end());
+        file[text.find("PQNT")] = 'X';
+        CHECK(load_project(file, *back, *back_bank).empty() && back->tracks[0].pads[3].loop && !back->tracks[0].pads[3].quantum);
+    }
+}
+
+// Ping-pong (issue 167): the loop goes to the End, back to its loop point and up again, each turn's frame played once;
+// the other way round from a reversed pad, as long as it is by Warp, and from the card as from memory.
+void ping_pong_loops() {
+    const unsigned rate = unsigned(dsp::model_rate);
+    const float was_rate = dsp::device_rate.load();
+    dsp::device_rate.store(float(rate));
+    SampleData ramp;
+    ramp.rate = rate; ramp.frames = 4000;
+    for (unsigned f = 0; f < ramp.frames; ++f) ramp.left.push_back(float(f + 1) / 8000);
+    ramp.right = ramp.left;
+    PadSound pad;
+    pad.sample = 1; pad.decay = 100; pad.velocity_sense = 0; pad.attack = 0; pad.start = 100; pad.end = 1101; pad.loop_lock = false; pad.loop_start = 600;
+    pad.set_loop(LoopWay::PingPong);
+    auto play = [&](const SampleData& d, const PadSound& sound, size_t count, auto&& at_block) {
+        SamplerEngine::Table table {};
+        table[1] = &d;
+        auto engine = std::make_unique<SamplerEngine>();
+        engine->set_samples(&table);
+        engine->set_pad(0, sound);
+        engine->note_on(int(sampler_first_note), 127);
+        std::vector<float> heard, l(128), r(128);
+        while (heard.size() < count) {
+            std::fill(l.begin(), l.end(), 0.0f); std::fill(r.begin(), r.end(), 0.0f);
+            at_block(*engine, heard.size());
+            engine->render_stereo(l.data(), r.data(), 128);
+            heard.insert(heard.end(), l.begin(), l.end());
+        }
+        return heard;
+    };
+    // The frame of the region each output frame should be: laid out by hand.
+    auto expected = [](size_t count, bool reverse) {
+        std::vector<int> out;
+        int at = reverse ? 1100 : 100, way = reverse ? -1 : 1;
+        bool looped = reverse;
+        while (out.size() < count) {
+            out.push_back(at);
+            if (way > 0 && at == 1100) { way = -1; looped = true; }
+            else if (way < 0 && looped && at == 600) way = 1;
+            at += way;
+        }
+        return out;
+    };
+    for (bool reverse : {false, true})
+        for (bool plain : {true, false}) { // the short loop for plain runs, and the full one
+            PadSound sound = pad;
+            sound.reverse = reverse;
+            const auto h = play(ramp, sound, 12000, [&](SamplerEngine&, size_t) { SamplerEngine::plain_runs = plain; });
+            const auto want = expected(h.size(), reverse);
+            const double scale = h[9000] / ramp.left[size_t(want[9000])]; // the pad's level, once its attack is over
+            double apart = 0;
+            for (size_t f = 4000; f < h.size(); ++f) apart = std::max(apart, std::fabs(h[f] - scale * ramp.left[size_t(want[f])]));
+            CHECK(scale > 0.1 && apart < 1e-4);
+        }
+    SamplerEngine::plain_runs = true;
+    { // End moved as it goes back: it goes on from where it was, no jump
+        const auto h = play(ramp, pad, 6000, [&](SamplerEngine& e, size_t done) { if (done == 1280) { PadSound longer = pad; longer.end = 1301; e.set_pad(0, longer); } });
+        float most = 0;
+        for (size_t f = 1000; f + 1 < 1600; ++f) most = std::max(most, std::fabs(h[f + 1] - h[f]));
+        CHECK(most < 3.0f / 8000);
+        CHECK(*std::max_element(h.begin() + 2000, h.end()) > *std::max_element(h.begin(), h.begin() + 1280) * 1.15f); // up to the new End
+    }
+    // A tone, warped both ways (Tones and Beats): it plays on at its level, and stops by a second hit's rules as a loop does.
+    SampleData tone;
+    tone.rate = rate; tone.frames = rate * 2;
+    for (unsigned f = 0; f < tone.frames; ++f) tone.left.push_back(0.5f * float(std::sin(2 * M_PI * 220 * f / rate)));
+    tone.right = tone.left;
+    for (int how : {0, 1})
+        for (bool reverse : {false, true}) {
+            PadSound sound = pad;
+            sound.start = 0; sound.end = 44100; sound.loop_start = 11025; sound.warp = 150; sound.reverse = reverse;
+            const auto h = play(tone, sound, rate * 8, [&](SamplerEngine& e, size_t done) { if (!done) e.set_param(sampler::FollowHow, how); });
+            double low = 1e9, high = 0;
+            for (size_t at = rate; at + 4410 <= h.size(); at += 4410) {
+                double sum = 0;
+                for (size_t f = at; f < at + 4410; ++f) sum += double(h[f]) * h[f];
+                low = std::min(low, sum); high = std::max(high, sum);
+            }
+            CHECK(low > 0 && 10 * std::log10(high / low) < 3);
+        }
+    { // what the screen draws: the place heard goes up and down with the sound, each way a pass
+        SamplerEngine::Table table {};
+        table[1] = &ramp;
+        auto engine = std::make_unique<SamplerEngine>();
+        engine->set_samples(&table);
+        engine->set_pad(0, pad);
+        engine->note_on(int(sampler_first_note), 127);
+        const auto want = expected(8192, false);
+        std::vector<float> l(128), r(128);
+        bool right = true;
+        for (size_t done = 128; done + 256 < want.size(); done += 128) {
+            engine->render_stereo(l.data(), r.data(), 128);
+            TrackTaps taps;
+            engine->taps(taps);
+            right &= taps.count == 1 && taps.voice[0].to == 1101 && taps.voice[0].pong == 1;
+            for (int ahead : {-100, 0, 90}) {
+                const auto heard = heard_at(taps.voice[0], ahead);
+                right &= std::fabs(heard.at - want[size_t(long(done) + ahead)]) < 1.5;
+                const uint32_t pass = done + size_t(ahead) <= 1000 ? 0 : uint32_t((done + size_t(ahead) - 1000) / 500) + 1;
+                right &= heard.pass == pass || (long(done) + ahead - 1000) % 500 < 2;
+            }
+        }
+        CHECK(right);
+    }
+    { // the files, and an older build's reading of them
+        auto project = std::make_unique<Project>();
+        const auto bank = std::make_unique<PatternBank>();
+        load_sound(project->tracks[0], EngineKind::Sampler, 0);
+        std::strcpy(project->samples.edit(1).path, "/card/Ramp.wav");
+        project->tracks[0].pads[3] = pad;
+        auto file = save_project(*project, *bank);
+        const auto back = std::make_unique<Project>();
+        const auto back_bank = std::make_unique<PatternBank>();
+        CHECK(load_project(file, *back, *back_bank).empty() && back->tracks[0].pads[3].loop_way() == LoopWay::PingPong && back->tracks[0].pads[4].loop_way() == LoopWay::Off);
+        BankFile kit;
+        CHECK(load_bank(save_bank(bank_of(*project, 0, 0, "Pong")), kit) && kit.pads[3].loop_way() == LoopWay::PingPong);
+        const std::string text(file.begin(), file.end());
+        file[text.find("PPNG")] = 'X';
+        CHECK(load_project(file, *back, *back_bank).empty() && back->tracks[0].pads[3].loop_way() == LoopWay::On);
+        project->samples.edit(1).frames = 4000; project->samples.edit(1).streamed = true;
+        const auto holds = stream_holds(*project);
+        CHECK(holds.size() == 1 && holds[0].second == (std::vector<HeldRange> {{100, 100, false}, {600, 600, false}, {1101, 1101, true}}));
+    }
+    dsp::device_rate.store(was_rate);
 }
 
 void keygroup_reader() {
@@ -12183,6 +12475,23 @@ void long_samples_streamed() {
             return at;
         }, 200));
     }
+    // Ping-pong, its loop point and its End held both ways: to the End, back and up again, no gap at a turn; a loop
+    // longer than what is held (its stream turned round) and one shorter (which needs none); reversed, the same from the End.
+    for (uint32_t loop_start : {450000u, 490000u})
+        for (bool reverse : {false, true}) {
+            PadSound pad; pad.sample = 0; pad.start = 441000; pad.end = 494100; pad.loop_lock = false; pad.loop_start = loop_start; pad.reverse = reverse;
+            pad.set_loop(LoopWay::PingPong);
+            const uint32_t start = data->own(pad.start), last = data->own(pad.end) - 1, point = data->own(pad.loop_start);
+            hold(start, false); hold(point, false); hold(last + 1, true);
+            std::vector<uint32_t> want;
+            uint32_t at = reverse ? last : start;
+            for (int way = reverse ? -1 : 1; want.size() < 128 * 1500; at = uint32_t(int64_t(at) + way)) { // 4 s
+                want.push_back(at);
+                if (way > 0 && at == last) way = -1;
+                else if (way < 0 && at == point) way = 1;
+            }
+            CHECK(matches(play(pad, 1500), [&](unsigned f) { return double(want[f]); }, 200));
+        }
     { // Warp (Tones) and CLOUD on a long sample play as on the same sample in memory, to the frame
         SampleData mem;
         CHECK(read_wav(path, mem, 60).empty() && mem.frames == frames && mem.rate == rate);
@@ -14554,15 +14863,18 @@ void pad_flatten() {
         const auto after = hear(*after_project, {&tone, flat.get()}, 2, size_t(rate * 3));
         CHECK(same_after_attack(before, after, std::min(made.left.size(), before.first.size())));
     }
-    { // A loop: the first pass and two turns, the second turn kept as the loop; round it again, as the pad went on.
+    // A loop: the first pass and two turns, the second turn kept as the loop; round it again, as the pad went on. A
+    // ping-pong one's turn is there and back, kept as a plain loop.
+    for (bool pong : {false, true}) {
         auto project = std::make_unique<Project>();
         tone_kit(*project, 0);
         auto& pad = project->tracks[0].pads[3];
         pad.end = 11025; pad.loop = true; pad.loop_lock = false; pad.loop_start = 4410; // a quarter second, round from 0.1 s
+        pad.pong = pong;
         const auto before = hear(*project, {&tone, nullptr}, 3, size_t(rate * 2));
         PadAudio made;
         auto flat = flatten(*project, 3, made);
-        const double span = (11025 - 4410) * rate / 44100.0, first = 11025 * rate / 44100.0;
+        const double span = (pong ? 2 * (11024 - 4410) : 11025 - 4410) * rate / 44100.0, first = (pong ? 4410 + 2 * (11024 - 4410) : 11025) * rate / 44100.0;
         CHECK(made.loop_at >= 0 && std::fabs(double(made.loop_at) - (first + span)) <= 2 && std::fabs(double(made.left.size()) - (first + 2 * span)) <= 2);
         auto after_project = std::make_unique<Project>(*project);
         auto& kit = after_project->tracks[0];
@@ -16601,6 +16913,57 @@ void mixer_strips() {
     CHECK(load_project(save_project(*plain, *bank), *back, *back_bank).empty() && back->input_fx.count() == 0);
 }
 
+// Record to notes: its take is the input after its gain, before Rec Input FX, the input chain and the strip, recorded wet or not.
+void note_take_is_dry() {
+    auto project = std::make_unique<Project>();
+    auto bank = std::make_unique<PatternBank>();
+    std::vector<int32_t> in(256), out(256);
+    auto& drive = project->input_fx.slots[0];
+    drive.kind = uint8_t(EffectKind::Drive);
+    for (unsigned q = 0; q < effect_params; ++q) drive.params[q] = effect_info(EffectKind::Drive).params[q].label ? effect_info(EffectKind::Drive).params[q].initial : 0;
+    project->input_wet = true;
+    auto tone = [](unsigned at) { return int32_t(0.25 * std::sin(2 * 3.14159265358979 * 440 * at / dsp::sample_rate()) * 2147483647.0); };
+    auto farthest = [&](unsigned slot) { // of the take from the tone, 6 dB up
+        auto host = std::make_unique<EngineHost>();
+        host->load(*project, *bank);
+        host->send({Command::Type::KnobFx, 0, 0, 0, int16_t(EffectKind::Filter)}); // Knob FX, on the input too
+        host->send({Command::Type::KnobFx, 0, 0, 2, 3});
+        host->send({Command::Type::RecordGain, 0, 0, 0, 6});
+        host->send({Command::Type::RecordArm, uint8_t(InputSource::Rear), 1, uint16_t(slot), -96});
+        for (unsigned n = 0, at = 0; n < 100; ++n) {
+            for (unsigned f = 0; f < 128; ++f, ++at) in[2 * f] = in[2 * f + 1] = tone(at);
+            host->render(out.data(), 128, 1, in.data());
+        }
+        const float gain = std::pow(10.0f, 6 / 20.0f);
+        CHECK(host->recorder().taken() == 12800 && host->recorder().slot() == slot);
+        float far = 0;
+        for (unsigned f = 0; f < 12800; ++f) far = std::max(far, std::fabs(host->recorder().left()[f] - tone(f) / 2147483648.0f * gain));
+        return far;
+    };
+    CHECK(farthest(TakeRecorder::note_slot) < 1e-6f);
+    CHECK(farthest(3) > 0.01f);
+
+    auto recorder = std::make_unique<TakeRecorder>(); // Free, held whole in memory: it ends at 60 s
+    recorder->arm(-96, 0, TakeRecorder::note_slot);
+    std::vector<float> sound(128, 0.1f);
+    unsigned blocks = 0;
+    while (recorder->state() == TakeRecorder::State::Recording && blocks < 40000) { recorder->process(sound.data(), sound.data(), 128); ++blocks; }
+    CHECK(recorder->state() == TakeRecorder::State::Done && recorder->frames() == 60 * 44100);
+
+    // Rec Length Seq: the length of the clip playing on the track it records for, from where that comes round.
+    load_sound(project->tracks[2], EngineKind::Midi, 0);
+    bank->at[2][0].length = 4 * 16 * sixteenth_ticks; bank->at[2][0].free = false;
+    auto host = std::make_unique<EngineHost>();
+    host->load(*project, *bank);
+    host->send({Command::Type::Play});
+    for (unsigned n = 0; n < 4; ++n) host->render(out.data(), 128, 1, nullptr);
+    Command arm {Command::Type::RecordArm, uint8_t(InputSource::Rear), 255, TakeRecorder::note_slot, -96};
+    arm.position = 2;
+    host->send(arm);
+    host->render(out.data(), 128, 1, nullptr);
+    CHECK(host->recorder().state() == TakeRecorder::State::Cued && host->recorder().length() == 4 * 88200);
+}
+
 // The mixer's input chain: heard by Monitor, recorded only wet, at rest while nothing hears it.
 void input_chain_heard() {
     auto project = std::make_unique<Project>();
@@ -16876,6 +17239,46 @@ void mixer_spectrum() {
     host->set_spectrum_tap(int(strip_channels)); // out of range: none
     play(1);
     CHECK(host->spectrum().written() == before);
+}
+
+// Issue 199: a track taken by the Track source and monitored is heard through the input. Its mute and another track's
+// solo silence it there too; the take still hears it (the tap is before mute).
+void monitored_track_mute() {
+    auto project = std::make_unique<Project>();
+    auto bank = std::make_unique<PatternBank>();
+    tone_kit(*project, 0); tone_kit(*project, 1);
+    SampleData tone = tone_sample(1000);
+    for (bool post : {true, false}) {
+        auto host = std::make_unique<EngineHost>();
+        host->load(*project, *bank);
+        CHECK(host->offer_sample(0, &tone));
+        std::vector<int32_t> out(256);
+        float taken = 0;
+        auto play = [&](unsigned blocks) { // the mix's peak over the last blocks, the mute's 10 ms let by
+            float most = 0; taken = 0;
+            for (unsigned n = 0; n < blocks + 10; ++n) {
+                host->render(out.data(), 128, 1);
+                if (n < 10) continue;
+                for (int32_t v : out) most = std::max(most, std::fabs(float(v) / 2147483648.0f));
+                for (unsigned f = 0; f < 128; ++f) taken = std::max(taken, std::fabs(host->print_left()[f]));
+            }
+            return most;
+        };
+        auto set = [&](Command::Type type, unsigned t, bool on) { CHECK(host->send({type, uint8_t(t), 0, 0, int16_t(on)})); };
+        host->send({Command::Type::RecordSource, uint8_t(InputSource::Track), 0, 1, int16_t(post)});
+        host->send({Command::Type::Monitor, 0, 0, 0, 1});
+        host->send({Command::Type::NoteOn, 1, 0, uint16_t(sampler_first_note), 100});
+        CHECK(play(5) > 0.1f);
+        set(Command::Type::Mute, 1, true);
+        CHECK(play(5) < 1e-5f && taken > 0.1f);
+        set(Command::Type::Mute, 1, false);
+        CHECK(play(5) > 0.1f);
+        set(Command::Type::Solo, 0, true);
+        CHECK(play(5) < 1e-5f && taken > 0.1f);
+        set(Command::Type::Solo, 0, false);
+        CHECK(play(5) > 0.1f);
+    }
+    std::puts("monitored track mute ok");
 }
 
 void mixer_tracks() {
@@ -18811,6 +19214,516 @@ void mpc_signatures() {
     CHECK(p->signature == Project {}.signature);
 }
 
+// Record to notes: plucked strings made here, eight partials at 1/h dying away, added to `out` at `at` seconds.
+static void pluck(std::vector<float>& out, float rate, std::initializer_list<int> keys, double at, double seconds, float level = 0.2f) {
+    const size_t from = size_t(at * rate), to = std::min(out.size(), from + size_t(seconds * rate));
+    for (int key : keys) {
+        const double hz = 440 * std::pow(2.0, (key - 69) / 12.0);
+        for (int h = 1; h <= 8 && hz * h < rate * 0.45; ++h)
+            for (size_t n = from; n < to; ++n) {
+                const double t = double(n - from) / rate;
+                out[n] += float(level / h * std::exp(-4 * t) * std::min(1.0, t * 500) * std::min(1.0, double(to - n) / (0.005 * rate)) * std::sin(2 * M_PI * hz * h * t));
+            }
+    }
+}
+static std::vector<std::pair<int, double>> sure_notes(const HeardNotes& heard) { // key and start (s) of those at strength 1 or more
+    std::vector<std::pair<int, double>> out;
+    for (const auto& n : heard.notes) if (n.strength >= 1) out.push_back({int(n.key), n.start / double(heard.rate)});
+    return out;
+}
+static bool heard_as(const HeardNotes& heard, const std::vector<std::pair<int, double>>& want, double within = 0.05) {
+    auto got = sure_notes(heard);
+    bool ok = got.size() == want.size();
+    for (const auto& w : want)
+        ok = ok && std::any_of(got.begin(), got.end(), [&](const auto& g) { return g.first == w.first && std::fabs(g.second - w.second) <= within; });
+    if (!ok) { std::printf("heard:"); for (const auto& g : got) std::printf(" %d@%.3f", g.first, g.second); std::printf("\n"); }
+    return ok;
+}
+static void audio_notes() {
+    for (float rate : {44100.0f, 48000.0f, 96000.0f}) {
+        std::vector<float> line(size_t(rate * 2.2f));
+        const int keys[] {40, 45, 52, 64};
+        for (int n = 0; n < 4; ++n) pluck(line, rate, {keys[n]}, n * 0.5, 0.5);
+        CHECK(heard_as(hear_notes(line.data(), uint32_t(line.size()), rate, NoteSound::Guitar, false), {{40, 0}, {45, 0.5}, {52, 1}, {64, 1.5}}));
+        std::vector<float> chords(size_t(rate * 2.2f));
+        pluck(chords, rate, {40, 45, 50, 55}, 0, 1);
+        pluck(chords, rate, {43, 50, 59}, 1, 1);
+        const auto two = hear_notes(chords.data(), uint32_t(chords.size()), rate, NoteSound::Guitar, true);
+        CHECK(heard_as(two, {{40, 0}, {45, 0}, {50, 0}, {55, 0}, {43, 1}, {50, 1}, {59, 1}}));
+        CHECK(two.rate == rate && two.frames == chords.size());
+        for (const auto& n : two.notes) CHECK(n.start < n.end && n.end <= two.frames && n.strength >= 0.5f);
+        CHECK(std::is_sorted(two.notes.begin(), two.notes.end(), [](const AudioNote& a, const AudioNote& b) { return a.start != b.start ? a.start < b.start : a.key < b.key; }));
+        std::vector<float> again(size_t(rate * 1.2f)); // the same chord struck twice
+        pluck(again, rate, {40, 45, 50, 55}, 0, 1);
+        pluck(again, rate, {40, 45, 50, 55}, 0.5, 0.7);
+        CHECK(heard_as(hear_notes(again.data(), uint32_t(again.size()), rate, NoteSound::Guitar, true),
+                       {{40, 0}, {45, 0}, {50, 0}, {55, 0}, {40, 0.5}, {45, 0.5}, {50, 0.5}, {55, 0.5}}));
+    }
+    const float rate = 44100;
+    std::vector<float> octave(size_t(rate * 1.2f)); // 59's partials are all but hidden in 47's and 40's: a faint note, left to SENSITIVITY
+    pluck(octave, rate, {40, 47, 55, 59}, 0, 1);
+    const auto hidden = hear_notes(octave.data(), uint32_t(octave.size()), rate, NoteSound::Guitar, true);
+    CHECK(heard_as(hidden, {{40, 0}, {47, 0}, {55, 0}}));
+    CHECK(std::any_of(hidden.notes.begin(), hidden.notes.end(), [](const AudioNote& n) { return n.key == 59 && n.strength >= 0.5f; }));
+    std::vector<float> soft(size_t(rate * 1.2f));
+    pluck(soft, rate, {52}, 0, 0.5);
+    pluck(soft, rate, {57}, 0.5, 0.5, 0.05f); // 12 dB under the first
+    const auto levels = hear_notes(soft.data(), uint32_t(soft.size()), rate, NoteSound::Guitar, false);
+    int loud = 0, quiet = 0;
+    for (const auto& n : levels.notes) { if (n.key == 52 && n.strength >= 1) loud = n.velocity; if (n.key == 57 && n.strength >= 1) quiet = n.velocity; }
+    CHECK(loud == 127 && quiet > 90 && quiet < 120);
+    std::vector<float> nothing(size_t(rate * 2)), hiss(size_t(rate * 2));
+    std::mt19937 random(7);
+    std::normal_distribution<float> normal(0, 0.01f);
+    for (auto& v : hiss) v = normal(random);
+    for (bool poly : {false, true}) {
+        CHECK(sure_notes(hear_notes(nothing.data(), uint32_t(nothing.size()), rate, NoteSound::Guitar, poly)).empty());
+        CHECK(heard_as(hear_notes(hiss.data(), uint32_t(hiss.size()), rate, NoteSound::Guitar, poly), {}));
+        CHECK(hear_notes(nullptr, 0, rate, NoteSound::Guitar, poly).notes.empty());
+    }
+    HearStatus status;
+    status.stop = true;
+    CHECK(hear_notes(soft.data(), uint32_t(soft.size()), rate, NoteSound::Guitar, true, &status).notes.empty());
+    NoteTake take;
+    CHECK(take.sound == NoteSound::Guitar && !take.poly && take.bends == NoteBends::Off && note_ranges[take.range] == 2 && take.sensitivity == 50);
+    take.sound = NoteSound(9); take.bends = NoteBends(9); take.range = 9; take.sensitivity = 200;
+    take.clamp();
+    CHECK(take.sound == NoteSound::Other && take.bends == NoteBends::Bend && take.range == 3 && take.sensitivity == 100);
+    take.sound = NoteSound::Voice; take.poly = true;
+    CHECK(!take.chords());
+}
+
+// A steady tone of eight partials following `key(t)`, faded in over `fade` seconds.
+template <class Key> static void sing(std::vector<float>& out, float rate, double at, double seconds, double fade, Key key) {
+    double phase = 0;
+    for (size_t n = size_t(at * rate), k = 0; n < out.size() && k < size_t(seconds * rate); ++n, ++k) {
+        const double t = k / double(rate), hz = 440 * std::pow(2.0, (double(key(t)) - 69) / 12);
+        phase += 2 * M_PI * hz / rate;
+        double v = 0;
+        for (int h = 1; h <= 8; ++h) v += std::sin(phase * h) / h;
+        out[n] += float(0.15 * v * std::min({1.0, t / fade, (seconds - t) / 0.02}));
+    }
+}
+static void pitch_line_notes() {
+    for (float rate : {44100.0f, 96000.0f}) {
+        std::vector<float> glide(size_t(rate * 1.3f));
+        sing(glide, rate, 0.1, 1.04, 0.02, [](double t) { return 57 + 3 * std::clamp((t - 0.5) / 0.04, 0.0, 1.0); });
+        CHECK(heard_as(hear_notes(glide.data(), uint32_t(glide.size()), rate, NoteSound::Voice, false), {{57, 0.1}, {60, 0.62}}));
+        CHECK(heard_as(hear_notes(glide.data(), uint32_t(glide.size()), rate, NoteSound::Voice, true), {{57, 0.1}, {60, 0.62}})); // a voice is one line
+    }
+    const float rate = 44100;
+    std::vector<float> vibrato(size_t(rate * 1.3f));
+    sing(vibrato, rate, 0.1, 1, 0.02, [](double t) { return 60 + 0.5 * std::sin(2 * M_PI * 5 * t); });
+    CHECK(heard_as(hear_notes(vibrato.data(), uint32_t(vibrato.size()), rate, NoteSound::Voice, false), {{60, 0.1}}));
+    std::vector<float> flute(size_t(rate * 1.7f));
+    for (int n = 0; n < 3; ++n) sing(flute, rate, 0.1 + 0.5 * n, 0.48, 0.06, [&](double) { return 72 + 2 * n; });
+    CHECK(heard_as(hear_notes(flute.data(), uint32_t(flute.size()), rate, NoteSound::Other, false), {{72, 0.1}, {74, 0.6}, {76, 1.1}}));
+    for (int key : {36, 74, 83, 89, 96}) { // a high note's period fits many times over: never an octave down
+        std::vector<float> held(size_t(rate * 0.8f));
+        sing(held, rate, 0.1, 0.6, 0.06, [&](double) { return key; });
+        CHECK(heard_as(hear_notes(held.data(), uint32_t(held.size()), rate, NoteSound::Other, false), {{key, 0.1}}));
+    }
+    // The line under plucked notes: one string's own pitch; nothing while several ring.
+    auto at = [](const HeardNotes& h, double seconds) { return h.line.empty() ? 0.0f : h.line[std::min(h.line.size() - 1, size_t(seconds * h.rate / h.line_step))]; };
+    std::vector<float> one(size_t(rate * 1.1f));
+    pluck(one, rate, {60}, 0, 1);
+    const auto single = hear_notes(one.data(), uint32_t(one.size()), rate, NoteSound::Guitar, false);
+    for (double t = 0.2; t < 0.6; t += 0.05) CHECK(std::fabs(at(single, t) - 60) < 0.1f);
+    std::vector<float> both(size_t(rate * 2.1f));
+    pluck(both, rate, {45, 50}, 0, 1);
+    pluck(both, rate, {59}, 1, 1);
+    const auto mixed = hear_notes(both.data(), uint32_t(both.size()), rate, NoteSound::Guitar, true);
+    CHECK(heard_as(mixed, {{45, 0}, {50, 0}, {59, 1}}));
+    CHECK(std::isnan(at(mixed, 0.2)) && std::fabs(at(mixed, 1.2) - 59) < 0.1f);
+    // A string bent up and back is one note for as long as it sounds, at the key it was struck on.
+    for (bool poly : {false, true}) for (int semitones : {1, 2}) for (int key : {52, 64}) {
+        std::vector<float> bent(size_t(rate * 2.2f));
+        sing(bent, rate, 0.1, 1.1, 0.005, [&](double t) { return key + semitones * std::clamp(std::min((t - 0.3) / 0.2, (1.0 - t) / 0.2), 0.0, 1.0); });
+        sing(bent, rate, 1.3, 0.5, 0.005, [&](double) { return key + 3; });
+        const auto h = hear_notes(bent.data(), uint32_t(bent.size()), rate, NoteSound::Guitar, poly);
+        CHECK(heard_as(h, {{key, 0.1}, {key + 3, 1.3}}));
+        for (const auto& note : h.notes) if (note.key == key && note.strength >= 1) CHECK(note.end > rate * 1.05f && note.end <= rate * 1.31f);
+        CHECK(std::fabs(at(h, 0.75) - key - semitones) < 0.15f);
+    }
+    std::vector<float> nothing(size_t(rate * 2)), hiss(size_t(rate * 2));
+    std::mt19937 random(7);
+    std::normal_distribution<float> normal(0, 0.01f);
+    for (auto& v : hiss) v = normal(random);
+    for (const auto* quiet : {&nothing, &hiss})
+        CHECK(heard_as(hear_notes(quiet->data(), uint32_t(quiet->size()), rate, NoteSound::Voice, false), {}));
+    HearStatus status;
+    status.stop = true;
+    CHECK(hear_notes(flute.data(), uint32_t(flute.size()), rate, NoteSound::Voice, false, &status).notes.empty());
+}
+
+// Mains hum, or a hiss, under a take: no note of its own, and no first note that moves the rest.
+static void hum_is_no_note() {
+    std::mt19937 random(5);
+    std::normal_distribution<float> normal(0, 1);
+    for (float rate : {44100.0f, 96000.0f}) for (double hz : {50.0, 60.0}) for (float level : {0.001f, 0.003f, 0.01f}) {
+        auto hum = [&](double seconds) {
+            std::vector<float> x(size_t(rate * seconds));
+            for (size_t n = 0; n < x.size(); ++n) {
+                double v = 0;
+                for (int h = 1; h < 12; ++h) v += std::sin(2 * M_PI * hz * h * n / rate + h) / h;
+                x[n] = level * float(v) + 0.0003f * normal(random);
+            }
+            return x;
+        };
+        const auto alone = hum(rate > 50000 ? 2 : 4);
+        CHECK(only_hum(alone.data(), uint32_t(alone.size()), rate));
+        for (NoteSound sound : {NoteSound::Voice, NoteSound::Guitar, NoteSound::Bass, NoteSound::Piano, NoteSound::Other}) for (bool poly : {false, true})
+            CHECK(hear_notes(alone.data(), uint32_t(alone.size()), rate, sound, poly).notes.empty());
+        if (rate > 50000 || level > 0.005f) continue;
+        for (NoteSound sound : {NoteSound::Guitar, NoteSound::Bass}) for (bool poly : {false, true}) {
+            auto played = hum(3);
+            pluck(played, rate, {45}, 1.2, 0.8);
+            pluck(played, rate, {52}, 2, 0.8);
+            CHECK(!only_hum(played.data(), uint32_t(played.size()), rate));
+            CHECK(heard_as(hear_notes(played.data(), uint32_t(played.size()), rate, sound, poly), {{45, 1.2}, {52, 2}}));
+        }
+    }
+}
+
+// Starts found by something else: each gets its end, its velocity and its place here, and no note is added to them.
+static void notes_from_starts() {
+    for (float rate : {44100.0f, 48000.0f, 96000.0f}) {
+        std::vector<float> x(size_t(rate * 3));
+        std::vector<NoteStart> starts;
+        for (double at : {0.5, 1.5}) {
+            pluck(x, rate, {40, 47, 52, 55}, at, at < 1 ? 1 : 0.6, at < 1 ? 0.2f : 0.05f); // the second 12 dB under the first
+            for (int key : {40, 47, 52, 55}) starts.push_back({at + 0.01 * (key == 55), uint8_t(key), key == 47 ? 0.7f : 1.5f});
+        }
+        std::reverse(starts.begin(), starts.end()); // in any order
+        const auto heard = hear_notes(x.data(), uint32_t(x.size()), rate, NoteSound::Guitar, true, starts);
+        CHECK(heard.notes.size() == starts.size() && heard.rate == rate && heard.frames == x.size());
+        CHECK(std::is_sorted(heard.notes.begin(), heard.notes.end(), [](const AudioNote& a, const AudioNote& b) { return a.start != b.start ? a.start < b.start : a.key < b.key; }));
+        for (const auto& s : starts) {
+            const auto n = std::find_if(heard.notes.begin(), heard.notes.end(), [&](const AudioNote& v) { return v.key == s.key && std::fabs(v.start / double(rate) - s.seconds) < 0.001; });
+            CHECK(n != heard.notes.end());
+            if (n == heard.notes.end()) continue;
+            const double end = n->end / double(rate);
+            CHECK(n->strength == s.strength);
+            CHECK(end > s.seconds + 0.15 && end < s.seconds + 0.35); // as long as a tone this short rings
+            CHECK(s.seconds < 1 ? n->velocity == 127 : n->velocity > 90 && n->velocity < 120);
+        }
+        const auto one = hear_notes(x.data(), uint32_t(x.size()), rate, NoteSound::Guitar, false, {{0.5, 40, 1.2f}, {0.52, 52, 1.6f}, {0.54, 55, 1.1f}, {1.5, 47, 0.6f}});
+        CHECK(heard_as(one, {{52, 0.52}}) && one.notes.size() == 2);
+        CHECK(hear_notes(x.data(), uint32_t(x.size()), rate, NoteSound::Guitar, true, std::vector<NoteStart> {}).notes.empty());
+        const auto twice = hear_notes(x.data(), uint32_t(x.size()), rate, NoteSound::Guitar, true, {{0.5, 40, 2}, {0.6, 40, 2}}); // ended by its key struck again
+        CHECK(twice.notes.size() == 2 && twice.notes[0].end == twice.notes[1].start);
+        // Past the end, or of no key there is: left out.
+        CHECK(hear_notes(x.data(), uint32_t(x.size()), rate, NoteSound::Guitar, true, {{9, 52, 2}, {-1, 52, 2}, {1, 200, 2}, {1, 3, 2}}).notes.empty());
+    }
+    // A piano has all its 88 keys, and none of them bends: no line for a bend to be read from.
+    std::vector<float> wide(44100 * 3);
+    std::vector<NoteStart> keys;
+    for (int key : {21, 27, 60, 97, 108}) { pluck(wide, 44100, {key}, 0.1 + 0.5 * double(keys.size()), 0.6, 0.15f); keys.push_back({0.1 + 0.5 * double(keys.size()), uint8_t(key), 2}); }
+    for (bool poly : {false, true}) {
+        const auto piano = hear_notes(wide.data(), uint32_t(wide.size()), 44100, NoteSound::Piano, poly, keys);
+        CHECK(heard_as(piano, {{21, 0.1}, {27, 0.6}, {60, 1.1}, {97, 1.6}, {108, 2.1}}));
+        CHECK(piano.line.empty());
+        CHECK(std::all_of(piano.notes.begin(), piano.notes.end(), [](const AudioNote& n) { return n.end > n.start + 44100 / 20; }));
+        const auto guitar = hear_notes(wide.data(), uint32_t(wide.size()), 44100, NoteSound::Guitar, poly, keys);
+        CHECK(guitar.notes.size() == 1 && !guitar.line.empty());
+        const auto found = hear_notes(wide.data(), uint32_t(wide.size()), 44100, NoteSound::Piano, poly); // without the network
+        CHECK(found.line.empty() && std::any_of(found.notes.begin(), found.notes.end(), [](const AudioNote& n) { return n.key == 60; }));
+    }
+    std::vector<float> hum(44100 * 2);
+    for (size_t n = 0; n < hum.size(); ++n) hum[n] = 0.003f * float(std::sin(2 * M_PI * 50 * n / 44100));
+    CHECK(hear_notes(hum.data(), uint32_t(hum.size()), 44100, NoteSound::Guitar, true, {{0.5, 43, 2}}).notes.empty());
+    HearStatus status;
+    status.stop = true;
+    CHECK(hear_notes(hum.data(), uint32_t(hum.size()), 44100, NoteSound::Guitar, true, {{0.5, 43, 2}}, &status).notes.empty());
+}
+
+// What the note network reads and gives (engine/note_sections.h), beside the network's own code in Python.
+static void note_sections() {
+    std::vector<float> x(4800); // at 16 kHz, after the silence put before it
+    for (size_t n = 0; n < x.size(); ++n) { const double t = double(n + 3200) / 16000; x[n] = float(0.3 * std::sin(2 * M_PI * 220 * t) + 0.1 * std::sin(2 * M_PI * 1870 * t)); }
+    const auto spectrum = note_spectrum(x);
+    CHECK(spectrum.size() == 51 * section_bands);
+    struct Value { unsigned frame, band; float level; };
+    for (const Value& v : {Value {0, 0, -100}, {0, 100, -100}, {19, 14, 24.5811f}, {19, 13, 24.2145f}, {19, 15, 19.8243f}, {19, 60, -28.7811f}, {19, 150, -26.3186f}, {20, 14, 27.4287f},
+                           {20, 13, 26.8006f}, {20, 15, 21.2925f}, {20, 60, -28.2529f}, {20, 150, -25.79f}, {30, 14, 31.8927f}, {30, 13, 30.2655f}, {30, 15, 19.9347f}})
+        CHECK(std::fabs(spectrum[v.frame * section_bands + v.band] - v.level) < 0.02f);
+    CHECK(note_spectrum({}).size() == 21 * section_bands);
+
+    // Every frame from one section: the first's start, then each section from its 50th frame on.
+    const std::pair<unsigned, size_t> lengths[] {{1, 1}, {501, 1}, {502, 2}, {901, 2}, {902, 3}, {3000, 8}, {6000, 15}};
+    for (const auto& [frames, count] : lengths) {
+        const auto starts = section_starts(frames);
+        CHECK(starts.size() == count);
+        std::vector<float> whole(size_t(frames) * section_bands), onsets(size_t(frames) * section_keys, -1);
+        for (unsigned t = 0; t < frames; ++t) whole[size_t(t) * section_bands + 7] = float(t);
+        for (size_t i = 0; i < starts.size(); ++i) {
+            CHECK(starts[i] == i * 400);
+            const auto in = section_input(whole, starts[i]);
+            CHECK(in.size() == size_t(section_frames) * section_bands);
+            CHECK(in[7] == float(starts[i]));
+            if (starts[i] + section_frames > frames) CHECK(in.back() == -100); // silence past the end
+            std::vector<float> found(size_t(section_frames) * section_keys, float(i));
+            keep_section(found, starts[i], onsets);
+        }
+        bool right = true;
+        for (unsigned t = 0; t < frames; ++t) {
+            const float from = float(t < 50 ? 0 : std::min<size_t>((t - 50) / 400, starts.size() - 1));
+            for (unsigned k = 0; k < section_keys; ++k) right = right && onsets[size_t(t) * section_keys + k] == from;
+        }
+        CHECK(right);
+    }
+
+    std::vector<float> onsets(1000 * section_keys);
+    auto hill = [&](unsigned frame, int key, float high) { // three frames each side
+        for (int d = -3; d <= 3; ++d) if (int(frame) + d >= 0) onsets[size_t(int(frame) + d) * section_keys + size_t(key - 21)] = high * float(4 - std::abs(d)) / 4;
+    };
+    hill(20, 40, 0.9f);   // the sound's first moment
+    hill(450, 52, 0.6f);  // where two sections meet
+    hill(600, 60, 0.29f); // a faint one
+    hill(700, 62, 0.14f); // none
+    const auto starts = start_peaks(onsets);
+    CHECK(starts.size() == 3);
+    if (starts.size() == 3) {
+        CHECK(starts[0].key == 40 && std::fabs(starts[0].seconds) < 1e-6 && std::fabs(starts[0].strength - 3) < 1e-4f);
+        CHECK(starts[1].key == 52 && std::fabs(starts[1].seconds - 4.3) < 1e-6 && std::fabs(starts[1].strength - 2) < 1e-4f);
+        CHECK(starts[2].key == 60 && starts[2].strength < 1 && starts[2].strength > 0.9f);
+    }
+    onsets.assign(onsets.size(), 0.5f); // level: no peak in it
+    CHECK(start_peaks(onsets).empty() && start_peaks({}).empty());
+
+    for (float rate : {44100.0f, 48000.0f, 96000.0f, 16000.0f}) { // the same sound at 16 kHz, whatever it was recorded at
+        std::vector<float> tone(unsigned(rate), 0.0f);
+        for (size_t n = 0; n < tone.size(); ++n) tone[n] = 0.5f * float(std::sin(2 * M_PI * 440 * n / rate));
+        const auto low = sound_16k(tone.data(), uint32_t(tone.size()), rate);
+        CHECK(low.size() == 16000);
+        float off = 0;
+        for (size_t n = 100; n + 100 < low.size(); ++n) off = std::max(off, std::fabs(low[n] - 0.5f * float(std::sin(2 * M_PI * 440 * n / 16000))));
+        CHECK(off < 0.002f);
+    }
+}
+
+// A string left ringing under the next: Mono is one note at a time, and the bend of the one struck last is kept.
+static void mono_is_one_note() {
+    const float rate = 44100;
+    std::vector<float> x(size_t(rate * 2.2f));
+    for (size_t n = size_t(rate * 0.1f); n < x.size(); ++n) { // A3 ringing on
+        const double t = n / double(rate) - 0.1;
+        for (int h = 1; h <= 8; ++h) x[n] += float(0.06 * std::exp(-t) * std::min(1.0, t * 500) * std::sin(2 * M_PI * 220 * h * t) / h);
+    }
+    sing(x, rate, 0.6, 1.2, 0.005, [&](double t) { return 64 + 2 * std::clamp(std::min((t - 0.3) / 0.2, (1.0 - t) / 0.2), 0.0, 1.0); });
+    const auto heard = hear_notes(x.data(), uint32_t(x.size()), rate, NoteSound::Guitar, false);
+    CHECK(heard_as(heard, {{57, 0.1}, {64, 0.6}}));
+    NoteTake take;
+    NoteLay lay;
+    lay.ticks_per_frame = 1920 / double(rate); lay.bar_ticks = 3840; lay.most = 128 * 3840; lay.bend_lane = motion_bend;
+    auto laid = [&](NoteBends bends) { Pattern p; take.bends = bends; CHECK(lay_notes(heard, take, lay, p)); return p; };
+    auto single = [](const Pattern& p) { for (size_t n = 1; n < p.events.size(); ++n) if (p.events[n - 1].tick + p.events[n - 1].length > p.events[n].tick) return false; return true; };
+    for (NoteBends bends : {NoteBends::Off, NoteBends::Steps, NoteBends::Bend}) CHECK(single(laid(bends)));
+    CHECK(laid(NoteBends::Steps).events.size() == 4);
+    int most = -999;
+    for (const auto& m : laid(NoteBends::Bend).motion) most = std::max(most, int(m.value));
+    CHECK(most == 63);
+    // A faint note left out cuts nothing.
+    HeardNotes h;
+    h.rate = rate; h.frames = uint32_t(rate * 2);
+    h.notes = {{0, uint32_t(rate), 57, 100, 2}, {uint32_t(rate * 0.5f), uint32_t(rate * 1.2f), 64, 60, 0.6f}};
+    Pattern p;
+    take.bends = NoteBends::Off;
+    CHECK(lay_notes(h, take, lay, p) && p.events.size() == 1 && p.events[0].length == 1920);
+    take.sensitivity = 100;
+    CHECK(lay_notes(h, take, lay, p) && p.events.size() == 2 && p.events[0].length == 960);
+    take.poly = true;
+    CHECK(lay_notes(h, take, lay, p) && p.events.size() == 2 && p.events[0].length == 1920);
+}
+
+static void notes_with_bends() {
+    constexpr double rate = 44100, step = 512;
+    // Notes of 1.1 s from 0.1 s, the pitch under them by `pitch` (seconds, a key with its fraction).
+    auto heard = [&](std::vector<AudioNote> notes, double seconds, const std::function<double(double)>& pitch) {
+        HeardNotes h;
+        h.notes = std::move(notes); h.rate = float(rate); h.line_step = step; h.frames = uint32_t(seconds * rate);
+        for (double t = 0; t < seconds; t += step / rate) h.line.push_back(float(pitch(t)));
+        return h;
+    };
+    auto note = [&](double start, double end, int key) { return AudioNote {uint32_t(start * rate), uint32_t(end * rate), uint8_t(key), 100, 2}; };
+    auto bend = [](double up, double base = 64) { // up over 0.2 s, held 0.3 s, back over 0.2 s
+        return [=](double t) { t -= 0.1; return base + up * (t < 0.2 ? 0 : t < 0.4 ? (t - 0.2) / 0.2 : t < 0.7 ? 1 : t < 0.9 ? (0.9 - t) / 0.2 : 0); };
+    };
+    NoteTake take;
+    NoteLay lay;
+    lay.ticks_per_frame = 2.0 * 960 / rate; lay.bar_ticks = 3840; lay.most = 128 * 3840; lay.bend_lane = motion_bend;
+    const auto one = heard({note(0.1, 1.2, 64)}, 1.5, bend(2));
+    auto lane = [&](const Pattern& p, int param) { std::vector<std::pair<uint32_t, int>> out; for (const auto& m : p.motion) if (int(m.param) == param) out.push_back({m.tick, m.value}); return out; };
+    auto most = [](const std::vector<std::pair<uint32_t, int>>& l) { int v = -999; for (const auto& p : l) v = std::max(v, p.second); return v; };
+    auto laid = [&](const HeardNotes& h) { Pattern p; CHECK(lay_notes(h, take, lay, p)); return p; };
+    const uint32_t end = uint32_t(std::lround(1.1 * 1920));
+
+    Pattern p = laid(one); // Off
+    CHECK(p.events.size() == 1 && p.events[0].key == 64 && p.motion.empty() && p.events[0].length == end);
+
+    take.bends = NoteBends::Steps;
+    p = laid(one);
+    CHECK(p.motion.empty() && p.events.size() == 3);
+    if (p.events.size() == 3) {
+        CHECK(p.events[0].key == 64 && p.events[1].key == 66 && p.events[2].key == 64);
+        CHECK(p.events[0].tick + p.events[0].length == p.events[1].tick && p.events[1].tick + p.events[1].length == p.events[2].tick && p.events[2].tick + p.events[2].length == end);
+        CHECK(std::abs(int(p.events[1].tick) - 768) < 70 && std::abs(int(p.events[2].tick) - 1728) < 70); // where each pitch is reached
+    }
+    const auto vibrato = [](double t) { return 64 + 0.5 * std::sin(2 * M_PI * 5.5 * t); };
+    CHECK(laid(heard({note(0.1, 1.2, 64)}, 1.5, vibrato)).events.size() == 1);
+
+    take.bends = NoteBends::Bend;
+    p = laid(one);
+    auto l = lane(p, motion_bend);
+    CHECK(p.events.size() == 1 && p.events[0].length == end && !l.empty() && most(l) == 63 && l.back().second == 0 && l.back().first <= end);
+    for (const auto& m : p.motion) CHECK(!m.ramp && !m.lock());
+    for (size_t n = 1; n < l.size(); ++n) CHECK(l[n].second != l[n - 1].second && (l[n].first - l[n - 1].first >= 19 || n + 1 == l.size()));
+    lay.semitones = 12;
+    CHECK(most(lane(laid(one), motion_bend)) == 11);
+    lay.semitones = 2;
+    l = lane(laid(heard({note(0.1, 1.2, 64)}, 1.5, bend(3))), motion_bend);
+    CHECK(most(l) == 63 && l.back().second == 0);
+    l = lane(laid(heard({note(0.1, 1.2, 64)}, 1.5, bend(-3))), motion_bend);
+    int least = 999; for (const auto& m : l) least = std::min(least, m.second);
+    CHECK(least == -64 && l.back().second == 0);
+    CHECK(laid(heard({note(0.1, 1.2, 64)}, 1.5, [](double) { return 63.8; })).motion.empty()); // 20 cents flat all along: no bend
+    CHECK(laid(heard({note(0.1, 1.2, 64)}, 1.5, [](double t) { return t > 0.5 && t < 0.53 ? 52.0 : 64.0; })).motion.empty()); // a moment read an octave low
+    lay.bend_lane = 9; lay.bend_low = 0; lay.bend_high = 127; lay.bend_centre = 64; // a MIDI track's
+    l = lane(laid(one), 9);
+    CHECK(!l.empty() && most(l) == 127 && l.back().second == 64);
+    lay.bend_lane = motion_bend; lay.bend_low = -64; lay.bend_high = 63; lay.bend_centre = 0;
+    // Back at 0 by the next note, though the string is still up.
+    l = lane(laid(heard({note(0.1, 0.8, 64), note(0.78, 1.2, 70)}, 1.5, [&](double t) { return t < 0.8 ? bend(2)(t) : 70; })), motion_bend);
+    CHECK(!l.empty() && l.back().second == 0 && l.back().first <= uint32_t(std::lround(0.68 * 1920)));
+    take.poly = true;
+    CHECK(laid(heard({note(0.1, 1.2, 64), note(0.2, 1.1, 71)}, 1.5, bend(2))).motion.empty()); // two sound together
+    take.bends = NoteBends::Steps;
+    CHECK(laid(heard({note(0.1, 1.2, 64), note(0.2, 1.1, 71)}, 1.5, bend(2))).events.size() == 2);
+    take.poly = false;
+    take.bends = NoteBends::Bend;
+    l = lane(laid(heard({note(0.1, 60, 64)}, 60.2, vibrato)), motion_bend);
+    CHECK(l.size() > 1000 && l.size() <= 8192 && l.back().second == 0);
+    // A clip that ends during a bend, the string back down after it: the lane is back too.
+    lay.length = 960;
+    l = lane(laid(heard({note(0.1, 1.2, 64)}, 1.5, bend(2))), motion_bend);
+    CHECK(!l.empty() && l.back().first < 960 && l.back().second == 0);
+    lay.length = 0;
+    Pattern other; // what else moves stays
+    MotionPoint m; m.tick = 10; m.param = 3; m.value = 50;
+    other.write_motion(m);
+    CHECK(lay_notes(one, take, lay, other) && lane(other, 3).size() == 1 && most(lane(other, motion_bend)) == 63);
+}
+static void notes_to_pattern() {
+    auto heard = [](std::initializer_list<AudioNote> notes) { HeardNotes h; h.notes = notes; h.frames = 44100 * 4; h.rate = 44100; return h; };
+    auto note = [](double start, double end, int key = 60, float strength = 2) { return AudioNote {uint32_t(std::lround(start * 44100)), uint32_t(std::lround(end * 44100)), uint8_t(key), 100, strength}; };
+    auto ticks = [](const Pattern& p) { std::vector<uint32_t> out; for (const auto& e : p.events) out.push_back(e.tick); return out; };
+    CHECK(sensitivity_bar(0) == 2 && sensitivity_bar(50) == 1 && sensitivity_bar(100) == 0.5f);
+    NoteTake take;
+    NoteLay lay;
+    lay.ticks_per_frame = 2.0 * 960 / 44100; // 120 BPM
+    lay.bar_ticks = 3840; lay.most = 128 * 3840;
+    Pattern p;
+    CHECK(lay_notes(heard({note(0.25, 0.5), note(0.75, 1)}), take, lay, p));
+    CHECK((ticks(p) == std::vector<uint32_t> {0, 960}) && p.length == 3840 && !p.free && p.events[0].length == 480 && p.events[0].velocity == 100);
+    CHECK(lay_notes(heard({note(0.25, 0.5), note(0.76, 1)}), take, lay, p) && p.events[1].tick == 979); // where it was played, off the grid
+    lay.from_first = false;
+    CHECK(lay_notes(heard({note(0.25, 0.5), note(0.75, 1)}), take, lay, p) && (ticks(p) == std::vector<uint32_t> {480, 1440}));
+    CHECK(lay_notes(heard({note(0.25, 0.5), note(1.75, 2.1)}), take, lay, p) && p.length == 7680);
+    lay.length = 3840;
+    CHECK(lay_notes(heard({note(0.25, 0.5), note(1.75, 2.1), note(2.2, 2.4)}), take, lay, p));
+    CHECK(p.length == 3840 && p.events.size() == 2 && p.events[1].tick + p.events[1].length == 3840);
+    lay.length = 0; lay.most = 3840; // no longer than a clip may be
+    CHECK(lay_notes(heard({note(0.25, 0.5), note(2.2, 2.4)}), take, lay, p) && p.length == 3840 && p.events.size() == 1);
+    lay.most = 128 * 3840; lay.from_first = true;
+    const auto faint = heard({note(0, 0.5, 60, 1.2f), note(0.5, 1, 64, 0.7f)});
+    CHECK(lay_notes(faint, take, lay, p) && p.events.size() == 1);
+    NoteRest rest; // what was left out, where it would be, and where the clip starts in the take
+    const auto early = heard({note(0.1, 0.2, 59, 0.6f), note(0.25, 0.5, 60, 1.2f), note(0.75, 1, 64, 0.7f)});
+    CHECK(lay_notes(early, take, lay, p, &rest) && rest.origin == 11025 && rest.left_out.size() == 1 && rest.left_out[0].key == 64 && rest.left_out[0].tick == 960);
+    take.sensitivity = 100;
+    CHECK(lay_notes(faint, take, lay, p) && p.events.size() == 2);
+    take.sensitivity = 50;
+    // A key struck again too faintly to keep: the note before rings on through it.
+    CHECK(lay_notes(heard({note(0, 0.5), note(0.5, 1, 60, 0.7f)}), take, lay, p) && p.events.size() == 1 && p.events[0].length == 1920);
+    CHECK(lay_notes(heard({note(0, 0.5), note(0.8, 1, 60, 0.7f)}), take, lay, p) && p.events.size() == 1 && p.events[0].length == 960);
+    const Pattern before = p;
+    CHECK(!lay_notes(heard({note(0, 0.5, 60, 0.7f)}), take, lay, p) && p == before);
+    CHECK(!lay_notes(heard({}), take, lay, p) && p == before);
+}
+
+// The web page's server says who asks (Request::peer, network order): a product whose MPC also has an address in a
+// computer's shared network (melodee-sample) answers only the computer joined to it by that.
+void web_peer() {
+    using namespace melodee::web;
+    std::atomic<uint32_t> seen {1};
+    Server server;
+    std::string error;
+    CHECK(server.start(0, [&](const Request& request, const Body&) {
+        seen.store(request.peer);
+        return Reply {200, "text/plain", "ok"};
+    }, error));
+    for (const char* from : {"127.0.0.1", "127.0.0.2"}) { // the address it came from, not one it always says
+        const int fd = ::socket(AF_INET, SOCK_STREAM, 0);
+        sockaddr_in here {}, to {};
+        here.sin_family = to.sin_family = AF_INET;
+        CHECK(inet_pton(AF_INET, from, &here.sin_addr) == 1);
+        to.sin_port = htons(server.port());
+        to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        CHECK(::bind(fd, reinterpret_cast<sockaddr*>(&here), sizeof here) == 0);
+        CHECK(::connect(fd, reinterpret_cast<sockaddr*>(&to), sizeof to) == 0);
+        const std::string ask = "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n";
+        CHECK(::send(fd, ask.data(), ask.size(), MSG_NOSIGNAL) == ssize_t(ask.size()));
+        std::string reply;
+        char buffer[512];
+        for (ssize_t n; (n = ::recv(fd, buffer, sizeof buffer, 0)) > 0;) reply.append(buffer, size_t(n));
+        ::close(fd);
+        CHECK(reply.rfind("HTTP/1.1 200 ", 0) == 0);
+        CHECK(seen.load() == here.sin_addr.s_addr);
+    }
+    server.stop();
+}
+
+// LIVE's finder: plucks as they sound, at each rate the devices run at; nothing in silence or noise under the gate.
+static void live_notes() {
+    for (const double rate : {44100.0, 48000.0, 96000.0}) {
+        live::LiveNotes finder(rate, live::Tune {});
+        std::vector<live::Out> out;
+        const int keys[] {45, 52, 52, 57};
+        std::vector<float> in(size_t(rate * 1.6));
+        for (size_t f = 0; f < in.size(); ++f) {
+            const double t = double(f) / rate, d = std::fmod(t, 0.4);
+            const double hz = 440 * std::pow(2.0, (keys[std::min(3, int(t / 0.4))] - 69) / 12.0);
+            double v = 0;
+            for (int h = 1; h <= 8; ++h) v += std::sin(2 * M_PI * hz * h * d) / h;
+            in[f] = d < 0.3 ? float(0.2 * v * std::exp(-4 * d) * std::min(1.0, d * 500)) : 0;
+        }
+        for (size_t f = 0; f < in.size(); f += 128) finder.feed(&in[f], std::min<size_t>(128, in.size() - f), out);
+        finder.stop(out);
+        std::vector<int> heard;
+        unsigned let_go = 0;
+        for (const auto& o : out) if (o.velocity) heard.push_back(o.key); else ++let_go;
+        CHECK((heard == std::vector<int> {45, 52, 52, 57}) && let_go == 4 && finder.sounding() < 0);
+    }
+    live::LiveNotes finder(48000, live::Tune {});
+    std::vector<live::Out> out;
+    std::vector<float> quiet(48000);
+    uint32_t seed = 1;
+    for (auto& v : quiet) { seed = seed * 1664525 + 1013904223; v = float(int32_t(seed)) / 2147483648.0f * 0.001f; }
+    finder.feed(quiet.data(), quiet.size(), out);
+    CHECK(out.empty());
+}
+
+// The input reaches the tap in mono while it is on, and not while it is off.
+static void live_tap() {
+    auto host = std::make_unique<EngineHost>();
+    std::vector<int32_t> in(256, 1 << 30), out(256);
+    host->render(out.data(), 128, 1, in.data());
+    CHECK(host->live_tap.written.load() == 0);
+    host->live_tap.on = true;
+    host->render(out.data(), 128, 1, in.data());
+    CHECK(host->live_tap.written.load() == 128);
+}
+
 static void* run_tests(void*) {
     tape_timeline_tests();
     halfband_tests();
@@ -18845,9 +19758,11 @@ static void* run_tests(void*) {
     clock_960();
     slice_hit_notes();
     mixer_strips();
+    note_take_is_dry();
     input_chain_heard();
     input_through_track();
     channel_strip_sound();
+    monitored_track_mute();
     mixer_tracks();
     mixer_spectrum();
     mixer_submixes();
@@ -18894,6 +19809,8 @@ static void* run_tests(void*) {
     keygroup_reader();
     xpm_writer();
     loop_finder();
+    quantum_loops();
+    ping_pong_loops();
     auto_probe();
     external_notes();
     release_fitting();
@@ -18970,6 +19887,17 @@ static void* run_tests(void*) {
     note_fx_midi_track();
     note_fx_host_never_hangs();
     mpc_signatures();
+    audio_notes();
+    pitch_line_notes();
+    hum_is_no_note();
+    mono_is_one_note();
+    notes_from_starts();
+    note_sections();
+    notes_with_bends();
+    notes_to_pattern();
+    live_notes();
+    live_tap();
+    web_peer();
     std::puts("core ok");
     return nullptr;
 }
