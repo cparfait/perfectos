@@ -83,7 +83,7 @@ class ReleaseTests(unittest.TestCase):
         # A module's pages run Schwung's screen code, carried in the binary (tools/schwung_pack.py), on QuickJS, linked
         # in: both MIT, each licence as its pinned source has it (THIRD_PARTY.md, "Schwung's modules").
         files = self.collect()
-        licenses = "autorun/melodee/licenses/"
+        licenses = "autorun/perfectos/licenses/"
         self.assertEqual(files[licenses + "Schwung-LICENSE.txt"], (ROOT / "build/deps/schwung/LICENSE").read_bytes())
         self.assertEqual(files[licenses + "QuickJS-LICENSE.txt"], (ROOT / "build/deps/quickjs/LICENSE").read_bytes())
         self.assertIn(b"Copyright (c) 2025-2026 Charles Vestal", files[licenses + "Schwung-LICENSE.txt"])
@@ -95,24 +95,24 @@ class ReleaseTests(unittest.TestCase):
         files = self.collect()
         kept = (ROOT / "release/licenses/oled-font-5x7-LICENSE.txt").read_bytes()
         self.assertEqual(hashlib.sha256(kept).hexdigest(), "0fe6de53277ab92801c85a53585187c02a6e0684348ae238e9568ef8916e5947")
-        self.assertEqual(files["autorun/melodee/licenses/oled-font-5x7-LICENSE.txt"], kept)
+        self.assertEqual(files["autorun/perfectos/licenses/oled-font-5x7-LICENSE.txt"], kept)
         self.assertIn(b"Copyright (c) 2014 Suz Hinton", kept)
 
     def test_the_note_program_ships_in_a_folder_of_its_own(self):
         files = self.collect()
-        self.assertEqual(files["autorun/melodee/notes/melodee-notes"], b"\x7fELF of notes") # where Melodee looks for it
-        self.assertEqual(files["autorun/melodee/notes/libonnxruntime.so.1"], b"\x7fELF of the runtime") # beside it, where it looks
-        self.assertEqual(files["autorun/melodee/notes/guitar.onnx"], b"no weights here")
-        self.assertEqual(files["autorun/melodee/notes/piano.onnx"], b"nor here")
-        self.assertIn("autorun/melodee/licenses/notes/README.txt", files)
-        self.assertNotIn("melodee-notes", files["autorun/melodee/SHA256SUMS"].decode())
+        self.assertEqual(files["autorun/perfectos/notes/melodee-notes"], b"\x7fELF of notes") # where Melodee looks for it
+        self.assertEqual(files["autorun/perfectos/notes/libonnxruntime.so.1"], b"\x7fELF of the runtime") # beside it, where it looks
+        self.assertEqual(files["autorun/perfectos/notes/guitar.onnx"], b"no weights here")
+        self.assertEqual(files["autorun/perfectos/notes/piano.onnx"], b"nor here")
+        self.assertIn("autorun/perfectos/licenses/notes/README.txt", files)
+        self.assertNotIn("melodee-notes", files["autorun/perfectos/SHA256SUMS"].decode())
 
     def test_the_iphones_programs_ship_in_a_folder_of_their_own(self):
         files = self.collect()
-        self.assertEqual(files["autorun/melodee/iphone/usbmuxd"], b"\x7fELF of usbmuxd") # where Melodee looks for them
-        self.assertEqual(files["autorun/melodee/iphone/iphone-link"], b"\x7fELF of the link")
-        self.assertIn("autorun/melodee/licenses/iphone/README.txt", files)
-        self.assertNotIn("usbmuxd", files["autorun/melodee/SHA256SUMS"].decode())
+        self.assertEqual(files["autorun/perfectos/iphone/usbmuxd"], b"\x7fELF of usbmuxd") # where Melodee looks for them
+        self.assertEqual(files["autorun/perfectos/iphone/iphone-link"], b"\x7fELF of the link")
+        self.assertIn("autorun/perfectos/licenses/iphone/README.txt", files)
+        self.assertNotIn("usbmuxd", files["autorun/perfectos/SHA256SUMS"].decode())
 
     def test_the_stem_separator_ships_in_a_folder_of_its_own(self):
         files = self.collect()

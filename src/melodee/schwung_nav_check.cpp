@@ -21,6 +21,7 @@
 #include "melodee/schwung/module_plugin.h"
 #include "melodee/schwung/mpc_device.h"
 #include "melodee/model/project_file.h"
+#include "melodee/shell/menu.h"
 #include "melodee/shell/app_profile.h"
 #include "melodee/shell/note_fx_jobs.h"
 #include "melodee/shell/note_fx_view.h"
@@ -720,7 +721,8 @@ int schwung_nav_check(const std::string& modules, const std::string& code, const
             return -1;
         });
         check(row > 0, "the other project listed");
-        with([&](Context& c) { c.ui.project_cursor = uint16_t(std::max(row, 0)); c.ui.sheet_open = true; c.ui.sheet_row = 0; return 0; });
+        // Perfect'OS: the start cards closed (the language, WELCOME), or they take the keys.
+        with([&](Context& c) { c.ui.menu = menu_closed; c.ui.project_cursor = uint16_t(std::max(row, 0)); c.ui.sheet_open = true; c.ui.sheet_row = 0; return 0; });
         key(B::WheelPush, true); // its LOAD
         key(B::WheelPush, false);
         bool asked = false;

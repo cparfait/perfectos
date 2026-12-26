@@ -129,7 +129,7 @@ class SchwungHostTests(unittest.TestCase):
                 self.assertEqual(result.stderr.count(line + "\n"), 1, line)
             strays = re.findall(r"^schwung: \S*/test-fork-many/stray\.so forks with the C library's fork: (.*)$",
                                 result.stderr, re.M)
-            self.assertEqual(strays, ["Melodee keeps no record of its library"])
+            self.assertEqual(strays, ["Perfect'OS keeps no record of its library"])
 
     @unittest.skipUnless((ROOT / "build/melodee").is_file(), "needs make's build/melodee")
     def test_mpc_controls(self):
