@@ -4,7 +4,7 @@
 
 Perfect'OS는 MPC Sample용 그루브박스 앱이에요. 기본 앱 대신 microSD 카드에서 실행돼요. MPC 자체에는 아무것도 바꾸지 않아요.
 
-Perfect'OS는 Kerem Kilic(Ellic Studio)의 그루브박스 앱 Melodee 0.18.1을 포크한 프로그램이고, 같은 라이선스(AGPL-3.0)를 따라요. Melodee가 하는 일은 Perfect'OS도 모두 해요. 나머지는 [Perfect'OS가 더한 것](#perfectos가-더한-것)을 보세요.
+Perfect'OS는 Kerem Kilic(Ellic Studio)의 그루브박스 앱 Melodee 1.1.0을 포크한 프로그램이고, 같은 라이선스(AGPL-3.0)를 따라요. Melodee가 하는 일은 Perfect'OS도 모두 해요. 나머지는 [Perfect'OS가 더한 것](#perfectos가-더한-것)을 보세요.
 
 Perfect'OS **프로젝트**에는 이런 것이 들어 있어요.
 
@@ -33,7 +33,7 @@ Perfect'OS **프로젝트**에는 이런 것이 들어 있어요.
 
 ## Perfect'OS가 더한 것
 
-Melodee 0.18.1 위에 Perfect'OS가 더한 것이에요.
+Melodee 1.1.0 위에 Perfect'OS가 더한 것이에요.
 
 - **레슨의 열세 가지 언어**: English(기본), Français, Deutsch, Italiano, Español, Polski,
   중국어, 일본어, 한국어, 네덜란드어, 러시아어, 우크라이나어, 포르투갈어. 처음 시작할 때 하나를 골라요([레슨

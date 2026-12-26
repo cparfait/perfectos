@@ -6,7 +6,7 @@ Nieuw op de MPC? Begin met de snelstart en de pagina met
 [spiekbrief](cheat-sheet.md); deze handleiding is het volledige naslagwerk.
 Alle bedieningselementen staan beschreven in [MELODEE.md](../MELODEE.md).
 
-Perfect'OS is een fork van Melodee 0.18.1 van Kerem Kilic (Ellic Studio), onder
+Perfect'OS is een fork van Melodee 1.1.0 van Kerem Kilic (Ellic Studio), onder
 de AGPL-3.0. Alles wat Melodee kan, kan Perfect'OS ook.
 
 ## Wat Perfect'OS toevoegt

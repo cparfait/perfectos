@@ -139,6 +139,9 @@ class ModulesScriptTests(unittest.TestCase):
     def test_the_page_decides_as_it_should_for_the_plugin_list(self):
         self.decides("tests/plugin_list_page.js", "plug-in list page", "tests/page_keeps_nothing.js")
 
+    def test_the_page_speaks_each_language(self):
+        self.decides("tests/modules_words.js", "modules words", "src/melodee/web/static/modules-words.js")
+
 
 def bundle():
     """The page's files as tools/web_bundle.py makes them: {path: (type, bytes)}."""

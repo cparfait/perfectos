@@ -2,7 +2,7 @@
 
 このガイドでは、Akai MPC Sample用のPerfect'OSのすべてを説明します。まだPerfect'OSをインストールしていないときは、[クイックスタート](QUICKSTART.md)から始めてください。MPCが初めての方は、クイックスタートと1ページの[チートシート](cheat-sheet.md)から始めましょう。このガイドは、すべてをのせたリファレンスです。コントロールの完全なリファレンスは、[MELODEE.md](../MELODEE.md)を見てください。
 
-Perfect'OSは、Kerem Kilic（Ellic Studio）さんによるMelodee 0.18.1のフォークで、AGPL-3.0のもとで公開されています。Melodeeにできることは、Perfect'OSにもできます。
+Perfect'OSは、Kerem Kilic（Ellic Studio）さんによるMelodee 1.1.0のフォークで、AGPL-3.0のもとで公開されています。Melodeeにできることは、Perfect'OSにもできます。
 
 ## Perfect'OSの追加機能
 

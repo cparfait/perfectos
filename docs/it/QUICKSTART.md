@@ -1,7 +1,7 @@
 # Avvio rapido di Perfect'OS
 
 Questa guida ti porta dallo zip della versione a un beat salvato, con un kit e
-uno strumento plug-in. Perfect'OS è un fork di Melodee 0.18.1 di Kerem Kilic
+uno strumento plug-in. Perfect'OS è un fork di Melodee 1.1.0 di Kerem Kilic
 (Ellic Studio), con licenza AGPL-3.0. Per ogni pagina e ogni controllo, leggi
 la [guida utente](GUIDE.md).
 

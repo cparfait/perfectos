@@ -1,6 +1,6 @@
 # Perfect'OS 快速入门
 
-这份指南带你从发布的 zip 文件，一路做到用鼓组和一个插件乐器保存下一段 beat。Perfect'OS 是 Kerem Kilic（Ellic Studio）的 Melodee 0.18.1 的分支，采用 AGPL-3.0 许可。每个页面和每个控件的详细说明，请看[用户指南](GUIDE.md)。
+这份指南带你从发布的 zip 文件，一路做到用鼓组和一个插件乐器保存下一段 beat。Perfect'OS 是 Kerem Kilic（Ellic Studio）的 Melodee 1.1.0 的分支，采用 AGPL-3.0 许可。每个页面和每个控件的详细说明，请看[用户指南](GUIDE.md)。
 
 **刚接触 MPC？** 先做第 1 步安装，再跟着这份快速入门走，并把一页纸的[速查表](cheat-sheet.md)放在机器旁边。
 

@@ -238,7 +238,7 @@ int get_more_check(const std::string& work_folder, const std::string& archives) 
     leave();
     check(get_more(UiState::PluginTarget::NoteFx, 0, 0), "GET MORE for a MIDI FX slot");
     check(joined(rows()) == "Two|Samplerobot", "a MIDI FX: the MIDI effects (" + joined(rows()) + ")");
-    check(lines_of("two").find("Installs One first.") != std::string::npos, "what it installs first (" + lines_of("two") + ")");
+    check(lines_of("two").find("Installs first: One") != std::string::npos, "what it installs first (" + lines_of("two") + ")");
     leave();
 
     // ---- An install: its progress on its row while the song plays, the page left meanwhile, another queued.
@@ -313,7 +313,7 @@ int get_more_check(const std::string& work_folder, const std::string& archives) 
     check(cursor_to("One"), "One in hand");
     press(B::TopMiddle);
     check(with([](Context& c) { return c.ui.ask == UiState::Ask::None; }) && said() == "Needed by Two", "One needed by Two: refused (" + said() + ")");
-    check(lines_of("one").find("Two needs it: remove Two first.") != std::string::npos, "and says so, as the page (" + lines_of("one") + ")");
+    check(lines_of("one").find("Needed by this one, remove it first: Two") != std::string::npos, "and says so, as the page (" + lines_of("one") + ")");
     leave();
     check(get_more(UiState::PluginTarget::NoteFx, 0, 0), "GET MORE for the MIDI FX slot");
     check(cursor_to("Two"), "Two in hand");

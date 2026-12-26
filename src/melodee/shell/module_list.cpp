@@ -219,9 +219,9 @@ std::vector<ModuleLine> module_lines(const ManagerState& state, const ModuleStat
         out.push_back({Kind::Why, module_sentence(module.again)});
     } else if (!module.needed_by.empty()) {
         const std::string by = module_needers(state, module);
-        out.push_back({Kind::Note, module.needed_by.size() > 1 ? by + " need it: remove them first." : by + " needs it: remove " + by + " first."});
+        out.push_back({Kind::Note, module.needed_by.size() > 1 ? "Needed by these, remove them first: " + by : "Needed by this one, remove it first: " + by});
     } else if (!module.installed && !first.empty()) {
-        out.push_back({Kind::Note, "Installs " + joined(first) + " first."});
+        out.push_back({Kind::Note, "Installs first: " + joined(first)});
     }
     // How its last job ended, where it failed.
     if (state.have_last && !state.last.ok && state.last.id == module.id && !module_busy(state, module.id)) {
@@ -236,8 +236,8 @@ std::vector<ModuleLine> module_lines(const ManagerState& state, const ModuleStat
         size_t after = 0;
         const bool optional = starts_optional(module.requires, after);
         std::string where = std::string("PerfectOS/Schwung/modules/") + folder + "/" + module.id + "/";
-        out.push_back({Kind::Note, (optional ? "Files you can add: " : "Needs files of your own: ") + module_sentence(module.requires.substr(after)) +
-                                       " They go in " + where + (module.installed ? "" : ", once it is installed.")});
+        out.push_back({Kind::Note, (optional ? "Files you can add: " : "Needs files of your own: ") + module_sentence(module.requires.substr(after))});
+        out.push_back({Kind::Note, (module.installed ? "They go in " : "Once it is installed, they go in ") + where}); // a name last: the words tables take it
     }
     if (module.python)
         out.push_back({Kind::Note, "Comes with Python 3.13 of its own: " + module_mb(module.python_fetch) + " MB more to download, about " +
@@ -245,7 +245,7 @@ std::vector<ModuleLine> module_lines(const ManagerState& state, const ModuleStat
     if (module.installed && !module.settings.empty()) {
         std::vector<std::string> labels;
         for (const auto& s : module.settings) labels.push_back(s.label.empty() ? s.key : s.label);
-        out.push_back({Kind::Note, "Its settings (" + joined(labels) + ") are typed on the web page's Get more tab."});
+        out.push_back({Kind::Note, "Typed on the web page's Get more tab: " + joined(labels)});
     }
     if (!module.min_host.empty() && module.support == Support::Yes) out.push_back({Kind::Fact, "Needs Schwung " + module.min_host + " or newer"});
     return out;

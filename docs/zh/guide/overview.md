@@ -4,7 +4,7 @@
 
 Perfect'OS 是 MPC Sample 上的一个 groovebox 应用。它从 microSD 卡运行，代替原厂应用。它不会改动 MPC 本身。
 
-Perfect'OS 是 Kerem Kilic（Ellic Studio）的 groovebox 应用 Melodee 0.18.1 的分支，采用同样的许可（AGPL-3.0）。Melodee 能做的一切，Perfect'OS 也能做。其余的内容，见 [Perfect'OS 增加了什么](#perfectos-增加了什么)。
+Perfect'OS 是 Kerem Kilic（Ellic Studio）的 groovebox 应用 Melodee 1.1.0 的分支，采用同样的许可（AGPL-3.0）。Melodee 能做的一切，Perfect'OS 也能做。其余的内容，见 [Perfect'OS 增加了什么](#perfectos-增加了什么)。
 
 一个 Perfect'OS **工程**里有：
 
@@ -33,7 +33,7 @@ Perfect'OS 是 Kerem Kilic（Ellic Studio）的 groovebox 应用 Melodee 0.18.1 
 
 ## Perfect'OS 增加了什么
 
-在 Melodee 0.18.1 之上，Perfect'OS 增加了：
+在 Melodee 1.1.0 之上，Perfect'OS 增加了：
 
 - **十三种课程语言**：English（默认）、Français、Deutsch、Italiano、Español、Polski、Chinese、Japanese、Korean、Nederlands、Russian、Ukrainian 和 Português。第一次启动时选一种（见[课程语言](basics.md#课程语言)和[语言](settings.md#语言)）。
 - **配音课程**：**LEARN** 里有九门课，用你的语言讲解，声音提到的打击垫会亮起来（见[课程](basics.md#课程)）。

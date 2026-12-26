@@ -7,7 +7,7 @@ dem einseitigen [Spickzettel](cheat-sheet.md) an; dieses Handbuch ist das
 vollständige Nachschlagewerk.
 Die komplette Referenz aller Bedienelemente steht in [MELODEE.md](../MELODEE.md).
 
-Perfect'OS ist ein Fork von Melodee 0.18.1 von Kerem Kilic (Ellic Studio) unter
+Perfect'OS ist ein Fork von Melodee 1.1.0 von Kerem Kilic (Ellic Studio) unter
 der AGPL-3.0. Alles, was Melodee kann, kann Perfect'OS auch.
 
 ## Was Perfect'OS ergänzt

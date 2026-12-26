@@ -6,7 +6,7 @@
 [шпаргалки](cheat-sheet.md); это руководство — полный справочник.
 Полный справочник по органам управления — в [MELODEE.md](../MELODEE.md).
 
-Perfect'OS — форк Melodee 0.18.1 авторства Kerem Kilic (Ellic Studio) под
+Perfect'OS — форк Melodee 1.1.0 авторства Kerem Kilic (Ellic Studio) под
 лицензией AGPL-3.0. Всё, что умеет Melodee, умеет и Perfect'OS.
 
 ## Что добавляет Perfect'OS

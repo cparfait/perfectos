@@ -7,7 +7,7 @@ Sei nuovo dell'MPC? Comincia dall'avvio rapido e dal
 completo. Per il riferimento completo dei controlli, vedi
 [MELODEE.md](../MELODEE.md).
 
-Perfect'OS è un fork di Melodee 0.18.1 di Kerem Kilic (Ellic Studio), con
+Perfect'OS è un fork di Melodee 1.1.0 di Kerem Kilic (Ellic Studio), con
 licenza AGPL-3.0. Tutto quello che fa Melodee, lo fa anche Perfect'OS.
 
 ## Cosa aggiunge Perfect'OS

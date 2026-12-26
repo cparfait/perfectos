@@ -10,7 +10,7 @@ page et chaque commande en détail, lis le [guide de l'utilisateur](GUIDE.md).
 [Premiers pas](premiers-pas/README.md) : il t'apprend chaque geste pas à pas.
 Garde la [fiche mémo](fiche.md) à côté de la machine.
 
-Perfect'OS est un fork (une version dérivée) de Melodee 0.18.1, créé par Kerem Kiliç
+Perfect'OS est un fork (une version dérivée) de Melodee 1.1.0, créé par Kerem Kiliç
 (Ellic Studio).
 
 1. [Installer](#1-installer)

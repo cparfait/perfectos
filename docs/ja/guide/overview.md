@@ -4,7 +4,7 @@
 
 Perfect'OSは、MPC Sample用のグルーヴボックスアプリです。標準アプリのかわりに、microSDカードから動きます。MPC本体には、何も変更を加えません。
 
-Perfect'OSは、Kerem Kilic（Ellic Studio）さんのグルーヴボックスアプリMelodee 0.18.1のフォークで、同じライセンス（AGPL-3.0）で公開されています。Melodeeにできることは、Perfect'OSにもできます。ほかの機能は、[Perfect'OSの追加機能](#perfectosの追加機能)を見てください。
+Perfect'OSは、Kerem Kilic（Ellic Studio）さんのグルーヴボックスアプリMelodee 1.1.0のフォークで、同じライセンス（AGPL-3.0）で公開されています。Melodeeにできることは、Perfect'OSにもできます。ほかの機能は、[Perfect'OSの追加機能](#perfectosの追加機能)を見てください。
 
 Perfect'OSの**プロジェクト**には、次のものがあります。
 
@@ -33,7 +33,7 @@ Perfect'OSの**プロジェクト**には、次のものがあります。
 
 ## Perfect'OSの追加機能
 
-Melodee 0.18.1に、Perfect'OSは次のものを加えます。
+Melodee 1.1.0に、Perfect'OSは次のものを加えます。
 
 - **レッスンの13か国語対応**：English（初期設定）、Français、Deutsch、Italiano、Español、Polski、中国語、日本語、韓国語、オランダ語、ロシア語、ウクライナ語、ポルトガル語。最初の起動のときに選びます（[レッスンの言語](basics.md#レッスンの言語)と[言語](settings.md#言語)を見てください）。
 - **音声つきのレッスン**：**LEARN** に9つのコースがあり、あなたの言語で話します。音声が名前を呼んだパッドが光ります（[レッスン](basics.md#レッスン)を見てください）。

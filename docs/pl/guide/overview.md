@@ -5,7 +5,7 @@
 Perfect'OS to aplikacja groovebox na MPC Sample. Działa z karty microSD w
 miejsce oryginalnej aplikacji. Niczego nie zmienia w samym MPC.
 
-Perfect'OS to fork Melodee 0.18.1, aplikacji groovebox Kerema Kiliça
+Perfect'OS to fork Melodee 1.1.0, aplikacji groovebox Kerema Kiliça
 (Ellic Studio), na tej samej licencji (AGPL-3.0). Wszystko, co robi Melodee,
 robi też Perfect'OS. Resztę znajdziesz w
 [Co dodaje Perfect'OS](#what-perfectos-adds).
@@ -67,7 +67,7 @@ Wokół projektu:
 
 ## What Perfect'OS adds
 
-Na bazie Melodee 0.18.1 Perfect'OS dodaje:
+Na bazie Melodee 1.1.0 Perfect'OS dodaje:
 
 - **Trzynaście języków lekcji**: English (domyślny), Français, Deutsch,
   Italiano, Español, Polski, chiński, japoński, koreański, niderlandzki, rosyjski, ukraiński i portugalski. Wybierasz jeden

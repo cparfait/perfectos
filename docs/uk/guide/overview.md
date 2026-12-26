@@ -5,7 +5,7 @@
 Perfect'OS — це застосунок-грувбокс для MPC Sample. Він працює з карти microSD
 замість стандартного застосунку. Він нічого не змінює в самому MPC.
 
-Perfect'OS — це форк Melodee 0.18.1, застосунку-грувбокса авторства Kerem Kilic
+Perfect'OS — це форк Melodee 1.1.0, застосунку-грувбокса авторства Kerem Kilic
 (Ellic Studio), під тією самою ліцензією (AGPL-3.0). Усе, що вміє Melodee,
 вміє і Perfect'OS. Про решту дивіться
 [Що додає Perfect'OS](#що-додає-perfectos).
@@ -68,7 +68,7 @@ Perfect'OS — це форк Melodee 0.18.1, застосунку-грувбок
 
 ## Що додає Perfect'OS
 
-Поверх Melodee 0.18.1 Perfect'OS додає:
+Поверх Melodee 1.1.0 Perfect'OS додає:
 
 - **Тринадцять мов для уроків**: English (за замовчуванням), Français, Deutsch,
   Italiano, Español, Polski, китайська, японська, корейська, нідерландська,

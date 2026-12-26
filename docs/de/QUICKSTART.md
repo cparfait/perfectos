@@ -2,7 +2,7 @@
 
 Diese Anleitung führt dich von der Release-Zip bis zu einem gespeicherten Beat
 mit einem Kit und einem Plug-in-Instrument. Perfect'OS ist ein Fork von
-Melodee 0.18.1 von Kerem Kilic (Ellic Studio) unter der AGPL-3.0. Zu jeder
+Melodee 1.1.0 von Kerem Kilic (Ellic Studio) unter der AGPL-3.0. Zu jeder
 Seite und jedem Bedienelement findest du mehr im [Benutzerhandbuch](GUIDE.md).
 
 **Neu an der MPC?** Installiere mit Schritt 1, folge dann diesem Schnellstart

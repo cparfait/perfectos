@@ -1,7 +1,7 @@
 # Perfect'OS-snelstart
 
 Deze snelstart brengt je van de release-zip naar een opgeslagen beat met een kit en een
-plug-in-instrument. Perfect'OS is een fork van Melodee 0.18.1 van Kerem Kilic
+plug-in-instrument. Perfect'OS is een fork van Melodee 1.1.0 van Kerem Kilic
 (Ellic Studio), onder de AGPL-3.0. Voor elke pagina en elk bedieningselement lees je de
 [handleiding](GUIDE.md).
 

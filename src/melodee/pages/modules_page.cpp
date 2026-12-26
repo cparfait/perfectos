@@ -20,6 +20,7 @@
 #include "melodee/pages/pages.h"
 #include "melodee/shell/module_list.h"
 #include "melodee/ui/widgets.h"
+#include "melodee/ui/words.h"
 #include <algorithm>
 #include <atomic>
 
@@ -38,7 +39,11 @@ juce::String u8(const std::string& text) { return juce::String::fromUTF8(text.c_
 
 // `text` in lines no wider than `w` in `style`: broken at spaces, and a word wider than a line (a folder's path) after
 // its slashes, else between letters. Never shrunk, never cut.
-juce::StringArray lines_of(const Paint& p, const juce::String& text, const Paint::Text& style, float w) {
+// Perfect'OS: put in the screen's language before it is broken (`named`: a name or the catalog's words, left as they are);
+// who draws the lines holds an OwnWords.
+juce::StringArray lines_of(const Paint& p, const juce::String& english, const Paint::Text& style, float w, bool named = false) {
+    const juce::String text = named ? english : in_words(english);
+    const OwnWords own;
     struct Piece { juce::String text; bool space; }; // space: a space before it
     std::vector<Piece> pieces;
     juce::StringArray words;
@@ -68,7 +73,9 @@ juce::StringArray lines_of(const Paint& p, const juce::String& text, const Paint
 
 // A block of words from y down, each line `h` high; returns the y under it.
 float block(Paint& p, const juce::String& text, const Paint::Text& style, float y, float h, float x = text_x, float w = text_w) {
-    for (const auto& line : lines_of(p, text, style, w)) { p.text(line, x, y, w, h, style); y += h; }
+    const auto lines = lines_of(p, text, style, w);
+    const OwnWords own;
+    for (const auto& line : lines) { p.text(line, x, y, w, h, style); y += h; }
     return y;
 }
 
@@ -105,6 +112,7 @@ void draw_status(Paint& p, const ManagerState& st) {
     float ly = y + 15;
     for (const auto& line : lines_of(p, u8(module_catalog_words(st)), plain(colour::sec, type::body), text_w)) {
         if (ly > zone::height - 14) break;
+        const OwnWords own;
         p.text(line, text_x, ly, text_w, 15, plain(colour::sec, type::body));
         ly += 15;
     }
@@ -144,7 +152,7 @@ void draw_module(Paint& p, const Snapshot& s, const ManagerState& st, const Modu
         case Kind::Text: break;
         }
         bool first = true;
-        for (const auto& line : lines_of(p, u8(part.text), style, w)) {
+        for (const auto& line : lines_of(p, u8(part.text), style, w, part.kind == Kind::Name || part.kind == Kind::Author || part.kind == Kind::Text)) {
             // A space above each part but the byline and version under the name.
             const bool under_name = part.kind == Kind::Author || (part.kind == Kind::Fact && (before == Kind::Name || before == Kind::Author));
             lines.push_back({line, style, h, part.kind, first && !lines.empty() && !under_name});
@@ -170,7 +178,7 @@ void draw_module(Paint& p, const Snapshot& s, const ManagerState& st, const Modu
         const auto& line = lines[n];
         if (line.gap && n != size_t(from)) y += 4;
         if (y + line.h > bottom + 0.5f) break;
-        p.text(line.text, text_x, y, w, line.h, line.style);
+        { const OwnWords own; p.text(line.text, text_x, y, w, line.h, line.style); }
         y += line.h;
         if (line.kind == Kind::Job) { // its download as a bar under its words
             const float fill = module_progress(st, m);

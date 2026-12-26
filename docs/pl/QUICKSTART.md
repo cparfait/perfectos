@@ -1,7 +1,7 @@
 # Szybki start z Perfect'OS
 
 Ten poradnik prowadzi od pliku zip z wersją do zapisanego beatu z zestawem
-i instrumentem wtyczkowym. Perfect'OS to fork Melodee 0.18.1 autorstwa Kerema
+i instrumentem wtyczkowym. Perfect'OS to fork Melodee 1.1.0 autorstwa Kerema
 Kiliça (Ellic Studio), na licencji AGPL-3.0. Każdą stronę i każdy element
 sterujący opisuje [instrukcja](GUIDE.md).
 

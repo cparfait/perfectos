@@ -7,7 +7,7 @@ ainda não instalaste o Perfect'OS, começa pelo [arranque rápido](QUICKSTART.m
 completa.
 Para a referência completa dos controlos, vê [MELODEE.md](../MELODEE.md).
 
-O Perfect'OS é um fork do Melodee 0.18.1, de Kerem Kilic (Ellic Studio), sob a
+O Perfect'OS é um fork do Melodee 1.1.0, de Kerem Kilic (Ellic Studio), sob a
 AGPL-3.0. Tudo o que o Melodee faz, o Perfect'OS também faz.
 
 ## O que o Perfect'OS acrescenta

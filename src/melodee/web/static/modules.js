@@ -83,7 +83,14 @@
 
   const sentence = t => (t = String(t || "").trim().replace(/[\s,;:]+$/, "")) ? t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : ".") : "";
   const upper = t => t[0].toUpperCase() + t.slice(1);
-  const put = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+  // Written only when it changes from what was put there last, not from what is read there: modules-words.js puts it in
+  // the page's language, and words written again at each poll would be read out again.
+  const wrote = new WeakMap();
+  const put = (node, text) => {
+    if ((wrote.has(node) ? wrote.get(node) : node.textContent) === text) return;
+    wrote.set(node, text);
+    node.textContent = text;
+  };
   // A part built again only when what it shows changes, so a poll leaves a link in it as it was (focus and all).
   const built = new WeakMap();
   function rebuild(node, key, build) {

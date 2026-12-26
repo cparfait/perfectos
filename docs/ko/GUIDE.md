@@ -2,7 +2,7 @@
 
 이 가이드는 Akai MPC Sample용 Perfect'OS의 모든 부분을 설명해요. 아직 Perfect'OS를 설치하지 않았다면 [빠른 시작](QUICKSTART.md)부터 보세요. MPC가 처음이라면 빠른 시작과 한 장짜리 [치트 시트](cheat-sheet.md)로 시작하세요. 이 가이드는 전체 참고서예요. 컨트롤 전체의 참고 자료는 [MELODEE.md](../MELODEE.md)를 보세요.
 
-Perfect'OS는 Kerem Kilic(Ellic Studio)의 Melodee 0.18.1을 포크한 프로그램이고, AGPL-3.0 라이선스예요. Melodee가 하는 일은 Perfect'OS도 모두 해요.
+Perfect'OS는 Kerem Kilic(Ellic Studio)의 Melodee 1.1.0을 포크한 프로그램이고, AGPL-3.0 라이선스예요. Melodee가 하는 일은 Perfect'OS도 모두 해요.
 
 ## Perfect'OS가 더한 것
 

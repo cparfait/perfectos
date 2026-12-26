@@ -6,7 +6,7 @@ Jesteś nowy w MPC? Zacznij od szybkiego startu i jednostronicowej
 [ściągawki](cheat-sheet.md); ta instrukcja to pełny podręcznik.
 Pełny opis elementów sterujących znajdziesz w [MELODEE.md](../MELODEE.md).
 
-Perfect'OS to fork Melodee 0.18.1 autorstwa Kerema Kiliça (Ellic Studio), na
+Perfect'OS to fork Melodee 1.1.0 autorstwa Kerema Kiliça (Ellic Studio), na
 licencji AGPL-3.0. Wszystko, co robi Melodee, robi też Perfect'OS.
 
 ## Co dodaje Perfect'OS

@@ -2,7 +2,7 @@
 
 这份指南讲解 Akai MPC Sample 上 Perfect'OS 的每一个部分。如果你还没安装 Perfect'OS，先看[快速入门](QUICKSTART.md)。刚接触 MPC？先看快速入门和一页纸的[速查表](cheat-sheet.md)；这份指南是完整的参考。完整的控件参考，请看 [MELODEE.md](../MELODEE.md)。
 
-Perfect'OS 是 Kerem Kilic（Ellic Studio）的 Melodee 0.18.1 的分支，采用 AGPL-3.0 许可。Melodee 能做的一切，Perfect'OS 也能做。
+Perfect'OS 是 Kerem Kilic（Ellic Studio）的 Melodee 1.1.0 的分支，采用 AGPL-3.0 许可。Melodee 能做的一切，Perfect'OS 也能做。
 
 ## Perfect'OS 增加了什么
 
