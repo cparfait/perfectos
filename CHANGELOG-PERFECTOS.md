@@ -10,7 +10,7 @@ The MPC's updater reads three numbers; a fourth (`0.4.1.12`) is a hand-installed
 fix, described in the release README. Versions follow Melodee's up to the fork
 and then their own count: `0.4.1`, `0.4.1.1` … `0.4.1.12`, then `0.4.2`, `0.4.3`, `0.4.4`, `0.4.5`, `0.4.6`, `0.4.7`, `0.4.8`, `0.4.9`, `0.4.10`, `0.4.11`, `0.4.12`, `0.4.13`, `0.4.14`.
 
-## 0.4.14 (not released yet)
+## 0.4.14 (2026-12-26)
 
 - **Melodee 1.1.0 is in** (Perfect'OS was on 0.18.1). What it brings, in
   Melodee's own words, is in [CHANGELOG.md](CHANGELOG.md): **Get more**
